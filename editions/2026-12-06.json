@@ -1,0 +1,152 @@
+{
+  "id": "2026-12-06",
+  "week_ending": "2026-12-06",
+  "title": "Mortgage rates at a three-year high, house prices on pause",
+  "summary": "Fixed mortgage rates climbed again in November, but lenders started trimming deals this week. House prices are flat on a year ago nationally, with the West Midlands doing slightly better.",
+  "stories": [
+    {
+      "slug": "mortgage-rates",
+      "category": "Mortgages",
+      "headline": "Average fixed mortgage rate hits a three-year high, but lenders start cutting",
+      "paras": [
+        "The average fixed mortgage rate tracked by Moneyfacts rose to 5.91% at the start of December, from 5.89% a month earlier. That is the highest since November 2023 and the third monthly rise in a row. The average two-year fix is now 5.97% and the average five-year fix 5.98%, both more than a percentage point higher than a year ago.",
+        "There is better news on choice. Lenders added 370 deals in November, taking the total to 6,030, and the number of mortgages for buyers with a 5% deposit rose from 474 to 513.",
+        "Several lenders also cut rates late in the week. Halifax is trimming two, three and five-year fixes for home movers and first-time buyers by up to 0.15% from 7 December, and West Bromwich-based West Brom cut its 95% two-year fix (with a £499 fee) from 5.88% to 5.70%."
+      ],
+      "for_you": "Higher rates mean buyers' budgets are stretched, so pricing your home realistically from the first day matters more than usual. The good news is that buyers with small deposits have more mortgages to choose from than a month ago.",
+      "sources": [
+        {
+          "name": "Mortgage Solutions (Moneyfacts figures)",
+          "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/03/mortgage-choice-rebounds-as-average-rates-hit-three-year-high-moneyfacts/",
+          "date": "2026-12-03"
+        },
+        {
+          "name": "Mortgage Solutions lender round-up",
+          "url": "https://mortgagesolutions.co.uk/mortgage-news/2026/12/04/lenders-close-the-week-with-more-rate-reductions-round-up",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "house-prices",
+      "category": "House prices",
+      "headline": "House prices flat on a year ago, with a small rise in the West Midlands",
+      "paras": [
+        "Nationwide says prices fell 0.2% in November and are now exactly where they were a year ago, the weakest annual figure since January 2024. Its chief economist called it \"more like a pause\" than a real deterioration in the market.",
+        "Zoopla's latest index has prices up 0.7% in the year to October, with an average of £273,000. The West Midlands did a little better, up 1.0%. Zoopla also says there are 9% more homes for sale than a year ago and sales agreed are down 8%. It expects prices to rise about 0.5% in 2027.",
+        "Rightmove's November figures showed asking prices for newly listed homes down 1.8% in the month, a bigger drop than usual for the time of year. Homes that sold without a price cut found a buyer in about 39 days on average, against 119 days for homes that needed a reduction."
+      ],
+      "for_you": "With more homes on the market and buyers being choosy, the asking price you start with makes a big difference. Homes priced right first time sell in weeks; homes that need a cut later can take months longer.",
+      "sources": [
+        {
+          "name": "Mortgage Solutions (Nationwide figures)",
+          "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/01/annual-house-price-growth-has-frozen-solid-nationwide/",
+          "date": "2026-12-01"
+        },
+        {
+          "name": "Zoopla House Price Index, November 2026",
+          "url": "https://www.zoopla.co.uk/discover/property-news/house-price-index/",
+          "date": "2026-11-30"
+        },
+        {
+          "name": "Rightmove House Price Index, 16 November 2026 (PDF)",
+          "url": "https://www.rightmove.co.uk/news/content/uploads/2026/11/Rightmove-HPI-16th-November-Final-1.pdf",
+          "date": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "slug": "mortgage-approvals",
+      "category": "Buyers",
+      "headline": "More buyers got a mortgage approved in October",
+      "paras": [
+        "Bank of England figures out this week show 54,400 mortgages were approved for home purchases in October, up from 53,700 in September. Remortgaging approvals fell to 36,800 from 42,500.",
+        "The average rate actually paid on newly drawn mortgages rose to 4.70% from 4.63%."
+      ],
+      "for_you": "Despite higher rates, buyers are still getting mortgages and moving. Serious buyers are out there, which is a good sign for anyone thinking of selling in the new year.",
+      "sources": [
+        {
+          "name": "Bank of England, Money and Credit, October 2026",
+          "url": "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "interest-rates",
+      "category": "Interest rates",
+      "headline": "Next Bank of England rate decision is on 17 December",
+      "paras": [
+        "The Bank of England raised Bank Rate from 3.75% to 4% on 5 November, by a vote of 8 to 1. It pointed to higher global energy prices linked to the conflict in the Middle East, with inflation at 3.5% in September and expected to reach around 5% by the middle of 2027.",
+        "Its next decision is due on Thursday 17 December."
+      ],
+      "for_you": "Tracker and variable rate mortgages move with Bank Rate straight away. Fixed rates depend more on what markets expect, which is why some lenders are cutting fixes even after the rise.",
+      "sources": [
+        {
+          "name": "Bank of England, Monetary Policy Summary, November 2026",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "slug": "housebuilding",
+      "category": "New homes",
+      "headline": "Housebuilding falls at its fastest pace this year",
+      "paras": [
+        "The S&P Global construction survey for November showed housebuilding falling sharply, with a reading of 33.6 (anything below 50 means activity is shrinking). That is the lowest since December 2025. Builders blamed weaker demand, lower confidence, higher interest rates and rising costs for materials and labour."
+      ],
+      "for_you": "Fewer new homes being started means fewer brand new homes competing for buyers over the next year or two.",
+      "sources": [
+        {
+          "name": "ITV News",
+          "url": "https://www.itv.com/news/2026-12-04/uk-housebuilding-slump-deepens-as-demand-for-new-developments-slips",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "auctions",
+      "category": "Auctions",
+      "headline": "Auction rooms stay busy as investors hunt for value",
+      "paras": [
+        "One of the UK's biggest auction houses raised more than £54m across 442 lots at its 24 to 25 November sale, with 73% of lots selling. It reported strong demand for HMOs and residential investment property, with several lots selling before the auction.",
+        "It said some landlords are selling up after this year's changes to renting rules, while other investors are buying at more realistic prices."
+      ],
+      "for_you": "Auctions give sellers a fixed date and buyers who must complete quickly, which suits landlords selling tenanted homes, properties needing work and probate sales. Our own online auctions are launching soon.",
+      "sources": [
+        {
+          "name": "BE News",
+          "url": "https://benews.co.uk/savills-auctions-november-2026-results/",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "slug": "budget-reminders",
+      "category": "Tax and policy",
+      "headline": "Budget reminders for landlords and first-time buyers",
+      "paras": [
+        "October's Budget left stamp duty rates unchanged, so the 5% surcharge on second homes and buy-to-lets stays. Tax on rental income will rise by 2 percentage points from 6 April 2027, to 24%, 44% and 49% depending on your tax band (England, Wales and Northern Ireland).",
+        "A new government scheme for first-time buyers of new-build homes, Your First Home, is expected to open for pre-registration by the end of December, with the first loans from spring 2027."
+      ],
+      "for_you": "Landlords weighing up whether to sell have just over a year before the higher rental income tax rates apply. It's worth talking to an accountant about your own position.",
+      "sources": [
+        {
+          "name": "Kingsley Napley, Autumn Budget 2026 property changes",
+          "url": "https://www.kingsleynapley.co.uk/our-insights/articles/autumn-budget-2026-key-property-and-tax-changes-for-owners-landlords-and-investors/",
+          "date": "2026-10-29"
+        }
+      ]
+    }
+  ],
+  "coming_up": [
+    {
+      "date": "2026-12-17",
+      "text": "Bank of England interest rate decision"
+    },
+    {
+      "text": "Your First Home scheme: pre-registration expected to open by the end of December"
+    }
+  ]
+}
