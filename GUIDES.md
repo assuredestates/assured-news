@@ -1,0 +1,46 @@
+# Weekly local guides: how they are written
+
+One new local guide (SEO article) a week, published on assuredestates.co.uk/news/<slug> and listed on /news and /news/guides.
+Each guide targets one real Google search that the site is close to ranking for, and answers it better than anything else.
+Quality over volume: Google demotes thin, repetitive AI pages, so every guide must hold real local facts, sourced.
+
+## 1. Pick the search
+1. Google Search Console (Domain property sc-domain:assuredestates.co.uk, signed in on thanby's Chrome as admin@):
+   Performance, last 28 days, Queries. Good targets: impressions > 0, average position 8 to 50, and a clear selling
+   intent in our area (Staffordshire, Stoke-on-Trent, Birmingham, the Black Country, Solihull, Coventry, Warwickshire).
+2. If Chrome or Search Console can't be reached, take the next `todo` line in TOPICS.md.
+3. Check the site's own pages first (https://assuredestates.co.uk/sitemap.xml and /news/sitemap.xml). Never write a
+   second page for a search an existing page already targets; pick a local or more specific angle instead.
+
+## 2. Write it
+- Format: copy articles/sell-house-fast-stoke-on-trent.json. Check with `node tools/validate.mjs articles/<slug>.json`.
+- Slug: the search in plain words, e.g. `wolverhampton-house-prices`. Title: the question or task the searcher has.
+- 900 to 1,500 words in sections; one table where a comparison helps; 3 to 5 FAQs; 4 to 6 related links; 3+ sources.
+- Local substance in every guide: UK House Price Index figures for the area (GOV.UK release pages), local rules
+  (council pages: Article 4, licensing, conservation areas), what buyers' solicitors check there, real timings.
+- Open every source page and copy figures exactly, with the month they cover. No figures from memory.
+- Internal links: the area page (/estate-agents-<town>), 2 to 4 relevant /guides/ pages, /fees or /sell, /calculators.
+- Image: reuse the area photo if one fits (https://assured-media.pages.dev/<name>.jpg for birmingham, coventry,
+  solihull, staffordshire, stoke, walsall, warwickshire, wolverhampton). Otherwise leave image out.
+
+## 3. House rules (thanby's)
+- Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.
+- Never name or criticise other estate agents, auctioneers or quick-sale companies; describe them generically.
+- Sales only: no lettings services. Auctions are "launching soon".
+- Fees: homes 1% + VAT, only when you sell, nothing upfront, no tie-in. Commercial 2% + VAT, minimum £5,000 + VAT,
+  paid on completion. Auctions 1.5% + VAT, minimum £2,000 + VAT (launching soon). Fees always shown "+ VAT".
+- No "best", "number one" or "only" claims. General information, not advice (the page adds the disclaimer).
+- WhatsApp is our strength: buyers and sellers can message us on 0121 815 0208.
+
+## 4. Publish
+- Add articles/<slug>.json and put {"slug": "<slug>", "updated": "<now ISO>"} at the front of "articles" in index.json.
+  Keep the "editions" list exactly as it is (the Monday news task owns it).
+- publish_at / auto_publish follow thanby's choice in project memory (website-seo-articles.md).
+- Commit and push to main. The website checks every hour at :23, emails enquiries@assuredestates.co.uk a preview with
+  Publish now / Hold, and publishes as chosen. When a guide goes live the site tells Bing at once (IndexNow) and
+  updates /news/sitemap.xml for Google.
+- Mark the topic `done` in TOPICS.md with the slug.
+
+## 5. Keep older guides fresh
+UK HPI is published monthly (mid-month, two months behind). When a guide's price figures are more than 3 months
+old, refresh them from the newest release, bump its "updated" stamp in index.json, and say so in the run's reply.
