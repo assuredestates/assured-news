@@ -1,0 +1,34 @@
+name = "assured-news"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+# Weekly property news and local guides: /news and everything under it.
+routes = [
+  { pattern = "assuredestates.co.uk/news", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/news/*", zone_name = "assuredestates.co.uk" },
+  { pattern = "www.assuredestates.co.uk/news", zone_name = "assuredestates.co.uk" },
+  { pattern = "www.assuredestates.co.uk/news/*", zone_name = "assuredestates.co.uk" },
+]
+
+[vars]
+# Raw URL of index.json in the GitHub repository the weekly task writes to. Blank = no automatic updates.
+FEED_URL = "https://raw.githubusercontent.com/assuredestates/assured-news/main/index.json"
+NOTIFY_EMAIL = "enquiries@assuredestates.co.uk"
+SITE_ORIGIN = "https://assuredestates.co.uk"
+# Public IndexNow key (tells Bing about new pages). Served at /news/<key>.txt. Not a secret.
+INDEXNOW_KEY = "9646aba2200e3cbdbe8a3ed42eb83d66"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "assured-accounts"
+database_id = "55cb5e26-f473-4821-ad1f-2f94a0583b46"
+
+[[services]]
+binding = "SITE"
+service = "site-contact-details"
+
+# Checks for new editions and guides, sends review emails and publishes what is due, every hour.
+[triggers]
+crons = ["23 * * * *"]
