@@ -35,9 +35,10 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
 ## 4. Publish
 - Add articles/<slug>.json and put {"slug": "<slug>", "updated": "<now ISO>"} at the front of "articles" in index.json.
   Keep the "editions" list exactly as it is (the Monday news task owns it).
-- publish_at / auto_publish follow thanby's choice in project memory (website-seo-articles.md).
-- Commit and push to main. The website checks every hour at :23, emails enquiries@assuredestates.co.uk a preview with
-  Publish now / Hold, and publishes as chosen. When a guide goes live the site tells Bing at once (IndexNow) and
+- Timing: thanby chose (12 Dec 2026) "Publish straight away", so set `"publish_now": true`. The site publishes it within
+  the hour and then emails enquiries@ a "New guide live" note with Read it and Take it off the site buttons.
+  (Other options the site supports: `publish_at` = live at that time after a review email; `"auto_publish": false` = waits for Publish now.)
+- Commit and push to main. The website checks every hour at :23. When a guide goes live the site tells Bing at once (IndexNow) and
   updates /news/sitemap.xml for Google.
 - Mark the topic `done` in TOPICS.md with the slug.
 

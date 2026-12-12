@@ -263,5 +263,5 @@
       "url": "https://www.gov.uk/council-tax-bands"
     }
   ],
-  "auto_publish": false
+  "publish_now": true
 }
