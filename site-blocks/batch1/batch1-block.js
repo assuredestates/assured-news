@@ -47,9 +47,9 @@ const BJ_CSS = `<style>
 </style>`;
 
 const BJ_SIDE_VAL = '<div class="box"><h3>Free valuation</h3><p>A written valuation within one working day, from sold prices near you. No obligation.</p><a class="btn block" href="/sell">Request my free valuation</a></div>';
-const BJ_SIDE_FEES = '<div class="feebox"><div><b>Estate agency</b>1% + VAT, paid on completion. No sale, no fee. No buyer fee (ID checks £50 + VAT).</div><div><b>Auction (launching soon)</b>1.5% + VAT for sellers and buyers, minimum £2,000 + VAT.</div></div>';
+const BJ_SIDE_FEES = '<div class="feebox"><div><b>Estate agency</b>1% + VAT, paid on completion. No sale, no fee. No buyer fee (ID checks £50 + VAT per purchase).</div><div><b>Auction (launching soon)</b>1.5% + VAT for sellers and buyers, minimum £2,000 + VAT.</div></div>';
 const BJ_SIDE_TALK = `<div class="box"><h3>Talk to us</h3><p>Call ${BJ_TEL}, message us on ${BJ_WA} or email ${BJ_EM}.</p><a class="btn block" href="https://wa.me/441218150208">WhatsApp us</a></div>`;
-const BJ_SIDE_BUY = '<div class="box"><h3>Looking to buy?</h3><p>Tell us what you want and we will contact you when a matching home comes up. Buyers pay us no fee on the open market, only £50 + VAT (£60) for ID checks.</p><a class="btn block" href="/register">Register as a buyer</a></div>';
+const BJ_SIDE_BUY = '<div class="box"><h3>Looking to buy?</h3><p>Tell us what you want and we will contact you when a matching home comes up. Buyers pay us no fee on the open market, only £50 + VAT (£60) per purchase for ID checks.</p><a class="btn block" href="/register">Register as a buyer</a></div>';
 
 // Cards for "Related guides". New guides carry a read time and level; existing guides show a plain link line.
 const BJ_CARDS = {
@@ -148,7 +148,7 @@ const BJ_GUIDES = [
 ["Step 3: make an offer", `<p>Tell the agent your offer, then confirm it in writing. Say what puts you in a strong position: an agreement in principle, a deposit ready, nothing to sell, or a buyer already found for your own home.</p>
 <p>The agent will ask for proof of your deposit and mortgage, and will check your identity. The law requires those checks of every estate agent.</p>
 <p>In England an accepted offer is <b>subject to contract</b>. Neither side is legally bound until contracts are exchanged, so keep things moving.</p>
-<div class="example"><b>What buyers pay us</b>No fee. On our open-market sales the seller pays our fee. The only charge to a buyer is £50 + VAT (£60) for the identity checks the law requires.</div>`],
+<div class="example"><b>What buyers pay us</b>No fee. On our open-market sales the seller pays our fee. The only charge to a buyer is £50 + VAT (£60) per purchase for the identity checks the law requires.</div>`],
 ["Step 4: instruct a solicitor and apply for the mortgage", `<p>Once your offer is accepted the agent sends a <b>memorandum of sale</b> to both solicitors. Instruct yours straight away and send them your ID and proof of funds the same week.</p>
 <p>Make your full mortgage application now. The lender will value the property for its own purposes. That valuation is not a survey, and it is not written for you.</p>`],
 ["Step 5: survey, searches and enquiries", `<p>Your solicitor orders <b>searches</b> (local authority, drainage and water, environmental, and in much of North Staffordshire a <a href="/guides/coal-mining-searches-stoke-on-trent">coal mining search</a>). They read the title and the seller's forms, and raise questions called enquiries.</p>
@@ -297,7 +297,7 @@ const BJ_GUIDES = [
 <li>Can I see your written complaints procedure?</li>
 <li>Which redress scheme do you belong to?<small>Every estate agent must belong to one. It gives you a free, independent route if a complaint is not settled.</small></li>
 </ul>`],
-["Our own answers", `<p>We publish ours so you can compare. Our fee is 1% + VAT, paid on completion, with nothing up front and no minimum. There is no tie-in, and no fee if your home does not sell or you decide to leave. Buyers pay us no fee on the open market, only £50 + VAT (£60) for ID checks. You get a written valuation within one working day, one named person from start to finish, and an update every Friday.</p>
+["Our own answers", `<p>We publish ours so you can compare. Our fee is 1% + VAT, paid on completion, with nothing up front and no minimum. There is no tie-in, and no fee if your home does not sell or you decide to leave. Buyers pay us no fee on the open market, only £50 + VAT (£60) per purchase for ID checks. You get a written valuation within one working day, one named person from start to finish, and an update every Friday.</p>
 <p>The detail is on our <a href="/fees">fees page</a> and in <a href="/our-promise">our promise</a>.</p>`],
   ],
   related: ["choosing-an-estate-agent", "how-to-sell-your-house-step-by-step", "is-auction-right-for-my-property"],
@@ -317,7 +317,7 @@ const BJ_FAQ = [
 ["What does \"no sale, no fee\" mean?", `If we do not sell your home, you do not pay us. Our fee is due only when the sale completes, and it comes out of the sale money through your solicitor.`],
 ["Is there a tie-in?", `No. You can change agent, move to auction or take your home off the market at any time, and there is no charge for doing so.`],
 ["Is VAT included in the 1%?", `No. VAT at 20% is added, so 1% + VAT comes to 1.2% of the sale price in total. Our <a href="/fees">fee calculator</a> shows both figures for any price.`],
-["What is included in the fee?", `The valuation, photography, a floor plan, your online listing, accompanied viewings, handling offers, checking buyers, and chasing the sale through to completion. You also get one named person and an update every Friday.`],
+["What is included in the fee?", `The valuation, professional photography, a floor plan, a premium Rightmove listing, accompanied viewings, handling offers, checking buyers, and chasing the sale through to completion. You also get one named person and an update every Friday. Drone footage is available at an extra cost. Ask us for a price.`],
 ["What do you charge for commercial property?", `Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion.`],
 ]],
 ["valuation", "Valuations", [
@@ -338,7 +338,8 @@ const BJ_FAQ = [
 ["Do you offer lettings or property management?", `No. We sell property. We do not let or manage it.`],
 ]],
 ["buying", "Buying through us", [
-["Do buyers pay you anything?", `Buyers pay us no fee. On our open-market sales the seller pays our fee. The only charge to a buyer is £50 + VAT (£60) for the identity checks the law requires, which we ask for once an offer is accepted.`],
+["Where will my home be advertised?", `On Rightmove with a premium listing, which is larger and shows more photographs in the search results, and on our own website. Both are included in the fee.`],
+["Do buyers pay you anything?", `Buyers pay us no fee. On our open-market sales the seller pays our fee. The only charge to a buyer is £50 + VAT (£60) per purchase for the identity checks the law requires, which we ask for once an offer is accepted.`],
 ["How do I hear about new homes?", `<a href="/register">Register as a buyer</a> and tell us what you are looking for. We will contact you when a matching home comes up.`],
 ["How do I arrange a viewing?", `Call ${BJ_TEL}, message us on ${BJ_WA} or email ${BJ_EM}. Viewings are free.`],
 ["How do I make an offer?", `Tell us the figure and your position, and we will pass it to the seller promptly and confirm it in writing. We will ask for proof of your funds and your solicitor's details. Our guide to <a href="/guides/how-to-buy-a-house-step-by-step">buying a house step by step</a> explains what happens next.`],
@@ -475,7 +476,7 @@ const BJ_PROMISES = [
 ["One named person", `The same person looks after your sale from the valuation to completion.`],
 ["An update every Friday", `You hear from us every Friday until your sale completes, whether or not there is news.`],
 ["Every offer passed on", `We tell you about every offer as soon as we receive it, with what we know about the buyer's position. The decision is always yours.`],
-["No fee for your buyer", `On our open-market sales, buyers pay us no fee. The only charge to a buyer is £50 + VAT (£60) for the identity checks the law requires.`],
+["No fee for your buyer", `On our open-market sales, buyers pay us no fee. The only charge to a buyer is £50 + VAT (£60) per purchase for the identity checks the law requires.`],
 ["A real person on WhatsApp", `Message us on ${BJ_WA} and a person replies. You do not have to phone and wait.`],
 ];
 const BJ_PROMISE_PAGE = { path: "/our-promise", title: "Our promise: ten commitments to every seller", h1: "Our promise", crumb: "Our promise",
@@ -667,12 +668,12 @@ function bjGuidesIndex(html) {
 // ---- Buyer ID check charge (thanby, 13 Dec 2026: buyers are charged £50 + VAT for ID checks). ----
 // The site said in many places that buyers pay nothing. This corrects those lines on every page as it is served.
 // Replacement text has no quotes or slashes, so it is safe inside the page templates and scripts too.
-const ID_FEE_NOTE = "only £50 + VAT (£60) for ID checks";
+const ID_FEE_NOTE = "only £50 + VAT (£60) per purchase for ID checks";
 const ID_FEE_RULES = [
   [/<span>Buyers pay nothing<\/span>/g, "<span>No buyer fee</span>"],
   [/(N|n)othing for your buyer to pay/g, (m, n) => (n === "N" ? "No" : "no") + " fee for your buyer, " + ID_FEE_NOTE],
   [/\b((?:Y|y)our buyer|(?:B|b)uyers) pays? (us )?nothing(?: to us)?/g, (m, who, us) => who + (/buyer$/.test(who) ? " pays " : " pay ") + (us || "") + "no fee, " + ID_FEE_NOTE],
-  [/\b(N|n)o buyer fee(?! \(ID)/g, (m, n) => n + "o buyer fee (ID checks £50 + VAT)"],
+  [/\b(N|n)o buyer fee(?! \(ID)/g, (m, n) => n + "o buyer fee (ID checks £50 + VAT per purchase)"],
 ];
 function idFee(html) {
   for (const [re, to] of ID_FEE_RULES) html = html.replace(re, to);
