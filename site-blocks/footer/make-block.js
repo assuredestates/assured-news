@@ -65,7 +65,11 @@ function aefSwap(html) {
     if (html.slice(s, s + 14) === '<footer style=') {
       const DC = (isTpl ? TPL_CLOSE : '</') + 'div>';
       const d = html.indexOf(DC, e);
-      if (d > -1 && d - e <= 4 && html.slice(e, d).trim() === '') at = d + DC.length;
+      // In the template copy a line break is written as two characters (a backslash and the letter n), so drop those
+      // before testing that only white space sits between the footer and the end of the box.
+      const BS = String.fromCharCode(92);
+      const gap = d > -1 && d - e <= 12 ? html.slice(e, d).split(BS + 'n').join('').split(BS + 'r').join('').split(BS + 't').join('') : 'x';
+      if (gap.trim() === '') at = d + DC.length;
     }
     html = html.slice(0, s) + html.slice(e, at) + rep + html.slice(at);
     from = s + (at - e) + rep.length;
