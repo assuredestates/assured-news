@@ -3,16 +3,20 @@
   let s = live; const report = [];
   const count = (re) => (typeof re === "string" ? s.split(re).length - 1 : (s.match(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g")) || []).length);
   const step = (name, find, make) => { const n = count(find); report.push(name + ":" + n); if (n === 1) s = s.replace(find, make); return n === 1; };
+  // One match only, counted from a named place in the file (the same text also sits in an older comment and a second menu).
+  const stepFrom = (name, startRe, find, sameLine, make) => { const a = s.search(startRe); let n = 0, at = -1, len = 0; if (a >= 0) { const re = new RegExp(find.source, "g"); re.lastIndex = a; let m; while ((m = re.exec(s))) { if (sameLine && s.slice(a, m.index).includes("\n")) break; n++; if (at < 0) { at = m.index; len = m[0].length; } if (sameLine) break; } }
+    report.push(name + ":" + n); if (n === 1) s = s.slice(0, at) + make(s.slice(at, at + len)) + s.slice(at + len); return n === 1; };
   let ok = !s.includes("BJ_TEMPLATE") && !s.includes("bjFor(");
   report.push("fresh:" + ok);
   ok = step("stoke-path", "    if (stokeGuide) url.pathname = SG_TEMPLATE;", (m) => m + "\n    const bjHub = /^\\/guides(\\/|\\/index(\\.html)?)?$/.test(url.pathname);\n    const bjPage = bjFor(url.pathname);\n    if (bjPage) url.pathname = BJ_TEMPLATE;") && ok;
   ok = step("stoke-build", "    if (stokeGuide && res.ok) html = buildStokeGuide(html, stokeGuide);", (m) => m + "\n    if (bjPage && res.ok) html = bjBuild(html, bjPage);") && ok;
   ok = step("hub", /^.*html = addStokeToGuidesIndex\(html\);.*$/m, (m) => m + "\n    if (bjHub && res.ok) html = bjGuidesIndex(html);") && ok;
-  ok = step("calc", "    if (isCalc && res.ok) html = buildCalculators(html);", (m) => m + "\n    if (isCalc && res.ok) html = bjMortgage(html);") && ok;
+  ok = stepFrom("calc", /export default/, /    if \(isCalc && res\.ok\) html = buildCalculators\(html\);/, false, (m) => m + "\n    if (isCalc && res.ok) html = bjMortgage(html);") && ok;
   ok = step("nav", /<a href=\/calculators[^>]*>Calculators<small>[^<]*<\/small><\/a>/, (m) => m + "<a href=/faq>FAQs<small>Straight answers on fees, selling and buying</small></a>") && ok;
-  ok = step("menu", /<a href=\/calculators[^>]*>Calculators<\/a>/, (m) => m + "<a href=/faq>FAQs</a>") && ok;
+  ok = stepFrom("menu", /const MOBILE_MENU\s*=/, /<a href=\/calculators[^>]*>Calculators<\/a>/, true, (m) => m + "<a href=/faq>FAQs</a>") && ok;
   ok = step("footer", "['About us', '/about'], ['My account', '/account']", () => "['About us', '/about'], ['FAQs', '/faq'], ['Glossary', '/glossary'], ['Our promise', '/our-promise'], ['My account', '/account']") && ok;
   ok = step("legal", "['Anti-harassment', '/anti-harassment'], ['Company information', '/legal']]", () => "['Anti-harassment', '/anti-harassment'], ['Accessibility', '/accessibility'], ['Company information', '/legal']]") && ok;
+  ok = step("sitemap", 'const SITEMAP_EXTRA = ["/', () => 'const SITEMAP_EXTRA = ["/faq", "/glossary", "/our-promise", "/accessibility", "/guides/how-to-buy-a-house-step-by-step", "/guides/first-time-buyer-guide", "/guides/buying-a-rural-home-in-staffordshire", "/') && ok;
   ok = step("block", "export default", () => BLOCK + "export default") && ok;
   const sum = (t) => { let a = 7; for (let i = 0; i < t.length; i++) a = (a * 31 + t.charCodeAt(i)) % 1000000007; return a; };
   return { ok, report: report.join(" "), built: ok ? s : null, blockLen: BLOCK.length, blockSum: sum(BLOCK), liveLen: live.length, builtLen: ok ? s.length : 0, builtSum: ok ? sum(s) : 0, lines: ok ? s.split("\n").length : 0 };
