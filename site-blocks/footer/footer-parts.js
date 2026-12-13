@@ -3,6 +3,7 @@
 // header (Estate agency, Auctions, Resources) plus Areas we cover; contact details and the two main buttons beside the logo;
 // legal links and company details in one quiet strip at the bottom. Phones: the four link groups fold into tap-to-open rows
 // (pure CSS, a hidden checkbox per group, so it also works inside the bundler templates).
+// The Calculators link carries data-ae-calc so the page script CALC_LINK_SCRIPT does not add a second "Property calculators" link.
 // Trustpilot / Google review buttons and the social icons stay OFF (thanby 2026-12-07). WhatsApp button stays green via waGreen().
 const AEF_ICON = {
   phone: '__PHONE__',
@@ -22,7 +23,7 @@ const AEF_DISCLAIMER = 'Our guides offer general information for property in Eng
 function aefHtml(logoSvg, year) {
   const cols = AEF_GROUPS.map(([h, id, cls, links]) =>
     '<div class="aef-col' + cls + '"><input type="checkbox" id="' + id + '" class="aef-tg" aria-label="Show ' + h + ' links"><label for="' + id + '" class="aef-h">' + h + '</label><ul>'
-    + links.map(([t, u]) => '<li><a href="' + u + '">' + t + '</a></li>').join('') + '</ul></div>').join('');
+    + links.map(([t, u]) => '<li><a href="' + u + '"' + (u === '/calculators' ? ' data-ae-calc="1"' : '') + '>' + t + '</a></li>').join('') + '</ul></div>').join('');
   return '<footer id="ae-foot" class="aef"><div class="aef-in"><div class="aef-top">'
     + '<div class="aef-brand"><a class="aef-logo" href="/" aria-label="Assured Estates home">' + logoSvg + '</a>'
     + '<p class="aef-tag">Estate agents for Staffordshire and the West Midlands. Property auctions launching soon.</p>'
@@ -46,8 +47,8 @@ const AEF_CSS = '<style id="ae-foot-css">'
   + R + ' .aef-tag{margin:22px 0 24px;max-width:320px;color:rgba(255,255,255,.78);font-size:15px;line-height:1.6}'
   + R + ' .aef-ct a{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 10px;color:#fff;font-size:15px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}'
   + R + ' .aef-ct a::before{content:"";flex:none;width:18px;height:18px;background:center/contain no-repeat}'
-  + R + ' .aef-tel::before{background-image:url(' + AEF_ICON.phone + ')!important}'
-  + R + ' .aef-mail::before{background-image:url(' + AEF_ICON.mail + ')!important}'
+  + R + ' .aef-ct a.aef-tel::before{background-image:url(' + AEF_ICON.phone + ')!important}'
+  + R + ' .aef-ct a.aef-mail::before{background-image:url(' + AEF_ICON.mail + ')!important}'
   + R + ' .aef-ct a:hover{color:#E2C892}'
   + R + ' .aef-cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}'
   + R + ' .aef-cta a{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}'
