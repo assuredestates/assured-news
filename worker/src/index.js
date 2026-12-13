@@ -45,6 +45,9 @@ async function ensure(env) {
     slug TEXT PRIMARY KEY, data TEXT NOT NULL, src_updated TEXT, status TEXT NOT NULL DEFAULT 'pending',
     publish_at INTEGER, published_at INTEGER, notified_at INTEGER, created_at INTEGER, updated_at INTEGER)`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_log (at INTEGER, edition TEXT, what TEXT)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_subs (
+    email TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER, mail_at INTEGER,
+    confirmed_at INTEGER, off_at INTEGER, last_sent TEXT)`).run();
   ready = true;
 }
 const log = (env, id, what) => env.DB.prepare("INSERT INTO nw_log (at, edition, what) VALUES (?, ?, ?)").bind(Date.now(), id, what).run();
@@ -319,6 +322,7 @@ export async function sync(env, base, now = Date.now()) {
       await log(env, "guide:" + row.slug, "live email sent");
     }
   }
+  try { out.mailed = await mailSubscribers(env, base, now); } catch (e) { out.errors.push("subscribers: " + String(e.message || e)); }
   if (out.published.length) await indexNow(env, base, [...out.published.map((x) => "/news/" + x), ...(dueA.length ? ["/news/guides"] : [])]);
   return out;
 }
@@ -366,6 +370,14 @@ async function render(env, req, title, main, o = {}) {
 
 // Site colours since 12 Dec 2026: navy #12213F, champagne #C9A66B, link navy #1E3A6E, cream #F6F3EC. Font comes from the site (Montserrat).
 const CSS = `<style>
+.nw-sub{background:#fff;border:1px solid #E4DED1;border-radius:22px;padding:28px 32px;display:flex;gap:20px 36px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 24px;scroll-margin-top:100px}
+.nw-sub>div{flex:1 1 300px;min-width:0}.nw-sub h3{margin:0 0 6px;font-size:22px;color:#12213F}.nw-sub p{margin:0;color:#5B5E66;font-size:16px;line-height:1.5}
+.nw-sub form{flex:1 1 380px;min-width:0;display:flex;flex-wrap:wrap;gap:10px}
+.nw-sub input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #CFC8B9;border-radius:12px;background:#fff;color:#181A1F}
+.nw-sub input[type=email]:focus{outline:0;border-color:#1E3A6E;box-shadow:0 0 0 3px rgba(30,58,110,.18)}
+.nw-sub small{flex:1 1 100%;color:#5B5E66;font-size:13px;line-height:1.5}.nw-sub small a{color:#1E3A6E}
+.nw-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.nw-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.nw-sub{padding:22px 20px;border-radius:18px}.nw-sub .nw-btn{flex:1 1 100%}}
 .nw{--b:#12213F;--k:#1E3A6E;--c:#C9A66B;--i:#181A1F;--m:#5B5E66;--l:#E4DED1;--p:#F6F3EC;--bx:#E7EBF2;color:var(--i);line-height:1.6}
 .nw *{box-sizing:border-box}
 .nw a{color:var(--k)}
@@ -548,7 +560,7 @@ async function indexPage(env, req) {
   const arc = older.length ? `<h3 class="nw-sec">Earlier editions</h3><ul class="nw-arc">${older.map((r) => `<li><a href="/news/${r.id}"><span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", ""]])}
 <div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the West Midlands.</p></div>
-${lead}${guides}${arc}${cta}</div>`;
+${lead}${guides}${arc}${SUB_BOX}${cta}</div>`;
   return render(env, req, "UK property news, updated weekly | Assured Estates", main, { path: "/news",
     desc: "Our weekly round-up of UK property news: house prices, mortgage rates, new rules and auctions, and what they mean for sellers in Staffordshire and the West Midlands.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "UK property news", publisher: ORG } });
@@ -583,7 +595,7 @@ ${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
 <ul class="nw-toc">${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}">${esc(s.category)}</a></li>`).join("")}</ul>
 ${stories}${up}
 <p class="nw-note">This round-up is general information, not financial, mortgage or tax advice. Figures come from the sources linked and were correct when we wrote it. Please speak to a qualified adviser about your own circumstances.</p></article>
-${pn}</div><div class="nw-w">${cta}</div>`;
+${pn}</div><div class="nw-w">${SUB_BOX}${cta}</div>`;
 }
 
 async function editionPage(env, req, id) {
@@ -658,6 +670,111 @@ async function reviewPage(env, req, id) {
   return box("On hold", `<b>${esc(title)}</b> won't go on the website. Tell Claude in the project what to change, or use Publish now in the email when you're happy.`);
 }
 
+// ---------- property news by email ----------
+// People sign up on /news, press a button in a confirmation email (so nobody can be signed up by someone else),
+// and can stop from a link in every email. Each new edition is sent to the list by the hourly run, a batch at a time.
+const SUB_PATHS = new Set(["/news/subscribe", "/news/subscribe/confirm", "/news/unsubscribe"]);
+const SUB_BATCH = 25;            // emails per hourly run
+const SUB_FRESH = 3 * DAY;       // an edition is only emailed in its first three days
+const SUB_HOURLY = 40;           // confirmation emails per hour, across everyone
+const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const b64u = (t) => btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (t) => { try { return atob(String(t || "").replace(/-/g, "+").replace(/_/g, "/")); } catch (e) { return ""; } };
+const subLink = async (env, base, path, act, email) => `${base}${path}?e=${b64u(email)}&k=${await sign(env, act + ":" + email)}`;
+const SUB_BOX = `<section class="nw-sub" id="email"><div><h3>Get the property news by email</h3><p>One email a week with our round-up. You can stop it at any time from a link in every email.</p></div>
+<form method="post" action="/news/subscribe"><label class="nw-vh" for="nw-e">Your email address</label><input id="nw-e" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="Your email address"><input class="nw-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="nw-btn" type="submit">Sign me up</button>
+<small>We use your email address only to send you this weekly email. See our <a href="/privacy">privacy notice</a>.</small></form></section>`;
+const SUB_LEGAL = "Assured Estates is a trading name of Assured Estates Group Limited, registered in England and Wales, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+const subWrap = (inner, foot) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#181A1F;max-width:560px;margin:0 auto;padding:24px">
+<p style="font-size:20px;font-weight:bold;margin:0 0 20px;color:#12213F"><span style="color:#C9A66B">&#9632;</span> Assured Estates</p>
+${inner}
+<p style="font-size:13px;color:#5B5E66;line-height:1.5;margin:24px 0 0;border-top:1px solid #E4DED1;padding-top:14px">${foot}</p>
+<p style="font-size:12px;color:#5B5E66;line-height:1.5;margin:10px 0 0">${SUB_LEGAL}</p></div>`;
+async function confirmEmail(env, base, email) {
+  const link = await subLink(env, base, "/news/subscribe/confirm", "sub", email);
+  return { to: email, subject: "Confirm your email for our weekly property news",
+    text: `Thanks for asking for our weekly property news.\n\nPlease confirm your email address here:\n${link}\n\nIf you didn't ask for this, ignore this email and you won't hear from us again.\n\nAssured Estates\n${SUB_LEGAL}`,
+    html: subWrap(`<h1 style="font-size:22px;margin:0 0 12px;color:#12213F">Please confirm your email address</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">Thanks for asking for our weekly property news. Press the button to confirm that this is your email address.</p>
+<p style="margin:0">${mailBtn("Confirm my email", link, "#12213F")}</p>`, "If you didn't ask for this, ignore this email and you won't hear from us again.") };
+}
+async function editionEmail(env, base, row, email) {
+  const ed = row.ed, read = `${base}/news/${row.id}`, stop = await subLink(env, base, "/news/unsubscribe", "unsub", email);
+  return { to: email, subject: ed.title,
+    text: `${ed.title}\n\n${ed.summary}\n\n${ed.stories.map((x) => "- " + x.headline).join("\n")}\n\nRead it: ${read}\n\nYou asked for this weekly email on assuredestates.co.uk. To stop it: ${stop}\n\nAssured Estates, 0121 815 0208\n${SUB_LEGAL}`,
+    html: subWrap(`<p style="font-size:13px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#8A6A2F;margin:0 0 8px">Property news · ${esc(weekLabel(ed))}</p>
+<h1 style="font-size:24px;line-height:1.25;margin:0 0 12px;color:#12213F">${esc(ed.title)}</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">${esc(ed.summary)}</p>
+${ed.stories.map((x) => `<p style="font-size:16px;line-height:1.45;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #E4DED1"><span style="font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;color:#5B5E66">${esc(x.category)}</span><br><a href="${read}#${esc(x.slug)}" style="color:#12213F;font-weight:bold;text-decoration:none">${esc(x.headline)}</a></p>`).join("")}
+<p style="margin:18px 0 0">${mailBtn("Read this week's news", read, "#12213F")}</p>
+<p style="font-size:15px;line-height:1.55;margin:8px 0 0">Thinking of selling? <a href="${base}/register" style="color:#1E3A6E">Book a free valuation</a> or call 0121 815 0208.</p>`,
+      `You asked for this weekly email on assuredestates.co.uk. <a href="${stop}" style="color:#1E3A6E">Stop these emails</a>.`) };
+}
+async function mailSubscribers(env, base, now) {
+  const row = parse(await env.DB.prepare("SELECT * FROM nw_editions WHERE status = 'published' ORDER BY id DESC LIMIT 1").first());
+  if (!row || !row.published_at || row.published_at < now - SUB_FRESH) return 0;
+  const subs = (await env.DB.prepare("SELECT email FROM nw_subs WHERE status = 'active' AND (last_sent IS NULL OR last_sent < ?) ORDER BY confirmed_at LIMIT ?").bind(row.id, SUB_BATCH).all()).results || [];
+  let sent = 0, failed = 0;
+  for (const { email } of subs) {
+    if (await sendMail(env, await editionEmail(env, base, row, email))) {
+      await env.DB.prepare("UPDATE nw_subs SET last_sent = ? WHERE email = ? AND status = 'active'").bind(row.id, email).run();
+      sent++; failed = 0;
+    } else if (++failed >= 3) break; // the mail relay is having trouble: try again next hour
+  }
+  if (sent) await log(env, row.id, "emailed to " + sent + " on the list");
+  return sent;
+}
+async function subscribePage(env, req, p) {
+  const url = new URL(req.url), base = origin(env, req), now = Date.now(), post = req.method === "POST";
+  const box = (h, t, extra = "") => render(env, req, "Property news by email | Assured Estates", `<div class="nw-n"><div class="nw-box"><span class="nw-k">Property news by email</span><h1>${h}</h1><p>${t}</p>${extra}</div></div>`, { noindex: true });
+  const back = `<a class="nw-btn" href="/news">Back to the news</a>`;
+  if (!post && req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  const form = post ? await req.formData().catch(() => null) : null;
+  if (p === "/news/subscribe") {
+    if (!post) return Response.redirect(base + "/news#email", 303);
+    const from = req.headers.get("origin");
+    if (from && from !== base && from !== url.origin) return box("Please try again", "Please use the form on our news page.", back);
+    const sent = () => box("Check your inbox", "We've sent a confirmation email to that address, unless it is already on our list. Press the button in it and your first round-up will follow. If it hasn't arrived in a few minutes, look in your junk folder.", back);
+    if (!form) return box("Please try again", "Please use the form on our news page.", back);
+    if (form.get("website")) return sent(); // only robots fill in the hidden box
+    const email = String(form.get("email") || "").trim().toLowerCase();
+    if (email.length > 120 || !EMAIL_RE.test(email)) return box("That email address doesn't look right", "Please go back and check it.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    const have = await env.DB.prepare("SELECT status, mail_at FROM nw_subs WHERE email = ?").bind(email).first();
+    if (have && (have.status === "active" || (have.mail_at || 0) > now - 600000)) return sent();
+    const busy = await env.DB.prepare("SELECT COUNT(*) AS n FROM nw_subs WHERE mail_at > ?").bind(now - 3600000).first();
+    if (busy && busy.n >= SUB_HOURLY) return box("Please try again later", "We've had a lot of sign-ups in the last hour. Please try again a little later.", back);
+    await env.DB.prepare("INSERT INTO nw_subs (email, status, created_at, mail_at) VALUES (?, 'pending', ?, ?) ON CONFLICT(email) DO UPDATE SET status = 'pending', mail_at = excluded.mail_at")
+      .bind(email, now, now).run();
+    if (!(await sendMail(env, await confirmEmail(env, base, email)))) {
+      await env.DB.prepare("UPDATE nw_subs SET mail_at = 0 WHERE email = ?").bind(email).run();
+      return box("Sorry, that didn't work", "We couldn't send the confirmation email just now. Please try again in a few minutes.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    }
+    return sent();
+  }
+  const act = p === "/news/unsubscribe" ? "unsub" : "sub";
+  const e = String((form ? form.get("e") : url.searchParams.get("e")) || ""), k = String((form ? form.get("k") : url.searchParams.get("k")) || "");
+  const email = unb64u(e);
+  const bad = () => box("That link didn't work", "Please use the link in the latest email from us, or sign up again on our news page.", back);
+  if (!email || !EMAIL_RE.test(email) || !(await okSig(env, act + ":" + email, k))) return bad();
+  const row = await env.DB.prepare("SELECT status FROM nw_subs WHERE email = ?").bind(email).first();
+  if (!row) return bad();
+  const button = (label, warn) => `<form method="post"><input type="hidden" name="e" value="${esc(e)}"><input type="hidden" name="k" value="${esc(k)}"><button class="nw-btn${warn ? " warn" : ""}" type="submit">${label}</button></form>`;
+  if (act === "sub") {
+    if (row.status === "active") return box("You're on the list", "You'll get our property news by email each week.", back);
+    if (row.status !== "pending") return box("Please sign up again", "This address was taken off the list. To get the weekly email again, sign up on our news page.", `<a class="nw-btn" href="/news#email">Sign up</a>`);
+    // Email scanners open links, so nothing changes until a person presses the button.
+    if (!post) return box("Confirm your email", `Press the button to get our weekly property news at <b>${esc(email)}</b>.`, button("Yes, sign me up"));
+    await env.DB.prepare("UPDATE nw_subs SET status = 'active', confirmed_at = ? WHERE email = ? AND status = 'pending'").bind(now, email).run();
+    await log(env, "list", "one address confirmed");
+    return box("You're on the list", "Thank you. You'll get our property news by email each week, and every email has a link to stop it.", back);
+  }
+  if (row.status === "off") return box("You're off the list", "We won't send you the weekly email again.", back);
+  if (!post) return box("Stop the weekly email?", `Press the button and we won't send the weekly property news to <b>${esc(email)}</b> again.`, button("Stop the emails", true));
+  await env.DB.prepare("UPDATE nw_subs SET status = 'off', off_at = ? WHERE email = ?").bind(now, email).run();
+  await log(env, "list", "one address taken off");
+  return box("You're off the list", "We won't send you the weekly email again. You can sign up again at any time on our news page.", back);
+}
+
 function notFound(env, req) {
   return render(env, req, "Page not found | Assured Estates", `<div class="nw-n"><div class="nw-box"><h1>We couldn't find that page</h1><p>It may have moved. Our latest property news is always on the news page.</p><a class="nw-btn" href="/news">Property news</a></div></div>`, { status: 404, noindex: true });
 }
@@ -710,6 +827,7 @@ export default {
         await log(env, ed.id, have ? "updated by import" : "added by import");
         return json({ ok: true, id: ed.id, updated: !!have, sync: await sync(env, origin(env, req)) });
       }
+      if (SUB_PATHS.has(p)) return subscribePage(env, req, p);
       if (req.method !== "GET" && req.method !== "HEAD" && !p.startsWith("/news/review/")) return new Response("Method not allowed", { status: 405 });
       // One address per page: /news/x/ and /news/ go to /news/x and /news. The query is dropped on purpose:
       // the main Worker sends /news?utm=... to /news/?utm=... (route gap fix), so keeping it would loop.
