@@ -82,8 +82,16 @@ function aefSwap(html) {
     if (e < 0) break;
     if (isTpl ? doneTpl : donePlain) { from = e; continue; }
     const rep = isTpl ? tpl : plain;
-    html = html.slice(0, s) + rep + html.slice(e);
-    from = s + rep.length;
+    // Older pages (/sell, /fees and the two auction pages) keep their footer inside the 1280px page box; when the box
+    // closes straight after it, the new footer goes just outside the box so it runs full width like on every other page.
+    let at = e;
+    if (html.slice(s, s + 14) === '<footer style=') {
+      const DC = (isTpl ? TPL_CLOSE : '</') + 'div>';
+      const d = html.indexOf(DC, e);
+      if (d > -1 && d - e <= 4 && html.slice(e, d).trim() === '') at = d + DC.length;
+    }
+    html = html.slice(0, s) + html.slice(e, at) + rep + html.slice(at);
+    from = s + (at - e) + rep.length;
     if (isTpl) doneTpl = true; else donePlain = true;
   }
   return html;
