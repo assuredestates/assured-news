@@ -15,3 +15,5 @@ Block for the main site Worker (`site-contact-details`), December 2026.
   because in the template copy the line break before the box's closing tag is written as backslash + n. `aefSwap` now
   ignores those when it looks for the end of the box. To apply: swap the old `footer-block.js` text (commit 51276da) in the
   live script for the new one; nothing else changes.
+- The fix went live as main Worker c842f08c (11:45 UTC, 2,787,939 characters). Checked: footer is the full 1440 wide on all four
+  pages, 390 wide on phones, and all 109 addresses still show exactly one new footer.
