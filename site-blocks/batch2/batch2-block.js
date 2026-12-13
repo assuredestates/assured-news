@@ -248,16 +248,16 @@ ${BJ_INSTRUCT_FORM}
 BJ2_PAGES.push(BJ_INSTRUCT_PAGE); BJ_PAGES.push(BJ_INSTRUCT_PAGE);
 
 // ---- /contact: every way to reach us, with opening hours (thanby 13 Dec 2026: Monday to Saturday, 8am to 6pm). ----
-const BJ_HOURS_CSS = `<style>.bj-hr{width:100%;max-width:460px;border-collapse:collapse;margin:8px 0 14px;font-size:17px}.bj-hr td{padding:11px 0;border-top:1px solid #E3DED3}.bj-hr tr:first-child td{border-top:0}.bj-hr td:last-child{text-align:right;font-weight:700;color:#12213F}</style>`;
+const BJ_HOURS_CSS = `<style>.bj-ct{grid-template-columns:repeat(2,minmax(0,1fr))}.bj-ct div{min-width:0}.bj-ct .wide{grid-column:1/-1}.bj-ct span,.bj-ct a{overflow-wrap:anywhere}@media (max-width:760px){.bj-ct{grid-template-columns:minmax(0,1fr)}}.bj-hr{width:100%;max-width:460px;border-collapse:collapse;margin:8px 0 14px;font-size:17px}.bj-hr td{padding:11px 0;border-top:1px solid #E3DED3}.bj-hr tr:first-child td{border-top:0}.bj-hr td:last-child{text-align:right;font-weight:700;color:#12213F}</style>`;
 const BJ_CONTACT_PAGE = { path: "/contact", title: "Contact Assured Estates: phone, WhatsApp, email and opening hours", h1: "Contact us", crumb: "Contact us",
   lede: "Call, message or email us. We are open Monday to Saturday, 8am to 6pm, and you can send a message at any hour.",
   desc: "Contact Assured Estates by phone on 0121 815 0208, by WhatsApp or by email. Open Monday to Saturday, 8am to 6pm. Estate agents covering Staffordshire and the West Midlands.",
   meta: ["<b>Open:</b> Monday to Saturday, 8am to 6pm"],
   body: BJ2_CSS + BJ_HOURS_CSS + `<h2 id="c1">Ways to reach us</h2>
-<div class="bj-rt">
+<div class="bj-rt bj-ct">
 <div><b>Phone</b><span>${BJ_TEL}<br>Answered during opening hours. Calls are recorded.</span></div>
 <div><b>WhatsApp</b><span>${BJ_WA} us on the same number. Handy for photos and quick questions.</span></div>
-<div><b>Email</b><span>${BJ_EM}</span></div>
+<div class="wide"><b>Email</b><span>${BJ_EM}<br>We reply within one working day.</span></div>
 </div>
 <h2 id="c2">Opening hours</h2>
 <table class="bj-hr"><tbody>
