@@ -1,0 +1,1 @@
+(function applyStoke(live){const A="const m = /<h1>Estate agents in ([^<]+)<\\/h1>/.exec(html);",B="const m = /<h1>Estate agents in ([^<]+?)(?: and [^<]+)?<\\/h1>/.exec(html); // Stoke's heading adds \"and Staffordshire\"";const n=live.split(A).length-1;const built=n===1?live.replace(A,()=>B):null;return {ok:n===1,report:"h1:"+n,built,builtLen:built?built.length:0};})

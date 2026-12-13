@@ -139,7 +139,7 @@ const BJ_LIVING = {
 };
 const BJ_LIVING_HEADS = ["Neighbourhoods", "Getting around", "Out and about"];
 function bjLiving(html) {
-  const m = /<h1>Estate agents in ([^<]+)<\/h1>/.exec(html);
+  const m = /<h1>Estate agents in ([^<]+?)(?: and [^<]+)?<\/h1>/.exec(html); // Stoke's heading adds "and Staffordshire"
   const d = m && BJ_LIVING[m[1]];
   if (!d || html.includes('id="living"')) return html;
   const at = /<h2 id="s\d+">Local prices<\/h2>/.exec(html), toc = /<a href="#s\d+">Local prices<\/a>/.exec(html);
