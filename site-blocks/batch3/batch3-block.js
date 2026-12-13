@@ -27,15 +27,18 @@ function bjPgPostcode(s) { const m = BJ_PG_RE.exec(String(s || "").toUpperCase()
 // The API wraps some values ({_value}, [{_value}], {prefLabel}); this unwraps whatever shape arrives.
 function bjPgVal(v) { for (let i = 0; i < 4 && v && typeof v === "object"; i++) v = Array.isArray(v) ? v[0] : (v._value !== undefined ? v._value : (v.prefLabel !== undefined ? v.prefLabel : (v.label !== undefined ? v.label : null))); return v == null ? "" : v; }
 function bjPgTitle(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()); }
-function bjPgDate(v) { const d = new Date(String(bjPgVal(v))); return isNaN(d) ? "" : d.toISOString().slice(0, 10); }
+// Dates arrive as "Thu, 16 May 2024" (or ISO). Read as plain calendar dates, with no time zone involved.
+const BJ_PG_MON = { jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06", jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12" };
+function bjPgDate(v) { const t = String(bjPgVal(v)); let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t); if (m) return m[1] + "-" + m[2] + "-" + m[3];
+  m = /(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})/.exec(t); const mo = m && BJ_PG_MON[m[2].toLowerCase()]; return mo ? m[3] + "-" + mo + "-" + ("0" + m[1]).slice(-2) : ""; }
 function bjPgSummarise(items, postcode, now) {
   const cut = new Date(now - 10 * 365.25 * 864e5).toISOString().slice(0, 10);
   const rows = [];
   for (const it of items || []) {
     const a = it.propertyAddress || {}, price = Number(bjPgVal(it.pricePaid)), date = bjPgDate(it.transactionDate);
     if (!(price > 0) || !date || date < cut) continue;
-    const no = [bjPgVal(a.saon), bjPgVal(a.paon)].filter(Boolean).join(", ");
-    rows.push({ price, date, address: bjPgTitle([no, bjPgVal(a.street)].filter(Boolean).join(" ")), type: String(bjPgVal(it.propertyType)).toLowerCase().replace(/-/g, " "), tenure: String(bjPgVal(it.estateType)).toLowerCase() });
+    const paon = String(bjPgVal(a.paon)), no = [bjPgVal(a.saon), paon].filter(Boolean).join(", ");
+    rows.push({ price, date, address: bjPgTitle([no, bjPgVal(a.street)].filter(Boolean).join(/^\d/.test(paon) || !paon ? " " : ", ")), type: String(bjPgVal(it.propertyType)).toLowerCase().replace(/-/g, " "), tenure: String(bjPgVal(it.estateType)).toLowerCase() });
   }
   rows.sort((x, y) => (x.date < y.date ? 1 : -1));
   const five = new Date(now - 5 * 365.25 * 864e5).toISOString().slice(0, 10);
