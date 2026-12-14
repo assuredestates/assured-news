@@ -6,7 +6,7 @@ const BJ2_CSS = `<style>.bj-ul{margin:4px 0 14px;padding:0 0 0 22px}.bj-ul li{fo
 const BJ2_SIDE_APP = '<div class="box"><h3>Talk it through first</h3><p>Send us the address or the title number and what you have in mind. We will tell you honestly which route we think suits it.</p><a class="btn block" href="/register">Ask for a free appraisal</a></div>';
 
 const BJ_DEV_PAGE = { path: "/developers-and-land", title: "Selling land and development sites in Staffordshire and the West Midlands", h1: "Developers and land", crumb: "Developers and land",
-  lede: "Selling a plot, a site with planning, a building to convert or the homes you have just finished? We are landlords and developers ourselves, so we know what a buyer and their lender will ask for.",
+  lede: "Selling a plot, a site with planning, a building to convert or the homes you have just finished? We are landlords and developers ourselves, with a combined 20 years in property, so we know what a buyer and their lender will ask for.",
   desc: "Sell land, development sites, conversion projects and finished new homes across Staffordshire and the West Midlands. Free appraisal, published fees and an honest view of open market or auction.",
   meta: ["<b>For:</b> landowners, developers and builders", "Updated " + BJ_DATE],
   body: BJ2_CSS + `<h2 id="d1">What we sell</h2>
@@ -56,7 +56,7 @@ const BJ_DEV_PAGE = { path: "/developers-and-land", title: "Selling land and dev
   cta: ["Have a site to sell?", "Send us the address and we will come back with an honest view.", "Ask for a free appraisal", "/register"] };
 
 const BJ_LL_PAGE = { path: "/landlords-and-investors", title: "For landlords and property investors: selling and buying rental property", h1: "Landlords and investors", crumb: "Landlords and investors",
-  lede: "We are landlords ourselves. We do not let or manage property. We help landlords sell, with tenants in place or empty, and we help investors buy.",
+  lede: "We are landlords ourselves, with a combined 20 years in property. We do not let or manage property. We help landlords sell, with tenants in place or empty, and we help investors buy.",
   desc: "Selling a rental property, an HMO or a portfolio, with tenants in place or vacant, in Staffordshire and the West Midlands. 1% + VAT, no sale no fee, and an honest view of open market or auction.",
   meta: ["<b>For:</b> landlords and investors", "Updated " + BJ_DATE],
   body: BJ2_CSS + `<h2 id="l1">Selling a rental property</h2>

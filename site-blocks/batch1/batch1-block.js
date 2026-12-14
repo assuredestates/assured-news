@@ -353,7 +353,7 @@ const BJ_FAQ = [
 ]],
 ["us", "About us and getting in touch", [
 ["Which areas do you cover?", `Staffordshire, the West Midlands and Warwickshire, including Stoke-on-Trent, Birmingham, Solihull, Coventry, Wolverhampton and Walsall. See <a href="/areas">the areas we cover</a>.`],
-["Who is behind Assured Estates?", `We were founded by three landlords with experience of buying, selling, building and financing property. We started the business after poor experiences of our own with estate agents and auctioneers. <a href="/about">Read our story</a>.`],
+["Who is behind Assured Estates?", `We were founded by three landlords with a combined 20 years' experience of buying, selling, building and financing property. We started the business after poor experiences of our own with estate agents and auctioneers. <a href="/about">Read our story</a>.`],
 ["Do you have an office I can visit?", `We do not run a high-street branch. We come to you at the property, and you can reach us by phone, WhatsApp or email.`],
 ["Is the chat box on the website a real person?", `No. It is an automated assistant that answers common questions. For a person, message us on ${BJ_WA} or call ${BJ_TEL}.`],
 ["Are phone calls recorded?", `Yes. Calls to and from our office number are recorded, and we tell you so at the start of the call. We keep recordings for 12 months. See our <a href="/privacy">privacy notice</a>.`],
@@ -675,7 +675,16 @@ const ID_FEE_RULES = [
   [/\b((?:Y|y)our buyer|(?:B|b)uyers) pays? (us )?nothing(?: to us)?/g, (m, who, us) => who + (/buyer$/.test(who) ? " pays " : " pay ") + (us || "") + "no fee, " + ID_FEE_NOTE],
   [/\b(N|n)o buyer fee(?! \(ID)/g, (m, n) => n + "o buyer fee (ID checks £50 + VAT per purchase)"],
 ];
+// Founders' experience (thanby, 14 Dec 2026: "combined experience of 20 years" in property), on pages served from elsewhere.
+const EXP_RULES = [
+  ["Assured Estates was founded by three landlords. ", "Assured Estates was founded by three landlords with a combined 20 years' experience in property. "],
+  ["<b>Founded by three landlords</b><span>With backgrounds in development and development finance</span>", "<b>20 years' combined experience</b><span>Three landlords with backgrounds in development and development finance</span>"],
+  ["We've bought, sold and built property ourselves, so", "We've bought, sold and built property ourselves for a combined 20 years, so"],
+  ["Buying? <span>You pay us nothing</span>", "Buying? <span>No fee to pay us</span>"],
+  ["We don't charge buyers on the open market.", "We don't charge buyers a fee on the open market, only £50 + VAT (£60) per purchase for ID checks."],
+];
 function idFee(html) {
+  for (const [a, b] of EXP_RULES) if (html.includes(a)) html = html.split(a).join(b);
   for (const [re, to] of ID_FEE_RULES) html = html.replace(re, to);
   return html;
 }
