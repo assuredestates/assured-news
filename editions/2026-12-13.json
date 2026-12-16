@@ -1,0 +1,134 @@
+{
+  "id": "2026-12-13",
+  "week_ending": "2026-12-13",
+  "publish_at": "2026-12-17T07:00:00+00:00",
+  "title": "Buyers hold back as an interest rate decision looms",
+  "summary": "House prices edged up in November for the first time since June, but surveyors report fewer buyers. Some lenders trimmed mortgage rates this week, and the Bank of England decides on interest rates on Thursday 17 December.",
+  "stories": [
+    {
+      "slug": "house-prices",
+      "category": "House prices",
+      "headline": "House prices edge up for the first time since June",
+      "paras": [
+        "Lloyds says the average UK house price rose 0.2% in November, after four monthly falls in a row. Prices are still 0.7% lower than a year ago, with the average home now worth £297,055.",
+        "In the West Midlands the average price is £261,774, exactly where it was a year earlier. The North West, Wales, Scotland and Northern Ireland are rising, while London and the South are falling. Lloyds expects little overall movement in prices in the first half of 2027."
+      ],
+      "for_you": "Prices in our region are holding steady rather than falling, which is reassuring if you're thinking of selling. With no rising market to lean on, the price you start at is what gets buyers through the door.",
+      "sources": [
+        {
+          "name": "ITV News (Lloyds house price index, November 2026)",
+          "url": "https://www.itv.com/news/2026-12-07/property-values-increase-month-on-month-for-first-time-since-june-index",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "slug": "surveyors",
+      "category": "Market",
+      "headline": "Surveyors report fewer buyers, but more homes coming up for sale",
+      "paras": [
+        "The latest survey of estate agents and surveyors by RICS, out on 10 December, shows buyer enquiries fell further in November. Sales agreed also dropped, and more members reported falling prices than at any time since late 2023. Every region of England saw fewer new buyers.",
+        "Two figures point the other way. More members reported new homes coming on to the market in November, after a fall in October, and members are less gloomy about sales over the next twelve months than they were a month ago."
+      ],
+      "for_you": "More homes for sale and fewer buyers means buyers can take their time. A realistic asking price, good photographs and quick answers to buyers' questions make the difference.",
+      "sources": [
+        {
+          "name": "Mortgage Professional Adviser (RICS UK Residential Market Survey, November 2026)",
+          "url": "https://www.mpamag.com/uk/mortgage-types/residential/buyer-demand-slumps-further-as-rate-rise-bites-rics/600613",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "interest-rates",
+      "category": "Interest rates",
+      "headline": "Bank of England decides on Thursday: hold or another rise?",
+      "paras": [
+        "The Bank of England announces its next interest rate decision on Thursday 17 December. Bank Rate is 4% after November's rise.",
+        "Economists are split. In a Reuters poll taken from 8 to 10 December, 30 of 56 expected rates to stay at 4%, while 26 expected a rise to 4.25%. Financial markets were pricing in a rise as the more likely outcome. Inflation was 3.6% in October, and November's figure comes out the day before the decision."
+      ],
+      "for_you": "If you're on a tracker or variable rate, any rise would feed through quickly. Fixed rates are priced on what markets expect, and markets already expect a rise, so a small move on Thursday may change buyers' budgets less than the headlines suggest.",
+      "sources": [
+        {
+          "name": "Global Banking & Finance Review (Reuters poll)",
+          "url": "https://www.globalbankingandfinance.com/boe-hold-rates-4-00-december-17-narrow-majority-economists/",
+          "date": "2026-12-10"
+        },
+        {
+          "name": "FXStreet (Danske Bank preview)",
+          "url": "https://www.fxstreet.com/analysis/bank-of-england-a-pause-before-further-tightening-202612111430",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slug": "mortgage-rates",
+      "category": "Mortgages",
+      "headline": "Some lenders trim mortgage rates ahead of the decision",
+      "paras": [
+        "HSBC cut a range of mortgage rates by up to 0.12% this week. Its five-year fix for first-time buyers with a 40% deposit is now 4.89% with a £999 fee, and the fee-free version is 4.99%. NatWest also lowered some rates for existing customers borrowing more.",
+        "Several buy-to-let lenders cut five-year fixes by around 0.10% to 0.15%, while Santander raised some of its buy-to-let tracker rates."
+      ],
+      "for_you": "Small cuts like these help buyers' budgets stretch a little further. Buyers who already have a mortgage agreed in principle are the ones best placed to move quickly.",
+      "sources": [
+        {
+          "name": "Mortgage Solutions lender round-up",
+          "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/11/hsbc-and-natwest-lower-mortgage-rates-round-up/",
+          "date": "2026-12-11"
+        },
+        {
+          "name": "Mortgage Professional Adviser (rate changes, week ending 11 December 2026)",
+          "url": "https://www.mpamag.com/uk/news/general/uk-mortgage-rates-and-product-changes-week-ending-11-december-2026/600871",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slug": "landlords",
+      "category": "Landlords",
+      "headline": "Buy-to-let lending: some doors open, one tightens",
+      "paras": [
+        "Coventry Building Society now asks for more rental income from higher-rate taxpayers before it lends on a buy-to-let: rent must cover 160% of the interest, up from 145%. That means a smaller loan on the same rent.",
+        "Other lenders are going the other way. One specialist lender doubled the size of portfolio it will lend on to £10 million, and another now lends up to 85% of a property's value, although at higher rates."
+      ],
+      "for_you": "Landlords buying with a mortgage may be able to borrow less than they expect, which affects what they can offer. If you're a landlord thinking about selling, tenanted homes often sell well at auction, where cash buyers are common.",
+      "sources": [
+        {
+          "name": "NRLA buy-to-let market update, December 2026",
+          "url": "https://www.nrla.org.uk/news/buy-to-let-market-update-december-2026",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slug": "auctions",
+      "category": "Auctions",
+      "headline": "Online auctions close the year strongly",
+      "paras": [
+        "An auction house in East Anglia raised more than £11.7m at its last sale of the year on 9 December, with 76 lots sold on the day and 16 more sold before it. That took its total for 2026 past £100m across eight livestreamed auctions.",
+        "It said bidding has moved from packed rooms to livestream and online, but the certainty and speed of an auction sale have not changed."
+      ],
+      "for_you": "Online bidding means buyers can bid from anywhere, which widens the field for every lot. Our own online auctions are launching soon, and you can book a free auction appraisal now.",
+      "sources": [
+        {
+          "name": "Yahoo News UK (Eastern Daily Press)",
+          "url": "https://uk.news.yahoo.com/auction-house-passes-100m-sales-121400365.html",
+          "date": "2026-12-11"
+        }
+      ]
+    }
+  ],
+  "coming_up": [
+    {
+      "date": "2026-12-16",
+      "text": "Inflation figures for November"
+    },
+    {
+      "date": "2026-12-17",
+      "text": "Bank of England interest rate decision"
+    },
+    {
+      "text": "Your First Home scheme: pre-registration expected to open by the end of December"
+    }
+  ]
+}
