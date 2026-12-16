@@ -1,0 +1,290 @@
+{
+  "slug": "house-valuation-wolverhampton",
+  "title": "Wolverhampton house prices: what is my home worth?",
+  "seo_title": "House valuation in Wolverhampton: what's my home worth?",
+  "description": "What is your Wolverhampton home worth? The latest prices by property type, five ways to value a house, and the local rules that change what buyers pay.",
+  "area": "Wolverhampton",
+  "category": "Selling",
+  "keyword": "house valuation Wolverhampton",
+  "image": {
+    "url": "https://assured-media.pages.dev/wolverhampton.jpg",
+    "alt": "Tree-lined street of red-brick Victorian homes in Wolverhampton"
+  },
+  "summary": "The average Wolverhampton home was worth £216,494 in September 2026, up 2.3% in a year. But one figure for the whole city can be well out for your street. Here are the latest prices by property type, five ways to value your home and how far to trust each, and the local rules that change what a buyer will pay.",
+  "key_facts": [
+    {
+      "value": "£216,494",
+      "label": "Average home price in Wolverhampton",
+      "note": "September 2026, UK House Price Index"
+    },
+    {
+      "value": "Up 2.3%",
+      "label": "Change on a year earlier",
+      "note": "From £211,698 in September 2025"
+    },
+    {
+      "value": "£199,000",
+      "label": "Average price paid by first-time buyers",
+      "note": "Wolverhampton, September 2026"
+    },
+    {
+      "value": "£293,000",
+      "label": "Average home price in England",
+      "note": "September 2026, up 0.8% in a year"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "The official figures give you a starting point. The average home in Wolverhampton sold for £216,494 in September 2026, according to the UK House Price Index, up 2.3% on a year earlier. That's below the England average of about £293,000, but prices in the city rose faster than England's 0.8% over the same year."
+        },
+        {
+          "p": "An average for the whole city, from Tettenhall to Bilston, can't tell you what your own home is worth. The most reliable guide is what similar homes near you have actually sold for recently, adjusted for size, condition and anything a buyer's solicitor will ask about. That's how we value homes, and it's something you can start on yourself in ten minutes."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "Wolverhampton prices by property type",
+      "blocks": [
+        {
+          "p": "These are the latest official averages for Wolverhampton, from HM Land Registry and the Office for National Statistics. They cover September 2026 and are provisional, so they can change a little as more sales are registered. The figures by property type are rounded to the nearest £1,000."
+        },
+        {
+          "table": {
+            "head": [
+              "Property type",
+              "Average price, September 2026"
+            ],
+            "rows": [
+              [
+                "All homes",
+                "£216,494"
+              ],
+              [
+                "Detached",
+                "£345,000"
+              ],
+              [
+                "Semi-detached",
+                "£231,000"
+              ],
+              [
+                "Terraced",
+                "£186,000"
+              ],
+              [
+                "Flat or maisonette",
+                "£113,000"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Semi-detached prices rose 2.9% in the year to September 2026, while flats and maisonettes fell 1.1%. So a semi has done better than the headline figure suggests, and a flat a little worse. For comparison, the West Midlands average was £250,000."
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "Who is buying in Wolverhampton",
+      "blocks": [
+        {
+          "p": "First-time buyers paid £199,000 on average in September 2026, up 2.4% on a year earlier. People moving from one home to another paid £250,000, up from £245,000. Buyers with a mortgage paid £222,000 on average and cash buyers £199,000."
+        },
+        {
+          "p": "So if your home is priced around £200,000, it sits right in the range first-time buyers are paying. Anyone buying with a mortgage needs their lender's valuation to agree the price before the loan is confirmed, which is one more reason to price from real sold prices rather than hope."
+        }
+      ]
+    },
+    {
+      "id": "ways-to-value",
+      "heading": "Five ways to value your home",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Method",
+              "What it is",
+              "Cost",
+              "How far to rely on it"
+            ],
+            "rows": [
+              [
+                "Online estimate",
+                "An automatic figure from a property website, worked out from past sales and price trends",
+                "Free",
+                "A rough starting point. It can't see your extension, your kitchen or the state of the roof"
+              ],
+              [
+                "Sold prices near you",
+                "What homes on your street actually sold for, from HM Land Registry's records on GOV.UK",
+                "Free",
+                "Good evidence, once you allow for how prices have moved since and for differences between the homes"
+              ],
+              [
+                "Estate agent valuation",
+                "An agent looks at your home and recommends an asking price from recent local sales and current demand",
+                "Usually free",
+                "Good if the agent shows you the sold prices behind the figure"
+              ],
+              [
+                "RICS Level 2 survey with valuation",
+                "A chartered surveyor's survey that includes a market valuation and an insurance rebuild figure",
+                "Paid; ask surveyors for quotes",
+                "Independent, but usually arranged by buyers rather than sellers"
+              ],
+              [
+                "Mortgage valuation",
+                "A limited check by the buyer's lender that the home is worth the loan",
+                "Arranged through the buyer's lender",
+                "It's for the lender, not for you, but a low figure can reopen price talks"
+              ]
+            ]
+          }
+        },
+        {
+          "note": "A high valuation isn't a good valuation if no buyer, or no buyer's lender, will pay it. Homes priced too high tend to get fewer viewings and end up being reduced later. Ask any agent which sold prices their figure is based on.",
+          "title": "Ask for the evidence"
+        }
+      ]
+    },
+    {
+      "id": "local-factors",
+      "heading": "What changes the value of a Wolverhampton home",
+      "blocks": [
+        {
+          "p": "Beyond size and condition, a few things specific to Wolverhampton can change what a buyer will pay, or how quickly they can buy."
+        },
+        {
+          "list": [
+            "**Where in the city.** The citywide average mixes very different areas, from the sought-after west side (Tettenhall, Penn, Finchfield and Compton) to Wednesfield and Bilston with their own town centres. Compare your home with sales on your own street or nearby, not the city as a whole.",
+            "**Conservation areas.** The council says there are 31 conservation areas in the city. Homes in them have fewer permitted development rights, and fewer still where an Article 4 Direction applies, so changes such as extensions, demolition or tree works can need consent. Buyers who plan changes will want to know.",
+            "**Shared houses (HMOs).** An Article 4 Direction covering the whole city has been in force since 14 September 2017. It means planning permission is needed to turn a family house into a small house in multiple occupation for three to six people. An investor can't assume a conversion will be allowed, and that affects what they will offer. If your home is already a lawful HMO, the paperwork that proves it matters.",
+            "**Coal mining.** Wolverhampton has a coal mining past, and GOV.UK says a solicitor will usually do a coal mining search when someone buys in an affected area. It's routine here, not a warning sign. You can check for free whether your home is in a former coal mining area with the Mining Remediation Authority, and reports start at £27 + VAT, so you can have the answer ready before a buyer asks.",
+            "**Certificates.** Many of the city's Victorian and Edwardian houses have had new windows, rewiring, a new boiler or an extension. Buyers' solicitors ask for the sign-off for each, such as a FENSA certificate, a Gas Safe certificate or a building regulations completion certificate. Gaps don't always lower the price, but they can slow the sale while answers are found.",
+            "**Energy rating.** GOV.UK says you must order an Energy Performance Certificate before you market your home. Buyers see the rating and the estimated running costs, and a poor rating can come up in price talks.",
+            "**Leasehold flats.** The length of the lease and the service charge both matter to buyers and their lenders. Check your lease length before you set a price."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-sold-prices",
+      "heading": "How to check sold prices yourself",
+      "blocks": [
+        {
+          "steps": [
+            "Go to GOV.UK's Search house prices service, which shows what homes in England and Wales sold for, from HM Land Registry's records. Search by your street or postcode.",
+            "Pick three to six homes like yours: the same type, a similar size, and sold in the last year or so.",
+            "Allow for how prices have moved since. Wolverhampton prices rose 2.3% in the year to September 2026, so a similar home that sold for £200,000 a year earlier would be worth about £204,600 on that trend.",
+            "Allow for the differences: an extension, a driveway, a bigger garden, a new kitchen, or work that still needs doing.",
+            "Look at homes for sale near you now. Asking prices show what you're competing with, but sold prices show what buyers actually paid."
+          ]
+        },
+        {
+          "p": "The records show the price and the date of each sale, not the condition of the home or what was done to it before it sold. That's where a local agent who has been inside similar homes earns their keep."
+        }
+      ]
+    },
+    {
+      "id": "with-us",
+      "heading": "Getting a valuation from us",
+      "blocks": [
+        {
+          "p": "We value homes across Wolverhampton and Bilston and give you a written valuation within one working day. It shows the sold prices we used, a recommended asking price and a realistic timetable. There's no charge and no obligation. [Request your free valuation](/sell), or message us on WhatsApp on 0121 815 0208."
+        },
+        {
+          "p": "If you sell with us, our fee is 1% + VAT, paid only when the sale completes, with nothing upfront and no tie-in. On a £216,000 sale, close to the city average, that's £2,160 + VAT, £2,592 in total. If your home needs a lot of work, we'll also tell you honestly whether our online auctions, launching soon, could suit it better. See our [Wolverhampton estate agents page](/estate-agents-wolverhampton) or [our fees](/fees)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much is my house worth in Wolverhampton?",
+      "a": "The average Wolverhampton home sold for £216,494 in September 2026, with detached houses averaging £345,000, semi-detached £231,000, terraced £186,000 and flats £113,000. Your own home's value depends on its street, size and condition, so the best guide is what similar homes nearby have sold for recently."
+    },
+    {
+      "q": "Are house prices going up in Wolverhampton?",
+      "a": "Yes, gently. Prices rose 2.3% in the year to September 2026, from £211,698 to £216,494, which is faster than the 0.8% rise across England. Semi-detached homes rose 2.9%, while flats fell 1.1%."
+    },
+    {
+      "q": "Is an online house valuation accurate?",
+      "a": "It's a useful starting point, but an automatic estimate can't see inside your home, so it misses extensions, a new kitchen or work that needs doing. Check it against sold prices on your street and an agent's valuation before you set a price."
+    },
+    {
+      "q": "Is a mortgage valuation the same as a survey?",
+      "a": "No. RICS says a mortgage valuation is for the benefit of the lender, not the buyer or owner, and is only a limited check. A buyer who wants to know about the home's condition needs a survey, such as an RICS Level 2 or Level 3. Our guide to [choosing the right survey](/guides/choosing-the-right-survey) explains the levels."
+    },
+    {
+      "q": "Can a buyer turn my Wolverhampton house into an HMO?",
+      "a": "Only with planning permission. Since 14 September 2017, an Article 4 Direction covering the whole city has meant that turning a family house into a small house in multiple occupation for three to six people needs planning permission. An investor can't count on getting it, which affects what they will offer."
+    }
+  ],
+  "related": [
+    {
+      "title": "Estate agents in Wolverhampton",
+      "href": "/estate-agents-wolverhampton"
+    },
+    {
+      "title": "Which house survey do I need?",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Do I have to disclose problems when selling?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Preparing your home for viewings",
+      "href": "/guides/preparing-your-home-for-viewings"
+    },
+    {
+      "title": "How to handle offers on your house",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "Property calculators",
+      "href": "/calculators"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: UK House Price Index England, September 2026",
+      "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-september-2026/uk-house-price-index-england-september-2026"
+    },
+    {
+      "name": "ONS: Housing prices in Wolverhampton",
+      "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000031/",
+      "date": "2026-11-18"
+    },
+    {
+      "name": "City of Wolverhampton Council: Small houses in multiple occupation Article 4 Direction",
+      "url": "https://wolverhampton.gov.uk/planning/planning-policies/small-houses-multiple-occupation-article-4-direction"
+    },
+    {
+      "name": "City of Wolverhampton Council: Conservation",
+      "url": "https://wolverhampton.gov.uk/planning/conservation"
+    },
+    {
+      "name": "GOV.UK: Search house prices",
+      "url": "https://www.gov.uk/search-house-prices"
+    },
+    {
+      "name": "RICS: House surveys UK, the costs, types and benefits of an RICS home survey",
+      "url": "https://www.rics.org/consumer-guides/house-surveys-uk-the-costs-types-and-benefits-of-an-rics-home-survey"
+    },
+    {
+      "name": "GOV.UK: Find out if a property is affected by coal mining",
+      "url": "https://www.gov.uk/check-if-property-is-affected-by-coal-mining"
+    },
+    {
+      "name": "GOV.UK: Energy Performance Certificates when buying or selling",
+      "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"
+    }
+  ],
+  "publish_now": true
+}

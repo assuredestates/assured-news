@@ -4,7 +4,7 @@ Used when Search Console can't be checked, in this order. Search figures: Google
 (times shown / average position). Change a line to `done` with the slug once its guide is written.
 
 - done | sell house fast stoke-on-trent (3 / 17) | sell-house-fast-stoke-on-trent
-- todo | house valuation wolverhampton (6 / 73) | "Wolverhampton house prices: what is my home worth?" by area and property type
+- done | house valuation wolverhampton (6 / 73) | house-valuation-wolverhampton
 - todo | selling an inherited house in Birmingham | probate timings (GOV.UK probate statistics), empty-home council tax, HMO rules
 - todo | Birmingham house prices by area | UK HPI for Birmingham, link the Birmingham area page
 - todo | Coventry house prices and selling in Coventry | whole-city additional HMO licensing to May 2030
