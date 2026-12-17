@@ -72,7 +72,8 @@ def main():
         a = [r for d in ds for r in data.get(d, []) if r[9] == "A" and r[3] in "DSTF" and r[0] > cur]
         return {"med": med([r[1] for r in a]), "n12": len(a), "types": {t: [med([r[1] for r in a if r[3] == t]), sum(1 for r in a if r[3] == t)] for t in "DSTF"}}, a
     towns = {}
-    for slug, core in CORE.items():
+    for slug in sorted(set(CORE) | set(LISTED)):
+        core = CORE.get(slug) or LISTED[slug]
         o, a = stats(core)
         o["dists"] = []
         for d in LISTED.get(slug, core):
