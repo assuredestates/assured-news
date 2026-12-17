@@ -120,8 +120,8 @@ function h4Desk() {
     }
     s += "</div></div></details>";
   }
+  // no phone icon in the bar (asked 17 Dec: header looked crowded); the number stays on /contact, in the footer and in the phone menu
   return s + "<a class=ae-cu href=/contact>Contact us</a>" +
-    "<a class=ae-ph href=tel:+441218150208 aria-label=\"Call us on 0121 815 0208\" title=\"Call us on 0121 815 0208\">0121 815 0208</a>" +
     H4_NAV_OLD_END + H4_CSS;
 }
 function h4Phone() {
