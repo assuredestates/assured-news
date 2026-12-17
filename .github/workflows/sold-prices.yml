@@ -1,0 +1,23 @@
+name: Refresh sold prices
+on:
+  schedule:
+    - cron: "0 5 3 * *"   # 3rd of each month, after HM Land Registry's monthly update
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/sold-prices/build.py
+      - run: |
+          git config user.name "sold-prices bot"
+          git config user.email "sold-prices@users.noreply.github.com"
+          git add site-data/sold
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Sold prices: monthly refresh from HM Land Registry"
+          git push
