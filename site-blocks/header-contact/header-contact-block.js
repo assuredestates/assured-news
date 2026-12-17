@@ -83,8 +83,8 @@ const H4_CSS = "<style id=ae-h4-css>" +
   H4_P + ">a.ae-ph{margin-left:6px!important}" +
   H4_P + " .ae-mg-in{gap:26px!important;padding:26px 28px!important}" +
   "}" +
-  // narrow laptops: WhatsApp becomes a round green button with the logo (the words stay for screen readers)
-  "@media (min-width:1200px) and (max-width:1299px){" +
+  // computers: WhatsApp is a round green button with the logo, so Free valuation leads (asked 17 Dec; the words stay for screen readers)
+  "@media (min-width:1200px){" +
   H4_P + ">a.ae-hw{width:46px!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:50%!important;font-size:0!important}" +
   "}" +
   // phone menu: small headings inside the open groups
