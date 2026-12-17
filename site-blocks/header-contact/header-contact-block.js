@@ -90,6 +90,8 @@ const H4_CSS = "<style id=ae-h4-css>" +
   // phone menu: small headings inside the open groups
   H4_B + " .ae-mm-g>div>b.ae-mm-h{display:block!important;margin:10px 0 2px!important;padding:0 12px!important;color:#94712F!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important}" +
   H4_B + " .ae-mm-g>div>b.ae-mm-h:first-child{margin-top:2px!important}" +
+  // guide pages: space between the "min read" line and a box straight under it (asked 17 Dec)
+  "article>.meta+.prose>.example:first-child{margin-top:28px!important}" +
   "</style>" +
   // Open the big menus on hover where there is a mouse; a click on an open one keeps it open.
   "<script>(function(){if(window.__aeH4)return;window.__aeH4=1;var mq=window.matchMedia(\"(hover:hover) and (pointer:fine) and (min-width:1200px)\"),t;" +
