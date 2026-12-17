@@ -246,11 +246,11 @@ function engSwap(h, a, b) { const i = h.indexOf(a); return i < 0 ? h : h.slice(0
 function engPage(html, path, towns) {
   let h = html;
   if (path === "/price-guide" || path === ENG_QUIZ_PAGE.path) {
-    const s = h.indexOf('<style>\n.bj-pg{'), e = s < 0 ? -1 : h.indexOf("</script>", s);
-    if (s < 0 || e < 0) return html;
     if (path === "/price-guide") {
+      const s = h.indexOf('<style>\n.bj-pg{'), e = s < 0 ? -1 : h.indexOf("</script>", s);
+      if (s < 0 || e < 0) return html;
       h = h.slice(0, s) + ENG_CSS + engBox("pg").replace('data-eg="pg"', 'data-eg="pg" data-scroll="1"') + ENG_JS + h.slice(e + 9);
-      h = h.split("enter a postcode to see recent sold prices from HM Land Registry, with the lowest, middle and highest. No sign-up needed.").join(ENG_PG_DESC)
+      h = h.split("Free price guide: enter a postcode to see recent sold prices from HM Land Registry, with the lowest, middle and highest. No sign-up needed.").join("Free price guide. " + ENG_PG_DESC)
         .split("Free instant price guide. Enter a postcode to see recent sold prices from HM Land Registry, with the lowest, middle and highest price. No sign-up. Then book a free valuation of your own home.").join("Free price guide. " + ENG_PG_DESC);
       h = h.replace(/<p style="font-size:14px;color:#5B5E66">Contains HM Land Registry data[^<]*<\/p>/, "")
         .replace("Type in a postcode and see what homes there have actually sold for", "Type in a postcode, or just the first half, and see what homes on your street and nearby have actually sold for");
