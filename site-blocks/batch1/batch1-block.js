@@ -329,6 +329,7 @@ const BJ_FAQ = [
 ["selling", "Selling with us", [
 ["Who will I deal with?", `One named person, from the valuation to the day you complete.`],
 ["How often will I hear from you?", `Every Friday, whether or not there is news. We also pass on every offer as soon as we receive it.`],
+["Can I check how my sale is going?", `Yes. You get your own private progress page, with no login needed. We send you the link, and it is in your Friday update too. It shows your viewings, enquiries and how many offers have come in, then every step of the sale with its date, and how to reach us. It is private to you, so it never shows buyers' names or what anyone offered.`],
 ["Who shows buyers round?", `We do. Viewings are accompanied, so you do not need to be there unless you would like to be.`],
 ["What paperwork do I need to sell?", `Proof of your identity, a valid Energy Performance Certificate, and any certificates for work done on the home, such as windows, electrics, a boiler or an extension. Our guide to <a href="/guides/paperwork-before-marketing">paperwork before marketing</a> has the full list.`],
 ["Why do you need to check my identity?", `The Money Laundering Regulations require every estate agent to check the identity of sellers and buyers. We use an online identity checking service to do it.`],
