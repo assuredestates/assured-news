@@ -7,8 +7,8 @@
   "category": "Selling",
   "keyword": "house valuation Wolverhampton",
   "image": {
-    "url": "https://assured-media.pages.dev/wolverhampton.jpg",
-    "alt": "Tree-lined street of red-brick Victorian homes in Wolverhampton"
+    "url": "https://images.unsplash.com/photo-1706608936557-58e29826a511?w=1600&q=75&auto=format&fit=crop",
+    "alt": "A West Midlands Metro tram at Wolverhampton railway station"
   },
   "summary": "The average Wolverhampton home was worth £216,494 in September 2026, up 2.3% in a year. But one figure for the whole city can be well out for your street. Here are the latest prices by property type, five ways to value your home and how far to trust each, and the local rules that change what a buyer will pay.",
   "key_facts": [
@@ -284,6 +284,10 @@
     {
       "name": "GOV.UK: Energy Performance Certificates when buying or selling",
       "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"
+    },
+    {
+      "name": "Photo: Peter Plisner on Unsplash (Unsplash License)",
+      "url": "https://unsplash.com/photos/6ZHVNzyezJs?utm_source=assured_estates&utm_medium=referral"
     }
   ],
   "publish_now": true

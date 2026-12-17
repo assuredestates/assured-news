@@ -20,8 +20,13 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
   (council pages: Article 4, licensing, conservation areas), what buyers' solicitors check there, real timings.
 - Open every source page and copy figures exactly, with the month they cover. No figures from memory.
 - Internal links: the area page (/estate-agents-<town>), 2 to 4 relevant /guides/ pages, /fees or /sell, /calculators.
-- Image: reuse the area photo if one fits (https://assured-media.pages.dev/<name>.jpg for birmingham, coventry,
-  solihull, staffordshire, stoke, walsall, warwickshire, wolverhampton). Otherwise leave image out.
+- Image: a REAL photo of that exact town from Unsplash (thanby, 17 Dec 2026: no made-up pictures, no photos of other
+  places). Use the town's photo from TP_PHOTOS in site-blocks/town-photos/town-photos-block.js:
+  "url": "https://images.unsplash.com/photo-<id>?w=1600&q=75&auto=format&fit=crop", "alt": the alt there, and add the
+  credit as the last source: {"name": "Photo: <name> on Unsplash (Unsplash License)",
+  "url": "https://unsplash.com/photos/<page>?utm_source=assured_estates&utm_medium=referral"}.
+  A new photo must show the place on its Unsplash page's location line, be free (images.unsplash.com, not Unsplash+
+  or plus.unsplash.com), and be looked at. If the town has none, leave image out. Never use assured-media pictures.
 
 ## 3. House rules (thanby's)
 - Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.

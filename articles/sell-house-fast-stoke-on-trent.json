@@ -7,8 +7,8 @@
   "category": "Selling",
   "keyword": "sell house fast Stoke-on-Trent",
   "image": {
-    "url": "https://assured-media.pages.dev/stoke.jpg",
-    "alt": "Red-brick terraced houses on a Stoke-on-Trent street, with a bottle kiln behind"
+    "url": "https://images.unsplash.com/photo-1584132214649-86e5d5f185c9?w=1600&q=75&auto=format&fit=crop",
+    "alt": "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent"
   },
   "summary": "The quickest way to sell in Stoke-on-Trent is rarely a cash buyer. It's a realistic asking price, a buyer who isn't in a chain, and your paperwork ready before the first viewing. Here are the routes, how long each really takes and what each costs, with the latest local figures.",
   "key_facts": [
@@ -261,6 +261,10 @@
     {
       "name": "GOV.UK: Check your Council Tax band",
       "url": "https://www.gov.uk/council-tax-bands"
+    },
+    {
+      "name": "Photo: Leonardo Zorzi on Unsplash (Unsplash License)",
+      "url": "https://unsplash.com/photos/DEVS5yKC3fw?utm_source=assured_estates&utm_medium=referral"
     }
   ],
   "publish_now": true
