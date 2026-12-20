@@ -1,0 +1,323 @@
+{
+ "slug": "walsall-house-prices-december-2026",
+ "title": "Walsall house prices: December 2026 update",
+ "seo_title": "Walsall house prices: December 2026 update",
+ "description": "Walsall house prices, December 2026: typical sold price £210,000, down 2.3% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Walsall",
+ "category": "Market update",
+ "keyword": "Walsall house prices December 2026",
+ "summary": "The typical home in Walsall sold for £210,000 in the 12 months to the end of October 2026, down 2.3% on the year before, across 1,037 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£210,000",
+   "label": "Typical sold price in Walsall",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Down 2.3%",
+   "label": "Change on the year before",
+   "note": "From £215,000"
+  },
+  {
+   "value": "1,037",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "WS5",
+   "label": "Postcode with the biggest rise",
+   "note": "Walsall south, up 7.5%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Walsall sold for a typical price of **£210,000** in the 12 months to the end of October 2026. A year earlier the figure was £215,000, so prices are down 2.3%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in WS1, WS2, WS3, WS4, WS5. Our [full Walsall house price report](/house-prices/walsall) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Walsall. **WS5 (Walsall south)** moved most, up 7.5% to a typical £322,500. At the other end, **WS3 (Bloxwich and Pelsall)** is down 5.6% at £207,750."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "WS5 Walsall south",
+        "£322,500",
+        "+7.5%",
+        "156"
+       ],
+       [
+        "WS1 Walsall town",
+        "£175,000",
+        "+2.9%",
+        "127"
+       ],
+       [
+        "WS4 Rushall",
+        "£226,062",
+        "-1.1%",
+        "174"
+       ],
+       [
+        "WS2 Walsall west",
+        "£171,000",
+        "-2.3%",
+        "184"
+       ],
+       [
+        "WS3 Bloxwich and Pelsall",
+        "£207,750",
+        "-5.6%",
+        "396"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each postcode has its own report with street-by-street prices: [WS1](/house-prices/ws1), [WS2](/house-prices/ws2), [WS3](/house-prices/ws3), [WS4](/house-prices/ws4), [WS5](/house-prices/ws5)."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, detached homes did best, up 10.3% to a typical £375,000. Flats did least well, down 1.2% at £105,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£375,000",
+        "+10.3%",
+        "210"
+       ],
+       [
+        "Semi-detached",
+        "£222,000",
+        "+0.9%",
+        "407"
+       ],
+       [
+        "Terraced",
+        "£180,000",
+        "+2.9%",
+        "337"
+       ],
+       [
+        "Flats",
+        "£105,000",
+        "-1.2%",
+        "83"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Flats had only 83 sales in the year, so that figure can swing more than the others.",
+     "title": "Read small numbers with care"
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£210,000",
+        "330"
+       ],
+       [
+        "October to December 2025",
+        "£217,500",
+        "398"
+       ],
+       [
+        "January to March 2026",
+        "£207,500",
+        "295"
+       ],
+       [
+        "April to June 2026",
+        "£205,000",
+        "228"
+       ],
+       [
+        "July to September 2026",
+        "£205,000",
+        "226"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Broadway, WS1",
+        "Detached house",
+        "£248,000"
+       ],
+       [
+        "October 2026",
+        "Lichfield Road, WS4",
+        "Semi-detached house",
+        "£225,000"
+       ],
+       [
+        "October 2026",
+        "Kirkstall Close, WS3",
+        "Terraced house",
+        "£160,000"
+       ],
+       [
+        "October 2026",
+        "Faversham Close, WS2",
+        "Terraced house",
+        "£230,000"
+       ],
+       [
+        "October 2026",
+        "Glastonbury Crescent, WS3",
+        "Terraced house",
+        "£200,000"
+       ],
+       [
+        "October 2026",
+        "St Anthonys Drive, WS3",
+        "Semi-detached house",
+        "£275,000"
+       ],
+       [
+        "October 2026",
+        "Stoney Lane, WS3",
+        "Detached house",
+        "£390,000"
+       ],
+       [
+        "October 2026",
+        "Belper Road, WS3",
+        "Terraced house",
+        "£175,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/walsall) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Walsall by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Walsall in December 2026?",
+   "a": "The typical (median) sold price was £210,000 in the 12 months to the end of October 2026, based on 1,037 sales recorded by HM Land Registry. That is down 2.3% on the year before."
+  },
+  {
+   "q": "Are house prices in Walsall going up or down?",
+   "a": "Over the last year they are down 2.3%. It varies by postcode: WS5 is up 7.5%; WS1 is up 2.9%; WS4 is down 1.1%; WS2 is down 2.3%; WS3 is down 5.6%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Walsall house price report",
+   "href": "/house-prices/walsall"
+  },
+  {
+   "title": "House valuation in Walsall",
+   "href": "/house-valuation-walsall"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1653478344992-f6766a5c985f?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Victorian red-brick buildings in Walsall"
+ },
+ "publish_now": true
+}

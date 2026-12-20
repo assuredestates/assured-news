@@ -1,0 +1,311 @@
+{
+ "slug": "stafford-house-prices-december-2026",
+ "title": "Stafford house prices: December 2026 update",
+ "seo_title": "Stafford house prices: December 2026 update",
+ "description": "Stafford house prices, December 2026: typical sold price £250,000, down 2.0% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Stafford",
+ "category": "Market update",
+ "keyword": "Stafford house prices December 2026",
+ "summary": "The typical home in Stafford sold for £250,000 in the 12 months to the end of October 2026, down 2.0% on the year before, across 1,050 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£250,000",
+   "label": "Typical sold price in Stafford",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Down 2.0%",
+   "label": "Change on the year before",
+   "note": "From £255,000"
+  },
+  {
+   "value": "1,050",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "ST18",
+   "label": "Postcode with the biggest rise",
+   "note": "Villages around Stafford, up 8.5%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Stafford sold for a typical price of **£250,000** in the 12 months to the end of October 2026. A year earlier the figure was £255,000, so prices are down 2.0%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in ST16, ST17, ST18. Our [full Stafford house price report](/house-prices/stafford) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Stafford. **ST18 (Villages around Stafford)** moved most, up 8.5% to a typical £358,000. At the other end, **ST16 (Stafford north)** is down 3.4% at £225,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "ST18 Villages around Stafford",
+        "£358,000",
+        "+8.5%",
+        "187"
+       ],
+       [
+        "ST17 Stafford south",
+        "£255,725",
+        "+2.3%",
+        "418"
+       ],
+       [
+        "ST16 Stafford north",
+        "£225,000",
+        "-3.4%",
+        "445"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each postcode has its own report with street-by-street prices: [ST16](/house-prices/st16), [ST17](/house-prices/st17), [ST18](/house-prices/st18)."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, detached homes did best, up 4.8% to a typical £375,000. Terraced homes did least well, down 0.3% at £189,500."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£375,000",
+        "+4.8%",
+        "378"
+       ],
+       [
+        "Semi-detached",
+        "£240,000",
+        "+1.2%",
+        "353"
+       ],
+       [
+        "Terraced",
+        "£189,500",
+        "-0.3%",
+        "238"
+       ],
+       [
+        "Flats",
+        "£125,000",
+        "+4.2%",
+        "81"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Flats had only 81 sales in the year, so that figure can swing more than the others.",
+     "title": "Read small numbers with care"
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£255,036",
+        "410"
+       ],
+       [
+        "October to December 2025",
+        "£260,000",
+        "387"
+       ],
+       [
+        "January to March 2026",
+        "£245,000",
+        "262"
+       ],
+       [
+        "April to June 2026",
+        "£241,830",
+        "258"
+       ],
+       [
+        "July to September 2026",
+        "£255,000",
+        "253"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Dearnsdale Close, ST16",
+        "Detached house",
+        "£380,000"
+       ],
+       [
+        "October 2026",
+        "First Avenue, ST16",
+        "Semi-detached house",
+        "£205,120"
+       ],
+       [
+        "October 2026",
+        "Convent Close, ST18",
+        "Detached house",
+        "£310,000"
+       ],
+       [
+        "October 2026",
+        "Gunnell Close, ST16",
+        "Detached house",
+        "£395,000"
+       ],
+       [
+        "October 2026",
+        "Landons Way, ST16",
+        "Semi-detached house",
+        "£237,500"
+       ],
+       [
+        "October 2026",
+        "Pickering Croft, ST16",
+        "Semi-detached house",
+        "£240,000"
+       ],
+       [
+        "October 2026",
+        "Reva Road, ST17",
+        "Semi-detached house",
+        "£203,000"
+       ],
+       [
+        "October 2026",
+        "Brook Glen Road, ST17",
+        "Semi-detached house",
+        "£199,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/stafford) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Stafford by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Stafford in December 2026?",
+   "a": "The typical (median) sold price was £250,000 in the 12 months to the end of October 2026, based on 1,050 sales recorded by HM Land Registry. That is down 2.0% on the year before."
+  },
+  {
+   "q": "Are house prices in Stafford going up or down?",
+   "a": "Over the last year they are down 2.0%. It varies by postcode: ST18 is up 8.5%; ST17 is up 2.3%; ST16 is down 3.4%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Stafford house price report",
+   "href": "/house-prices/stafford"
+  },
+  {
+   "title": "House valuation in Stafford",
+   "href": "/house-valuation-stafford"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1682627251313-647981b6c333?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Shugborough Hall and its formal garden, just outside Stafford"
+ },
+ "publish_now": true
+}

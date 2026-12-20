@@ -1,0 +1,353 @@
+{
+ "slug": "staffordshire-house-prices-december-2026",
+ "title": "Staffordshire house prices: December 2026 update",
+ "seo_title": "Staffordshire house prices: December 2026 update",
+ "description": "Staffordshire house prices, December 2026: typical sold price £242,500, down 1.0% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Staffordshire",
+ "category": "Market update",
+ "keyword": "Staffordshire house prices December 2026",
+ "summary": "The typical home in Staffordshire sold for £242,500 in the 12 months to the end of October 2026, down 1.0% on the year before, across 8,488 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£242,500",
+   "label": "Typical sold price in Staffordshire",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Down 1.0%",
+   "label": "Change on the year before",
+   "note": "From £245,000"
+  },
+  {
+   "value": "8,488",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "ST18",
+   "label": "Postcode with the biggest rise",
+   "note": "Villages around Stafford, up 8.5%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Staffordshire sold for a typical price of **£242,500** in the 12 months to the end of October 2026. A year earlier the figure was £245,000, so prices are down 1.0%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in the 24 postcodes we count as Staffordshire. Our [full Staffordshire house price report](/house-prices/staffordshire) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Staffordshire. **ST18 (Villages around Stafford)** moved most, up 8.5% to a typical £358,000. At the other end, **ST12 (Barlaston)** is down 19.3% at £260,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "ST18 Villages around Stafford",
+        "£358,000",
+        "+8.5%",
+        "187"
+       ],
+       [
+        "ST8 Biddulph",
+        "£225,000",
+        "+6.5%",
+        "219"
+       ],
+       [
+        "ST11 Blythe Bridge",
+        "£245,000",
+        "+6.5%",
+        "103"
+       ],
+       [
+        "ST15 Stone",
+        "£270,000",
+        "+5.5%",
+        "296"
+       ],
+       [
+        "ST7 Kidsgrove and Talke",
+        "£220,075",
+        "+3.7%",
+        "636"
+       ],
+       [
+        "ST5 Newcastle-under-Lyme",
+        "£195,000",
+        "-4.9%",
+        "850"
+       ],
+       [
+        "DE14 Burton town",
+        "£175,000",
+        "-5.4%",
+        "312"
+       ],
+       [
+        "B79 Tamworth town",
+        "£256,000",
+        "-8.2%",
+        "294"
+       ],
+       [
+        "ST14 Uttoxeter",
+        "£251,750",
+        "-8.5%",
+        "333"
+       ],
+       [
+        "ST12 Barlaston",
+        "£260,000",
+        "-19.3%",
+        "47"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.",
+     "title": "Why some postcodes swing so far"
+    },
+    {
+     "p": "The table shows the five postcodes that rose most and the five that did least well, out of 24 with enough sales to count. All of them are in the [full Staffordshire report](/house-prices/staffordshire), each with its own street-by-street prices."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, semi-detached homes did best, up 1.8% to a typical £229,972. Terraced homes did least well, no change at £180,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£360,000",
+        "+1.4%",
+        "2,894"
+       ],
+       [
+        "Semi-detached",
+        "£229,972",
+        "+1.8%",
+        "3,136"
+       ],
+       [
+        "Terraced",
+        "£180,000",
+        "0.0%",
+        "1,907"
+       ],
+       [
+        "Flats",
+        "£125,000",
+        "0.0%",
+        "551"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£245,000",
+        "3,202"
+       ],
+       [
+        "October to December 2025",
+        "£250,000",
+        "3,252"
+       ],
+       [
+        "January to March 2026",
+        "£235,000",
+        "2,274"
+       ],
+       [
+        "April to June 2026",
+        "£244,975",
+        "2,012"
+       ],
+       [
+        "July to September 2026",
+        "£240,000",
+        "1,909"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Dearnsdale Close, ST16",
+        "Detached house",
+        "£380,000"
+       ],
+       [
+        "October 2026",
+        "First Avenue, ST16",
+        "Semi-detached house",
+        "£205,120"
+       ],
+       [
+        "October 2026",
+        "Convent Close, ST18",
+        "Detached house",
+        "£310,000"
+       ],
+       [
+        "October 2026",
+        "Kingsdale Croft, DE13",
+        "Detached house",
+        "£315,000"
+       ],
+       [
+        "October 2026",
+        "Alderbrook Close, DE13",
+        "Detached house",
+        "£490,000"
+       ],
+       [
+        "October 2026",
+        "Hunter Street, DE14",
+        "Terraced house",
+        "£102,500"
+       ],
+       [
+        "October 2026",
+        "Clay Street, DE15",
+        "Detached house",
+        "£299,000"
+       ],
+       [
+        "October 2026",
+        "De Wint Road, ST15",
+        "Terraced house",
+        "£199,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/staffordshire) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Staffordshire by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Staffordshire in December 2026?",
+   "a": "The typical (median) sold price was £242,500 in the 12 months to the end of October 2026, based on 8,488 sales recorded by HM Land Registry. That is down 1.0% on the year before."
+  },
+  {
+   "q": "Are house prices in Staffordshire going up or down?",
+   "a": "Over the last year they are down 1.0%. It varies by postcode: ST18 is up 8.5%; ST8 is up 6.5%; ST11 is up 6.5%; ST12 is down 19.3%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Staffordshire house price report",
+   "href": "/house-prices/staffordshire"
+  },
+  {
+   "title": "House valuation in Staffordshire",
+   "href": "/house-valuation-staffordshire"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1629845964841-7e4287c36c71?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Green farmland and hills seen from Thor's Cave in the Staffordshire Moorlands"
+ },
+ "publish_now": true
+}

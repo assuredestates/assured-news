@@ -1,0 +1,323 @@
+{
+ "slug": "stoke-on-trent-house-prices-december-2026",
+ "title": "Stoke-on-Trent house prices: December 2026 update",
+ "seo_title": "Stoke-on-Trent house prices: December 2026 update",
+ "description": "Stoke-on-Trent house prices, December 2026: typical sold price £165,000, up 3.1% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Stoke-on-Trent",
+ "category": "Market update",
+ "keyword": "Stoke-on-Trent house prices December 2026",
+ "summary": "The typical home in Stoke-on-Trent sold for £165,000 in the 12 months to the end of October 2026, up 3.1% on the year before, across 2,294 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£165,000",
+   "label": "Typical sold price in Stoke-on-Trent",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Up 3.1%",
+   "label": "Change on the year before",
+   "note": "From £160,000"
+  },
+  {
+   "value": "2,294",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "ST4",
+   "label": "Postcode with the biggest rise",
+   "note": "Stoke and Trent Vale, up 5.9%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Stoke-on-Trent sold for a typical price of **£165,000** in the 12 months to the end of October 2026. A year earlier the figure was £160,000, so prices are up 3.1%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in ST1, ST2, ST3, ST4, ST6. Our [full Stoke-on-Trent house price report](/house-prices/stoke-on-trent) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Stoke-on-Trent. **ST4 (Stoke and Trent Vale)** moved most, up 5.9% to a typical £170,000. At the other end, **ST3 (Longton)** is down 1.7% at £177,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "ST4 Stoke and Trent Vale",
+        "£170,000",
+        "+5.9%",
+        "556"
+       ],
+       [
+        "ST2 Bucknall and Abbey Hulton",
+        "£168,000",
+        "+5.5%",
+        "280"
+       ],
+       [
+        "ST6 Burslem and Tunstall",
+        "£148,000",
+        "+3.5%",
+        "587"
+       ],
+       [
+        "ST1 Hanley",
+        "£130,000",
+        "+0.8%",
+        "251"
+       ],
+       [
+        "ST3 Longton",
+        "£177,000",
+        "-1.7%",
+        "620"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each postcode has its own report with street-by-street prices: [ST1](/house-prices/st1), [ST2](/house-prices/st2), [ST3](/house-prices/st3), [ST4](/house-prices/st4), [ST6](/house-prices/st6)."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, flats did best, up 9.1% to a typical £84,000. Terraced homes did least well, down 1.7% at £118,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£276,000",
+        "+4.2%",
+        "445"
+       ],
+       [
+        "Semi-detached",
+        "£172,000",
+        "+1.2%",
+        "1,045"
+       ],
+       [
+        "Terraced",
+        "£118,000",
+        "-1.7%",
+        "722"
+       ],
+       [
+        "Flats",
+        "£84,000",
+        "+9.1%",
+        "82"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Flats had only 82 sales in the year, so that figure can swing more than the others.",
+     "title": "Read small numbers with care"
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£165,000",
+        "828"
+       ],
+       [
+        "October to December 2025",
+        "£165,500",
+        "824"
+       ],
+       [
+        "January to March 2026",
+        "£160,000",
+        "631"
+       ],
+       [
+        "April to June 2026",
+        "£168,000",
+        "569"
+       ],
+       [
+        "July to September 2026",
+        "£160,750",
+        "498"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "James Street, ST4",
+        "Terraced house",
+        "£110,000"
+       ],
+       [
+        "October 2026",
+        "High Lane, ST6",
+        "Semi-detached house",
+        "£99,417"
+       ],
+       [
+        "October 2026",
+        "Tame Walk, ST3",
+        "Semi-detached house",
+        "£160,000"
+       ],
+       [
+        "October 2026",
+        "Beaconsfield Drive, ST3",
+        "Semi-detached house",
+        "£164,000"
+       ],
+       [
+        "October 2026",
+        "Nash Peake Street, ST6",
+        "Terraced house",
+        "£70,000"
+       ],
+       [
+        "October 2026",
+        "Lonsdale Street, ST4",
+        "Semi-detached house",
+        "£200,000"
+       ],
+       [
+        "October 2026",
+        "High Lane, ST6",
+        "Semi-detached house",
+        "£101,000"
+       ],
+       [
+        "October 2026",
+        "Ward Place, ST6",
+        "Terraced house",
+        "£128,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/stoke-on-trent) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Stoke-on-Trent by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Stoke-on-Trent in December 2026?",
+   "a": "The typical (median) sold price was £165,000 in the 12 months to the end of October 2026, based on 2,294 sales recorded by HM Land Registry. That is up 3.1% on the year before."
+  },
+  {
+   "q": "Are house prices in Stoke-on-Trent going up or down?",
+   "a": "Over the last year they are up 3.1%. It varies by postcode: ST4 is up 5.9%; ST2 is up 5.5%; ST6 is up 3.5%; ST1 is up 0.8%; ST3 is down 1.7%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Stoke-on-Trent house price report",
+   "href": "/house-prices/stoke-on-trent"
+  },
+  {
+   "title": "House valuation in Stoke-on-Trent",
+   "href": "/house-valuation-stoke-on-trent"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1584132214649-86e5d5f185c9?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent"
+ },
+ "publish_now": true
+}
