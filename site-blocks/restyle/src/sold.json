@@ -422,6 +422,46 @@
   "zoom": 16
  },
  {
+  "slug": "foley-street-fenton",
+  "street": "Foley Street",
+  "town": "Fenton",
+  "price": 85000,
+  "kind": "2 bed terraced house",
+  "noun": "home",
+  "ours": true,
+  "note": "Living room with fireplace and a fitted kitchen",
+  "lede": "A two-bedroom terraced house in Fenton, Stoke-on-Trent, sold by Assured Estates for &pound;85,000.",
+  "facts": [
+   [
+    "Type",
+    "Terraced house"
+   ],
+   [
+    "Bedrooms",
+    "2"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A traditional two-bedroom terraced house with a brick front and decorative banding, on a residential street in Fenton.",
+   "Downstairs, a bright living room with wood-effect flooring and a feature fireplace opens to a fitted kitchen with a gas hob, a built-in oven and a tiled floor.",
+   "Upstairs are two bedrooms and a tiled bathroom with a white suite. The house has central heating and was sold empty, ready for its next owner."
+  ],
+  "alt": [
+   "The front of the house",
+   "The living room",
+   "The kitchen",
+   "A bedroom",
+   "A bedroom",
+   "The bathroom"
+  ],
+  "where": "Foley Street, Fenton, Stoke-on-Trent ST4 3DX",
+  "zoom": 16
+ },
+ {
   "slug": "mount-pleasant-redditch-hotel",
   "street": "Mount Pleasant",
   "town": "Redditch",
