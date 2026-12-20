@@ -2,6 +2,7 @@
 //   /market-reports              hub
 //   /house-prices/<town>         town and county reports
 //   /house-prices/<district>     postcode reports
+//   /house-prices/<district>/<street>  street pages (streets with eight or more sales in two years)
 //   /house-valuation-<town>      how to find out what a home there is worth (20 towns and counties)
 //   /estate-agents-<place>       neighbourhood pages (the places in site-data/reports/index.json; the town pages
 //                                with the same kind of address belong to the main site and are passed straight on)
@@ -21,12 +22,12 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
-const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000;
+const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000, SHELL_EDGE = 600;   // SHELL_EDGE: seconds a borrowed page frame is kept at the edge
 const mem = new Map();
 const PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title><link rel="stylesheet" href="/guides/guides.css?c=3"></head><body><header style="padding:18px 32px;font:800 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#181A1F;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#5B5E66;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
 
@@ -52,11 +53,25 @@ async function shell(env, req) {
   const acct = /(?:^|;\s*)ae_in=1(?:;|$)/.test(req.headers.get("cookie") || "") ? "1" : "0";
   const key = "s:" + acct, hit = mem.get(key);
   if (hit && Date.now() - hit.at < SHELL_TTL) return hit.v;
+  // The frame is also kept in Cloudflare's cache for ten minutes, so a page view on a fresh copy of this Worker
+  // does not have to run the main site's Worker again (that one is the busiest and has the least CPU to spare).
+  const edge = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const edgeKey = new Request(origin(env, req) + "/house-prices/__frame?a=" + acct);
+  if (edge) {
+    try {
+      const c = await edge.match(edgeKey), html = c ? await c.text() : "";
+      if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) { mem.set(key, { at: Date.now(), v: html }); return html; }
+    } catch (e) { console.log("frame cache read", String(e)); }
+  }
   if (env.SITE) {
     try {
       const r = await env.SITE.fetch(new Request(origin(env, req) + "/glossary", { headers: { "user-agent": "assured-reports", ...(acct === "1" ? { cookie: "ae_in=1" } : {}) } }));
       const html = r.ok ? await r.text() : "";
-      if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) { mem.set(key, { at: Date.now(), v: html }); return html; }
+      if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) {
+        mem.set(key, { at: Date.now(), v: html });
+        if (edge) { try { await edge.put(edgeKey, new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${SHELL_EDGE}` } })); } catch (e) { console.log("frame cache write", String(e)); } }
+        return html;
+      }
       console.log("shell: unexpected page", r.status);
     } catch (e) { console.log("shell fail", String(e)); }
   }
@@ -139,7 +154,7 @@ export default {
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
-      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       const v = /^\/house-valuation-([a-z0-9-]+)$/.exec(p);
       if (v) {
         const town = index.towns.find((t) => t.slug === v[1]);
@@ -169,6 +184,16 @@ export default {
         if (!env.GMAPS_KEY || !pc || !index.districts.some((d) => d.d === pc.split(" ")[0])) return jsonOut({ ll: null }, 404, 3600);
         const ll = await whereIs(env, pc);
         return ll ? jsonOut({ ll }, 200, 7 * 86400) : jsonOut({ ll: null }, 404, 3600);
+      }
+      const sm = /^\/house-prices\/([a-z]{1,2}[0-9]{1,2}[a-z]?)\/([a-z0-9-]+)$/.exec(p);
+      if (sm) {
+        // A street page. The list of streets says whether there is one, so a mistyped address gets a clean 404.
+        const dist = index.districts.find((d) => d.d.toLowerCase() === sm[1]);
+        const have = dist ? (await data(env, "street/index.json"))[dist.d] || [] : [];
+        if (!have.includes(sm[2])) return respond(env, req, notFoundPage());
+        const sd = await data(env, `street/${dist.d}.json`);
+        if (!sd.streets[sm[2]]) return respond(env, req, notFoundPage());
+        return respond(env, req, streetPage(sd, sm[2], index, base, { mapKey: env.GMAPS_KEY || "" }));
       }
       const m = /^\/house-prices\/([a-z0-9-]+)$/.exec(p);
       if (m) {
