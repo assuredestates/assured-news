@@ -213,12 +213,11 @@ function rsPlaceMap(html, p) {
 
 // ---- the page ----
 // Homepage calculator: the Growth block's "what could you walk away with" calculator, in the new look.
-// The fee box is an editable example, not our fee.
+// Fee box keeps the Growth default of 1% (thanby 20 Dec 2026: keep 1% + VAT on the site for now).
 function rsCalc() {
   try {
     if (typeof gcHtml !== "function" || typeof gcJs !== "function" || typeof GC_CSS !== "string" || typeof grHead !== "function" || typeof grBody !== "function") return "";
     let c = gcHtml("sell", { h: "What could you walk away with?", p: "Put in the price you hope for and the costs of selling. Every figure can be changed.", more: [["/calculators/stamp-duty-calculator", "Stamp duty calculator"], ["/calculators", "All calculators"]] });
-    c = c.replace(/(id="gc-fa" value=")[^"]*"/, '$11.5"').replace("Change it to the fee you have been quoted", "Example, change it");
     return '<section class="hx-calc"><div class="hx-calc-in">' + c + "</div></section>";
   } catch (e) { return ""; }
 }
@@ -334,7 +333,6 @@ function rsAucPage(h) {
     '</div><div class="aup-foot"><a href="/lot-14-32-lode-lane-solihull">See a full example lot</a><span>The lots and figures shown are examples, not real sales.</span></div></section>';
   const w = h.indexOf('id="why-auction"'), we = w < 0 ? -1 : h.indexOf("</section>", w);
   if (we >= 0) h = h.slice(0, we + 10) + how + h.slice(we + 10);
-  h = h.replace(/<div><b>Estate agency<\/b>[^<]*<\/div>(?=<\/div>\s*<\/aside>)/, "<div><b>Estate agency</b>Every fee set out in writing before you sign. No sale, no fee.</div>");
   h = h.replace("</head>", '<style id="aup-css">' + RS_AUP_CSS + "</style></head>");
   h = h.replace("</body>", "<script>" + RS_AUP_JS + "</script></body>");
   return h;
