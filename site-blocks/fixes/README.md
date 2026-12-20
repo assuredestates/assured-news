@@ -1,0 +1,67 @@
+# Fixes v1 (20 December 2026)
+
+One block for the main site Worker (`site-contact-details`). It holds the repairs approved after the whole-site bug
+check of 20 December 2026. NOT live until deployed by hand.
+
+It wraps the finished Worker, the same way the Restyle block does, so every page passes through it last. Nothing
+inside the older blocks is edited.
+
+Each page gets one style block in the head and one script at the end of the body. The page is edited as bytes at
+fixed points and is never decoded to text, so the extra work per page is about a tenth of a millisecond. On the five
+pages that rebuild themselves in the browser the script puts the styles back after the rebuild.
+
+## What it does
+
+| # | Fault found | Repair | Where |
+|---|---|---|---|
+| 1 | Phone menu on `/sell`, `/fees` and three auction pages was wider than the screen, with no close cross and no scroll lock. Those five pages rebuild themselves in the browser, have no page-wide `box-sizing` rule, and the site script kept the "menu open" mark on a root element that no longer exists. | `box-sizing` for the header and menu panel; the mark is repeated on the current root element. | `fixes.css`, `client.js` |
+| 2 | Homepage postcode box opened `/price-guide?pc=...`, which the price guide ignored. | The box hands the postcode over the way the price guide expects (session storage). The price guide also reads `?pc=` now and then tidies its address. | `client.js` |
+| 3 | Guides page: "Two fees. No surprises." band was dark text on a dark band. | White text on the band. | `fixes.css` |
+| 4 | Links inside sentences were hard to tell from the words around them in places. | Underlined by the script, only where a link in a sentence has no underline, the same weight as the text, and less than 3 to 1 contrast with it. | `client.js` |
+| 5 | `/instant-valuation/` and `/which-route/` (slash on the end) were "not found". | Any address ending in a slash that would be "not found" is sent to the same address without the slash. | `block.js` |
+| 6 | Calculators with an empty price box showed a minus figure or a huge percentage. | The result panel says what to enter. "250k" and "1.2m" are written out in full. | `client.js`, `fixes.css` |
+| 7 | `/register` (seller) and `/instruct` accepted "123" as a phone number. Instant valuation showed "ST44DT". | At least ten digits, as on the site's other forms. The postcode gets its space before it is shown and sent. | `client.js` |
+| 8 | Homepage "Not sure which route?" went to `/contact`. | It opens `/which-route`. | `block.js` |
+| 9 | Sold pages: photos opened as a bare picture file, the floorplan could not be read on a phone, and there was no enquiry form. | A photo viewer on the page (arrows, swipe, tap to zoom, Back or Escape to close). The site's own enquiry form in a band under the page, on `/sold` and every sold page. | `client.js`, `fixes.css`, `block.js` |
+
+Because the other Workers (news, auctions, listings, accounts, reports) borrow their header and footer from a page
+of this Worker, they receive the styles and the script too. That is how item 4 reaches their pages.
+
+Not in this block: old `http://` links are put right by Cloudflare's "Always Use HTTPS" switch, and the enquiry
+form on the news pages comes from a one-line change in the news Worker (it borrows its frame from a page that
+carries the form band).
+
+## Wiring (one edit, after the Restyle block)
+
+The Worker ends with the Restyle block's end marker and then one line:
+
+    export default Object.assign({}, RS_INNER, { fetch(request, env, ctx) { return rsFetch(request, env, ctx, RS_INNER); } });
+
+Replace that one line with the whole of `dist/fixes-block.js`. The block ends with its own two lines:
+
+    const FX_INNER = Object.assign({}, RS_INNER, { fetch(request, env, ctx) { return rsFetch(request, env, ctx, RS_INNER); } });
+    export default Object.assign({}, FX_INNER, { fetch(request, env, ctx) { return fxFetch(request, env, ctx, FX_INNER); } });
+
+The line `const RS_INNER = {` is not touched, and there is still exactly one `export default`. The Restyle block can
+go on being replaced between its two marker lines.
+
+Off switch: `FX_ON = false`. Undo: put the one line back in place of the block.
+
+It leans on three things from the Growth block, each checked before use: `gfBand`, `gfAfter` and the form's styles
+and script already in the frame of the sold pages. Without them the sold pages simply have no form.
+
+## Build and test
+
+Needs Node 22 and Playwright with Chromium.
+
+    node build.mjs                                   # dist/fixes-block.js and dist/test-worker.mjs
+    NODE_USE_ENV_PROXY=1 node harness/test.mjs       # behaviour tests (or name groups: menu postcode guides links slash calc forms home sold viewer)
+    NODE_USE_ENV_PROXY=1 node harness/bulk.mjs paths.txt 40   # every page at phone width, a sample at two more
+
+The tests load real pages from the live site and pass them through the block locally. Form posts are caught and
+never sent. `SHOTS=<folder>` keeps pictures.
+
+Last full run, 20 December 2026: 385 behaviour checks pass at computer, iPhone and small-phone sizes; all 375 live
+addresses load through the block at phone width (plus a sample at two more widths, 493 loads) with no page errors, no
+sideways scroll and one h1 each. In that run the live site answered 503 to 81 loads for a few minutes; those 81 were
+loaded again one at a time and all passed. If a sweep shows many 503s, wait and re-run only the failed loads.

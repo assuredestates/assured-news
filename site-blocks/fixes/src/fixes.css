@@ -1,0 +1,45 @@
+/* 1. Menu: the five pages that rebuild themselves have no page-wide box-sizing rule, so the menu panel came out
+   wider than the screen on a phone. */
+#hx-hdr,#hx-hdr *,#hx-panel,#hx-panel *{box-sizing:border-box}
+
+/* 3. Guides page: the fee band is steel blue and its text had been left dark. */
+html.rs .feeband .wrap>div:first-child>h2,html.rs .feeband .wrap>div:first-child>p{color:#fff}
+html.rs .feeband a.l{color:#fff;border-bottom-color:#fff}
+
+/* 4. Links inside sentences (the class is set by the script, only where a link is too close in colour to the words
+   around it and has no underline). */
+a.fx-u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+
+/* 6. Calculators with an empty price box. */
+.fx-hint{display:none;margin:0;font-size:16px;line-height:1.5;color:#56606A}
+.fx-blank>.fx-hint{display:block}
+.fx-blank>.cx-big,.fx-blank>.cx-vs,.fx-blank>.cx-rows,.fx-blank>.cx-msg,.fx-blank>.gc-big,.fx-blank>.gc-vs,.fx-blank>.gc-rows,.fx-blank>.gc-msg{display:none}
+.fx-blank>.cx-next,.fx-blank>.gc-next{margin-top:18px}
+section.fx-blank2>div:last-child{position:relative}
+section.fx-blank2>div:last-child:after{content:"Enter a price to see the figures.";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;color:#1E2328;font-size:17px;line-height:1.5}
+
+/* 9. Sold pages: the photo viewer. */
+main.cs .cs-gal a,main.cs .fx-zoom{cursor:zoom-in}
+main.cs .cs-plan img.fx-zoom:focus-visible{outline:2px solid #2F4558;outline-offset:4px}
+html.fx-lock,html.fx-lock body{overflow:hidden}
+dialog.fx-lb{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#14181C;color:#fff;overflow:hidden;overscroll-behavior:contain}
+dialog.fx-lb::backdrop{background:#14181C}
+dialog.fx-lb:not([open]){display:none}
+.fx-lb *{box-sizing:border-box}
+.fx-lb-bar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;z-index:2}
+.fx-lb-n{font-size:14px;letter-spacing:.04em;color:#D8DDE2}
+.fx-lb button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+.fx-lb button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.fx-lb-x{width:48px;height:48px}
+.fx-lb-stage{position:absolute;top:56px;left:0;right:0;bottom:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain}
+.fx-lb-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:opacity .15s;user-select:none;-webkit-user-select:none}
+.fx-lb-stage img.fx-ld{opacity:.35}
+.fx-lb.fx-can .fx-lb-stage img{cursor:zoom-in}
+.fx-lb.fx-z .fx-lb-stage{display:block;overflow:auto;-webkit-overflow-scrolling:touch}
+.fx-lb.fx-z .fx-lb-stage img{max-width:none;max-height:none;margin:0 auto;cursor:zoom-out}
+.fx-lb-prev,.fx-lb-next{position:absolute;top:50%;width:52px;height:72px;margin-top:-36px!important;z-index:2;background:rgba(20,24,28,.55)!important}
+.fx-lb-prev{left:0}.fx-lb-next{right:0}
+.fx-lb-prev:hover,.fx-lb-next:hover{background:rgba(47,69,88,.9)!important}
+.fx-lb.fx-one .fx-lb-prev,.fx-lb.fx-one .fx-lb-next,.fx-lb.fx-z .fx-lb-prev,.fx-lb.fx-z .fx-lb-next{display:none}
+.fx-lb-cap{position:absolute;left:0;right:0;bottom:0;height:56px;margin:0;padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.35;color:#D8DDE2;overflow:hidden}
+@media (max-width:600px){.fx-lb-prev,.fx-lb-next{width:44px;height:60px;margin-top:-30px!important}.fx-lb-cap{font-size:13px;padding:0 14px}}
