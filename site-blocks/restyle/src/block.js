@@ -9,6 +9,7 @@ const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/
 const RS_SOLD_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/sold/";
 const RS_SV = true;
 // Tab icon in the new look (20 Dec 2026): the icon addresses are answered here; RS_ICON_ON false gives the old files back.
+const RS_SEARCH = __SEARCH__;
 const RS_ICON_ON = true;
 const RS_ICONS = __ICONS__;
 function rsIco(h) { return RS_ICON_ON ? h.split("?v=sky2").join("?v=ae1").split('/og-share.jpg"').join('/og-share.jpg?v=ae1"') : h; }
@@ -26,6 +27,8 @@ const RS_WM = (/<svg class="hx-wm"[\s\S]*?<\/svg>/.exec(RS_HDR) || [""])[0];
 const RS_FONT_URL = "https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;400;500;600;700&display=swap";
 // one font sheet, loaded without holding up the first paint (RS_FAST false = the old blocking link)
 const RS_FAST = true;
+// shorter homepage: six of our sold cards, three Land Registry sales a town (false = all of them)
+const RS_SHORT = true;
 const RS_FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + (RS_FAST
   ? '<link rel="preload" as="style" href="' + RS_FONT_URL + '" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link href="' + RS_FONT_URL + '" rel="stylesheet"></noscript>'
   : '<link href="' + RS_FONT_URL + '" rel="stylesheet">');
@@ -112,11 +115,11 @@ async function rsNearby() {
     const all = [].concat(...sets);
     if (all.length < 6) return RS_NEAR.html;
     const card = (x, show) => '<li class="hx-sold-card" data-town="' + x.town + '"' + (show ? "" : " hidden") + '><p class="hx-sold-price">&pound;' + Number(x.p).toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + rsEsc(x.st) + ", " + x.town + '</p><p class="hx-sold-meta">' + x.t + " &middot; " + x.ten + " &middot; " + x.dist + '</p><p class="hx-sold-date">Sold ' + rsDate(x.d) + "</p></li>";
-    const top = all.slice().sort((a, b) => b.d - a.d).slice(0, 6);
+    const top = all.slice().sort((a, b) => b.d - a.d).slice(0, RS_SHORT ? 3 : 6);
     const year = String(top[0].d).slice(0, 4);
     const html = '<section class="hx-sold" id="recently-sold-nearby"><div class="hx-sold-head"><p class="hx-eyebrow">Local market</p><h2>Recently sold nearby</h2><p>The latest completed sales near you, straight from HM Land Registry. Updated every month.</p><div class="hx-sold-tabs"><button type="button" class="on" data-town="" aria-pressed="true">All towns</button>' +
       RS_TOWNS.map(([d, t]) => '<button type="button" data-town="' + t + '" aria-pressed="false">' + t + "</button>").join("") + '</div></div><ul class="hx-sold-grid">' +
-      top.map((x) => card(Object.assign({}, x, { town: x.town }), true).replace('data-town="' + x.town + '"', 'data-town=""')).join("") + all.map((x) => card(x, false)).join("") +
+      top.map((x) => card(Object.assign({}, x, { town: x.town }), true).replace('data-town="' + x.town + '"', 'data-town=""')).join("") + (RS_SHORT ? [].concat(...sets.map((s) => s.slice(0, 3))) : all).map((x) => card(x, false)).join("") +
       '</ul><p class="hx-sold-foot"><a href="/price-guide">See every sale on your street</a> &middot; Contains HM Land Registry data &copy; Crown copyright and database right ' + year + ". This data is licensed under the Open Government Licence v3.0.</p></section>";
     RS_NEAR = { at: Date.now(), html };
     return html;
@@ -130,7 +133,7 @@ function rsSoldCard(h) {
 }
 function rsSoldGrid(list) { return '<ul class="hx-ours-grid hx-ours-3">' + list.map(rsSoldCard).join("") + "</ul>"; }
 function rsOurs() {
-  return '<section class="hx-ours" id="recently-sold"><div class="hx-sold-head"><p class="hx-eyebrow">Sold</p><h2>Recently sold</h2><p>Homes and commercial property we have sold, and projects our founders have delivered.</p></div>' + rsSoldGrid(RS_SOLD) + '<p class="hx-ours-more"><a class="hx-btn" href="/sold"><span>See all sold homes</span>' + RS_ARROW + "</a></p></section>";
+  return '<section class="hx-ours" id="recently-sold"><div class="hx-sold-head"><p class="hx-eyebrow">Sold</p><h2>Recently sold</h2><p>Homes and commercial property we have sold, and projects our founders have delivered.</p></div>' + rsSoldGrid(RS_SHORT ? RS_SOLD.slice(0, 6) : RS_SOLD) + '<p class="hx-ours-more"><a class="hx-btn" href="/sold"><span>See all sold homes</span>' + RS_ARROW + "</a></p></section>";
 }
 const RS_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
 function rsMapBox(h) {
@@ -413,6 +416,7 @@ async function rsFetch(request, env, ctx, inner) {
   if (request.method === "GET" || request.method === "HEAD") {
     try {
       if (RS_ICON_ON && RS_ICONS[url.pathname]) return rsIcon(url.pathname);
+      if (url.pathname === "/search-index.json") return new Response(JSON.stringify(RS_SEARCH), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
       if (RS_ICON_ON && url.pathname === "/og-share.jpg") { const og = await rsMedia(request, "/sold-media/site/og-share.jpg", ctx); if (og && og.status === 200) return og; }
       if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);
       if (p === "/sold" || p.indexOf("/sold/") === 0) {
