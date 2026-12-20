@@ -10,6 +10,10 @@
 //  7. The forms on /register and /instruct ask for a full phone number; the instant valuation tidies the postcode.
 //  8. The homepage "Not sure which route?" link opens the one-minute check.
 //  9. Sold pages: photos and the floorplan open in a viewer on the page, and the enquiry form is on the page.
+// Second round (styles only, same day): 10 button words that could not be seen on six pages; 11 six sold cards on
+// the homepage; 12 the old logo tile on the guides page; 13 sold cards lined up with the heading; 14 no "Photos" row
+// for a single photo; 15 "Questions people ask" lined up on /sell; 16 square photo on /fees; 17 one call to action
+// where the enquiry form follows; 18 less empty space under the footer; 19 no staff link on public auction pages.
 // The styles go in the head and one script at the end of the body. On the five pages that rebuild themselves the
 // script puts the styles back after the rebuild, so nothing has to be written into those pages' templates.
 // OFF SWITCH: set FX_ON to false. Nothing else needs undoing.

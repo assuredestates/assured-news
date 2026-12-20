@@ -289,6 +289,97 @@ if (want("viewer")) {
   await p.context().close();
 }
 
+// Second round (items 10 to 19): readable buttons and the placement tidy-ups.
+if (want("tidy")) {
+  console.log("tidy");
+  const done = async (p, label) => { ok((await sideways(p)) <= 0, "no sideways scroll " + label); ok(!p.errs.length, "no page errors " + label, p.errs); await p.context().close(); };
+  // 10. every button inside a text column can be read (label against its own background)
+  const readable = () => [...document.querySelectorAll(".bj-body a.gc-go,.bj-body a.btn")].filter((e) => e.offsetParent !== null).map((e) => {
+    const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x = x / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    let bg = "rgba(0, 0, 0, 0)", n = e; while (n && /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = getComputedStyle(n).backgroundColor; n = n.parentElement; }
+    const a = lum(getComputedStyle(e).color), c = lum(bg); return { t: e.textContent.trim().slice(0, 30), ratio: Math.round(((Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05)) * 10) / 10 };
+  });
+  for (const path of ["/calculators/stamp-duty-calculator", "/calculators/cost-of-selling-a-house", "/calculators/auction-or-estate-agent", "/calculators/auction-buying-costs", "/calculators/rental-yield-calculator", "/landlords-and-investors"]) for (const w of [1440, 390]) {
+    const p = await open(b, path, w); const r = await p.evaluate(readable);
+    ok(r.length > 0 && r.every((x) => x.ratio >= 4.5), "buttons in the text can be read " + path + " @" + w, r);
+    if (w === 1440 && /stamp|landlords/.test(path)) { await p.locator(".bj-body a.gc-go,.bj-body a.btn").first().scrollIntoViewIfNeeded(); await shot(p, "tidy-button-" + path.split("/").pop()); }
+    await done(p, path + " @" + w);
+  }
+  // 11. homepage shows six sold cards and the link to the rest; its fees statement stays
+  for (const w of [1440, 768, 390]) {
+    const p = await open(b, "/", w, { wait: 1500 });
+    const s = await p.evaluate(() => { const lis = [...document.querySelectorAll("#recently-sold .hx-ours-grid>li")], more = document.querySelector("#recently-sold .hx-ours-more a"), fees = document.querySelector("section.hx-statement.hx-fees"); return { all: lis.length, shown: lis.filter((l) => l.offsetParent !== null).length, more: more && more.offsetParent !== null && more.getAttribute("href"), fees: !!fees && fees.offsetParent !== null }; });
+    ok(s.all >= 6 && s.shown === 6 && s.more === "/sold" && s.fees, "homepage shows six sold cards, the link to all of them and its fees statement @" + w, s);
+    if (shots) { await p.locator("#recently-sold").scrollIntoViewIfNeeded(); await shot(p, "tidy-home-sold-" + w, { fullPage: true }); }
+    await done(p, "/ @" + w);
+  }
+  // 12. guides page: no old logo tile
+  { const p = await open(b, "/guides/", 1440); const c = await p.evaluate(() => { const e = document.querySelector(".closer"); return e && getComputedStyle(e, "::after").content; });
+    ok(c === "none", "guides page has no old logo tile", c); if (shots) { await p.locator(".closer").scrollIntoViewIfNeeded(); await shot(p, "tidy-guides-closer"); } await done(p, "/guides/"); }
+  // 13. sold pages: cards line up with the heading, all of them still listed
+  for (const w of [1440, 1024, 900, 768, 390, 320]) {
+    const p = await open(b, "/sold", w);
+    const s = await p.evaluate(() => { const X = (e) => Math.round(e.getBoundingClientRect().left), g = document.querySelector("main.cs .hx-ours-grid"), lis = [...g.children]; return { head: X(document.querySelector("main.cs h1")), card: X(lis[0]), right: Math.round(innerWidth - g.getBoundingClientRect().right), shown: lis.filter((l) => l.offsetParent !== null).length, all: lis.length, stmt: (() => { const e = document.querySelector("main.cs>section.hx-statement.hx-fees"); return e ? getComputedStyle(e).display : "gone"; })(), band: !!document.querySelector("section.gf-band") }; });
+    ok(Math.abs(s.head - s.card) <= 1 && Math.abs(s.card - s.right) <= 1, "sold cards line up with the heading @" + w, s);
+    ok(s.shown === s.all && s.all >= 14, "every sold card is still listed @" + w, s);
+    ok(s.band && (s.stmt === "none" || s.stmt === "gone"), "sold page has one call to action, the form @" + w, s);
+    if (w === 1440 || w === 390) await shot(p, "tidy-sold-" + w);
+    await done(p, "/sold @" + w);
+  }
+  // 14. a sold page with one photo does not repeat it; the viewer still opens from the main photo
+  for (const w of [1440, 390]) {
+    let p = await open(b, "/sold/commercial-building-cradley-heath", w);
+    let s = await p.evaluate(() => ({ figs: document.querySelectorAll(".cs-gal>figure").length, gal: getComputedStyle(document.querySelector(".cs-galwrap")).display, head: Math.round(document.querySelector("main.cs h1").getBoundingClientRect().left), more: Math.round(document.querySelector("main.cs .cs-more .hx-ours-grid>li").getBoundingClientRect().left) }));
+    ok(s.figs === 1 && s.gal === "none", "single photo is not repeated under Photos @" + w, s);
+    ok(Math.abs(s.head - s.more) <= 1, "more sold cards line up with the heading @" + w, s);
+    await p.locator("main.cs .cs-hero img").click(); await p.waitForTimeout(700);
+    const o = await p.evaluate(() => { const d = document.querySelector("dialog.fx-lb"); return { open: !!(d && d.open), n: d && (d.querySelector(".fx-lb-n") || {}).textContent }; });
+    ok(o.open, "main photo still opens the viewer on a one-photo page @" + w, o);
+    await p.keyboard.press("Escape"); await done(p, "/sold/commercial-building-cradley-heath @" + w);
+    p = await open(b, "/sold/drayton-road-longton", w);
+    s = await p.evaluate(() => ({ figs: document.querySelectorAll(".cs-gal>figure").length, gal: getComputedStyle(document.querySelector(".cs-galwrap")).display }));
+    ok(s.figs > 1 && s.gal !== "none", "a sold page with several photos keeps its Photos section @" + w, s);
+    await done(p, "/sold/drayton-road-longton @" + w);
+  }
+  // 15. "Questions people ask" lines up with the page above it
+  for (const path of ["/sell", "/probate-property-auction"]) for (const w of [1440, 1100, 1024, 768, 390]) {
+    const p = await open(b, path, w, { wait: 3000 });
+    const s = await p.evaluate(() => { const X = (e) => e && Math.round(e.getBoundingClientRect().left), q = document.querySelector(".ae-page~.gq-band .gq-in"); return { h1: X(document.querySelector("div.ae-page h1")), q: q && X(q.querySelector("h2")), w: q && Math.round(q.querySelector("h2").getBoundingClientRect().width) }; });
+    ok(s.q !== null && Math.abs(s.h1 - s.q) <= 1 && s.w <= 760, "questions line up with the page " + path + " @" + w, s);
+    if (path === "/sell" && w === 1440 && shots) { await p.locator(".gq-band").scrollIntoViewIfNeeded(); await shot(p, "tidy-sell-questions"); }
+    ok(!p.errs.length, "no page errors " + path + " @" + w, p.errs); await p.context().close();
+  }
+  // 16. fees photo has square corners
+  { const p = await open(b, "/fees", 1440, { wait: 3000 }); const r = await p.evaluate(() => { const i = document.querySelector(".ae-page .ae-hero-img img"); return i && getComputedStyle(i).borderRadius; });
+    ok(r === "0px", "fees photo has square corners", r); ok(!p.errs.length, "no page errors /fees", p.errs); await p.context().close(); }
+  // 17. one call to action, not two in a row
+  const cta = () => { const v = (e) => !!e && e.offsetParent !== null, c = document.querySelector("main .wrap>.cta"); return { wrapCta: c ? v(c) : null, nw: document.querySelector(".nw-cta") ? v(document.querySelector(".nw-cta")) : null, band: v(document.querySelector("section.gf-band")), form: !!document.querySelector("section.gf-band form") }; };
+  for (const path of ["/areas", "/instruct", "/developers-and-land", "/guides/auction-basics", "/guides/buying", "/guides/commercial-land-and-property-types", "/guides/finance-and-tax", "/guides/legal-checks", "/guides/selling-situations", "/guides/selling"]) {
+    const p = await open(b, path, 1440); const s = await p.evaluate(cta);
+    ok(s.wrapCta === false && s.band && s.form, "one call to action (the form) " + path, s);
+    if (path === "/areas" && shots) { await p.locator("section.gf-band").scrollIntoViewIfNeeded(); await shot(p, "tidy-areas-one-band"); }
+    await done(p, path);
+  }
+  for (const path of ["/news", "/news/2026-12-13", "/news/guides", "/news/sell-house-fast-stoke-on-trent"]) for (const w of [1440, 390]) {
+    const p = await open(b, path, w); const s = await p.evaluate(cta);
+    ok(s.nw === false && s.band && s.form, "news page has one call to action (the form) " + path + " @" + w, s); await done(p, path + " @" + w);
+  }
+  { let p = await open(b, "/accessibility", 1440); let s = await p.evaluate(cta); ok(s.wrapCta === true, "the WhatsApp band on /accessibility stays", s); await done(p, "/accessibility");
+    p = await open(b, "/estate-agents-hanley", 1440); s = await p.evaluate(cta); ok(s.wrapCta === true, "a page whose form is in the side column keeps its band", s); await done(p, "/estate-agents-hanley");
+    p = await open(b, "/about", 390); s = await p.evaluate(cta); ok(s.wrapCta === true, "/about keeps its band", s); await done(p, "/about @390"); }
+  // 18. footer: less empty space on a computer, the chat button's room kept on a phone
+  for (const [w, lo, hi] of [[1440, 90, 130], [768, 90, 130], [390, 190, 215]]) {
+    const p = await open(b, "/about", w);
+    const gap = await p.evaluate(() => { const f = document.querySelector("footer#ae-foot"); let last = 0; const tw = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest("style,script")) continue; const r = document.createRange(); r.selectNodeContents(n); const q = r.getBoundingClientRect(); if (q.height && q.bottom > last) last = q.bottom; } return Math.round(f.getBoundingClientRect().bottom - last); });
+    ok(gap >= lo && gap <= hi, "space under the footer's last line @" + w, gap); await done(p, "/about footer @" + w);
+  }
+  // 19. no staff login link on the public auction pages
+  for (const path of ["/auctions/lots", "/auctions/results", "/auctions/residential"]) for (const w of [1440, 390]) {
+    const p = await open(b, path, w); const s = await p.evaluate(() => [...document.querySelectorAll(".au-staff,a[href*='staff=1']")].filter((e) => e.offsetParent !== null).length);
+    ok(s === 0, "no staff login link shown " + path + " @" + w, s); await done(p, path + " @" + w);
+  }
+}
+
 await b.close();
 console.log("\n" + pass + " passed, " + fails.length + " failed");
 if (fails.length) { console.log(fails.join("\n")); process.exit(1); }

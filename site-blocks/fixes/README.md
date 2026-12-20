@@ -23,6 +23,16 @@ pages that rebuild themselves in the browser the script puts the styles back aft
 | 7 | `/register` (seller) and `/instruct` accepted "123" as a phone number. Instant valuation showed "ST44DT". | At least ten digits, as on the site's other forms. The postcode gets its space before it is shown and sent. | `client.js` |
 | 8 | Homepage "Not sure which route?" went to `/contact`. | It opens `/which-route`. | `block.js` |
 | 9 | Sold pages: photos opened as a bare picture file, the floorplan could not be read on a phone, and there was no enquiry form. | A photo viewer on the page (arrows, swipe, tap to zoom, Back or Escape to close). The site's own enquiry form in a band under the page, on `/sold` and every sold page. | `client.js`, `fixes.css`, `block.js` |
+| 10 | Second round. The button under each calculator on the five `/calculators/` pages, and "Register as a buyer" on `/landlords-and-investors`, were blank: the text column's link colour beat the button's white. | White label on those buttons. | `fixes.css` |
+| 11 | Homepage "Recently sold" showed all 14 cards (18 phone screens). | Six cards, then the existing "See all sold homes" button. `/sold` still lists every card. | `fixes.css` |
+| 12 | `/guides/`: an old logo tile sat in the corner of the closing band. | Tile removed. | `fixes.css` |
+| 13 | `/sold` and the sold property pages: cards started 40px in from the heading and the photos. | Cards share the page's edge at every width. | `fixes.css` |
+| 14 | A sold page with one photo showed it twice (main photo, then "Photos"). | The "Photos" section is left out when it holds one photo. The viewer still opens from the main photo. | `fixes.css` |
+| 15 | `/sell` and `/probate-property-auction`: "Questions people ask" was set in from the page above it. | Same left edge and side padding as the page (48, 32 and 20px at its three widths). | `fixes.css` |
+| 16 | `/fees`: the one photo had rounded corners, unlike the rest of the new look. | Square corners. | `fixes.css` |
+| 17 | Two calls to action in a row above the footer (a band with a button to a form, then the form). | Where the form band is on the page, the button band is left out: seven guide hubs, `/areas`, `/instruct`, `/developers-and-land`, `/sold`, six news pages. The WhatsApp band on `/accessibility` and bands on pages whose form is in the side column stay. | `fixes.css` |
+| 18 | 184px of empty footer under the last line on a computer. | 124px (room kept for the chat button). Phones unchanged. | `fixes.css` |
+| 19 | "Staff login" link shown on the public auction pages. | Not shown. Staff open `/auctions/admin`. The link is still in the auction Worker's page and should be taken out there. | `fixes.css` |
 
 Because the other Workers (news, auctions, listings, accounts, reports) borrow their header and footer from a page
 of this Worker, they receive the styles and the script too. That is how item 4 reaches their pages.
@@ -55,13 +65,21 @@ and script already in the frame of the sold pages. Without them the sold pages s
 Needs Node 22 and Playwright with Chromium.
 
     node build.mjs                                   # dist/fixes-block.js and dist/test-worker.mjs
-    NODE_USE_ENV_PROXY=1 node harness/test.mjs       # behaviour tests (or name groups: menu postcode guides links slash calc forms home sold viewer)
+    NODE_USE_ENV_PROXY=1 node harness/test.mjs       # behaviour tests (or name groups: menu postcode guides links slash calc forms home sold viewer tidy)
     NODE_USE_ENV_PROXY=1 node harness/bulk.mjs paths.txt 40   # every page at phone width, a sample at two more
 
 The tests load real pages from the live site and pass them through the block locally. Form posts are caught and
 never sent. `SHOTS=<folder>` keeps pictures.
 
+The live site already carries this block, so the test Worker takes the block's pieces out of each page first
+(`unfix` in `build.mjs`). `FX_SNAP=<folder>` reads pages from saved copies instead of the live site (a file per
+address, named as the address with `/ ? = &` turned into `_`, the homepage as `home.html`). Use it: the live site is
+on a small CPU allowance and a run of test loads can make it answer 503 to visitors for a few minutes.
+
 Last full run, 20 December 2026: 385 behaviour checks pass at computer, iPhone and small-phone sizes; all 375 live
 addresses load through the block at phone width (plus a sample at two more widths, 493 loads) with no page errors, no
 sideways scroll and one h1 each. In that run the live site answered 503 to 81 loads for a few minutes; those 81 were
 loaded again one at a time and all passed. If a sweep shows many 503s, wait and re-run only the failed loads.
+
+Second round, 20 December 2026 (items 10 to 19): 597 behaviour checks pass on saved copies of the live pages
+(206 in the new `tidy` group, 391 in the earlier groups).

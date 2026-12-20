@@ -43,3 +43,41 @@ dialog.fx-lb:not([open]){display:none}
 .fx-lb.fx-one .fx-lb-prev,.fx-lb.fx-one .fx-lb-next,.fx-lb.fx-z .fx-lb-prev,.fx-lb.fx-z .fx-lb-next{display:none}
 .fx-lb-cap{position:absolute;left:0;right:0;bottom:0;height:56px;margin:0;padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.35;color:#D8DDE2;overflow:hidden}
 @media (max-width:600px){.fx-lb-prev,.fx-lb-next{width:44px;height:60px;margin-top:-30px!important}.fx-lb-cap{font-size:13px;padding:0 14px}}
+
+/* ---- Second round, after the second site check of 20 December 2026 ---- */
+
+/* 10. Buttons on pages built from the "bj-body" template: the template's link colour is the same steel as the
+   button and outranks the button's own white, so the words on the button could not be seen (the five calculator
+   pages and the landlords page). */
+.bj-body a.gc-go,.bj-body a.gc-go:hover,.bj-body a.btn,.bj-body a.btn:hover{color:#fff}
+
+/* 11. Homepage: six sold cards, then the "See all sold homes" button. */
+#recently-sold .hx-ours-grid>li:nth-child(n+7){display:none}
+
+/* 12. Guides page: the corner tile in the closing box was the old logo. */
+.closer:after{content:none}
+
+/* 13. Sold pages: the cards start at the same edge as the heading and the photos, at every width. */
+html.rs main.cs .hx-ours{padding-left:var(--pad);padding-right:var(--pad)}html.rs main.cs .hx-ours-grid{max-width:none}
+
+/* 14. A sold page with one photo: the "Photos" row only repeated the picture at the top. The viewer still opens
+   from that picture. */
+html.rs .cs-galwrap:has(.cs-gal>figure:only-child){display:none}
+
+/* 15. "Questions people ask" on the pages that rebuild themselves lines up with the page above it. */
+.ae-page~.gq-band .gq-in{max-width:1280px;padding-left:48px;padding-right:48px}.ae-page~.gq-band .gq-in>*{max-width:760px}
+@media (max-width:1100px){.ae-page~.gq-band .gq-in{padding-left:32px;padding-right:32px}}
+@media (max-width:900px){.ae-page~.gq-band .gq-in{padding-left:20px;padding-right:20px}}
+
+/* 16. Fees page photo: square corners, like the rest of the new look. */
+.ae-page .ae-hero-img img{border-radius:0}
+
+/* 17. One call to action, not two in a row. Where the enquiry form sits under the page, the band above it that
+   only led to a form is left out (seven guide hubs, /areas, /instruct, /developers-and-land, /sold, news pages). */
+body:has(section.gf-band) main .wrap:has(>.cta:only-child>a.btn[href="/sell#form"]),body:has(section.gf-band) main .wrap:has(>.cta:only-child>a.btn[href="/register"]),body:has(section.gf-band) .nw-cta,body:has(section.gf-band) main.cs>section.hx-statement.hx-fees{display:none}
+
+/* 18. Footer on a computer: less empty space under the last line (room is kept for the chat button). */
+@media (min-width:700px){html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#aef-x3) .aef-bot{padding-bottom:40px!important}}
+
+/* 19. The staff login link is not shown on the public auction pages. Staff open /auctions/admin. */
+.au-staff{display:none}
