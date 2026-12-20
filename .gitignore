@@ -2,3 +2,5 @@ __pycache__/
 node_modules/
 .wrangler/
 reports-worker/dev/out/
+site-blocks/growth/dist/test-worker.mjs
+site-blocks/growth/shots/
