@@ -9,6 +9,7 @@
 //          /probate-valuation              what a probate valuation is and how to get one
 // Figures: site-data/reports/*.json, written by tools/sold-prices/reports.py from HM Land Registry Price Paid Data.
 
+import { PX_CSS } from "./px-css.js";
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -442,8 +443,43 @@ function ld(base, path, crumbs, faq, page) {
 
 const crumbsHtml = (crumbs) => `<div class="crumbs">` + crumbs.map(([name, href], i) => (i < crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name))).join("") + `</div>`;
 
+// ---------- photo top and sold homes (Pictures v1) ----------
+// A page that passes px: { key, kind } opens with a full-width top made from its own heading, first lines and facts,
+// and shows three sold homes under its main part. The photo and the sold cards are not kept here: the main site hands
+// them over with the frame (a <template id="px-feed"> in the borrowed page), so they are always the site's own and a
+// home that leaves the sold list leaves these pages too. merge() slots them in; with no feed the top has no photo.
+const PX_TOWN = { "stoke-on-trent": "stoke", "newcastle-under-lyme": "stoke", staffordshire: "stoke", stafford: "stoke", cannock: "stoke", lichfield: "stoke", "burton-upon-trent": "stoke", tamworth: "stoke",
+  birmingham: "wm", dudley: "wm", "west-bromwich": "wm", wolverhampton: "wm", walsall: "wm", solihull: "wm", "sutton-coldfield": "wm", coventry: "wm", warwickshire: "mix", "leamington-spa": "mix", nuneaton: "mix", rugby: "mix" };
+export const pxKey = (slug, D) => PX_TOWN[slug] || (D ? (/^(ST|DE)\d/.test(D) ? "stoke" : /^(B|DY|WV|WS)\d/.test(D) ? "wm" : "mix") : "mix");
+// Where the sold list has no home nearby (Warwickshire): a photo the site already uses, of homes in Leamington Spa.
+const pxU = (w) => `https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?w=${w}&amp;q=72&amp;auto=format&amp;fit=crop`;
+const PX_STATIC = { mix: `<img src="${pxU(1400)}" srcset="${[640, 960, 1400, 1920].map((w) => pxU(w) + " " + w + "w").join(", ")}" sizes="100vw" alt="A church spire and red-brick houses above the river in Leamington Spa" width="1600" height="700" loading="eager" fetchpriority="high" style="object-position:50% 45%" onerror="this.remove()">` };
+function pxTop(o) {
+  const cta = /<div class="rp-cta">([\s\S]*?)<\/div>/.exec(o.top || ""), found = cta ? [...cta[1].matchAll(/<a class="btn[^"]*" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]) : [];
+  const btns = (found.length ? found.slice(0, 2) : o.px.btns || []).map(([href, text], i) => `<a class="px-btn ${i ? "px-o" : "px-w"}" href="${href}">${text}</a>`).join("");
+  return `<style id="px-css">${PX_CSS}</style><section class="px-hero px-k-rep"><!--px-photo:${o.px.key}:${o.px.kind}--><div class="px-hero-in"><p class="px-crumbs">` +
+    o.crumbs.map(([name, href], i) => (i < o.crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name))).join("") + `</p><p class="px-kick">${o.px.kick}</p><h1>${esc(o.h1)}</h1>
+<p class="px-lede">${o.lede}</p>${btns ? `<div class="px-btns">${btns}</div>` : ""}<ul class="px-facts">${o.meta.map((m) => `<li>${m.replace(/<[^>]+>/g, "")}</li>`).join("")}</ul></div></section>`;
+}
+// Slots the main site's photo and sold strip into a page (feed is the parsed px-feed, or null).
+export function pxFill(main, feed) {
+  return main.replace(/class="px-hero px-k-rep"><!--px-photo:([a-z]+):([a-z]+)-->/g, (all, key, kind) => { const img = (feed && feed[key] && feed[key][kind]) || PX_STATIC[key] || ""; return (img ? 'class="px-hero px-k-rep">' : 'class="px-hero px-k-rep px-nop">') + img; })
+    .replace(/<!--px-sold:([a-z]+)-->/g, (all, key) => (feed && feed[key] && typeof feed[key].sold === "string" ? feed[key].sold : ""));
+}
+export function pxFeedOf(shell) {
+  try { const m = /<template id="px-feed">([\s\S]*?)<\/template>/.exec(shell); return m ? JSON.parse(m[1]) : null; } catch (e) { return null; }
+}
+
 function frame(o) {
-  // o: crumbs, h1, lede, meta, top (tiles + buttons), body, toc, cta [h, p]
+  // o: crumbs, h1, lede, meta, top (tiles + buttons), body, toc, cta [h, p], px (optional: photo top and sold homes)
+  if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}
+<div class="layout"><article>
+${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
+<div class="rp-body">
+${o.body}
+</div></article>
+${aside(o.toc)}
+</div></div><!--px-sold:${o.px.key}-->${ctaBand(o.cta[0], o.cta[1])}${JS}`;
   return `<div class="wrap rp">${CSS}
 ${crumbsHtml(o.crumbs)}
 <div class="layout"><article>
@@ -538,7 +574,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   if (t.low && t.low.length) toc.push(["low", "Most affordable streets"]);
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"]);
   const main = frame({
-    crumbs, h1,
+    crumbs, h1, px: { key: pxKey(t.slug), kind: "rep", kick: "House price report" },
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
     meta: metaLine(t.built, t.latest),
     top: tiles(t, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
@@ -624,7 +660,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
   if (local) toc.push(["local", local.title]);
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"], ["nearby", "Nearby postcodes"]);
   const main = frame({
-    crumbs, h1,
+    crumbs, h1, px: { key: pxKey(d.town, D), kind: "rep", kick: "House price report" },
     lede: `Homes in ${D} (${esc(withTown)}) sold for a middle price of ${gbp(d.med)} in the 12 months to ${month}${d.chg == null ? "" : ", " + pctWords(d.chg) + " the year before"}.${cmp}`,
     meta: metaLine(d.built, d.latest),
     top: tiles(d, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide#${D}">See every sale in ${D}</a></div>` +
@@ -813,7 +849,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
   if (nowSec) toc.push(["now", "The market right now"]);
   toc.push(["which", "Which valuation you need"], ["selling", "If you decide to sell"], ["faq", "Questions people ask"]);
   const main = frame({
-    crumbs, h1,
+    crumbs, h1, px: { key: pxKey(t.slug), kind: "val", kick: "House valuation", btns: [["/instant-valuation", "Get an instant estimate"], ["/sell#form", "Book a written valuation"]] },
     lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. There are three free ways to find out.`,
     meta: metaLine(t.built, t.latest),
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
@@ -990,7 +1026,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   if (local) toc.push(["local", local.title]);
   toc.push(["latest", "Latest sales"], ["worth", "What your home is worth"], ["faq", "Questions people ask"]);
   const main = frame({
-    crumbs, h1,
+    crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
     lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within one working day, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
@@ -1172,7 +1208,8 @@ export function merge(shell, page, base = "https://assuredestates.co.uk") {
   // the form here is always the site's own and a restyle carries over. Without it the plain button box stays.
   const card = formCard(shell.slice(a, z));
   const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
-  return head + `<main>${main}</main>` + tail;
+  tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
+  return head + `<main>${pxFill(main, pxFeedOf(shell))}</main>` + tail;
 }
 
 export function formCard(mainHtml) {
