@@ -23,7 +23,12 @@ const RS_HOME = __HOME__;
 const RS_JS = __JS__;
 const RS_SOLD = __SOLD__;
 const RS_WM = (/<svg class="hx-wm"[\s\S]*?<\/svg>/.exec(RS_HDR) || [""])[0];
-const RS_FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">';
+const RS_FONT_URL = "https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;400;500;600;700&display=swap";
+// one font sheet, loaded without holding up the first paint (RS_FAST false = the old blocking link)
+const RS_FAST = true;
+const RS_FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + (RS_FAST
+  ? '<link rel="preload" as="style" href="' + RS_FONT_URL + '" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link href="' + RS_FONT_URL + '" rel="stylesheet"></noscript>'
+  : '<link href="' + RS_FONT_URL + '" rel="stylesheet">');
 
 // ---- colours ----
 const RS_HEX = {
@@ -378,6 +383,8 @@ async function rsHtml(html, path, mapped) {
   h = rsColours(h);
   const cls = "rs" + (home ? " rs-home" : " rs-in");
   h = h.replace(/<html\b([^>]*)>/, (m, a) => (/class="/.test(a) ? "<html" + a.replace(/class="/, 'class="' + cls + " ") + ">" : "<html" + a + ' class="' + cls + '">'));
+  // the page's own Google font links go: ours (below) carries every font the new look uses
+  if (RS_FAST) h = h.replace(/<link\b[^>]*fonts\.googleapis\.com\/css2[^>]*rel="stylesheet"[^>]*>/g, "").replace(/<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/g, "");
   const head = RS_FONTS + '<style id="rs-css">' + RS_CSS + "</style>";
   const hdr = RS_HDR.replace('class="hx-hdr"', 'class="hx-hdr' + (home ? "" : " hx-solid hx-inner") + '"');
   const js = "<script>" + RS_JS + "</script>";
