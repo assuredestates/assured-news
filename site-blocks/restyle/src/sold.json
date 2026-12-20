@@ -231,6 +231,102 @@
   "zoom": 16
  },
  {
+  "slug": "century-way-halesowen",
+  "street": "Century Way",
+  "town": "Halesowen",
+  "price": 280000,
+  "kind": "4 bed town house",
+  "noun": "home",
+  "ours": false,
+  "note": "Owned by our founders",
+  "plan": true,
+  "lede": "A four-bedroom town house over three floors in Halesowen, sold for &pound;280,000.",
+  "facts": [
+   [
+    "Bedrooms",
+    "4"
+   ],
+   [
+    "Bathrooms",
+    "2"
+   ],
+   [
+    "Floors",
+    "3"
+   ],
+   [
+    "Tenure",
+    "Freehold"
+   ],
+   [
+    "EPC rating",
+    "C"
+   ]
+  ],
+  "about": [
+   "A modern four-bedroom town house arranged over three floors, with a garage and a driveway at the side.",
+   "On the ground floor there is an entrance hall, a WC, a fitted kitchen and a living room that opens onto the garden. The first floor has two bedrooms and the family bathroom. On the top floor are two more bedrooms, one with its own shower room, and a storage room.",
+   "Outside there is an enclosed garden at the back, with fenced boundaries."
+  ],
+  "alt": [
+   "The living room",
+   "The kitchen",
+   "The kitchen",
+   "The ground floor WC",
+   "The hall and stairs",
+   "A first floor room used as a lounge",
+   "A first floor room used as a lounge",
+   "The landing",
+   "A bedroom",
+   "A bedroom",
+   "A bedroom with fitted wardrobes",
+   "A bedroom",
+   "The bathroom",
+   "The shower room",
+   "The view from an upstairs window",
+   "The back of the house",
+   "The rear garden"
+  ],
+  "where": "Century Way, Halesowen B63 2TQ",
+  "zoom": 16
+ },
+ {
+  "slug": "cradley-park-road-netherton",
+  "street": "Cradley Park Road",
+  "town": "Netherton, Dudley",
+  "price": 220000,
+  "kind": "Terraced house",
+  "noun": "home",
+  "ours": false,
+  "note": "Owned by our founders",
+  "lede": "A well-kept terraced house with a landscaped garden in Netherton, Dudley, sold for &pound;220,000.",
+  "facts": [
+   [
+    "Type",
+    "Terraced house"
+   ],
+   [
+    "Tenure",
+    "Freehold"
+   ]
+  ],
+  "about": [
+   "A well-presented terraced house set back behind a lawned front garden.",
+   "Inside there is a bright living room with a feature fireplace, a cloakroom and a modern bathroom with a bath and a fitted vanity unit.",
+   "The back garden is a real feature: planted borders, a lawn with stepping stones, a garden room and a covered seating area."
+  ],
+  "alt": [
+   "The front of the house and its garden",
+   "The living room",
+   "The cloakroom",
+   "The bathroom",
+   "The back of the house and garden",
+   "The covered seating area in the garden"
+  ],
+  "where": "Cradley Park Road, Netherton, Dudley DY2 9SP",
+  "zoom": 16
+ },
+ {
   "slug": "mount-pleasant-redditch-hotel",
   "street": "Mount Pleasant",
   "town": "Redditch",
