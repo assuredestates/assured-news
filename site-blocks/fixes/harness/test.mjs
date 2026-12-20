@@ -1,5 +1,6 @@
 // Behaviour tests for Fixes v1, in a real browser, on live pages passed through the block locally.
 // Nothing is sent: form posts are caught. Run: NODE_USE_ENV_PROXY=1 node harness/test.mjs [group ...]
+// After a deploy, FX_LIVE=1 runs the same checks against the live site itself.
 import fs from "node:fs";
 import { launch, open, sideways, ORIGIN } from "./lib.mjs";
 const only = process.argv.slice(2), want = (g) => !only.length || only.includes(g);
