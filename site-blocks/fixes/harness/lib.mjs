@@ -12,6 +12,7 @@ const TS_STUB = `window.turnstile={render:function(el,o){el.setAttribute("data-t
 // FX_LIVE=1 tests the live site as it is (after a deploy): pages are not passed through the local block. Posts are
 // still caught and never sent.
 export const LIVE = process.env.FX_LIVE === "1";
+const PACE = Number(process.env.FX_PACE || 0);
 const liveWorker = { default: { fetch: (req) => fetch(req.url, { headers: req.headers, redirect: "manual" }) } };
 let workerP = null;
 export function worker() { return (workerP = workerP || (LIVE ? Promise.resolve(liveWorker) : import("../dist/test-worker.mjs?" + Date.now()).then((m) => m))); }
@@ -43,7 +44,8 @@ export async function open(browser, path, width = 1440, opts = {}) {
       return route.fulfill({ status: res.status, headers, body: Buffer.from(await res.arrayBuffer()) });
     } catch (e) { page.errs.push("worker: " + e.message); return route.fulfill({ status: 500, body: String(e) }); }
   });
-  if (path != null) { await page.goto(ORIGIN + path, { waitUntil: "load", timeout: 60000 }); await page.waitForTimeout(opts.wait || 900); }
+  // FX_PACE=<ms> waits before each page load. Use it for live runs: the site is on a small CPU allowance.
+  if (path != null) { if (PACE) await new Promise((r) => setTimeout(r, PACE)); await page.goto(ORIGIN + path, { waitUntil: "load", timeout: 60000 }); await page.waitForTimeout(opts.wait || 900); }
   return page;
 }
 export const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
