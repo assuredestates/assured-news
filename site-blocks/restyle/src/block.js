@@ -11,7 +11,7 @@ const RS_SV = true;
 // Tab icon in the new look (20 Dec 2026): the icon addresses are answered here; RS_ICON_ON false gives the old files back.
 const RS_ICON_ON = true;
 const RS_ICONS = __ICONS__;
-function rsIco(h) { return RS_ICON_ON ? h.split("?v=sky2").join("?v=ae1") : h; }
+function rsIco(h) { return RS_ICON_ON ? h.split("?v=sky2").join("?v=ae1").split('/og-share.jpg"').join('/og-share.jpg?v=ae1"') : h; }
 function rsIcon(p) {
   const ic = RS_ICONS[p]; if (!ic) return null;
   const bin = atob(ic[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -196,7 +196,7 @@ async function rsSoldRoute(request, p, inner, env, ctx) {
 }
 async function rsMedia(request, p, ctx) {
   const m = /^\/sold-media\/([a-z0-9-]+)\/([a-z0-9-]+\.(jpg|png))$/.exec(p);
-  if (!m || (m[1] !== "auction-examples" && !RS_SOLD.some((x) => x.slug === m[1]))) return new Response("Not found", { status: 404 });
+  if (!m || (m[1] !== "auction-examples" && m[1] !== "site" && !RS_SOLD.some((x) => x.slug === m[1]))) return new Response("Not found", { status: 404 });
   const key = new Request(new URL(request.url).origin + p + "?v=__MEDIA_SHA__");
   let cache = null;
   try { cache = caches.default; const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
@@ -406,6 +406,7 @@ async function rsFetch(request, env, ctx, inner) {
   if (request.method === "GET" || request.method === "HEAD") {
     try {
       if (RS_ICON_ON && RS_ICONS[url.pathname]) return rsIcon(url.pathname);
+      if (RS_ICON_ON && url.pathname === "/og-share.jpg") { const og = await rsMedia(request, "/sold-media/site/og-share.jpg", ctx); if (og && og.status === 200) return og; }
       if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);
       if (p === "/sold" || p.indexOf("/sold/") === 0) {
         if (url.pathname !== p) return Response.redirect(url.origin + p, 301);
