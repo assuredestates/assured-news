@@ -107,6 +107,8 @@ const GV_CSS = `<style id="gv-css">
 .iv-facts{display:grid;gap:10px;margin:0 0 16px}
 .iv-fact{background:#F3EFE6;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;color:#12213F}
 .iv-fact b{display:block;font-size:13px;letter-spacing:.02em;color:#5B5E66;font-weight:700;margin-bottom:2px}
+.iv-follow{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:15px;line-height:1.45;color:#22262B;cursor:pointer}
+.iv-follow input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:#12213F}
 </style>`;
 // Runs in the visitor's browser, in place of the page's first script (it sets the same flag, so that one stands down).
 function GV_SCRIPT() {
@@ -241,8 +243,8 @@ function GV_SCRIPT() {
     // A copy by email, once, to the address just given. Silent if it cannot be sent: the estimate is on the page.
     if (e && r.tk && !st.mailed) {
       st.mailed = 1; var em = f.elements.email.value.trim();
-      fetch("/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tk: r.tk, postcode: st.pc, type: st.type, beds: st.beds, email: em }) })
-        .then(function (x) { return x.json(); }).then(function (j) { var res = D.querySelector("#iv-3 .iv-res"); if (j && j.ok && res) { var n = D.createElement("p"); n.className = "iv-small"; n.id = "iv-mailed"; n.textContent = "We have emailed a copy of this estimate to " + em + "."; res.appendChild(n); track("Instant estimate emailed"); } })
+      fetch("/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tk: r.tk, postcode: st.pc, type: st.type, beds: st.beds, email: em, follow: !!(f.elements.follow && f.elements.follow.checked) }) })
+        .then(function (x) { return x.json(); }).then(function (j) { var res = D.querySelector("#iv-3 .iv-res"); if (j && j.ok && res) { var n = D.createElement("p"); n.className = "iv-small"; n.id = "iv-mailed"; n.textContent = "We have emailed a copy of this estimate to " + em + "." + (j.follow ? " As you asked, we will email you once more in about a week." : ""); res.appendChild(n); track("Instant estimate emailed"); } })
         .catch(function () {});
     }
     var v = $("iv-visit");
@@ -263,5 +265,8 @@ function gvPage(h) {
   swap("<p>We take the homes of your type that sold near your postcode over the last 12 months, from HM Land Registry records, and show the middle price with the range most of the similar homes nearby sold within. Older sales are adjusted for how prices in the area have moved since.</p>",
     "<p>We take the homes of your type that sold within a quarter of a mile of your postcode in the last 12 months, and show the middle price with the range most of them sold within. If there are too few, we look further back in time, up to three years, and never further away. Older sales are adjusted for how prices in the area have moved since. If there are still too few, we do not give an instant figure and value your home by hand instead.</p>");
   swap("<span>From HM Land Registry sold prices</span>", "<span>From sales within a quarter of a mile</span>");
+  // The tick box for the one follow-up email (never ticked for the visitor).
+  const TS = '<input class="lb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="lb-ts" id="iv-ts"></div>';
+  swap(TS, '<label class="iv-follow" for="iv-follow"><input type="checkbox" id="iv-follow" name="follow" value="1"><span>Email me once more in about a week with my next steps. One email only, and I can unsubscribe.</span></label>' + TS);
   return grHead(h, GV_CSS, "gv-css");
 }

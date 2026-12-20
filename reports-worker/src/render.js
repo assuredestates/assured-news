@@ -1120,6 +1120,18 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
   return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: index.built }) };
 }
 
+// What the unsubscribe link in the follow-up email shows.
+export function stopPage(ok) {
+  const h1 = ok ? "You will not get the follow-up email" : "That link did not work";
+  const main = `<div class="wrap rp">${CSS}<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/instant-valuation">Instant valuation</a></div>
+<div class="layout"><article><h1>${h1}</h1>
+<p class="lede">${ok ? "We have taken your email address off the list for the one-week follow-up, and we will not add it again. You do not need to do anything else." : "The unsubscribe link was incomplete, perhaps cut short by your email program. Reply to the email, or write to enquiries@assuredestates.co.uk, and we will stop it by hand."}</p>
+${ok ? "<p>If you ask us for another instant valuation in future, the copy you request will still be emailed to you. To have your details removed altogether, write to enquiries@assuredestates.co.uk.</p>" : ""}
+<div class="rp-cta"><a class="btn" href="/">Back to the home page</a><a class="btn rp-ghost" href="/privacy">Privacy notice</a></div>
+</article></div></div>`;
+  return { path: "", title: ok ? "Unsubscribed" : "Unsubscribe link not recognised", desc: "", h1, main, noindex: true, status: ok ? 200 : 400 };
+}
+
 export function notFoundPage() {
   const main = `<div class="wrap rp">${CSS}<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/market-reports">Market reports</a></div>
 <div class="layout"><article><h1>We do not have a report for that place yet</h1>
