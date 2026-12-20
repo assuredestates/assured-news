@@ -1,0 +1,136 @@
+// Run: node --test reports-worker/test/
+// Renders every report from the real figures in site-data/reports and checks each page, then drives the Worker
+// with a stand-in for the main site and for GitHub.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { hubPage, townPage, districtPage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
+import worker from "../src/index.js";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.join(here, "..", "..", "site-data", "reports");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Property glossary</title>
+<meta name="description" content="old description"><link rel="canonical" href="https://assuredestates.co.uk/glossary">
+<meta property="og:title" content="old"><meta property="og:description" content="old"><meta property="og:url" content="https://assuredestates.co.uk/glossary"><meta property="og:type" content="website">
+<meta property="og:image" content="https://assuredestates.co.uk/og-share.jpg">
+<script type="application/ld+json">{"@type":"DefinedTermSet"}</script></head>
+<body><header id="hdr">HEADER</header><main><div class="wrap"><h1>Property glossary</h1></div></main><footer id="ae-foot">FOOTER</footer></body></html>`;
+
+const index = read("index.json");
+const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index))];
+const known = new Set(pages.map((p) => p.path));
+
+test("there is a page for the hub, every town and every postcode", () => {
+  assert.equal(pages.length, 1 + index.towns.length + index.districts.length);
+  assert.equal(known.size, pages.length, "page addresses are unique");
+  assert.ok(index.towns.length >= 20 && index.districts.length >= 100);
+});
+
+test("every page is complete and tidy", () => {
+  const titles = new Set(), descs = new Set();
+  for (const p of pages) {
+    const where = p.path;
+    assert.equal((p.main.match(/<h1[\s>]/g) || []).length, 1, where + ": one h1");
+    assert.ok(!/undefined|NaN|\bnull\b|\[object/.test(p.main), where + ": no blanks leaking into the page");
+    assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
+    assert.ok(!/1%\s*\+\s*VAT|no sale,? no fee/i.test(p.main), where + ": no fee promises");
+    assert.ok(p.title.length >= 20 && p.title.length <= 70, where + ": title length " + p.title.length);
+    assert.ok(p.desc.length >= 70 && p.desc.length <= 160, where + ": description length " + p.desc.length);
+    assert.ok(!titles.has(p.title), where + ": title is unique"); titles.add(p.title);
+    assert.ok(!descs.has(p.desc), where + ": description is unique"); descs.add(p.desc);
+    assert.ok(p.main.includes("Contains HM Land Registry data"), where + ": licence line");
+    assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
+    for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports)[^"#]*)/g)) assert.ok(known.has(m[1]), where + ": link to a page that exists: " + m[1]);
+    for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
+    const ids = [...p.main.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, where + ": ids are unique");
+    const ld = JSON.parse(JSON.stringify(p.ld));
+    assert.equal(ld["@graph"][0]["@type"], "BreadcrumbList");
+    assert.ok(ld["@graph"].some((g) => g["@type"] === "FAQPage" && g.mainEntity.length >= 3), where + ": questions in structured data");
+  }
+});
+
+test("figures on the page match the data", () => {
+  const t = read("town/stoke-on-trent.json"), p = townPage(t, index);
+  assert.ok(p.main.includes(gbp(t.med)) && p.title.startsWith("Stoke-on-Trent house prices"));
+  for (const d of t.dists) assert.ok(p.main.includes(`href="/house-prices/${d.d.toLowerCase()}"`), "links to " + d.d);
+  const d = read("district/ST4.json"), q = districtPage(d, index);
+  assert.ok(q.main.includes(gbp(d.med)) && q.main.includes('href="/house-prices/stoke-on-trent"') && q.main.includes('href="/price-guide#ST4"'));
+  assert.equal((q.main.match(/data-k="/g) || []).length, d.streets.length, "every street is listed");
+});
+
+test("text from the data is escaped", () => {
+  assert.equal(esc(`<b a="1">&'`), "&lt;b a=&quot;1&quot;&gt;&amp;&#39;");
+  const d = JSON.parse(JSON.stringify(read("district/ST4.json")));
+  d.streets[0].s = `<script>alert(1)</script>`; d.recent[0].street = `"><img src=x>`;
+  const p = districtPage(d, index);
+  assert.ok(!p.main.includes("<script>alert(1)") && !p.main.includes("<img src=x>"));
+});
+
+test("merge puts a page inside the site's header and footer", () => {
+  const html = merge(SHELL, pages[1]);
+  assert.ok(html.includes("HEADER") && html.includes("FOOTER") && html.includes("og-share.jpg"));
+  assert.ok(html.includes(`<title>${esc(pages[1].title)}</title>`) && !html.includes("Property glossary") && !html.includes("old description") && !html.includes("DefinedTermSet"));
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert.ok(html.includes(`<link rel="canonical" href="https://assuredestates.co.uk${pages[1].path}">`));
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  const nf = merge(SHELL, notFoundPage());
+  assert.ok(nf.includes('name="robots" content="noindex"') && !nf.includes('rel="canonical"'));
+  assert.throws(() => merge("<html><body>no main</body></html>", pages[0]));
+});
+
+test("sitemap lists every report once", () => {
+  const xml = sitemapXml(index);
+  assert.equal((xml.match(/<loc>/g) || []).length, pages.length);
+  for (const p of pages) assert.ok(xml.includes(`<loc>https://assuredestates.co.uk${p.path}</loc>`));
+  assert.ok(xml.includes(`<lastmod>${index.built}</lastmod>`));
+});
+
+// ---------- the Worker ----------
+const realFetch = globalThis.fetch;
+function env(o = {}) {
+  return { SITE_ORIGIN: "https://assuredestates.co.uk", DATA_URL: "https://data.test/reports",
+    SITE: { fetch: async (req) => new Response(new URL(req.url).pathname === "/glossary" ? SHELL : "MAIN SITE " + new URL(req.url).pathname, { status: 200 }) }, ...o };
+}
+const get = (p, e = env(), init) => worker.fetch(new Request("https://assuredestates.co.uk" + p, init), e);
+
+test("worker serves the reports and leaves everything else to the main site", async () => {
+  let dataCalls = 0;
+  globalThis.fetch = async (u) => {
+    dataCalls++;
+    const f = String(u).replace("https://data.test/reports/", "");
+    return fs.existsSync(path.join(DATA, f)) ? new Response(fs.readFileSync(path.join(DATA, f), "utf8"), { status: 200 }) : new Response("no", { status: 404 });
+  };
+  try {
+    let r = await get("/market-reports");
+    assert.equal(r.status, 200); assert.match(await r.text(), /House price reports/);
+    r = await get("/house-prices/stoke-on-trent");
+    assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "public, max-age=300");
+    const html = await r.text();
+    assert.ok(html.includes("HEADER") && html.includes("Stoke-on-Trent house prices: sold price report"));
+    r = await get("/house-prices/st4");
+    assert.equal(r.status, 200); assert.match(await r.text(), /ST4 house prices: Stoke and Trent Vale/);
+    r = await get("/house-prices/ST4");
+    assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/house-prices/st4");
+    r = await get("/house-prices/st4/");
+    assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/house-prices/st4");
+    r = await get("/house-prices");
+    assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/market-reports");
+    r = await get("/house-prices/zz99");
+    assert.equal(r.status, 404); assert.equal(r.headers.get("x-robots-tag"), "noindex");
+    r = await get("/house-prices/sitemap.xml");
+    assert.equal(r.status, 200); assert.equal(((await r.text()).match(/<loc>/g) || []).length, pages.length);
+    r = await get("/glossary");
+    assert.equal(await r.text(), SHELL, "other addresses go to the main site untouched");
+    r = await get("/house-prices-guide");
+    assert.equal(await r.text(), "MAIN SITE /house-prices-guide");
+    r = await get("/market-reports", env(), { method: "POST" });
+    assert.equal(r.status, 405);
+    const before = dataCalls;
+    await get("/house-prices/st4");
+    assert.equal(dataCalls, before, "figures are kept in memory between requests");
+  } finally { globalThis.fetch = realFetch; }
+});
