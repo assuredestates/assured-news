@@ -28,6 +28,17 @@ async function grRoute(request) {
     const html = gcPageHtml(await res.text(), m[1]);
     return html ? grReply(res, html) : null;
   }
+  // The report pages have their own Worker on exact addresses, which Cloudflare does not match once a "?" follows
+  // (a tracking code, say). Those land here: send them to the plain address.
+  if ((p === "/market-reports" || p === "/house-prices") && url.search) return new Response(null, { status: 301, headers: { location: "/market-reports", "cache-control": "public, max-age=3600" } });
+  if (p === "/robots.txt" && GR_REPORTS) {
+    const res = await AE_MAIN.fetch(request, GR_ENV);
+    if (!res || res.status !== 200) return res;
+    let t = await res.text();
+    const line = "Sitemap: https://assuredestates.co.uk/house-prices/sitemap.xml";
+    if (/^Sitemap:/m.test(t) && !t.includes(line)) t = t.replace(/\s*$/, "\n" + line + "\n");
+    return grReply(res, t);
+  }
   if (p === "/sitemap.xml") {
     const res = await lbRoute(request);
     if (!res || res.status !== 200) return res;

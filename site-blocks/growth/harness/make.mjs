@@ -5,6 +5,9 @@ const root = new URL("..", import.meta.url).pathname;
 const parts = fs.readdirSync(root + "block").filter((f) => /^\d\d-.*\.js$/.test(f)).sort();
 const block = parts.map((f) => fs.readFileSync(root + "block/" + f, "utf8").trimEnd()).join("\n\n") + "\n// ---------- end of Growth v1 ----------\n";
 fs.writeFileSync(root + "dist/growth-block.js", block);
+// The same block with the links to the house price report pages switched off, for use while those pages are not live.
+if (block.split("const GR_REPORTS = true;").length !== 2) throw new Error("GR_REPORTS line not found");
+fs.writeFileSync(root + "dist/growth-block-noreports.js", block.replace("const GR_REPORTS = true;", "const GR_REPORTS = false;"));
 const eng = fs.readFileSync("/mnt/project-files/website-engagement/code/eng-block.js", "utf8");
 const lb = fs.readFileSync("/mnt/project-files/website-lead-boost/lead-boost-block.js", "utf8");
 const stubs = `
