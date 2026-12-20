@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +20,7 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 <body><header id="hdr">HEADER</header><main><div class="wrap"><h1>Property glossary</h1></div></main><footer id="ae-foot">FOOTER</footer></body></html>`;
 
 const index = read("index.json");
-const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)),
+const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)), ...index.towns.map((t) => sellFastPage(read(`town/${t.slug}.json`), index)),
   ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index)];
 const streets = read("street/index.json");
 const streetPages = Object.keys(streets).flatMap((d) => { const sd = read(`street/${d}.json`); return streets[d].map((u) => streetPage(sd, u, index)); });
@@ -32,7 +32,7 @@ const isPlace = (p) => index.places.some((x) => p.path === "/estate-agents-" + x
 const mainSite = new Set(index.towns.flatMap((t) => ["/estate-agents-" + t.slug, "/property-auction-" + t.slug]));
 
 test("there is a page for the hub, every town (report and valuation), every postcode, every neighbourhood and probate valuations", () => {
-  assert.equal(nReports, 1 + 2 * index.towns.length + index.districts.length + index.places.length + 1);
+  assert.equal(nReports, 1 + 3 * index.towns.length + index.districts.length + index.places.length + 1);
   assert.equal(streetPages.length, index.street_pages);
   assert.ok(streetPages.length >= 1000);
   assert.ok(index.places.length >= 10);
@@ -236,4 +236,14 @@ test("worker serves a street page and answers 404 for a street it does not have"
     assert.equal((await get("/house-prices/zz99/" + u)).status, 404);
     assert.equal((await get("/house-prices/ST4/" + u.toUpperCase())).status, 301);
   } finally { globalThis.fetch = realFetch; }
+});
+
+test("a sell fast page is honest: no fee figure, no promise, and it says we do not buy homes", () => {
+  const t = read("town/stoke-on-trent.json");
+  const live = { ST4: { t: 1797700000, fs: 300, so: 80, sp: 21, dom: 70 }, ST6: { t: 1797700000, fs: 200, so: 60, sp: 23, dom: 55 } };
+  const p = sellFastPage(t, index, undefined, { live });
+  assert.equal(p.path, "/sell-my-house-fast-stoke-on-trent");
+  assert.ok(p.main.includes('id="speed"') && p.main.includes("55 days") && p.main.includes("We do not buy homes ourselves"));
+  assert.ok(!/\d(\.\d)?% \+ VAT|guarantee/i.test(p.main));
+  assert.ok(!sellFastPage(t, index).main.includes('id="speed"'));
 });
