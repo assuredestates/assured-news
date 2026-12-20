@@ -345,6 +345,47 @@
   "zoom": 16
  },
  {
+  "slug": "drayton-road-longton",
+  "street": "Drayton Road",
+  "town": "Longton",
+  "price": 120000,
+  "kind": "Semi-detached bungalow",
+  "noun": "home",
+  "ours": true,
+  "note": "Driveway, carport, garage and landscaped garden",
+  "lede": "A semi-detached bungalow in Longton, Stoke-on-Trent, sold by Assured Estates for &pound;120,000.",
+  "facts": [
+   [
+    "Type",
+    "Semi-detached bungalow"
+   ],
+   [
+    "Parking",
+    "Driveway and garage"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A semi-detached bungalow set back behind a planted front garden, with a long driveway, a carport and a garage.",
+   "Inside there is a living room with a bay window and a feature fireplace, a fitted kitchen and carpeted bedrooms.",
+   "At the back is a paved patio with a pergola, leading to a landscaped garden with gravel paths and mature planting."
+  ],
+  "alt": [
+   "The front of the bungalow",
+   "The living room",
+   "The kitchen",
+   "A bedroom",
+   "A bedroom",
+   "The patio",
+   "The rear garden"
+  ],
+  "where": "Drayton Road, Longton, Stoke-on-Trent ST3 1BA",
+  "zoom": 16
+ },
+ {
   "slug": "mount-pleasant-redditch-hotel",
   "street": "Mount Pleasant",
   "town": "Redditch",
