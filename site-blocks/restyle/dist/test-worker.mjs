@@ -2026,7 +2026,7 @@ async function rsSoldRoute(request, p, inner, env, ctx) {
   // everything the frame page carried between its header and footer goes; the sold page takes its place
   html = html.slice(0, a) + main + html.slice(b + 7);
   html = rsMeta(html, title, desc, p);
-  html = await rsHtml(html, p, true);
+  html = rsAuc(await rsHtml(html, p, true));
   const hd = new Headers(frame.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
   hd.set("content-type", "text/html; charset=utf-8"); hd.set("cache-control", "public, max-age=300");
   return new Response(html, { status: 200, headers: hd });
