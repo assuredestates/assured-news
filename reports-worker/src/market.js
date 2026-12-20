@@ -5,11 +5,11 @@
 //     in Cloudflare KV (binding PD), for at most 58 days (their terms allow 60).
 //   * The key is the Worker secret PROPERTYDATA_KEY. Without the key or the KV binding every function here does
 //     nothing and the pages simply leave the section out.
-//   * Credits and speed are capped: four lookups per district, one district a minute at most (the plan allows
+//   * Credits and speed are capped: five lookups per district, one district a minute at most (the plan allows
 //     12 calls per 30 seconds and the instant valuation shares that), and daily and monthly ceilings.
 const API = "https://api.propertydata.co.uk/";
 const DAY = 86400;
-export const FRESH_DAYS = 30, KEEP_DAYS = 58, COST = 4;
+export const FRESH_DAYS = 30, KEEP_DAYS = 58, COST = 5;
 const mem = { snap: null, at: 0, busy: new Set() };
 
 const median = (a) => {
@@ -36,8 +36,30 @@ export function listings(text) {
   } catch (e) { return out; }
 }
 
-export function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
+// Homes to rent now: [{ w: rent a week, b: bedrooms }], scanned as text for the same reason.
+export function lettings(text) {
+  const out = [];
+  const re = /"price":(\d+)[^{}]*?"bedrooms":(null|\d+)/g;
+  let m;
+  while ((m = re.exec(text))) out.push({ w: +m[1], b: m[2] === "null" ? null : +m[2] });
+  return out;
+}
+const perMonth = (w) => Math.round((w * 52) / 12 / 5) * 5;          // a week's rent -> a calendar month, to the nearest 5 pounds
+
+// The rent fields of a summary. rv marks that rents were looked up, even when there were too few to show.
+export function rentFields(rentsText) {
+  const o = { rv: 1 };
+  if (!/"status":"success"/.test(rentsText || "")) return o;
+  const ls = lettings(rentsText).filter((l) => l.w >= 40 && l.w <= 2500);      // leaves out rooms, garages and mistyped rents
+  if (ls.length < 10) return o;
+  o.rt = perMonth(median(ls.map((l) => l.w))); o.rn = ls.length;
+  o.rb = [1, 2, 3, 4].map((b) => { const g = ls.filter((l) => (b === 4 ? l.b >= 4 : l.b === b)); return g.length >= 5 ? [b, perMonth(median(g.map((l) => l.w))), g.length] : null; }).filter(Boolean);
+  return o;
+}
+
+export function summarise({ pricesText, demand, sqfHead, yields, rentsText }, nowSec) {
   const s = { t: nowSec };
+  if (rentsText != null) Object.assign(s, rentFields(rentsText));
   const ls = listings(pricesText || "").filter((l) => l.p >= 20000);      // leaves out garages, parking spaces and part shares
   if (ls.length >= 10) {
     s.ask = median(ls.map((l) => l.p)); s.an = ls.length;
@@ -68,7 +90,9 @@ export function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
 export const usable = (s) => !!s && !s.err && (s.fs != null || s.ask != null || s.sqf != null);
 const ageDays = (s, nowSec) => (nowSec - (s.t || 0)) / DAY;
 export const show = (s, nowSec) => (usable(s) && ageDays(s, nowSec) < KEEP_DAYS ? s : null);        // never shown past 58 days
-const due = (s, nowSec) => !s || ageDays(s, nowSec) >= (s.err ? 7 : FRESH_DAYS);                     // a failed district is retried after a week
+// A failed district is retried after a week. A good summary from before rents were added is topped up (one lookup).
+const needsRents = (s) => usable(s) && s.rv == null;
+const due = (s, nowSec) => !s || ageDays(s, nowSec) >= (s.err ? 7 : FRESH_DAYS) || needsRents(s);
 
 // ---------- storage ----------
 export const ready = (env) => !!(env && env.PD && env.PROPERTYDATA_KEY);
@@ -109,11 +133,16 @@ export async function refresh(env, D, nowSec = Math.floor(Date.now() / 1000)) {
     const [gate, usedDay, usedMon] = await Promise.all([env.PD.get("gate"), env.PD.get(kDay), env.PD.get(kMon)]);
     const nDay = parseInt(usedDay, 10) || 0, nMon = parseInt(usedMon, 10) || 0;
     if (gate) return null;
-    if (nDay + COST > cap(env, "PD_DAILY_CREDITS", 240) || nMon + COST > cap(env, "PD_MONTHLY_CREDITS", 800)) { console.log("pd ceiling reached", nDay, nMon); return null; }
+    // A summary that is still fresh but has no rents yet only needs the one rents lookup.
+    const old = ((await snapshot(env)) || { d: {} }).d[D];
+    const topUp = needsRents(old) && ageDays(old, nowSec) < FRESH_DAYS;
+    const cost = topUp ? 1 : COST;
+    if (nDay + cost > cap(env, "PD_DAILY_CREDITS", 240) || nMon + cost > cap(env, "PD_MONTHLY_CREDITS", 1250)) { console.log("pd ceiling reached", nDay, nMon); return null; }
     await env.PD.put("gate", D, { expirationTtl: 60 });                    // one district a minute at most, everywhere
 
     const signal = AbortSignal.timeout(8000);
-    const got = await Promise.allSettled([call(env, "prices", D, signal), call(env, "demand", D, signal), call(env, "sold-prices-per-sqf", D, signal), call(env, "yields", D, signal)]);
+    const got = await Promise.allSettled(topUp ? [call(env, "rents", D, signal)]
+      : [call(env, "prices", D, signal), call(env, "demand", D, signal), call(env, "sold-prices-per-sqf", D, signal), call(env, "yields", D, signal), call(env, "rents", D, signal)]);
     const res = got.map((g) => (g.status === "fulfilled" ? g.value : null));
     // Credits are charged for a success and for "not enough data" (404); nothing else is charged.
     const spent = res.filter((r) => r && (r.ok || r.status === 404)).length;
@@ -122,8 +151,14 @@ export async function refresh(env, D, nowSec = Math.floor(Date.now() / 1000)) {
 
     const text = async (r) => { try { return r && r.ok ? await r.text() : ""; } catch (e) { return ""; } };
     const json = async (r) => { try { return r && r.ok ? await r.json() : null; } catch (e) { return null; } };
-    const [pricesText, demand, sqfHead, yields] = await Promise.all([text(res[0]), json(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json(res[3])]);
-    let s = summarise({ pricesText, demand, sqfHead, yields }, nowSec);
+    let s;
+    if (topUp) {
+      if (!res[0] || !(res[0].ok || res[0].status === 404)) return null;   // a passing failure: try again later
+      s = { ...old, ...rentFields(await text(res[0])) };                   // keeps the date of the other figures
+    } else {
+      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json(res[3]), text(res[4])]);
+      s = summarise({ pricesText, demand, sqfHead, yields, rentsText: res[4] && (res[4].ok || res[4].status === 404) ? rentsText : null }, nowSec);
+    }
     if (!usable(s)) {
       if (!res.some((r) => r && r.status === 404)) return null;            // a passing failure: try again later, keep nothing
       s = { t: nowSec, err: 1 };                                            // PropertyData has too little for this district

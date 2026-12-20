@@ -28,6 +28,9 @@ function pricesReply() {
 const demandReply = { status: "success", total_for_sale: 28, total_sstc: 4, sstc_percentage: "13%", average_sales_per_month: 7, turnover_per_month: "25%", months_of_inventory: "4.0", days_on_market: 90, demand_rating: "Balanced market" };
 const sqfReply = `{"status":"success","postcode":"ZZ1","postcode_type":"district","max_age":18,"data":{"points_analysed":120,"date_earliest":"2025-06-01","date_latest":"2026-10-01","average":210,"70pc_range":[150,280],"80pc_range":[140,300],"raw_data":[{"date":"2026-01-01","price":1}]}}`;
 const yieldsReply = { status: "success", data: { long_let: { points_analysed: 60, gross_yield: "5.4%" } } };
+// Made-up lettings: 8 two-bedroom homes at 150 a week, 6 three-bedroom homes at 200 a week and one room at 30 a week.
+const rentsReply = JSON.stringify({ status: "success", postcode: "ZZ1", data: { long_let: { points_analysed: 15, unit: "gbp_per_week", average: 170,
+  raw_data: [...Array.from({ length: 8 }, (_, i) => ({ address: `${i + 1} Test Street`, price: 150, bedrooms: 2, type: "terraced_house" })), ...Array.from({ length: 6 }, (_, i) => ({ address: `${i + 20} Test Street`, price: 200, bedrooms: 3, type: "semi-detached_house" })), { address: "Room, Test Street", price: 30, bedrooms: 1, type: "flat" }] } } });
 
 test("listings are read from the reply text, and a changed layout falls back to parsing", () => {
   const ls = listings(pricesReply());
@@ -53,10 +56,10 @@ test("the summary holds middle asking prices, time on the market, demand, price 
 });
 
 test("figures are never shown past 58 days and are refreshed after 30", () => {
-  const s = { t: NOW - 40 * DAY, fs: 10 };
+  const s = { t: NOW - 40 * DAY, fs: 10, rv: 1 };
   assert.ok(show(s, NOW)); assert.ok(_test.due(s, NOW));
   assert.equal(show({ t: NOW - (KEEP_DAYS + 1) * DAY, fs: 10 }, NOW), null);
-  assert.ok(!_test.due({ t: NOW - (FRESH_DAYS - 1) * DAY, fs: 10 }, NOW));
+  assert.ok(!_test.due({ t: NOW - (FRESH_DAYS - 1) * DAY, fs: 10, rv: 1 }, NOW));
   assert.ok(!_test.due({ t: NOW - 3 * DAY, err: 1 }, NOW) && _test.due({ t: NOW - 8 * DAY, err: 1 }, NOW), "a district with too little data is retried after a week");
 });
 
@@ -75,25 +78,26 @@ function withApi(fn, statusFor = () => 200) {
     calls.push({ ep, pc: url.searchParams.get("postcode"), key: init.headers["X-API-Key"] });
     const st = statusFor(ep);
     if (st !== 200) return new Response(JSON.stringify({ status: "error", code: st === 404 ? "X08" : "X14" }), { status: st });
-    const body = ep === "prices" ? pricesReply() : ep === "demand" ? JSON.stringify(demandReply) : ep === "sold-prices-per-sqf" ? sqfReply : JSON.stringify(yieldsReply);
+    const body = ep === "prices" ? pricesReply() : ep === "demand" ? JSON.stringify(demandReply) : ep === "sold-prices-per-sqf" ? sqfReply : ep === "rents" ? rentsReply : JSON.stringify(yieldsReply);
     return new Response(body, { status: 200 });
   };
   return fn(calls).finally(() => { globalThis.fetch = real; });
 }
 const reset = () => { _test.mem.snap = null; _test.mem.at = 0; _test.mem.busy.clear(); };
 
-test("a refresh makes four lookups, stores only the summary for 58 days and counts the credits", () => withApi(async (calls) => {
+test("a refresh makes five lookups, stores only the summary for 58 days and counts the credits", () => withApi(async (calls) => {
   reset();
   const PD = fakeKV(), env = { PD, PROPERTYDATA_KEY: "test-key" };
   const s = await refresh(env, "ZZ1", NOW);
   assert.equal(calls.length, COST);
-  assert.deepEqual(calls.map((c) => c.ep).sort(), ["demand", "prices", "sold-prices-per-sqf", "yields"]);
+  assert.deepEqual(calls.map((c) => c.ep).sort(), ["demand", "prices", "rents", "sold-prices-per-sqf", "yields"]);
   assert.ok(calls.every((c) => c.pc === "ZZ1" && c.key === "test-key"));
   assert.equal(s.fs, 28);
   const kept = PD.m.get("a:ZZ1");
   assert.equal(kept.v, "1", "no reply text is kept, only the summary in the key's metadata");
   assert.equal(kept.ttl, KEEP_DAYS * DAY);
-  assert.equal(PD.m.get("use:2026-12").v, "4"); assert.equal(PD.m.get("use:2026-12-20").v, "4");
+  assert.equal(PD.m.get("use:2026-12").v, "5"); assert.equal(PD.m.get("use:2026-12-20").v, "5");
+  assert.deepEqual([s.rv, s.rt, s.rn, s.rb], [1, 650, 14, [[2, 650, 8], [3, 865, 6]]], "rents: a month's figure by bedrooms, the room left out");
   assert.equal(PD.m.get("gate").ttl, 60);
   const all = JSON.parse(PD.m.get("all").v);
   assert.deepEqual(Object.keys(all.d), ["ZZ1"]);
@@ -110,9 +114,9 @@ test("a refresh makes four lookups, stores only the summary for 58 days and coun
 test("the ceilings stop a refresh before any lookup is made", () => withApi(async (calls) => {
   reset();
   const PD = fakeKV();
-  await PD.put("use:2026-12", "798");
+  await PD.put("use:2026-12", "1247");
   assert.equal(await refresh({ PD, PROPERTYDATA_KEY: "k" }, "ZZ1", NOW), null);
-  await PD.put("use:2026-12", "0"); await PD.put("use:2026-12-20", "238");
+  await PD.put("use:2026-12", "0"); await PD.put("use:2026-12-20", "236");
   assert.equal(await refresh({ PD, PROPERTYDATA_KEY: "k" }, "ZZ1", NOW), null);
   assert.equal(await refresh({ PD }, "ZZ1", NOW), null, "no key, no lookups");
   assert.equal(await refresh({ PD, PROPERTYDATA_KEY: "k" }, "not a postcode", NOW), null);
@@ -132,7 +136,7 @@ test("a rate limit keeps nothing and costs nothing; too little data is remembere
     const PD = fakeKV(), env = { PD, PROPERTYDATA_KEY: "k" };
     const s = await refresh(env, "ZZ1", NOW);
     assert.equal(s.err, 1);
-    assert.equal(PD.m.get("use:2026-12").v, "4", "a not-enough-data answer is charged");
+    assert.equal(PD.m.get("use:2026-12").v, "5", "a not-enough-data answer is charged");
     reset();
     const page = await forPage(env, ["ZZ1"], NOW + DAY);
     assert.deepEqual(page.live, {}); assert.deepEqual(page.todo, []);
@@ -158,7 +162,8 @@ test("a postcode report shows the market section only when there are figures", (
   assert.ok(!/1% ?\+ ?VAT|no sale,? no fee/i.test(p.main), "no fee is quoted");
   assert.ok(!p.main.includes('class="rp-map"'), "no map without a key");
   const m = districtPage(d, index, undefined, { mapKey: "MAPKEY" }).main;
-  assert.ok(m.includes('data-rp-map="https://www.google.com/maps/embed/v1/place?key=MAPKEY&amp;q=ST4%2C%20Stoke-on-Trent%2C%20UK"') && m.includes("Show ST4 on a map"));
+  assert.ok(m.includes('data-src="https://www.google.com/maps/embed/v1/place?key=MAPKEY&amp;q=ST4%2C%20Stoke-on-Trent%2C%20UK"') && m.includes("Show ST4 on a map") && m.includes("&amp;maptype=satellite"));
+  assert.ok(/<button type="button" class="rp-sv" data-rp-sv="ST4 \d[A-Z]{2}"/.test(m) && !plain.main.includes('class="rp-sv"'), "Street View buttons only with a key");
 });
 
 test("a town report lists its postcodes that have figures", () => {

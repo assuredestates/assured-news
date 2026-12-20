@@ -88,7 +88,7 @@ var CSS = `<style id="rp-css">
 .rp-ways span{display:block;font-size:15px;line-height:1.5;color:#3A3D45;margin:0 0 12px;flex:1}
 .rp-ways a{font-weight:700;color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
 .rp-pts{margin:10px 0 14px;padding:0 0 0 22px}.rp-pts li{font-size:17px;line-height:1.6;margin:0 0 8px}.rp-pts li a{color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
-#rp-now th{white-space:normal;line-height:1.25;vertical-align:bottom}#rp-now td:nth-child(2){min-width:140px}
+#rp-now th,#rp-local th{white-space:normal;line-height:1.25;vertical-align:bottom}#rp-now td:nth-child(2){min-width:140px}
 .rp-asof{display:inline-block;margin:0 0 4px;padding:4px 12px;border-radius:999px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}
 .rp-map{margin:14px 0 4px}
 .rp-map button{margin:0}
@@ -99,6 +99,19 @@ var CSS = `<style id="rp-css">
 .rp-two{grid-template-columns:1fr;gap:0}.rp-chart{gap:5px;padding:36px 8px 50px}.rp-bar b{font-size:10.5px}.rp-bar span{font-size:10.5px}.rp-bar span small{display:block}
 .rp-list li{gap:10px;padding:10px 12px}.rp-list time{flex-basis:62px;font-size:12.5px}.rp-ch a{padding:8px 13px;font-size:14.5px}}
 @media(max-width:360px){.rp-tb{font-size:13.5px}.rp-tb th,.rp-tb td{padding:8px 5px}.rp-new{margin-left:4px;padding:1px 6px;font-size:11px}.rp-chart{gap:3px;padding-left:4px;padding-right:4px}.rp-bar b{font-size:9px;letter-spacing:-.02em}.rp-bar span{font-size:9.5px}}
+.rp-map .rp-mapb{display:flex;flex-wrap:wrap;gap:10px}.rp-map .rp-mapb button{flex:1 1 220px;width:auto}
+.rp-map .rp-mapb button[aria-pressed=true]{background:var(--blue,#12213F);color:#fff}
+.rp-map .rp-mapf{margin:10px 0 0}.rp-map .rp-mapf:empty{display:none}
+.rp-sv{display:inline-block;margin:0 0 0 10px;padding:3px 10px;border:1px solid #C9CED6;border-radius:999px;background:#fff;color:#1E3A6E;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.4;cursor:pointer;white-space:nowrap;vertical-align:middle}
+.rp-sv:hover,.rp-sv[aria-expanded=true]{background:var(--sand,#ECE6D8)}
+.rp-tb tr.rp-svr td{padding:10px 12px 14px;background:#FAF8F3;white-space:normal}
+.rp-svr iframe{display:block;width:100%;height:340px;border:1px solid var(--line,#E4DED1);border-radius:10px;background:#fff}
+.rp-svr p{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted,#5B5E66)}
+.rp-st+p{margin-top:14px}
+.rp-risk{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#E7F1E8;color:#1F5130;white-space:nowrap}
+.rp-risk.rp-r2{background:#FBF0D5;color:#6B4A00}.rp-risk.rp-r3{background:#F8E1DD;color:#8A1F11}
+@media(max-width:760px){.rp-sv{display:table;margin:5px 0 0}.rp-svr iframe{height:260px}}
+html.rs .rp :is(.rp-sv,.rp-svr iframe,.rp-risk){border-radius:0}html.rs .rp .rp-sv{color:var(--pop,#2F4558)}
 /* The newer site look (html.rs): square corners and its own link colour, to match the rest of the site. */
 html.rs .rp :is(.rp-st div,.rp-sc,.rp-new,.rp-show,.rp-find input,.rp-chart,.rp-bar i,.rp-list,.rp-rank,.rp-faq,.rp-ch a,.rp-ways div,.rp-asof,.rp-map iframe){border-radius:0}
 html.rs .rp :is(.rp-st div,.rp-sc,.rp-chart,.rp-list,.rp-faq,.rp-ways div){border-color:var(--line,#D8DDE2)}
@@ -111,7 +124,16 @@ var q=i.value.trim().toLowerCase(),n=0;t.classList.add("rp-open");var b=d.queryS
 t.querySelectorAll("[data-k]").forEach(function(r){var ok=!q||r.getAttribute("data-k").indexOf(q)>-1;r.hidden=!ok;if(ok)n++;});
 t.querySelectorAll("[data-g]").forEach(function(g){g.hidden=!g.querySelector("[data-k]:not([hidden])");});
 var e=d.getElementById(id+"-none");if(e)e.hidden=n>0;});});
-d.querySelectorAll("[data-rp-map]").forEach(function(m){var b=m.querySelector("button");if(!b)return;b.addEventListener("click",function(){var f=d.createElement("iframe");f.src=m.getAttribute("data-rp-map");f.title=m.getAttribute("data-rp-title")||"Map";f.loading="lazy";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";m.textContent="";m.appendChild(f);});});})();<\/script>`;
+d.querySelectorAll("[data-rp-map]").forEach(function(m){var f=m.querySelector(".rp-mapf"),bs=m.querySelectorAll("button[data-src]");bs.forEach(function(b){b.addEventListener("click",function(){var i=d.createElement("iframe");i.src=b.getAttribute("data-src");i.title=b.getAttribute("data-t")||"Map";i.loading="lazy";i.allowFullscreen=true;i.referrerPolicy="strict-origin-when-cross-origin";f.textContent="";f.appendChild(i);bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});});});});
+var kx=d.querySelector("[data-rp-svkey]"),K=kx?kx.getAttribute("data-rp-svkey"):"";
+function svOff(){var o=d.querySelector("tr.rp-svr");if(o)o.remove();d.querySelectorAll('button[data-rp-sv][aria-expanded="true"]').forEach(function(x){x.setAttribute("aria-expanded","false");});}
+d.querySelectorAll("[data-rp-find]").forEach(function(i){i.addEventListener("input",svOff);});
+d.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("button[data-rp-sv]"):0;if(!b||!K)return;var r=b.closest("tr"),o=d.querySelector("tr.rp-svr"),was=o&&o.previousElementSibling===r;svOff();if(was||!r)return;
+var n=d.createElement("tr"),c=d.createElement("td"),p=d.createElement("p"),pc=b.getAttribute("data-rp-sv"),no="Street View is not available for this street at the moment.";n.className="rp-svr";c.colSpan=r.cells.length;p.textContent="Finding the street\u2026";c.appendChild(p);n.appendChild(c);r.after(n);b.setAttribute("aria-expanded","true");
+fetch("/house-prices/sv?pc="+encodeURIComponent(pc.replace(" ",""))).then(function(x){return x.ok?x.json():0;}).then(function(j){if(!n.isConnected)return;if(!j||!/^-?[0-9.]+,-?[0-9.]+$/.test(j.ll||"")){p.textContent=no;return;}
+var i=d.createElement("iframe");i.src="https://www.google.com/maps/embed/v1/streetview?key="+encodeURIComponent(K)+"&location="+j.ll+"&radius=150";i.title="Street View near "+pc;i.loading="lazy";i.allowFullscreen=true;i.referrerPolicy="strict-origin-when-cross-origin";
+p.textContent="Google Street View near "+pc+", on or beside "+(b.getAttribute("data-n")||"this street")+". Drag to look around.";c.insertBefore(i,p);}).catch(function(){if(n.isConnected)p.textContent=no;});});
+})();<\/script>`;
 var table = (label, head2, rows, o = {}) => `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb"${o.id ? ` id="${o.id}"` : ""}><thead><tr>${head2}</tr></thead><tbody>${rows}</tbody></table></div>`;
 var th = (t, c) => `<th${c ? ` class="${c}"` : ""} scope="col">${t}</th>`;
 var chgCell = (c) => `<td class="rp-n ${pctCls(c)}">${pctSigned(c)}</td>`;
@@ -196,7 +218,16 @@ function marketNow(s, D, intro) {
     );
   }
   if (s.ask != null) h += `<p>Asking prices are what sellers hope for. Sold prices are what buyers paid, often for a different mix of homes, so the gap between the two is not a typical discount. For your own home, <a href="/sell#form">a free valuation</a> weighs up both.</p>`;
-  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.</p>`;
+  const rents = s.rv && s.rt && s.rb && s.rb.length >= 2;
+  if (rents) {
+    h += `<h3 id="rents">Asking rents in ${D} by number of bedrooms</h3>
+<p>For buyers weighing up a purchase to let: the middle asking rent across the ${num(s.rn)} homes advertised to let in ${D} is ${gbp(s.rt)} a month.</p>` + table(
+      `Asking rents in ${D} by number of bedrooms`,
+      th("Bedrooms") + th("Middle asking rent a month", "rp-n") + th("Homes advertised", "rp-n"),
+      s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join("")
+    );
+  }
+  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " We sell homes and do not let or manage them, so these rents are a guide for buyers, not a service we offer." : ""}</p>`;
   h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day.` + (s.sqf != null ? ` Price per square foot is from ${num(s.sqn)} Land Registry sales${s.sqm ? ` in the last ${s.sqm} months` : ""}, matched to the floor areas on energy certificates.` : "") + ` We refresh these figures about once a month.</p>`;
   return h;
 }
@@ -204,6 +235,7 @@ var marketFaq = (s, D) => {
   const f = [];
   if (!s) return f;
   if (s.fs != null) f.push([`How many homes are for sale in ${D}?`, `${plural(s.fs, "home was", "homes were")} for sale in ${D} on ${asAt(s.t)}${s.so ? `, with a further ${num(s.so)} under offer` : ""}.` + (s.ask != null ? ` The middle asking price was ${gbp(s.ask)}.` : "")]);
+  if (s.rv && s.rt) f.push([`What is the average rent in ${D}?`, `The middle asking rent of the ${num(s.rn)} homes advertised to let in ${D} on ${asAt(s.t)} was ${gbp(s.rt)} a month.` + (s.y != null ? ` The typical gross rental yield was ${s.y.toFixed(1)}%.` : "")]);
   if (s.sqf != null) f.push([`What is the price per square foot in ${D}?`, `Homes in ${D} sold for an average of \xA3${num(s.sqf)} per square foot${s.sqm ? ` over the last ${s.sqm} months` : ""}, from ${num(s.sqn)} sales.`]);
   return f;
 };
@@ -214,16 +246,92 @@ function marketByPostcode(dists, live, place, hasReport) {
   const fs = rows.reduce((a, d) => a + live[d.d].fs, 0), so = rows.reduce((a, d) => a + (live[d.d].so || 0), 0);
   const latest = Math.max(...rows.map((d) => live[d.d].t));
   const dash = "\u2013";
-  const SHOW = 12, split = rows.length > 14;
+  const SHOW = 12, split = rows.length > 14, anyRent = rows.some((d) => live[d.d].rv && live[d.d].rt);
   const tr = (d, i) => {
     const s = live[d.d];
-    return `<tr${split && i >= SHOW ? ' class="rp-x"' : ""}><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}#now">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(s.fs)}</td><td class="rp-n">${s.sp != null ? Math.round(s.sp) + "%" : dash}</td><td class="rp-n">${s.ask != null ? gbp(s.ask) : dash}</td><td class="rp-n rp-h">${s.sqf != null ? "\xA3" + num(s.sqf) : dash}</td><td class="rp-n rp-h">${s.y != null ? s.y.toFixed(1) + "%" : dash}</td></tr>`;
+    return `<tr${split && i >= SHOW ? ' class="rp-x"' : ""}><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}#now">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(s.fs)}</td><td class="rp-n">${s.sp != null ? Math.round(s.sp) + "%" : dash}</td><td class="rp-n">${s.ask != null ? gbp(s.ask) : dash}</td><td class="rp-n rp-h">${s.sqf != null ? "\xA3" + num(s.sqf) : dash}</td><td class="rp-n rp-h">${s.y != null ? s.y.toFixed(1) + "%" : dash}</td>${anyRent ? `<td class="rp-n rp-h">${s.rv && s.rt ? gbp(s.rt) : dash}</td>` : ""}</tr>`;
   };
   return `<h2 id="now">The ${esc(place)} market right now</h2>
 <p><span class="rp-asof">As at ${asAt(latest)}</span></p>
-<p>${all ? `Across these ${rows.length === 1 ? "postcode" : rows.length + " postcodes"} there are ${plural(fs, "home", "homes")} for sale now${so ? ` and ${num(so)} under offer` : ""}.` : `What is on the market today in ${rows.length} of the ${dists.length} postcodes. The rest are added as their figures are refreshed.`} Tap a postcode for asking prices by number of bedrooms.</p>` + table(`Homes for sale in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Middle asking price", "rp-n") + th("Sold price per sq ft", "rp-n rp-h") + th("Rental yield", "rp-n rp-h"), rows.map(tr).join(""), { id: "rp-now" }) + (split ? `<button type="button" class="rp-show" data-rp-show="rp-now">Show all ${rows.length} postcodes</button>` : "") + `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day. We refresh these figures about once a month.</p>`;
+<p>${all ? `Across these ${rows.length === 1 ? "postcode" : rows.length + " postcodes"} there are ${plural(fs, "home", "homes")} for sale now${so ? ` and ${num(so)} under offer` : ""}.` : `What is on the market today in ${rows.length} of the ${dists.length} postcodes. The rest are added as their figures are refreshed.`} Tap a postcode for asking prices by number of bedrooms.</p>` + table(`Homes for sale in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Middle asking price", "rp-n") + th("Sold price per sq ft", "rp-n rp-h") + th("Rental yield", "rp-n rp-h") + (anyRent ? th("Middle rent a month", "rp-n rp-h") : ""), rows.map(tr).join(""), { id: "rp-now" }) + (split ? `<button type="button" class="rp-show" data-rp-show="rp-now">Show all ${rows.length} postcodes</button>` : "") + `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day. We refresh these figures about once a month.</p>`;
 }
-var mapBox = (key, q, label) => key ? `<div class="rp-map" data-rp-map="https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&amp;q=${encodeURIComponent(q)}" data-rp-title="Map of ${esc(label)}"><button type="button" class="rp-show">Show ${esc(label)} on a map</button><small>The map comes from Google and only loads when you tap.</small></div>` : "";
+var mapBox = (key, q, label) => {
+  if (!key) return "";
+  const u = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&amp;q=${encodeURIComponent(q)}`;
+  return `<div class="rp-map" data-rp-map data-rp-svkey="${esc(key)}"><div class="rp-mapb"><button type="button" class="rp-show" data-src="${u}" data-t="Map of ${esc(label)}">Show ${esc(label)} on a map</button><button type="button" class="rp-show" data-src="${u}&amp;maptype=satellite" data-t="Satellite view of ${esc(label)}">See ${esc(label)} from above</button></div><div class="rp-mapf"></div><small>Maps and Street View come from Google and only load when you tap.</small></div>`;
+};
+var svBtn = (key, s) => key && s && s.pc ? `<button type="button" class="rp-sv" data-rp-sv="${esc(s.pc)}" data-n="${esc(s.s)}" aria-expanded="false" aria-label="Street View of ${esc(s.s)}">Street View</button>` : "";
+var PHASES = { P: "Primary", S: "Secondary", A: "All-through", X: "Special", N: "Nursery", 6: "16 plus", U: "Pupil referral unit" };
+var PH_ORDER = "PSAX6NU";
+var ofsted = (urn) => `https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/${urn}`;
+var FLOOD_URL = "https://www.gov.uk/check-long-term-flood-risk";
+var RISK_CLS = { Medium: " rp-r2", High: " rp-r3" };
+var lower1 = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+var cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+var phaseCount = (sc) => {
+  const c = {};
+  for (const x of sc) c[x[1]] = (c[x[1]] || 0) + 1;
+  return PH_ORDER.split("").filter((k) => c[k]).map((k) => `${c[k]} ${lower1(PHASES[k])}`);
+};
+function localSection(o) {
+  const { D, label, loc, flood } = o;
+  if (!loc && !flood) return null;
+  const faq = [];
+  let h = "", t = Math.max(loc && loc.t || 0, flood && flood.t || 0);
+  let sc = (loc && loc.sc || []).slice();
+  if (o.sectors) sc = sc.filter((x) => o.sectors.includes((x[2].split(" ")[1] || "").charAt(0)));
+  const SORT = "SAPX6NU";
+  sc.sort((a, b) => SORT.indexOf(a[1]) - SORT.indexOf(b[1]) || a[0].localeCompare(b[0]));
+  if (sc.length) {
+    const SHOW = 10, counts = phaseCount(sc), addr = o.sectors ? `an address in ${esc(label)}` : `${/^[AEFHILMNORSX]/.test(D) ? "an" : "a"} ${D} address`;
+    h += `<h3 id="schools">Schools in ${esc(label)}</h3>
+<p>${plural(sc.length, "state school has", "state schools have")} ${addr}${counts.length > 1 || sc.length > 1 ? `: ${list(counts)}` : ""}. Tap a school to find its Ofsted reports.</p>` + table(
+      `Schools in ${label}`,
+      th("School") + th("Type") + th("Pupils", "rp-n") + th("Postcode", "rp-h"),
+      sc.map((x, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""}><td class="rp-s">${x[5] ? `<a href="${ofsted(x[5])}" rel="noopener">${esc(x[0])}</a>` : esc(x[0])}</td><td>${PHASES[x[1]]}${x[4] ? ", with a sixth form" : ""}</td><td class="rp-n">${x[3] ? num(x[3]) : "\u2013"}</td><td class="rp-k rp-h">${esc(x[2])}</td></tr>`).join(""),
+      { id: "rp-schools" }
+    ) + (sc.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-schools">Show all ${sc.length} schools</button>` : "") + `<p class="rp-note">Children here may also go to schools just outside ${esc(o.sectors ? label : D)}. Places and catchment areas are decided by the school or the council, so check with them before you rely on one.</p>`;
+    const names = sc.filter((x) => x[1] === "S" || x[1] === "A").slice(0, 4).map((x) => x[0]);
+    faq.push([`Which schools are in ${label}?`, `${plural(sc.length, "state school has", "state schools have")} ${o.sectors ? `an address in ${label}` : `${/^[AEFHILMNORSX]/.test(D) ? "an" : "a"} ${D} address`}: ${list(counts)}.` + (names.length === 1 ? ` The secondary school is ${names[0]}.` : names.length ? ` The secondary schools include ${list(names)}.` : "")]);
+  }
+  const cr = loc && loc.cr;
+  if (cr) {
+    const rating = cr.g ? cap1(cr.g) : "";
+    h += `<h3 id="crime">Crime in ${D}</h3>` + (o.wider ? `<p>Crime is counted for the whole of ${D}, which is wider than ${esc(label)}.</p>` : "") + `<div class="rp-st"><div><b>${num(cr.r)}</b><span>crimes reported for every 1,000 residents in the last 12 months</span></div>` + (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas, as rated by PropertyData</span></div>` : "") + `<div><b>${num(cr.n)}</b><span>crimes recorded by the police in ${D} in the last 12 months</span></div></div>` + (cr.top && cr.top.length >= 3 ? `<p>The most reported were ${list(cr.top.slice(0, 4).map(([k, n]) => `${esc(lower1(k))} (${num(n)})`))}.</p>` : "") + `<p class="rp-note">Police-recorded crime for the ${D} postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
+    faq.push([`What is the crime rate in ${D}?`, `The police recorded ${num(cr.n)} crimes in ${D} in the last 12 months, about ${num(cr.r)} for every 1,000 residents.` + (rating ? ` PropertyData rates that as ${cr.g} compared with other areas.` : "")]);
+  }
+  if (flood && flood.s && flood.s.length) {
+    const worst = ["High", "Medium", "Low", "Very Low"].find((r) => flood.s.some((x) => x[2] === r));
+    h += `<h3 id="flood">Flood risk in ${esc(label)}</h3>
+<p>The long-term risk of flooding from rivers and the sea at one postcode on each of the streets where most homes sold.</p>` + table(
+      `Flood risk on streets in ${label}`,
+      th("Street") + th("Postcode checked") + th("Risk from rivers and the sea"),
+      flood.s.map((x) => `<tr><td class="rp-s">${esc(x[0])}</td><td class="rp-k">${esc(x[1])}</td><td><span class="rp-risk${RISK_CLS[x[2]] || ""}">${esc(x[2] === "Very Low" ? "Very low" : x[2])}</span></td></tr>`).join("")
+    ) + `<p class="rp-note">From the Environment Agency's flood risk data, gathered by PropertyData. It does not cover surface water after heavy rain, and risk can change within a street. <a href="${FLOOD_URL}" rel="noopener">Check any address free on GOV.UK</a> before you buy.</p>`;
+    faq.push([`Is ${label} at risk of flooding?`, `Of the ${flood.s.length} streets we checked in ${label}, the highest long-term risk from rivers and the sea was ${worst === "Very Low" ? "very low" : worst.toLowerCase()}. That does not cover surface water, and risk changes from street to street, so check the exact address on GOV.UK.`]);
+  } else if (h) {
+    h += `<h3 id="flood">Flood risk in ${esc(label)}</h3>
+<p>Flood risk changes from one street to the next, so there is no single figure for ${esc(label)}. <a href="${FLOOD_URL}" rel="noopener">Check any address free on GOV.UK</a>, which covers rivers, the sea and surface water.</p>`;
+  }
+  if (!h) return null;
+  const bits = [sc.length ? "Schools" : "", cr ? "crime" : "", "flood risk"].filter(Boolean);
+  const title = cap1(list(bits.map((x) => x.toLowerCase())));
+  return { title, faq, html: `<h2 id="local">${title} in ${esc(label)}</h2>
+<p><span class="rp-asof">As at ${asAt(t)}</span></p>
+<p>What buyers ask about ${esc(label)} beyond the price.</p>` + h };
+}
+function localByPostcode(dists, all, place, hasReport) {
+  const rows = dists.filter((d) => all[d.d] && (all[d.d].r != null || all[d.d].np != null));
+  if (rows.length < Math.min(2, dists.length) || !rows.length) return "";
+  const dash = "\u2013", SHOW = 12, split = rows.length > 14, latest = Math.max(...rows.map((d) => all[d.d].t));
+  const tr = (d, i) => {
+    const m = all[d.d];
+    return `<tr${split && i >= SHOW ? ' class="rp-x"' : ""}><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}#local">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${m.r != null ? num(m.r) : dash}</td><td>${m.g ? esc(cap1(m.g)) : dash}</td><td class="rp-n">${m.np != null ? m.np : dash}</td><td class="rp-n">${m.ns != null ? m.ns : dash}</td></tr>`;
+  };
+  return `<h2 id="local">Schools and crime in ${esc(place)} by postcode</h2>
+<p><span class="rp-asof">As at ${asAt(latest)}</span></p>
+<p>${rows.length === dists.length ? "" : `Figures for ${rows.length} of the ${dists.length} postcodes so far. The rest are added as they are refreshed. `}Tap a postcode for its list of schools, the kinds of crime reported and how to check flood risk.</p>` + table(`Schools and crime in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("Crimes per 1,000 residents a year", "rp-n") + th("Crime rating") + th("Primary schools", "rp-n") + th("Secondary schools", "rp-n"), rows.map(tr).join(""), { id: "rp-local" }) + (split ? `<button type="button" class="rp-show" data-rp-show="rp-local">Show all ${rows.length} postcodes</button>` : "") + `<p class="rp-note">Police-recorded crime and state schools by postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents.</p>`;
+}
 var ctaBand = (h, p) => `<div class="wrap"><div class="cta"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="/sell#form">Book a free valuation</a></div></div>`;
 function ld(base, path, crumbs, faq, page) {
   const g = [
@@ -283,7 +391,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     postcodes += `<h3 id="around">Postcodes around ${esc(name)}</h3>` + table(`House prices in postcodes around ${name}`, distHead, around.map(distRow).join(""));
   }
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
-  const streetRows = (a) => a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${esc(s.s)}${newTag(s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
+  const streetRows = (a) => a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${esc(s.s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
   let streets = "";
   if (t.top && t.top.length) {
     streets += `<h2 id="top">Most expensive streets in ${esc(name)}</h2>
@@ -323,8 +431,10 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Sold prices by postcode, home type and street.", 158);
   const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [`${name} house prices`, path]];
   const nowSec = marketByPostcode(core.filter((d) => hasReport.has(d.d)), opt.live || {}, name, hasReport);
+  const localSec = localByPostcode(core.filter((d) => hasReport.has(d.d)), opt.all || {}, name, hasReport);
   const toc = [["types", "Prices by type of home"], ["postcodes", "Prices by postcode"], ["trend", "How prices have moved"]];
   if (nowSec) toc.push(["now", "The market right now"]);
+  if (localSec) toc.push(["local", "Schools and crime"]);
   if (t.top && t.top.length) toc.push(["top", "Most expensive streets"]);
   if (t.low && t.low.length) toc.push(["low", "Most affordable streets"]);
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"]);
@@ -334,7 +444,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
     meta: metaLine(t.built, t.latest),
     top: tiles(t, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` + mapBox(opt.mapKey, `${name}, UK`, name),
-    body: typeSection(t, name) + postcodes + chartSection(t, name) + nowSec + streets + recentSection(t, names, name) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") + faqHtml(faq) + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
+    body: typeSection(t, name) + postcodes + chartSection(t, name) + nowSec + streets + localSec + recentSection(t, names, name) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") + faqHtml(faq) + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
     toc,
     cta: [`Selling in ${name}?`, "Start with a free valuation and an honest recommendation."]
   });
@@ -357,7 +467,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   let streetSec = "";
   if (streets.length) {
     const SHOW = 25;
-    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${esc(s.s)}${newTag(s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
+    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${esc(s.s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201CNew homes\u201D marks a street where most of those sales were brand-new homes." : ""}</p>` + (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") + table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets" }) + `<p id="rp-streets-none" hidden>No street with three or more sales matches that. <a href="/price-guide#${D}">Search every sale in ${D}</a> instead.</p>` + (streets.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-streets">Show all ${streets.length} streets</button>` : "");
     if (ranked.length >= 12) {
@@ -385,6 +495,8 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   ]);
   const live = (opt.live || {})[D], nowSec = marketNow(live, D);
   if (nowSec) faq.push(...marketFaq(live, D));
+  const local2 = localSection({ D, label: D, loc: (opt.loc || {})[D] });
+  if (local2) faq.push(...local2.faq);
   faq.push(["How up to date are these figures?", `They include every sale registered with HM Land Registry up to ${month} and are rebuilt each month. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added.`]);
   const near = `<h2 id="nearby">Nearby postcode reports</h2><div class="rp-ch">` + (d.near || []).map((n) => `<a href="${distUrl(n.d)}">${n.d} <small>${esc(n.name)}</small></a>`).join("") + `<a href="${townUrl(d.town)}">${esc(d.town_name)} house prices</a><a href="/market-reports">All market reports</a></div>`;
   const h1 = `${D} house prices: ${d.name}`;
@@ -394,6 +506,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   const toc = [["types", "Prices by type of home"], ["trend", "How prices have moved"]];
   if (nowSec) toc.push(["now", "The market right now"]);
   if (streets.length) toc.push(["streets", "Street by street"]);
+  if (local2) toc.push(["local", local2.title]);
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"], ["nearby", "Nearby postcodes"]);
   const main = frame({
     crumbs,
@@ -401,7 +514,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
     lede: `Homes in ${D} (${esc(withTown)}) sold for a middle price of ${gbp(d.med)} in the 12 months to ${month}${d.chg == null ? "" : ", " + pctWords(d.chg) + " the year before"}.${cmp}`,
     meta: metaLine(d.built, d.latest),
     top: tiles(d, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide#${D}">See every sale in ${D}</a></div>` + (few ? `<p class="rp-note">Only ${num(d.n)} homes sold in ${D} in the year, so the figures here move with the mix of homes sold as well as with prices.</p>` : "") + mapBox(opt.mapKey, `${D}, ${inTown ? d.town_name + ", " : ""}UK`, D),
-    body: typeSection(d, D) + chartSection(d, D) + nowSec + streetSec + recentSection(d, {}, D) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + faqHtml(faq) + near + sourceNote(d.built),
+    body: typeSection(d, D) + chartSection(d, D) + nowSec + streetSec + (local2 ? local2.html : "") + recentSection(d, {}, D) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + faqHtml(faq) + near + sourceNote(d.built),
     toc,
     cta: [`Selling in ${D}?`, "Start with a free valuation and an honest recommendation."]
   });
@@ -472,7 +585,7 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
     h1,
     lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. There are three free ways to find out.`,
     meta: metaLine(t.built, t.latest),
-    top: ways,
+    top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
     body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
     toc,
     cta: [`What is your home ${inName} worth?`, "Start with a free valuation and an honest recommendation."]
@@ -512,7 +625,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201CNew homes\u201D marks a street where most of those sales were brand-new homes." : ""}</p>` + table(
       `Streets in ${name} with the most sales`,
       th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
-      p.streets.map((s) => `<tr><td class="rp-s">${esc(s.s)}${newTag(s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("")
+      p.streets.map((s) => `<tr><td class="rp-s">${esc(s.s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("")
     );
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${esc(s.s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
@@ -542,6 +655,8 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
     `Of streets with at least three sales in the last two years, ${p.top[0].s} had the highest middle price, at ${gbp(p.top[0].med)}.` + (p.top[0].new ? " Most of those sales were brand-new homes." : "")
   ]);
   if (nowSec) faq.push(...marketFaq(live, D).slice(0, 1));
+  const local2 = localSection({ D, label: name, loc: (opt.loc || {})[D], sectors: (p.sectors || {})[D] || "", flood: opt.flood, wider: !p.whole });
+  if (local2) faq.push(...local2.faq);
   faq.push(
     [`Are you an independent estate agent?`, "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you charge anything upfront?", "No. We work on a no sale, no fee basis with no tie-in, and every fee is published before you sign anything."]
@@ -556,14 +671,15 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const toc = [["sell", "Selling with us"], ["about", `About ${name}`], ["prices", "House prices"]];
   if (streets) toc.push(["streets", "Where homes sell"]);
   if (nowSec) toc.push(["now", "The market right now"]);
+  if (local2) toc.push(["local", local2.title]);
   toc.push(["latest", "Latest sales"], ["worth", "What your home is worth"], ["faq", "Questions people ask"]);
   const main = frame({
     crumbs,
     h1,
     lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within one working day, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
-    top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>`,
-    body: sell + about + prices + chartSection(p, name) + streets + nowSec + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
+    top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
+    body: sell + about + prices + chartSection(p, name) + streets + nowSec + (local2 ? local2.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
     toc,
     cta: [`Selling in ${name}?`, "Start with a free valuation and an honest recommendation."]
   });
@@ -742,7 +858,7 @@ var API = "https://api.propertydata.co.uk/";
 var DAY = 86400;
 var FRESH_DAYS = 30;
 var KEEP_DAYS = 58;
-var COST = 4;
+var COST = 5;
 var mem = { snap: null, at: 0, busy: /* @__PURE__ */ new Set() };
 var median = (a) => {
   if (!a.length) return null;
@@ -767,8 +883,30 @@ function listings(text) {
     return out;
   }
 }
-function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
+function lettings(text) {
+  const out = [];
+  const re = /"price":(\d+)[^{}]*?"bedrooms":(null|\d+)/g;
+  let m;
+  while (m = re.exec(text)) out.push({ w: +m[1], b: m[2] === "null" ? null : +m[2] });
+  return out;
+}
+var perMonth = (w) => Math.round(w * 52 / 12 / 5) * 5;
+function rentFields(rentsText) {
+  const o = { rv: 1 };
+  if (!/"status":"success"/.test(rentsText || "")) return o;
+  const ls = lettings(rentsText).filter((l) => l.w >= 40 && l.w <= 2500);
+  if (ls.length < 10) return o;
+  o.rt = perMonth(median(ls.map((l) => l.w)));
+  o.rn = ls.length;
+  o.rb = [1, 2, 3, 4].map((b) => {
+    const g = ls.filter((l) => b === 4 ? l.b >= 4 : l.b === b);
+    return g.length >= 5 ? [b, perMonth(median(g.map((l) => l.w))), g.length] : null;
+  }).filter(Boolean);
+  return o;
+}
+function summarise({ pricesText, demand, sqfHead, yields, rentsText }, nowSec) {
   const s = { t: nowSec };
+  if (rentsText != null) Object.assign(s, rentFields(rentsText));
   const ls = listings(pricesText || "").filter((l) => l.p >= 2e4);
   if (ls.length >= 10) {
     s.ask = median(ls.map((l) => l.p));
@@ -794,7 +932,7 @@ function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
     if (dr) s.dr = { Seller: "S", Balanced: "E", Buyer: "B" }[dr[1]];
   }
   if (sqfHead && /"status":"success"/.test(sqfHead)) {
-    const avg = /"average":(\d+)/.exec(sqfHead), rng = /"70pc_range":\[(\d+),(\d+)\]/.exec(sqfHead), n = /"points_analysed":(\d+)/.exec(sqfHead), age = /"max_age":(\d+)/.exec(sqfHead);
+    const avg = /"average":(\d+)/.exec(sqfHead), rng = /"70pc_range":\[(\d+),(\d+)\]/.exec(sqfHead), n = /"points_analysed":(\d+)/.exec(sqfHead), age2 = /"max_age":(\d+)/.exec(sqfHead);
     if (avg && n && +n[1] >= 10) {
       s.sqf = +avg[1];
       s.sqn = +n[1];
@@ -802,7 +940,7 @@ function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
         s.sql = +rng[1];
         s.sqh = +rng[2];
       }
-      if (age) s.sqm = +age[1];
+      if (age2) s.sqm = +age2[1];
     }
   }
   const ll = yields && yields.status === "success" && yields.data && yields.data.long_let;
@@ -818,7 +956,8 @@ function summarise({ pricesText, demand, sqfHead, yields }, nowSec) {
 var usable = (s) => !!s && !s.err && (s.fs != null || s.ask != null || s.sqf != null);
 var ageDays = (s, nowSec) => (nowSec - (s.t || 0)) / DAY;
 var show = (s, nowSec) => usable(s) && ageDays(s, nowSec) < KEEP_DAYS ? s : null;
-var due = (s, nowSec) => !s || ageDays(s, nowSec) >= (s.err ? 7 : FRESH_DAYS);
+var needsRents = (s) => usable(s) && s.rv == null;
+var due = (s, nowSec) => !s || ageDays(s, nowSec) >= (s.err ? 7 : FRESH_DAYS) || needsRents(s);
 var ready = (env) => !!(env && env.PD && env.PROPERTYDATA_KEY);
 async function snapshot(env) {
   if (!env || !env.PD) return null;
@@ -865,13 +1004,16 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
     const [gate, usedDay, usedMon] = await Promise.all([env.PD.get("gate"), env.PD.get(kDay), env.PD.get(kMon)]);
     const nDay = parseInt(usedDay, 10) || 0, nMon = parseInt(usedMon, 10) || 0;
     if (gate) return null;
-    if (nDay + COST > cap(env, "PD_DAILY_CREDITS", 240) || nMon + COST > cap(env, "PD_MONTHLY_CREDITS", 800)) {
+    const old = (await snapshot(env) || { d: {} }).d[D];
+    const topUp = needsRents(old) && ageDays(old, nowSec) < FRESH_DAYS;
+    const cost = topUp ? 1 : COST;
+    if (nDay + cost > cap(env, "PD_DAILY_CREDITS", 240) || nMon + cost > cap(env, "PD_MONTHLY_CREDITS", 1250)) {
       console.log("pd ceiling reached", nDay, nMon);
       return null;
     }
     await env.PD.put("gate", D, { expirationTtl: 60 });
     const signal = AbortSignal.timeout(8e3);
-    const got = await Promise.allSettled([call(env, "prices", D, signal), call(env, "demand", D, signal), call(env, "sold-prices-per-sqf", D, signal), call(env, "yields", D, signal)]);
+    const got = await Promise.allSettled(topUp ? [call(env, "rents", D, signal)] : [call(env, "prices", D, signal), call(env, "demand", D, signal), call(env, "sold-prices-per-sqf", D, signal), call(env, "yields", D, signal), call(env, "rents", D, signal)]);
     const res = got.map((g) => g.status === "fulfilled" ? g.value : null);
     const spent = res.filter((r) => r && (r.ok || r.status === 404)).length;
     if (spent) {
@@ -886,15 +1028,21 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
         return "";
       }
     };
-    const json = async (r) => {
+    const json2 = async (r) => {
       try {
         return r && r.ok ? await r.json() : null;
       } catch (e) {
         return null;
       }
     };
-    const [pricesText, demand, sqfHead, yields] = await Promise.all([text(res[0]), json(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json(res[3])]);
-    let s = summarise({ pricesText, demand, sqfHead, yields }, nowSec);
+    let s;
+    if (topUp) {
+      if (!res[0] || !(res[0].ok || res[0].status === 404)) return null;
+      s = { ...old, ...rentFields(await text(res[0])) };
+    } else {
+      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json2(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json2(res[3]), text(res[4])]);
+      s = summarise({ pricesText, demand, sqfHead, yields, rentsText: res[4] && (res[4].ok || res[4].status === 404) ? rentsText : null }, nowSec);
+    }
     if (!usable(s)) {
       if (!res.some((r) => r && r.status === 404)) return null;
       s = { t: nowSec, err: 1 };
@@ -931,21 +1079,238 @@ async function forPage(env, districts, nowSec = Math.floor(Date.now() / 1e3)) {
   return { live, todo, missing: todo.filter((D) => !d[D]) };
 }
 
+// src/local.js
+var API2 = "https://api.propertydata.co.uk/";
+var GEO = "https://api.postcodes.io/postcodes/";
+var DAY2 = 86400;
+var L_FRESH = 50;
+var L_KEEP = 58;
+var FLOOD_MAX = 8;
+var mem2 = /* @__PURE__ */ new Map();
+var busy = /* @__PURE__ */ new Set();
+var MEM_MS = 5 * 60 * 1e3;
+var PHASE = { Primary: "P", Secondary: "S", Special: "X", Nursery: "N", "All-through": "A", "Middle deemed primary": "P", "Middle deemed secondary": "S", "16 plus": "6", PRU: "U" };
+var RISKS = ["Very Low", "Low", "Medium", "High"];
+var fullPc = (pc) => /^[A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2}$/.test(pc);
+function summariseLocal({ crime, schools }, nowSec) {
+  const o = { t: nowSec };
+  if (crime && crime.status === "success" && Number.isFinite(+crime.crimes_per_thousand) && +crime.population >= 500) {
+    const top = Object.entries(crime.types || {}).filter(([, n]) => +n > 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => [String(k).slice(0, 40), +n]);
+    o.cr = { r: Math.round(+crime.crimes_per_thousand), n: +crime.crimes_last_12m || 0, pop: +crime.population, g: String(crime.crime_rating || "").replace(/\s*crime\s*$/i, "").toLowerCase().slice(0, 12), top };
+  }
+  const near = schools && schools.status === "success" && schools.data && schools.data.state && schools.data.state.nearest;
+  if (Array.isArray(near)) {
+    o.sc = near.filter((s) => s && s.name && PHASE[s.phase]).slice(0, 40).map((s) => {
+      const urn = (/\/(\d{5,7})\/?$/.exec(String(s.url || "")) || [])[1] || "";
+      return [String(s.name).slice(0, 70), PHASE[s.phase], String(s.postcode || "").toUpperCase().slice(0, 8), +s.num_pupils || 0, /^Has a sixth form/i.test(s.sixth_form || "") ? 1 : 0, urn];
+    });
+  }
+  return o;
+}
+var localMeta = (o) => {
+  const m = { t: o.t };
+  if (o.cr) {
+    m.r = o.cr.r;
+    m.g = o.cr.g;
+  }
+  if (o.sc) {
+    m.np = o.sc.filter((s) => s[1] === "P").length;
+    m.ns = o.sc.filter((s) => s[1] === "S" || s[1] === "A").length;
+  }
+  return m;
+};
+var usableLocal = (o) => !!o && !o.err && !!(o.cr || o.sc && o.sc.length);
+var age = (o, nowSec) => (nowSec - (o && o.t || 0)) / DAY2;
+var showLocal = (o, nowSec) => o && !o.err && age(o, nowSec) < L_KEEP ? o : null;
+var due2 = (o, nowSec) => !o || age(o, nowSec) >= (o.err ? 7 : L_FRESH);
+var ready2 = (env) => !!(env && env.PD && env.PROPERTYDATA_KEY);
+var cap2 = (env, name, dflt) => {
+  const n = parseInt(env[name], 10);
+  return Number.isFinite(n) && n >= 0 ? n : dflt;
+};
+async function kvJson(env, key) {
+  const hit = mem2.get(key);
+  if (hit && Date.now() - hit.at < MEM_MS) return hit.v;
+  let v = null;
+  try {
+    v = await env.PD.get(key, "json");
+  } catch (e) {
+    console.log("local get fail", key, String(e));
+    if (hit) return hit.v;
+  }
+  mem2.set(key, { at: Date.now(), v });
+  return v;
+}
+var remember = (key, v) => mem2.set(key, { at: Date.now(), v });
+async function allowed(env, cost, tag, nowSec) {
+  const iso = new Date(nowSec * 1e3).toISOString(), kDay = "use:" + iso.slice(0, 10), kMon = "use:" + iso.slice(0, 7);
+  const [gate, usedDay, usedMon] = await Promise.all([env.PD.get("gate"), env.PD.get(kDay), env.PD.get(kMon)]);
+  const nDay = parseInt(usedDay, 10) || 0, nMon = parseInt(usedMon, 10) || 0;
+  if (gate) return null;
+  if (nDay + cost > cap2(env, "PD_DAILY_CREDITS", 240) || nMon + cost > cap2(env, "PD_MONTHLY_CREDITS", 1250)) {
+    console.log("pd ceiling reached", nDay, nMon);
+    return null;
+  }
+  await env.PD.put("gate", tag, { expirationTtl: 60 });
+  return { kDay, kMon, nDay, nMon };
+}
+async function charge(env, c, res) {
+  const spent = res.filter((r) => r && (r.ok || r.status === 404)).length;
+  if (spent) {
+    await env.PD.put(c.kDay, String(c.nDay + spent), { expirationTtl: 3 * DAY2 });
+    await env.PD.put(c.kMon, String(c.nMon + spent), { expirationTtl: 70 * DAY2 });
+  }
+}
+function call2(env, endpoint, postcode, signal) {
+  const u = new URL((env.PD_API || API2) + endpoint);
+  u.searchParams.set("postcode", postcode);
+  return fetch(u, { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" }, signal });
+}
+var json = async (r) => {
+  try {
+    return r && r.ok ? await r.json() : null;
+  } catch (e) {
+    return null;
+  }
+};
+async function refreshLocal(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
+  if (!ready2(env) || !/^[A-Z]{1,2}\d{1,2}[A-Z]?$/.test(D) || busy.has("l:" + D)) return null;
+  busy.add("l:" + D);
+  try {
+    const c = await allowed(env, 2, "l:" + D, nowSec);
+    if (!c) return null;
+    const signal = AbortSignal.timeout(8e3);
+    const got = await Promise.allSettled([call2(env, "crime", D, signal), call2(env, "schools", D, signal)]);
+    const res = got.map((g) => g.status === "fulfilled" ? g.value : null);
+    await charge(env, c, res);
+    const [crime, schools] = await Promise.all(res.map(json));
+    let o = summariseLocal({ crime, schools }, nowSec);
+    if (!usableLocal(o)) {
+      if (!res.some((r) => r && r.status === 404)) return null;
+      o = { t: nowSec, err: 1 };
+    }
+    const meta = o.err ? { t: nowSec, err: 1 } : localMeta(o);
+    await env.PD.put("l:" + D, JSON.stringify(o), { metadata: meta, expirationTtl: L_KEEP * DAY2 });
+    remember("l:" + D, o);
+    const all = { t: nowSec, d: {} };
+    try {
+      const l = await env.PD.list({ prefix: "l:" });
+      for (const k of l.keys) if (k.metadata && k.metadata.t && !k.metadata.err) all.d[k.name.slice(2)] = k.metadata;
+    } catch (e) {
+      Object.assign(all.d, ((mem2.get("lall") || {}).v || {}).d || {});
+    }
+    if (!o.err) all.d[D] = meta;
+    await env.PD.put("lall", JSON.stringify(all), { expirationTtl: L_KEEP * DAY2 });
+    remember("lall", all);
+    return o;
+  } catch (e) {
+    console.log("local refresh fail", D, String(e));
+    return null;
+  } finally {
+    busy.delete("l:" + D);
+  }
+}
+async function refreshFlood(env, slug, streets, nowSec = Math.floor(Date.now() / 1e3)) {
+  const list2 = (streets || []).filter((s) => s && s.s && fullPc(s.pc || "")).slice(0, FLOOD_MAX);
+  if (!ready2(env) || !/^[a-z0-9-]{2,40}$/.test(slug) || !list2.length || busy.has("f:" + slug)) return null;
+  busy.add("f:" + slug);
+  try {
+    const c = await allowed(env, list2.length, "f:" + slug, nowSec);
+    if (!c) return null;
+    const signal = AbortSignal.timeout(8e3);
+    const got = await Promise.allSettled(list2.map((s) => call2(env, "flood-risk", s.pc, signal)));
+    const res = got.map((g) => g.status === "fulfilled" ? g.value : null);
+    await charge(env, c, res);
+    const body = await Promise.all(res.map(json));
+    const rows = [];
+    body.forEach((b, i) => {
+      const risk = b && b.status === "success" && RISKS.find((x) => x.toLowerCase() === String(b.flood_risk || "").toLowerCase());
+      if (risk) rows.push([list2[i].s, list2[i].pc, risk]);
+    });
+    if (rows.length < Math.min(3, list2.length)) return null;
+    const o = { t: nowSec, s: rows };
+    await env.PD.put("f:" + slug, JSON.stringify(o), { expirationTtl: L_KEEP * DAY2 });
+    remember("f:" + slug, o);
+    return o;
+  } catch (e) {
+    console.log("flood refresh fail", slug, String(e));
+    return null;
+  } finally {
+    busy.delete("f:" + slug);
+  }
+}
+async function localFor(env, { districts = [], table: table2 = false, place = null } = {}, nowSec = Math.floor(Date.now() / 1e3)) {
+  const out = { loc: {}, all: {}, flood: null, job: null };
+  if (!env || !env.PD) return out;
+  const can = ready2(env);
+  if (table2) {
+    const all = await kvJson(env, "lall");
+    const d = all && all.d || {};
+    for (const D of districts) {
+      if (d[D] && age(d[D], nowSec) < L_KEEP) out.all[D] = d[D];
+    }
+    if (can) {
+      const D = districts.find((x) => due2(d[x], nowSec));
+      if (D) out.job = () => refreshLocal(env, D, nowSec);
+    }
+    return out;
+  }
+  for (const D of districts) {
+    const o = await kvJson(env, "l:" + D);
+    const s = showLocal(o, nowSec);
+    if (s) out.loc[D] = s;
+    if (can && !out.job && due2(o, nowSec)) out.job = () => refreshLocal(env, D, nowSec);
+  }
+  if (place && place.slug) {
+    const f = await kvJson(env, "f:" + place.slug);
+    if (f && age(f, nowSec) < L_KEEP) out.flood = f;
+    if (can && !out.job && (!f || age(f, nowSec) >= L_FRESH)) out.job = () => refreshFlood(env, place.slug, place.streets, nowSec);
+  }
+  return out;
+}
+var tidyPc = (pc) => {
+  pc = String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^(.+)(\d[A-Z]{2})$/, "$1 $2");
+  return fullPc(pc) ? pc : "";
+};
+async function whereIs(env, pc) {
+  pc = tidyPc(pc);
+  if (!pc) return null;
+  const key = "g:" + pc, hit = mem2.get(key);
+  if (hit && Date.now() - hit.at < 6 * 3600 * 1e3) return hit.v;
+  if (mem2.size > 4e3) mem2.clear();
+  try {
+    const r = await fetch((env && env.GEO_API ? env.GEO_API : GEO) + encodeURIComponent(pc.replace(" ", "")), { headers: { accept: "application/json" }, signal: AbortSignal.timeout(5e3), cf: { cacheTtl: 30 * DAY2, cacheEverything: true } });
+    if (!r.ok) {
+      if (r.status === 404) mem2.set(key, { at: Date.now(), v: null });
+      return null;
+    }
+    const j = await r.json();
+    const lat = j && j.result && +j.result.latitude, lng = j && j.result && +j.result.longitude;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 49 || lat > 61 || lng < -9 || lng > 3) return null;
+    const v = lat.toFixed(6) + "," + lng.toFixed(6);
+    mem2.set(key, { at: Date.now(), v });
+    return v;
+  } catch (e) {
+    console.log("geo fail", String(e));
+    return null;
+  }
+}
+
 // src/index.js
 var DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 var DATA_TTL = 10 * 60 * 1e3;
 var SHELL_TTL = 60 * 1e3;
-var mem2 = /* @__PURE__ */ new Map();
+var mem3 = /* @__PURE__ */ new Map();
 var PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title><link rel="stylesheet" href="/guides/guides.css?c=3"></head><body><header style="padding:18px 32px;font:800 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#181A1F;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#5B5E66;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
 var origin = (env, req) => env.SITE_ORIGIN || new URL(req.url).origin;
 async function data(env, file) {
-  const key = "d:" + file, hit = mem2.get(key);
+  const key = "d:" + file, hit = mem3.get(key);
   if (hit && Date.now() - hit.at < DATA_TTL) return hit.v;
   try {
     const r = await fetch((env.DATA_URL || DATA_DEFAULT).replace(/\/$/, "") + "/" + file, { cf: { cacheTtl: 600, cacheEverything: true } });
     if (!r.ok) throw new Error("data " + file + " " + r.status);
     const v = await r.json();
-    mem2.set(key, { at: Date.now(), v });
+    mem3.set(key, { at: Date.now(), v });
     return v;
   } catch (e) {
     console.log(String(e));
@@ -955,14 +1320,14 @@ async function data(env, file) {
 }
 async function shell(env, req) {
   const acct = /(?:^|;\s*)ae_in=1(?:;|$)/.test(req.headers.get("cookie") || "") ? "1" : "0";
-  const key = "s:" + acct, hit = mem2.get(key);
+  const key = "s:" + acct, hit = mem3.get(key);
   if (hit && Date.now() - hit.at < SHELL_TTL) return hit.v;
   if (env.SITE) {
     try {
       const r = await env.SITE.fetch(new Request(origin(env, req) + "/glossary", { headers: { "user-agent": "assured-reports", ...acct === "1" ? { cookie: "ae_in=1" } : {} } }));
       const html = r.ok ? await r.text() : "";
       if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) {
-        mem2.set(key, { at: Date.now(), v: html });
+        mem3.set(key, { at: Date.now(), v: html });
         return html;
       }
       console.log("shell: unexpected page", r.status);
@@ -972,7 +1337,7 @@ async function shell(env, req) {
   }
   return hit ? hit.v : PLAIN;
 }
-var busy = () => new Response("This page is being updated. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+var busy2 = () => new Response("This page is being updated. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 var redirect = (to) => new Response(null, { status: 301, headers: { location: to, "cache-control": "public, max-age=3600" } });
 async function respond(env, req, page) {
   const html = merge(await shell(env, req), page, origin(env, req));
@@ -984,12 +1349,13 @@ async function respond(env, req, page) {
     ...page.noindex ? { "x-robots-tag": "noindex" } : {}
   } });
 }
-async function market(env, ctx, req, districts, wait) {
+async function market(env, ctx, req, districts, wait, st) {
   try {
     const now = Math.floor(Date.now() / 1e3);
     const m = await forPage(env, districts, now);
     if (req.method === "GET" && m.todo.length) {
       const D = m.missing[0] || m.todo[0];
+      if (st) st.ran = true;
       if (wait && m.missing.includes(D)) {
         const s = show(await refresh(env, D, now), now);
         if (s) m.live[D] = s;
@@ -1001,6 +1367,17 @@ async function market(env, ctx, req, districts, wait) {
     return {};
   }
 }
+async function local(env, ctx, req, spec, st) {
+  try {
+    const l = await localFor(env, spec, Math.floor(Date.now() / 1e3));
+    if (l.job && req.method === "GET" && !(st && st.ran) && ctx && ctx.waitUntil) ctx.waitUntil(l.job());
+    return l;
+  } catch (e) {
+    console.log("local fail", String(e));
+    return { loc: {}, all: {}, flood: null };
+  }
+}
+var jsonOut = (o, status, age2) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age2}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 var index_default = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
@@ -1019,7 +1396,7 @@ var index_default = {
       }
       if (!known) {
         const r = await pass();
-        return blind && r.status === 404 ? busy() : r;
+        return blind && r.status === 404 ? busy2() : r;
       }
     }
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
@@ -1032,8 +1409,10 @@ var index_default = {
       if (agents) {
         const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
         const has = new Set(index.districts.map((d) => d.d));
-        const live = await market(env, ctx, req, pl.districts.filter((d) => has.has(d)), false);
-        return respond(env, req, placePage(pl, index, base, { live }));
+        const st = {}, ds = pl.districts.filter((d) => has.has(d));
+        const live = await market(env, ctx, req, ds, false, st);
+        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: { slug: pl.slug, streets: pl.streets } }, st);
+        return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
       if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
@@ -1044,7 +1423,13 @@ var index_default = {
         const t = await data(env, `town/${town.slug}.json`);
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
-        return respond(env, req, valuationPage(t, index, base, { live }));
+        return respond(env, req, valuationPage(t, index, base, { live, mapKey: env.GMAPS_KEY || "" }));
+      }
+      if (p === "/house-prices/sv") {
+        const pc = tidyPc(url.searchParams.get("pc"));
+        if (!env.GMAPS_KEY || !pc || !index.districts.some((d) => d.d === pc.split(" ")[0])) return jsonOut({ ll: null }, 404, 3600);
+        const ll = await whereIs(env, pc);
+        return ll ? jsonOut({ ll }, 200, 7 * 86400) : jsonOut({ ll: null }, 404, 3600);
       }
       const m = /^\/house-prices\/([a-z0-9-]+)$/.exec(p);
       if (m) {
@@ -1053,20 +1438,24 @@ var index_default = {
         if (town) {
           const t = await data(env, `town/${town.slug}.json`);
           const has = new Set(index.districts.map((d) => d.d));
-          const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
-          return respond(env, req, townPage(t, index, base, { live, mapKey }));
+          const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
+          const live = await market(env, ctx, req, ds, false, st);
+          const l = await local(env, ctx, req, { districts: ds, table: true }, st);
+          return respond(env, req, townPage(t, index, base, { live, all: l.all, mapKey }));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
           const d = await data(env, `district/${dist.d}.json`);
-          const live = await market(env, ctx, req, [dist.d], true);
-          return respond(env, req, districtPage(d, index, base, { live, mapKey }));
+          const st = {};
+          const live = await market(env, ctx, req, [dist.d], true, st);
+          const l = await local(env, ctx, req, { districts: [dist.d] }, st);
+          return respond(env, req, districtPage(d, index, base, { live, loc: l.loc, mapKey }));
         }
       }
       return respond(env, req, notFoundPage());
     } catch (e) {
       console.log("report fail", p, String(e));
-      return busy();
+      return busy2();
     }
   }
 };

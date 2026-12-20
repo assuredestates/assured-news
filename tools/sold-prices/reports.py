@@ -128,6 +128,9 @@ def main():
         prices = [r[1] for r in rows]
         o = {"s": k[0], "med": med(prices), "n": len(rows), "lo": min(prices), "hi": max(prices)}
         if with_d: o["d"] = k[1]
+        # the postcode with the most of these sales: where the street's map, Street View and flood check point
+        pcs = collections.Counter(r[2] for r in rows if r[2])
+        if pcs: o["pc"] = k[1] + " " + sorted(pcs, key=lambda x: (-pcs[x], x))[0]
         if sum(r[5] for r in rows) * 10 >= len(rows) * 6: o["new"] = 1   # mostly brand-new homes
         return o
 
@@ -170,6 +173,7 @@ def main():
         o["recent"] = o["recent"][:6]
         o.update({k: p[k] for k in ("slug", "name", "full", "inside", "agents", "auction", "districts", "area", "covers", "about")})
         o.update({"whole": not sec, "parent": p["parent"], "latest": latest, "built": built})
+        if sec: o["sectors"] = sec                                                 # the page filters schools by these
         places.append(o)
     place_links = lambda keep: [{"slug": x["slug"], "name": x["name"]} for x in places if keep(x)]
 
