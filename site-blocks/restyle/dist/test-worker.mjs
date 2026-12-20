@@ -2070,6 +2070,29 @@ function rsCalc() {
     return '<section class="hx-calc"><div class="hx-calc-in">' + c + "</div></section>";
   } catch (e) { return ""; }
 }
+// ---- auction date wording ----
+// Swaps "launching soon" for the first auction date on every page. OFF until the auction pages are released: set RS_AUC to true.
+const RS_AUC = false;
+const RS_AUC_WHEN = "late June 2027";
+function rsAuc(h) {
+  if (!RS_AUC || !/launching soon|>Soon</i.test(h)) return h;
+  const W = RS_AUC_WHEN;
+  return h
+    .replace(/Warwickshire\. Launching soon\./g, "Warwickshire. First auction: " + W + ".")
+    .replace(/>Soon</g, ">June 2027<")
+    .replace(/Property Auctions in the West Midlands: Launching Soon/g, "Property Auctions in the West Midlands: First Auction June 2027")
+    .replace(/, and no dates are fixed yet\. Book a free valuation now and we will tell you as soon as the first date is set\./g, ". Book a free valuation now to enter your property.")
+    .replace(/(Auction house &middot; |Auction house · )launching soon/g, "$1first sale June 2027")
+    .replace(/(At auction|Auction) \(launching soon\)/g, "$1 (first sale June 2027)")
+    .replace(/(Property auctions|Auctions): launching soon/g, "$1: first sale " + W)
+    .replace(/\b(is|are) launching soon/g, (m, v) => (v === "is" ? "starts in " : "start in ") + W)
+    .replace(/(\. |, |>|")((?:Online |online |Property |property )*)auctions launching soon/g, (m, pre, adj) => pre + (pre === ", " ? "first auction " : "First auction ") + W)
+    .replace(/Launching soon\. A binding/g, "First auction " + W + ". A binding")
+    .replace(/>\s*Launching soon\s*</g, ">Now taking entries<")
+    .replace(/Launching soon/g, "First auction " + W)
+    .replace(/launching soon/g, "starting " + W);
+}
+// ---- end auction date wording ----
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
   if (html.indexOf('id="rs-css"') >= 0) return html;
@@ -2145,7 +2168,7 @@ async function rsFetch(request, env, ctx, inner) {
     if (isMap) {
       const add = ["/sold"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
       out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
-    } else out = isCss ? rsColours(text) : await rsHtml(text, url.pathname);
+    } else out = isCss ? rsColours(text) : rsAuc(await rsHtml(text, url.pathname));
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { return spare; }
