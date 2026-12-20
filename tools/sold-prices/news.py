@@ -7,7 +7,10 @@ It reads site-data/reports/town/<slug>.json (built by reports.py from HM Land
 Registry Price Paid Data) and writes articles/<slug>-house-prices-<month>-<year>.json
 in the format the assured-news site accepts (check with tools/validate.mjs).
 
-It does NOT touch index.json: a post goes live only when someone adds it there.
+Without --publish it does NOT touch index.json, so nothing goes live.
+With --publish it marks each post to publish straight away and adds it to the
+front of the "articles" list in index.json (the "editions" list is never touched).
+The towns approved for a monthly post are in MONTHLY below (--monthly uses them).
 Every figure in the post comes from the report data. No fee figure is written.
 """
 import json
@@ -32,6 +35,10 @@ PHOTO = {
     "stafford": ("1682627251313-647981b6c333", "Shugborough Hall and its formal garden, just outside Stafford"),
     "staffordshire": ("1629845964841-7e4287c36c71", "Green farmland and hills seen from Thor's Cave in the Staffordshire Moorlands"),
 }
+
+
+# Approved by the owner on 20 Dec 2026: one post a month for these eight places.
+MONTHLY = ["stoke-on-trent", "birmingham", "wolverhampton", "coventry", "solihull", "walsall", "stafford", "staffordshire"]
 
 
 def gbp(n):
@@ -93,19 +100,27 @@ def build(slug, today):
         {"p": "Homes in {name} sold for a typical price of **{med}** in the 12 months to the end of {to}. A year earlier the figure was {prev}, so prices are {chg}. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it.".format(
             name=name, med=gbp(t["med"]), to=to, prev=gbp(t["prev"]), chg=pct(t["chg"]))},
         {"p": "These figures count every sale that HM Land Registry has recorded in {area}. Our [full {name} house price report]({report}) has the charts, every postcode and the homes for sale right now.".format(
-            area=", ".join(d["d"] for d in core) if len(core) <= 8 else "the postcodes we cover", name=name, report=report)},
+            area=", ".join(d["d"] for d in core) if len(core) <= 8 else "the {} postcodes we count as {}".format(len(core), name), name=name, report=report)},
     ]
     sections.append({"id": "headline", "heading": "The headline for " + issue, "blocks": headline})
 
-    rows = [[d["d"] + " " + d["name"], gbp(d["med"]), signed(d["chg"]), "{:,}".format(d["n"])] for d in sorted(core, key=lambda d: -(d["chg"] or 0))]
+    ranked = sorted(core, key=lambda d: -(d["chg"] or 0))
+    many = len(ranked) > 10
+    shown = ranked[:5] + ranked[-5:] if many else ranked
+    rows = [[d["d"] + " " + d["name"], gbp(d["med"]), signed(d["chg"]), "{:,}".format(d["n"])] for d in shown]
     pc_blocks = []
     if len(up) >= 2:
         hi, lo = up[0], up[-1]
         pc_blocks.append({"p": "The picture is not the same across {name}. **{hd} ({hn})** moved most, {hc} to a typical {hm}. At the other end, **{ld} ({ln})** is {lc} at {lm}.".format(
             name=name, hd=hi["d"], hn=hi["name"], hc=pct(hi["chg"]), hm=gbp(hi["med"]), ld=lo["d"], ln=lo["name"], lc=pct(lo["chg"]), lm=gbp(lo["med"]))})
     pc_blocks.append({"table": {"head": ["Postcode", "Typical price", "Change in a year", "Sales"], "rows": rows}})
-    pc_blocks.append({"p": "Each postcode has its own report with street-by-street prices: " + ", ".join(
-        "[{}](/house-prices/{})".format(d["d"], d["d"].lower()) for d in core) + "."})
+    if any(abs(d["chg"] or 0) >= 12 for d in shown):
+        pc_blocks.append({"note": "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.", "title": "Why some postcodes swing so far"})
+    if many:
+        pc_blocks.append({"p": "The table shows the five postcodes that rose most and the five that did least well, out of {} with enough sales to count. All of them are in the [full {} report]({}), each with its own street-by-street prices.".format(len(ranked), name, report)})
+    else:
+        pc_blocks.append({"p": "Each postcode has its own report with street-by-street prices: " + ", ".join(
+            "[{}](/house-prices/{})".format(d["d"], d["d"].lower()) for d in core) + "."})
     sections.append({"id": "postcodes", "heading": "Which postcodes rose and which fell", "blocks": pc_blocks})
 
     t_blocks = [{"table": {"head": ["Type of home", "Typical price", "Change in a year", "Sales"],
@@ -153,7 +168,7 @@ def build(slug, today):
          "a": "The typical (median) sold price was {} in the 12 months to the end of {}, based on {:,} sales recorded by HM Land Registry. That is {} on the year before.".format(gbp(t["med"]), to, t["n"], pct(t["chg"]))},
         {"q": "Are house prices in {} going up or down?".format(name),
          "a": "Over the last year they are {}. It varies by postcode: {}.".format(
-             pct(t["chg"]), "; ".join("{} is {}".format(d["d"], pct(d["chg"])) for d in up) if up else "see the table above")},
+             pct(t["chg"]), "; ".join("{} is {}".format(d["d"], pct(d["chg"])) for d in (up[:3] + up[-1:] if len(up) > 5 else up)) if up else "see the table above")},
         {"q": "Why do your figures stop at {}?".format(to),
          "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."},
     ]
@@ -192,18 +207,36 @@ def build(slug, today):
 def main():
     args = sys.argv[1:]
     out = ROOT / "articles"
+    publish = "--publish" in args
     if "--out" in args:
         i = args.index("--out")
         out = Path(args[i + 1])
         del args[i:i + 2]
+    slugs = [x for x in args if not x.startswith("--")]
+    if "--monthly" in args:
+        slugs = MONTHLY
     index = json.loads((REPORTS / "index.json").read_text())
-    today = index.get("built") or json.loads((REPORTS / "town" / (args[0] + ".json")).read_text())["built"]
+    today = index.get("built") or json.loads((REPORTS / "town" / (slugs[0] + ".json")).read_text())["built"]
     out.mkdir(parents=True, exist_ok=True)
-    for slug in args:
+    made = []
+    for slug in slugs:
         art = build(slug, today)
+        if publish:
+            del art["auto_publish"]
+            art["publish_now"] = True
         p = out / (art["slug"] + ".json")
         p.write_text(json.dumps(art, indent=1, ensure_ascii=False) + "\n")
+        made.append(art["slug"])
         print(p)
+    if publish:
+        ip = ROOT / "index.json"
+        feed = json.loads(ip.read_text())
+        have = {a["slug"] for a in feed.get("articles", [])}
+        stamp = today + "T06:00:00Z"
+        new = [{"slug": s, "updated": stamp} for s in made if s not in have]
+        feed["articles"] = new + feed.get("articles", [])
+        ip.write_text(json.dumps(feed, indent=1) + "\n")
+        print("index.json: added", len(new))
 
 
 if __name__ == "__main__":

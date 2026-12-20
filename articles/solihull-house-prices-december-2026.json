@@ -1,0 +1,323 @@
+{
+ "slug": "solihull-house-prices-december-2026",
+ "title": "Solihull house prices: December 2026 update",
+ "seo_title": "Solihull house prices: December 2026 update",
+ "description": "Solihull house prices, December 2026: typical sold price £365,000, up 0.3% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Solihull",
+ "category": "Market update",
+ "keyword": "Solihull house prices December 2026",
+ "summary": "The typical home in Solihull sold for £365,000 in the 12 months to the end of October 2026, up 0.3% on the year before, across 1,752 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£365,000",
+   "label": "Typical sold price in Solihull",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Up 0.3%",
+   "label": "Change on the year before",
+   "note": "From £364,000"
+  },
+  {
+   "value": "1,752",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "B91",
+   "label": "Postcode with the biggest rise",
+   "note": "Solihull town, up 14.9%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Solihull sold for a typical price of **£365,000** in the 12 months to the end of October 2026. A year earlier the figure was £364,000, so prices are up 0.3%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in B90, B91, B92, B93, B94. Our [full Solihull house price report](/house-prices/solihull) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Solihull. **B91 (Solihull town)** moved most, up 14.9% to a typical £500,000. At the other end, **B90 (Shirley)** is down 1.4% at £340,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "B91 Solihull town",
+        "£500,000",
+        "+14.9%",
+        "381"
+       ],
+       [
+        "B94 Hockley Heath",
+        "£605,000",
+        "+12.0%",
+        "69"
+       ],
+       [
+        "B93 Knowle and Dorridge",
+        "£570,000",
+        "+5.6%",
+        "215"
+       ],
+       [
+        "B92 Olton",
+        "£312,250",
+        "+0.7%",
+        "452"
+       ],
+       [
+        "B90 Shirley",
+        "£340,000",
+        "-1.4%",
+        "635"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.",
+     "title": "Why some postcodes swing so far"
+    },
+    {
+     "p": "Each postcode has its own report with street-by-street prices: [B90](/house-prices/b90), [B91](/house-prices/b91), [B92](/house-prices/b92), [B93](/house-prices/b93), [B94](/house-prices/b94)."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, detached homes did best, up 5.2% to a typical £631,250. Flats did least well, down 7.4% at £176,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£631,250",
+        "+5.2%",
+        "488"
+       ],
+       [
+        "Semi-detached",
+        "£360,000",
+        "+0.8%",
+        "683"
+       ],
+       [
+        "Terraced",
+        "£308,500",
+        "-3.6%",
+        "262"
+       ],
+       [
+        "Flats",
+        "£176,000",
+        "-7.4%",
+        "319"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£372,500",
+        "633"
+       ],
+       [
+        "October to December 2025",
+        "£374,925",
+        "616"
+       ],
+       [
+        "January to March 2026",
+        "£350,000",
+        "524"
+       ],
+       [
+        "April to June 2026",
+        "£365,000",
+        "435"
+       ],
+       [
+        "July to September 2026",
+        "£370,000",
+        "357"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Brook Lane, B92",
+        "Semi-detached house",
+        "£200,000"
+       ],
+       [
+        "October 2026",
+        "Charingworth Road, B92",
+        "Semi-detached house",
+        "£385,000"
+       ],
+       [
+        "October 2026",
+        "Thistlewood Grove, B93",
+        "Terraced house",
+        "£240,000"
+       ],
+       [
+        "October 2026",
+        "Tanworth Lane, B90",
+        "Semi-detached house",
+        "£537,000"
+       ],
+       [
+        "October 2026",
+        "Woodlands Lane, B90",
+        "Detached house",
+        "£640,000"
+       ],
+       [
+        "October 2026",
+        "Wharf Lane, B91",
+        "Flat",
+        "£190,000"
+       ],
+       [
+        "October 2026",
+        "Castle Lane, B92",
+        "Semi-detached house",
+        "£345,000"
+       ],
+       [
+        "October 2026",
+        "Milton Road, B93",
+        "Semi-detached house",
+        "£380,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/solihull) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Solihull by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Solihull in December 2026?",
+   "a": "The typical (median) sold price was £365,000 in the 12 months to the end of October 2026, based on 1,752 sales recorded by HM Land Registry. That is up 0.3% on the year before."
+  },
+  {
+   "q": "Are house prices in Solihull going up or down?",
+   "a": "Over the last year they are up 0.3%. It varies by postcode: B91 is up 14.9%; B94 is up 12.0%; B93 is up 5.6%; B92 is up 0.7%; B90 is down 1.4%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Solihull house price report",
+   "href": "/house-prices/solihull"
+  },
+  {
+   "title": "House valuation in Solihull",
+   "href": "/house-valuation-solihull"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1697055783300-c9b593501aa7?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Solihull town centre from the air, with a church spire among autumn trees"
+ },
+ "publish_now": true
+}
