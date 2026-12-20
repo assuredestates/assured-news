@@ -7,18 +7,22 @@
 //                                with the same kind of address belong to the main site and are passed straight on)
 //   /probate-valuation           probate valuations for executors
 //   /house-prices/sitemap.xml    sitemap of all of the above
+//   /house-prices/sv?pc=<postcode>  where a postcode is, for the Street View buttons (JSON; only with GMAPS_KEY)
 // Everything else that reaches this Worker is handed straight to the main site.
 //
 // Bindings: SITE (service: site-contact-details) gives the identical header, footer and enquiry form.
-//           PD (KV, optional) keeps the "market right now" figures; see src/market.js.
+//           PD (KV, optional) keeps the "market right now" figures (src/market.js) and the schools, crime and
+//           flood figures (src/local.js).
 // Vars:     SITE_ORIGIN, DATA_URL (folder of the figures: site-data/reports in the GitHub repository),
 //           PD_DAILY_CREDITS and PD_MONTHLY_CREDITS (ceilings on PropertyData use).
 // Secrets:  PROPERTYDATA_KEY (optional; without it the market section is left out),
-//           GMAPS_KEY (optional; the site's own Google Maps key, locked to this website, for the click-to-load map).
+//           GMAPS_KEY (optional; the site's own Google Maps key, locked to this website, for the click-to-load map,
+//           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
 import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
+import { localFor, whereIs, tidyPc } from "./local.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000;
@@ -70,18 +74,30 @@ async function respond(env, req, page) {
 
 // The live market figures for the districts a page shows. A postcode page seen for the first time waits for its
 // own figures (a few seconds, once); otherwise a refresh that is due runs after the page has been sent.
-async function market(env, ctx, req, districts, wait) {
+async function market(env, ctx, req, districts, wait, st) {
   try {
     const now = Math.floor(Date.now() / 1000);
     const m = await forPage(env, districts, now);
     if (req.method === "GET" && m.todo.length) {
       const D = m.missing[0] || m.todo[0];
+      if (st) st.ran = true;
       if (wait && m.missing.includes(D)) { const s = show(await refresh(env, D, now), now); if (s) m.live[D] = s; }
       else if (ctx && ctx.waitUntil) ctx.waitUntil(refresh(env, D, now));
     }
     return m.live;
   } catch (e) { console.log("market fail", String(e)); return {}; }
 }
+
+// Schools, crime and flood risk for a page (src/local.js). Never waits: figures that are due are fetched after the
+// page has been sent, one job a minute, and only when the market figures did not need a refresh on this view.
+async function local(env, ctx, req, spec, st) {
+  try {
+    const l = await localFor(env, spec, Math.floor(Date.now() / 1000));
+    if (l.job && req.method === "GET" && !(st && st.ran) && ctx && ctx.waitUntil) ctx.waitUntil(l.job());
+    return l;
+  } catch (e) { console.log("local fail", String(e)); return { loc: {}, all: {}, flood: null }; }
+}
+const jsonOut = (o, status, age) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 
 export default {
   async fetch(req, env, ctx) {
@@ -116,8 +132,10 @@ export default {
       if (agents) {
         const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
         const has = new Set(index.districts.map((d) => d.d));
-        const live = await market(env, ctx, req, pl.districts.filter((d) => has.has(d)), false);
-        return respond(env, req, placePage(pl, index, base, { live }));
+        const st = {}, ds = pl.districts.filter((d) => has.has(d));
+        const live = await market(env, ctx, req, ds, false, st);
+        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: { slug: pl.slug, streets: pl.streets } }, st);
+        return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
       if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
@@ -128,7 +146,14 @@ export default {
         const t = await data(env, `town/${town.slug}.json`);
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
-        return respond(env, req, valuationPage(t, index, base, { live }));
+        return respond(env, req, valuationPage(t, index, base, { live, mapKey: env.GMAPS_KEY || "" }));
+      }
+      if (p === "/house-prices/sv") {
+        // Only for the Street View buttons, and only for postcodes inside the districts we report on.
+        const pc = tidyPc(url.searchParams.get("pc"));
+        if (!env.GMAPS_KEY || !pc || !index.districts.some((d) => d.d === pc.split(" ")[0])) return jsonOut({ ll: null }, 404, 3600);
+        const ll = await whereIs(env, pc);
+        return ll ? jsonOut({ ll }, 200, 7 * 86400) : jsonOut({ ll: null }, 404, 3600);
       }
       const m = /^\/house-prices\/([a-z0-9-]+)$/.exec(p);
       if (m) {
@@ -137,14 +162,18 @@ export default {
         if (town) {
           const t = await data(env, `town/${town.slug}.json`);
           const has = new Set(index.districts.map((d) => d.d));       // only postcodes that have their own report
-          const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
-          return respond(env, req, townPage(t, index, base, { live, mapKey }));
+          const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
+          const live = await market(env, ctx, req, ds, false, st);
+          const l = await local(env, ctx, req, { districts: ds, table: true }, st);
+          return respond(env, req, townPage(t, index, base, { live, all: l.all, mapKey }));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
           const d = await data(env, `district/${dist.d}.json`);
-          const live = await market(env, ctx, req, [dist.d], true);
-          return respond(env, req, districtPage(d, index, base, { live, mapKey }));
+          const st = {};
+          const live = await market(env, ctx, req, [dist.d], true, st);
+          const l = await local(env, ctx, req, { districts: [dist.d] }, st);
+          return respond(env, req, districtPage(d, index, base, { live, loc: l.loc, mapKey }));
         }
       }
       return respond(env, req, notFoundPage());
