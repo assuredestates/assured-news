@@ -224,7 +224,7 @@ function rsCalc() {
 }
 // ---- auction date wording ----
 // Swaps "launching soon" for the first auction date on every page. OFF until the auction pages are released: set RS_AUC to true.
-const RS_AUC = false;
+const RS_AUC = true;
 const RS_AUC_WHEN = "late June 2027";
 function rsAuc(h) {
   if (!RS_AUC || !/launching soon|>Soon</i.test(h)) return h;
