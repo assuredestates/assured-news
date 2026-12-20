@@ -100,6 +100,18 @@ var CSS = `<style id="rp-css">
 .rp-list li{gap:10px;padding:10px 12px}.rp-list time{flex-basis:62px;font-size:12.5px}.rp-ch a{padding:8px 13px;font-size:14.5px}}
 @media(max-width:360px){.rp-tb{font-size:13.5px}.rp-tb th,.rp-tb td{padding:8px 5px}.rp-new{margin-left:4px;padding:1px 6px;font-size:11px}.rp-chart{gap:3px;padding-left:4px;padding-right:4px}.rp-bar b{font-size:9px;letter-spacing:-.02em}.rp-bar span{font-size:9.5px}}
 @media(max-width:900px){.side .box.toc{display:none}}
+.rp-viz{--v-d:#257de0;--v-s:#f47230;--v-t:#00b894;--v-f:#f2a600;--v-up:#257de0;--v-dn:#ec4647;margin:16px 0 14px;padding:18px 18px 16px;background:#fff;border:1px solid var(--line,#D8DDE2)}
+.rp-viz figcaption{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--ink,#191919)}.rp-viz figcaption+.rp-vs{margin-top:-8px}.rp-vs{font-size:13px;color:var(--muted,#5B5E66);margin:0 0 12px}
+.rp-hb{display:grid;grid-template-columns:118px 1fr 84px;align-items:center;gap:10px;margin:0 0 8px;font-size:14.5px}.rp-hb>b{text-align:right;font-variant-numeric:tabular-nums}
+.rp-ht{display:block;height:22px;background:linear-gradient(90deg,#F1F3F5,#F1F3F5);position:relative}.rp-ht i{display:block;height:100%;border-radius:0 4px 4px 0;transition:filter .15s}.rp-hb:hover .rp-ht i,.rp-seg i:hover{filter:brightness(.88)}
+.rp-seg{display:flex;gap:2px;height:26px;margin:4px 0 10px}.rp-seg i{display:block;min-width:3px}.rp-seg i:first-child{border-radius:4px 0 0 4px}.rp-seg i:last-child{border-radius:0 4px 4px 0}
+.rp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:13.5px}.rp-leg li{display:flex;align-items:center;gap:7px;margin:0}.rp-leg i{width:12px;height:12px;border-radius:3px;flex:none}
+.rp-viz hr{border:0;border-top:1px solid #E7E7E7;margin:16px 0 14px}
+.rp-dv{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;gap:10px;margin:0 0 6px;font-size:14px}.rp-dv>b{text-align:right;font-variant-numeric:tabular-nums}.rp-dv>a,.rp-dv>span:first-child{font-weight:700}
+.rp-dt{display:block;height:18px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#9AA0A6 calc(50% - .5px),#9AA0A6 calc(50% + .5px),transparent calc(50% + .5px))}
+.rp-dt i{position:absolute;top:0;bottom:0}.rp-dt i.u{left:calc(50% + 1px);background:var(--v-up);border-radius:0 4px 4px 0}.rp-dt i.d{right:calc(50% + 1px);background:var(--v-dn);border-radius:4px 0 0 4px}.rp-dv:hover .rp-dt i{filter:brightness(.88)}
+.rp-bar i{background:#257de0}
+@media(max-width:560px){.rp-viz{padding:14px 12px}.rp-hb{grid-template-columns:96px 1fr 76px;gap:8px;font-size:13.5px}.rp-dv{grid-template-columns:46px 1fr 56px;gap:8px}}
 .rp-map .rp-mapb{display:flex;flex-wrap:wrap;gap:10px}.rp-map .rp-mapb button{flex:1 1 220px;width:auto}
 .rp-map .rp-mapb button[aria-pressed=true]{background:var(--blue,#12213F);color:#fff}
 .rp-map .rp-mapf{margin:10px 0 0}.rp-map .rp-mapf:empty{display:none}
@@ -142,12 +154,29 @@ var newTag = (s) => s.new ? '<span class="rp-new">New homes</span>' : "";
 function tiles(o, month) {
   return `<div class="rp-st"><div><b>${gbp(o.med)}</b><span>middle price of homes sold in the 12 months to ${month}</span></div>` + (o.chg == null ? "" : `<div><b class="${pctCls(o.chg)}">${pctSigned(o.chg)}</b><span>change on the 12 months before (${gbp(o.prev)})</span></div>`) + `<div><b>${num(o.n)}</b><span>sales registered so far in those 12 months</span></div></div>`;
 }
+var V_VAR = { D: "--v-d", S: "--v-s", T: "--v-t", F: "--v-f" };
+function typeChart(rows, place) {
+  if (rows.length < 2) return "";
+  const max = Math.max(...rows.map((t) => t.med)), n = rows.reduce((a, t) => a + t.n, 0);
+  const pct = (t) => Math.max(1, Math.round(t.n / n * 100));
+  const label = `Middle sold price in ${place} by type of home: ` + rows.map((t) => `${TYPE[t.t]} ${gbp(t.med)}, ${pct(t)}% of sales`).join("; ");
+  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Middle sold price by type of home</figcaption>` + rows.map((t) => `<div class="rp-hb" title="${TYPE[t.t]}: ${gbp(t.med)} from ${num(t.n)} sales"><span>${TYPE[t.t]}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round(t.med / max * 100))}%;background:var(${V_VAR[t.t]})"></i></span><b>${gbp(t.med)}</b></div>`).join("") + `<hr><figcaption>Share of the ${num(n)} sales</figcaption><div class="rp-seg">` + rows.map((t) => `<i style="flex:${t.n} 1 0;background:var(${V_VAR[t.t]})" title="${TYPE[t.t]}: ${num(t.n)} sales, ${pct(t)}%"></i>`).join("") + `</div><ul class="rp-leg">` + rows.map((t) => `<li><i style="background:var(${V_VAR[t.t]})"></i>${TYPE[t.t]} ${pct(t)}%</li>`).join("") + `</ul></figure>`;
+}
+function changeChart(dists, name, link) {
+  const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
+  if (rows.length < 3) return "";
+  const show2 = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
+  const max = Math.max(...show2.map((d) => Math.abs(d.chg)), 1);
+  const sign = (c) => (c > 0 ? "+" : c < 0 ? "\u2212" : "") + Math.abs(c).toFixed(1) + "%";
+  const label = `Change in the middle sold price in a year by ${name} postcode: ` + show2.map((d) => `${d.d} ${sign(d.chg)}`).join(", ");
+  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Change in a year by postcode</figcaption><p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` + show2.map((d) => `<div class="rp-dv" title="${d.d} ${esc(d.name)}: ${sign(d.chg)}, middle price ${gbp(d.med)}">${link(d)}<span class="rp-dt"><i class="${d.chg >= 0 ? "u" : "d"}" style="width:${Math.max(0.6, Math.abs(d.chg) / max * 48).toFixed(1)}%"></i></span><b>${sign(d.chg)}</b></div>`).join("") + `</figure>`;
+}
 function typeSection(o, place) {
   const rows = o.types.filter((t) => t.n > 0);
   const top = rows.slice().sort((a, b) => b.n - a.n)[0];
   const share = Math.round(top.n / o.n * 100);
   return `<h2 id="types">${esc(place)} house prices by type of home</h2>
-<p>${rows.length === 1 ? `All ${num(o.n)} homes sold in ${esc(place)} in the year were ${TYPE_PL[top.t].toLowerCase()}, at a middle price of ${gbp(top.med)}.` : `${TYPE_PL[top.t]} were the most sold type in ${esc(place)}: ${num(top.n)} of ${num(o.n)} sales (${share}%), at a middle price of ${gbp(top.med)}.`}</p>` + table(
+<p>${rows.length === 1 ? `All ${num(o.n)} homes sold in ${esc(place)} in the year were ${TYPE_PL[top.t].toLowerCase()}, at a middle price of ${gbp(top.med)}.` : `${TYPE_PL[top.t]} were the most sold type in ${esc(place)}: ${num(top.n)} of ${num(o.n)} sales (${share}%), at a middle price of ${gbp(top.med)}.`}</p>` + typeChart(rows, place) + table(
     `House prices in ${place} by type of home`,
     th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
     rows.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")
@@ -385,6 +414,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   } else {
     postcodes += `<p>Tap a postcode for its own report, street by street.</p>`;
   }
+  postcodes += changeChart(core, name, (d) => hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : `<span>${d.d}</span>`);
   const split = core.length > 14;
   postcodes += table(`House prices in ${name} by postcode`, distHead, core.map((d, i) => split && i >= 12 ? distRow(d).replace("<tr>", '<tr class="rp-x">') : distRow(d)).join(""), { id: "rp-pc" });
   if (split) postcodes += `<button type="button" class="rp-show" data-rp-show="rp-pc">Show all ${core.length} postcodes</button>`;
