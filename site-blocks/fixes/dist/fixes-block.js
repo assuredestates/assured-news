@@ -16,6 +16,8 @@
 // where the enquiry form follows; 18 less empty space under the footer; 19 no staff link on public auction pages.
 // The styles go in the head and one script at the end of the body. On the five pages that rebuild themselves the
 // script puts the styles back after the rebuild, so nothing has to be written into those pages' templates.
+// Third round (Pictures v1, same day): photo tops, sold homes and picture steps on /estate-agency and the town pages,
+// and the new /commercial page. Its own notes and off switch (PX_ON) are further down.
 // OFF SWITCH: set FX_ON to false. Nothing else needs undoing.
 const FX_ON = true;
 const FX_CSS = "#hx-hdr,#hx-hdr *,#hx-panel,#hx-panel *{box-sizing:border-box}html.rs .feeband .wrap>div:first-child>h2,html.rs .feeband .wrap>div:first-child>p{color:#fff}html.rs .feeband a.l{color:#fff;border-bottom-color:#fff}a.fx-u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}.fx-hint{display:none;margin:0;font-size:16px;line-height:1.5;color:#56606A}.fx-blank>.fx-hint{display:block}.fx-blank>.cx-big,.fx-blank>.cx-vs,.fx-blank>.cx-rows,.fx-blank>.cx-msg,.fx-blank>.gc-big,.fx-blank>.gc-vs,.fx-blank>.gc-rows,.fx-blank>.gc-msg{display:none}.fx-blank>.cx-next,.fx-blank>.gc-next{margin-top:18px}section.fx-blank2>div:last-child{position:relative}section.fx-blank2>div:last-child:after{content:\"Enter a price to see the figures.\";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;color:#1E2328;font-size:17px;line-height:1.5}main.cs .cs-gal a,main.cs .fx-zoom{cursor:zoom-in}main.cs .cs-plan img.fx-zoom:focus-visible{outline:2px solid #2F4558;outline-offset:4px}html.fx-lock,html.fx-lock body{overflow:hidden}dialog.fx-lb{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#14181C;color:#fff;overflow:hidden;overscroll-behavior:contain}dialog.fx-lb::backdrop{background:#14181C}dialog.fx-lb:not([open]){display:none}.fx-lb *{box-sizing:border-box}.fx-lb-bar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;z-index:2}.fx-lb-n{font-size:14px;letter-spacing:.04em;color:#D8DDE2}.fx-lb button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}.fx-lb button:focus-visible{outline:2px solid #fff;outline-offset:-4px}.fx-lb-x{width:48px;height:48px}.fx-lb-stage{position:absolute;top:56px;left:0;right:0;bottom:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain}.fx-lb-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:opacity .15s;user-select:none;-webkit-user-select:none}.fx-lb-stage img.fx-ld{opacity:.35}.fx-lb.fx-can .fx-lb-stage img{cursor:zoom-in}.fx-lb.fx-z .fx-lb-stage{display:block;overflow:auto;-webkit-overflow-scrolling:touch}.fx-lb.fx-z .fx-lb-stage img{max-width:none;max-height:none;margin:0 auto;cursor:zoom-out}.fx-lb-prev,.fx-lb-next{position:absolute;top:50%;width:52px;height:72px;margin-top:-36px!important;z-index:2;background:rgba(20,24,28,.55)!important}.fx-lb-prev{left:0}.fx-lb-next{right:0}.fx-lb-prev:hover,.fx-lb-next:hover{background:rgba(47,69,88,.9)!important}.fx-lb.fx-one .fx-lb-prev,.fx-lb.fx-one .fx-lb-next,.fx-lb.fx-z .fx-lb-prev,.fx-lb.fx-z .fx-lb-next{display:none}.fx-lb-cap{position:absolute;left:0;right:0;bottom:0;height:56px;margin:0;padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.35;color:#D8DDE2;overflow:hidden}@media (max-width:600px){.fx-lb-prev,.fx-lb-next{width:44px;height:60px;margin-top:-30px!important}.fx-lb-cap{font-size:13px;padding:0 14px}}.bj-body a.gc-go,.bj-body a.gc-go:hover,.bj-body a.btn,.bj-body a.btn:hover{color:#fff}#recently-sold .hx-ours-grid>li:nth-child(n+7){display:none}.closer:after{content:none}html.rs main.cs .hx-ours{padding-left:var(--pad);padding-right:var(--pad)}html.rs main.cs .hx-ours-grid{max-width:none}html.rs .cs-galwrap:has(.cs-gal>figure:only-child){display:none}.ae-page~.gq-band .gq-in{max-width:1280px;padding-left:48px;padding-right:48px}.ae-page~.gq-band .gq-in>*{max-width:760px}@media (max-width:1100px){.ae-page~.gq-band .gq-in{padding-left:32px;padding-right:32px}}@media (max-width:900px){.ae-page~.gq-band .gq-in{padding-left:20px;padding-right:20px}}.ae-page .ae-hero-img img{border-radius:0}body:has(section.gf-band) main .wrap:has(>.cta:only-child>a.btn[href=\"/sell#form\"]),body:has(section.gf-band) main .wrap:has(>.cta:only-child>a.btn[href=\"/register\"]),body:has(section.gf-band) .nw-cta,body:has(section.gf-band) main.cs>section.hx-statement.hx-fees{display:none}@media (min-width:700px){html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#aef-x3) .aef-bot{padding-bottom:40px!important}}.au-staff{display:none}";
@@ -58,6 +60,212 @@ function fxBand() {
   try { if (!FX_BAND && typeof gfBand === "function") FX_BAND = fxBytes(gfBand("seller")); } catch (e) {}
   return FX_BAND;
 }
+// ---- Pictures v1 (20 December 2026) ----
+// Pages that were mostly words get a photo top, the site's own sold cards and picture steps:
+//   /estate-agency          photo top, six sold homes, "How it works" as five picture steps, "Why sell with us" as tiles,
+//                           the included/not charged table folded away. The words are the page's own, moved.
+//   /estate-agents-<town>   photo top made from the page's own heading, first lines and town photo, then three sold homes.
+//                           A town with no photo of its own gets the same top without a picture.
+//   /commercial             a new page (the frame of an ordinary page with a new middle). The header's Commercial
+//                           links are pointed at it, and it is added to the sitemap.
+// The sold cards are the new-look block's own (RS_SOLD, rsSoldCard), so a card is never written twice.
+// OFF SWITCH: set PX_ON to false. The pages go back to how they were and /commercial is no longer answered.
+const PX_ON = true;
+const PX_STYLE = fxBytes('<style id="px-css">' + ".px-hero{position:relative;color:#fff;background:#1E2328;overflow:hidden;margin:0}.px-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.px-hero:after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,26,30,.9) 0%,rgba(22,26,30,.7) 42%,rgba(22,26,30,.22) 100%)}.px-hero-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:40px 48px 56px;box-sizing:border-box;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end}.px-hero .px-crumbs{font-size:13px;color:rgba(255,255,255,.78);margin:0 0 auto;padding-bottom:40px}.px-hero .px-crumbs a{color:rgba(255,255,255,.78);text-decoration:none}.px-hero .px-kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0 0 12px}.px-hero h1{font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.08;margin:0 0 16px;max-width:15em;color:#fff}.px-hero .px-lede{font-size:18px;line-height:1.55;max-width:36em;color:rgba(255,255,255,.92);margin:0 0 26px}.px-btns{display:flex;gap:12px;flex-wrap:wrap}a.px-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;box-sizing:border-box}a.px-btn.px-w{background:#fff;color:#1E2328}a.px-btn.px-o{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}a.px-btn.px-s{background:#2F4558;color:#fff}.px-facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:24px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.9)}.px-facts li{display:flex;align-items:center;gap:8px}.px-facts li:before{content:\"\";width:7px;height:7px;background:#fff;display:block;flex:none}@media (max-width:900px){.px-hero>img{position:relative;inset:auto;height:auto;aspect-ratio:16/9}.px-hero:after{display:none}.px-hero-in{padding:18px 20px 30px;min-height:0}.px-hero .px-lede{font-size:15.5px;margin-bottom:20px}.px-hero .px-crumbs{padding-bottom:16px;margin:0}.px-hero .px-btns{flex-wrap:nowrap;gap:10px}.px-hero a.px-btn{flex:1 1 0;padding:0 10px;font-size:14px;text-align:center;min-height:50px}.px-facts{gap:6px 18px;margin-top:18px;font-size:13px}}.px-hero.px-nop:after{display:none}.px-hero.px-nop .px-hero-in{min-height:0;padding-top:34px;padding-bottom:46px}.px-hero .px-crumbs span{margin:0 7px;opacity:.7}.px-hero~figure.ae-hero-img,.px-hero~* figure.ae-hero-img:not(.tp-photo2){display:none}.px-k-res~.wrap>.layout{margin-top:48px}.px-k-town~.wrap>.layout{margin-top:8px}.px-k-rep~.wrap>.layout{margin-top:36px}.px-band{max-width:1280px;margin:0 auto;padding:64px 48px;box-sizing:border-box}.px-band.px-tight{padding-top:40px;padding-bottom:40px}.px-grey{background:#F2F4F6}.px-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 28px}.px-head h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0;color:#1E2328}.px-head p{margin:8px 0 0;color:#56606A;font-size:16px;max-width:40em}.px-head a{color:#2F4558;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}@media (max-width:900px){.px-band{padding:44px 20px}.px-head{display:block}.px-head a{display:inline-block;margin-top:12px}}.px-sold ul.hx-ours-grid{max-width:none;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}@media (max-width:900px){.px-sold ul.hx-ours-grid{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;gap:14px;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}.px-sold ul.hx-ours-grid>li{flex:0 0 78%;scroll-snap-align:start}}.px-sold .hx-ours-card a{display:block;color:inherit!important;text-decoration:none}.px-sold .hx-ours-img{overflow:hidden}.px-sold .hx-ours-img img{width:100%;height:100%;object-fit:cover;display:block}.px-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:px}.px-steps li{counter-increment:px;padding:26px 22px 24px;border-top:2px solid #1E2328;border-right:1px solid #DDE2E7;background:#fff}.px-steps li:last-child{border-right:0}.px-steps svg{width:34px;height:34px;stroke:#2F4558;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 0 18px}.px-steps b{display:block;font-size:17px;color:#1E2328;margin:0 0 8px;font-weight:600}.px-steps b:before{content:counter(px) \". \";color:#8A949E;font-weight:500}.px-steps span{display:block;font-size:14.5px;line-height:1.55;color:#56606A}@media (max-width:1000px){.px-steps{grid-template-columns:1fr}.px-steps li{display:grid;grid-template-columns:46px 1fr;column-gap:14px;border-right:0;border-top:1px solid #DDE2E7;padding:18px 0}.px-steps li:first-child{border-top:2px solid #1E2328}.px-steps svg{grid-row:1 / span 2;margin:2px 0 0}}.px-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#DDE2E7;border:1px solid #DDE2E7}.px-tiles li{background:#fff;padding:28px 26px}.px-tiles svg{width:32px;height:32px;stroke:#2F4558;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 0 16px}.px-tiles b{display:block;font-size:17px;font-weight:600;color:#1E2328;margin:0 0 6px}.px-tiles span{display:block;font-size:14.5px;line-height:1.55;color:#56606A}@media (max-width:900px){.px-tiles{grid-template-columns:1fr 1fr}.px-tiles li{padding:22px 18px}}@media (max-width:600px){.px-tiles{grid-template-columns:1fr}.px-tiles li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 16px}.px-tiles li>svg{grid-row:1 / span 3;margin:2px 0 0}.px-tiles li>a{grid-column:1 / -1}.px-tiles li.px-dark{display:block}}.px-routes{display:grid;grid-template-columns:1fr 1fr;gap:24px}.px-route{background:#fff;border:1px solid #DDE2E7;display:flex;flex-direction:column}.px-route img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}.px-route-in{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}.px-route small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#56606A}.px-route h3{font-weight:400;font-size:26px;margin:8px 0 10px;color:#1E2328}.px-route ul{margin:0 0 22px;padding:0;list-style:none}.px-route li{position:relative;padding:7px 0 7px 22px;font-size:15px;line-height:1.5;color:#3C454D;border-bottom:1px solid #EEF1F4}.px-route li:before{content:\"\";position:absolute;left:2px;top:15px;width:7px;height:7px;background:#2F4558}.px-route a.px-btn{margin-top:auto;align-self:flex-start}@media (max-width:900px){.px-routes{grid-template-columns:1fr}}details.px-fold{border-top:1px solid #DDE2E7;border-bottom:1px solid #DDE2E7;margin:28px 0}details.px-fold>summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-size:18px;font-weight:600;color:#1E2328;position:relative}details.px-fold>summary::-webkit-details-marker{display:none}details.px-fold>summary:after{content:\"+\";position:absolute;right:4px;top:12px;font-size:26px;font-weight:300;color:#2F4558}details.px-fold[open]>summary:after{content:\"\\2212\"}details.px-fold>div{padding:0 0 18px}.px-tiles li.px-dark{background:#1E2328}.px-tiles li.px-dark b{color:#fff}.px-tiles li.px-dark span{color:rgba(255,255,255,.85)}.px-tiles li.px-cta b{font-size:20px;font-weight:400}.px-tiles li.px-cta span{margin-bottom:16px}.px-tiles li.px-cta a.px-btn{min-height:46px}.px-tiles a.px-t{display:block;text-decoration:none}.px-steps.px-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.px-steps.px-n4{grid-template-columns:repeat(4,minmax(0,1fr))}.px-steps.px-n6{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1000px){.px-steps.px-n3,.px-steps.px-n4,.px-steps.px-n6{grid-template-columns:1fr}}" + "</style>"), PX_NONE = new Uint8Array(0);
+const pxDec = new TextDecoder();
+const pxTxt = (b, a, z) => pxDec.decode(b.subarray(a, z));
+const PX_P = { main: fxBytes("<main"), mainEnd: fxBytes("</main>"), crumbs: fxBytes('<div class="crumbs">'), layout: fxBytes('<div class="layout">'), article: fxBytes("<article>"), meta: fxBytes('<div class="meta">'),
+  div: fxBytes("</div>"), fig: fxBytes('<figure class="ae-hero-img tp-photo"'), figEnd: fxBytes("</figure>"), e1: fxBytes('<h2 id="e1"'), e2: fxBytes('<h2 id="e2"'), e3: fxBytes('<h2 id="e3"'), e4: fxBytes('<h2 id="e4"'),
+  h2: fxBytes("</h2>"), link: fxBytes("/guides/commercial-land-and-property-types"), linkNew: fxBytes("/commercial"), l1: fxBytes('">Commercial<'), l2: fxBytes('\\">Commercial<'), l3: fxBytes(">Commercial property<"),
+  title: fxBytes("<title>"), titleEnd: fxBytes("</title>"), desc: fxBytes('<meta name="description" content="'), canon: fxBytes('<link rel="canonical" href="'), ogt: fxBytes('<meta property="og:title" content="'),
+  ogd: fxBytes('<meta property="og:description" content="'), ogu: fxBytes('<meta property="og:url" content="'), q: fxBytes('"'), ld: fxBytes('<script type="application/ld+json">'), ldEnd: fxBytes("</script>") };
+// Local photos the site already uses (town-photos block): id, what it shows, which part to keep in view.
+const PX_PHOTO = {
+  homes: ["1584132214649-86e5d5f185c9", "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent", "50% 55%"],
+  bham: ["1719669753130-38c2245c014b", "Narrowboats in the canal basin near Brindleyplace, central Birmingham", "50% 50%"],
+  walsall: ["1653478344992-f6766a5c985f", "Victorian red-brick buildings in Walsall", "50% 60%"],
+  solihull: ["1697055783300-c9b593501aa7", "Solihull town centre from the air, with a church spire among autumn trees", "50% 55%"],
+};
+const pxU = (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&amp;q=72&amp;auto=format&amp;fit=crop";
+function pxImg(k, top) {
+  const p = PX_PHOTO[k];
+  return '<img src="' + pxU(p[0], top ? 1400 : 960) + '" srcset="' + (top ? [640, 960, 1400, 1920] : [640, 960]).map((w) => pxU(p[0], w) + " " + w + "w").join(", ") + '" sizes="' + (top ? "100vw" : "(max-width: 900px) 94vw, 620px") +
+    '" alt="' + p[1] + '" width="1600" height="700"' + (top ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') + ' style="object-position:' + p[2] + '" onerror="this.remove()">';
+}
+const pxIco = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+const PX_I = {
+  house: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6", camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z", doc: "M6 3h9l4 4v14H6zM15 3v4h4M9 14l2 2 4-5",
+  key: "M14 9a5 5 0 11-10 0 5 5 0 0110 0zM12.5 12.5L21 21M17 17l2-2M19.5 19.5l1.5-1.5", tag: "M3 12V4h8l10 10-8 8zM7.5 8h.01",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4", user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6",
+  fork: "M12 21v-7M12 14c0-4-6-3-6-8V3M12 14c0-4 6-3 6-8V3M3.5 5.5L6 3l2.5 2.5M15.5 5.5L18 3l2.5 2.5", id: "M3 6h18v12H3zM7 15c0-2 1.5-3 3-3s3 1 3 3M10 12a2 2 0 100-4 2 2 0 000 4M15 10h3M15 13h3",
+  shop: "M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6", office: "M5 21V3h10v18M15 9h4v12M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1M3 21h18",
+  layers: "M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5", pin: "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
+  bed: "M3 18V7M3 12h18v6M21 18v-3a3 3 0 00-3-3H9v-1a2 2 0 00-2-2H3M3 18h18", chart: "M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6",
+};
+// Sold homes shown together. The heading and line say where these homes are, so they are true on any page.
+const PX_SOLD = {
+  stoke: { h: "Recently sold in Stoke-on-Trent", p: "Homes sold in Longton and Fenton.", s: ["market-street-longton-3-bed", "drayton-road-longton", "foley-street-fenton"] },
+  wm: { h: "Recently sold in the West Midlands", p: "Homes sold in Halesowen and Netherton.", s: ["downing-street-halesowen", "century-way-halesowen", "cradley-park-road-netherton"] },
+  mix: { h: "Recently sold", p: "Homes sold across Staffordshire and the West Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "foley-street-fenton"] },
+  all: { h: "Recently sold", p: "Homes sold across Staffordshire and the West Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "century-way-halesowen", "foley-street-fenton", "cradley-park-road-netherton", "market-street-longton-3-bed"] },
+};
+// Which sold homes each town page shows: the nearest ones.
+const PX_TOWNS = { "stoke-on-trent": "stoke", "newcastle-under-lyme": "stoke", staffordshire: "stoke", stafford: "stoke", cannock: "stoke", lichfield: "stoke", "burton-upon-trent": "stoke", tamworth: "stoke",
+  birmingham: "wm", dudley: "wm", "west-bromwich": "wm", wolverhampton: "wm", walsall: "wm", solihull: "wm", "sutton-coldfield": "wm", coventry: "wm", warwickshire: "mix", "leamington-spa": "mix", nuneaton: "mix", rugby: "mix" };
+const PX_MADE = {};
+// The sold strip, or "" when any of its homes is no longer in the sold list (then the page simply has no strip).
+function pxSold(key, cls) {
+  const id = key + "|" + cls;
+  if (PX_MADE[id] !== undefined) return PX_MADE[id];
+  let out = "";
+  try {
+    const g = PX_SOLD[key], list = typeof RS_SOLD !== "undefined" && typeof rsSoldCard === "function" ? g.s.map((s) => RS_SOLD.find((x) => x.slug === s)) : [];
+    if (list.length && list.every(Boolean)) out = '<section class="px-sold' + (cls ? " " + cls : "") + '"><div class="px-band px-tight"><div class="px-head"><div><h2>' + g.h + "</h2><p>" + g.p +
+      '</p></div><a href="/sold">See all sold homes</a></div><ul class="hx-ours-grid hx-ours-3">' + list.map(rsSoldCard).join("") + "</ul></div></section>";
+  } catch (e) { out = ""; }
+  return (PX_MADE[id] = out);
+}
+const pxBtn = (cls, text, href) => '<a class="px-btn ' + cls + '" href="' + href + '">' + text + "</a>";
+function pxHero(o) {
+  return '<section class="px-hero ' + o.k + (o.img ? "" : " px-nop") + '">' + (o.img || "") + '<div class="px-hero-in"><p class="px-crumbs">' + o.crumbs + "</p>" + (o.kick ? '<p class="px-kick">' + o.kick + "</p>" : "") + "<h1>" + o.h1 +
+    '</h1><p class="px-lede">' + o.lede + '</p><div class="px-btns">' + o.btns + "</div>" + (o.facts && o.facts.length ? '<ul class="px-facts">' + o.facts.map((f) => "<li>" + f + "</li>").join("") + "</ul>" : "") + "</div></section>";
+}
+// The page's own breadcrumb, heading, first lines and short facts, read from the small piece of the page that holds them.
+function pxTop(t) {
+  const cr = /<div class="crumbs">([\s\S]*?)<\/div>/.exec(t), h1 = /<h1>([\s\S]*?)<\/h1>/.exec(t), le = /<p class="lede">([\s\S]*?)<\/p>/.exec(t), me = /<div class="meta">([\s\S]*?)<\/div>/.exec(t);
+  if (!cr || !h1 || !le || /<h1>/.test(t.slice(h1.index + 4))) return null;
+  const facts = me ? [...me[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : [];
+  return { crumbs: cr[1].trim(), h1: h1[1].trim(), lede: le[1].trim(), facts };
+}
+const pxGt = (b, at) => b.indexOf(62, at) + 1;
+// /estate-agency
+function pxRes(b, head, body) {
+  const P = PX_P, m = fxFind(b, P.main, head, body);
+  if (m < 0) return null;
+  const at = pxGt(b, m), c = fxFind(b, P.crumbs, at, body), lay = c < 0 ? -1 : fxFind(b, P.layout, c, body);
+  if (lay < 0 || lay - c > 8000) return null;
+  const e1 = fxFind(b, P.e1, lay, body), e2 = e1 < 0 ? -1 : fxFind(b, P.e2, e1, body), e3 = e2 < 0 ? -1 : fxFind(b, P.e3, e2, body), e4 = e3 < 0 ? -1 : fxFind(b, P.e4, e3, body);
+  const h3 = e4 < 0 ? -1 : fxFind(b, P.h2, e3, e4);
+  if (h3 < 0 || e3 - e1 > 12000 || e4 - e3 > 12000) return null;
+  const t = pxTop(pxTxt(b, c, lay)), why = pxTxt(b, e1, e2), how = pxTxt(b, e2, e3), inc = pxTxt(b, pxGt(b, e3), h3);
+  const li = /<li><b>([^<]*)<\/b>([\s\S]*?)<\/li>/g, steps = [...how.matchAll(li)], tiles = [...why.matchAll(li)], intro = /<p>([\s\S]*?)<\/p>/.exec(why);
+  if (!t || steps.length < 3 || steps.length > 6 || tiles.length < 3 || tiles.length > 8 || !inc || /</.test(inc)) return null;
+  const name = (x) => x[1].trim().replace(/\.$/, ""), si = [PX_I.house, PX_I.camera, PX_I.eye, PX_I.doc, PX_I.key, PX_I.tag], ti = [PX_I.tag, PX_I.shield, PX_I.id, PX_I.user, PX_I.fork, PX_I.doc, PX_I.eye, PX_I.key];
+  const top = pxHero({ k: "px-k-res", img: pxImg("homes", true), crumbs: t.crumbs, kick: "Estate agency &middot; sales only", h1: t.h1, lede: t.lede, facts: t.facts,
+    btns: pxBtn("px-w", "Get a free valuation", "/sell#form") + pxBtn("px-o", "See how it works", "#px-how") }) + pxSold("all", "") +
+    '<section class="px-grey" id="px-how"><div class="px-band"><div class="px-head"><div><h2>How it works</h2><p>From the first visit to the day the keys are handed over.</p></div></div><ol class="px-steps px-n' + steps.length + '">' +
+    steps.map((x, i) => "<li>" + pxIco(si[i]) + "<b>" + name(x) + "</b><span>" + x[2].trim() + "</span></li>").join("") + "</ol></div></section>" +
+    '<section><div class="px-band"><div class="px-head"><div><h2>Why sell with us</h2>' + (intro ? "<p>" + intro[1].trim() + "</p>" : "") + '</div></div><ul class="px-tiles">' +
+    tiles.map((x, i) => "<li>" + pxIco(ti[i]) + "<b>" + name(x) + "</b><span>" + x[2].trim() + "</span></li>").join("") +
+    '<li class="px-dark px-cta"><b>Want a figure for your home?</b><span>A written valuation within one working day, free and with no obligation.</span>' + pxBtn("px-w", "Get a free valuation", "/sell#form") + "</li></ul></div></section>";
+  return [[at, 0, fxBytes(top)], [c, lay - c, PX_NONE], [e1, e3 - e1, PX_NONE], [e3, h3 + P.h2.length - e3, fxBytes('<details class="px-fold"><summary>' + inc + "</summary><div>")], [e4, 0, fxBytes("</div></details>")]];
+}
+// /estate-agents-<town>
+function pxTown(b, head, body, slug) {
+  const key = PX_TOWNS[slug], P = PX_P, m = key ? fxFind(b, P.main, head, body) : -1;
+  if (m < 0) return null;
+  const at = pxGt(b, m), c = fxFind(b, P.crumbs, at, body), cz = c < 0 ? -1 : fxFind(b, P.div, c, body), art = cz < 0 ? -1 : fxFind(b, P.article, cz, body);
+  if (art < 0 || art - c > 3000) return null;
+  const a0 = art + P.article.length, me = fxFind(b, P.meta, a0, body), mz = me < 0 ? -1 : fxFind(b, P.div, me, body);
+  if (mz < 0 || mz - a0 > 5000) return null;
+  let end = mz + P.div.length, img = "";
+  const fig = fxFind(b, P.fig, end, end + 24 + P.fig.length), fz = fig < 0 ? -1 : fxFind(b, P.figEnd, fig, fig + 5000);
+  if (fz > -1 && !pxTxt(b, end, fig).trim()) {
+    const tag = /<img [^>]*>/.exec(pxTxt(b, fig, fz));
+    if (tag) { img = tag[0].replace(/ sizes="[^"]*"/, ' sizes="100vw"').replace(/ onerror="[^"]*"/, ' onerror="this.remove()"'); end = fz + P.figEnd.length; }
+  }
+  const t = pxTop(pxTxt(b, c, end));
+  if (!t) return null;
+  const top = pxHero({ k: "px-k-town", img, crumbs: t.crumbs, kick: "Estate agency &middot; sales only", h1: t.h1, lede: t.lede, facts: t.facts,
+    btns: pxBtn("px-w", "Get a free valuation", "/sell#form") + pxBtn("px-o", "See what homes sell for", "/house-prices/" + slug) }) + pxSold(key, "");
+  return [[at, 0, fxBytes(top)], [c, cz + P.div.length - c, PX_NONE], [a0, end - a0, PX_NONE]];
+}
+// /commercial: the middle of the page. Made once.
+let PX_COM = null;
+function pxComMain() {
+  if (PX_COM) return PX_COM;
+  const tile = (x) => "<li>" + pxIco(x[0]) + "<b>" + x[1] + "</b><span>" + x[2] + "</span></li>", guide = (x) => '<li><a class="px-t" href="/guides/' + x[0] + '"><b>' + x[1] + "</b><span>" + x[2] + "</span></a></li>";
+  let band = "";
+  try {
+    band = gfBand("seller").replace('aria-label="Request a free valuation"', 'aria-label="Tell us about your commercial property"').replace("<h2>Request a free valuation</h2>", "<h2>Tell us about your commercial property</h2>")
+      .replace(/(<div class="gf-copy"><h2>[^<]*<\/h2><p>)[^<]*(<\/p>)/, "$1Say what it is and where, and we will come back to you within one working day with a written appraisal. It is free and there is no obligation.$2")
+      .replace("<li>A written valuation, for the open market and for auction</li>", "<li>A written appraisal, for the open market and for auction</li>").replace(">Request my free valuation</button>", ">Request my free appraisal</button>");
+  } catch (e) { band = ""; }
+  const html = '<main class="px-com">' + pxHero({ k: "px-k-com", img: pxImg("bham", true), crumbs: '<a href="/">Home</a><span>/</span>Commercial', kick: "Commercial property &middot; sales only",
+    h1: "Sell commercial property with clear advice and no surprises",
+    lede: "Shops, offices, mixed-use buildings, land and going concerns across Staffordshire and the West Midlands. One named person, a written recommendation and every cost set out before you sign.",
+    facts: ["Free written appraisal", "Open market or auction", "Nothing to pay upfront"], btns: pxBtn("px-w", "Ask for a free appraisal", band ? "#gf" : "/contact") + pxBtn("px-o", "Read the commercial guides", "#px-guides") }) +
+    '<section><div class="px-band"><div class="px-head"><div><h2>What we sell</h2><p>Tell us what you have and we will say plainly how we would market it and what we think it will fetch.</p></div></div><ul class="px-tiles">' +
+    [[PX_I.shop, "Shops and retail units", "High street units, parades and takeaways, vacant or let."], [PX_I.office, "Offices", "Whole buildings, floors and converted houses."],
+      [PX_I.layers, "Mixed-use buildings", "A shop with flats above, part let or part vacant."], [PX_I.pin, "Land and development sites", "With planning, without planning, or with a pre-application answer."],
+      [PX_I.bed, "Hospitality and going concerns", "Hotels, restaurants and cafes sold with or without the business."], [PX_I.chart, "Tenanted investments", "Sold on the income, with the leases set out for buyers."]].map(tile).join("") + "</ul></div></section>" +
+    '<section class="px-grey"><div class="px-band"><div class="px-head"><div><h2>Two ways to sell</h2><p>We look at the property first, then recommend one route in writing. You choose.</p></div></div><div class="px-routes">' +
+    '<div class="px-route">' + pxImg("walsall", false) + '<div class="px-route-in"><small>Open market</small><h3>Private treaty sale</h3><ul><li>Marketed to occupiers, investors and developers</li><li>Accompanied viewings and every offer reported to you</li>' +
+    "<li>Suits let investments and property with a clear market price</li></ul>" + pxBtn("px-s", "Ask for an appraisal", band ? "#gf" : "/contact") + "</div></div>" +
+    '<div class="px-route">' + pxImg("solihull", false) + '<div class="px-route-in"><small>Auction</small><h3>Sale by auction</h3><ul><li>A fixed date, with exchange when the hammer falls</li><li>Suits vacant units, land, short leases and property that needs work</li>' +
+    "<li>Our first auction is in late June 2027</li></ul>" + pxBtn("px-s", "How our auctions work", "/auctions") + "</div></div></div></div></section>" + band +
+    '<section id="px-guides"><div class="px-band"><div class="px-head"><div><h2>Commercial guides</h2><p>Plain-English reading before you decide.</p></div></div><ul class="px-tiles">' +
+    [["selling-a-development-site-with-planning", "Selling a development site with planning", "The four types of permission and what buyers ask for."], ["selling-land-without-planning", "Selling land without planning", "Hope value, overage and subject-to-planning sales."],
+      ["buying-commercial-property-use-classes-and-leases", "Commercial: use classes and leases", "What the use class allows and what the lease is worth."], ["commercial-property-costs-tax-and-checks", "Commercial: costs, tax and checks", "VAT, Stamp Duty, business rates, EPC and asbestos."],
+      ["selling-a-house-flat-or-hmo", "Selling a house, a flat or an HMO", "What differs between the three."]].map(guide).join("") +
+    '<li class="px-dark"><a class="px-t" href="/guides/commercial-land-and-property-types"><b>All commercial guides</b><span>Planning, use classes, leases, tax and checks.</span></a></li></ul></div></section></main>';
+  return (PX_COM = fxBytes(html));
+}
+const PX_COM_TITLE = "Commercial property sales in Staffordshire and the West Midlands | Assured Estates";
+const PX_COM_DESC = "Sell a shop, office, mixed-use building, land or going concern with Assured Estates. A free written appraisal, a clear recommendation between the open market and auction, and every cost set out before you sign.";
+// The frame page's bytes with its middle and its title lines swapped for the Commercial page's, or null.
+function pxComPage(b) {
+  const P = PX_P, head = fxFind(b, FX_P.head, 0), m = head < 0 ? -1 : fxFind(b, P.main, head), z = m < 0 ? -1 : fxFind(b, P.mainEnd, m);
+  if (z < 0 || fxFind(b, P.main, m + 1) > -1) return null;
+  const edits = [], swap = (open, close, val) => { const a = fxFind(b, open, 0, head), s = a + open.length, e = a < 0 ? -1 : fxFind(b, close, s, head); if (e > -1) edits.push([s, e - s, fxBytes(val)]); };
+  swap(P.title, P.titleEnd, PX_COM_TITLE); swap(P.desc, P.q, PX_COM_DESC); swap(P.canon, P.q, "https://assuredestates.co.uk/commercial");
+  swap(P.ogt, P.q, PX_COM_TITLE); swap(P.ogd, P.q, PX_COM_DESC); swap(P.ogu, P.q, "https://assuredestates.co.uk/commercial");
+  // the frame page's own data block describes the frame page, so it goes
+  const ld = fxFind(b, P.ld, 0, head), lz = ld < 0 ? -1 : fxFind(b, P.ldEnd, ld, head);
+  if (lz > -1) edits.push([ld, lz + P.ldEnd.length - ld, PX_NONE]);
+  if (edits.length < 4) return null;
+  edits.push([m, z + P.mainEnd.length - m, pxComMain()]);
+  edits.sort((x, y) => x[0] - y[0]);
+  for (let i = 1; i < edits.length; i++) if (edits[i][0] < edits[i - 1][0] + edits[i - 1][1]) return null;
+  return fxSplice(b, edits);
+}
+async function pxCommercial(request, env, ctx, inner) {
+  const url = new URL(request.url), hd = new Headers({ accept: "text/html" }), ck = request.headers.get("cookie"), ua = request.headers.get("user-agent");
+  if (ck) hd.set("cookie", ck);
+  if (ua) hd.set("user-agent", ua);
+  const res = await inner.fetch(new Request(url.origin + "/glossary", { headers: hd }), env, ctx);
+  if (!res || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return null;
+  const page = pxComPage(new Uint8Array(await res.arrayBuffer())), out = page ? fxPage(page, "/commercial") : null;
+  if (!out) return null;
+  const oh = new Headers(res.headers); oh.delete("content-length"); oh.delete("etag"); oh.delete("last-modified");
+  oh.set("content-type", "text/html; charset=utf-8"); oh.set("cache-control", "public, max-age=300");
+  return new Response(request.method === "HEAD" ? null : out, { status: 200, headers: oh });
+}
+// The header's Commercial links (the word in the bar, and "Commercial property" in the menus) open the new page.
+// Also inside the five pages that rebuild themselves, where the header sits in a template a second time.
+function pxLinks(b, from, to, edits) {
+  const P = PX_P, n = P.link.length;
+  let i = fxFind(b, P.link, from, to), count = 0;
+  while (i > -1 && count < 12) {
+    const z = i + n, hit = (pat) => fxFind(b, pat, z, z + pat.length) === z;
+    if (hit(P.l1) || hit(P.l2) || hit(P.l3)) { edits.push([i, n, P.linkNew]); count++; }
+    i = fxFind(b, P.link, z, to);
+  }
+}
+// The page-specific picture edits for this address, or null.
+function pxEdits(b, p, head, body) {
+  if (p === "/estate-agency") return pxRes(b, head, body);
+  if (p === "/commercial") return [];
+  if (p.indexOf("/estate-agents-") === 0) return pxTown(b, head, body, p.slice(15));
+  return null;
+}
+function pxSitemap(text) {
+  const u = "https://assuredestates.co.uk/commercial";
+  if (text.includes(u + "</loc>") || !text.includes("</urlset>")) return text;
+  return text.replace("</urlset>", "<url><loc>" + u + "</loc><lastmod>2026-12-20</lastmod></url></urlset>");
+}
+// ---- end of Pictures v1 ----
 // The page's bytes with the fixes slotted in, or null to leave the page exactly as it is.
 function fxPage(b, p) {
   const head = fxFind(b, FX_P.head, 0);
@@ -72,15 +280,31 @@ function fxPage(b, p) {
     const m = fxFind(b, FX_P.main, head, body), band = fxBand();
     if (band && m > -1 && fxFind(b, FX_P.main, m + 1, body) < 0 && fxFind(b, FX_P.css, 0, head) > -1 && fxFind(b, FX_P.form, head, body) < 0) edits.push([m + FX_P.main.length, 0, band]);
   }
+  if (PX_ON) {
+    try {
+      const px = pxEdits(b, p, head, body);
+      if (px) { edits.push([head, 0, PX_STYLE]); for (const e of px) edits.push(e); }
+    } catch (e) {}
+    try { pxLinks(b, head, body, edits); } catch (e) {}
+  }
   edits.push([body, 0, FX_TAIL]);
+  edits.sort((x, y) => x[0] - y[0]);
+  for (let i = 1; i < edits.length; i++) if (edits[i][0] < edits[i - 1][0] + edits[i - 1][1]) return null;
   return fxSplice(b, edits);
 }
 async function fxFetch(request, env, ctx, inner) {
   if (!FX_ON) return inner.fetch(request, env, ctx);
+  if (PX_ON && (request.method === "GET" || request.method === "HEAD")) {
+    try { if (new URL(request.url).pathname === "/commercial") { const r = await pxCommercial(request, env, ctx, inner); if (r) return r; } } catch (e) {}
+  }
   const res = await inner.fetch(request, env, ctx);
   try {
     if (!res || (request.method !== "GET" && request.method !== "HEAD")) return res;
     const url = new URL(request.url), p = url.pathname;
+    if (PX_ON && p === "/sitemap.xml" && request.method === "GET" && res.status === 200) {
+      const spare = res.clone();
+      try { const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); return new Response(pxSitemap(await res.text()), { status: 200, headers: hd }); } catch (e) { return spare; }
+    }
     if (res.status === 404 && p.length > 1 && p.endsWith("/")) return Response.redirect(url.origin + (p.replace(/\/+$/, "") || "/") + url.search, 301);
     if (request.method !== "GET" || (res.status !== 200 && res.status !== 404)) return res;
     if (!(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;

@@ -1,0 +1,170 @@
+[
+ {
+  "slug": "market-street-longton-3-bed",
+  "street": "Market Street",
+  "town": "Longton",
+  "price": 95000,
+  "kind": "3 bed flat",
+  "ours": true,
+  "note": "Sold to a private investor",
+  "alt": [
+   "The fitted kitchen"
+  ]
+ },
+ {
+  "slug": "market-street-longton-1-bed",
+  "street": "Market Street",
+  "town": "Longton",
+  "price": 80000,
+  "kind": "1 bed flat",
+  "ours": true,
+  "note": "Guide price achieved",
+  "alt": [
+   "The living room and its bay window"
+  ]
+ },
+ {
+  "slug": "shenstone-valley-road-halesowen",
+  "street": "Shenstone Valley Road",
+  "town": "Halesowen",
+  "price": 315000,
+  "kind": "3 bed semi-detached house",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "alt": [
+   "The front of the house"
+  ]
+ },
+ {
+  "slug": "pitcairn-road-smethwick",
+  "street": "Pitcairn Road",
+  "town": "Smethwick",
+  "price": 385000,
+  "kind": "3 bed semi-detached house",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "alt": [
+   "The front of the house and driveway"
+  ]
+ },
+ {
+  "slug": "regent-drive-tividale",
+  "street": "Regent Drive",
+  "town": "Tividale",
+  "price": 360000,
+  "kind": "4 bed semi-detached house",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "alt": [
+   "The front of the house"
+  ]
+ },
+ {
+  "slug": "century-way-halesowen",
+  "street": "Century Way",
+  "town": "Halesowen",
+  "price": 285000,
+  "kind": "4 bed town house",
+  "ours": true,
+  "note": "Three floors, garage and garden",
+  "alt": [
+   "The living room"
+  ]
+ },
+ {
+  "slug": "downing-street-halesowen",
+  "street": "Downing Street",
+  "town": "Halesowen",
+  "price": 285000,
+  "kind": "3 bed house",
+  "ours": true,
+  "note": "Sun room, kitchen with island and garden",
+  "alt": [
+   "The front of the house"
+  ]
+ },
+ {
+  "slug": "drayton-road-longton",
+  "street": "Drayton Road",
+  "town": "Longton",
+  "price": 120000,
+  "kind": "Semi-detached bungalow",
+  "ours": true,
+  "note": "Driveway, carport, garage and landscaped garden",
+  "alt": [
+   "The front of the bungalow"
+  ]
+ },
+ {
+  "slug": "cradley-park-road-netherton",
+  "street": "Cradley Park Road",
+  "town": "Netherton, Dudley",
+  "price": 220000,
+  "kind": "Terraced house",
+  "ours": false,
+  "note": "Landscaped garden and garden room",
+  "alt": [
+   "The front of the house and its garden"
+  ]
+ },
+ {
+  "slug": "foley-street-fenton",
+  "street": "Foley Street",
+  "town": "Fenton",
+  "price": 85000,
+  "kind": "2 bed terraced house",
+  "ours": true,
+  "note": "Living room with fireplace and a fitted kitchen",
+  "alt": [
+   "The front of the house"
+  ]
+ },
+ {
+  "slug": "mount-pleasant-redditch-hotel",
+  "street": "Mount Pleasant",
+  "town": "Redditch",
+  "price": 985000,
+  "kind": "Hotel business &middot; 12 rooms",
+  "ours": true,
+  "note": "Commercial sale",
+  "alt": [
+   "The front of the hotel, with the signs blurred"
+  ]
+ },
+ {
+  "slug": "restaurant-stoke-on-trent",
+  "street": "Restaurant",
+  "town": "Stoke-on-Trent",
+  "price": 750000,
+  "kind": "Restaurant &middot; double shopfront",
+  "ours": true,
+  "note": "Commercial sale",
+  "alt": [
+   "The main dining room"
+  ]
+ },
+ {
+  "slug": "takeaway-unit-basford",
+  "street": "Basford",
+  "town": "Stoke-on-Trent",
+  "price": 80000,
+  "kind": "Takeaway unit &middot; 3 rooms above",
+  "ours": true,
+  "note": "Commercial sale",
+  "alt": [
+   "The shopfront, with the signs blurred"
+  ]
+ },
+ {
+  "slug": "commercial-building-cradley-heath",
+  "street": "Cradley Heath",
+  "town": "West Midlands",
+  "price": 350000,
+  "kind": "Commercial building &middot; two floors",
+  "ours": true,
+  "note": "Commercial sale",
+  "alt": [
+   "The front of the building, with the signs covered"
+  ]
+ }
+]

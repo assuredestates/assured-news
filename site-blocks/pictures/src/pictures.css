@@ -1,4 +1,5 @@
-/* Pictures v1 (preview): shared parts for the pages that were mostly words. Every class starts px-. */
+/* Pictures v1: shared parts for the pages that were mostly words. Every class starts px-. Used by the main site
+   (Fixes block) and by the report pages. */
 .px-hero{position:relative;color:#fff;background:#1E2328;overflow:hidden;margin:0}
 .px-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .px-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,26,30,.9) 0%,rgba(22,26,30,.7) 42%,rgba(22,26,30,.22) 100%)}
@@ -18,6 +19,16 @@ a.px-btn.px-s{background:#2F4558;color:#fff}
 .px-facts li:before{content:"";width:7px;height:7px;background:#fff;display:block;flex:none}
 @media (max-width:900px){.px-hero>img{position:relative;inset:auto;height:auto;aspect-ratio:16/9}.px-hero:after{display:none}.px-hero-in{padding:18px 20px 30px;min-height:0}.px-hero .px-lede{font-size:15.5px;margin-bottom:20px}.px-hero .px-crumbs{padding-bottom:16px;margin:0}.px-hero .px-btns{flex-wrap:nowrap;gap:10px}.px-hero a.px-btn{flex:1 1 0;padding:0 10px;font-size:14px;text-align:center;min-height:50px}.px-facts{gap:6px 18px;margin-top:18px;font-size:13px}}
 
+/* A top with no photo (towns that have none of their own): the same dark band, shorter. */
+.px-hero.px-nop:after{display:none}
+.px-hero.px-nop .px-hero-in{min-height:0;padding-top:34px;padding-bottom:46px}
+.px-hero .px-crumbs span{margin:0 7px;opacity:.7}
+/* The page's old top photo is not shown twice (a second photo further down stays). */
+.px-hero~figure.ae-hero-img,.px-hero~* figure.ae-hero-img:not(.tp-photo2){display:none}
+.px-k-res~.wrap>.layout{margin-top:48px}
+.px-k-town~.wrap>.layout{margin-top:8px}
+.px-k-rep~.wrap>.layout{margin-top:36px}
+
 .px-band{max-width:1280px;margin:0 auto;padding:64px 48px;box-sizing:border-box}
 .px-band.px-tight{padding-top:40px;padding-bottom:40px}
 .px-grey{background:#F2F4F6}
@@ -29,12 +40,11 @@ a.px-btn.px-s{background:#2F4558;color:#fff}
 
 /* Sold strip: the site's own sold cards, three across, one swipeable row on a phone. */
 .px-sold ul.hx-ours-grid{max-width:none;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media (max-width:900px){.px-sold ul.hx-ours-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}.px-sold ul.hx-ours-grid>li{flex:0 0 78%;scroll-snap-align:start}}
+@media (max-width:900px){.px-sold ul.hx-ours-grid{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;gap:14px;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}.px-sold ul.hx-ours-grid>li{flex:0 0 78%;scroll-snap-align:start}}
 
 .px-sold .hx-ours-card a{display:block;color:inherit!important;text-decoration:none}
 .px-sold .hx-ours-img{overflow:hidden}
 .px-sold .hx-ours-img img{width:100%;height:100%;object-fit:cover;display:block}
-html.px-k-residential figure.ae-hero-img,html.px-k-commercial figure.ae-hero-img,html.px-k-town figure.ae-hero-img{display:none}
 
 /* Steps */
 .px-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:px}
@@ -75,3 +85,14 @@ details.px-fold>summary::-webkit-details-marker{display:none}
 details.px-fold>summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:300;color:#2F4558}
 details.px-fold[open]>summary:after{content:"\2212"}
 details.px-fold>div{padding:0 0 18px}
+
+/* Dark tile, link tiles */
+.px-tiles li.px-dark{background:#1E2328}
+.px-tiles li.px-dark b{color:#fff}
+.px-tiles li.px-dark span{color:rgba(255,255,255,.85)}
+.px-tiles li.px-cta b{font-size:20px;font-weight:400}
+.px-tiles li.px-cta span{margin-bottom:16px}
+.px-tiles li.px-cta a.px-btn{min-height:46px}
+.px-tiles a.px-t{display:block;text-decoration:none}
+.px-steps.px-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.px-steps.px-n4{grid-template-columns:repeat(4,minmax(0,1fr))}.px-steps.px-n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1000px){.px-steps.px-n3,.px-steps.px-n4,.px-steps.px-n6{grid-template-columns:1fr}}

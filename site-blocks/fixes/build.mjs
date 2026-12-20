@@ -6,7 +6,11 @@ const root = new URL(".", import.meta.url).pathname, rd = (f) => fs.readFileSync
 const css = rd("fixes.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*/g, "\n").replace(/\n+/g, "").trim();
 const js = rd("client.js").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n").replace(/\n\s*/g, "\n").trim();
 if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw new Error("closing tag inside the script or styles");
-const block = rd("block.js").replace("__CSS__", () => JSON.stringify(css)).replace("__JS__", () => JSON.stringify(js));
+const min = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*/g, "\n").replace(/\n+/g, "").trim();
+const pxcss = min(fs.readFileSync(root + "../pictures/src/pictures.css", "utf8"));
+if (/<\/style/i.test(pxcss)) throw new Error("closing tag inside the picture styles");
+const pictures = rd("pictures.js").trimEnd().replace("__PXCSS__", () => JSON.stringify(pxcss));
+const block = rd("block.js").replace("__PICTURES__", () => pictures).replace("__CSS__", () => JSON.stringify(css)).replace("__JS__", () => JSON.stringify(js));
 if (block.split("export default").length !== 2) throw new Error("the block must have exactly one export default");
 fs.mkdirSync(root + "dist", { recursive: true });
 fs.writeFileSync(root + "dist/fixes-block.js", block);
@@ -38,7 +42,14 @@ function unfix(html, p) {
   return html;
 }
 function rsFetch(request, env, ctx, inner) { return inner.fetch(request, env, ctx); }
+// The new-look block's sold list and card maker, as they are in that block (test copy of the list in harness/).
+const RS_SOLD = ${fs.readFileSync(root + "harness/sold-fixture.json", "utf8")};
+function rsEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function rsImg(slug, n, small) { return "/sold-media/" + slug + "/" + String(n).padStart(2, "0") + (small ? "-s" : "") + ".jpg"; }
+function rsSoldCard(h) {
+  return '<li class="hx-ours-card"><a href="/sold/' + h.slug + '"><div class="hx-ours-img"><img src="' + rsImg(h.slug, 1, true) + '" alt="' + rsEsc(h.alt[0]) + '" loading="lazy" width="800" height="600"><span class="hx-ours-tag">Sold</span></div><p class="hx-sold-price">&pound;' + h.price.toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + h.street + ", " + h.town + '</p><p class="hx-sold-meta">' + h.kind + (h.ours ? " &middot; Sold by Assured Estates" : "") + '</p><p class="hx-ours-g">' + h.note + "</p></a></li>";
+}
 const LB_SITEKEY = "test";
 `;
-fs.writeFileSync(root + "dist/test-worker.mjs", forms + "\n" + stubs + "\n" + block + "\nexport { fxPage, fxFind, fxSplice, gfBand };\n");
+fs.writeFileSync(root + "dist/test-worker.mjs", forms + "\n" + stubs + "\n" + block + "\nexport { fxPage, fxFind, fxSplice, gfBand, pxComPage, RS_SOLD, rsSoldCard };\n");
 console.log("built", block.length, "chars; css", css.length, "; js", js.length);

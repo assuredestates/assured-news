@@ -16,6 +16,8 @@
 // where the enquiry form follows; 18 less empty space under the footer; 19 no staff link on public auction pages.
 // The styles go in the head and one script at the end of the body. On the five pages that rebuild themselves the
 // script puts the styles back after the rebuild, so nothing has to be written into those pages' templates.
+// Third round (Pictures v1, same day): photo tops, sold homes and picture steps on /estate-agency and the town pages,
+// and the new /commercial page. Its own notes and off switch (PX_ON) are further down.
 // OFF SWITCH: set FX_ON to false. Nothing else needs undoing.
 const FX_ON = true;
 const FX_CSS = __CSS__;
@@ -58,6 +60,7 @@ function fxBand() {
   try { if (!FX_BAND && typeof gfBand === "function") FX_BAND = fxBytes(gfBand("seller")); } catch (e) {}
   return FX_BAND;
 }
+__PICTURES__
 // The page's bytes with the fixes slotted in, or null to leave the page exactly as it is.
 function fxPage(b, p) {
   const head = fxFind(b, FX_P.head, 0);
@@ -72,15 +75,31 @@ function fxPage(b, p) {
     const m = fxFind(b, FX_P.main, head, body), band = fxBand();
     if (band && m > -1 && fxFind(b, FX_P.main, m + 1, body) < 0 && fxFind(b, FX_P.css, 0, head) > -1 && fxFind(b, FX_P.form, head, body) < 0) edits.push([m + FX_P.main.length, 0, band]);
   }
+  if (PX_ON) {
+    try {
+      const px = pxEdits(b, p, head, body);
+      if (px) { edits.push([head, 0, PX_STYLE]); for (const e of px) edits.push(e); }
+    } catch (e) {}
+    try { pxLinks(b, head, body, edits); } catch (e) {}
+  }
   edits.push([body, 0, FX_TAIL]);
+  edits.sort((x, y) => x[0] - y[0]);
+  for (let i = 1; i < edits.length; i++) if (edits[i][0] < edits[i - 1][0] + edits[i - 1][1]) return null;
   return fxSplice(b, edits);
 }
 async function fxFetch(request, env, ctx, inner) {
   if (!FX_ON) return inner.fetch(request, env, ctx);
+  if (PX_ON && (request.method === "GET" || request.method === "HEAD")) {
+    try { if (new URL(request.url).pathname === "/commercial") { const r = await pxCommercial(request, env, ctx, inner); if (r) return r; } } catch (e) {}
+  }
   const res = await inner.fetch(request, env, ctx);
   try {
     if (!res || (request.method !== "GET" && request.method !== "HEAD")) return res;
     const url = new URL(request.url), p = url.pathname;
+    if (PX_ON && p === "/sitemap.xml" && request.method === "GET" && res.status === 200) {
+      const spare = res.clone();
+      try { const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); return new Response(pxSitemap(await res.text()), { status: 200, headers: hd }); } catch (e) { return spare; }
+    }
     if (res.status === 404 && p.length > 1 && p.endsWith("/")) return Response.redirect(url.origin + (p.replace(/\/+$/, "") || "/") + url.search, 301);
     if (request.method !== "GET" || (res.status !== 200 && res.status !== 404)) return res;
     if (!(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;

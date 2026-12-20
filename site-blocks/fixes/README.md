@@ -83,3 +83,19 @@ loaded again one at a time and all passed. If a sweep shows many 503s, wait and 
 
 Second round, 20 December 2026 (items 10 to 19): 597 behaviour checks pass on saved copies of the live pages
 (206 in the new `tidy` group, 391 in the earlier groups).
+
+## Third round: Pictures v1 (20 December 2026)
+
+`src/pictures.js` (put into the block by the build) and `../pictures/src/pictures.css` (the shared `px-` styles, added
+to the head only on the pages that use them).
+
+| Page | What it does |
+| --- | --- |
+| `/estate-agency` | Photo top from the page's own heading, first lines and facts; six sold homes; "How it works" as five picture steps; "Why sell with us" as tiles; the included table folded. The words are the page's own, moved. |
+| `/estate-agents-<town>` (the 20 in `PX_TOWNS`) | Photo top with the town's own photo (none for the four towns that have none by choice), then the three nearest sold homes. |
+| `/commercial` | New page: the frame of `/glossary` with a new middle and its own title lines. No sold cards, no fee figure. |
+| every page | The header's "Commercial" and "Commercial property" links open `/commercial`; the sitemap lists it. |
+
+Sold cards come from the new-look block (`RS_SOLD`, `rsSoldCard`), so a card is never written twice; a strip is left
+out if one of its homes is no longer in the list. Off switch: `PX_ON`. Tests: `node harness/test.mjs pictures`
+(731 checks on saved copies). When the header source points at `/commercial` itself, `pxLinks` can go.

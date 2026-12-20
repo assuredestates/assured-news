@@ -2,7 +2,7 @@
 // Nothing is sent: form posts are caught. Run: NODE_USE_ENV_PROXY=1 node harness/test.mjs [group ...]
 // After a deploy, FX_LIVE=1 runs the same checks against the live site itself.
 import fs from "node:fs";
-import { launch, open, sideways, ORIGIN } from "./lib.mjs";
+import { launch, open, sideways, ORIGIN, worker, LIVE } from "./lib.mjs";
 const only = process.argv.slice(2), want = (g) => !only.length || only.includes(g);
 const shots = process.env.SHOTS || "";
 if (shots) fs.mkdirSync(shots, { recursive: true });
@@ -378,6 +378,94 @@ if (want("tidy")) {
     const p = await open(b, path, w); const s = await p.evaluate(() => [...document.querySelectorAll(".au-staff,a[href*='staff=1']")].filter((e) => e.offsetParent !== null).length);
     ok(s === 0, "no staff login link shown " + path + " @" + w, s); await done(p, path + " @" + w);
   }
+}
+
+// ---- Pictures v1: photo tops, sold homes and picture steps; the new Commercial page; header links; sitemap ----
+if (want("pictures")) {
+  console.log("pictures");
+  const TOWNS = { "stoke-on-trent": "stoke", "newcastle-under-lyme": "stoke", staffordshire: "stoke", stafford: "stoke", cannock: "stoke", lichfield: "stoke", "burton-upon-trent": "stoke", tamworth: "stoke", birmingham: "wm", dudley: "wm",
+    "west-bromwich": "wm", wolverhampton: "wm", walsall: "wm", solihull: "wm", "sutton-coldfield": "wm", coventry: "wm", warwickshire: "mix", "leamington-spa": "mix", nuneaton: "mix", rugby: "mix" };
+  const NOPHOTO = ["tamworth", "newcastle-under-lyme", "rugby", "burton-upon-trent"];
+  const GROUP = { stoke: ["Recently sold in Stoke-on-Trent", ["market-street-longton-3-bed", "drayton-road-longton", "foley-street-fenton"]], wm: ["Recently sold in the West Midlands", ["downing-street-halesowen", "century-way-halesowen", "cradley-park-road-netherton"]],
+    mix: ["Recently sold", ["downing-street-halesowen", "drayton-road-longton", "foley-street-fenton"]] };
+  const look = (p) => p.evaluate(async () => {
+    const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 800) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0);
+    await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 5000); })));
+    const cw = document.documentElement.clientWidth, main = document.querySelector("main") || document.body, vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, hero = document.querySelector("main > section.px-hero");
+    const strip = document.querySelector(".px-sold"), ul = strip && strip.querySelector("ul"), hi = hero && hero.querySelector(":scope > img"), top = hero ? hero.getBoundingClientRect() : null, hdr = document.getElementById("hx-hdr").getBoundingClientRect();
+    return { side: document.documentElement.scrollWidth - cw, h1: [...document.querySelectorAll("h1")].filter(vis).map((h) => h.textContent.trim()), hero: !!hero, heroFull: top ? Math.round(top.width) === cw : false, heroUnderHeader: top ? Math.abs(top.top - hdr.bottom) <= 10 && !hero.previousElementSibling : false,
+      photo: hi ? { ok: hi.complete && hi.naturalWidth > 0, src: hi.currentSrc, alt: hi.alt } : null, crumbs: hero ? hero.querySelector(".px-crumbs").textContent.trim() : "", lede: hero ? hero.querySelector(".px-lede").textContent.trim().length : 0,
+      btns: hero ? [...hero.querySelectorAll(".px-btns a")].map((a) => a.getAttribute("href")) : [], facts: hero ? hero.querySelectorAll(".px-facts li").length : 0, oldTop: [...main.querySelectorAll(".crumbs, .wrap .lede, .wrap h1, .ag-hero, span.pill.blue")].filter(vis).length,
+      oldFig: [...document.querySelectorAll("figure.ae-hero-img:not(.tp-photo2)")].filter(vis).length, soldH: strip ? strip.querySelector("h2").textContent : "", sold: ul ? [...ul.querySelectorAll("a")].map((a) => a.getAttribute("href").slice(6)) : [],
+      soldImgs: ul ? [...ul.querySelectorAll("img")].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().height > 60).length : 0, soldFirst: ul ? Math.round(ul.firstElementChild.getBoundingClientRect().left) : -1,
+      soldCols: ul ? new Set([...ul.children].map((c) => Math.round(c.getBoundingClientRect().left))).size : 0, forms: document.querySelectorAll("#gf-form").length, steps: document.querySelectorAll(".px-steps li").length, tiles: document.querySelectorAll(".px-tiles li").length,
+      fold: !!document.querySelector("details.px-fold table"), foldOpen: !!(document.querySelector("details.px-fold") || {}).open, oldLists: [...main.querySelectorAll("h2#e1, h2#e2")].length, calc: !!document.querySelector("#gc"),
+      nav: [...document.querySelectorAll("#hx-hdr nav.hx-words a")].filter((a) => a.textContent.trim() === "Commercial").map((a) => a.getAttribute("href")), menu: [...document.querySelectorAll("a")].filter((a) => a.textContent.trim() === "Commercial property").map((a) => a.getAttribute("href")),
+      small: [...main.querySelectorAll(".px-hero *, .px-sold *, .px-steps *, .px-tiles *, .px-routes *")].filter((e) => vis(e) && e.children.length === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 12).length };
+  });
+  // the test copy of the sold list makes the same cards as the live homepage shows
+  { const m = await worker(), fs = await import("node:fs"), snap = process.env.FX_SNAP;
+    if (snap && !LIVE) { const home = fs.readFileSync(snap + "/home.html", "utf8"); for (const h of m.RS_SOLD) ok(home.includes(m.rsSoldCard(h)), "sold card matches the homepage's: " + h.slug); } }
+  // /estate-agency
+  for (const w of [1440, 1024, 768, 390, 320]) {
+    const p = await open(b, "/estate-agency", w), s = await look(p);
+    ok(s.side <= 0, "/estate-agency no sideways scroll @" + w, s.side); ok(s.h1.length === 1 && /estate agency/i.test(s.h1[0]), "/estate-agency one heading @" + w, s.h1);
+    ok(s.hero && s.heroFull && s.heroUnderHeader, "/estate-agency photo top spans the page under the header @" + w, s); ok(s.photo && s.photo.ok && /Burslem/.test(s.photo.alt), "/estate-agency local photo loads @" + w, s.photo);
+    ok(s.crumbs.replace(/\s+/g, "") === "Home/Estateagency" && s.lede > 80 && s.facts === 3, "/estate-agency top carries the page's own words @" + w, [s.crumbs, s.lede, s.facts]);
+    ok(s.oldTop === 0 && s.oldFig === 0, "/estate-agency old top and old photo gone @" + w, [s.oldTop, s.oldFig]); ok(s.sold.length === 6 && (w > 900 ? s.soldImgs === 6 : s.soldImgs >= 1) && s.soldH === "Recently sold", "/estate-agency six sold homes with photos @" + w, [s.sold.length, s.soldImgs, s.soldH]);
+    ok(w > 900 ? s.soldCols === 3 : s.soldFirst === 20, "/estate-agency sold homes laid out @" + w, [s.soldCols, s.soldFirst]); ok(s.steps === 5 && s.tiles === 6, "/estate-agency five steps and six tiles @" + w, [s.steps, s.tiles]);
+    ok(s.fold && !s.foldOpen && s.oldLists === 0, "/estate-agency table folded, old lists moved @" + w, [s.fold, s.foldOpen, s.oldLists]); ok(s.forms === 1 && s.calc, "/estate-agency keeps its form and calculator @" + w, [s.forms, s.calc]);
+    ok(s.small === 0, "/estate-agency no tiny words @" + w, s.small); ok(p.errs.length === 0, "/estate-agency no script errors @" + w, p.errs);
+    if (w === 1440 || w === 390) { await p.click("details.px-fold > summary"); ok(await p.evaluate(() => document.querySelector("details.px-fold").open && document.querySelector("details.px-fold table").getBoundingClientRect().height > 50), "/estate-agency fold opens @" + w);
+      await p.click('.px-hero a[href="#px-how"]'); await p.waitForTimeout(700); ok(await p.evaluate(() => Math.abs(document.getElementById("px-how").getBoundingClientRect().top) < 200), "/estate-agency 'See how it works' goes to the steps @" + w);
+      await shot(p, "pictures-estate-agency-" + w, { fullPage: true }); }
+    await p.context().close();
+  }
+  // town pages
+  for (const [slug, g] of Object.entries(TOWNS)) for (const w of slug === "stoke-on-trent" || slug === "tamworth" || slug === "birmingham" ? [1440, 1024, 768, 390, 320] : [1440, 390]) {
+    const path = "/estate-agents-" + slug, p = await open(b, path, w), s = await look(p), noPhoto = NOPHOTO.includes(slug);
+    ok(s.side <= 0, path + " no sideways scroll @" + w, s.side); ok(s.h1.length === 1 && /^Estate agents in /.test(s.h1[0]), path + " one heading, the page's own @" + w, s.h1);
+    ok(s.hero && s.heroFull && s.heroUnderHeader, path + " top spans the page under the header @" + w); ok(noPhoto ? s.photo === null : s.photo && s.photo.ok && s.photo.alt.length > 10 && /images\.unsplash\.com/.test(s.photo.src), path + (noPhoto ? " has no photo (by choice)" : " its own town photo loads") + " @" + w, s.photo);
+    ok(/^Home\//.test(s.crumbs.replace(/\s+/g, "")) && s.lede > 60 && s.facts === 4, path + " top carries the page's own words @" + w, [s.crumbs, s.lede, s.facts]); ok(s.oldTop === 0 && s.oldFig === 0, path + " old top and first photo not repeated @" + w, [s.oldTop, s.oldFig]);
+    ok(s.btns[0] === "/sell#form" && s.btns[1] === "/house-prices/" + slug, path + " buttons @" + w, s.btns); ok(s.soldH === GROUP[g][0] && s.sold.join() === GROUP[g][1].join() && (w > 900 ? s.soldImgs === 3 : s.soldImgs >= 1), path + " three nearest sold homes @" + w, [s.soldH, s.sold, s.soldImgs]);
+    ok(w > 900 ? s.soldCols === 3 : s.soldFirst === 20, path + " sold homes laid out @" + w, [s.soldCols, s.soldFirst]); ok(s.forms === 1 && s.calc, path + " keeps its form and calculator @" + w); ok(s.small === 0 && p.errs.length === 0, path + " no tiny words, no script errors @" + w, [s.small, p.errs]);
+    if ((slug === "stoke-on-trent" || slug === "tamworth") && (w === 1440 || w === 390)) await shot(p, "pictures-" + slug + "-" + w, { fullPage: true });
+    await p.context().close();
+  }
+  // a town page this block does not know is left alone
+  { const p = await open(b, "/estate-agents-burslem", 1440), s = await look(p); ok(!s.hero && s.h1.length === 1, "neighbourhood page left as it is", [s.hero, s.h1]); await p.context().close(); }
+  // /commercial
+  for (const w of [1440, 1024, 768, 390, 320]) {
+    const p = await open(b, "/commercial", w, { ts: true }), s = await look(p), doc = p.docs[p.docs.length - 1];
+    const meta = await p.evaluate(() => ({ title: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content || "", canon: (document.querySelector('link[rel="canonical"]') || {}).href || "", og: (document.querySelector('meta[property="og:url"]') || {}).content || "",
+      ld: document.querySelectorAll('script[type="application/ld+json"]').length, soldCards: document.querySelectorAll("main .hx-ours-card").length, routes: document.querySelectorAll(".px-route").length, routeImgs: [...document.querySelectorAll(".px-route img")].filter((i) => i.complete && i.naturalWidth > 0).length,
+      band: (document.querySelector("section.gf-band h2") || {}).textContent || "", btn: (document.querySelector("#gf-form button[type=submit]") || {}).textContent || "", guides: [...document.querySelectorAll("#px-guides a")].map((a) => a.getAttribute("href")), fee: /\d(\.\d)?% \+ VAT/.test(document.querySelector("main").innerText), glossary: /glossary/i.test(document.querySelector("main").innerText) }));
+    ok(doc && doc.status === 200, "/commercial answers 200 @" + w, doc); ok(s.side <= 0, "/commercial no sideways scroll @" + w, s.side); ok(s.h1.length === 1 && /commercial property/i.test(s.h1[0]), "/commercial one heading @" + w, s.h1);
+    ok(s.hero && s.heroFull && s.heroUnderHeader && s.photo && s.photo.ok && /Birmingham/.test(s.photo.alt), "/commercial photo top @" + w, s.photo); ok(/^Commercial property sales/.test(meta.title) && meta.desc.length > 80 && meta.canon === "https://assuredestates.co.uk/commercial" && meta.og === meta.canon && meta.ld === 0, "/commercial its own title lines @" + w, meta);
+    ok(meta.soldCards === 0, "/commercial shows no sold cards @" + w, meta.soldCards); ok(!meta.fee, "/commercial states no fee figure @" + w); ok(!meta.glossary, "/commercial nothing left of the frame page @" + w);
+    ok(s.tiles === 12 && meta.routes === 2 && meta.routeImgs === 2, "/commercial tiles and two routes with photos @" + w, [s.tiles, meta.routes, meta.routeImgs]); ok(s.forms === 1 && meta.band === "Tell us about your commercial property" && meta.btn === "Request my free appraisal", "/commercial enquiry form @" + w, [s.forms, meta.band, meta.btn]);
+    ok(meta.guides.length === 6 && meta.guides.every((h) => h.indexOf("/guides/") === 0), "/commercial guide links @" + w, meta.guides); ok(s.small === 0 && p.errs.length === 0, "/commercial no tiny words, no script errors @" + w, [s.small, p.errs]);
+    if (w === 1440 || w === 390) {
+      await p.click('.px-hero a[href="#gf"]'); await p.waitForTimeout(700); ok(await p.evaluate(() => { const r = document.getElementById("gf").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), "/commercial 'Ask for a free appraisal' goes to the form @" + w);
+      await p.fill('#gf-form input[name="name"]', "Test Person"); await p.fill('#gf-form input[name="phone"]', "07700 900123"); await p.fill('#gf-form input[name="postcode"]', "B1 1AA"); await p.fill('#gf-form input[name="email"]', "test@example.com"); await p.fill('#gf-form input[name="address"]', "1 Test Street");
+      await p.click("#gf-form button[type=submit]"); await p.waitForTimeout(1500);
+      const post = p.posts.find((x) => x.url.indexOf("/register/submit") === 0); ok(post && /name="form"\s+seller/.test(post.body) && /Sent from the form on \/commercial/.test(post.body), "/commercial form sends as a seller enquiry naming the page @" + w, post ? post.body.slice(0, 300) : p.posts);
+      await shot(p, "pictures-commercial-" + w, { fullPage: true });
+    }
+    await p.context().close();
+  }
+  // the header's Commercial links open the new page, everywhere (including pages that rebuild themselves)
+  for (const path of ["/", "/about", "/sell", "/fees", "/sold", "/guides/commercial-land-and-property-types", "/estate-agents-burslem", "/house-prices/st4", "/news", "/commercial"]) for (const w of [1440, 390]) {
+    const p = await open(b, path, w, { wait: 1600 }), s = await look(p);
+    ok(s.nav.length === 1 && s.nav[0] === "/commercial", path + " header 'Commercial' opens /commercial @" + w, s.nav); ok(s.menu.length >= 1 && s.menu.every((h) => h === "/commercial"), path + " menu 'Commercial property' opens /commercial @" + w, s.menu);
+    await p.context().close();
+  }
+  // the guide hub keeps its own links to itself, and the sitemap lists the new page once
+  { const m = (await worker()).default, get = async (u) => (await m.fetch(new Request(ORIGIN + u, { headers: { accept: "text/html" } }), {}, { waitUntil() {} }));
+    const hub = await (await get("/guides/commercial-land-and-property-types")).text(); ok(hub.includes('<link rel="canonical" href="https://assuredestates.co.uk/guides/commercial-land-and-property-types"'), "guide hub keeps its own address");
+    const sm = await (await get("/sitemap.xml")).text(); ok(sm.split("<loc>https://assuredestates.co.uk/commercial</loc>").length === 2 && sm.trim().endsWith("</urlset>"), "sitemap lists /commercial once");
+    const slash = await get("/commercial/"); ok(slash.status === 301 && /\/commercial$/.test(slash.headers.get("location") || ""), "/commercial/ goes to /commercial", [slash.status, slash.headers.get("location")]);
+    const hd = await m.fetch(new Request(ORIGIN + "/commercial", { method: "HEAD" }), {}, { waitUntil() {} }); ok(hd.status === 200, "/commercial answers a HEAD request", hd.status); }
 }
 
 await b.close();

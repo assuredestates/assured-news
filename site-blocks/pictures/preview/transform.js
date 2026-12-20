@@ -2,7 +2,7 @@
 // px(kind, D): D = { css, cards: { slug: "<li …>" }, photo: { key: { src, alt, pos } }, place }
 function px(kind, D) {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const st = document.createElement("style"); st.id = "px-css"; st.textContent = D.css; document.head.appendChild(st);
+  const st = document.createElement("style"); st.id = "px-css"; st.textContent = D.css + "html.px-on figure.ae-hero-img:not(.tp-photo2){display:none}"; document.head.appendChild(st);
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const ico = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   const I = {
