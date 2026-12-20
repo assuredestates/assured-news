@@ -179,9 +179,9 @@ function changeChart(dists, name, link) {
   if (rows.length < 3) return "";
   const show2 = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
   const max = Math.max(...show2.map((d) => Math.abs(d.chg)), 1);
-  const sign = (c) => (c > 0 ? "+" : c < 0 ? "\u2212" : "") + Math.abs(c).toFixed(1) + "%";
-  const label = `Change in the middle sold price in a year by ${name} postcode: ` + show2.map((d) => `${d.d} ${sign(d.chg)}`).join(", ");
-  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Change in a year by postcode</figcaption><p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` + show2.map((d) => `<div class="rp-dv" title="${d.d} ${esc(d.name)}: ${sign(d.chg)}, middle price ${gbp(d.med)}">${link(d)}<span class="rp-dt"><i class="${d.chg >= 0 ? "u" : "d"}" style="width:${Math.max(0.6, Math.abs(d.chg) / max * 48).toFixed(1)}%"></i></span><b>${sign(d.chg)}</b></div>`).join("") + `</figure>`;
+  const sign2 = (c) => (c > 0 ? "+" : c < 0 ? "\u2212" : "") + Math.abs(c).toFixed(1) + "%";
+  const label = `Change in the middle sold price in a year by ${name} postcode: ` + show2.map((d) => `${d.d} ${sign2(d.chg)}`).join(", ");
+  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Change in a year by postcode</figcaption><p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` + show2.map((d) => `<div class="rp-dv" title="${d.d} ${esc(d.name)}: ${sign2(d.chg)}, middle price ${gbp(d.med)}">${link(d)}<span class="rp-dt"><i class="${d.chg >= 0 ? "u" : "d"}" style="width:${Math.max(0.6, Math.abs(d.chg) / max * 48).toFixed(1)}%"></i></span><b>${sign2(d.chg)}</b></div>`).join("") + `</figure>`;
 }
 function typeSection(o, place) {
   const rows = o.types.filter((t) => t.n > 0);
@@ -1050,6 +1050,16 @@ function hubPage(index, base = "https://assuredestates.co.uk") {
   });
   return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: index.built }) };
 }
+function stopPage(ok) {
+  const h1 = ok ? "You will not get the follow-up email" : "That link did not work";
+  const main = `<div class="wrap rp">${CSS}<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/instant-valuation">Instant valuation</a></div>
+<div class="layout"><article><h1>${h1}</h1>
+<p class="lede">${ok ? "We have taken your email address off the list for the one-week follow-up, and we will not add it again. You do not need to do anything else." : "The unsubscribe link was incomplete, perhaps cut short by your email program. Reply to the email, or write to enquiries@assuredestates.co.uk, and we will stop it by hand."}</p>
+${ok ? "<p>If you ask us for another instant valuation in future, the copy you request will still be emailed to you. To have your details removed altogether, write to enquiries@assuredestates.co.uk.</p>" : ""}
+<div class="rp-cta"><a class="btn" href="/">Back to the home page</a><a class="btn rp-ghost" href="/privacy">Privacy notice</a></div>
+</article></div></div>`;
+  return { path: "", title: ok ? "Unsubscribed" : "Unsubscribe link not recognised", desc: "", h1, main, noindex: true, status: ok ? 200 : 400 };
+}
 function notFoundPage() {
   const main = `<div class="wrap rp">${CSS}<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/market-reports">Market reports</a></div>
 <div class="layout"><article><h1>We do not have a report for that place yet</h1>
@@ -1086,7 +1096,7 @@ function merge(shell2, page, base = "https://assuredestates.co.uk") {
   head2 = strip(head2);
   tail = strip(tail);
   const canon = base + page.path;
-  const add = (page.noindex ? `<meta name="robots" content="noindex">
+  const add2 = (page.noindex ? `<meta name="robots" content="noindex">
 ` : `<link rel="canonical" href="${esc(canon)}">
 <meta name="description" content="${esc(page.desc)}">
 <meta property="og:title" content="${esc(page.title)}">
@@ -1096,7 +1106,7 @@ function merge(shell2, page, base = "https://assuredestates.co.uk") {
 `) + (page.ld ? `<script type="application/ld+json">${JSON.stringify(page.ld).replace(/</g, "\\u003c")}<\/script>
 ` : "");
   if (!head2.includes("</head>")) throw new Error("shell has no head");
-  head2 = head2.replace("</head>", () => add + "</head>");
+  head2 = head2.replace("</head>", () => add2 + "</head>");
   const card = formCard(shell2.slice(a, z));
   const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
   tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
@@ -1286,7 +1296,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
         return "";
       }
     };
-    const json2 = async (r) => {
+    const json3 = async (r) => {
       try {
         return r && r.ok ? await r.json() : null;
       } catch (e) {
@@ -1298,7 +1308,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
       if (!res[0] || !(res[0].ok || res[0].status === 404)) return null;
       s = { ...old, ...rentFields(await text(res[0])) };
     } else {
-      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json2(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json2(res[3]), text(res[4])]);
+      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json3(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json3(res[3]), text(res[4])]);
       s = summarise({ pricesText, demand, sqfHead, yields, rentsText: res[4] && (res[4].ok || res[4].status === 404) ? rentsText : null }, nowSec);
     }
     if (!usable(s)) {
@@ -1554,6 +1564,115 @@ async function whereIs(env, pc) {
   }
 }
 
+// src/followup.js
+var enc = new TextEncoder();
+var DAY3 = 86400;
+var FU_DELAY = 7 * DAY3;
+var FU_KEEP = 14 * DAY3;
+var FU_ONCE = 30 * DAY3;
+var FU_SKEW = 300;
+var FU_TRIES = 3;
+var FU_BATCH = 3;
+var b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+var hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+var dayOf = (secs) => new Date(secs * 1e3).toISOString().slice(0, 10).replace(/-/g, "");
+async function sign(env, text) {
+  const k = await crypto.subtle.importKey("raw", enc.encode("fu1:" + env.PROPERTYDATA_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(await crypto.subtle.sign("HMAC", k, enc.encode(text)));
+}
+async function verify(env, text, sig) {
+  if (!env.PROPERTYDATA_KEY || typeof sig !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(sig)) return false;
+  const want = await sign(env, text);
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ sig.charCodeAt(i);
+  return diff === 0;
+}
+var hashOf = async (email) => hex(await crypto.subtle.digest("SHA-256", enc.encode("fu:" + String(email).trim().toLowerCase()))).slice(0, 40);
+var EMAIL = /^[^@\s<>",;]+@[^@\s<>",;]+\.[a-z]{2,}$/i;
+var PC = /^[A-Z]{1,2}[0-9][0-9A-Z]? [0-9][A-Z]{2}$/;
+function clean(x) {
+  if (!x || typeof x !== "object") return null;
+  const e = String(x.e || "").trim(), pc = String(x.pc || ""), t = String(x.t || ""), b = String(x.b || "");
+  const num2 = (v, lo, hi) => Number.isFinite(+v) && +v >= lo && +v <= hi;
+  if (e.length > 120 || !EMAIL.test(e) || !PC.test(pc) || !/^[DSTF]$/.test(t) || !/^([1-4]|5\+)$/.test(b)) return null;
+  if (!num2(x.lo, 1e3, 5e7) || !num2(x.hi, 1e3, 5e7) || +x.hi < +x.lo || !num2(x.n, 1, 500) || ![12, 24, 36].includes(+x.m)) return null;
+  return { e, pc, t, b, lo: Math.round(+x.lo), hi: Math.round(+x.hi), n: Math.round(+x.n), m: +x.m };
+}
+var json2 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+async function seal(env, item, now) {
+  const ts = Math.floor(now / 1e3), text = JSON.stringify(item);
+  return JSON.stringify({ ts, item: text, sig: await sign(env, ts + "|" + text) });
+}
+async function unseal(env, body, now) {
+  if (!body || typeof body.item !== "string" || body.item.length > 1500 || !Number.isFinite(+body.ts)) return null;
+  if (Math.abs(now / 1e3 - +body.ts) > FU_SKEW) return null;
+  if (!await verify(env, +body.ts + "|" + body.item, body.sig)) return null;
+  try {
+    return JSON.parse(body.item);
+  } catch (e) {
+    return null;
+  }
+}
+async function add(env, req, now = Date.now()) {
+  if (!env.PD || !env.PROPERTYDATA_KEY) return json2({ error: "off" }, 503);
+  if (req.method !== "POST" || +(req.headers.get("content-length") || 0) > 3e3) return json2({ error: "bad" }, 400);
+  const item = clean(await unseal(env, await req.json().catch(() => null), now));
+  if (!item) return json2({ error: "bad" }, 403);
+  const h = await hashOf(item.e);
+  if (await env.PD.get("fx:" + h)) return json2({ ok: true, booked: false, why: "stopped" });
+  if (await env.PD.get("fe:" + h)) return json2({ ok: true, booked: false, why: "have" });
+  const due3 = Math.floor(now / 1e3) + FU_DELAY, id = hex(crypto.getRandomValues(new Uint8Array(8)));
+  const key = "fu:" + dayOf(due3) + ":" + id;
+  await env.PD.put(key, JSON.stringify({ ...item, h, due: due3, tries: 0 }), { expirationTtl: FU_KEEP });
+  await env.PD.put("fp:" + h, key, { expirationTtl: FU_KEEP });
+  await env.PD.put("fe:" + h, "1", { expirationTtl: FU_ONCE });
+  return json2({ ok: true, booked: true });
+}
+var stopUrl = async (env, base, h) => base + "/house-prices/fu/stop?h=" + h + "&s=" + await sign(env, "stop|" + h);
+async function stop(env, url) {
+  const h = String(url.searchParams.get("h") || "");
+  if (!env.PD || !/^[0-9a-f]{40}$/.test(h) || !await verify(env, "stop|" + h, url.searchParams.get("s"))) return false;
+  await env.PD.put("fx:" + h, "1");
+  const key = await env.PD.get("fp:" + h);
+  if (key && /^fu:\d{8}:[0-9a-f]{16}$/.test(key)) await env.PD.delete(key);
+  await env.PD.delete("fp:" + h);
+  return true;
+}
+async function run(env, base, send, now = Date.now()) {
+  const out = { sent: 0, failed: 0 };
+  if (!env.PD || !env.PROPERTYDATA_KEY) return out;
+  const secs = Math.floor(now / 1e3), today = dayOf(secs);
+  const keys = ((await env.PD.list({ prefix: "fu:", limit: 50 })).keys || []).map((k) => k.name).filter((k) => k.slice(3, 11) <= today).sort();
+  for (const key of keys) {
+    if (out.sent + out.failed >= FU_BATCH) break;
+    const v = await env.PD.get(key, "json").catch(() => null);
+    if (!v || !clean(v) || !v.h) {
+      await env.PD.delete(key);
+      continue;
+    }
+    if (v.due > secs) continue;
+    if (await env.PD.get("fx:" + v.h)) {
+      await env.PD.delete(key);
+      await env.PD.delete("fp:" + v.h);
+      continue;
+    }
+    if (await env.PD.get("fc:" + key)) continue;
+    await env.PD.put("fc:" + key, "1", { expirationTtl: 600 });
+    let ok = false;
+    try {
+      ok = await send(await seal(env, { ...clean(v), stop: await stopUrl(env, base, v.h) }, now));
+    } catch (e) {
+      ok = false;
+    }
+    if (ok || (v.tries || 0) + 1 >= FU_TRIES) {
+      await env.PD.delete(key);
+      await env.PD.delete("fp:" + v.h);
+    } else await env.PD.put(key, JSON.stringify({ ...v, tries: (v.tries || 0) + 1 }), { expirationTtl: FU_KEEP });
+    ok ? out.sent++ : out.failed++;
+  }
+  return out;
+}
+
 // src/index.js
 var DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 var DATA_TTL = 10 * 60 * 1e3;
@@ -1656,6 +1775,22 @@ async function local(env, ctx, req, spec, st) {
     return { loc: {}, all: {}, flood: null };
   }
 }
+var FU_EVERY = 30 * 60;
+var fuLast = 0;
+async function followUps(env, base, now) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const gate = new Request(base + "/house-prices/__fu-gate");
+  if (cache) {
+    if (await cache.match(gate)) return null;
+    await cache.put(gate, new Response("1", { headers: { "cache-control": `public, max-age=${FU_EVERY}` } }));
+  }
+  const send = async (body) => {
+    const r = await env.SITE.fetch(new Request(base + "/instant-valuation/follow-up", { method: "POST", headers: { "content-type": "application/json" }, body }));
+    const j = await r.json().catch(() => null);
+    return !!(j && j.ok);
+  };
+  return run(env, base, send, now);
+}
 var jsonOut = (o, status, age2) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age2}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 var index_default = {
   async fetch(req, env, ctx) {
@@ -1665,6 +1800,12 @@ var index_default = {
     const pass = () => env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
     if (!mine) return pass();
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (p === "/house-prices/fu/add") return add(env, req);
+    if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "GET" && await stop(env, url).catch(() => false)));
+    if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1e3) {
+      fuLast = Date.now();
+      ctx.waitUntil(followUps(env, origin(env, req), fuLast).catch(() => null));
+    }
     if (agents) {
       let known = false, blind = false;
       try {
