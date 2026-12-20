@@ -86,7 +86,8 @@ export const CSS = `<style id="rp-css">
 .rp-ch a small{font-weight:500;font-size:14px}
 .rp p.rp-note{font-size:14px;line-height:1.55;color:var(--muted,#5B5E66);margin:18px 0 0}
 .rp-grp{margin:0 0 6px}
-.rp-st.rp-six{margin-top:14px}
+.rp-st.rp-six{margin:14px 0 20px}
+#rp-now th{white-space:normal;line-height:1.25;vertical-align:bottom}#rp-now td:nth-child(2){min-width:140px}
 .rp-asof{display:inline-block;margin:0 0 4px;padding:4px 12px;border-radius:999px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}
 .rp-map{margin:14px 0 4px}
 .rp-map button{margin:0}
@@ -338,7 +339,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   const descFull = descLead + " Sold prices by postcode, type of home and street, from HM Land Registry.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Sold prices by postcode, home type and street.", 158);
   const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [`${name} house prices`, path]];
-  const nowSec = marketByPostcode(core, opt.live || {}, name, hasReport);
+  const nowSec = marketByPostcode(core.filter((d) => hasReport.has(d.d)), opt.live || {}, name, hasReport);
   const toc = [["types", "Prices by type of home"], ["postcodes", "Prices by postcode"], ["trend", "How prices have moved"]];
   if (nowSec) toc.push(["now", "The market right now"]);
   if (t.top && t.top.length) toc.push(["top", "Most expensive streets"]);

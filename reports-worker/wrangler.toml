@@ -16,8 +16,16 @@ routes = [
 SITE_ORIGIN = "https://assuredestates.co.uk"
 # Folder of ready-made figures in the GitHub repository (rebuilt on the 3rd of each month).
 DATA_URL = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports"
+# Ceilings on PropertyData credits spent by the "market right now" figures (4 credits per postcode district).
+PD_DAILY_CREDITS = "240"
+PD_MONTHLY_CREDITS = "800"
 
 # The main site Worker: gives these pages the identical header and footer.
 [[services]]
 binding = "SITE"
 service = "site-contact-details"
+
+# Small store for the "market right now" figures: one short summary per postcode district, kept at most 58 days.
+# The PropertyData key itself is a Worker secret (PROPERTYDATA_KEY), set in the Cloudflare dashboard, never here.
+[[kv_namespaces]]
+binding = "PD"
