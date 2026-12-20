@@ -124,3 +124,10 @@ html.rs .hx-home .hx-sold-head .hx-eyebrow{color:var(--mute);opacity:1}
 .hx-calc .gc p{margin:0 0 12px}
 .hx-calc .gc a.gc-go{color:#fff!important;background:#2F4558!important}
 .hx-calc .gc .gc-two{align-items:end}
+
+/* Calculators made prominent in the header (20 Dec 2026): word in the top menu, and a button when the words are hidden */
+.hx-calcb{display:none;align-items:center;gap:8px;font:500 15px/1 var(--sans);text-decoration:none!important;color:inherit!important;border:1px solid currentColor;padding:0 14px;height:40px}
+.hx-calcb svg{width:20px;height:20px;flex:none}
+@media (max-width:1260px){.hx-calcb{display:inline-flex}}
+@media (max-width:860px){.hx-calcb{height:36px;padding:0 10px;font-size:13px;gap:6px}.hx-calcb svg{width:18px;height:18px}}
+@media (max-width:420px){.hx-calcb{width:36px;padding:0;justify-content:center;border-radius:50%}.hx-calcb span{display:none}}

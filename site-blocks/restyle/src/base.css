@@ -256,7 +256,7 @@ a.hx-bar{padding:0 26px}
 .hx-svc-auc ul,.hx-svc-auc li{border-color:rgba(255,255,255,.28)}.hx-svc-auc .hx-btn{border-color:currentColor;color:inherit}
 .hx-circle-wrap{display:flex;justify-content:center;margin-top:-90px;position:relative;z-index:5}.hx-circle-wrap .hx-circle{margin:0 0 -120px}
 .hx-circle-wrap + .hx-full{margin-top:0}
-@media (max-width:1180px){.hx-words{display:none}}
+@media (max-width:1260px){.hx-words{display:none}}
 @media (max-width:860px){
  .hx-hero{min-height:auto;display:block}.hx-hero-in{padding:150px var(--pad) 34px}
  .hx-doors{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;gap:8px;padding:0 var(--pad) 26px;z-index:3}

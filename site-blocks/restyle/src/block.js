@@ -412,7 +412,7 @@ async function rsFetch(request, env, ctx, inner) {
     const text = await res.text();
     let out;
     if (isMap) {
-      const add = ["/sold"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
+      const add = ["/sold", "/properties", "/properties/commercial", "/auctions/lots", "/auctions/residential", "/auctions/commercial", "/auctions/results", "/auctions/appraisal"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
       out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
     } else { out = isCss ? rsColours(text) : rsAuc(await rsHtml(text, url.pathname)); if (isHtml && p === "/auctions" && res.status === 200) out = rsAucPage(out); }
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
