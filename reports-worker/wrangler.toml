@@ -4,12 +4,13 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 preview_urls = false
 
-# House price reports: /market-reports and everything under /house-prices.
+# House price reports: /market-reports and everything under /house-prices, plus the /house-valuation-<town> pages.
 routes = [
   { pattern = "assuredestates.co.uk/market-reports", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/market-reports/*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/house-prices", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/house-prices/*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/house-valuation-*", zone_name = "assuredestates.co.uk" },
 ]
 
 [vars]

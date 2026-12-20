@@ -26,6 +26,7 @@ const dSort = (a, b) => a.d.replace(/\d+/, "").localeCompare(b.d.replace(/\d+/, 
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const townUrl = (slug) => "/house-prices/" + slug;
 const distUrl = (d) => "/house-prices/" + d.toLowerCase();
+const valUrl = (slug) => "/house-valuation-" + slug;
 const clip = (s, max) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(" ", max - 1)).replace(/[,.;:]$/, "") + "\u2026");
 
 // ---------- styles (own "rp-" names; colours come from the site's own variables so a restyle carries over) ----------
@@ -87,13 +88,20 @@ export const CSS = `<style id="rp-css">
 .rp p.rp-note{font-size:14px;line-height:1.55;color:var(--muted,#5B5E66);margin:18px 0 0}
 .rp-grp{margin:0 0 6px}
 .rp-st.rp-six{margin:14px 0 20px}
+.rp-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 6px}
+.rp-ways div{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#E4DED1);border-radius:16px;padding:18px}
+.rp-ways em{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5B5E66)}
+.rp-ways b{display:block;font-size:19px;line-height:1.25;font-weight:800;color:var(--blue,#12213F);margin:4px 0 6px}
+.rp-ways span{display:block;font-size:15px;line-height:1.5;color:#3A3D45;margin:0 0 12px;flex:1}
+.rp-ways a{font-weight:700;color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
+.rp-pts{margin:10px 0 14px;padding:0 0 0 22px}.rp-pts li{font-size:17px;line-height:1.6;margin:0 0 8px}.rp-pts li a{color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
 #rp-now th{white-space:normal;line-height:1.25;vertical-align:bottom}#rp-now td:nth-child(2){min-width:140px}
 .rp-asof{display:inline-block;margin:0 0 4px;padding:4px 12px;border-radius:999px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}
 .rp-map{margin:14px 0 4px}
 .rp-map button{margin:0}
 .rp-map small{display:block;margin:6px 0 0;font-size:13px;color:var(--muted,#5B5E66)}
 .rp-map iframe{display:block;width:100%;height:380px;border:1px solid var(--line,#E4DED1);border-radius:14px;background:#fff}
-@media(max-width:760px){.rp-st{grid-template-columns:1fr}.rp-st.rp-six{grid-template-columns:1fr 1fr;gap:10px}.rp-st.rp-six div{padding:13px 14px}.rp-st.rp-six span{font-size:14px;line-height:1.4}.rp-map iframe{height:300px}.rp-st b{font-size:22px}.rp-cta a.btn{flex:1 1 100%;text-align:center;margin:0}
+@media(max-width:760px){.rp-st{grid-template-columns:1fr}.rp-ways{grid-template-columns:1fr}.rp-st.rp-six{grid-template-columns:1fr 1fr;gap:10px}.rp-st.rp-six div{padding:13px 14px}.rp-st.rp-six span{font-size:14px;line-height:1.4}.rp-map iframe{height:300px}.rp-st b{font-size:22px}.rp-cta a.btn{flex:1 1 100%;text-align:center;margin:0}
 .rp-body h2{font-size:26px;margin-top:36px}.rp-tb{font-size:14px}.rp-tb th,.rp-tb td{padding:9px 7px}.rp-tb th,.rp-tb th.rp-n{white-space:normal;line-height:1.25;font-size:12.5px;vertical-align:bottom}.rp-tb .rp-h{display:none}
 .rp-two{grid-template-columns:1fr;gap:0}.rp-chart{gap:5px;padding:36px 8px 50px}.rp-bar b{font-size:10.5px}.rp-bar span{font-size:10.5px}.rp-bar span small{display:block}
 .rp-list li{gap:10px;padding:10px 12px}.rp-list time{flex-basis:62px;font-size:12.5px}.rp-ch a{padding:8px 13px;font-size:14.5px}}
@@ -316,7 +324,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
 
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
 <p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>Read more about <a href="/estate-agents-${t.slug}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our auctions are launching soon. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="/estate-agents-${t.slug}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our auctions are launching soon. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
 
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[`What is the average house price in ${name}?`,
@@ -398,7 +406,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
 
   const selling = `<h2 id="selling">What this means if you are selling in ${D}</h2>
 <p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>Read more about <a href="/estate-agents-${d.town}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="/estate-agents-${d.town}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>`;
 
   const topType = d.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[`What is the average house price in ${D}?`,
@@ -442,6 +450,84 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
 }
 
 // ---------- hub ----------
+// ---------- /house-valuation-<town>: how to find out what a home there is worth ----------
+export function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
+  const month = monthOf(t.latest), name = t.name, path = valUrl(t.slug);
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const core = t.dists.filter((d) => d.core).sort(dSort);
+  const byMed = core.slice().sort((a, b) => b.med - a.med), dear = byMed[0], cheap = byMed[byMed.length - 1];
+  const inName = t.county ? `across ${name}` : `in ${name}`;
+  const types = t.types.filter((x) => x.n > 0), byType = types.slice().sort((a, b) => b.med - a.med);
+  const topType = types.slice().sort((a, b) => b.n - a.n)[0];
+  const live = opt.live || {}, liveRows = core.filter((d) => hasReport.has(d.d) && live[d.d]);
+  const sqf = liveRows.map((d) => live[d.d].sqf).filter((x) => x > 0).sort((a, b) => a - b);
+  const fs = liveRows.reduce((a, d) => a + (live[d.d].fs || 0), 0), so = liveRows.reduce((a, d) => a + (live[d.d].so || 0), 0);
+  const allLive = liveRows.length && liveRows.length === core.filter((d) => hasReport.has(d.d)).length;
+
+  const ways = `<div class="rp-ways">
+<div><em>About a minute</em><b>Instant online estimate</b><span>A price range from homes that sold within a quarter of a mile of yours. A starting point, with no visit needed.</span><a href="/instant-valuation">Get an instant estimate</a></div>
+<div><em>Within one working day</em><b>Written valuation</b><span>One of us checks the sold prices near you and sends you a figure in writing. Free, with no obligation.</span><a href="/sell#form">Request a written valuation</a></div>
+<div><em>At your home</em><b>Valuation visit</b><span>We see the things no data can: condition, layout, extensions, the street itself. This is the figure to rely on before you sell.</span><a href="/sell#form">Book a free visit</a></div>
+</div>`;
+
+  const worth = `<h2 id="worth">What homes ${esc(inName)} sell for</h2>
+<p>These are middle sold prices for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry. ${types.length > 1 ? `${TYPE_PL[byType[0].t]} sold for the most, at ${gbp(byType[0].med)}, and ${TYPE_PL[byType[byType.length - 1].t].toLowerCase()} for the least, at ${gbp(byType[byType.length - 1].med)}.` : ""}</p>` +
+    table(`What homes in ${name} sell for by type`, th("Type of home") + th("Middle sold price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
+      types.map((x) => `<tr><td>${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td>${chgCell(x.chg)}<td class="rp-n">${num(x.n)}</td></tr>`).join("")) +
+    `<p>The full <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> breaks this down by postcode and by street.</p>`;
+
+  const pts = [];
+  if (types.length > 1) pts.push(`<b>Type of home.</b> ${TYPE_PL[byType[0].t]} ${esc(inName)} sell for a middle price of ${gbp(byType[0].med)}, against ${gbp(byType[byType.length - 1].med)} for ${TYPE_PL[byType[byType.length - 1].t].toLowerCase()}.`);
+  if (core.length >= 2) pts.push(`<b>Postcode.</b> ${hasReport.has(dear.d) ? `<a href="${distUrl(dear.d)}">${dear.d}</a>` : dear.d} (${esc(dear.name)}) has the highest middle price at ${gbp(dear.med)} and ${hasReport.has(cheap.d) ? `<a href="${distUrl(cheap.d)}">${cheap.d}</a>` : cheap.d} (${esc(cheap.name)}) the lowest at ${gbp(cheap.med)}.`);
+  if (t.top && t.top.length && t.low && t.low.length) pts.push(`<b>Street.</b> Of streets with at least five sales in two years, the middle price runs from ${gbp(t.low[0].med)} on ${esc(t.low[0].s)} to ${gbp(t.top[0].med)} on ${esc(t.top[0].s)}.`);
+  pts.push(sqf.length >= 2 && sqf[0] !== sqf[sqf.length - 1]
+    ? `<b>Size.</b> Homes here sell for about \u00a3${num(sqf[0])} to \u00a3${num(sqf[sqf.length - 1])} per square foot depending on the postcode, so floor area counts for more than the number of bedrooms.`
+    : `<b>Size.</b> Floor area counts for more than the number of bedrooms. Two three-bedroom homes on the same street can differ by a third in size.`);
+  pts.push(`<b>Condition and layout.</b> A new kitchen, a loft room, a damp wall or a short lease on a flat can move the figure by more than a year of price growth. This is why an online estimate is a range and a visit gives one figure.`);
+  if (allLive && fs) pts.push(`<b>The market this month.</b> ${plural(fs, "home is", "homes are")} for sale in these postcodes now${so ? ` and ${num(so)} more are under offer` : ""}. The more choice buyers have, the more the asking price has to be right.`);
+  const moves = `<h2 id="moves">What moves the value of a home ${esc(inName)}</h2><ul class="rp-pts">${pts.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+
+  const nowSec = marketByPostcode(core.filter((d) => hasReport.has(d.d)), live, name, hasReport);
+
+  const which = `<h2 id="which">Online estimate, written valuation or visit?</h2>
+<p>Start with the <a href="/instant-valuation">instant estimate</a> if you are only curious. It uses sold prices within a quarter of a mile of your home and gives a range. Where too few homes have sold that close, it says so instead of guessing.</p>
+<p>Ask for a <a href="/sell#form">written valuation</a> if you are thinking about selling in the next year. A person looks at the sales near you and leaves out the ones that are not like your home.</p>
+<p>Book a visit before you put the home on the market. A price set from data alone can miss by enough to leave a home sitting unsold.</p>
+<h3 id="formal">When you need a formal valuation instead</h3>
+<p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need.</p>`;
+
+  const selling = `<h2 id="selling">If you decide to sell</h2>
+<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our auctions are launching soon.</p>`;
+
+  const faq = [[`How much is my house worth ${inName}?`,
+    `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}. Your own home depends on its type, size, street and condition, so use the instant estimate for a range and a written valuation or a visit for a figure.`],
+  [`Is a house valuation ${inName} free?`, `Yes. Our online estimate, written valuation and valuation visit are all free, and there is no obligation to sell with us.`],
+  ["How accurate is an online house valuation?", "It is a starting point. It uses sold prices near you, but it cannot see condition, extensions, the layout or which side of the street you are on. We give a range online and confirm a figure in writing or at a visit."],
+  ["How long does a written valuation take?", "We send it within one working day of your request."]];
+  if (core.length >= 2) faq.push([`Which ${name} postcode has the highest house prices?`, `${dear.d} (${dear.name}) has the highest middle sold price, at ${gbp(dear.med)}. ${cheap.d} (${cheap.name}) has the lowest, at ${gbp(cheap.med)}.`]);
+
+  const near = `<h2 id="nearby">Valuations in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${valUrl(n.slug)}">House valuation in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
+
+  const h1 = `House valuation in ${name}`;
+  const title = `House valuation in ${name}: free, from local sold prices`;
+  const descLead = `What is your home ${inName} worth? Homes here sold for a middle price of ${gbp(t.med)} in the year to ${month}.`;
+  const descFull = descLead + " Free instant estimate, written valuation or visit.";
+  const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, three ways.", 158);
+  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const toc = [["worth", "What homes sell for"], ["moves", "What moves the value"]];
+  if (nowSec) toc.push(["now", "The market right now"]);
+  toc.push(["which", "Which valuation you need"], ["selling", "If you decide to sell"], ["faq", "Questions people ask"]);
+  const main = frame({
+    crumbs, h1,
+    lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. There are three free ways to find out.`,
+    meta: metaLine(t.built, t.latest),
+    top: ways,
+    body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
+    toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and an honest recommendation."],
+  });
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+}
+
 export function hubPage(index, base = "https://assuredestates.co.uk") {
   const month = monthOf(index.latest), path = "/market-reports";
   const towns = index.towns.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -504,7 +590,7 @@ export function notFoundPage() {
 }
 
 export function sitemapXml(index, base = "https://assuredestates.co.uk") {
-  const urls = ["/market-reports", ...index.towns.map((t) => townUrl(t.slug)), ...index.districts.map((d) => distUrl(d.d))];
+  const urls = ["/market-reports", ...index.towns.map((t) => townUrl(t.slug)), ...index.districts.map((d) => distUrl(d.d)), ...index.towns.map((t) => valUrl(t.slug))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `<url><loc>${base}${u}</loc><lastmod>${index.built}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
 }

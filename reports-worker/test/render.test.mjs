@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
+import { hubPage, townPage, districtPage, valuationPage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,11 +20,11 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 <body><header id="hdr">HEADER</header><main><div class="wrap"><h1>Property glossary</h1></div></main><footer id="ae-foot">FOOTER</footer></body></html>`;
 
 const index = read("index.json");
-const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index))];
+const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index))];
 const known = new Set(pages.map((p) => p.path));
 
-test("there is a page for the hub, every town and every postcode", () => {
-  assert.equal(pages.length, 1 + index.towns.length + index.districts.length);
+test("there is a page for the hub, every town (report and valuation) and every postcode", () => {
+  assert.equal(pages.length, 1 + 2 * index.towns.length + index.districts.length);
   assert.equal(known.size, pages.length, "page addresses are unique");
   assert.ok(index.towns.length >= 20 && index.districts.length >= 100);
 });
@@ -43,7 +43,7 @@ test("every page is complete and tidy", () => {
     assert.ok(!descs.has(p.desc), where + ": description is unique"); descs.add(p.desc);
     assert.ok(p.main.includes("Contains HM Land Registry data"), where + ": licence line");
     assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
-    for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports)[^"#]*)/g)) assert.ok(known.has(m[1]), where + ": link to a page that exists: " + m[1]);
+    for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports|house-valuation-)[^"#]*)/g)) assert.ok(known.has(m[1]), where + ": link to a page that exists: " + m[1]);
     for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
     const ids = [...p.main.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, where + ": ids are unique");
@@ -56,6 +56,9 @@ test("every page is complete and tidy", () => {
 test("figures on the page match the data", () => {
   const t = read("town/stoke-on-trent.json"), p = townPage(t, index);
   assert.ok(p.main.includes(gbp(t.med)) && p.title.startsWith("Stoke-on-Trent house prices"));
+  const v = valuationPage(t, index);
+  assert.ok(v.main.includes(gbp(t.med)) && v.main.includes('href="/house-prices/stoke-on-trent"') && v.main.includes('href="/estate-agents-stoke-on-trent"') && p.main.includes('href="/house-valuation-stoke-on-trent"'));
+  assert.ok(!v.main.includes('id="now"') && valuationPage(t, index, undefined, { live: Object.fromEntries(t.core.map((D) => [D, { t: 1797724800, fs: 20, so: 5, sp: 20, ask: 150000, sqf: 150 + D.length }])) }).main.includes('id="now"'), "market section only with figures");
   for (const d of t.dists) assert.ok(p.main.includes(`href="/house-prices/${d.d.toLowerCase()}"`), "links to " + d.d);
   const d = read("district/ST4.json"), q = districtPage(d, index);
   assert.ok(q.main.includes(gbp(d.med)) && q.main.includes('href="/house-prices/stoke-on-trent"') && q.main.includes('href="/price-guide#ST4"'));
@@ -127,6 +130,14 @@ test("worker serves the reports and leaves everything else to the main site", as
     assert.equal(await r.text(), SHELL, "other addresses go to the main site untouched");
     r = await get("/house-prices-guide");
     assert.equal(await r.text(), "MAIN SITE /house-prices-guide");
+    r = await get("/house-valuation-stoke-on-trent");
+    assert.equal(r.status, 200);
+    const val = await r.text();
+    assert.ok(val.includes("HEADER") && val.includes("<h1>House valuation in Stoke-on-Trent</h1>") && val.includes('rel="canonical" href="https://assuredestates.co.uk/house-valuation-stoke-on-trent"'));
+    r = await get("/house-valuation-Stoke-on-Trent/");
+    assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/house-valuation-stoke-on-trent");
+    r = await get("/house-valuation-nowhere");
+    assert.equal(await r.text(), "MAIN SITE /house-valuation-nowhere", "an unknown town is left to the main site");
     r = await get("/market-reports", env(), { method: "POST" });
     assert.equal(r.status, 405);
     const before = dataCalls;
