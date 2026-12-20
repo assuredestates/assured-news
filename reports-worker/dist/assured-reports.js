@@ -31,7 +31,7 @@ var CSS = `<style id="rp-css">
 .rp-st span{display:block;font-size:15px;line-height:1.5;color:#3A3D45}
 .rp-cta{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
 .rp-cta a.btn{text-decoration:none}
-.rp-cta a.rp-ghost{background:#fff;border:1.5px solid var(--blue,#12213F)}
+.rp .rp-cta a.btn.rp-ghost{background:#fff!important;border:1.5px solid var(--blue,#12213F);color:var(--blue,#12213F)!important}
 .rp-body h2{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:44px 0 8px;scroll-margin-top:96px}
 .rp-body h3{font-size:19px;line-height:1.35;font-weight:700;margin:26px 0 6px;scroll-margin-top:96px}
 .rp-body p{font-size:17px;line-height:1.6;margin:0 0 12px}
@@ -51,7 +51,7 @@ var CSS = `<style id="rp-css">
 .rp-chart{display:flex;align-items:flex-end;gap:10px;height:240px;background:#fff;border:1px solid var(--line,#E4DED1);border-radius:14px;padding:40px 16px 44px;margin:14px 0 8px}
 .rp-bar{flex:1;min-width:0;height:100%;position:relative;display:flex;align-items:flex-end}
 .rp-bar i{display:block;width:100%;background:var(--blue,#12213F);border-radius:6px 6px 0 0}
-.rp-bar.rp-part i{background:repeating-linear-gradient(45deg,#C9A66B,#C9A66B 6px,#E6D3AE 6px,#E6D3AE 12px)}
+.rp-bar.rp-part i{background:repeating-linear-gradient(45deg,var(--coral,#C9A66B),var(--coral,#C9A66B) 6px,var(--sand,#E6D3AE) 6px,var(--sand,#E6D3AE) 12px)}
 .rp-bar b{position:absolute;left:0;right:0;text-align:center;font-size:12.5px;white-space:nowrap}
 .rp-bar span{position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:center;font-size:12px;line-height:1.25;color:var(--muted,#5B5E66);white-space:nowrap}
 .rp-bar span small{font-size:inherit}
@@ -97,6 +97,10 @@ var CSS = `<style id="rp-css">
 .rp-two{grid-template-columns:1fr;gap:0}.rp-chart{gap:5px;padding:36px 8px 50px}.rp-bar b{font-size:10.5px}.rp-bar span{font-size:10.5px}.rp-bar span small{display:block}
 .rp-list li{gap:10px;padding:10px 12px}.rp-list time{flex-basis:62px;font-size:12.5px}.rp-ch a{padding:8px 13px;font-size:14.5px}}
 @media(max-width:360px){.rp-tb{font-size:13.5px}.rp-tb th,.rp-tb td{padding:8px 5px}.rp-new{margin-left:4px;padding:1px 6px;font-size:11px}.rp-chart{gap:3px;padding-left:4px;padding-right:4px}.rp-bar b{font-size:9px;letter-spacing:-.02em}.rp-bar span{font-size:9.5px}}
+/* The newer site look (html.rs): square corners and its own link colour, to match the rest of the site. */
+html.rs .rp :is(.rp-st div,.rp-sc,.rp-new,.rp-show,.rp-find input,.rp-chart,.rp-bar i,.rp-list,.rp-rank,.rp-faq,.rp-ch a,.rp-ways div,.rp-asof,.rp-map iframe){border-radius:0}
+html.rs .rp :is(.rp-st div,.rp-sc,.rp-chart,.rp-list,.rp-faq,.rp-ways div){border-color:var(--line,#D8DDE2)}
+html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a){color:var(--pop,#2F4558)}
 </style><noscript><style>.rp-tb tr.rp-x{display:table-row}.rp-show,.rp-find{display:none}</style></noscript>`;
 var JS = `<script>(function(){var d=document;
 d.querySelectorAll("[data-rp-show]").forEach(function(b){b.addEventListener("click",function(){var t=d.getElementById(b.getAttribute("data-rp-show"));if(t)t.classList.add("rp-open");b.remove();});});

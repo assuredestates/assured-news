@@ -30,3 +30,4 @@ service = "site-contact-details"
 # The PropertyData key itself is a Worker secret (PROPERTYDATA_KEY), set in the Cloudflare dashboard, never here.
 [[kv_namespaces]]
 binding = "PD"
+id = "1df7a1c334a049ea82604a7842854adb"    # the store "assured-reports-pd"
