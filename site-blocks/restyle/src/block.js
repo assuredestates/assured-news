@@ -212,6 +212,16 @@ function rsPlaceMap(html, p) {
 }
 
 // ---- the page ----
+// Homepage calculator: the Growth block's "what could you walk away with" calculator, in the new look.
+// The fee box is an editable example, not our fee.
+function rsCalc() {
+  try {
+    if (typeof gcHtml !== "function" || typeof gcJs !== "function" || typeof GC_CSS !== "string" || typeof grHead !== "function" || typeof grBody !== "function") return "";
+    let c = gcHtml("sell", { h: "What could you walk away with?", p: "Put in the price you hope for and the costs of selling. Every figure can be changed.", more: [["/calculators/stamp-duty-calculator", "Stamp duty calculator"], ["/calculators", "All calculators"]] });
+    c = c.replace(/(id="gc-fa" value=")[^"]*"/, '$11.5"').replace("Change it to the fee you have been quoted", "Example, change it");
+    return '<section class="hx-calc"><div class="hx-calc-in">' + c + "</div></section>";
+  } catch (e) { return ""; }
+}
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
   if (html.indexOf('id="rs-css"') >= 0) return html;
@@ -222,9 +232,11 @@ async function rsHtml(html, path, mapped) {
     if (a >= 0 && b > a) {
       const old = h.slice(a, b);
       const news = /<section class="egh egh-news" id="latest">[\s\S]*?<\/section>\s*<script>[\s\S]*?<\/script>/.exec(old);
-      let main = RS_HOME.replace("<!--RS_OURS-->", rsOurs()).replace("<!--RS_NEARBY-->", await rsNearby()).replace("<!--RS_NEWS-->", news ? news[0] : "");
+      const calc = rsCalc();
+      let main = RS_HOME.replace("<!--RS_CALC-->", calc).replace("<!--RS_OURS-->", rsOurs()).replace("<!--RS_NEARBY-->", await rsNearby()).replace("<!--RS_NEWS-->", news ? news[0] : "");
       h = h.slice(0, a) + '<main class="hx-home">' + main + h.slice(b);
       home = true;
+      if (calc) h = grBody(grHead(h, GC_CSS, "gc-css"), gcJs());
     }
   }
   h = rsFees(h, p);

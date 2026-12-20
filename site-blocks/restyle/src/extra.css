@@ -112,3 +112,15 @@ html.rs #ae-foot .aef-logo .hx-wm{display:block;height:44px;width:auto;color:#ff
 html.rs-in main :is(img,video,picture,figure,iframe){border-radius:0!important}
 /* small labels above the sold sections: dark enough to read */
 html.rs .hx-home .hx-sold-head .hx-eyebrow{color:var(--mute);opacity:1}
+
+/* homepage calculator */
+.hx-calc{padding:clamp(48px,7vw,96px) 5vw;background:#F3F4F6}
+.hx-calc-in{max-width:980px;margin:0 auto}
+.hx-calc .gc{max-width:none;margin:0;padding:clamp(22px,3.4vw,44px);border:1px solid var(--line,#D9DDE2)}
+.hx-calc .gc h2.gc-h{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em;margin:10px 0 8px}
+.hx-calc .gc .gc-p{margin:0 0 22px}
+.hx-calc .gc label{display:block;margin:0 0 14px}
+.hx-calc .gc ul.gc-rows{margin:14px 0;padding:0;list-style:none}
+.hx-calc .gc p{margin:0 0 12px}
+.hx-calc .gc a.gc-go{color:#fff!important;background:#2F4558!important}
+.hx-calc .gc .gc-two{align-items:end}
