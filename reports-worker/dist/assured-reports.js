@@ -102,7 +102,7 @@ var CSS = `<style id="rp-css">
 @media(max-width:900px){.side .box.toc{display:none}}
 .rp-viz{--v-d:#257de0;--v-s:#f47230;--v-t:#00b894;--v-f:#f2a600;--v-up:#257de0;--v-dn:#ec4647;margin:16px 0 14px;padding:18px 18px 16px;background:#fff;border:1px solid var(--line,#D8DDE2)}
 .rp-viz figcaption{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--ink,#191919)}.rp-viz figcaption+.rp-vs{margin-top:-8px}.rp-vs{font-size:13px;color:var(--muted,#5B5E66);margin:0 0 12px}
-.rp-hb{display:grid;grid-template-columns:118px 1fr 84px;align-items:center;gap:10px;margin:0 0 8px;font-size:14.5px}.rp-hb>b{text-align:right;font-variant-numeric:tabular-nums}
+.rp-hb{display:grid;grid-template-columns:118px 1fr 84px;align-items:center;gap:10px;margin:0 0 8px;font-size:14.5px}.rp-hb>b{text-align:right;font-variant-numeric:tabular-nums}.rp-hb>span:first-child{line-height:1.2;overflow-wrap:anywhere}
 .rp-ht{display:block;height:22px;background:linear-gradient(90deg,#F1F3F5,#F1F3F5);position:relative}.rp-ht i{display:block;height:100%;border-radius:0 4px 4px 0;transition:filter .15s}.rp-hb:hover .rp-ht i,.rp-seg i:hover{filter:brightness(.88)}
 .rp-seg{display:flex;gap:2px;height:26px;margin:4px 0 10px}.rp-seg i{display:block;min-width:3px}.rp-seg i:first-child{border-radius:4px 0 0 4px}.rp-seg i:last-child{border-radius:0 4px 4px 0}
 .rp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:13.5px}.rp-leg li{display:flex;align-items:center;gap:7px;margin:0}.rp-leg i{width:12px;height:12px;border-radius:3px;flex:none}
@@ -161,6 +161,11 @@ function typeChart(rows, place) {
   const pct = (t) => Math.max(1, Math.round(t.n / n * 100));
   const label = `Middle sold price in ${place} by type of home: ` + rows.map((t) => `${TYPE[t.t]} ${gbp(t.med)}, ${pct(t)}% of sales`).join("; ");
   return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Middle sold price by type of home</figcaption>` + rows.map((t) => `<div class="rp-hb" title="${TYPE[t.t]}: ${gbp(t.med)} from ${num(t.n)} sales"><span>${TYPE[t.t]}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round(t.med / max * 100))}%;background:var(${V_VAR[t.t]})"></i></span><b>${gbp(t.med)}</b></div>`).join("") + `<hr><figcaption>Share of the ${num(n)} sales</figcaption><div class="rp-seg">` + rows.map((t) => `<i style="flex:${t.n} 1 0;background:var(${V_VAR[t.t]})" title="${TYPE[t.t]}: ${num(t.n)} sales, ${pct(t)}%"></i>`).join("") + `</div><ul class="rp-leg">` + rows.map((t) => `<li><i style="background:var(${V_VAR[t.t]})"></i>${TYPE[t.t]} ${pct(t)}%</li>`).join("") + `</ul></figure>`;
+}
+function barChart(caption, rows, hue, what) {
+  if (rows.length < 2) return "";
+  const max = Math.max(...rows.map((r) => r[1]), 1);
+  return `<figure class="rp-viz" role="img" aria-label="${esc(caption + ": " + rows.map((r) => r[0] + " " + r[2]).join(", "))}"><figcaption>${esc(caption)}</figcaption>` + rows.map((r) => `<div class="rp-hb" title="${esc(r[0] + ": " + r[2] + (r[3] ? ", " + r[3] : ""))}"><span>${esc(r[0])}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round(r[1] / max * 100))}%;background:${hue}"></i></span><b>${esc(r[2])}</b></div>`).join("") + `</figure>`;
 }
 function changeChart(dists, name, link) {
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
@@ -241,7 +246,7 @@ function marketNow(s, D, intro) {
     h += `<p>Around ${plural(Math.round(s.spm), "home", "homes")} a month ${Math.round(s.spm) === 1 ? "sells" : "sell"} in ${D}. At that pace the homes for sale now would take ${m} to sell${RATING[s.dr] ? `, which points to ${RATING[s.dr]}` : ""}.</p>`;
   }
   if (s.beds && s.beds.length >= 2) {
-    h += `<h3 id="asking">Asking prices in ${D} by number of bedrooms</h3>` + table(
+    h += `<h3 id="asking">Asking prices in ${D} by number of bedrooms</h3>` + barChart("Middle asking price by number of bedrooms", s.beds.map(([b, med, n]) => [BEDS[b], med, gbp(med), num(n) + " homes listed"]), "#6a4ce2") + table(
       `Asking prices in ${D} by number of bedrooms`,
       th("Bedrooms") + th("Middle asking price", "rp-n") + th("Homes listed", "rp-n"),
       s.beds.map(([b, med, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(med)}</td><td class="rp-n">${num(n)}</td></tr>`).join("")
@@ -251,7 +256,7 @@ function marketNow(s, D, intro) {
   const rents = s.rv && s.rt && s.rb && s.rb.length >= 2;
   if (rents) {
     h += `<h3 id="rents">Asking rents in ${D} by number of bedrooms</h3>
-<p>For buyers weighing up a purchase to let: the middle asking rent across the ${num(s.rn)} homes advertised to let in ${D} is ${gbp(s.rt)} a month.</p>` + table(
+<p>For buyers weighing up a purchase to let: the middle asking rent across the ${num(s.rn)} homes advertised to let in ${D} is ${gbp(s.rt)} a month.</p>` + barChart("Middle asking rent a month by number of bedrooms", s.rb.map(([b, pcm, n]) => [BEDS[b], pcm, gbp(pcm), num(n) + " homes advertised"]), "#008a17") + table(
       `Asking rents in ${D} by number of bedrooms`,
       th("Bedrooms") + th("Middle asking rent a month", "rp-n") + th("Homes advertised", "rp-n"),
       s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join("")
@@ -327,7 +332,7 @@ function localSection(o) {
   const cr = loc && loc.cr;
   if (cr) {
     const rating = cr.g ? cap1(cr.g) : "";
-    h += `<h3 id="crime">Crime in ${D}</h3>` + (o.wider ? `<p>Crime is counted for the whole of ${D}, which is wider than ${esc(label)}.</p>` : "") + `<div class="rp-st"><div><b>${num(cr.r)}</b><span>crimes reported for every 1,000 residents in the last 12 months</span></div>` + (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas, as rated by PropertyData</span></div>` : "") + `<div><b>${num(cr.n)}</b><span>crimes recorded by the police in ${D} in the last 12 months</span></div></div>` + (cr.top && cr.top.length >= 3 ? `<p>The most reported were ${list(cr.top.slice(0, 4).map(([k, n]) => `${esc(lower1(k))} (${num(n)})`))}.</p>` : "") + `<p class="rp-note">Police-recorded crime for the ${D} postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
+    h += `<h3 id="crime">Crime in ${D}</h3>` + (o.wider ? `<p>Crime is counted for the whole of ${D}, which is wider than ${esc(label)}.</p>` : "") + `<div class="rp-st"><div><b>${num(cr.r)}</b><span>crimes reported for every 1,000 residents in the last 12 months</span></div>` + (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas, as rated by PropertyData</span></div>` : "") + `<div><b>${num(cr.n)}</b><span>crimes recorded by the police in ${D} in the last 12 months</span></div></div>` + (cr.top && cr.top.length >= 3 ? barChart("Most reported kinds of crime in the last 12 months", cr.top.slice(0, 6).map(([k, n]) => [k, n, num(n)]), "#e24d8b") : "") + (cr.top && cr.top.length >= 3 ? `<p>The most reported were ${list(cr.top.slice(0, 4).map(([k, n]) => `${esc(lower1(k))} (${num(n)})`))}.</p>` : "") + `<p class="rp-note">Police-recorded crime for the ${D} postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
     faq.push([`What is the crime rate in ${D}?`, `The police recorded ${num(cr.n)} crimes in ${D} in the last 12 months, about ${num(cr.r)} for every 1,000 residents.` + (rating ? ` PropertyData rates that as ${cr.g} compared with other areas.` : "")]);
   }
   if (flood && flood.s && flood.s.length) {
@@ -591,7 +596,7 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
 <div><em>At your home</em><b>Valuation visit</b><span>We see the things no data can: condition, layout, extensions, the street itself. This is the figure to rely on before you sell.</span><a href="/sell#form">Book a free visit</a></div>
 </div>`;
   const worth = `<h2 id="worth">What homes ${esc(inName)} sell for</h2>
-<p>These are middle sold prices for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry. ${types.length > 1 ? `${TYPE_PL[byType[0].t]} sold for the most, at ${gbp(byType[0].med)}, and ${TYPE_PL[byType[byType.length - 1].t].toLowerCase()} for the least, at ${gbp(byType[byType.length - 1].med)}.` : ""}</p>` + table(
+<p>These are middle sold prices for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry. ${types.length > 1 ? `${TYPE_PL[byType[0].t]} sold for the most, at ${gbp(byType[0].med)}, and ${TYPE_PL[byType[byType.length - 1].t].toLowerCase()} for the least, at ${gbp(byType[byType.length - 1].med)}.` : ""}</p>` + typeChart(types, name) + table(
     `What homes in ${name} sell for by type`,
     th("Type of home") + th("Middle sold price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
     types.map((x) => `<tr><td>${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td>${chgCell(x.chg)}<td class="rp-n">${num(x.n)}</td></tr>`).join("")
@@ -666,7 +671,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const about = `<h2 id="about">About ${esc(name)}</h2>` + p.about.map((x) => `<p>${esc(x)}</p>`).join("");
   const prices = `<h2 id="prices">House prices in ${esc(name)}</h2>
 <p>${esc(p.covers)}</p>
-<p>${types.length === 1 ? `All ${num(p.n)} homes sold here in the 12 months to ${month} were ${TYPE_PL[topType.t].toLowerCase()}, at a middle price of ${gbp(topType.med)}.` : `${TYPE_PL[topType.t]} were the most sold type in the 12 months to ${month}: ${num(topType.n)} of ${num(p.n)} sales (${Math.round(topType.n / p.n * 100)}%), at a middle price of ${gbp(topType.med)}.${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp(dearType.med)}.` : ""}`}</p>` + table(
+<p>${types.length === 1 ? `All ${num(p.n)} homes sold here in the 12 months to ${month} were ${TYPE_PL[topType.t].toLowerCase()}, at a middle price of ${gbp(topType.med)}.` : `${TYPE_PL[topType.t]} were the most sold type in the 12 months to ${month}: ${num(topType.n)} of ${num(p.n)} sales (${Math.round(topType.n / p.n * 100)}%), at a middle price of ${gbp(topType.med)}.${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp(dearType.med)}.` : ""}`}</p>` + typeChart(types, name) + table(
     `House prices in ${name} by type of home`,
     th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
     types.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")
