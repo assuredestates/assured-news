@@ -234,13 +234,13 @@
   "slug": "century-way-halesowen",
   "street": "Century Way",
   "town": "Halesowen",
-  "price": 280000,
+  "price": 285000,
   "kind": "4 bed town house",
   "noun": "home",
-  "ours": false,
-  "note": "Owned by our founders",
+  "ours": true,
+  "note": "Three floors, garage and garden",
   "plan": true,
-  "lede": "A four-bedroom town house over three floors in Halesowen, sold for &pound;280,000.",
+  "lede": "A four-bedroom town house over three floors in Halesowen, sold by Assured Estates for &pound;285,000.",
   "facts": [
    [
     "Bedrooms",
@@ -261,6 +261,10 @@
    [
     "EPC rating",
     "C"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
    ]
   ],
   "about": [
@@ -288,42 +292,6 @@
    "The rear garden"
   ],
   "where": "Century Way, Halesowen B63 2TQ",
-  "zoom": 16
- },
- {
-  "slug": "cradley-park-road-netherton",
-  "street": "Cradley Park Road",
-  "town": "Netherton, Dudley",
-  "price": 220000,
-  "kind": "Terraced house",
-  "noun": "home",
-  "ours": false,
-  "note": "Owned by our founders",
-  "lede": "A well-kept terraced house with a landscaped garden in Netherton, Dudley, sold for &pound;220,000.",
-  "facts": [
-   [
-    "Type",
-    "Terraced house"
-   ],
-   [
-    "Tenure",
-    "Freehold"
-   ]
-  ],
-  "about": [
-   "A well-presented terraced house set back behind a lawned front garden.",
-   "Inside there is a bright living room with a feature fireplace, a cloakroom and a modern bathroom with a bath and a fitted vanity unit.",
-   "The back garden is a real feature: planted borders, a lawn with stepping stones, a garden room and a covered seating area."
-  ],
-  "alt": [
-   "The front of the house and its garden",
-   "The living room",
-   "The cloakroom",
-   "The bathroom",
-   "The back of the house and garden",
-   "The covered seating area in the garden"
-  ],
-  "where": "Cradley Park Road, Netherton, Dudley DY2 9SP",
   "zoom": 16
  },
  {
