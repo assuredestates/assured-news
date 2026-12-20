@@ -13,19 +13,25 @@ function gvQ(v, f) { const p = v.slice().sort((a, b) => a - b), i = (p.length - 
 function gvRnd(n) { const s = n < 100000 ? 1000 : n < 500000 ? 5000 : 10000; return Math.round(n / s) * s; }
 function gvMonthsAgo(date, now) { const d = new Date(date + "T12:00:00Z"); return (now.getUTCFullYear() - d.getUTCFullYear()) * 12 + now.getUTCMonth() - d.getUTCMonth() + (now.getUTCDate() < d.getUTCDate() ? -1 : 0); }
 // One PropertyData lookup, kept in Cloudflare's cache for `days` (never longer than their 60-day limit).
+const GV_MEM = new Map();
 async function gvPd(endpoint, params, days) {
   const key = GR_ENV && GR_ENV.PROPERTYDATA_KEY;
   if (!key) return null;
   const qs = new URLSearchParams(params).toString();
   const ck = new Request("https://assuredestates.co.uk/__gr/pd/" + endpoint + "?" + qs);
+  // A short memory first: the emailed copy asks for the same lookups a moment after the page did.
+  const mk = endpoint + "?" + qs, mh = GV_MEM.get(mk);
+  if (mh && Date.now() - mh.at < 600000) return mh.j;
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  if (cache) { try { const hit = await cache.match(ck); if (hit) return await hit.json(); } catch (e) {} }
+  if (cache) { try { const hit = await cache.match(ck); if (hit) { const hj = await hit.json(); GV_MEM.set(mk, { at: Date.now(), j: hj }); return hj; } } catch (e) {} }
   let j = null;
   try {
     const r = await fetch(GV_PD + endpoint + "?" + qs, { headers: { "X-API-Key": key, accept: "application/json" } });
     j = await r.json();
   } catch (e) { return null; }
   if (!j || j.status !== "success") return null;
+  if (GV_MEM.size > 150) GV_MEM.clear();
+  GV_MEM.set(mk, { at: Date.now(), j });
   if (cache) { try { await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + Math.min(days, 59) * 86400 } })); } catch (e) {} }
   return j;
 }
@@ -90,6 +96,8 @@ async function gvRoute(request, url) {
     const tj = await tv.json();
     if (!tj.success) return reply({ error: "check" }, 400);
     const o = await gvEstimate(url.searchParams.get("postcode"), url.searchParams.get("type"), url.searchParams.get("beds"), new Date());
+    // A ticket for one emailed copy of this estimate (08-email.js). Only handed out after the security check above.
+    if (o.ok && o.est) { try { o.tk = await geTicket(o.pc, url.searchParams.get("type"), url.searchParams.get("beds"), Date.now()); } catch (e) {} }
     return reply(o, o.error ? 400 : 200);
   } catch (e) { return reply({ error: "server" }, 500); }
 }
@@ -230,6 +238,13 @@ function GV_SCRIPT() {
     }
     h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures supplied by PropertyData. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
     $("iv-3").innerHTML = h; step(3);
+    // A copy by email, once, to the address just given. Silent if it cannot be sent: the estimate is on the page.
+    if (e && r.tk && !st.mailed) {
+      st.mailed = 1; var em = f.elements.email.value.trim();
+      fetch("/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tk: r.tk, postcode: st.pc, type: st.type, beds: st.beds, email: em }) })
+        .then(function (x) { return x.json(); }).then(function (j) { var res = D.querySelector("#iv-3 .iv-res"); if (j && j.ok && res) { var n = D.createElement("p"); n.className = "iv-small"; n.id = "iv-mailed"; n.textContent = "We have emailed a copy of this estimate to " + em + "."; res.appendChild(n); track("Instant estimate emailed"); } })
+        .catch(function () {});
+    }
     var v = $("iv-visit");
     if (v) v.addEventListener("click", function () {
       var b = this; b.disabled = true; b.textContent = "Booking...";

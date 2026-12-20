@@ -582,6 +582,29 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
   return { path, title, desc, h1, built: d.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: d.built }) };
 }
 
+// ---------- rents and yields for investors: a block the main site adds to its /property-auction-<town> pages ----------
+// Not a page: the main Worker asks for it over its service binding (see src/index.js). t is town/<slug>.json and
+// live the stored market summaries by district. Returns "" when there is too little to show.
+export function investFragment(t, index, live = {}) {
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const all = t.dists.filter((d) => d.core && hasReport.has(d.d) && live[d.d] && live[d.d].y != null);
+  if (all.length < Math.min(2, t.dists.filter((d) => d.core).length) || !all.length) return "";
+  const TOP = 12, byYield = all.slice().sort((a, b) => live[b.d].y - live[a.d].y || dSort(a, b));
+  const rows = (all.length > TOP ? byYield.slice(0, TOP) : all.slice().sort(dSort));
+  const best = byYield[0], latest = Math.max(...rows.map((d) => live[d.d].t)), dash = "\u2013", name = t.name;
+  const tr = (d) => { const s = live[d.d]; return `<tr><td><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="gi-h">${esc(d.name)}</td><td class="gi-n">${s.ask != null ? gbp(s.ask) : dash}</td><td class="gi-n">${s.rv && s.rt ? gbp(s.rt) : dash}</td><td class="gi-n">${s.y.toFixed(1)}%</td></tr>`; };
+  return `<section class="gi" id="invest" aria-labelledby="gi-t"><style>.gi{margin:40px 0 8px}.gi .gi-sc{overflow-x:auto;margin:14px 0 10px;border:1px solid var(--line,#E4DED1);background:#fff}.gi table{width:100%;border-collapse:collapse;font-size:15.5px}
+.gi th{background:var(--blue,#12213F);color:#fff;text-align:left;font-size:13.5px;line-height:1.25;padding:10px 12px;vertical-align:bottom}.gi td{padding:10px 12px;border-top:1px solid #EEE9DD}.gi .gi-n{text-align:right;font-variant-numeric:tabular-nums}
+.gi td a{font-weight:700;text-decoration:underline;text-underline-offset:2px}.gi .gi-asof{display:inline-block;padding:4px 12px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}.gi .gi-note{font-size:14px;line-height:1.55;color:var(--muted,#5B5E66)}
+@media(max-width:760px){.gi table{font-size:14px}.gi th,.gi td{padding:9px 7px}.gi .gi-h{display:none}}</style>
+<h2 id="gi-t">Buying to let in ${esc(name)}: rents and yields by postcode</h2>
+<p><span class="gi-asof">As at ${asAt(latest)}</span></p>
+<p>For investors weighing up an auction lot: the middle asking price, the middle asking rent and the typical gross yield in ${all.length > TOP ? `the ${TOP} ${esc(name)} postcodes with the highest yields` : `each ${esc(name)} postcode`}.</p>
+<div class="gi-sc" role="region" tabindex="0" aria-label="Rents and yields in ${esc(name)} by postcode"><table><thead><tr><th scope="col">Postcode</th><th scope="col" class="gi-h">Area</th><th scope="col" class="gi-n">Middle asking price</th><th scope="col" class="gi-n">Middle rent a month</th><th scope="col" class="gi-n">Gross yield</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
+<p>${best.d} (${esc(best.name)}) has the highest typical gross yield, at ${live[best.d].y.toFixed(1)}%. Gross yield is a year's rent as a share of the price, before costs, empty months and tax. Test a lot with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a> and add up the <a href="/calculators/auction-buying-costs">costs of buying at auction</a>. Sold prices street by street are in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>
+<p class="gi-note">Asking prices and rents are gathered from the main property portals by PropertyData and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
+}
+
 // ---------- hub ----------
 // ---------- /house-valuation-<town>: how to find out what a home there is worth ----------
 export function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {

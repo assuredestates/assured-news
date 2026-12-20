@@ -151,3 +151,15 @@ test("the Street View lookup answers only with a key and only for our postcodes,
   assert.equal(PD.m.size, 0, "nothing is written to KV");
   assert.equal(calls.filter((c) => c.ep.startsWith("postcodes")).length, 1, "the position is remembered");
 }));
+
+test("the investor block for the auction pages needs yields and implies no lettings service", async () => {
+  const { investFragment } = await import("../src/render.js");
+  const t = read("town/stoke-on-trent.json");
+  const live = { ST1: { t: NOW, fs: 50, ask: 140000, y: 6.3 }, ST6: { t: NOW, fs: 90, ask: 150000, y: 6.0, rv: 1, rt: 750, rn: 140 } };
+  const h = investFragment(t, index, live);
+  assert.ok(h.startsWith('<section class="gi"') && h.endsWith("</section>"));
+  for (const want of ["Buying to let in Stoke-on-Trent: rents and yields by postcode", '<a href="/house-prices/st6#now">ST6</a>', '<td class="gi-n">\u00a3750</td><td class="gi-n">6.0%</td>', "ST1 (Hanley) has the highest typical gross yield, at 6.3%", "We sell property and do not let or manage it."]) assert.ok(h.includes(want), want);
+  assert.ok(!/undefined|NaN|\bnull\b/.test(h));
+  assert.equal(investFragment(t, index, { ST1: live.ST1 }), "", "one postcode of several is too little");
+  assert.equal(investFragment(t, index, {}), "");
+});
