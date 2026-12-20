@@ -3,6 +3,9 @@
 //   /house-prices/<town>         town and county reports
 //   /house-prices/<district>     postcode reports
 //   /house-valuation-<town>      how to find out what a home there is worth (20 towns and counties)
+//   /estate-agents-<place>       neighbourhood pages (the places in site-data/reports/index.json; the town pages
+//                                with the same kind of address belong to the main site and are passed straight on)
+//   /probate-valuation           probate valuations for executors
 //   /house-prices/sitemap.xml    sitemap of all of the above
 // Everything else that reaches this Worker is handed straight to the main site.
 //
@@ -14,7 +17,7 @@
 //           GMAPS_KEY (optional; the site's own Google Maps key, locked to this website, for the click-to-load map).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, valuationPage, notFoundPage, sitemapXml, merge } from "./render.js";
+import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
@@ -55,6 +58,7 @@ async function shell(env, req) {
   return hit ? hit.v : PLAIN;
 }
 
+const busy = () => new Response("This page is being updated. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 const redirect = (to) => new Response(null, { status: 301, headers: { location: to, "cache-control": "public, max-age=3600" } });
 
 async function respond(env, req, page) {
@@ -82,17 +86,39 @@ async function market(env, ctx, req, districts, wait) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
-    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw);
-    if (!mine) return env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
-    if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
+    const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
+    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) ||
+      agents || /^\/probate-valuation\/?$/i.test(raw);
+    const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
+    if (!mine) return pass();
 
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (agents) {
+      // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
+      // unless the index is at hand and lists the place, the request goes to the main site untouched.
+      let known = false, blind = false;
+      try { known = ((await data(env, "index.json")).places || []).some((x) => "/estate-agents-" + x.slug === p); } catch (e) { blind = true; console.log("index fail", String(e)); }
+      if (!known) {
+        const r = await pass();
+        // With no index we cannot tell a neighbourhood page from a mistyped address, so "not found" from the main
+        // site becomes "try again shortly": a search engine must not be told one of our pages has gone.
+        return blind && r.status === 404 ? busy() : r;
+      }
+    }
+    if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
     if (p === "/house-prices") return redirect("/market-reports");
     if (p !== raw) return redirect(p + url.search);
 
     try {
       const base = origin(env, req);
       const index = await data(env, "index.json");
+      if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
+      if (agents) {
+        const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, pl.districts.filter((d) => has.has(d)), false);
+        return respond(env, req, placePage(pl, index, base, { live }));
+      }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
       if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       const v = /^\/house-valuation-([a-z0-9-]+)$/.exec(p);
@@ -124,7 +150,7 @@ export default {
       return respond(env, req, notFoundPage());
     } catch (e) {
       console.log("report fail", p, String(e));
-      return new Response("This report is being updated. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+      return busy();
     }
   },
 };

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, valuationPage, notFoundPage, sitemapXml, merge } from "../src/render.js";
+import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge } from "../src/render.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "..", "..", "site-data", "reports");
@@ -23,7 +23,8 @@ if (withBase) shell = shell.replace("<head>", '<head><base href="https://assured
 
 const index = read("index.json");
 const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index, undefined, opt)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index, undefined, opt)),
-  ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index, undefined, opt))];
+  ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index, undefined, opt)),
+  ...(index.places || []).map((x) => placePage(read(`place/${x.slug}.json`), index, undefined, opt)), probatePage(index)];
 fs.mkdirSync(path.join(out, "house-prices"), { recursive: true });
 let bytes = 0;
 for (const p of pages) {

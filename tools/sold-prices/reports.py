@@ -2,7 +2,8 @@
 """Build the figures behind the market report pages (/market-reports and /house-prices/...).
 
 Reads the sold-price files that build.py writes (site-data/sold/<district>.json) and writes small, ready-to-show
-files to site-data/reports/: index.json (the hub), town/<slug>.json and district/<district>.json.
+files to site-data/reports/: index.json (the hub), town/<slug>.json, district/<district>.json and
+place/<slug>.json (the neighbourhood pages, /estate-agents-<place>; places.json says which postcodes each one is).
 Run after build.py: python3 tools/sold-prices/reports.py
 
 Source: HM Land Registry Price Paid Data, Open Government Licence v3.0. Only standard sales (category A) of
@@ -17,6 +18,9 @@ sys.path.insert(0, HERE)
 from build import CORE, LISTED  # the districts behind each town page  # noqa: E402
 
 NAMES = json.load(open(os.path.join(HERE, "names.json"), encoding="utf-8"))
+# Neighbourhood pages. Each place is one postcode district, or the postcode sectors of a district that make up the
+# place ("sectors": {"ST6": "56"} = ST6 5 and ST6 6). The wording in places.json says exactly what is counted.
+PLACES = json.load(open(os.path.join(HERE, "places.json"), encoding="utf-8"))
 TOWN_NAMES = {"birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry",
               "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield",
               "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull",
@@ -97,8 +101,8 @@ def main():
         return (y * 100 + mm) * 100 + 99
     c12, c24 = back(12), back(24)
 
-    def block(ds):
-        rows = [(d, r) for d in ds for r in data.get(d, [])]
+    def block(ds, keep=None):
+        rows = [(d, r) for d in ds for r in data.get(d, []) if keep is None or keep(d, r)]
         cur = [r for _, r in rows if r[0] > c12]
         prev = [r for _, r in rows if c24 < r[0] <= c12]
         o = {"med": med([r[1] for r in cur]), "prev": med([r[1] for r in prev]), "n": len(cur)}
@@ -149,15 +153,38 @@ def main():
         o["streets"] = sorted((street_row(k, v, False) for k, v in st.items() if len(v) >= DISTRICT_STREET_MIN), key=lambda x: x["s"])
         o.update({"d": d, "name": NAMES[d], "town": slug, "town_name": TOWN_NAMES[slug], "core": is_core, "latest": latest, "built": built})
         kept[d] = o
+    # neighbourhood pages: figures first, so the postcode and town reports can link to them
+    places = []
+    for p in PLACES:
+        sec = p.get("sectors") or {}
+        keep = (lambda d, r, sec=sec: d not in sec or r[2][:1] in sec[d]) if sec else None
+        o = block(p["districts"], keep)
+        if o["n"] < MIN_DISTRICT_SALES or p["parent"] not in TOWN_NAMES: continue
+        st = o.pop("_streets")
+        rows = [street_row(k, v, False) for k, v in st.items() if len(v) >= DISTRICT_STREET_MIN]
+        o["streets"] = sorted(rows, key=lambda x: (-x["n"], x["s"]))[:12]          # where most homes sold
+        ranked = sorted(rows, key=lambda x: (-x["med"], x["s"]))
+        o["top"] = ranked[:5] if len(ranked) >= 12 else []
+        o["low"] = ranked[-5:][::-1] if len(ranked) >= 12 else []
+        o["streets_n"] = len(rows)
+        o["recent"] = o["recent"][:6]
+        o.update({k: p[k] for k in ("slug", "name", "full", "inside", "agents", "auction", "districts", "area", "covers", "about")})
+        o.update({"whole": not sec, "parent": p["parent"], "latest": latest, "built": built})
+        places.append(o)
+    place_links = lambda keep: [{"slug": x["slug"], "name": x["name"]} for x in places if keep(x)]
+
     for d, o in kept.items():
         sib = [x for x in kept if x != d and kept[x]["town"] == o["town"]]
         num = lambda x: int(re.search(r"\d+", x).group(0))
         sib.sort(key=lambda x: (abs(num(x) - num(d)), x))
         o["near"] = [{"d": x, "name": kept[x]["name"], "med": kept[x]["med"]} for x in sib[:8]]
+        pl = place_links(lambda x: d in x["districts"])
+        if pl: o["places"] = pl
         json.dump(o, open(os.path.join(OUT, "district", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["districts"].append({"d": d, "name": o["name"], "town": o["town"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
     # town and county reports
+    town_med = {}
     for slug in sorted(TOWN_NAMES):
         county = slug in COUNTIES
         mine = [d for d in kept if kept[d]["town"] == slug]          # postcode reports that sit under this one
@@ -177,11 +204,26 @@ def main():
                 o["dists"].append({"d": d, "name": k["name"], "med": k["med"], "chg": k["chg"], "n": k["n"], "core": d in core})
         o.update({"slug": slug, "name": TOWN_NAMES[slug], "county": county, "core": core, "latest": latest, "built": built,
                   "near": [{"slug": s, "name": TOWN_NAMES[s]} for s in NEARBY[slug]]})
+        pl = place_links(lambda x: x["parent"] == slug)
+        if pl: o["places"] = pl
+        town_med[slug] = o["med"]
         json.dump(o, open(os.path.join(OUT, "town", slug + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["towns"].append({"slug": slug, "name": o["name"], "county": o["county"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
+    # neighbourhood pages: add the place they sit in, and each other
+    os.makedirs(os.path.join(OUT, "place"), exist_ok=True)
+    index["places"] = []
+    par_of = {o["slug"]: o["parent"] for o in places}
+    for o in places:
+        par = par_of[o["slug"]]
+        o["parent"] = {"slug": par, "name": TOWN_NAMES[par], "med": town_med[par], "county": par in COUNTIES}
+        o["near"] = [{"slug": x["slug"], "name": x["name"], "med": x["med"]} for x in places if x is not o and par_of[x["slug"]] == par]
+        o["reports"] = [d for d in o["districts"] if d in kept]
+        json.dump(o, open(os.path.join(OUT, "place", o["slug"] + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        index["places"].append({"slug": o["slug"], "name": o["name"], "full": o["full"], "parent": par, "districts": o["districts"], "med": o["med"], "n": o["n"]})
+
     json.dump(index, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-    print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "latest", latest)
+    print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "places", len(index["places"]), "latest", latest)
 
 
 if __name__ == "__main__":
