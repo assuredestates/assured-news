@@ -2033,8 +2033,8 @@ async function rsSoldRoute(request, p, inner, env, ctx) {
 }
 async function rsMedia(request, p, ctx) {
   const m = /^\/sold-media\/([a-z0-9-]+)\/([a-z0-9-]+\.(jpg|png))$/.exec(p);
-  if (!m || !RS_SOLD.some((x) => x.slug === m[1])) return new Response("Not found", { status: 404 });
-  const key = new Request(new URL(request.url).origin + p + "?v=97bddb0f3a498b5c8476bcd670b038313117efc8");
+  if (!m || (m[1] !== "auction-examples" && !RS_SOLD.some((x) => x.slug === m[1]))) return new Response("Not found", { status: 404 });
+  const key = new Request(new URL(request.url).origin + p + "?v=cdb8642bac9ce7d7a92ed998f7dde5b0ba152ce7");
   let cache = null;
   try { cache = caches.default; const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
   const r = await __rsLocal(RS_MEDIA + m[1] + "/" + m[2]);
@@ -2093,6 +2093,102 @@ function rsAuc(h) {
     .replace(/launching soon/g, "starting " + W);
 }
 // ---- end auction date wording ----
+// ---- /auctions overview page (approved mock-up, 20 December 2026) ----
+const RS_AUP = true;
+const RS_AUP_CSS = `figure.ae-hero-img{display:none!important}
+.aup-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid #D8DDE2;padding:8px;margin:10px 0 18px;background:#fff}
+.aup-bar b{background:#1E2328;color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;margin-right:8px}
+html.rs body .aup-bar a:not(#x){font:600 14.5px/1 Inter,sans-serif;color:#1E2328;text-decoration:none;padding:10px 12px}
+html.rs body .aup-bar a.on:not(#x){background:#1E2328;color:#fff}
+.aup-bar .sp{flex:1}
+.aup-hero{position:relative;color:#fff;padding:56px 48px 0;background-color:#14181C;background-repeat:no-repeat;background-size:100% 100%,auto 100%;background-position:0 0,right top;margin:0 0 22px;background-image:linear-gradient(90deg,rgba(20,24,28,1) 0%,rgba(20,24,28,1) 34%,rgba(20,24,28,.55) 52%,rgba(20,24,28,0) 68%),url(/sold-media/pitcairn-road-smethwick/01.jpg)}
+.aup-hero .aup-pill{display:inline-block;background:#fff;color:#1E2328;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px}
+html.rs body .aup-hero h1:not(#x):not(#y){color:#fff;font-size:54px;line-height:1.05;margin:18px 0 14px;max-width:520px}
+html.rs body .aup-hero p.aup-lede:not(#x){color:#E6EAEE;font-size:18px;line-height:1.5;max-width:480px;margin:0 0 26px}
+.aup-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;max-width:520px}
+html.rs body .aup-btns a:not(#x){display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 Inter,sans-serif;padding:17px 24px;text-decoration:none;border:1px solid #fff}
+html.rs body .aup-btns a.p:not(#x){background:#fff;color:#1E2328}
+html.rs body .aup-btns a.s:not(#x){background:#2F4558;border-color:#2F4558;color:#fff}
+html.rs body .aup-btns a.g:not(#x){background:transparent;color:#fff}
+.aup-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#14181C;margin:0 -48px;border-top:1px solid rgba(255,255,255,.18)}
+.aup-dates div{padding:18px 24px 20px 48px;border-right:1px solid rgba(255,255,255,.14)}
+.aup-dates div:last-child{border-right:0}
+.aup-dates small{display:block;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C9D3DC;margin-bottom:8px}
+.aup-dates b{display:block;font-family:"Gilda Display",Georgia,serif!important;font-weight:400!important;font-size:22px;line-height:1.2;color:#fff}
+.aup-dates span{display:block;font-size:14px;color:#C9D3DC;margin-top:4px}
+.aup-how{margin:34px 0 10px}
+html.rs body .aup-how h2:not(#x):not(#y){font-size:34px;margin:0 0 6px}
+.aup-how>p{color:#56606A;font-size:17px;margin:0 0 20px;max-width:720px}
+.aup-ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.aup-ex figure{margin:0;border:1px solid #D8DDE2;background:#fff;display:flex;flex-direction:column}
+.aup-ex .im{position:relative;height:300px;overflow:hidden;background:#F1F3F5;border-bottom:1px solid #D8DDE2}
+.aup-ex .im img{width:100%;display:block}
+.aup-ex figure>i{display:block;background:#1E2328;color:#fff;font:600 10.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
+.aup-rel{border:1px solid #D8DDE2;margin:18px 0}
+.aup-rel>summary{cursor:pointer;font:600 17px/1 Inter,sans-serif;color:#1E2328;padding:18px 16px}
+.aup-rel>section{padding:0 16px 8px}
+.aup-ex figcaption{padding:14px 16px 18px}
+.aup-ex figcaption small{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2F4558}
+.aup-ex figcaption b{display:block;font:600 17px/1.25 Inter,sans-serif;color:#1E2328;margin:8px 0 6px}
+.aup-ex figcaption span{font-size:14.5px;line-height:1.45;color:#56606A}
+.aup-how .aup-foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#56606A}
+html.rs body .aup-how .aup-foot a:not(#x){font:600 15px/1 Inter,sans-serif;color:#1E2328;border:1px solid #1E2328;padding:13px 18px;text-decoration:none}
+@media (max-width:900px){
+.aup-hero{padding:190px 20px 0;margin-left:-4px;margin-right:-4px;background-size:100% 100%,100% auto;background-position:0 0,top center;background-image:linear-gradient(180deg,rgba(20,24,28,.05) 0,rgba(20,24,28,.2) 110px,rgba(20,24,28,1) 215px,rgba(20,24,28,1) 100%),url(/sold-media/pitcairn-road-smethwick/01-s.jpg)}
+html.rs body .aup-hero h1:not(#x):not(#y){font-size:38px}
+html.rs body .aup-hero p.aup-lede:not(#x){font-size:17px}
+html.rs body .aup-btns a:not(#x){flex:1 1 100%}
+.aup-btns{margin-bottom:28px}
+.aup-dates{grid-template-columns:minmax(0,1fr);margin:0 -20px}
+.aup-dates div{padding:14px 20px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
+.aup-ex{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.aup-ex figure{flex:0 0 74%;scroll-snap-align:start}
+.aup-ex .im{height:250px}
+.aup-ex figcaption{padding:12px}
+.aup-ex figcaption b{font-size:15.5px}
+.aup-ex figcaption span{font-size:13.5px}
+html.rs body .aup-how h2:not(#x):not(#y){font-size:28px}
+html.rs body .aup-bar a:not(#x){padding:10px 9px;font-size:14px}
+.aup-bar .sp{display:none}
+.ae-hero>.ae-acts{display:none!important}
+}`;
+// On a phone the sign-up form moves up to sit straight after the example screens, and the related pages fold away.
+const RS_AUP_JS = `(function(){function go(){try{if(!window.matchMedia("(max-width:900px)").matches||document.querySelector(".aup-rel"))return;var how=document.getElementById("see-how"),f=document.getElementById("gf");if(how&&f){f.style.margin="18px 0 26px";how.parentNode.insertBefore(f,how.nextSibling)}var rel=document.querySelector("section.gl");if(rel){var d=document.createElement("details");d.className="aup-rel";var s=document.createElement("summary");s.textContent="Related pages and guides";d.appendChild(s);rel.parentNode.insertBefore(d,rel);d.appendChild(rel);var h=rel.querySelector("h2");if(h)h.parentNode.removeChild(h)}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();`;
+function rsAucPage(h) {
+  if (!RS_AUP || h.indexOf('<div class="ae-hero">') < 0 || h.indexOf("aup-hero") >= 0) return h;
+  const a = h.indexOf('<div class="ae-hero">'), b = h.indexOf('<div class="grid ae-acts">', a);
+  if (b < 0 || b - a > 3000) return h;
+  const bar = '<div class="aup-bar"><b>Auctions</b><a class="on" href="/auctions">Overview</a><a href="/auctions/lots">All lots</a><a href="/auctions/residential">Residential</a><a href="/auctions/commercial">Commercial</a><a href="/auctions/results">Results</a><span class="sp"></span><a href="/account/login">Log in</a></div>';
+  const top = '<div class="aup-hero"><span class="aup-pill">Entries now open</span><h1>First auction: ' + RS_AUC_WHEN + '</h1>' +
+    '<p class="aup-lede">Online property auctions for Staffordshire, the West Midlands and Warwickshire. Enter a property now, or register to bid and be first to see the catalogue.</p>' +
+    '<div class="aup-btns"><a class="p" href="/auctions/appraisal">Enter a property</a><a class="s" href="/account/create?for=auctions">Register to bid</a><a class="g" href="/auctions/lots">View the catalogue</a></div>' +
+    '<div class="aup-dates"><div><small>Now</small><b>Entries open</b><span>Free appraisal within one working day</span></div>' +
+    '<div><small>4 to 6 weeks before</small><b>Catalogue published</b><span>Viewings and legal packs for every lot</span></div>' +
+    '<div><small>Late June 2027</small><b>Auction day</b><span>Online bidding. Exact date to be announced</span></div></div></div>';
+  h = h.slice(0, a) + bar + '<div class="ae-hero">\n' + top + "\n" + h.slice(b);
+  h = h.replace('<p class="aua-now">Now is the time to act.</p>', "");
+  // "We offer": five points
+  h = h.replace(/(<ul class="aua-list">)([\s\S]*?)(<\/ul>)/, (m, o, body, c) => {
+    const li = body.match(/<li>[\s\S]*?<\/li>/g) || [];
+    return li.length === 10 ? o + [0, 1, 4, 6, 7].map((k) => li[k]).join("") + c : m;
+  });
+  const items = [
+    ["Step 1", "Every lot has its own page", "Photos, guide price, legal pack and every cost, before you bid."],
+    ["Step 2", "Set your highest bid", "We bid for you only as far as needed. You see what is due before you confirm."],
+    ["Step 3", "Follow the bidding live", "Every bid appears as it happens, with a clear message when the bid is with you."],
+    ["Step 4", "Sold, and the result is published", "Contracts are exchanged when the lot sells. We publish every result."]];
+  const how = '<section class="aup-how" id="see-how"><h2>See how an auction works</h2><p>Four screens from our online auction room, shown with example lots so you know what to expect before the first sale.</p><div class="aup-ex">' +
+    items.map((t, k) => '<figure><i>Example screen</i><div class="im"><img src="/sold-media/auction-examples/ex' + (k + 1) + '.jpg" alt="Example screen: ' + t[1].toLowerCase() + '" loading="lazy"></div><figcaption><small>' + t[0] + "</small><b>" + t[1] + "</b><span>" + t[2] + "</span></figcaption></figure>").join("") +
+    '</div><div class="aup-foot"><a href="/lot-14-32-lode-lane-solihull">See a full example lot</a><span>The lots and figures shown are examples, not real sales.</span></div></section>';
+  const w = h.indexOf('id="why-auction"'), we = w < 0 ? -1 : h.indexOf("</section>", w);
+  if (we >= 0) h = h.slice(0, we + 10) + how + h.slice(we + 10);
+  h = h.replace(/<div><b>Estate agency<\/b>[^<]*<\/div>(?=<\/div>\s*<\/aside>)/, "<div><b>Estate agency</b>Every fee set out in writing before you sign. No sale, no fee.</div>");
+  h = h.replace("</head>", '<style id="aup-css">' + RS_AUP_CSS + "</style></head>");
+  h = h.replace("</body>", "<script>" + RS_AUP_JS + "</script></body>");
+  return h;
+}
+// ---- end /auctions overview page ----
+
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
   if (html.indexOf('id="rs-css"') >= 0) return html;
@@ -2168,7 +2264,7 @@ async function rsFetch(request, env, ctx, inner) {
     if (isMap) {
       const add = ["/sold"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
       out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
-    } else out = isCss ? rsColours(text) : rsAuc(await rsHtml(text, url.pathname));
+    } else { out = isCss ? rsColours(text) : rsAuc(await rsHtml(text, url.pathname)); if (isHtml && p === "/auctions" && res.status === 200) out = rsAucPage(out); }
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { return spare; }
