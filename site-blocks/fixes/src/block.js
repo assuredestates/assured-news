@@ -62,7 +62,7 @@ function fxBand() {
 }
 __PICTURES__
 // The page's bytes with the fixes slotted in, or null to leave the page exactly as it is.
-function fxPage(b, p) {
+function fxPage(b, p, feed) {
   const head = fxFind(b, FX_P.head, 0);
   if (head < 0 || fxFind(b, FX_P.done, 0, head + 1) > -1) return null;
   const body = fxFind(b, FX_P.body, head, undefined, true);
@@ -81,6 +81,7 @@ function fxPage(b, p) {
       if (px) { edits.push([head, 0, PX_STYLE]); for (const e of px) edits.push(e); }
     } catch (e) {}
     try { pxLinks(b, head, body, edits); } catch (e) {}
+    if (feed) { try { edits.push([body, 0, pxFeed()]); } catch (e) {} }
   }
   edits.push([body, 0, FX_TAIL]);
   edits.sort((x, y) => x[0] - y[0]);
@@ -106,7 +107,7 @@ async function fxFetch(request, env, ctx, inner) {
     let buf = null;
     try {
       buf = new Uint8Array(await res.arrayBuffer());
-      const out = fxPage(buf, p.length > 1 ? p.replace(/\/+$/, "") : p);
+      const out = fxPage(buf, p.length > 1 ? p.replace(/\/+$/, "") : p, p === "/glossary" && request.headers.get("user-agent") === "assured-reports");
       if (!out) return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
       const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
       return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });

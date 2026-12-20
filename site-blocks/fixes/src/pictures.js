@@ -191,6 +191,23 @@ function pxLinks(b, from, to, edits) {
     i = fxFind(b, P.link, z, to);
   }
 }
+// For the report pages' Worker (assured-reports). It borrows its frame from /glossary, naming itself in the request;
+// that one request also gets the sold strips and the top photos (fronts of homes in the sold list), so the report
+// pages show the same cards as the rest of the site and a home that leaves the list leaves them too.
+const PX_FEED_PHOTO = { stoke: { rep: ["foley-street-fenton", "50% 50%"], val: ["drayton-road-longton", "50% 45%"] }, wm: { rep: ["cradley-park-road-netherton", "50% 45%"], val: ["downing-street-halesowen", "50% 45%"] } };
+let PX_FEED = null;
+function pxFeed() {
+  if (PX_FEED) return PX_FEED;
+  const out = {}, home = (x) => {
+    const h = typeof RS_SOLD !== "undefined" ? RS_SOLD.find((y) => y.slug === x[0]) : null;
+    if (!h) return "";
+    const u = "/sold-media/" + h.slug + "/01";
+    return '<img src="' + u + '.jpg" srcset="' + u + "-s.jpg 800w, " + u + '.jpg 1400w" sizes="100vw" alt="' + h.kind + " on " + h.street + ", " + h.town + (h.ours ? ", sold by Assured Estates" : "") +
+      '" width="1400" height="1050" loading="eager" fetchpriority="high" style="object-position:' + x[1] + '" onerror="this.remove()">';
+  };
+  for (const k of ["stoke", "wm", "mix"]) out[k] = { sold: pxSold(k, "px-grey"), rep: PX_FEED_PHOTO[k] ? home(PX_FEED_PHOTO[k].rep) : "", val: PX_FEED_PHOTO[k] ? home(PX_FEED_PHOTO[k].val) : "" };
+  return (PX_FEED = fxBytes('<template id="px-feed">' + JSON.stringify(out).replace(/</g, "\\u003c") + "</template>"));
+}
 // The page-specific picture edits for this address, or null.
 function pxEdits(b, p, head, body) {
   if (p === "/estate-agency") return pxRes(b, head, body);

@@ -1,3 +1,6 @@
+// src/px-css.js
+var PX_CSS = '.px-hero{position:relative;color:#fff;background:#1E2328;overflow:hidden;margin:0}.px-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.px-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,26,30,.9) 0%,rgba(22,26,30,.7) 42%,rgba(22,26,30,.22) 100%)}.px-hero-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:40px 48px 56px;box-sizing:border-box;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end}.px-hero .px-crumbs{font-size:13px;color:rgba(255,255,255,.78);margin:0 0 auto;padding-bottom:40px}.px-hero .px-crumbs a{color:rgba(255,255,255,.78);text-decoration:none}.px-hero .px-kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0 0 12px}.px-hero h1{font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.08;margin:0 0 16px;max-width:15em;color:#fff}.px-hero .px-lede{font-size:18px;line-height:1.55;max-width:36em;color:rgba(255,255,255,.92);margin:0 0 26px}.px-btns{display:flex;gap:12px;flex-wrap:wrap}a.px-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;box-sizing:border-box}a.px-btn.px-w{background:#fff;color:#1E2328}a.px-btn.px-o{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}a.px-btn.px-s{background:#2F4558;color:#fff}.px-facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:24px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.9)}.px-facts li{display:flex;align-items:center;gap:8px}.px-facts li:before{content:"";width:7px;height:7px;background:#fff;display:block;flex:none}@media (max-width:900px){.px-hero>img{position:relative;inset:auto;height:auto;aspect-ratio:16/9}.px-hero:after{display:none}.px-hero-in{padding:18px 20px 30px;min-height:0}.px-hero .px-lede{font-size:15.5px;margin-bottom:20px}.px-hero .px-crumbs{padding-bottom:16px;margin:0}.px-hero .px-btns{flex-wrap:nowrap;gap:10px}.px-hero a.px-btn{flex:1 1 0;padding:0 10px;font-size:14px;text-align:center;min-height:50px}.px-facts{gap:6px 18px;margin-top:18px;font-size:13px}}.px-hero.px-nop:after{display:none}.px-hero.px-nop .px-hero-in{min-height:0;padding-top:34px;padding-bottom:46px}.px-hero .px-crumbs span{margin:0 7px;opacity:.7}.px-hero~figure.ae-hero-img,.px-hero~* figure.ae-hero-img:not(.tp-photo2){display:none}.px-k-res~.wrap>.layout{margin-top:48px}.px-k-town~.wrap>.layout{margin-top:8px}.px-k-rep~.wrap>.layout{margin-top:36px}.px-band{max-width:1280px;margin:0 auto;padding:64px 48px;box-sizing:border-box}.px-band.px-tight{padding-top:40px;padding-bottom:40px}.px-grey{background:#F2F4F6}.px-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 28px}.px-head h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0;color:#1E2328}.px-head p{margin:8px 0 0;color:#56606A;font-size:16px;max-width:40em}.px-head a{color:#2F4558;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}@media (max-width:900px){.px-band{padding:44px 20px}.px-head{display:block}.px-head a{display:inline-block;margin-top:12px}}.px-sold ul.hx-ours-grid{max-width:none;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}@media (max-width:900px){.px-sold ul.hx-ours-grid{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;gap:14px;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}.px-sold ul.hx-ours-grid>li{flex:0 0 78%;scroll-snap-align:start}}.px-sold .hx-ours-card a{display:block;color:inherit!important;text-decoration:none}.px-sold .hx-ours-img{overflow:hidden}.px-sold .hx-ours-img img{width:100%;height:100%;object-fit:cover;display:block}.px-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:px}.px-steps li{counter-increment:px;padding:26px 22px 24px;border-top:2px solid #1E2328;border-right:1px solid #DDE2E7;background:#fff}.px-steps li:last-child{border-right:0}.px-steps svg{width:34px;height:34px;stroke:#2F4558;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 0 18px}.px-steps b{display:block;font-size:17px;color:#1E2328;margin:0 0 8px;font-weight:600}.px-steps b:before{content:counter(px) ". ";color:#8A949E;font-weight:500}.px-steps span{display:block;font-size:14.5px;line-height:1.55;color:#56606A}@media (max-width:1000px){.px-steps{grid-template-columns:1fr}.px-steps li{display:grid;grid-template-columns:46px 1fr;column-gap:14px;border-right:0;border-top:1px solid #DDE2E7;padding:18px 0}.px-steps li:first-child{border-top:2px solid #1E2328}.px-steps svg{grid-row:1 / span 2;margin:2px 0 0}}.px-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#DDE2E7;border:1px solid #DDE2E7}.px-tiles li{background:#fff;padding:28px 26px}.px-tiles svg{width:32px;height:32px;stroke:#2F4558;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 0 16px}.px-tiles b{display:block;font-size:17px;font-weight:600;color:#1E2328;margin:0 0 6px}.px-tiles span{display:block;font-size:14.5px;line-height:1.55;color:#56606A}@media (max-width:900px){.px-tiles{grid-template-columns:1fr 1fr}.px-tiles li{padding:22px 18px}}@media (max-width:600px){.px-tiles{grid-template-columns:1fr}.px-tiles li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 16px}.px-tiles li>svg{grid-row:1 / span 3;margin:2px 0 0}.px-tiles li>a{grid-column:1 / -1}.px-tiles li.px-dark{display:block}}.px-routes{display:grid;grid-template-columns:1fr 1fr;gap:24px}.px-route{background:#fff;border:1px solid #DDE2E7;display:flex;flex-direction:column}.px-route img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}.px-route-in{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}.px-route small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#56606A}.px-route h3{font-weight:400;font-size:26px;margin:8px 0 10px;color:#1E2328}.px-route ul{margin:0 0 22px;padding:0;list-style:none}.px-route li{position:relative;padding:7px 0 7px 22px;font-size:15px;line-height:1.5;color:#3C454D;border-bottom:1px solid #EEF1F4}.px-route li:before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;background:#2F4558}.px-route a.px-btn{margin-top:auto;align-self:flex-start}@media (max-width:900px){.px-routes{grid-template-columns:1fr}}details.px-fold{border-top:1px solid #DDE2E7;border-bottom:1px solid #DDE2E7;margin:28px 0}details.px-fold>summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-size:18px;font-weight:600;color:#1E2328;position:relative}details.px-fold>summary::-webkit-details-marker{display:none}details.px-fold>summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:300;color:#2F4558}details.px-fold[open]>summary:after{content:"\\2212"}details.px-fold>div{padding:0 0 18px}.px-tiles li.px-dark{background:#1E2328}.px-tiles li.px-dark b{color:#fff}.px-tiles li.px-dark span{color:rgba(255,255,255,.85)}.px-tiles li.px-cta b{font-size:20px;font-weight:400}.px-tiles li.px-cta span{margin-bottom:16px}.px-tiles li.px-cta a.px-btn{min-height:46px}.px-tiles a.px-t{display:block;text-decoration:none}.px-steps.px-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.px-steps.px-n4{grid-template-columns:repeat(4,minmax(0,1fr))}.px-steps.px-n6{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1000px){.px-steps.px-n3,.px-steps.px-n4,.px-steps.px-n6{grid-template-columns:1fr}}';
+
 // src/render.js
 var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -390,7 +393,60 @@ function ld(base, path, crumbs, faq, page) {
   return { "@context": "https://schema.org", "@graph": g };
 }
 var crumbsHtml = (crumbs) => `<div class="crumbs">` + crumbs.map(([name, href], i) => i < crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name)).join("") + `</div>`;
+var PX_TOWN = {
+  "stoke-on-trent": "stoke",
+  "newcastle-under-lyme": "stoke",
+  staffordshire: "stoke",
+  stafford: "stoke",
+  cannock: "stoke",
+  lichfield: "stoke",
+  "burton-upon-trent": "stoke",
+  tamworth: "stoke",
+  birmingham: "wm",
+  dudley: "wm",
+  "west-bromwich": "wm",
+  wolverhampton: "wm",
+  walsall: "wm",
+  solihull: "wm",
+  "sutton-coldfield": "wm",
+  coventry: "wm",
+  warwickshire: "mix",
+  "leamington-spa": "mix",
+  nuneaton: "mix",
+  rugby: "mix"
+};
+var pxKey = (slug, D) => PX_TOWN[slug] || (D ? /^(ST|DE)\d/.test(D) ? "stoke" : /^(B|DY|WV|WS)\d/.test(D) ? "wm" : "mix" : "mix");
+var pxU = (w) => `https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?w=${w}&amp;q=72&amp;auto=format&amp;fit=crop`;
+var PX_STATIC = { mix: `<img src="${pxU(1400)}" srcset="${[640, 960, 1400, 1920].map((w) => pxU(w) + " " + w + "w").join(", ")}" sizes="100vw" alt="A church spire and red-brick houses above the river in Leamington Spa" width="1600" height="700" loading="eager" fetchpriority="high" style="object-position:50% 45%" onerror="this.remove()">` };
+function pxTop(o) {
+  const cta = /<div class="rp-cta">([\s\S]*?)<\/div>/.exec(o.top || ""), found = cta ? [...cta[1].matchAll(/<a class="btn[^"]*" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]) : [];
+  const btns = (found.length ? found.slice(0, 2) : o.px.btns || []).map(([href, text], i) => `<a class="px-btn ${i ? "px-o" : "px-w"}" href="${href}">${text}</a>`).join("");
+  return `<style id="px-css">${PX_CSS}</style><section class="px-hero px-k-rep"><!--px-photo:${o.px.key}:${o.px.kind}--><div class="px-hero-in"><p class="px-crumbs">` + o.crumbs.map(([name, href], i) => i < o.crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name)).join("") + `</p><p class="px-kick">${o.px.kick}</p><h1>${esc(o.h1)}</h1>
+<p class="px-lede">${o.lede}</p>${btns ? `<div class="px-btns">${btns}</div>` : ""}<ul class="px-facts">${o.meta.map((m) => `<li>${m.replace(/<[^>]+>/g, "")}</li>`).join("")}</ul></div></section>`;
+}
+function pxFill(main, feed) {
+  return main.replace(/class="px-hero px-k-rep"><!--px-photo:([a-z]+):([a-z]+)-->/g, (all, key, kind) => {
+    const img = feed && feed[key] && feed[key][kind] || PX_STATIC[key] || "";
+    return (img ? 'class="px-hero px-k-rep">' : 'class="px-hero px-k-rep px-nop">') + img;
+  }).replace(/<!--px-sold:([a-z]+)-->/g, (all, key) => feed && feed[key] && typeof feed[key].sold === "string" ? feed[key].sold : "");
+}
+function pxFeedOf(shell2) {
+  try {
+    const m = /<template id="px-feed">([\s\S]*?)<\/template>/.exec(shell2);
+    return m ? JSON.parse(m[1]) : null;
+  } catch (e) {
+    return null;
+  }
+}
 function frame(o) {
+  if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}
+<div class="layout"><article>
+${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
+<div class="rp-body">
+${o.body}
+</div></article>
+${aside(o.toc)}
+</div></div><!--px-sold:${o.px.key}-->${ctaBand(o.cta[0], o.cta[1])}${JS}`;
   return `<div class="wrap rp">${CSS}
 ${crumbsHtml(o.crumbs)}
 <div class="layout"><article>
@@ -481,6 +537,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const main = frame({
     crumbs,
     h1,
+    px: { key: pxKey(t.slug), kind: "rep", kick: "House price report" },
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
     meta: metaLine(t.built, t.latest),
     top: tiles(t, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` + mapBox(opt.mapKey, `${name}, UK`, name),
@@ -551,6 +608,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   const main = frame({
     crumbs,
     h1,
+    px: { key: pxKey(d.town, D), kind: "rep", kick: "House price report" },
     lede: `Homes in ${D} (${esc(withTown)}) sold for a middle price of ${gbp(d.med)} in the 12 months to ${month}${d.chg == null ? "" : ", " + pctWords(d.chg) + " the year before"}.${cmp}`,
     meta: metaLine(d.built, d.latest),
     top: tiles(d, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide#${D}">See every sale in ${D}</a></div>` + (few ? `<p class="rp-note">Only ${num(d.n)} homes sold in ${D} in the year, so the figures here move with the mix of homes sold as well as with prices.</p>` : "") + mapBox(opt.mapKey, `${D}, ${inTown ? d.town_name + ", " : ""}UK`, D),
@@ -708,6 +766,7 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
   const main = frame({
     crumbs,
     h1,
+    px: { key: pxKey(t.slug), kind: "val", kick: "House valuation", btns: [["/instant-valuation", "Get an instant estimate"], ["/sell#form", "Book a written valuation"]] },
     lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. There are three free ways to find out.`,
     meta: metaLine(t.built, t.latest),
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
@@ -871,6 +930,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const main = frame({
     crumbs,
     h1,
+    px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
     lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within one working day, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
@@ -1039,7 +1099,8 @@ function merge(shell2, page, base = "https://assuredestates.co.uk") {
   head2 = head2.replace("</head>", () => add + "</head>");
   const card = formCard(shell2.slice(a, z));
   const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
-  return head2 + `<main>${main}</main>` + tail;
+  tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
+  return head2 + `<main>${pxFill(main, pxFeedOf(shell2))}</main>` + tail;
 }
 function formCard(mainHtml) {
   const s = mainHtml.indexOf('<div class="box gf-card"');
