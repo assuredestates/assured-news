@@ -30,6 +30,7 @@ const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " a
 const townUrl = (slug) => "/house-prices/" + slug;
 const distUrl = (d) => "/house-prices/" + d.toLowerCase();
 const valUrl = (slug) => "/house-valuation-" + slug;
+const fastUrl = (slug) => "/sell-my-house-fast-" + slug;
 const placeUrl = (slug) => "/estate-agents-" + slug;
 const streetUrl = (u) => "/house-prices/" + u;                  // u = "<postcode>/<street>", as reports.py writes it
 // "estate agents in Burslem and estate agents in Tunstall", as links
@@ -790,7 +791,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 <p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const selling = `<h2 id="selling">If you decide to sell</h2>
-<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027.</p>` +
+<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027. In a hurry? See the ways to <a href="${fastUrl(t.slug)}">sell your house fast ${esc(inName)}</a>.</p>` +
     (t.places && t.places.length ? `<p>Area by area: our ${placeLinks(t.places)}.</p>` : "");
 
   const faq = [[`How much is my house worth ${inName}?`,
@@ -818,6 +819,80 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
     body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
     toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and an honest recommendation."],
+  });
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+}
+
+// ---------- sell my house fast in <town>: /sell-my-house-fast-<town> ----------
+// The honest version of a "sell fast" page: the three real routes, how quickly homes are going under offer in each
+// postcode today (opt.live, when we hold it), and what speeds a sale up. No fee figures and no promise of a time.
+export function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
+  const month = monthOf(t.latest), name = t.name, path = fastUrl(t.slug);
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const core = t.dists.filter((d) => d.core && hasReport.has(d.d)).sort(dSort);
+  const inName = t.county ? `across ${name}` : `in ${name}`;
+  const types = t.types.filter((x) => x.n > 0);
+  const live = opt.live || {}, rows = core.filter((d) => live[d.d] && live[d.d].dom != null);
+  const doms = rows.map((d) => live[d.d].dom).sort((a, b) => a - b), midDom = doms.length ? doms[Math.floor((doms.length - 1) / 2)] : null;
+  const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), so = rows.reduce((a, d) => a + (live[d.d].so || 0), 0);
+  const latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
+
+  const ways = `<div class="rp-ways">
+<div><em>Fastest certain date</em><b>Auction</b><span>The sale is binding when the hammer falls and usually completes 28 days later. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is in late June 2027.</span><a href="/property-auction-${t.slug}">Auctions ${esc(inName)}</a></div>
+<div><em>Best price, sensible pace</em><b>Estate agency, priced right</b><span>Most buyers are found in the first few weeks. A price drawn from what has sold near you, with good photos, gets offers sooner than a hopeful one.</span><a href="/estate-agents-${t.slug}">Estate agents ${esc(inName)}</a></div>
+<div><em>Quick, at a cost</em><b>A cash buyer</b><span>Companies that buy homes for cash can move in weeks, but they usually pay well below market value. We do not buy homes ourselves. We put yours in front of cash buyers and investors as well as buyers with a mortgage.</span><a href="/sell#form">Ask us what yours would fetch</a></div>
+</div>`;
+
+  let speed = "";
+  if (rows.length) {
+    const fastest = rows.slice().sort((a, b) => live[a.d].dom - live[b.d].dom)[0];
+    speed = `<h2 id="speed">How quickly homes are selling ${esc(inName)}</h2>
+<p><span class="rp-asof">As at ${asAt(latest)}</span></p>
+<p>${rows.length > 1 ? `Across ${rows.length} postcodes there are ${plural(fs, "home", "homes")} for sale${so ? ` and ${num(so)} under offer` : ""}. ` : ""}The homes still for sale have been on the market for a middle time of ${plural(rows.length > 1 ? midDom : live[rows[0].d].dom, "day", "days")}${rows.length > 1 ? `, and the quickest postcode is ${fastest.d} at ${plural(live[fastest.d].dom, "day", "days")}` : ""}. Homes that sold quickly have already left this count, so a well-priced home can expect to do better.</p>` +
+      barChart(`Middle time on the market for homes still for sale, in days`, rows.slice(0, 14).map((d) => [d.d, live[d.d].dom, plural(live[d.d].dom, "day", "days"), d.name]), "#6a4ce2") +
+      table(`How quickly homes are selling in ${name} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Days on the market", "rp-n"),
+        rows.map((d) => { const x = live[d.d]; return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${x.fs != null ? num(x.fs) : "\u2013"}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${num(x.dom)}</td></tr>`; }).join("")) +
+      `<p class="rp-note">Gathered from the main property portals by PropertyData and refreshed about once a month. "Under offer" is the share of listed homes that are sold subject to contract.</p>`;
+  }
+
+  const worth = `<h2 id="worth">What homes ${esc(inName)} sell for</h2>
+<p>A fast sale starts with the right price. These are middle sold prices for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry.</p>` + typeChart(types, name) +
+    `<p>See the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> for every postcode and street, or get a <a href="${valUrl(t.slug)}">house valuation ${esc(inName)}</a>.</p>`;
+
+  const tips = `<h2 id="faster">What makes a sale faster</h2><ul class="rp-pts">
+<li><b>Price from sold prices, not asking prices.</b> A home priced at what its neighbours sold for gets viewings in the first fortnight, when interest is highest.</li>
+<li><b>Get the paperwork ready first.</b> Finding a buyer is usually the quick part. The legal work after an offer often takes three months or more, so instruct a solicitor and fill in the property forms before you accept one.</li>
+<li><b>Know your buyer.</b> A buyer with nothing to sell, or with cash, is worth more than a slightly higher offer at the end of a long chain.</li>
+<li><b>Fix what stops a mortgage.</b> A short lease, missing building sign-off or a structural worry slows or ends a sale. If it cannot be fixed, auction is often the quicker route.</li>
+<li><b>Pick one clear route.</b> <a href="/which-route">Answer five questions</a> to see whether estate agency or auction fits your home and your deadline, or start with an <a href="/instant-valuation">instant online estimate</a>.</li></ul>`;
+
+  const cash = `<h2 id="cash">Cash house buyers ${esc(inName)}: what to know</h2>
+<p>"We buy any house" companies offer speed and certainty, and that has a price: the offer is usually well below what the home would fetch on the open market or at auction, and some reduce it again after a survey. Ask for the offer in writing, ask who is paying the legal fees, and check the firm belongs to a redress scheme before you sign anything.</p>
+<p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures honestly, with <a href="/fees">every fee published</a>.</p>`;
+
+  const faq = [[`How quickly can I sell my house ${inName}?`,
+    (midDom != null ? `Homes for sale ${inName} today have been on the market for a middle time of ${plural(midDom, "day", "days")}. ` : "") + `On the open market, expect a few weeks to find a buyer and usually three months or more for the legal work. At auction the sale is binding on the day and usually completes 28 days later.`],
+  [`What is the fastest way to sell a house ${inName}?`, `A cash buyer or an auction. A cash buying company is quickest but usually pays well below market value. Auction gives a fixed date and competing bidders. Our first auction is in late June 2027.`],
+  [`Can you buy my house for cash?`, `No. We are estate agents and auctioneers, so we do not buy homes ourselves. We market your home to cash buyers and investors as well as to buyers with a mortgage, and tell you plainly which route we would choose.`],
+  [`Will I get less money if I sell fast?`, `Not always. A well-priced home often sells quickly for full value. The price falls when you need a fixed date within weeks, because fewer buyers can move that fast.`],
+  [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. Your own home depends on its type, size, street and condition. Our written valuation is free and arrives within one working day.`]];
+
+  const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
+
+  const h1 = `Sell your house fast in ${name}`;
+  const title = `Sell my house fast in ${name}: the honest options`;
+  const desc = clip(`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ` + (midDom != null ? `Homes here have been for sale a middle time of ${midDom} days.` : `Homes here sold for a middle price of ${gbp(t.med)}.`), 158);
+  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const toc = [];
+  if (speed) toc.push(["speed", "How quickly homes are selling"]);
+  toc.push(["worth", "What homes sell for"], ["faster", "What makes a sale faster"], ["cash", "Cash house buyers"], ["faq", "Questions people ask"]);
+  const main = frame({
+    crumbs, h1,
+    lede: `There are three real ways to sell a house fast ${esc(inName)}: auction, an estate agent who prices it right, or a cash buyer. Each trades speed against price differently, so here is what each one gives you, and how quickly homes are selling here now.`,
+    meta: metaLine(t.built, t.latest),
+    top: ways,
+    body: speed + worth + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
+    toc, cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and an honest recommendation on the fastest route."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
@@ -1055,7 +1130,7 @@ export function notFoundPage() {
 }
 
 export function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}) {
-  const urls = ["/market-reports", ...index.towns.map((t) => townUrl(t.slug)), ...index.districts.map((d) => distUrl(d.d)), ...index.towns.map((t) => valUrl(t.slug)),
+  const urls = ["/market-reports", ...index.towns.map((t) => townUrl(t.slug)), ...index.districts.map((d) => distUrl(d.d)), ...index.towns.map((t) => valUrl(t.slug)), ...index.towns.map((t) => fastUrl(t.slug)),
     ...(index.places || []).map((x) => placeUrl(x.slug)), "/probate-valuation",
     ...Object.keys(streets).flatMap((d) => streets[d].map((u) => streetUrl(d.toLowerCase() + "/" + u)))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

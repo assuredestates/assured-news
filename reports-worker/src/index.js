@@ -4,6 +4,7 @@
 //   /house-prices/<district>     postcode reports
 //   /house-prices/<district>/<street>  street pages (streets with eight or more sales in two years)
 //   /house-valuation-<town>      how to find out what a home there is worth (20 towns and counties)
+//   /sell-my-house-fast-<town>   the real ways to sell quickly there, with how fast homes are selling now
 //   /estate-agents-<place>       neighbourhood pages (the places in site-data/reports/index.json; the town pages
 //                                with the same kind of address belong to the main site and are passed straight on)
 //   /probate-valuation           probate valuations for executors
@@ -22,7 +23,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 
@@ -119,7 +120,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
-    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) ||
+    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) ||
       agents || /^\/probate-valuation\/?$/i.test(raw);
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
@@ -155,6 +156,15 @@ export default {
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
       if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      const sf = /^\/sell-my-house-fast-([a-z0-9-]+)$/.exec(p);
+      if (sf) {
+        const town = index.towns.find((t) => t.slug === sf[1]);
+        if (!town) return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());   // not one of ours: the main site answers
+        const t = await data(env, `town/${town.slug}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
+        return respond(env, req, sellFastPage(t, index, base, { live }));
+      }
       const v = /^\/house-valuation-([a-z0-9-]+)$/.exec(p);
       if (v) {
         const town = index.towns.find((t) => t.slug === v[1]);
