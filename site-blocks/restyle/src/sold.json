@@ -596,5 +596,41 @@
   "where": "Basford, Stoke-on-Trent",
   "zoom": 14,
   "nomap": true
+ },
+ {
+  "slug": "commercial-building-cradley-heath",
+  "street": "Cradley Heath",
+  "town": "West Midlands",
+  "price": 350000,
+  "kind": "Commercial building &middot; two floors",
+  "noun": "property",
+  "ours": true,
+  "note": "Commercial sale",
+  "lede": "A two-storey commercial building in Cradley Heath, sold by Assured Estates for &pound;350,000.",
+  "facts": [
+   [
+    "Type",
+    "Commercial building"
+   ],
+   [
+    "Plans",
+    "Restaurant, caf&eacute; and 12-bedroom hotel"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A detached two-storey commercial building in Cradley Heath with a wide glazed frontage, a covered entrance and parking alongside.",
+   "It was sold as a commercial property and is now being split: a restaurant and caf&eacute; on the ground floor, with a 12-bedroom hotel on the floor above.",
+   "A building with trading space below and rooms above gives a buyer more than one source of income from a single purchase."
+  ],
+  "alt": [
+   "The front of the building, with the signs covered"
+  ],
+  "where": "Cradley Heath, West Midlands",
+  "zoom": 14,
+  "nomap": true
  }
 ]
