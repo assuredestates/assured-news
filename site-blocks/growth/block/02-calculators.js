@@ -31,7 +31,7 @@ ul.gc-rows li:before{content:none!important}
 ul.gc-rows li.t{font-weight:700}ul.gc-rows li b{font-weight:600;white-space:nowrap}
 .gc-next{display:grid;gap:8px;margin-top:16px}
 .gc-go{font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;background:var(--coral,#C9A66B);color:#12213F;border-radius:10px;padding:13px;text-align:center;display:block;text-decoration:none;box-sizing:border-box}
-.gc-go:hover{filter:brightness(.97);text-decoration:none}
+.gc-go:hover{filter:brightness(.97)}.gc a.gc-go,.gc a.gc-go:hover{text-decoration:none!important}
 .gc-more{font-size:14px;color:#5B5E66;margin:0}.gc-more a{font-weight:600}
 .gc-small{font-size:12.5px;line-height:1.45;color:#5B5E66;margin:14px 0 0}
 @media (max-width:760px){.gc{padding:20px 16px;border-radius:18px}.gc-body{grid-template-columns:minmax(0,1fr);gap:18px}.gc h2.gc-h{font-size:22px}.gc-big b{font-size:30px}}
@@ -155,7 +155,7 @@ function GC_SCRIPT(C) {
     var a = e.target && e.target.closest ? e.target.closest("#gc-go") : null; if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     try { if (W.umami) W.umami.track("Calculator next step", { page: location.pathname }); } catch (x) {}
     var f = D.getElementById("gf-form"), v = f ? f.getAttribute("data-v") : "", h = a.getAttribute("href");
-    var fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (h === "/buy" && v === "buyer") || (h === "/auctions" && v === "auction");
+    var hp = String(h).split("#")[0], fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (hp === "/buy" && v === "buyer") || (hp === "/auctions" && v === "auction");
     if (fits && W.__aeGfGo) { e.preventDefault(); e.stopPropagation(); calc(); W.__aeGfGo(note); }
   }, true);
   calc(); setTimeout(calc, 1500);

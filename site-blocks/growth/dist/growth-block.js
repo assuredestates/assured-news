@@ -305,7 +305,7 @@ ul.gc-rows li:before{content:none!important}
 ul.gc-rows li.t{font-weight:700}ul.gc-rows li b{font-weight:600;white-space:nowrap}
 .gc-next{display:grid;gap:8px;margin-top:16px}
 .gc-go{font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;background:var(--coral,#C9A66B);color:#12213F;border-radius:10px;padding:13px;text-align:center;display:block;text-decoration:none;box-sizing:border-box}
-.gc-go:hover{filter:brightness(.97);text-decoration:none}
+.gc-go:hover{filter:brightness(.97)}.gc a.gc-go,.gc a.gc-go:hover{text-decoration:none!important}
 .gc-more{font-size:14px;color:#5B5E66;margin:0}.gc-more a{font-weight:600}
 .gc-small{font-size:12.5px;line-height:1.45;color:#5B5E66;margin:14px 0 0}
 @media (max-width:760px){.gc{padding:20px 16px;border-radius:18px}.gc-body{grid-template-columns:minmax(0,1fr);gap:18px}.gc h2.gc-h{font-size:22px}.gc-big b{font-size:30px}}
@@ -429,7 +429,7 @@ function GC_SCRIPT(C) {
     var a = e.target && e.target.closest ? e.target.closest("#gc-go") : null; if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     try { if (W.umami) W.umami.track("Calculator next step", { page: location.pathname }); } catch (x) {}
     var f = D.getElementById("gf-form"), v = f ? f.getAttribute("data-v") : "", h = a.getAttribute("href");
-    var fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (h === "/buy" && v === "buyer") || (h === "/auctions" && v === "auction");
+    var hp = String(h).split("#")[0], fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (hp === "/buy" && v === "buyer") || (hp === "/auctions" && v === "auction");
     if (fits && W.__aeGfGo) { e.preventDefault(); e.stopPropagation(); calc(); W.__aeGfGo(note); }
   }, true);
   calc(); setTimeout(calc, 1500);
@@ -484,14 +484,14 @@ function gcPick(path, idx) {
   if (path === "/estate-agency") return { k: "sell", pos: "top", h: "What could you walk away with?", p: "Put in the price you hope for and the costs of selling.", more: more("sell") };
   if (path === "/auctions") return { k: "route", pos: "top", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
   if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
-  if (path === "/buy") return { k: "sdlt", pos: "top", h: "How much stamp duty will you pay?", p: "Stamp Duty Land Tax on a home in England.", href: "/buy", more: more("sdlt") };
+  if (path === "/buy") return { k: "sdlt", pos: "top", h: "How much stamp duty will you pay?", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf", more: more("sdlt") };
   if ((m = /^\/guides\/([a-z0-9-]+)$/.exec(path))) {
     for (const k of Object.keys(GC_GUIDES)) if (GC_GUIDES[k].includes(m[1])) {
       const o = { sell: { h: "Work out what you would walk away with", p: "Put in the price you hope for and the costs of selling." },
         route: { h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell." },
-        sdlt: { h: "Work out your stamp duty", p: "Stamp Duty Land Tax on a home in England.", href: "/buy" },
-        abuy: { h: "Work out the full cost of buying at auction", p: "What you pay on auction day and in total if you win a lot.", href: "/auctions" },
-        yield: { h: "Work out the rental yield", p: "The yield before mortgage costs and income tax.", href: "/buy" } }[k];
+        sdlt: { h: "Work out your stamp duty", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf" },
+        abuy: { h: "Work out the full cost of buying at auction", p: "What you pay on auction day and in total if you win a lot.", href: "/auctions#gf" },
+        yield: { h: "Work out the rental yield", p: "The yield before mortgage costs and income tax.", href: "/buy#gf" } }[k];
       return Object.assign({ k, pos: "end", more: more(k) }, o);
     }
   }
@@ -517,7 +517,7 @@ const GC_PAGES = {
     title: "Stamp duty calculator for England: 2026 rates | Assured Estates",
     desc: "Work out Stamp Duty Land Tax on a home in England at the current rates, for home movers, first-time buyers and second homes. Free, no sign-up.",
     lede: "Work out the Stamp Duty Land Tax on a home in England at the rates in force now, whether you are moving home, buying for the first time or buying an extra property.",
-    calc: { h: "How much stamp duty will you pay?", p: "Enter the price and who is buying. The answer updates as you type.", href: "/buy" },
+    calc: { h: "How much stamp duty will you pay?", p: "Enter the price and who is buying. The answer updates as you type.", href: "/buy#gf" },
     body: `<h2 id="c2">Stamp duty rates in England</h2><p>These are the residential rates in force since 1 April 2025. You pay each rate only on the part of the price inside that band.</p>
 <table><thead><tr><th>Part of the price</th><th>Moving home</th><th>Extra property</th></tr></thead><tbody><tr><td>Up to &pound;125,000</td><td>0%</td><td>5%</td></tr><tr><td>&pound;125,001 to &pound;250,000</td><td>2%</td><td>7%</td></tr><tr><td>&pound;250,001 to &pound;925,000</td><td>5%</td><td>10%</td></tr><tr><td>&pound;925,001 to &pound;1.5 million</td><td>10%</td><td>15%</td></tr><tr><td>Above &pound;1.5 million</td><td>12%</td><td>17%</td></tr></tbody></table>
 <p>First-time buyers pay nothing on the first &pound;300,000 and 5% from &pound;300,001 to &pound;500,000. Above &pound;500,000 there is no first-time buyer relief and the standard rates apply. Buyers who are not UK residents pay 2% more on every band.</p>
@@ -553,7 +553,7 @@ const GC_PAGES = {
     title: "Auction buying costs calculator: fees, deposit and stamp duty",
     desc: "Work out what you pay on auction day and the full cost of buying a property at auction: deposit, buyer's fee, stamp duty and solicitor.",
     lede: "See what you would pay on auction day and in total if your bid wins: the deposit, the buyer's fee, stamp duty and your solicitor.",
-    calc: { h: "What does it cost to buy at auction?", p: "Enter your winning bid. Change any figure and the answer updates as you type.", href: "/auctions" },
+    calc: { h: "What does it cost to buy at auction?", p: "Enter your winning bid. Change any figure and the answer updates as you type.", href: "/auctions#gf" },
     body: `<h2 id="c2">What you pay, and when</h2><ul><li><b>On auction day:</b> the deposit, usually 10% of your bid, and the auction house's buyer's fee.</li><li><b>Within about 28 days:</b> the rest of the price, on completion.</li><li><b>Within 14 days of completion:</b> stamp duty, usually paid by your solicitor.</li><li><b>Along the way:</b> your solicitor, a survey if you want one, and anything the seller has added in the special conditions, such as their search fees.</li></ul>
 <h2 id="c3">Worked example</h2><p>A winning bid of &pound;150,000 with a 10% deposit and a buyer's fee of 1.5% + VAT. On the day you pay &pound;15,000 deposit and &pound;2,700 in fees. With &pound;500 stamp duty for a home mover and &pound;1,500 for a solicitor, the total cost of buying is about &pound;154,700.</p>`,
     faq: [["What fees do buyers pay at auction?", "A buyer's fee to the auction house, sometimes called a buyer's premium or administration fee, on top of the winning bid. It varies a lot between auction houses, so check before you bid."],
@@ -564,7 +564,7 @@ const GC_PAGES = {
     title: "Rental yield calculator: gross and net yield on a buy-to-let",
     desc: "Work out the gross and net rental yield on a buy-to-let, including empty weeks, running costs and stamp duty. Free, no sign-up.",
     lede: "Work out the gross and net yield on a rental property, with empty weeks, running costs and stamp duty taken into account.",
-    calc: { h: "What yield would it give you?", p: "Enter the price and the rent. Change any figure and the answer updates as you type.", href: "/buy" },
+    calc: { h: "What yield would it give you?", p: "Enter the price and the rent. Change any figure and the answer updates as you type.", href: "/buy#gf" },
     body: `<h2 id="c2">Gross and net yield</h2><p><b>Gross yield</b> is a full year's rent divided by the purchase price. It is the quick figure used to compare properties.</p><p><b>Net yield</b> takes off the weeks the property is empty and the yearly running costs, and divides by everything it cost you to buy: the price, stamp duty, and your solicitor and survey. It is the more honest figure.</p>
 <h2 id="c3">Worked example</h2><p>A &pound;150,000 property let at &pound;850 a month brings in &pound;10,200 a year, a gross yield of 6.8%. Allow two empty weeks and &pound;1,000 of running costs, and add &pound;8,000 stamp duty and &pound;2,000 of buying costs, and the net yield is about 5.5%.</p>`,
     faq: [["What is a good rental yield?", "It depends on the area and the type of property. Yields are usually higher where prices are lower, and a higher yield often comes with more management and more risk. Compare like with like, and look at the net figure."],

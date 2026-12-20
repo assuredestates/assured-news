@@ -56,5 +56,5 @@ The tests load real pages from the live site and pass them through the block loc
 never sent. PropertyData is replaced by made-up replies (set `PD_LIVE=1` to use the real service, which spends
 credits). Behind a proxy, run with `NODE_USE_ENV_PROXY=1`.
 
-Last full run, 20 December 2026: 117 behaviour checks pass; 152 pages x 2 widths load with one h1, no sideways
+Last full run, 20 December 2026: 118 behaviour checks pass; 152 pages x 2 widths load with one h1, no sideways
 scroll, no page errors and no duplicate ids; axe clean on the added parts.
