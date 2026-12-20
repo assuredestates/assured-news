@@ -7,6 +7,7 @@ const RS_ON = true;
 let RS_ENV = {};
 const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/__MEDIA_SHA__/site-media/sold/";
 const RS_SOLD_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/sold/";
+const RS_SV = false;
 const RS_CSS = __CSS__;
 const RS_HDR = __HDR__;
 const RS_HOME = __HOME__;
@@ -122,7 +123,8 @@ function rsMapBox(h) {
   if (h.nomap || !RS_ENV || !RS_ENV.GOOGLE_MAPS_KEY) return "";
   const k = encodeURIComponent(RS_ENV.GOOGLE_MAPS_KEY), q = encodeURIComponent(h.where);
   const map = "https://www.google.com/maps/embed/v1/place?key=" + k + "&q=" + q + "&zoom=" + (h.zoom || 15);
-  const sv = h.ll ? "https://www.google.com/maps/embed/v1/streetview?key=" + k + "&location=" + h.ll + (h.heading != null ? "&heading=" + h.heading : "") + "&fov=80" : "";
+  // Street View switched off on sold pages (thanby 20 Dec 2026: "show the map only"; its caption can show a house number). Set RS_SV true to bring it back.
+  const sv = RS_SV && h.ll ? "https://www.google.com/maps/embed/v1/streetview?key=" + k + "&location=" + h.ll + (h.heading != null ? "&heading=" + h.heading : "") + "&fov=80" : "";
   return '<section class="cs-map" aria-label="Map"><h2>Where it is</h2><p class="cs-map-note">' + rsEsc(h.street + ", " + h.town) + ". The map shows the street, not the exact " + (h.noun === "hotel" ? "building" : "house") + ".</p>" +
     '<div class="rs-map" data-map="' + rsEsc(map) + '"' + (sv ? ' data-sv="' + rsEsc(sv) + '"' : "") + '><div class="rs-map-btns"><button type="button" class="hx-btn" data-rs-map="map"><span>Show map</span>' + RS_ARROW + "</button>" + (sv ? '<button type="button" class="hx-btn" data-rs-map="sv"><span>Show Street View</span>' + RS_ARROW + "</button>" : "") + '</div><p class="rs-map-small">The map comes from Google and loads only when you ask for it.</p></div></section>';
 }
