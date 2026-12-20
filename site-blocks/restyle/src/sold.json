@@ -295,6 +295,56 @@
   "zoom": 16
  },
  {
+  "slug": "downing-street-halesowen",
+  "street": "Downing Street",
+  "town": "Halesowen",
+  "price": 285000,
+  "kind": "3 bed house",
+  "noun": "home",
+  "ours": true,
+  "note": "Sun room, kitchen with island and garden",
+  "plan": true,
+  "lede": "A three-bedroom house in Halesowen, sold by Assured Estates for &pound;285,000.",
+  "facts": [
+   [
+    "Bedrooms",
+    "3"
+   ],
+   [
+    "Bathrooms",
+    "1"
+   ],
+   [
+    "Reception rooms",
+    "2"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A three-bedroom house with a bay-fronted living room, a separate dining room and a sun room at the back.",
+   "The kitchen has a central island and leads to a ground floor WC. Upstairs there are three bedrooms and the family bathroom.",
+   "Outside there is a garden at the front and an enclosed garden at the back."
+  ],
+  "alt": [
+   "The front of the house",
+   "The front garden",
+   "The kitchen",
+   "The kitchen",
+   "The kitchen",
+   "The kitchen",
+   "The kitchen",
+   "The ground floor WC",
+   "The bathroom",
+   "The rear garden",
+   "The back of the house"
+  ],
+  "where": "Downing Street, Halesowen B63 3TA",
+  "zoom": 16
+ },
+ {
   "slug": "mount-pleasant-redditch-hotel",
   "street": "Mount Pleasant",
   "town": "Redditch",
