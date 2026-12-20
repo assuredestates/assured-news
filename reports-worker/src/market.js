@@ -93,7 +93,7 @@ async function head(res, max = 6000) {
 }
 
 async function call(env, endpoint, D, signal) {
-  const u = new URL(API + endpoint); u.searchParams.set("postcode", D);
+  const u = new URL((env.PD_API || API) + endpoint); u.searchParams.set("postcode", D);      // PD_API is only for local test runs
   return fetch(u, { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" }, signal });
 }
 
