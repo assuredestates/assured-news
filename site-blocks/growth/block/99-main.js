@@ -12,6 +12,7 @@ function grReply(res, body, type) {
 }
 async function grRoute(request) {
   const url = new URL(request.url), p = grPath(url.pathname);
+  if (request.method === "POST" && p === "/instant-valuation/email") return geRoute(request);
   if (request.method !== "GET") return null;
   let m;
   if (p === "/instant-valuation/estimate") return gvRoute(request, url);
@@ -59,6 +60,8 @@ async function grAfter(html, path) {
     try { h = gqAfter(h, p); } catch (e) {}
     try { h = await gcAfter(h, p, idx); } catch (e) {}
     try { h = gfAfter(h, p); } catch (e) {}
+    try { h = gxAfter(h, p); } catch (e) {}
+    try { h = await giAfter(h, p); } catch (e) {}
     try { h = glAfter(h, p, idx); } catch (e) {}
     return h;
   } catch (e) { return html; }

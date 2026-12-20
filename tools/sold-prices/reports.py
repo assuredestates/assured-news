@@ -2,7 +2,8 @@
 """Build the figures behind the market report pages (/market-reports and /house-prices/...).
 
 Reads the sold-price files that build.py writes (site-data/sold/<district>.json) and writes small, ready-to-show
-files to site-data/reports/: index.json (the hub), town/<slug>.json and district/<district>.json.
+files to site-data/reports/: index.json (the hub), town/<slug>.json, district/<district>.json and
+place/<slug>.json (the neighbourhood pages, /estate-agents-<place>; places.json says which postcodes each one is).
 Run after build.py: python3 tools/sold-prices/reports.py
 
 Source: HM Land Registry Price Paid Data, Open Government Licence v3.0. Only standard sales (category A) of
@@ -17,6 +18,9 @@ sys.path.insert(0, HERE)
 from build import CORE, LISTED  # the districts behind each town page  # noqa: E402
 
 NAMES = json.load(open(os.path.join(HERE, "names.json"), encoding="utf-8"))
+# Neighbourhood pages. Each place is one postcode district, or the postcode sectors of a district that make up the
+# place ("sectors": {"ST6": "56"} = ST6 5 and ST6 6). The wording in places.json says exactly what is counted.
+PLACES = json.load(open(os.path.join(HERE, "places.json"), encoding="utf-8"))
 TOWN_NAMES = {"birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry",
               "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield",
               "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull",
@@ -46,6 +50,7 @@ NEARBY = {"stoke-on-trent": ["newcastle-under-lyme", "stafford", "staffordshire"
 MIN_DISTRICT_SALES = 20   # a postcode needs this many sales in 12 months to get its own report
 TOWN_STREET_MIN = 5       # sales in 24 months for a street to enter a town's ranking
 DISTRICT_STREET_MIN = 3   # sales in 24 months for a street to be listed on a postcode report
+STREET_PAGE_MIN = 8       # sales in 24 months for a street to get a page of its own (/house-prices/<postcode>/<street>)
 
 med = lambda v: int(statistics.median(v)) if v else 0
 
@@ -82,6 +87,10 @@ def title(s):
     return " ".join(w if re.search(r"\d", w) else w.capitalize() for w in s.split())
 
 
+def slug_of(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
 def main():
     data = {}
     for f in sorted(os.listdir(SOLD)):
@@ -97,8 +106,22 @@ def main():
         return (y * 100 + mm) * 100 + 99
     c12, c24 = back(12), back(24)
 
-    def block(ds):
-        rows = [(d, r) for d in ds for r in data.get(d, [])]
+    # Streets that get a page of their own: enough sales in two years, in a postcode that has a report.
+    ok_d = {d for d in data if d in NAMES and parent(d)[0] and sum(1 for r in data[d] if r[0] > c12) >= MIN_DISTRICT_SALES}
+    by_street = {}
+    for d in ok_d:
+        g = collections.defaultdict(list)
+        for r in data[d]:
+            if r[8]: g[title(r[8])].append(r)
+        seen = {}
+        for name in sorted(g, key=lambda x: (-sum(1 for r in g[x] if r[0] > c24), x)):
+            sl = slug_of(name)
+            if sl and sl not in seen and sum(1 for r in g[name] if r[0] > c24) >= STREET_PAGE_MIN: seen[sl] = name
+        by_street[d] = {sl: (name, g[name]) for sl, name in seen.items()}
+    street_u = {(name, d): d.lower() + "/" + sl for d in by_street for sl, (name, _) in by_street[d].items()}
+
+    def block(ds, keep=None):
+        rows = [(d, r) for d in ds for r in data.get(d, []) if keep is None or keep(d, r)]
         cur = [r for _, r in rows if r[0] > c12]
         prev = [r for _, r in rows if c24 < r[0] <= c12]
         o = {"med": med([r[1] for r in cur]), "prev": med([r[1] for r in prev]), "n": len(cur)}
@@ -124,7 +147,11 @@ def main():
         prices = [r[1] for r in rows]
         o = {"s": k[0], "med": med(prices), "n": len(rows), "lo": min(prices), "hi": max(prices)}
         if with_d: o["d"] = k[1]
+        # the postcode with the most of these sales: where the street's map, Street View and flood check point
+        pcs = collections.Counter(r[2] for r in rows if r[2])
+        if pcs: o["pc"] = k[1] + " " + sorted(pcs, key=lambda x: (-pcs[x], x))[0]
         if sum(r[5] for r in rows) * 10 >= len(rows) * 6: o["new"] = 1   # mostly brand-new homes
+        if k in street_u: o["u"] = street_u[k]                           # the street's own page
         return o
 
     os.makedirs(os.path.join(OUT, "town"), exist_ok=True)
@@ -149,15 +176,67 @@ def main():
         o["streets"] = sorted((street_row(k, v, False) for k, v in st.items() if len(v) >= DISTRICT_STREET_MIN), key=lambda x: x["s"])
         o.update({"d": d, "name": NAMES[d], "town": slug, "town_name": TOWN_NAMES[slug], "core": is_core, "latest": latest, "built": built})
         kept[d] = o
+    # neighbourhood pages: figures first, so the postcode and town reports can link to them
+    places = []
+    for p in PLACES:
+        sec = p.get("sectors") or {}
+        keep = (lambda d, r, sec=sec: d not in sec or r[2][:1] in sec[d]) if sec else None
+        o = block(p["districts"], keep)
+        if o["n"] < MIN_DISTRICT_SALES or p["parent"] not in TOWN_NAMES: continue
+        st = o.pop("_streets")
+        rows = [street_row(k, v, False) for k, v in st.items() if len(v) >= DISTRICT_STREET_MIN]
+        o["streets"] = sorted(rows, key=lambda x: (-x["n"], x["s"]))[:12]          # where most homes sold
+        ranked = sorted(rows, key=lambda x: (-x["med"], x["s"]))
+        o["top"] = ranked[:5] if len(ranked) >= 12 else []
+        o["low"] = ranked[-5:][::-1] if len(ranked) >= 12 else []
+        o["streets_n"] = len(rows)
+        o["recent"] = o["recent"][:6]
+        o.update({k: p[k] for k in ("slug", "name", "full", "inside", "agents", "auction", "districts", "area", "covers", "about")})
+        o.update({"whole": not sec, "parent": p["parent"], "latest": latest, "built": built})
+        if sec: o["sectors"] = sec                                                 # the page filters schools by these
+        places.append(o)
+    place_links = lambda keep: [{"slug": x["slug"], "name": x["name"]} for x in places if keep(x)]
+
     for d, o in kept.items():
         sib = [x for x in kept if x != d and kept[x]["town"] == o["town"]]
         num = lambda x: int(re.search(r"\d+", x).group(0))
         sib.sort(key=lambda x: (abs(num(x) - num(d)), x))
         o["near"] = [{"d": x, "name": kept[x]["name"], "med": kept[x]["med"]} for x in sib[:8]]
+        pl = place_links(lambda x: d in x["districts"])
+        if pl: o["places"] = pl
         json.dump(o, open(os.path.join(OUT, "district", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["districts"].append({"d": d, "name": o["name"], "town": o["town"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
+    # street pages: one file per postcode. Month, price, type and tenure of each sale; never a house number.
+    assert set(kept) == ok_d, sorted(set(kept) ^ ok_d)
+    os.makedirs(os.path.join(OUT, "street"), exist_ok=True)
+    for f in os.listdir(os.path.join(OUT, "street")): os.remove(os.path.join(OUT, "street", f))
+    street_index = {}
+    for d in kept:
+        k, out = kept[d], {}
+        for sl, (name, rows) in sorted(by_street[d].items()):
+            two = [r for r in rows if r[0] > c24]
+            o = street_row((name, d), two, False)
+            o.pop("u", None)
+            o["types"] = [{"t": t, "med": med([r[1] for r in two if r[3] == t]), "n": sum(1 for r in two if r[3] == t)} for t in "DSTF" if any(r[3] == t for r in two)]
+            yrs = collections.defaultdict(list)
+            for r in rows: yrs[r[0] // 10000].append(r[1])
+            o["years"] = [{"y": y, "med": med(v), "n": len(v)} for y, v in sorted(yrs.items())]
+            o["sales"] = [[r[0] // 100, r[1], r[3], r[4], 1 if r[5] else 0] for r in sorted(rows, key=lambda r: (-r[0], -r[1]))]
+            out[sl] = o
+        if not out: continue
+        sec = lambda x: (x.get("pc") or " ").split(" ")[-1][:1]
+        for sl, o in out.items():
+            others = sorted((x for x in out if x != sl), key=lambda x: (sec(out[x]) != sec(o), -out[x]["n"], x))
+            o["near"] = [{"u": x, "s": out[x]["s"], "med": out[x]["med"]} for x in others[:8]]
+        json.dump({"d": d, "name": k["name"], "town": k["town"], "town_name": k["town_name"], "core": k["core"], "med": k["med"], "n": k["n"],
+                   "latest": latest, "built": built, "streets": out}, open(os.path.join(OUT, "street", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        street_index[d] = sorted(out)
+    json.dump(street_index, open(os.path.join(OUT, "street", "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    index["street_pages"] = sum(len(v) for v in street_index.values())
+
     # town and county reports
+    town_med = {}
     for slug in sorted(TOWN_NAMES):
         county = slug in COUNTIES
         mine = [d for d in kept if kept[d]["town"] == slug]          # postcode reports that sit under this one
@@ -177,11 +256,26 @@ def main():
                 o["dists"].append({"d": d, "name": k["name"], "med": k["med"], "chg": k["chg"], "n": k["n"], "core": d in core})
         o.update({"slug": slug, "name": TOWN_NAMES[slug], "county": county, "core": core, "latest": latest, "built": built,
                   "near": [{"slug": s, "name": TOWN_NAMES[s]} for s in NEARBY[slug]]})
+        pl = place_links(lambda x: x["parent"] == slug)
+        if pl: o["places"] = pl
+        town_med[slug] = o["med"]
         json.dump(o, open(os.path.join(OUT, "town", slug + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["towns"].append({"slug": slug, "name": o["name"], "county": o["county"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
+    # neighbourhood pages: add the place they sit in, and each other
+    os.makedirs(os.path.join(OUT, "place"), exist_ok=True)
+    index["places"] = []
+    par_of = {o["slug"]: o["parent"] for o in places}
+    for o in places:
+        par = par_of[o["slug"]]
+        o["parent"] = {"slug": par, "name": TOWN_NAMES[par], "med": town_med[par], "county": par in COUNTIES}
+        o["near"] = [{"slug": x["slug"], "name": x["name"], "med": x["med"]} for x in places if x is not o and par_of[x["slug"]] == par]
+        o["reports"] = [d for d in o["districts"] if d in kept]
+        json.dump(o, open(os.path.join(OUT, "place", o["slug"] + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        index["places"].append({"slug": o["slug"], "name": o["name"], "full": o["full"], "parent": par, "districts": o["districts"], "med": o["med"], "n": o["n"]})
+
     json.dump(index, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-    print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "latest", latest)
+    print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "places", len(index["places"]), "street pages", index["street_pages"], "latest", latest)
 
 
 if __name__ == "__main__":

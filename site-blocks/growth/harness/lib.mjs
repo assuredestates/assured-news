@@ -13,6 +13,11 @@ export async function open({ width = 1440, height = 900, phone = false, env = {}
   await context.route("https://challenges.cloudflare.com/**", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: TS_STUB }));
   await context.route(ORIGIN + "/**", async (route) => {
     const req = route.request(), u = new URL(req.url());
+    if (req.method() === "POST" && u.pathname === "/instant-valuation/email") {
+      // the emailed copy of the estimate goes through the block itself (its email service is a stand-in in tests)
+      const res = await worker.fetch(new Request(req.url(), { method: "POST", headers: { "content-type": "application/json" }, body: req.postData() || "" }), env);
+      return route.fulfill({ status: res.status, contentType: "application/json", body: await res.text() });
+    }
     if (req.method() === "POST") {
       posts.push({ path: u.pathname, body: req.postData() || "" });
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
