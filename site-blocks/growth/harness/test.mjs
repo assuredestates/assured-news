@@ -158,6 +158,7 @@ await run("instant valuation", { phone: true, env: { PROPERTYDATA_KEY: "test-key
   const b = s.posts[0] ? s.posts[0].body : "";
   ok("enquiry posted with the estimate in the notes", s.posts.length === 1 && field(b, "form") === "seller" && /Instant online valuation: estimate £[\d,]+ to £[\d,]+, typical about £[\d,]+ \(6 semi-detached sales within a quarter of a mile in the last 12 months\)/.test(field(b, "notes") || ""), field(b, "notes"));
   ok("with postcode, type and bedrooms", field(b, "postcode") === "ST4 5EY" && field(b, "type") === "Semi-detached" && field(b, "beds") === "3", [field(b, "postcode"), field(b, "type"), field(b, "beds")]);
+  ok("the follow-up tick box is there and not ticked", (await page.locator("#iv-follow").count()) === 1 && !(await page.locator("#iv-follow").isChecked()) && /Email me once more in about a week/.test((await text(page, ".iv-follow")) || ""));
   await page.waitForSelector("#iv-mailed", { timeout: 8000 }).catch(() => {});
   const mail = globalThis.__MAIL[globalThis.__MAIL.length - 1] || {};
   ok("a copy is emailed once to the address given, and the page says so", globalThis.__MAIL.length === 1 && mail.action === "mail" && mail.to === (await page.inputValue("#iv-email")) && /We have emailed a copy of this estimate to /.test((await text(page, "#iv-mailed")) || ""), [globalThis.__MAIL.length, mail.to]);
@@ -174,6 +175,34 @@ await run("instant valuation", { phone: true, env: { PROPERTYDATA_KEY: "test-key
     codes.push((await post({ tk: "1." + tk.split(".")[1], postcode: "ST4 5EY", type: "S", beds: "3", email: "a@example.com" })).status); // out of date
     ok("no email without a valid ticket for that exact property and one plain address", codes.join() === "403,403,403,400,403" && globalThis.__MAIL.length === before, codes);
     ok("a valid ticket sends", (await post({ tk, postcode: "st45ey", type: "S", beds: "3", email: "a@example.com" })).status === 200 && globalThis.__MAIL.length === before + 1);
+    ok("with no tick, the email says no mailing list", /We have not added you to a mailing list/.test(globalThis.__MAIL[globalThis.__MAIL.length - 1].text));
+    // The one-week follow-up: the real list code from the report pages' Worker, with a stand-in for its storage.
+    const fu = await import("../../../reports-worker/src/followup.js");
+    const m = new Map(), PD = { m, async get(k, t) { const e = m.get(k); return e == null ? null : t === "json" ? JSON.parse(e) : e; }, async put(k, v) { m.set(k, String(v)); }, async delete(k) { m.delete(k); }, async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }; } };
+    const renv = { PD, PROPERTYDATA_KEY: "test-key" };
+    const env2 = { PROPERTYDATA_KEY: "test-key", REPORTS: { fetch: (u, init) => fu.add(renv, new Request(u, init)) } };
+    const post2 = (b, env) => W.fetch(new Request(ORIGIN + "/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }), env);
+    const tk2 = await (await import("../dist/test-worker.mjs")).geTicket("ST4 5EY", "S", "3", Date.now() + 5000);
+    const r2 = await post2({ tk: tk2, postcode: "ST4 5EY", type: "S", beds: "3", email: "tick@example.com", follow: true }, env2), j2 = await r2.json();
+    const m2 = globalThis.__MAIL[globalThis.__MAIL.length - 1];
+    const booked = [...m.keys()].filter((k) => k.startsWith("fu:"));
+    ok("ticking the box books exactly one follow-up and the first email says so", r2.status === 200 && j2.follow === true && booked.length === 1 && /You also ticked the box asking for one follow-up email in about a week/.test(m2.text) && !/not added you to a mailing list/.test(m2.text), [r2.status, j2, booked.length]);
+    const tk3 = await (await import("../dist/test-worker.mjs")).geTicket("ST4 5EY", "S", "3", Date.now() + 9000);
+    const j3 = await (await post2({ tk: tk3, postcode: "ST4 5EY", type: "S", beds: "3", email: "notick@example.com", follow: "yes" }, env2)).json();
+    ok("anything but a real tick books nothing", j3.follow === false && [...m.keys()].filter((k) => k.startsWith("fu:")).length === 1, j3);
+    const follow = (body) => W.fetch(new Request(ORIGIN + "/instant-valuation/follow-up", { method: "POST", headers: { "content-type": "application/json" }, body }), env2);
+    const nMail = globalThis.__MAIL.length, week = Date.now() + 7 * 86400000 + 60000;
+    const forged = await follow(JSON.stringify({ ts: Math.floor(Date.now() / 1000), item: JSON.stringify({ e: "x@example.com", pc: "ST4 5EY", t: "S", b: "3", lo: 1, hi: 2, n: 3, stop: "https://assuredestates.co.uk/house-prices/fu/stop?h=" + "a".repeat(40) + "&s=" + "b".repeat(43) }), sig: "c".repeat(43) }));
+    ok("nobody else can make the site send a follow-up", forged.status === 403 && globalThis.__MAIL.length === nMail, forged.status);
+    // a week later the list hands it over (the message is stamped with the real clock so it is fresh on arrival)
+    const realNow = Date.now; let out;
+    try { Date.now = () => week; out = await fu.run(renv, ORIGIN, async (body) => { const r = await follow(body); const j = await r.json(); return !!(j && j.ok); }, week); } finally { Date.now = realNow; }
+    const fm = globalThis.__MAIL[globalThis.__MAIL.length - 1] || {};
+    ok("a week later one follow-up email goes to that address", out.sent === 1 && globalThis.__MAIL.length === nMail + 1 && fm.to === "tick@example.com" && fm.subject === "Your ST4 valuation, one week on", [out, fm.to, fm.subject]);
+    ok("it restates the estimate, offers a visit and has a working unsubscribe link", /Our online estimate was £[\d,]+ to £[\d,]+\./.test(fm.text) && /sell#form/.test(fm.html) && /This is the only follow-up we will send/.test(fm.text) && /house-prices\/fu\/stop\?h=[0-9a-f]{40}&s=/.test(fm.text) && /house-prices\/fu\/stop\?h=[0-9a-f]{40}&amp;s=/.test(fm.html) && /company number 17612381/.test(fm.text) && !/undefined|NaN|% ?\+ ?VAT|guarantee/.test(fm.text + fm.html), fm.text && fm.text.slice(0, 200));
+    ok("the address is gone from the list once sent, and never sent twice", [...m.keys()].filter((k) => k.startsWith("fu:")).length === 0 && (await fu.run(renv, ORIGIN, async () => true, week + 3600000)).sent === 0);
+    const stopLink = new URL(/https:\/\/\S+fu\/stop\?\S+/.exec(fm.text)[0]);
+    ok("its unsubscribe link is accepted by the list", (await fu.stop(renv, stopLink)) === true && [...m.keys()].some((k) => k.startsWith("fx:")));
   }
   await page.locator("#iv-visit").click(); await page.waitForSelector("#iv-book .iv-ok", { timeout: 15000 });
   ok("booking a visit posts a second enquiry", s.posts.length === 2 && /Asked for a free valuation visit/.test(field(s.posts[1].body, "notes") || ""), s.posts.length);
@@ -183,11 +212,12 @@ await run("instant valuation", { phone: true, env: { PROPERTYDATA_KEY: "test-key
 // Made-up figures: the real block comes from the assured-reports Worker over the REPORTS binding.
 const GI_FRAG = '<section class="gi" id="invest" aria-labelledby="gi-t"><h2 id="gi-t">Buying to let in Stoke-on-Trent: rents and yields by postcode</h2><table><tbody><tr><td>ZZ1</td><td>9.9%</td></tr></tbody></table></section>';
 await run("auction page with the investor block", { env: { REPORTS: { fetch: async (u) => (String(u).endsWith("/house-prices/frag/invest/stoke-on-trent") ? new Response(GI_FRAG) : new Response(null, { status: 204 })) } } }, "/property-auction-stoke-on-trent", async (page) => {
-  ok("investor block shown once, inside the article", (await page.locator("article section.gi").count()) === 1 && (await page.locator("section.gi table td").first().textContent()) === "ZZ1");
+  // Since 20 Dec 2026 the live page that the harness builds on already carries the live block, and the block does not add a second one.
+  ok("investor block shown once, inside the article", (await page.locator("article section.gi").count()) === 1 && (await page.locator("section.gi").count()) === 1);
   ok("one h1 and no sideways scroll", (await page.locator("h1").count()) === 1 && (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));
 });
 await run("auction page with nothing to show", { env: { REPORTS: { fetch: async () => new Response(null, { status: 204 }) } } }, "/property-auction-coventry", async (page) => {
-  ok("no investor block, page intact", (await page.locator("section.gi").count()) === 0 && (await page.locator("h1").count()) === 1);
+  ok("no investor block added, page intact", (await page.locator("section.gi").count()) <= 1 && (await page.locator("section.gi", { hasText: "ZZ1" }).count()) === 0 && (await page.locator("h1").count()) === 1);
 });
 await run("auction page with no binding", {}, "/property-auction-walsall", async (page) => {
   ok("no investor block without the binding", (await page.locator("section.gi").count()) === 0 && (await page.locator("h1").count()) === 1);
@@ -215,6 +245,7 @@ await run("guide page with words linked", {}, "/property-auction-birmingham", as
   ok("first linked page exists (" + first + ")", r.status() === 200, r.status());
 });
 await run("legal page keeps plain text", {}, "/privacy", async (page) => {
+  ok("privacy notice gains one line about the follow-up email", (await page.locator("#gfu-p").count()) === 1 && /one follow-up email about a week after an instant online valuation, only if you tick the box/.test((await text(page, "#gfu-p")) || ""));
   ok("no words linked on a legal page", (await page.locator("a.gx").count()) === 0);
 });
 

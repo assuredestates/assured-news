@@ -247,3 +247,18 @@ test("a sell fast page is honest: no fee figure, no promise, and it says we do n
   assert.ok(!/\d(\.\d)?% \+ VAT|guarantee/i.test(p.main));
   assert.ok(!sellFastPage(t, index).main.includes('id="speed"'));
 });
+
+// ---------- photo top and sold homes (Pictures v1) ----------
+test("report, valuation and neighbourhood pages open with the photo top and take the site's sold homes", async () => {
+  const { merge, pxFill, pxFeedOf, pxKey } = await import("../src/render.js");
+  assert.equal(pxKey("stoke-on-trent"), "stoke"); assert.equal(pxKey(undefined, "B62"), "wm"); assert.equal(pxKey(undefined, "CV31"), "mix"); assert.equal(pxKey(undefined, "ST4"), "stoke");
+  const feed = { stoke: { sold: '<section class="px-sold">CARDS</section>', rep: '<img src="/sold-media/x/01.jpg" alt="A">', val: '<img src="/sold-media/y/01.jpg" alt="B">' } };
+  const shell = `<html><head><title>x</title></head><body><main>old</main><template id="px-feed">${JSON.stringify(feed).replace(/</g, "\\u003c")}</template></body></html>`;
+  assert.deepEqual(pxFeedOf(shell), feed); assert.equal(pxFeedOf("<main></main>"), null);
+  const main = '<section class="px-hero px-k-rep"><!--px-photo:stoke:rep--><div>t</div></section><div class="wrap rp"></div><!--px-sold:stoke-->';
+  const html = merge(shell, { path: "/house-prices/st4", title: "t", desc: "d", main });
+  assert.ok(html.includes('class="px-hero px-k-rep"><img src="/sold-media/x/01.jpg" alt="A">') && html.includes("CARDS") && !html.includes("px-feed") && !html.includes("<!--px-"));
+  const bare = pxFill(main, null);
+  assert.ok(bare.includes('class="px-hero px-k-rep px-nop"><div>') && !bare.includes("<!--px-"), "with no feed the top has no photo and there is no strip");
+  assert.ok(pxFill(main.replace(/stoke/g, "mix"), null).includes("images.unsplash.com"), "Warwickshire pages use the Leamington photo");
+});
