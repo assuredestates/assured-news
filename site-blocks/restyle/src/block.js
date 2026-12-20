@@ -8,6 +8,15 @@ let RS_ENV = {};
 const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/__MEDIA_SHA__/site-media/sold/";
 const RS_SOLD_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/sold/";
 const RS_SV = true;
+// Tab icon in the new look (20 Dec 2026): the icon addresses are answered here; RS_ICON_ON false gives the old files back.
+const RS_ICON_ON = true;
+const RS_ICONS = __ICONS__;
+function rsIco(h) { return RS_ICON_ON ? h.split("?v=sky2").join("?v=ae1") : h; }
+function rsIcon(p) {
+  const ic = RS_ICONS[p]; if (!ic) return null;
+  const bin = atob(ic[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Response(u, { status: 200, headers: { "content-type": ic[0], "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
+}
 const RS_CSS = __CSS__;
 const RS_HDR = __HDR__;
 const RS_HOME = __HOME__;
@@ -180,7 +189,7 @@ async function rsSoldRoute(request, p, inner, env, ctx) {
   // everything the frame page carried between its header and footer goes; the sold page takes its place
   html = html.slice(0, a) + main + html.slice(b + 7);
   html = rsMeta(html, title, desc, p);
-  html = rsAuc(await rsHtml(html, p, true));
+  html = rsIco(rsAuc(await rsHtml(html, p, true)));
   const hd = new Headers(frame.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
   hd.set("content-type", "text/html; charset=utf-8"); hd.set("cache-control", "public, max-age=300");
   return new Response(html, { status: 200, headers: hd });
@@ -396,6 +405,7 @@ async function rsFetch(request, env, ctx, inner) {
   const url = new URL(request.url), p = rsPath(url.pathname);
   if (request.method === "GET" || request.method === "HEAD") {
     try {
+      if (RS_ICON_ON && RS_ICONS[url.pathname]) return rsIcon(url.pathname);
       if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);
       if (p === "/sold" || p.indexOf("/sold/") === 0) {
         if (url.pathname !== p) return Response.redirect(url.origin + p, 301);
@@ -416,7 +426,7 @@ async function rsFetch(request, env, ctx, inner) {
     if (isMap) {
       const add = ["/sold", "/properties", "/properties/commercial", "/auctions/lots", "/auctions/residential", "/auctions/commercial", "/auctions/results", "/auctions/appraisal"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
       out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
-    } else { out = isCss ? rsColours(text) : rsAuc(await rsHtml(text, url.pathname)); if (isHtml && p === "/auctions" && res.status === 200) out = rsAucPage(out); }
+    } else { out = isCss ? rsColours(text) : rsIco(rsAuc(await rsHtml(text, url.pathname))); if (isHtml && p === "/auctions" && res.status === 200) out = rsAucPage(out); }
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { return spare; }
