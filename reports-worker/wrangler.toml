@@ -4,13 +4,28 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 preview_urls = false
 
-# House price reports: /market-reports and everything under /house-prices, plus the /house-valuation-<town> pages.
+# House price reports: /market-reports and everything under /house-prices, the /house-valuation-<town> pages,
+# the neighbourhood pages and /probate-valuation.
 routes = [
   { pattern = "assuredestates.co.uk/market-reports", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/market-reports/*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/house-prices", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/house-prices/*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/house-valuation-*", zone_name = "assuredestates.co.uk" },
+  # Neighbourhood pages: one route each, so the main site's own /estate-agents-<town> pages never pass through here.
+  # The trailing * lets an address with a question mark (a tracking tag) still reach the page.
+  { pattern = "assuredestates.co.uk/estate-agents-hanley*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-burslem*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-tunstall*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-longton*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-fenton*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-trentham*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-warwick*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-wednesfield*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-shirley*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-knowle-and-dorridge*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-eccleshall*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/probate-valuation*", zone_name = "assuredestates.co.uk" },
 ]
 
 [vars]

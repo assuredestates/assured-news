@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "hanley", "name": "Hanley", "full": "Hanley, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST1"],
+    "area": "ST1",
+    "covers": "ST1 is the postcode district for Hanley. It takes in the city centre and the streets around it, including Shelton, Etruria, Northwood, Birches Head and part of Sneyd Green.",
+    "about": ["Hanley is the city centre of Stoke-on-Trent and the main shopping centre of the six towns. The Potteries Museum and Art Gallery is here, and Hanley Park is a short walk from the centre.",
+              "Stoke-on-Trent station, on the West Coast Main Line, is a short drive or bus ride away, and the A500 links the centre to the M6 at junctions 15 and 16."]
+  },
+  {
+    "slug": "burslem", "name": "Burslem", "full": "Burslem, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST6"], "sectors": {"ST6": "1234"},
+    "area": "ST6 1 to ST6 4",
+    "covers": "We count the ST6 1, ST6 2, ST6 3 and ST6 4 postcode sectors. They cover Burslem town centre and the streets around it, including Middleport, Longport, Cobridge and Smallthorne. The rest of ST6 is Tunstall and the areas to the north and east.",
+    "about": ["Burslem is known as the Mother Town of the Potteries. Its centre is a conservation area with some of the finest Victorian buildings in the city, and Middleport Pottery and Port Vale's ground at Vale Park are both here.",
+              "The A500 is a few minutes away at Longport, which also has a station on the line between Stoke-on-Trent and Crewe."]
+  },
+  {
+    "slug": "tunstall", "name": "Tunstall", "full": "Tunstall, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST6"], "sectors": {"ST6": "56"},
+    "area": "ST6 5 and ST6 6",
+    "covers": "We count the ST6 5 and ST6 6 postcode sectors. They cover Tunstall and the areas next to it, including Goldenhill, Sandyford, Pitts Hill and Chell. The rest of ST6 is Burslem and the areas to the east.",
+    "about": ["Tunstall is the most northerly of the six towns of Stoke-on-Trent. It has its own High Street and Tunstall Park, and Westport Lake is close by.",
+              "The A500 is a few minutes away for the M6, and Kidsgrove and Biddulph are a short drive to the north."]
+  },
+  {
+    "slug": "longton", "name": "Longton", "full": "Longton, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST3"], "sectors": {"ST3": "124"},
+    "area": "ST3 1, ST3 2 and ST3 4",
+    "covers": "We count the ST3 1, ST3 2 and ST3 4 postcode sectors. They cover Longton and the neighbourhoods around it, including Dresden, Normacot and Lightwood. The rest of ST3 includes Meir and Weston Coyney.",
+    "about": ["Longton is the most southerly of the six towns of Stoke-on-Trent. Its town centre is a conservation area and the Gladstone Pottery Museum is here.",
+              "Longton station has trains to Stoke-on-Trent and Derby, and the A50 runs past the town towards the M6 in one direction and Derby in the other."]
+  },
+  {
+    "slug": "fenton", "name": "Fenton", "full": "Fenton, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST4"], "sectors": {"ST4": "3"},
+    "area": "ST4 3",
+    "covers": "We count ST4 3, the postcode sector at the centre of Fenton, which includes Heron Cross. Parts of the town fall in ST4 2 and ST4 4, which also cover Shelton and Stoke, so we leave those out of the figures.",
+    "about": ["Fenton sits between Stoke and Longton. It is sometimes called the forgotten town, because Arnold Bennett left it out of his Five Towns novels.",
+              "Fenton Park and the Fenton Manor sports complex are both in the town, and the A50 and the A500 are close at hand."]
+  },
+  {
+    "slug": "trentham", "name": "Trentham", "full": "Trentham, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST4"], "sectors": {"ST4": "8"},
+    "area": "ST4 8",
+    "covers": "We count ST4 8, the postcode sector for Trentham. It also takes in the streets next to it and Hanchurch.",
+    "about": ["Trentham is on the southern edge of Stoke-on-Trent and is one of the most sought-after addresses in the city. The Trentham Estate, with its gardens, lake and shopping village, is on the doorstep.",
+              "Junction 15 of the M6 is a few minutes away, and Stone and Newcastle-under-Lyme are both a short drive."]
+  },
+  {
+    "slug": "warwick", "name": "Warwick", "full": "Warwick",
+    "parent": "warwickshire", "inside": true, "agents": "warwickshire", "auction": "warwickshire",
+    "districts": ["CV34"],
+    "area": "CV34",
+    "covers": "CV34 is the postcode district for Warwick, including Heathcote and Woodloes Park.",
+    "about": ["Warwick is the county town of Warwickshire, with Warwick Castle, the racecourse and a centre of medieval and Georgian buildings. Leamington Spa is next door.",
+              "Warwick and Warwick Parkway stations are on the Chiltern line to Birmingham and London Marylebone, and the M40 is at junction 15."]
+  },
+  {
+    "slug": "wednesfield", "name": "Wednesfield", "full": "Wednesfield, Wolverhampton",
+    "parent": "wolverhampton", "inside": true, "agents": "wolverhampton", "auction": "wolverhampton",
+    "districts": ["WV11"],
+    "area": "WV11",
+    "covers": "WV11 is the postcode district for Wednesfield, including Ashmore Park. It also takes in Essington, just over the boundary in South Staffordshire.",
+    "about": ["Wednesfield is on the north-east side of Wolverhampton, with its own High Street and market and the Bentley Bridge retail park. The Wyrley and Essington Canal runs through the town.",
+              "The M6 at junction 10 and the M54 are both a short drive away, and New Cross Hospital is close by."]
+  },
+  {
+    "slug": "shirley", "name": "Shirley", "full": "Shirley, Solihull",
+    "parent": "solihull", "inside": true, "agents": "solihull", "auction": "solihull",
+    "districts": ["B90"],
+    "area": "B90",
+    "covers": "B90 is the postcode district for Shirley. It also takes in Dickens Heath, Cheswick Green, Tidbury Green and Blythe Valley Park.",
+    "about": ["Shirley sits between Solihull town centre and Birmingham. Most of its shops are along the Stratford Road, including the Parkgate centre.",
+              "Shirley station is on the line between Birmingham and Stratford-upon-Avon, and the M42 is at junction 4."]
+  },
+  {
+    "slug": "knowle-and-dorridge", "name": "Knowle and Dorridge", "full": "Knowle and Dorridge, Solihull",
+    "parent": "solihull", "inside": true, "agents": "solihull", "auction": "solihull",
+    "districts": ["B93"],
+    "area": "B93",
+    "covers": "B93 is the postcode district for Knowle, Dorridge and Bentley Heath, with Chadwick End to the south.",
+    "about": ["Knowle and Dorridge are neighbouring villages in the borough of Solihull. Knowle has a High Street of independent shops around its medieval church.",
+              "Dorridge station is on the Chiltern line, with trains to Birmingham Moor Street and London Marylebone, and the M42 is at junction 5. Much of the land around both villages is green belt."]
+  },
+  {
+    "slug": "eccleshall", "name": "Eccleshall", "full": "Eccleshall, Staffordshire",
+    "parent": "stafford", "inside": false, "agents": "stafford", "auction": "stafford",
+    "districts": ["ST21"],
+    "area": "ST21",
+    "covers": "ST21 is the postcode district for Eccleshall and the villages around it, including Cotes Heath, Standon and Croxton.",
+    "about": ["Eccleshall is a small market town in the borough of Stafford, north-west of the county town. Its wide High Street has Georgian buildings, independent shops and pubs.",
+              "Stafford station, on the West Coast Main Line, and junctions 14 and 15 of the M6 are each a short drive away."]
+  }
+]
