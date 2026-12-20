@@ -10,6 +10,7 @@
 //   /probate-valuation           probate valuations for executors
 //   /house-prices/sitemap.xml    sitemap of all of the above
 //   /house-prices/frag/invest/<town>  rents and yields block for the main site's auction pages (HTML piece, noindex)
+//   /house-prices/fu/add, /house-prices/fu/stop  the one-week follow-up email after an instant valuation (followup.js)
 //   /house-prices/sv?pc=<postcode>  where a postcode is, for the Street View buttons (JSON; only with GMAPS_KEY)
 // Everything else that reaches this Worker is handed straight to the main site.
 //
@@ -23,9 +24,10 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
+import * as fu from "./followup.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000, SHELL_EDGE = 600;   // SHELL_EDGE: seconds a borrowed page frame is kept at the edge
@@ -114,6 +116,25 @@ async function local(env, ctx, req, spec, st) {
     return l;
   } catch (e) { console.log("local fail", String(e)); return { loc: {}, all: {}, flood: null }; }
 }
+// Follow-up emails that are due go out from ordinary page views, at most every FU_EVERY seconds (this Worker has
+// no timer of its own). The main site builds and sends each email; see followup.js.
+const FU_EVERY = 30 * 60;
+let fuLast = 0;
+async function followUps(env, base, now) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const gate = new Request(base + "/house-prices/__fu-gate");
+  if (cache) {
+    if (await cache.match(gate)) return null;
+    await cache.put(gate, new Response("1", { headers: { "cache-control": `public, max-age=${FU_EVERY}` } }));
+  }
+  const send = async (body) => {
+    const r = await env.SITE.fetch(new Request(base + "/instant-valuation/follow-up", { method: "POST", headers: { "content-type": "application/json" }, body }));
+    const j = await r.json().catch(() => null);
+    return !!(j && j.ok);
+  };
+  return fu.run(env, base, send, now);
+}
+
 const jsonOut = (o, status, age) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 
 export default {
@@ -126,6 +147,12 @@ export default {
     if (!mine) return pass();
 
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (p === "/house-prices/fu/add") return fu.add(env, req);
+    if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "GET" && (await fu.stop(env, url).catch(() => false))));
+    if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1000) {
+      fuLast = Date.now();
+      ctx.waitUntil(followUps(env, origin(env, req), fuLast).catch(() => null));
+    }
     if (agents) {
       // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
       // unless the index is at hand and lists the place, the request goes to the main site untouched.
