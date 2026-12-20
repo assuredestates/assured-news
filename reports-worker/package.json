@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "preview": "node dev/build.mjs"
+    "preview": "node dev/build.mjs",
+    "bundle": "npx --yes esbuild src/index.js --bundle --format=esm --target=es2022 --outfile=dist/assured-reports.js"
   }
 }
