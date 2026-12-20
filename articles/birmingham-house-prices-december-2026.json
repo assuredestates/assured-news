@@ -1,0 +1,353 @@
+{
+ "slug": "birmingham-house-prices-december-2026",
+ "title": "Birmingham house prices: December 2026 update",
+ "seo_title": "Birmingham house prices: December 2026 update",
+ "description": "Birmingham house prices, December 2026: typical sold price £232,000, up 0.9% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Birmingham",
+ "category": "Market update",
+ "keyword": "Birmingham house prices December 2026",
+ "summary": "The typical home in Birmingham sold for £232,000 in the 12 months to the end of October 2026, up 0.9% on the year before, across 6,486 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£232,000",
+   "label": "Typical sold price in Birmingham",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Up 0.9%",
+   "label": "Change on the year before",
+   "note": "From £230,000"
+  },
+  {
+   "value": "6,486",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "B15",
+   "label": "Postcode with the biggest rise",
+   "note": "Edgbaston, up 24.3%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Birmingham sold for a typical price of **£232,000** in the 12 months to the end of October 2026. A year earlier the figure was £230,000, so prices are up 0.9%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in the 36 postcodes we count as Birmingham. Our [full Birmingham house price report](/house-prices/birmingham) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Birmingham. **B15 (Edgbaston)** moved most, up 24.3% to a typical £340,000. At the other end, **B1 (City centre and Jewellery Quarter)** is down 31.1% at £163,750."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "B15 Edgbaston",
+        "£340,000",
+        "+24.3%",
+        "99"
+       ],
+       [
+        "B20 Handsworth Wood",
+        "£260,000",
+        "+10.6%",
+        "135"
+       ],
+       [
+        "B13 Moseley",
+        "£277,500",
+        "+8.8%",
+        "260"
+       ],
+       [
+        "B11 Sparkhill and Tyseley",
+        "£200,000",
+        "+7.2%",
+        "153"
+       ],
+       [
+        "B3 City centre",
+        "£212,500",
+        "+6.2%",
+        "32"
+       ],
+       [
+        "B9 Bordesley Green",
+        "£176,000",
+        "-7.4%",
+        "51"
+       ],
+       [
+        "B24 Erdington and Tyburn",
+        "£230,000",
+        "-7.8%",
+        "203"
+       ],
+       [
+        "B12 Balsall Heath",
+        "£187,500",
+        "-13.6%",
+        "41"
+       ],
+       [
+        "B5 Digbeth and Highgate",
+        "£180,000",
+        "-26.5%",
+        "54"
+       ],
+       [
+        "B1 City centre and Jewellery Quarter",
+        "£163,750",
+        "-31.1%",
+        "70"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.",
+     "title": "Why some postcodes swing so far"
+    },
+    {
+     "p": "The table shows the five postcodes that rose most and the five that did least well, out of 36 with enough sales to count. All of them are in the [full Birmingham report](/house-prices/birmingham), each with its own street-by-street prices."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, terraced homes did best, up 3.3% to a typical £217,500. Flats did least well, down 14.4% at £137,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£385,000",
+        "+1.3%",
+        "549"
+       ],
+       [
+        "Semi-detached",
+        "£260,000",
+        "+2.0%",
+        "2,436"
+       ],
+       [
+        "Terraced",
+        "£217,500",
+        "+3.3%",
+        "2,499"
+       ],
+       [
+        "Flats",
+        "£137,000",
+        "-14.4%",
+        "1,002"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£230,000",
+        "2,414"
+       ],
+       [
+        "October to December 2025",
+        "£235,000",
+        "2,374"
+       ],
+       [
+        "January to March 2026",
+        "£232,000",
+        "1,813"
+       ],
+       [
+        "April to June 2026",
+        "£230,000",
+        "1,554"
+       ],
+       [
+        "July to September 2026",
+        "£235,000",
+        "1,473"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Enfield Close, B23",
+        "Flat",
+        "£132,000"
+       ],
+       [
+        "October 2026",
+        "Marbury Close, B38",
+        "Terraced house",
+        "£249,000"
+       ],
+       [
+        "October 2026",
+        "Oak Tree Lane, B30",
+        "Flat",
+        "£251,000"
+       ],
+       [
+        "October 2026",
+        "Alexander Gardens, B42",
+        "Terraced house",
+        "£246,000"
+       ],
+       [
+        "October 2026",
+        "Sand Pits, B1",
+        "Flat",
+        "£83,500"
+       ],
+       [
+        "October 2026",
+        "Oakfield Road, B29",
+        "Detached house",
+        "£580,000"
+       ],
+       [
+        "October 2026",
+        "York Close, B30",
+        "Semi-detached house",
+        "£385,000"
+       ],
+       [
+        "October 2026",
+        "Hole Lane, B31",
+        "Semi-detached house",
+        "£610,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/birmingham) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Birmingham by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Birmingham in December 2026?",
+   "a": "The typical (median) sold price was £232,000 in the 12 months to the end of October 2026, based on 6,486 sales recorded by HM Land Registry. That is up 0.9% on the year before."
+  },
+  {
+   "q": "Are house prices in Birmingham going up or down?",
+   "a": "Over the last year they are up 0.9%. It varies by postcode: B15 is up 24.3%; B20 is up 10.6%; B13 is up 8.8%; B1 is down 31.1%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Birmingham house price report",
+   "href": "/house-prices/birmingham"
+  },
+  {
+   "title": "House valuation in Birmingham",
+   "href": "/house-valuation-birmingham"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1719669753130-38c2245c014b?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Narrowboats in the canal basin near Brindleyplace, central Birmingham"
+ },
+ "publish_now": true
+}

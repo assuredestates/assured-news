@@ -15,10 +15,13 @@ jobs:
           python-version: "3.12"
       - run: python3 tools/sold-prices/build.py
       - run: python3 tools/sold-prices/reports.py   # figures for /market-reports and /house-prices/...
+      - run: python3 tools/sold-prices/news.py --monthly --publish   # one house price news post per main town
+      - run: node tools/validate.mjs articles/*-house-prices-*.json
       - run: |
           git config user.name "sold-prices bot"
           git config user.email "sold-prices@users.noreply.github.com"
-          git add site-data/sold site-data/reports
+          git add site-data/sold site-data/reports articles index.json
           git diff --cached --quiet && echo "No change" && exit 0
           git commit -m "Sold prices: monthly refresh from HM Land Registry"
+          git pull --rebase
           git push

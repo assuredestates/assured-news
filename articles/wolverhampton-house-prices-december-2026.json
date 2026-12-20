@@ -1,0 +1,337 @@
+{
+ "slug": "wolverhampton-house-prices-december-2026",
+ "title": "Wolverhampton house prices: December 2026 update",
+ "seo_title": "Wolverhampton house prices: December 2026 update",
+ "description": "Wolverhampton house prices, December 2026: typical sold price £237,750, up 1.2% in a year. Which postcodes rose or fell, prices by type and the latest sales.",
+ "area": "Wolverhampton",
+ "category": "Market update",
+ "keyword": "Wolverhampton house prices December 2026",
+ "summary": "The typical home in Wolverhampton sold for £237,750 in the 12 months to the end of October 2026, up 1.2% on the year before, across 1,768 recorded sales. Here is what changed by postcode and by type of home, the latest sales to be registered, and what it means if you are thinking of selling.",
+ "key_facts": [
+  {
+   "value": "£237,750",
+   "label": "Typical sold price in Wolverhampton",
+   "note": "12 months to the end of October 2026"
+  },
+  {
+   "value": "Up 1.2%",
+   "label": "Change on the year before",
+   "note": "From £235,000"
+  },
+  {
+   "value": "1,768",
+   "label": "Sales recorded",
+   "note": "HM Land Registry, 12 months"
+  },
+  {
+   "value": "WV10",
+   "label": "Postcode with the biggest rise",
+   "note": "Bushbury and Fallings Park, up 7.0%"
+  }
+ ],
+ "sections": [
+  {
+   "id": "headline",
+   "heading": "The headline for December 2026",
+   "blocks": [
+    {
+     "p": "Homes in Wolverhampton sold for a typical price of **£237,750** in the 12 months to the end of October 2026. A year earlier the figure was £235,000, so prices are up 1.2%. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it."
+    },
+    {
+     "p": "These figures count every sale that HM Land Registry has recorded in WV1, WV2, WV3, WV4, WV9, WV10, WV11, WV6. Our [full Wolverhampton house price report](/house-prices/wolverhampton) has the charts, every postcode and the homes for sale right now."
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Which postcodes rose and which fell",
+   "blocks": [
+    {
+     "p": "The picture is not the same across Wolverhampton. **WV10 (Bushbury and Fallings Park)** moved most, up 7.0% to a typical £230,000. At the other end, **WV9 (Pendeford)** is down 6.5% at £232,500."
+    },
+    {
+     "table": {
+      "head": [
+       "Postcode",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "WV10 Bushbury and Fallings Park",
+        "£230,000",
+        "+7.0%",
+        "385"
+       ],
+       [
+        "WV3 Compton and Finchfield",
+        "£262,000",
+        "+6.9%",
+        "226"
+       ],
+       [
+        "WV2 Blakenhall",
+        "£191,000",
+        "+5.7%",
+        "75"
+       ],
+       [
+        "WV11 Wednesfield",
+        "£230,000",
+        "+2.9%",
+        "309"
+       ],
+       [
+        "WV4 Penn",
+        "£258,000",
+        "+2.8%",
+        "239"
+       ],
+       [
+        "WV6 Tettenhall",
+        "£265,000",
+        "0.0%",
+        "403"
+       ],
+       [
+        "WV1 Wolverhampton city centre",
+        "£175,000",
+        "-5.9%",
+        "73"
+       ],
+       [
+        "WV9 Pendeford",
+        "£232,500",
+        "-6.5%",
+        "58"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each postcode has its own report with street-by-street prices: [WV1](/house-prices/wv1), [WV2](/house-prices/wv2), [WV3](/house-prices/wv3), [WV4](/house-prices/wv4), [WV9](/house-prices/wv9), [WV10](/house-prices/wv10), [WV11](/house-prices/wv11), [WV6](/house-prices/wv6)."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "Prices by type of home",
+   "blocks": [
+    {
+     "p": "By type, flats did best, up 3.6% to a typical £115,000. Semi-detached homes did least well, no change at £235,000."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£355,000",
+        "+1.4%",
+        "427"
+       ],
+       [
+        "Semi-detached",
+        "£235,000",
+        "0.0%",
+        "826"
+       ],
+       [
+        "Terraced",
+        "£193,000",
+        "+1.6%",
+        "357"
+       ],
+       [
+        "Flats",
+        "£115,000",
+        "+3.6%",
+        "158"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "heading": "Quarter by quarter",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Quarter",
+       "Typical price",
+       "Sales recorded so far"
+      ],
+      "rows": [
+       [
+        "July to September 2025",
+        "£235,000",
+        "670"
+       ],
+       [
+        "October to December 2025",
+        "£235,000",
+        "648"
+       ],
+       [
+        "January to March 2026",
+        "£235,500",
+        "516"
+       ],
+       [
+        "April to June 2026",
+        "£240,000",
+        "411"
+       ],
+       [
+        "July to September 2026",
+        "£235,375",
+        "378"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Sales take weeks or months to reach HM Land Registry after completion, so the latest quarters always look quieter than they were. Their sales counts will rise as more are registered.",
+     "title": "Why recent quarters look quiet"
+    }
+   ]
+  },
+  {
+   "id": "latest",
+   "heading": "The latest sales to be registered",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Month",
+       "Street",
+       "Type",
+       "Sold for"
+      ],
+      "rows": [
+       [
+        "October 2026",
+        "Hazelmere Drive, WV3",
+        "Detached house",
+        "£288,000"
+       ],
+       [
+        "October 2026",
+        "Eastcroft Road, WV4",
+        "Semi-detached house",
+        "£155,000"
+       ],
+       [
+        "October 2026",
+        "Ravensholme, WV6",
+        "Detached house",
+        "£573,000"
+       ],
+       [
+        "October 2026",
+        "Wyvis Close, WV3",
+        "Detached house",
+        "£535,500"
+       ],
+       [
+        "October 2026",
+        "Windermere Road, WV6",
+        "Detached house",
+        "£360,000"
+       ],
+       [
+        "October 2026",
+        "Prestwood Road, WV11",
+        "Semi-detached house",
+        "£170,000"
+       ],
+       [
+        "October 2026",
+        "Dovedale Road, WV4",
+        "Semi-detached house",
+        "£281,000"
+       ],
+       [
+        "October 2026",
+        "Shayler Grove, WV2",
+        "Terraced house",
+        "£172,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We show the street, never the house number. Many streets have their own page of sold prices, linked from each postcode report."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What this means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "One typical price for the whole area can be well out for your street. Start with the [sold prices in your own postcode](/house-prices/wolverhampton) and then your own street.",
+      "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
+      "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free."
+     ]
+    },
+    {
+     "p": "We sell homes in Wolverhampton by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the average house price in Wolverhampton in December 2026?",
+   "a": "The typical (median) sold price was £237,750 in the 12 months to the end of October 2026, based on 1,768 sales recorded by HM Land Registry. That is up 1.2% on the year before."
+  },
+  {
+   "q": "Are house prices in Wolverhampton going up or down?",
+   "a": "Over the last year they are up 1.2%. It varies by postcode: WV10 is up 7.0%; WV3 is up 6.9%; WV2 is up 5.7%; WV9 is down 6.5%."
+  },
+  {
+   "q": "Why do your figures stop at October 2026?",
+   "a": "HM Land Registry publishes sales a month or more after they complete, and some take longer to be registered. We update our figures every month as new sales are published."
+  }
+ ],
+ "related": [
+  {
+   "title": "Wolverhampton house price report",
+   "href": "/house-prices/wolverhampton"
+  },
+  {
+   "title": "House valuation in Wolverhampton",
+   "href": "/house-valuation-wolverhampton"
+  },
+  {
+   "title": "All market reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  }
+ ],
+ "sources": [
+  {
+   "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  }
+ ],
+ "image": {
+  "url": "https://images.unsplash.com/photo-1706608936557-58e29826a511?w=1600&q=75&auto=format&fit=crop",
+  "alt": "A West Midlands Metro tram at Wolverhampton railway station"
+ },
+ "publish_now": true
+}
