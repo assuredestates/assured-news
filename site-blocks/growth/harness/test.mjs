@@ -108,19 +108,12 @@ await run("auctions page", { phone: true }, "/auctions", async (page, s) => {
   ok("posted as auction interest", s.posts.length === 1 && field(b, "form") === "auction" && field(b, "interest") === "Selling", [field(b, "form"), field(b, "interest")]);
 });
 
+// The restyled homepage (20 Dec 2026) dropped the old postcode boxes; its hero bar goes to /price-guide.
 await run("homepage", { phone: true }, "/", async (page, s) => {
   ok("form band present once", (await page.locator(".gf-band #gf-form[data-v=seller]").count()) === 1);
-  await page.fill("#aeh-pc", "st4 5ey"); await page.locator("#aeh-val button[type=submit]").click(); await page.waitForTimeout(1500);
-  ok("postcode box stays on the homepage", page.url().replace(/#.*$/, "") === ORIGIN + "/", page.url());
-  ok("postcode carried into the form", (await page.inputValue("#gf-form [name=postcode]")) === "ST4 5EY", await page.inputValue("#gf-form [name=postcode]"));
-  ok("form brought into view", await inView(page, "#gf"));
-});
-
-await run("homepage commercial", {}, "/", async (page) => {
-  const tab = page.locator("#aes-t2"); if (await tab.count()) await tab.click();
-  await page.fill("#aes-cpc", "b3 2bs"); await page.locator("#aes-cf button[type=submit]").click(); await page.waitForTimeout(1500);
-  ok("commercial postcode box stays on the homepage", page.url().replace(/#.*$/, "") === ORIGIN + "/", page.url());
-  ok("form notes it is a commercial property", (await text(page, "#gf-from")) === "Commercial property" && (await page.inputValue("#gf-form [name=postcode]")) === "B3 2BS", await text(page, "#gf-from"));
+  await page.locator("#gf-form [name=name]").scrollIntoViewIfNeeded(); await page.fill("#gf-form [name=postcode]", "st4 5ey");
+  ok("form can be typed into", (await page.inputValue("#gf-form [name=postcode]")).length === 7 && s.posts.length === 0);
+  ok("no words auto-linked on the homepage (its own links are in its markup)", (await page.locator("a.gx").count()) === 0);
 });
 
 for (const [p, wantForm, wantQ] of [["/fees", 1, 0], ["/sell", 0, 1], ["/probate-property-auction", 0, 1], ["/property-auction-solihull", 1, 0]]) {
@@ -165,9 +158,39 @@ await run("instant valuation", { phone: true, env: { PROPERTYDATA_KEY: "test-key
   const b = s.posts[0] ? s.posts[0].body : "";
   ok("enquiry posted with the estimate in the notes", s.posts.length === 1 && field(b, "form") === "seller" && /Instant online valuation: estimate £[\d,]+ to £[\d,]+, typical about £[\d,]+ \(6 semi-detached sales within a quarter of a mile in the last 12 months\)/.test(field(b, "notes") || ""), field(b, "notes"));
   ok("with postcode, type and bedrooms", field(b, "postcode") === "ST4 5EY" && field(b, "type") === "Semi-detached" && field(b, "beds") === "3", [field(b, "postcode"), field(b, "type"), field(b, "beds")]);
+  await page.waitForSelector("#iv-mailed", { timeout: 8000 }).catch(() => {});
+  const mail = globalThis.__MAIL[globalThis.__MAIL.length - 1] || {};
+  ok("a copy is emailed once to the address given, and the page says so", globalThis.__MAIL.length === 1 && mail.action === "mail" && mail.to === (await page.inputValue("#iv-email")) && /We have emailed a copy of this estimate to /.test((await text(page, "#iv-mailed")) || ""), [globalThis.__MAIL.length, mail.to]);
+  ok("the email carries the same range and nothing the visitor typed", mail.subject === "Your instant valuation for ST4 5EY" && mail.text.includes("Estimate: " + big) && mail.html.includes(big) && !/Test Person|07700|1 Test Street/.test(mail.text + mail.html) && !/% ?\+ ?VAT|undefined|NaN/.test(mail.text + mail.html), mail.text && mail.text.slice(0, 300));
+  ok("the email says why it was sent and who we are", /because you asked for an instant valuation/.test(mail.text) && /company number 17612381/.test(mail.text) && /not a formal valuation/.test(mail.text));
+  {
+    const W = s.worker, post = (b) => W.fetch(new Request(ORIGIN + "/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }), { PROPERTYDATA_KEY: "test-key" });
+    const tk = await (await import("../dist/test-worker.mjs")).geTicket("ST4 5EY", "S", "3", Date.now()), before = globalThis.__MAIL.length;
+    const codes = [];
+    codes.push((await post({ tk: "123456789.x", postcode: "ST4 5EY", type: "S", beds: "3", email: "a@example.com" })).status);          // no ticket
+    codes.push((await post({ tk, postcode: "ST4 5EZ", type: "S", beds: "3", email: "a@example.com" })).status);                      // ticket is for another postcode
+    codes.push((await post({ tk, postcode: "ST4 5EY", type: "D", beds: "3", email: "a@example.com" })).status);                      // ... or another type of home
+    codes.push((await post({ tk, postcode: "ST4 5EY", type: "S", beds: "3", email: "a@example.com, b@example.com" })).status);       // two addresses
+    codes.push((await post({ tk: "1." + tk.split(".")[1], postcode: "ST4 5EY", type: "S", beds: "3", email: "a@example.com" })).status); // out of date
+    ok("no email without a valid ticket for that exact property and one plain address", codes.join() === "403,403,403,400,403" && globalThis.__MAIL.length === before, codes);
+    ok("a valid ticket sends", (await post({ tk, postcode: "st45ey", type: "S", beds: "3", email: "a@example.com" })).status === 200 && globalThis.__MAIL.length === before + 1);
+  }
   await page.locator("#iv-visit").click(); await page.waitForSelector("#iv-book .iv-ok", { timeout: 15000 });
   ok("booking a visit posts a second enquiry", s.posts.length === 2 && /Asked for a free valuation visit/.test(field(s.posts[1].body, "notes") || ""), s.posts.length);
   ok("page keeps its own form only (no second enquiry form)", (await page.locator("#gf-form").count()) <= 1, await page.locator("#gf-form").count());
+});
+
+// Made-up figures: the real block comes from the assured-reports Worker over the REPORTS binding.
+const GI_FRAG = '<section class="gi" id="invest" aria-labelledby="gi-t"><h2 id="gi-t">Buying to let in Stoke-on-Trent: rents and yields by postcode</h2><table><tbody><tr><td>ZZ1</td><td>9.9%</td></tr></tbody></table></section>';
+await run("auction page with the investor block", { env: { REPORTS: { fetch: async (u) => (String(u).endsWith("/house-prices/frag/invest/stoke-on-trent") ? new Response(GI_FRAG) : new Response(null, { status: 204 })) } } }, "/property-auction-stoke-on-trent", async (page) => {
+  ok("investor block shown once, inside the article", (await page.locator("article section.gi").count()) === 1 && (await page.locator("section.gi table td").first().textContent()) === "ZZ1");
+  ok("one h1 and no sideways scroll", (await page.locator("h1").count()) === 1 && (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));
+});
+await run("auction page with nothing to show", { env: { REPORTS: { fetch: async () => new Response(null, { status: 204 }) } } }, "/property-auction-coventry", async (page) => {
+  ok("no investor block, page intact", (await page.locator("section.gi").count()) === 0 && (await page.locator("h1").count()) === 1);
+});
+await run("auction page with no binding", {}, "/property-auction-walsall", async (page) => {
+  ok("no investor block without the binding", (await page.locator("section.gi").count()) === 0 && (await page.locator("h1").count()) === 1);
 });
 
 await run("instant valuation, no nearby sales", { env: { PROPERTYDATA_KEY: "test-key" } }, "/instant-valuation", async (page, s) => {
@@ -178,6 +201,21 @@ await run("instant valuation, no nearby sales", { env: { PROPERTYDATA_KEY: "test
   ok("no figure is invented", (await page.locator(".iv-big").count()) === 0 && /not enough recent sales of detached homes within a quarter of a mile/.test(t), t.slice(0, 200));
   ok("the enquiry still goes through for a visit", s.posts.length === 1 && /asked for a valuation visit\): not enough sales within a quarter of a mile/.test(field(s.posts[0].body, "notes") || ""), s.posts[0] && field(s.posts[0].body, "notes"));
   globalThis.__PD.fail = false;
+});
+
+await run("guide page with words linked", {}, "/property-auction-birmingham", async (page) => {
+  const n = await page.evaluate(() => { const a = [...document.querySelectorAll("article a.gx")]; return { n: a.length, hrefs: a.map((x) => x.getAttribute("href")), self: a.filter((x) => x.getAttribute("href") === location.pathname).length, inHead: document.querySelectorAll("h1 a.gx,h2 a.gx,h3 a.gx,form a.gx,table a.gx,.gc a.gx,.gf a.gx").length, outside: document.querySelectorAll("a.gx").length - a.length, empty: a.filter((x) => !x.textContent.trim()).length }; });
+  ok("between 1 and 6 words linked, inside the article only", n.n >= 1 && n.n <= 6 && n.outside === 0, n);
+  ok("no link to the page itself, none twice", n.self === 0 && new Set(n.hrefs).size === n.hrefs.length, n.hrefs);
+  ok("none in headings, forms, tables or calculators", n.inHead === 0 && n.empty === 0, n);
+  const vis = await page.evaluate(() => { const a = document.querySelector("article a.gx"); const c = getComputedStyle(a); return { deco: c.textDecorationLine, shown: a.offsetWidth > 0 && c.visibility === "visible" && c.opacity !== "0" }; });
+  ok("links are visible and underlined, not hidden", vis.shown && /underline/.test(vis.deco), vis);
+  const first = n.hrefs[0];
+  const r = await page.request.get(ORIGIN + first.replace(/#.*$/, ""));
+  ok("first linked page exists (" + first + ")", r.status() === 200, r.status());
+});
+await run("legal page keeps plain text", {}, "/privacy", async (page) => {
+  ok("no words linked on a legal page", (await page.locator("a.gx").count()) === 0);
 });
 
 console.log("\n" + pass + " passed, " + fail + " failed");

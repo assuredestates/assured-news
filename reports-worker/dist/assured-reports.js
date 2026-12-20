@@ -99,6 +99,7 @@ var CSS = `<style id="rp-css">
 .rp-two{grid-template-columns:1fr;gap:0}.rp-chart{gap:5px;padding:36px 8px 50px}.rp-bar b{font-size:10.5px}.rp-bar span{font-size:10.5px}.rp-bar span small{display:block}
 .rp-list li{gap:10px;padding:10px 12px}.rp-list time{flex-basis:62px;font-size:12.5px}.rp-ch a{padding:8px 13px;font-size:14.5px}}
 @media(max-width:360px){.rp-tb{font-size:13.5px}.rp-tb th,.rp-tb td{padding:8px 5px}.rp-new{margin-left:4px;padding:1px 6px;font-size:11px}.rp-chart{gap:3px;padding-left:4px;padding-right:4px}.rp-bar b{font-size:9px;letter-spacing:-.02em}.rp-bar span{font-size:9.5px}}
+@media(max-width:900px){.side .box.toc{display:none}}
 .rp-map .rp-mapb{display:flex;flex-wrap:wrap;gap:10px}.rp-map .rp-mapb button{flex:1 1 220px;width:auto}
 .rp-map .rp-mapb button[aria-pressed=true]{background:var(--blue,#12213F);color:#fff}
 .rp-map .rp-mapf{margin:10px 0 0}.rp-map .rp-mapf:empty{display:none}
@@ -403,7 +404,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   }
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
 <p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="/estate-agents-${t.slug}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our auctions are launching soon. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="/estate-agents-${t.slug}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[
     `What is the average house price in ${name}?`,
@@ -520,6 +521,28 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   });
   return { path, title, desc, h1, built: d.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: d.built }) };
 }
+function investFragment(t, index, live = {}) {
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const all = t.dists.filter((d) => d.core && hasReport.has(d.d) && live[d.d] && live[d.d].y != null);
+  if (all.length < Math.min(2, t.dists.filter((d) => d.core).length) || !all.length) return "";
+  const TOP = 12, byYield = all.slice().sort((a, b) => live[b.d].y - live[a.d].y || dSort(a, b));
+  const rows = all.length > TOP ? byYield.slice(0, TOP) : all.slice().sort(dSort);
+  const best = byYield[0], latest = Math.max(...rows.map((d) => live[d.d].t)), dash = "\u2013", name = t.name;
+  const tr = (d) => {
+    const s = live[d.d];
+    return `<tr><td><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="gi-h">${esc(d.name)}</td><td class="gi-n">${s.ask != null ? gbp(s.ask) : dash}</td><td class="gi-n">${s.rv && s.rt ? gbp(s.rt) : dash}</td><td class="gi-n">${s.y.toFixed(1)}%</td></tr>`;
+  };
+  return `<section class="gi" id="invest" aria-labelledby="gi-t"><style>.gi{margin:40px 0 8px}.gi .gi-sc{overflow-x:auto;margin:14px 0 10px;border:1px solid var(--line,#E4DED1);background:#fff}.gi table{width:100%;border-collapse:collapse;font-size:15.5px}
+.gi th{background:var(--blue,#12213F);color:#fff;text-align:left;font-size:13.5px;line-height:1.25;padding:10px 12px;vertical-align:bottom}.gi td{padding:10px 12px;border-top:1px solid #EEE9DD}.gi .gi-n{text-align:right;font-variant-numeric:tabular-nums}
+.gi td a{font-weight:700;text-decoration:underline;text-underline-offset:2px}.gi .gi-asof{display:inline-block;padding:4px 12px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}.gi .gi-note{font-size:14px;line-height:1.55;color:var(--muted,#5B5E66)}
+@media(max-width:760px){.gi table{font-size:14px}.gi th,.gi td{padding:9px 7px}.gi .gi-h{display:none}}</style>
+<h2 id="gi-t">Buying to let in ${esc(name)}: rents and yields by postcode</h2>
+<p><span class="gi-asof">As at ${asAt(latest)}</span></p>
+<p>For investors weighing up an auction lot: the middle asking price, the middle asking rent and the typical gross yield in ${all.length > TOP ? `the ${TOP} ${esc(name)} postcodes with the highest yields` : `each ${esc(name)} postcode`}.</p>
+<div class="gi-sc" role="region" tabindex="0" aria-label="Rents and yields in ${esc(name)} by postcode"><table><thead><tr><th scope="col">Postcode</th><th scope="col" class="gi-h">Area</th><th scope="col" class="gi-n">Middle asking price</th><th scope="col" class="gi-n">Middle rent a month</th><th scope="col" class="gi-n">Gross yield</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
+<p>${best.d} (${esc(best.name)}) has the highest typical gross yield, at ${live[best.d].y.toFixed(1)}%. Gross yield is a year's rent as a share of the price, before costs, empty months and tax. Test a lot with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a> and add up the <a href="/calculators/auction-buying-costs">costs of buying at auction</a>. Sold prices street by street are in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>
+<p class="gi-note">Asking prices and rents are gathered from the main property portals by PropertyData and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
+}
 function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = valUrl(t.slug);
   const hasReport = new Set(index.districts.map((d) => d.d));
@@ -559,7 +582,7 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
 <h3 id="formal">When you need a formal valuation instead</h3>
 <p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
   const selling = `<h2 id="selling">If you decide to sell</h2>
-<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our auctions are launching soon.</p>` + (t.places && t.places.length ? `<p>Area by area: our ${placeLinks(t.places)}.</p>` : "");
+<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027.</p>` + (t.places && t.places.length ? `<p>Area by area: our ${placeLinks(t.places)}.</p>` : "");
   const faq = [
     [
       `How much is my house worth ${inName}?`,
@@ -640,7 +663,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>There are three free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">written valuation</a> comes from one of us within one working day. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself.</p>
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? par.county ? "across" : "in" : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
-<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our online auctions are launching soon. We value your home for both routes and tell you honestly which suits it. Read about <a href="/property-auction-${p.auction}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you honestly which suits it. Read about <a href="/property-auction-${p.auction}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     [`Do you cover ${name}?`, `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
     [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}.`]
@@ -723,7 +746,7 @@ function probatePage(index, base = "https://assuredestates.co.uk") {
 
 <h2 id="selling">Selling an inherited property</h2>
 <p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
-<p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our online auctions are launching soon. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our first online auction is in late June 2027. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     ["How much does a probate valuation cost?", "Ours is free, and there is no obligation to sell through us. A formal valuation by a RICS registered valuer is charged for by the valuer."],
     ["Is an estate agent's valuation accepted for probate?", "For an estate where no inheritance tax is due it is commonly used. Where tax is due, or the estate is close to a threshold, HMRC may check the figure with the Valuation Office Agency, so a valuation by a RICS registered valuer is the safer choice."],
@@ -1424,6 +1447,18 @@ var index_default = {
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
         return respond(env, req, valuationPage(t, index, base, { live, mapKey: env.GMAPS_KEY || "" }));
+      }
+      const fr = /^\/house-prices\/frag\/invest\/([a-z0-9-]+)$/.exec(p);
+      if (fr) {
+        const town = index.towns.find((t) => t.slug === fr[1]);
+        let html = "";
+        if (town) {
+          const t = await data(env, `town/${town.slug}.json`);
+          const has = new Set(index.districts.map((d) => d.d));
+          const m2 = await forPage(env, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), Math.floor(Date.now() / 1e3)).catch(() => ({ live: {} }));
+          html = investFragment(t, index, m2.live || {});
+        }
+        return new Response(html || null, { status: html ? 200 : 204, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600", "x-robots-tag": "noindex" } });
       }
       if (p === "/house-prices/sv") {
         const pc = tidyPc(url.searchParams.get("pc"));

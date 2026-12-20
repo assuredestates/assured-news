@@ -7,6 +7,7 @@
 //                                with the same kind of address belong to the main site and are passed straight on)
 //   /probate-valuation           probate valuations for executors
 //   /house-prices/sitemap.xml    sitemap of all of the above
+//   /house-prices/frag/invest/<town>  rents and yields block for the main site's auction pages (HTML piece, noindex)
 //   /house-prices/sv?pc=<postcode>  where a postcode is, for the Street View buttons (JSON; only with GMAPS_KEY)
 // Everything else that reaches this Worker is handed straight to the main site.
 //
@@ -20,7 +21,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge } from "./render.js";
+import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 
@@ -147,6 +148,20 @@ export default {
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
         return respond(env, req, valuationPage(t, index, base, { live, mapKey: env.GMAPS_KEY || "" }));
+      }
+      const fr = /^\/house-prices\/frag\/invest\/([a-z0-9-]+)$/.exec(p);
+      if (fr) {
+        // The rents and yields block for the main site's /property-auction-<town> pages. Reads what is already
+        // kept; never starts a lookup. 204 = nothing to show.
+        const town = index.towns.find((t) => t.slug === fr[1]);
+        let html = "";
+        if (town) {
+          const t = await data(env, `town/${town.slug}.json`);
+          const has = new Set(index.districts.map((d) => d.d));
+          const m = await forPage(env, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), Math.floor(Date.now() / 1000)).catch(() => ({ live: {} }));
+          html = investFragment(t, index, m.live || {});
+        }
+        return new Response(html || null, { status: html ? 200 : 204, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600", "x-robots-tag": "noindex" } });
       }
       if (p === "/house-prices/sv") {
         // Only for the Street View buttons, and only for postcodes inside the districts we report on.

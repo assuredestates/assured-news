@@ -27,6 +27,8 @@ async function nxAfter(req, res) {
   return new Response(await grAfter(await res.text(), new URL(req.url).pathname), { status: 200, headers: hd });
 }
 const RG_TS_SECRET = "test-secret";
+const RG_SCRIPT = "https://script.test/exec", RG_KEY = "test-shared-key";
+globalThis.__MAIL = globalThis.__MAIL || [];
 const __realFetch = globalThis.fetch;
 globalThis.__PD = { calls: [], fail: false };
 // Made-up PropertyData replies, dated relative to today, so the tests keep working. Real replies are never kept in
@@ -51,6 +53,7 @@ function __pdFake(path, q) {
 globalThis.fetch = async (input, init) => {
   const url = typeof input === "string" ? input : input.url;
   if (url.startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) { const ok = !String(init && init.body).includes("response=BAD"); return new Response(JSON.stringify({ success: ok }), { headers: { "content-type": "application/json" } }); }
+  if (url.startsWith("https://script.test/")) { globalThis.__MAIL.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json" } }); }
   if (url.startsWith("https://api.propertydata.co.uk/") && process.env.PD_LIVE !== "1") {
     const u = new URL(url); globalThis.__PD.calls.push(u.pathname + u.search);
     const fake = globalThis.__PD.fail ? null : __pdFake(u.pathname, u.searchParams);
@@ -61,7 +64,7 @@ globalThis.fetch = async (input, init) => {
 };
 `;
 const tail = `
-export { grRoute, grAfter, gvEstimate, gvFigure, gcPick, glGroups, GQ, GC_PAGES };
+export { grRoute, grAfter, gvEstimate, gvFigure, gcPick, glGroups, GQ, GC_PAGES, geTicket, geCheck, geMail, gxAfter };
 export default {
   async fetch(request, env) {
     GR_ENV = env || {};
