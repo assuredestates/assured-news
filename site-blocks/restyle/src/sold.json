@@ -1,0 +1,369 @@
+[
+ {
+  "slug": "market-street-longton-3-bed",
+  "street": "Market Street",
+  "town": "Longton",
+  "price": 95000,
+  "kind": "3 bed flat",
+  "noun": "flat",
+  "ours": true,
+  "note": "Sold to a private investor",
+  "lede": "A spacious three-bedroom flat in the heart of Longton, sold by Assured Estates for &pound;95,000 to a private investor.",
+  "facts": [
+   [
+    "Bedrooms",
+    "3"
+   ],
+   [
+    "Type",
+    "Flat"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A spacious three-bedroom flat in the heart of Longton, finished throughout with fresh d&eacute;cor and new carpets.",
+   "There is a modern fitted kitchen with a built-in oven, ceramic hob and wood-effect flooring, a shower room, and three good-sized bedrooms. Two of the bedrooms have roof windows that bring in plenty of light. Electric panel heating runs throughout.",
+   "Longton&rsquo;s shops, the station and the A50 are all close by."
+  ],
+  "alt": [
+   "The fitted kitchen",
+   "The landing",
+   "The shower room",
+   "Bedroom one",
+   "Bedroom one from the door",
+   "Bedroom two",
+   "Bedroom two with its roof window",
+   "Bedroom three"
+  ],
+  "where": "Market Street, Longton, Stoke-on-Trent",
+  "zoom": 16
+ },
+ {
+  "slug": "market-street-longton-1-bed",
+  "street": "Market Street",
+  "town": "Longton",
+  "price": 80000,
+  "kind": "1 bed flat",
+  "noun": "flat",
+  "ours": true,
+  "note": "Guide price achieved",
+  "lede": "A bright one-bedroom flat close to Longton town centre, sold by Assured Estates for &pound;80,000, the full guide price.",
+  "facts": [
+   [
+    "Bedrooms",
+    "1"
+   ],
+   [
+    "Type",
+    "Flat"
+   ],
+   [
+    "Result",
+    "Guide price achieved"
+   ]
+  ],
+  "about": [
+   "A bright one-bedroom flat close to Longton town centre, with a generous living space and a large bay window overlooking the street.",
+   "There is a modern fitted kitchen with a built-in oven and ceramic hob, a shower room, and new carpets and neutral d&eacute;cor throughout. Heating is by electric panel heaters.",
+   "It sold at the full guide price."
+  ],
+  "alt": [
+   "The living room and its bay window",
+   "The living room",
+   "The living room from the window",
+   "The living room towards the kitchen",
+   "The fitted kitchen",
+   "The shower room"
+  ],
+  "where": "Market Street, Longton, Stoke-on-Trent",
+  "zoom": 16
+ },
+ {
+  "slug": "shenstone-valley-road-halesowen",
+  "street": "Shenstone Valley Road",
+  "town": "Halesowen",
+  "price": 315000,
+  "kind": "3 bed semi-detached house",
+  "noun": "home",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "wideLast": true,
+  "lede": "A fully refurbished three-bedroom semi-detached house in Halesowen, sold for &pound;315,000.",
+  "facts": [
+   [
+    "Bedrooms",
+    "3"
+   ],
+   [
+    "Floor area",
+    "978 sq ft"
+   ],
+   [
+    "EPC rating",
+    "C"
+   ]
+  ],
+  "about": [
+   "A three-bedroom semi-detached house, refurbished from top to bottom and sold chain-free.",
+   "Downstairs there is an entrance hall, a WC, a living room, and an open-plan kitchen, dining and family room across the back of the house. Upstairs are three good-sized bedrooms and the family bathroom.",
+   "Outside there is a large frontage and an enclosed, easy-to-keep rear garden. Leasowes High School is a short walk away, and Rowley Regis and Old Hill stations are both within a mile and a half."
+  ],
+  "alt": [
+   "The front of the house",
+   "The kitchen and family room",
+   "The kitchen",
+   "The living room",
+   "The downstairs WC",
+   "The landing",
+   "The front bedroom",
+   "The rear bedroom",
+   "Bedroom three",
+   "The bathroom",
+   "The rear garden"
+  ],
+  "where": "Shenstone Valley Road, Halesowen B62 9TF",
+  "ll": "52.460979,-2.024809",
+  "zoom": 16
+ },
+ {
+  "slug": "pitcairn-road-smethwick",
+  "street": "Pitcairn Road",
+  "town": "Smethwick",
+  "price": 385000,
+  "kind": "3 bed semi-detached house",
+  "noun": "home",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "plan": true,
+  "wideLast": true,
+  "lede": "A fully refurbished and extended three-bedroom semi-detached house in Smethwick, sold for &pound;385,000.",
+  "facts": [
+   [
+    "Bedrooms",
+    "3"
+   ],
+   [
+    "Type",
+    "Semi-detached"
+   ],
+   [
+    "Tenure",
+    "Freehold"
+   ]
+  ],
+  "about": [
+   "A three-bedroom semi-detached house, refurbished throughout and extended at the back.",
+   "The front reception room has a wide bay window. Behind it, a large open-plan kitchen and dining room runs the full width of the house, with an island, two roof windows and bi-fold doors on to the garden. There is also a downstairs WC and plenty of storage.",
+   "Upstairs are three bedrooms and the family bathroom. Outside there is a block-paved driveway at the front, and a patio and lawn at the back."
+  ],
+  "alt": [
+   "The front of the house and driveway",
+   "The living room and its bay window",
+   "The hallway and stairs",
+   "The open-plan kitchen and dining room",
+   "The kitchen from the dining area",
+   "The family area and bi-fold doors",
+   "The kitchen island",
+   "The downstairs WC",
+   "Bedroom one",
+   "Bedroom two",
+   "Bedroom three",
+   "The bathroom",
+   "The rear garden and patio"
+  ],
+  "where": "Pitcairn Road, Smethwick B67 5NE",
+  "ll": "52.4779,-1.986905",
+  "zoom": 16
+ },
+ {
+  "slug": "regent-drive-tividale",
+  "street": "Regent Drive",
+  "town": "Tividale",
+  "price": 360000,
+  "kind": "4 bed semi-detached house",
+  "noun": "home",
+  "ours": false,
+  "note": "Redeveloped by our founders",
+  "plan": true,
+  "lede": "A refurbished and extended four-bedroom semi-detached house in Tividale, sold for &pound;360,000.",
+  "facts": [
+   [
+    "Bedrooms",
+    "4"
+   ],
+   [
+    "Bathrooms",
+    "2"
+   ],
+   [
+    "Tenure",
+    "Freehold"
+   ]
+  ],
+  "about": [
+   "A four-bedroom semi-detached house, extended over two floors and refurbished throughout.",
+   "Downstairs there is a living room with a bay window, an open-plan kitchen and dining room, a utility room and a WC. Upstairs are four bedrooms, one with its own shower room, and the family bathroom.",
+   "Outside there is a block-paved driveway and a garage at the front, and a long lawned garden with a patio at the back."
+  ],
+  "alt": [
+   "The front of the house",
+   "The back of the house from the garden",
+   "The back of the house",
+   "The rear garden",
+   "The patio and garden",
+   "The garden from the patio",
+   "The landing",
+   "The front bedroom and its bay window",
+   "A bedroom",
+   "A bedroom with its own shower room",
+   "A bedroom",
+   "A bedroom",
+   "The shower room",
+   "The shower",
+   "The shower room",
+   "The bathroom"
+  ],
+  "where": "Regent Drive, Tividale, Oldbury B69 1TH",
+  "ll": "52.510701,-2.054866",
+  "zoom": 16
+ },
+ {
+  "slug": "mount-pleasant-redditch-hotel",
+  "street": "Mount Pleasant",
+  "town": "Redditch",
+  "price": 985000,
+  "kind": "Hotel business &middot; 12 rooms",
+  "noun": "hotel",
+  "ours": true,
+  "note": "Commercial sale",
+  "lede": "A 12-room hotel business on Mount Pleasant in Redditch, sold by Assured Estates for &pound;985,000.",
+  "facts": [
+   [
+    "Type",
+    "Hotel business"
+   ],
+   [
+    "Letting rooms",
+    "12"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A hotel business with 12 letting rooms on Mount Pleasant, close to Redditch town centre.",
+   "The rooms are a mix of singles, doubles and family rooms. Each is fitted out to the same standard, with a desk, wardrobe, wall-mounted television and its own tiled shower room.",
+   "The building has a smart double-fronted entrance with two further shopfronts alongside the hotel entrance."
+  ],
+  "alt": [
+   "The front of the hotel, with the signs blurred",
+   "A double room",
+   "A double room with a view over the town",
+   "A family room with a double and a single bed",
+   "A single room",
+   "A single room with a desk",
+   "A desk, television and wardrobe in one of the rooms",
+   "A desk and wardrobe in one of the rooms",
+   "A wall-mounted television in one of the rooms",
+   "The corridor to the rooms",
+   "An en-suite shower",
+   "An en-suite shower",
+   "An en-suite basin and WC",
+   "An en-suite basin"
+  ],
+  "where": "Mount Pleasant, Redditch",
+  "zoom": 15
+ },
+ {
+  "slug": "restaurant-stoke-on-trent",
+  "street": "Restaurant",
+  "town": "Stoke-on-Trent",
+  "price": 750000,
+  "kind": "Restaurant &middot; double shopfront",
+  "noun": "restaurant",
+  "ours": true,
+  "note": "Commercial sale",
+  "lede": "A large, fully fitted restaurant with a double shopfront in Stoke-on-Trent, sold by Assured Estates for &pound;750,000.",
+  "facts": [
+   [
+    "Type",
+    "Restaurant"
+   ],
+   [
+    "Frontage",
+    "Double shopfront"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A large, fully fitted restaurant in Stoke-on-Trent, set behind a double shopfront.",
+   "Inside there is a big open dining room, a bar and reception counter, and a waiting lounge with sofas.",
+   "Behind the dining room is a full commercial kitchen in stainless steel, with extraction, refrigeration and separate prep and wash-up areas."
+  ],
+  "alt": [
+   "The main dining room",
+   "The double shopfront, with the signs blurred",
+   "The dining room from the centre",
+   "Tables along the back wall of the dining room",
+   "Tables by the front windows",
+   "The dining room looking towards the bar",
+   "The dining room and bar area",
+   "Window tables at the front",
+   "The bar and reception counter",
+   "The waiting lounge with sofas",
+   "Drinks fridges by the lounge",
+   "The commercial kitchen",
+   "The kitchen prep and storage area"
+  ],
+  "where": "Stoke-on-Trent",
+  "zoom": 12,
+  "nomap": true
+ },
+ {
+  "slug": "takeaway-unit-basford",
+  "street": "Basford",
+  "town": "Stoke-on-Trent",
+  "price": 80000,
+  "kind": "Takeaway unit &middot; 3 rooms above",
+  "noun": "property",
+  "ours": true,
+  "note": "Commercial sale",
+  "lede": "A takeaway unit in Basford, Stoke-on-Trent, with three newly developed rooms upstairs, sold by Assured Estates for &pound;80,000.",
+  "facts": [
+   [
+    "Type",
+    "Takeaway unit"
+   ],
+   [
+    "Upstairs",
+    "3 newly developed rooms"
+   ],
+   [
+    "Sold by",
+    "Assured Estates"
+   ]
+  ],
+  "about": [
+   "A ground-floor takeaway unit in Basford with its own shopfront, a tiled serving area and a fitted counter, ready for a new operator.",
+   "Upstairs, three newly developed rooms and a bathroom have been finished with fresh d&eacute;cor, new flooring and double glazing, giving the building a second source of income.",
+   "To the rear there is a private paved yard with an outbuilding. A mixed-use building like this suits an owner-operator or an investor alike."
+  ],
+  "alt": [
+   "The shopfront, with the signs blurred",
+   "The serving counter and shop floor",
+   "One of the upstairs rooms",
+   "The upstairs bathroom",
+   "The rear yard and outbuilding"
+  ],
+  "where": "Basford, Stoke-on-Trent",
+  "zoom": 14,
+  "nomap": true
+ }
+]

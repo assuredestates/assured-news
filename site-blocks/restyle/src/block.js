@@ -1,0 +1,293 @@
+// ---------- Restyle v1 (20 December 2026) ----------
+// The new look for the whole site: graphite and steel blue, serif headings, square corners, a new header with the
+// stacked name, a new homepage for the three services, and pages for sold homes. It wraps the finished Worker, so
+// every page the Worker sends passes through it last.
+// OFF SWITCH: set RS_ON to false and the site goes back to the old look. Nothing else needs undoing.
+const RS_ON = true;
+let RS_ENV = {};
+const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/__MEDIA_SHA__/site-media/sold/";
+const RS_SOLD_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/sold/";
+const RS_CSS = __CSS__;
+const RS_HDR = __HDR__;
+const RS_HOME = __HOME__;
+const RS_JS = __JS__;
+const RS_SOLD = __SOLD__;
+const RS_WM = (/<svg class="hx-wm"[\s\S]*?<\/svg>/.exec(RS_HDR) || [""])[0];
+const RS_FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">';
+
+// ---- colours ----
+const RS_HEX = {
+  "12213F": "1E2328", "0B1730": "14181C", "181A1F": "1E2328", "1B2E55": "2F4558", "1E3A6E": "2F4558", "2C406A": "2F4558", "1747B0": "2F4558",
+  "C9A66B": "8FA5B7", "E2C892": "C9D3DC", "806127": "2F4558", "94712F": "2F4558", "8A6A2F": "2F4558", "7A5C24": "2F4558", "8A6A33": "2F4558", "B08D4A": "8FA5B7",
+  "F6F3EC": "FFFFFF", "FBF8F1": "F7F8F9", "F3F1EA": "F1F3F5", "F1E8D8": "EEF1F4", "ECE6D8": "EEF1F4", "E7EBF2": "EEF1F4", "EEE9DD": "EEF1F4", "EEE9DF": "EEF1F4", "F3EFE6": "F1F3F5", "EAE6DD": "E6E9EC",
+  "DDD7CB": "D8DDE2", "E4DED1": "D8DDE2", "CFC8B8": "C6CDD4", "E4DFD4": "D8DDE2", "CBC4B6": "C6CDD4", "DCD6CA": "D8DDE2", "C9C3B6": "C6CDD4", "CFC8BA": "C6CDD4", "CFC8B9": "C6CDD4",
+  "E5DFD3": "D8DDE2", "D8D4CC": "D8DDE2", "E7E2D8": "E1E5E9", "E3DED3": "D8DDE2", "DFDACF": "D8DDE2", "C9C6BE": "C6CDD4", "C3CADA": "C9D3DC", "D5DCE8": "D8DDE2", "C8CFDC": "C9D3DC",
+  "5B5E66": "56606A", "5B5F68": "56606A", "55585F": "56606A", "5F626A": "56606A",
+};
+const RS_RGB = { "18,33,63": "30,35,40", "24,26,31": "30,35,40", "201,166,107": "143,165,183", "176,141,74": "143,165,183", "226,200,146": "201,211,220", "30,58,110": "47,69,88", "246,243,236": "255,255,255", "10,30,80": "30,35,40" };
+// A gold button with navy words becomes a steel blue button with white words.
+function rsButton(b) {
+  const gold = /background(?:-color)?\s*:\s*(?:#C9A66B|var\(--coral[^)]*\))/i.test(b), hover = /background(?:-color)?\s*:\s*#(?:E2C892|B08D4A|D4B47C|D9B878|B8955A)/i.test(b);
+  if (!gold && !hover) return b;
+  return b.replace(/(background(?:-color)?\s*:\s*)var\(--coral[^)]*\)/gi, "$1#2F4558").replace(/#C9A66B/gi, "#2F4558").replace(/(background(?:-color)?\s*:\s*)#(?:E2C892|B08D4A|D4B47C|D9B878|B8955A)/gi, "$1#3D566C")
+    .replace(/(^|[;{\s"'\\])color\s*:\s*(?:#12213F|#181A1F|#1E3A6E|#0B1730|var\(--blue[^)]*\)|var\(--ink[^)]*\))/gi, "$1color:#fff");
+}
+function rsColours(t) {
+  t = t.replace(/\{[^{}]*\}/g, rsButton).replace(/style=\\?"[^"]*?"/g, rsButton);
+  t = t.replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => { const v = RS_HEX[h.toUpperCase()]; return v ? "#" + v : m; });
+  t = t.replace(/(rgba?\(\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g, (m, a, r, g, b) => { const v = RS_RGB[r + "," + g + "," + b]; return v ? a + v : m; });
+  // square corners; circles (50%) stay round
+  t = t.replace(/border-radius(\s*:\s*)([^;}"'\\<]+)/g, (m, c, v) => (/50%/.test(v) || /^0(\s|!|$)/.test(v.trim()) ? m : "border-radius" + c + "0" + (/!\s*important/.test(v) ? "!important" : "")));
+  // type
+  t = t.replace(/(["'])Schibsted Grotesk\1/g, "Inter").replace(/(?<!@font-face\{)font-family:Montserrat/g, "font-family:Inter");
+  t = t.replace(/family=Schibsted\+Grotesk:wght@400;500;600;700;800&(?:amp;)?family=Spline\+Sans\+Mono:wght@500/g, "family=Gilda+Display&family=Inter:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@500");
+  return t;
+}
+function rsEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function rsPath(p) { p = String(p || "/").replace(/\.html$/, ""); return p.length > 1 ? p.replace(/\/$/, "") : p; }
+// Text for the inside of a bundled page's template (a JSON string).
+function rsJson(s) { return JSON.stringify(s).slice(1, -1).replace(/<\//g, "<\\u002F").replace(/<!/g, "<\\u0021"); }
+
+// ---- the "1% + VAT" headline wording (titles, descriptions, main headings; the fees pages are left alone) ----
+const RS_FEE_KEEP = /^\/(fees|faq|terms|seller-terms|auction-terms|instruct|guides\/estate-agent-fees|guides\/.*fees)/;
+function rsFeeLine(s) {
+  return s
+    .replace(/Sell on the Open Market for 1% \+ VAT/g, "Sell on the Open Market, Every Fee Published")
+    .replace(/: sell for 1% \+ VAT/g, ": clear fees, no sale no fee")
+    .replace(/, plus estate agency at 1% \+ VAT/g, ", plus estate agency")
+    .replace(/ \| 1% \+ VAT/g, " | Clear, published fees")
+    .replace(/, for 1% \+ VAT/g, "")
+    .replace(/ for 1% \+ VAT, no sale no fee/g, " with every fee published, no sale no fee")
+    .replace(/ for 1% \+ VAT with no sale no fee/g, " with every fee published and no sale no fee")
+    .replace(/ for 1% \+ VAT\b/g, " with every fee published")
+    .replace(/Estate agency 1% \+ VAT, no sale no fee/g, "Estate agency with every fee published, no sale no fee")
+    .replace(/\. 1% \+ VAT, no sale no fee/g, ". Every fee published, no sale no fee")
+    .replace(/, and our 1% \+ VAT, no sale no fee service/g, ", and our no sale, no fee service")
+    .replace(/, with our 1% \+ VAT agency fee and 1\.5% \+ VAT auction fee compared/g, ", with agency and auction fees compared")
+    .replace(/estate agency at 1% and auction at 1\.5%/g, "estate agency and auction")
+    .replace(/ launching soon at 1\.5% \+ VAT/g, " launching soon");
+}
+function rsFees(html, p) {
+  if (RS_FEE_KEEP.test(p)) return html;
+  return html
+    .replace(/<title>[^<]*<\/title>/g, rsFeeLine)
+    .replace(/<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" content="[^"]*"/g, rsFeeLine)
+    .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/g, (m) => (m.length < 600 ? rsFeeLine(m) : m))
+    // the same three places inside a bundled page's template
+    .replace(/<title>[^<]*<\\u002Ftitle>/g, rsFeeLine)
+    .replace(/<meta (?:name|property)=\\"(?:description|og:title|og:description|twitter:title|twitter:description)\\" content=\\"(?:[^"\\]|\\[^"])*\\"/g, rsFeeLine)
+    .replace(/<h1\b[^>]*>[\s\S]*?<\\u002Fh1>/g, (m) => (m.length < 900 ? rsFeeLine(m) : m));
+}
+
+// ---- recently sold nearby (HM Land Registry figures already kept for the price guide) ----
+const RS_TOWNS = [["ST1", "Hanley"], ["ST3", "Longton"], ["ST4", "Stoke"], ["ST6", "Burslem"], ["ST5", "Newcastle"]];
+const RS_TYPE = { D: "Detached house", S: "Semi-detached house", T: "Terraced house", F: "Flat" };
+let RS_NEAR = { at: 0, html: "" };
+function rsTitle(s) { return String(s || "").toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
+function rsDate(n) { const s = String(n), M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; return +s.slice(6, 8) + " " + M[+s.slice(4, 6) - 1] + " " + s.slice(0, 4); }
+async function rsNearby() {
+  if (RS_NEAR.html && Date.now() - RS_NEAR.at < 6 * 3600 * 1000) return RS_NEAR.html;
+  try {
+    const sets = await Promise.all(RS_TOWNS.map(async ([d, town]) => {
+      const r = await fetch(RS_SOLD_DATA + d + ".json", { cf: { cacheTtl: 21600, cacheEverything: true } });
+      if (!r.ok) return [];
+      const j = await r.json();
+      return (j.s || []).filter((x) => x[9] === "A" && RS_TYPE[x[3]] && x[8]).slice(0, 6).map((x) => ({ d: x[0], p: x[1], t: RS_TYPE[x[3]], ten: x[4] === "F" ? "Freehold" : "Leasehold", st: rsTitle(x[8]), town, dist: d }));
+    }));
+    const all = [].concat(...sets);
+    if (all.length < 6) return RS_NEAR.html;
+    const card = (x, show) => '<li class="hx-sold-card" data-town="' + x.town + '"' + (show ? "" : " hidden") + '><p class="hx-sold-price">&pound;' + Number(x.p).toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + rsEsc(x.st) + ", " + x.town + '</p><p class="hx-sold-meta">' + x.t + " &middot; " + x.ten + " &middot; " + x.dist + '</p><p class="hx-sold-date">Sold ' + rsDate(x.d) + "</p></li>";
+    const top = all.slice().sort((a, b) => b.d - a.d).slice(0, 6);
+    const year = String(top[0].d).slice(0, 4);
+    const html = '<section class="hx-sold" id="recently-sold-nearby"><div class="hx-sold-head"><p class="hx-eyebrow">Local market</p><h2>Recently sold nearby</h2><p>The latest completed sales near you, straight from HM Land Registry. Updated every month.</p><div class="hx-sold-tabs"><button type="button" class="on" data-town="" aria-pressed="true">All towns</button>' +
+      RS_TOWNS.map(([d, t]) => '<button type="button" data-town="' + t + '" aria-pressed="false">' + t + "</button>").join("") + '</div></div><ul class="hx-sold-grid">' +
+      top.map((x) => card(Object.assign({}, x, { town: x.town }), true).replace('data-town="' + x.town + '"', 'data-town=""')).join("") + all.map((x) => card(x, false)).join("") +
+      '</ul><p class="hx-sold-foot"><a href="/price-guide">See every sale on your street</a> &middot; Contains HM Land Registry data &copy; Crown copyright and database right ' + year + ". This data is licensed under the Open Government Licence v3.0.</p></section>";
+    RS_NEAR = { at: Date.now(), html };
+    return html;
+  } catch (e) { return RS_NEAR.html; }
+}
+
+// ---- sold homes ----
+function rsImg(slug, n, small) { return "/sold-media/" + slug + "/" + String(n).padStart(2, "0") + (small ? "-s" : "") + ".jpg"; }
+function rsSoldCard(h) {
+  return '<li class="hx-ours-card"><a href="/sold/' + h.slug + '"><div class="hx-ours-img"><img src="' + rsImg(h.slug, 1, true) + '" alt="' + rsEsc(h.alt[0]) + '" loading="lazy" width="800" height="600"><span class="hx-ours-tag">Sold</span></div><p class="hx-sold-price">&pound;' + h.price.toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + h.street + ", " + h.town + '</p><p class="hx-sold-meta">' + h.kind + (h.ours ? " &middot; Sold by Assured Estates" : "") + '</p><p class="hx-ours-g">' + h.note + "</p></a></li>";
+}
+function rsSoldGrid(list) { return '<ul class="hx-ours-grid hx-ours-3">' + list.map(rsSoldCard).join("") + "</ul>"; }
+function rsOurs() {
+  return '<section class="hx-ours" id="recently-sold"><div class="hx-sold-head"><p class="hx-eyebrow">Sold</p><h2>Recently sold</h2><p>Homes and commercial property we have sold, and projects our founders have delivered.</p></div>' + rsSoldGrid(RS_SOLD) + '<p class="hx-ours-more"><a class="hx-btn" href="/sold"><span>See all sold homes</span>' + RS_ARROW + "</a></p></section>";
+}
+const RS_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+function rsMapBox(h) {
+  if (h.nomap || !RS_ENV || !RS_ENV.GOOGLE_MAPS_KEY) return "";
+  const k = encodeURIComponent(RS_ENV.GOOGLE_MAPS_KEY), q = encodeURIComponent(h.where);
+  const map = "https://www.google.com/maps/embed/v1/place?key=" + k + "&q=" + q + "&zoom=" + (h.zoom || 15);
+  const sv = h.ll ? "https://www.google.com/maps/embed/v1/streetview?key=" + k + "&location=" + h.ll + (h.heading != null ? "&heading=" + h.heading : "") + "&fov=80" : "";
+  return '<section class="cs-map" aria-label="Map"><h2>Where it is</h2><p class="cs-map-note">' + rsEsc(h.street + ", " + h.town) + ". The map shows the street, not the exact " + (h.noun === "hotel" ? "building" : "house") + ".</p>" +
+    '<div class="rs-map" data-map="' + rsEsc(map) + '"' + (sv ? ' data-sv="' + rsEsc(sv) + '"' : "") + '><div class="rs-map-btns"><button type="button" class="hx-btn" data-rs-map="map"><span>Show map</span>' + RS_ARROW + "</button>" + (sv ? '<button type="button" class="hx-btn" data-rs-map="sv"><span>Show Street View</span>' + RS_ARROW + "</button>" : "") + '</div><p class="rs-map-small">The map comes from Google and loads only when you ask for it.</p></div></section>';
+}
+function rsSoldPage(h) {
+  const facts = [["Sold for", "&pound;" + h.price.toLocaleString("en-GB")]].concat(h.facts);
+  const gal = h.alt.map((a, i) => '<figure' + (i === h.alt.length - 1 && h.wideLast ? ' class="cs-wide"' : "") + '><a href="' + rsImg(h.slug, i + 1) + '"><img src="' + rsImg(h.slug, i + 1, true) + '" alt="' + rsEsc(a) + '" loading="lazy"></a></figure>').join("");
+  const others = RS_SOLD.filter((x) => x.slug !== h.slug).slice(0, 3);
+  return '<main class="hx-home hx-pg cs">' +
+    '<nav class="cs-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/sold">Sold</a><span>/</span>' + h.street + "</nav>" +
+    '<section class="cs-top"><div class="cs-top-tx"><p class="hx-eyebrow">' + (h.ours ? "Sold by Assured Estates" : "Sold &middot; " + h.note) + "</p><h1>" + h.street + ", " + h.town + '</h1><p class="cs-lede">' + h.lede + '</p><dl class="cs-facts">' + facts.map((f) => "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>").join("") + "</dl></div>" +
+    '<figure class="cs-hero"><img src="' + rsImg(h.slug, 1) + '" alt="' + rsEsc(h.alt[0]) + '" width="1600" height="1200"><span class="hx-ours-tag">Sold</span></figure></section>' +
+    '<section class="cs-cols"><div><h2>About this ' + h.noun + "</h2>" + h.about.map((p) => "<p>" + p + "</p>").join("") + "</div>" +
+    '<aside class="cs-cta"><h2>Thinking of selling nearby?</h2><p>We will tell you what your property is worth, in writing, within one working day. It is free and there is no obligation.</p><a class="hx-btn cs-btn" href="/sell#form"><span>Book a free valuation</span>' + RS_ARROW + '</a><a class="hx-btn hx-btn-wa" href="https://wa.me/441218150208"><span>WhatsApp us</span></a></aside></section>' +
+    '<section class="cs-galwrap"><h2>Photos</h2><div class="cs-gal">' + gal + "</div></section>" +
+    (h.plan ? '<section class="cs-plan"><h2>Floorplan</h2><figure><img src="/sold-media/' + h.slug + '/floorplan.png" alt="Floorplan of ' + rsEsc(h.street) + '" loading="lazy"></figure><p>For guidance only. Not to scale.</p></section>' : "") +
+    rsMapBox(h) +
+    '<section class="hx-ours cs-more"><div class="hx-sold-head"><h2>More sold property</h2></div>' + rsSoldGrid(others) + "</section></main>";
+}
+function rsSoldIndex() {
+  return '<main class="hx-home hx-pg cs"><nav class="cs-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Sold</nav><section class="cs-index"><p class="hx-eyebrow">Sold</p><h1>Recently sold</h1><p class="cs-lede">Homes and commercial property we have sold, and projects our founders have delivered.</p></section>' +
+    '<section class="hx-ours cs-list">' + rsSoldGrid(RS_SOLD) + '</section><section class="hx-statement hx-fees"><h2>Want yours on this page?</h2><p>A written valuation within one working day, with the reasons behind it. No sale, no fee.</p><a class="hx-btn" href="/sell#form"><span>Book a free valuation</span>' + RS_ARROW + "</a></section></main>";
+}
+// A sold page borrows the frame (header, footer, styles) of an ordinary page of the site.
+async function rsFrame(request, inner, env, ctx) {
+  const url = new URL(request.url), src = new Request(url.origin + "/glossary", { headers: request.headers });
+  const res = await inner.fetch(src, env, ctx);
+  if (!res || res.status !== 200) return null;
+  return res;
+}
+function rsMeta(html, title, desc, path) {
+  const canon = "https://assuredestates.co.uk" + path;
+  let h = html.replace(/<title>[^<]*<\/title>/, "<title>" + rsEsc(title) + "</title>");
+  h = h.replace(/(<meta name="description" content=")[^"]*"/, "$1" + rsEsc(desc) + '"');
+  h = h.replace(/(<link rel="canonical" href=")[^"]*"/, "$1" + canon + '"');
+  h = h.replace(/(<meta property="og:title" content=")[^"]*"/, "$1" + rsEsc(title) + '"').replace(/(<meta property="og:description" content=")[^"]*"/, "$1" + rsEsc(desc) + '"').replace(/(<meta property="og:url" content=")[^"]*"/, "$1" + canon + '"');
+  h = h.replace(/(<meta name="twitter:title" content=")[^"]*"/, "$1" + rsEsc(title) + '"').replace(/(<meta name="twitter:description" content=")[^"]*"/, "$1" + rsEsc(desc) + '"');
+  h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  return h;
+}
+async function rsSoldRoute(request, p, inner, env, ctx) {
+  let m, main, title, desc;
+  if (p === "/sold") { main = rsSoldIndex(); title = "Recently sold homes and commercial property | Assured Estates"; desc = "Homes sold by Assured Estates and projects delivered by our founders across Staffordshire and the West Midlands, with photos and sold prices."; }
+  else if ((m = /^\/sold\/([a-z0-9-]+)$/.exec(p))) {
+    const h = RS_SOLD.find((x) => x.slug === m[1]);
+    if (!h) return null;
+    main = rsSoldPage(h); title = h.street + ", " + h.town + ": sold for £" + h.price.toLocaleString("en-GB") + " | Assured Estates"; desc = h.lede.replace(/&pound;/g, "£").replace(/&rsquo;/g, "’");
+  } else return null;
+  const frame = await rsFrame(request, inner, env, ctx);
+  if (!frame) return null;
+  let html = await frame.text();
+  const a = html.indexOf("<main"), b = html.indexOf("</main>");
+  if (a < 0 || b < 0) return null;
+  // everything the frame page carried between its header and footer goes; the sold page takes its place
+  html = html.slice(0, a) + main + html.slice(b + 7);
+  html = rsMeta(html, title, desc, p);
+  html = await rsHtml(html, p, true);
+  const hd = new Headers(frame.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
+  hd.set("content-type", "text/html; charset=utf-8"); hd.set("cache-control", "public, max-age=300");
+  return new Response(html, { status: 200, headers: hd });
+}
+async function rsMedia(request, p, ctx) {
+  const m = /^\/sold-media\/([a-z0-9-]+)\/([a-z0-9-]+\.(jpg|png))$/.exec(p);
+  if (!m || !RS_SOLD.some((x) => x.slug === m[1])) return new Response("Not found", { status: 404 });
+  const key = new Request(new URL(request.url).origin + p + "?v=__MEDIA_SHA__");
+  let cache = null;
+  try { cache = caches.default; const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
+  const r = await fetch(RS_MEDIA + m[1] + "/" + m[2], { cf: { cacheTtl: 86400 * 30, cacheEverything: true } });
+  if (!r.ok) return new Response("Not found", { status: 404 });
+  const out = new Response(r.body, { status: 200, headers: { "content-type": m[3] === "png" ? "image/png" : "image/jpeg", "cache-control": "public, max-age=2592000, immutable", "x-content-type-options": "nosniff" } });
+  try { if (cache) { const put = cache.put(key, out.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); } } catch (e) {}
+  return out;
+}
+
+// ---- maps on town and contact pages (only when the Google Maps key is set on the Worker) ----
+const RS_TOWN_MAP = /^\/(?:estate-agents|property-auction)-([a-z-]+)$/;
+function rsPlaceMap(html, p) {
+  if (!RS_ENV || !RS_ENV.GOOGLE_MAPS_KEY || html.indexOf("rs-map") >= 0) return html;
+  let q = "", head = "", zoom = 12;
+  const m = RS_TOWN_MAP.exec(p);
+  if (m) { const name = rsTitle(m[1].replace(/-/g, " ")).replace(/ Upon /g, " upon ").replace(/ Under /g, "-under-").replace(/ On /g, "-on-"); q = name + ", UK"; head = "Map of " + name; if (/shire$/.test(m[1])) zoom = 9; }
+  else if (p === "/contact" || p === "/areas") { q = "Staffordshire and West Midlands, UK"; head = "The area we cover"; zoom = 8; }
+  if (!q) return html;
+  const src = "https://www.google.com/maps/embed/v1/place?key=" + encodeURIComponent(RS_ENV.GOOGLE_MAPS_KEY) + "&q=" + encodeURIComponent(q) + "&zoom=" + zoom;
+  const box = '<section class="rs-mapband" aria-label="Map"><div class="rs-mapband-in"><h2>' + head + '</h2><div class="rs-map" data-map="' + rsEsc(src) + '"><div class="rs-map-btns"><button type="button" class="hx-btn" data-rs-map="map"><span>Show map</span>' + RS_ARROW + '</button></div><p class="rs-map-small">The map comes from Google and loads only when you ask for it.</p></div></div></section>';
+  const i = html.indexOf("</main>");
+  return i < 0 ? html : html.slice(0, i) + box + html.slice(i);
+}
+
+// ---- the page ----
+async function rsHtml(html, path, mapped) {
+  if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
+  if (html.indexOf('id="rs-css"') >= 0) return html;
+  const p = rsPath(path);
+  let h = html, home = false;
+  if (p === "/") {
+    const a = h.indexOf("<main"), b = h.indexOf("</main>");
+    if (a >= 0 && b > a) {
+      const old = h.slice(a, b);
+      const news = /<section class="egh egh-news" id="latest">[\s\S]*?<\/section>\s*<script>[\s\S]*?<\/script>/.exec(old);
+      let main = RS_HOME.replace("<!--RS_OURS-->", rsOurs()).replace("<!--RS_NEARBY-->", await rsNearby()).replace("<!--RS_NEWS-->", news ? news[0] : "");
+      h = h.slice(0, a) + '<main class="hx-home">' + main + h.slice(b);
+      home = true;
+    }
+  }
+  h = rsFees(h, p);
+  if (home) {
+    h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the West Midlands</title>");
+    h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the West Midlands. Every fee published, no sale no fee."');
+  }
+  h = rsPlaceMap(h, p);
+  // footer: the name without the icon
+  if (RS_WM) h = h.replace(/<svg class="aef-mark"[\s\S]*?<\/svg>/, RS_WM).replace(/<svg class=\\"aef-mark\\"[\s\S]*?<\\u002Fsvg>/, () => rsJson(RS_WM));
+  h = rsColours(h);
+  const cls = "rs" + (home ? " rs-home" : " rs-in");
+  h = h.replace(/<html\b([^>]*)>/, (m, a) => (/class="/.test(a) ? "<html" + a.replace(/class="/, 'class="' + cls + " ") + ">" : "<html" + a + ' class="' + cls + '">'));
+  const head = RS_FONTS + '<style id="rs-css">' + RS_CSS + "</style>";
+  const hdr = RS_HDR.replace('class="hx-hdr"', 'class="hx-hdr' + (home ? "" : " hx-solid hx-inner") + '"');
+  const js = "<script>" + RS_JS + "</script>";
+  const i = h.indexOf("</head>");
+  h = h.slice(0, i) + head + h.slice(i);
+  h = h.replace(/<body\b[^>]*>/, (m) => m + hdr);
+  const j = h.lastIndexOf("</body>");
+  h = j < 0 ? h + js : h.slice(0, j) + js + h.slice(j);
+  // bundled pages rebuild themselves from a template kept in a script: the same goes into the template
+  const t = h.indexOf('<script type="__bundler/template">');
+  if (t >= 0) {
+    const th = h.indexOf("<\\u002Fhead>", t);
+    if (th >= 0) {
+      h = h.slice(0, th) + rsJson(head) + h.slice(th);
+      const tb = h.indexOf("<body", th);
+      if (tb >= 0) { const te = h.indexOf(">", tb) + 1; h = h.slice(0, te) + rsJson(hdr + js) + h.slice(te); }
+      h = h.replace(/(<script type="__bundler\/template">"<!DOCTYPE html>\\n<html\b)/, '$1 class=\\"' + cls + '\\"');
+    }
+  }
+  return h;
+}
+async function rsFetch(request, env, ctx, inner) {
+  if (!RS_ON) return inner.fetch(request, env, ctx);
+  RS_ENV = env || {};
+  const url = new URL(request.url), p = rsPath(url.pathname);
+  if (request.method === "GET" || request.method === "HEAD") {
+    try {
+      if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);
+      if (p === "/sold" || p.indexOf("/sold/") === 0) {
+        if (url.pathname !== p) return Response.redirect(url.origin + p, 301);
+        const r = await rsSoldRoute(request, p, inner, env, ctx);
+        if (r) return r;
+      }
+    } catch (e) {}
+  }
+  const res = await inner.fetch(request, env, ctx);
+  if (request.method !== "GET" || !res) return res;
+  const type = res.headers.get("content-type") || "";
+  const isHtml = type.includes("text/html"), isCss = type.includes("text/css"), isMap = p === "/sitemap.xml" && res.status === 200;
+  if (!(isHtml && (res.status === 200 || res.status === 404)) && !(isCss && res.status === 200) && !isMap) return res;
+  const spare = res.clone();
+  try {
+    const text = await res.text();
+    let out;
+    if (isMap) {
+      const add = ["/sold"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
+      out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
+    } else out = isCss ? rsColours(text) : await rsHtml(text, url.pathname);
+    const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");
+    return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
+  } catch (e) { return spare; }
+}
+// ---------- end of Restyle v1 ----------

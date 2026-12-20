@@ -1,0 +1,114 @@
+/* ---- every page ---- */
+html.rs{scroll-padding-top:96px}
+html.rs body{background:#fff!important;color:#1E2328}
+html.rs-in body{padding-top:78px!important}
+html.rs header.site,html.rs .ae-page header{display:none!important}
+html.rs body :is(h1,h2):not(#x):not(#y),html.rs body :is(h1,h2):not(#x):not(#y) *,html.rs body :is(.hx-wordmark,.hx-circle,.hx-circle span,.hx-sold-price,.hx-steps li small,.cs-facts dd):not(#x):not(#y){font-family:var(--serif)!important;font-weight:400!important}
+html.rs body :is(h1,h2):not(#x):not(#y){letter-spacing:-.012em!important}
+html.rs-in body h1:not(#x):not(#y){letter-spacing:-.02em!important;line-height:1.06!important}
+html.rs .hx-hdr,html.rs .hx-hdr *,html.rs .hx-panel,html.rs .hx-panel *{font-family:var(--sans)!important}
+.hx-hdr.hx-inner{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hx-hdr .hx-name{color:inherit;display:block;line-height:0}
+.hx-hdr .hx-wa{color:#fff!important}
+.hx-hdr .hx-val,.hx-hdr .hx-words a{color:inherit!important;text-decoration:none!important}
+.hx-hdr .hx-val{border-bottom:1px solid currentColor}
+.hx-menu{font-family:var(--sans)}
+.hx-panel a{text-decoration:none}
+.hx-panel-foot a{text-decoration:underline!important;text-underline-offset:4px}
+.hx-open body{overflow:hidden}
+.hx-burger{border-radius:50%!important}
+@media (max-width:860px){html.rs-in body{padding-top:68px!important}html.rs{scroll-padding-top:80px}}
+/* links and buttons inside the new sections never pick up the old site's link colours */
+.hx-home a{text-decoration:none}
+.hx-home .hx-links a,.hx-home .hx-sold-foot a,.hx-home .hx-band-foot a{text-decoration:underline;text-underline-offset:4px;border-bottom:0}
+.hx-home .hx-band-foot a{color:#fff!important}
+.hx-home .hx-btn{color:var(--ink)!important}
+.hx-home .hx-btn.hx-btn-wa{color:#fff!important}
+.hx-home .hx-svc-auc .hx-btn{color:#fff!important}
+.hx-home .hx-door{color:var(--door-ink)!important}
+.hx-home .hx-door.hx-door-auc{color:var(--auc-ink)!important}
+.hx-home .hx-circle{color:var(--btn-ink)!important}
+.hx-home .hx-bar,.hx-home .hx-bar *{color:#1E2328!important}
+.hx-home .hx-h1{color:#fff;max-width:none}
+.hx-home .hx-ours-card a{display:block;color:inherit!important}
+.hx-home .hx-ours-img{overflow:hidden}
+.hx-home .hx-ours-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hx-home .hx-ours-card a:hover img{transform:scale(1.03)}
+.hx-ours-3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;max-width:1240px}
+.hx-ours-more{text-align:center}
+.hx-sold-card[hidden]{display:none}
+.hx-sold-tabs button{font-family:var(--sans)}
+@media(max-width:900px){.hx-ours-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.hx-ours-3{grid-template-columns:minmax(0,1fr)!important}}
+/* the news strip kept from the old homepage */
+.hx-home .egh-news{max-width:none!important;margin:0!important;padding:90px var(--pad) 110px!important;border-top:1px solid var(--line);background:#fff!important}
+/* ---- sold home pages ---- */
+.cs{padding-bottom:0}
+.cs-crumbs{padding:26px var(--pad) 0;font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.cs-crumbs a{color:var(--mute)!important;text-decoration:underline!important;text-underline-offset:3px}
+.cs-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;padding:34px var(--pad) 70px}
+.cs h1{font-size:clamp(36px,4.4vw,62px)!important;margin:14px 0 18px!important}
+.cs .hx-eyebrow{color:var(--pop);opacity:1}
+.cs-lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:34em}
+.cs-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.cs-facts div{padding:16px 0;border-bottom:1px solid var(--line)}
+.cs-facts dt{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cs-facts dd{margin:6px 0 0;font-size:26px;line-height:1.15}
+.cs-hero{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.cs-hero img{width:100%;height:100%;object-fit:cover}
+.cs-cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,100px);padding:0 var(--pad) 90px;align-items:start}
+.cs-cols p{margin-top:16px;max-width:38em}
+.cs-cta{background:var(--soft);padding:34px}
+.cs-cta h2{font-size:clamp(26px,2.4vw,34px)!important}
+.cs-cta .hx-btn{width:100%;justify-content:space-between;margin-top:22px}
+.cs-cta .cs-btn{background:var(--btn);border-color:var(--btn);color:#fff!important}
+.cs-cta .hx-btn-wa{justify-content:center;margin-top:10px}
+.cs-galwrap,.cs-plan,.cs-map{padding:0 var(--pad) 90px}
+.cs-galwrap h2,.cs-plan h2,.cs-map h2{margin-bottom:26px}
+.cs-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cs-gal figure{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.cs-gal figure.cs-wide{grid-column:1/-1;aspect-ratio:21/9}
+.cs-gal a{display:block;width:100%;height:100%}
+.cs-gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cs-gal a:hover img{transform:scale(1.03)}
+.cs-plan figure{border:1px solid var(--line);padding:clamp(14px,3vw,40px);max-width:980px}
+.cs-plan img{width:100%;height:auto}
+.cs-plan p,.cs-map-note{margin-top:12px;font-size:14px;color:var(--mute)}
+.cs-map h2{margin-bottom:8px}
+.cs-map-note{margin:0 0 22px}
+.cs-more{padding-top:80px}
+.cs-index{padding:34px var(--pad) 50px;max-width:900px}
+.cs-list{border-top:0;padding-top:0}
+/* ---- maps (load only on request) ---- */
+.rs-map{border:1px solid var(--line,#D8DDE2);background:var(--soft,#F1F3F5);padding:28px;max-width:1100px}
+.rs-map-btns{display:flex;flex-wrap:wrap;gap:12px}
+.rs-map .hx-btn{margin-top:0;background:#fff;cursor:pointer;font-family:var(--sans)}
+.rs-map .hx-btn[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff!important}
+.rs-map-small{margin:14px 0 0!important;font-size:13px;color:var(--mute,#56606A)}
+.rs-map iframe{display:block;width:100%;height:min(62vh,520px);border:0;margin-top:20px;background:#fff}
+.rs-mapband{padding:60px 0;border-top:1px solid var(--line,#D8DDE2)}
+.rs-mapband-in{max-width:1200px;margin:0 auto;padding:0 48px}
+.rs-mapband h2{margin:0 0 22px!important}
+.rs-mapband .hx-btn{display:inline-flex;align-items:center;gap:22px;min-height:56px;padding:0 24px;border:1px solid #1E2328;color:#1E2328;font:600 16px/1 var(--sans)}
+.rs-mapband .hx-btn svg{width:40px;height:12px}
+@media (max-width:860px){
+  .cs-top,.cs-cols{grid-template-columns:minmax(0,1fr);padding-bottom:56px}
+  .cs-hero{order:-1}
+  .cs-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cs-gal figure.cs-wide{aspect-ratio:4/3}
+  .cs-galwrap,.cs-plan,.cs-map{padding-bottom:60px}
+  .cs-facts dd{font-size:22px}
+  .rs-map{padding:18px}
+  .rs-map .hx-btn{width:100%}
+  .rs-mapband-in{padding:0 20px}
+}
+
+/* the green WhatsApp rule on the old site adds its own small logo in front of links; ours already has one */
+html.rs .hx-wa::before,html.rs .hx-btn-wa::before,html.rs .hx-panel a::before{content:none!important;display:none!important}
+/* footer: the name without the icon */
+html.rs #ae-foot .aef-logo .hx-wm{display:block;height:44px;width:auto;color:#fff}
+
+/* photos and video on inside pages: square corners like everything else */
+html.rs-in main :is(img,video,picture,figure,iframe){border-radius:0!important}
+/* small labels above the sold sections: dark enough to read */
+html.rs .hx-home .hx-sold-head .hx-eyebrow{color:var(--mute);opacity:1}
