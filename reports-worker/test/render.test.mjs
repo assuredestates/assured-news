@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -22,13 +22,19 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 const index = read("index.json");
 const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)),
   ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index)];
+const streets = read("street/index.json");
+const streetPages = Object.keys(streets).flatMap((d) => { const sd = read(`street/${d}.json`); return streets[d].map((u) => streetPage(sd, u, index)); });
+const nReports = pages.length;
+pages.push(...streetPages);
 const known = new Set(pages.map((p) => p.path));
 const isPlace = (p) => index.places.some((x) => p.path === "/estate-agents-" + x.slug);
 // pages of the main site that these pages link to: one estate agency and one auction page per town
 const mainSite = new Set(index.towns.flatMap((t) => ["/estate-agents-" + t.slug, "/property-auction-" + t.slug]));
 
 test("there is a page for the hub, every town (report and valuation), every postcode, every neighbourhood and probate valuations", () => {
-  assert.equal(pages.length, 1 + 2 * index.towns.length + index.districts.length + index.places.length + 1);
+  assert.equal(nReports, 1 + 2 * index.towns.length + index.districts.length + index.places.length + 1);
+  assert.equal(streetPages.length, index.street_pages);
+  assert.ok(streetPages.length >= 1000);
   assert.ok(index.places.length >= 10);
   assert.equal(known.size, pages.length, "page addresses are unique");
   assert.ok(index.towns.length >= 20 && index.districts.length >= 100);
@@ -123,7 +129,7 @@ test("merge puts a page inside the site's header and footer", () => {
 });
 
 test("sitemap lists every report once", () => {
-  const xml = sitemapXml(index);
+  const xml = sitemapXml(index, undefined, streets);
   assert.equal((xml.match(/<loc>/g) || []).length, pages.length);
   for (const p of pages) assert.ok(xml.includes(`<loc>https://assuredestates.co.uk${p.path}</loc>`));
   assert.ok(xml.includes(`<lastmod>${index.built}</lastmod>`));
@@ -194,5 +200,40 @@ test("worker serves the reports and leaves everything else to the main site", as
     const before = dataCalls;
     await get("/house-prices/st4");
     assert.equal(dataCalls, before, "figures are kept in memory between requests");
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test("a street page shows its own sales and never a house number", () => {
+  const sd = read("street/ST4.json"), u = streets.ST4[0], o = sd.streets[u];
+  const p = streetPage(sd, u, index, undefined, { mapKey: "k" });
+  assert.equal(p.path, "/house-prices/st4/" + u);
+  assert.ok(p.h1.startsWith(o.s + ", ST4"));
+  assert.ok(p.main.includes(gbp(o.med)) && p.main.includes(`Show ${esc(o.s)} on a map`) && p.main.includes("data-rp-svh"));
+  assert.equal((p.main.match(/<tr[ >]/g) || []).length >= o.sales.length, true);
+  assert.ok(o.n >= 8 && o.sales.length >= o.n);
+  // the data holds a month, a price, a type, a tenure and a new-build flag for each sale: nothing that names a house
+  for (const d of Object.keys(streets)) for (const x of Object.values(read(`street/${d}.json`).streets)) {
+    for (const r of x.sales) assert.ok(r.length === 5 && r[0] > 202000 && r[0] < 210000 && typeof r[1] === "number" && "DSTF".includes(r[2]));
+    assert.ok(!/^\d/.test(x.s), x.s);
+  }
+  // the postcode report links to it
+  const dp = districtPage(read("district/ST4.json"), index);
+  assert.ok(dp.main.includes(`href="/house-prices/st4/${u}"`));
+});
+
+test("worker serves a street page and answers 404 for a street it does not have", async () => {
+  globalThis.fetch = async (u) => {
+    const f = String(u).replace("https://data.test/reports/", "");
+    return fs.existsSync(path.join(DATA, f)) ? new Response(fs.readFileSync(path.join(DATA, f), "utf8"), { status: 200 }) : new Response("no", { status: 404 });
+  };
+  try {
+    const u = streets.ST4[0];
+    const ok = await get("/house-prices/st4/" + u);
+    assert.equal(ok.status, 200);
+    const html = await ok.text();
+    assert.ok(html.includes(`<link rel="canonical" href="https://assuredestates.co.uk/house-prices/st4/${u}">`) && html.includes(">HEADER<"));
+    assert.equal((await get("/house-prices/st4/no-such-street")).status, 404);
+    assert.equal((await get("/house-prices/zz99/" + u)).status, 404);
+    assert.equal((await get("/house-prices/ST4/" + u.toUpperCase())).status, 301);
   } finally { globalThis.fetch = realFetch; }
 });
