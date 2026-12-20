@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Build the figures behind the market report pages (/market-reports and /house-prices/...).
+
+Reads the sold-price files that build.py writes (site-data/sold/<district>.json) and writes small, ready-to-show
+files to site-data/reports/: index.json (the hub), town/<slug>.json and district/<district>.json.
+Run after build.py: python3 tools/sold-prices/reports.py
+
+Source: HM Land Registry Price Paid Data, Open Government Licence v3.0. Only standard sales (category A) of
+detached, semi-detached, terraced homes and flats are counted, the same rule the town pages use.
+"""
+import collections, datetime, json, os, re, statistics, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOLD = os.path.join(HERE, "..", "..", "site-data", "sold")
+OUT = os.path.join(HERE, "..", "..", "site-data", "reports")
+sys.path.insert(0, HERE)
+from build import CORE, LISTED  # the districts behind each town page  # noqa: E402
+
+NAMES = json.load(open(os.path.join(HERE, "names.json"), encoding="utf-8"))
+TOWN_NAMES = {"birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry",
+              "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield",
+              "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull",
+              "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent",
+              "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire",
+              "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton"}
+COUNTIES = ("staffordshire", "warwickshire")
+# Fallback for which town report a district belongs to: first match wins (same order as the price guide on the
+# site). parent() below prefers the town pages' own lists (CORE, LISTED) and only then falls back to this.
+TOWN_OF = [(r"^(B46|B49|B50|B80|B95)$", "warwickshire"), (r"^B9[0-4]$", "solihull"), (r"^B7[2-6]$", "sutton-coldfield"),
+           (r"^B7[7-9]$", "tamworth"), (r"^B(6[2-9]|7[01])$", "west-bromwich"), (r"^B\d{1,2}$", "birmingham"),
+           (r"^CV[1-7]$", "coventry"), (r"^CV1[0-2]$", "nuneaton"), (r"^CV2[1-3]$", "rugby"), (r"^CV3[1-4]$", "leamington-spa"),
+           (r"^CV", "warwickshire"), (r"^DY4$", "west-bromwich"), (r"^DY", "dudley"), (r"^ST[57]$", "newcastle-under-lyme"),
+           (r"^ST([1-4]|6)$", "stoke-on-trent"), (r"^ST(1[5-9]|2[01])$", "stafford"), (r"^ST", "staffordshire"),
+           (r"^WS(1[34]|7)$", "lichfield"), (r"^WS(1[12]|15)$", "cannock"), (r"^WS", "walsall"), (r"^WV1[23]$", "walsall"),
+           (r"^WV", "wolverhampton"), (r"^DE1[3-5]$", "burton-upon-trent")]
+NEARBY = {"stoke-on-trent": ["newcastle-under-lyme", "stafford", "staffordshire"], "newcastle-under-lyme": ["stoke-on-trent", "stafford", "staffordshire"],
+          "stafford": ["stoke-on-trent", "cannock", "staffordshire"], "cannock": ["stafford", "lichfield", "walsall"],
+          "lichfield": ["tamworth", "cannock", "sutton-coldfield"], "tamworth": ["lichfield", "sutton-coldfield", "nuneaton"],
+          "burton-upon-trent": ["lichfield", "tamworth", "staffordshire"], "staffordshire": ["stoke-on-trent", "stafford", "lichfield"],
+          "birmingham": ["solihull", "sutton-coldfield", "west-bromwich"], "solihull": ["birmingham", "coventry", "warwickshire"],
+          "sutton-coldfield": ["birmingham", "lichfield", "tamworth"], "west-bromwich": ["birmingham", "dudley", "walsall"],
+          "dudley": ["west-bromwich", "wolverhampton", "birmingham"], "wolverhampton": ["walsall", "dudley", "cannock"],
+          "walsall": ["wolverhampton", "west-bromwich", "cannock"], "coventry": ["nuneaton", "rugby", "solihull"],
+          "nuneaton": ["coventry", "rugby", "tamworth"], "rugby": ["coventry", "leamington-spa", "nuneaton"],
+          "leamington-spa": ["coventry", "rugby", "warwickshire"], "warwickshire": ["leamington-spa", "rugby", "nuneaton"]}
+MIN_DISTRICT_SALES = 20   # a postcode needs this many sales in 12 months to get its own report
+TOWN_STREET_MIN = 5       # sales in 24 months for a street to enter a town's ranking
+DISTRICT_STREET_MIN = 3   # sales in 24 months for a street to be listed on a postcode report
+
+med = lambda v: int(statistics.median(v)) if v else 0
+
+
+def town_of(d):
+    for rx, slug in TOWN_OF:
+        if re.match(rx, d): return slug
+    return ""
+
+
+def parent(d):
+    """The report a postcode district sits under, and whether it is truly inside that place ("core").
+
+    1. the town whose own postcodes (CORE) include it; 2. the price guide's answer, when that town page lists the
+    district or is a county; 3. any other town page that lists it; 4. the price guide's answer as a last resort.
+    A district that is only "around" a town (Halesowen B62 under Dudley) is not core, so pages never say it is in it.
+    """
+    for slug in sorted(CORE):
+        if d in CORE[slug]: return slug, True
+    t = town_of(d)
+    if t in COUNTIES: return t, True
+    if t and d in LISTED.get(t, []): return t, False
+    for slug in sorted(LISTED):
+        if slug not in COUNTIES and d in LISTED[slug]: return slug, False
+    return t, False
+
+
+def pct(a, b):
+    return round((a / b - 1) * 100, 1) if a and b else None
+
+
+def title(s):
+    # "ST PETERS WAY" -> "St Peters Way"; keeps things like "A34" readable
+    return " ".join(w if re.search(r"\d", w) else w.capitalize() for w in s.split())
+
+
+def main():
+    data = {}
+    for f in sorted(os.listdir(SOLD)):
+        if not f.endswith(".json") or f == "towns.json": continue
+        j = json.load(open(os.path.join(SOLD, f)))
+        data[j["d"]] = [r for r in j["s"] if r[9] == "A" and r[3] in "DSTF"]
+    latest = max(r[0] for rows in data.values() for r in rows)
+    ly, lm = latest // 10000, latest // 100 % 100
+
+    def back(m):
+        y, mm = ly, lm - m
+        while mm <= 0: mm += 12; y -= 1
+        return (y * 100 + mm) * 100 + 99
+    c12, c24 = back(12), back(24)
+
+    def block(ds):
+        rows = [(d, r) for d in ds for r in data.get(d, [])]
+        cur = [r for _, r in rows if r[0] > c12]
+        prev = [r for _, r in rows if c24 < r[0] <= c12]
+        o = {"med": med([r[1] for r in cur]), "prev": med([r[1] for r in prev]), "n": len(cur)}
+        o["chg"] = pct(o["med"], o["prev"])
+        o["types"] = []
+        for t in "DSTF":
+            a = [r[1] for r in cur if r[3] == t]; b = [r[1] for r in prev if r[3] == t]
+            o["types"].append({"t": t, "med": med(a), "chg": pct(med(a), med(b)) if len(a) >= 5 and len(b) >= 5 else None, "n": len(a)})
+        q = collections.defaultdict(list)
+        for _, r in rows:
+            q[(r[0] // 10000, (r[0] // 100 % 100 - 1) // 3 + 1)].append(r[1])
+        o["quarters"] = [{"y": k[0], "q": k[1], "med": med(q[k]), "n": len(q[k]), "part": k == (ly, (lm - 1) // 3 + 1)} for k in sorted(q)[-8:]]
+        st = collections.defaultdict(list)
+        for d, r in rows:
+            if r[0] > c24 and r[8]: st[(title(r[8]), d)].append(r)
+        o["_streets"] = st
+        rec = sorted((r for d, r in rows if r[1] >= 50000 and r[8]), key=lambda r: -r[0])
+        dmap = {id(r): d for d, r in rows}
+        o["recent"] = [{"date": r[0], "price": r[1], "street": title(r[8]), "d": dmap[id(r)], "t": r[3], "ten": r[4]} for r in rec[:10]]
+        return o
+
+    def street_row(k, rows, with_d=True):
+        prices = [r[1] for r in rows]
+        o = {"s": k[0], "med": med(prices), "n": len(rows), "lo": min(prices), "hi": max(prices)}
+        if with_d: o["d"] = k[1]
+        if sum(r[5] for r in rows) * 10 >= len(rows) * 6: o["new"] = 1   # mostly brand-new homes
+        return o
+
+    os.makedirs(os.path.join(OUT, "town"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "district"), exist_ok=True)
+    # "built" is the month shown as "Updated"; it only moves when the sales data itself moves.
+    built = datetime.date.today().isoformat()
+    try:
+        old = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8"))
+        if old.get("latest") == latest and old.get("built"): built = old["built"]
+    except (OSError, ValueError):
+        pass
+    index = {"latest": latest, "built": built, "towns": [], "districts": []}
+
+    # postcode reports
+    kept = {}
+    for d in sorted(data, key=lambda x: (re.match(r"[A-Z]+", x).group(0), int(re.search(r"\d+", x).group(0)))):
+        slug, is_core = parent(d)
+        if d not in NAMES or not slug: continue
+        o = block([d])
+        if o["n"] < MIN_DISTRICT_SALES: continue
+        st = o.pop("_streets")
+        o["streets"] = sorted((street_row(k, v, False) for k, v in st.items() if len(v) >= DISTRICT_STREET_MIN), key=lambda x: x["s"])
+        o.update({"d": d, "name": NAMES[d], "town": slug, "town_name": TOWN_NAMES[slug], "core": is_core, "latest": latest, "built": built})
+        kept[d] = o
+    for d, o in kept.items():
+        sib = [x for x in kept if x != d and kept[x]["town"] == o["town"]]
+        num = lambda x: int(re.search(r"\d+", x).group(0))
+        sib.sort(key=lambda x: (abs(num(x) - num(d)), x))
+        o["near"] = [{"d": x, "name": kept[x]["name"], "med": kept[x]["med"]} for x in sib[:8]]
+        json.dump(o, open(os.path.join(OUT, "district", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        index["districts"].append({"d": d, "name": o["name"], "town": o["town"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
+
+    # town and county reports
+    for slug in sorted(TOWN_NAMES):
+        county = slug in COUNTIES
+        mine = [d for d in kept if kept[d]["town"] == slug]          # postcode reports that sit under this one
+        listed = LISTED.get(slug) or CORE[slug]
+        listed = listed + [d for d in mine if d not in listed]
+        core = listed if county else CORE.get(slug) or LISTED[slug]  # a county's own figure counts all its districts
+        o = block(core)
+        st = o.pop("_streets")
+        ranked = sorted((street_row(k, v) for k, v in st.items() if len(v) >= TOWN_STREET_MIN), key=lambda x: (-x["med"], x["s"]))
+        o["top"] = ranked[:10]
+        o["low"] = ranked[-10:][::-1] if len(ranked) >= 20 else []
+        o["streets_ranked"] = len(ranked)
+        o["dists"] = []
+        for d in listed:
+            if d in kept:
+                k = kept[d]
+                o["dists"].append({"d": d, "name": k["name"], "med": k["med"], "chg": k["chg"], "n": k["n"], "core": d in core})
+        o.update({"slug": slug, "name": TOWN_NAMES[slug], "county": county, "core": core, "latest": latest, "built": built,
+                  "near": [{"slug": s, "name": TOWN_NAMES[s]} for s in NEARBY[slug]]})
+        json.dump(o, open(os.path.join(OUT, "town", slug + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        index["towns"].append({"slug": slug, "name": o["name"], "county": o["county"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
+
+    json.dump(index, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "latest", latest)
+
+
+if __name__ == "__main__":
+    main()

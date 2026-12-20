@@ -1,0 +1,1103 @@
+// ---------- Growth v1 (20 Dec 2026): forms on every page, calculators on relevant pages, links between pages,
+// searched-for wording, and an instant valuation that only uses sales within a quarter of a mile ----------
+// thanby 20 Dec 2026: "we need backlinks on the website, calcualtors fixated to all pages where relevant (how aura
+// capital does it)", "Go 0.25 miles for valuations max", "in every page the forms need to be on every page so they
+// fill forms in within the page rather than being taken to another page".
+// WIRING (three line edits, all inside the "Next improvements" block):
+//   1. in nxRoute, as its first line:   { const gr = await grRoute(request); if (gr) return gr; }
+//   2. in nxAfter, the html line wraps its value in grAfter(..., path)
+//   3. in the default export's fetch, as its first line:   GR_ENV = env;
+// UNDO: delete this block and revert those three edits.
+let GR_ENV = null;
+function grEsc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+// Text for the JSON page template of the bundler pages: quotes escaped, "</" written as "<\u002F".
+function grTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+function grCount(h, a) { return h.split(a).length - 1; }
+function grFn(fn, arg) { return "<script>(" + fn.toString() + ")(" + JSON.stringify(arg === undefined ? null : arg) + ");</script>"; }
+function grHead(h, css, id) {
+  if (h.includes('id="' + id + '"')) return h;
+  const i = h.indexOf("</head>");
+  return i < 0 ? h : h.slice(0, i) + css + h.slice(i);
+}
+// Page-specific pieces are wrapped in <!--gr--> ... <!--/gr--> so a page built from another page's frame can drop them.
+function grStrip(h) { return h.replace(/<!--gr-->[\s\S]*?<!--\/gr-->/g, ""); }
+function grBody(h, tag) { const i = h.lastIndexOf("</body>"); return i < 0 ? h : h.slice(0, i) + tag + h.slice(i); }
+
+// ---- Growth v1 (1): one enquiry form on every page. On pages with a side column it takes the place of the
+// "Free valuation" box; everywhere else it sits in a band above the footer. Links and buttons that used to open
+// /sell#form now scroll to the form on the same page. Sends to the existing /register/submit. ----
+const GF_SKIP = ["/sell", "/contact", "/register", "/instant-valuation", "/probate-property-auction"];
+const GF_CSS = `<style id="gf-css">
+.gf-card{background:#fff;border:1px solid #E4DED1;border-radius:22px;padding:26px;scroll-margin-top:110px}
+.gf-card>h3{font-size:24px;font-weight:800;line-height:1.2;margin:0 0 8px;color:#181A1F}
+.gf-card>p{color:#5B5E66;font-size:15px;line-height:1.5;margin:0 0 16px}
+.gf-card>small,.gf-form small{display:block;margin-top:12px;color:#5B5E66;font-size:13px;line-height:1.45}
+.gf-card small a{text-decoration:underline;text-underline-offset:2px}
+.gf-form{display:grid;gap:11px;margin:0}
+.gf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gf-form label,.gf-form legend{display:grid;gap:5px;font-weight:600;font-size:14px;line-height:1.3;color:#181A1F;padding:0}
+.gf-form input:not([type=radio]):not(.gf-hp),.gf-form select{font:inherit;font-size:16px;font-weight:400;border:1.5px solid #C9C3B6;border-radius:8px;padding:10px 12px;width:100%;box-sizing:border-box;min-width:0;background:#fff;color:#181A1F;height:44px}
+.gf-form input:focus,.gf-form select:focus{outline:0;border-color:#1E3A6E;box-shadow:0 0 0 3px rgba(30,58,110,.18)}
+.gf-form .gf-bad{border-color:#B3261E!important;background:#FFF6F5!important}
+.gf-form input[name=postcode]{text-transform:uppercase}
+.gf-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.gf-rad{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:400;margin-top:5px}
+.gf-rad label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:15px}
+.gf-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.gf-msg{margin:0;font-size:14.5px;font-weight:600;color:#B3261E}.gf-msg:empty,.gf-ts:empty,.gf-from:empty{display:none}
+.gf-from{margin:0;font-size:14px;color:#181A1F;background:#F6F3EC;border-radius:8px;padding:9px 11px;line-height:1.4}
+.gf-form button{font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;background:var(--coral,#C9A66B);color:#12213F;border-radius:10px;padding:14px;margin-top:2px}
+.gf-form button:hover{filter:brightness(.97)}.gf-form button[disabled]{opacity:.6;cursor:wait}
+.gf-done{background:#EEF6EF;border:1px solid #BFE0C5;border-radius:12px;padding:16px 18px;font-size:16px;line-height:1.5;color:#181A1F}
+.gf-done b{display:block;font-size:18px;margin-bottom:4px}
+.gf-flash{animation:gf-flash 1.4s ease-out 1}
+@keyframes gf-flash{0%{box-shadow:0 0 0 5px rgba(201,166,107,.95)}100%{box-shadow:0 0 0 5px rgba(201,166,107,0)}}
+@media (prefers-reduced-motion:reduce){.gf-flash{animation:none}}
+aside.side.gf-side{position:static}
+@media (min-width:901px) and (min-height:1040px){aside.side.gf-side{position:sticky}}
+.gf-band{background:#ECE6D8;padding:56px 0;margin:0}
+.gf-in{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;box-sizing:border-box}
+.gf-copy h2{font-size:34px;line-height:1.15;margin:0 0 12px;color:#12213F;font-weight:800}
+.gf-copy p{font-size:17px;line-height:1.55;color:#3A3D45;margin:0 0 16px}
+.gf-copy ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:16px;color:#181A1F}
+.gf-copy li{padding-left:28px;position:relative}
+.gf-copy li:before{content:"";position:absolute;left:2px;top:.4em;width:12px;height:6px;border-left:2.5px solid #12213F;border-bottom:2.5px solid #12213F;transform:rotate(-45deg)}
+@media (max-width:900px){.gf-in{grid-template-columns:1fr;gap:22px;padding:0 20px}.gf-band{padding:36px 0}.gf-copy h2{font-size:26px}.gf-card{padding:22px 18px;border-radius:18px}}
+@media (max-width:360px){.gf-two{grid-template-columns:1fr}}
+</style>`;
+const GF_TEXT = {
+  seller: { h: "Free valuation", p: "A written valuation within one working day, from sold prices near you. No obligation.", b: "Request my free valuation",
+    band: "Request a free valuation", bp: "Tell us where the property is and we will come back to you within one working day. It is free and there is no obligation.",
+    li: ["A written valuation, for the open market and for auction", "An honest recommendation on which route suits your property", "Open Monday to Saturday, 8am to 6pm"] },
+  appraisal: { h: "Free auction appraisal", p: "We tell you honestly whether auction or the open market suits your property, with a guide price. No obligation.", b: "Request my free appraisal",
+    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within one working day with a guide price and our honest view on auction.",
+    li: ["A guide price and a suggested reserve", "An honest view on auction or the open market", "Our auctions are launching soon"] },
+  buyer: { h: "Register as a buyer", p: "Tell us what you are looking for and we will contact you about homes that fit, often before they are advertised.", b: "Register as a buyer",
+    band: "Register as a buyer", bp: "Tell us what you are looking for and we will contact you about homes that fit.", li: [] },
+  auction: { h: "Hear about our first auction", p: "Our auctions are launching soon. Leave your details and we will tell you when the first lots are listed.", b: "Keep me posted",
+    band: "Hear about our first auction", bp: "Our auctions are launching soon. Leave your details and we will tell you when the first lots are listed.", li: [] },
+};
+function gfForm(v) {
+  const t = GF_TEXT[v], two = (a, b) => '<div class="gf-two">' + a + b + "</div>";
+  const name = '<label>Your name<input type="text" name="name" autocomplete="name"></label>';
+  const phone = '<label>Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>';
+  const email = '<label>Email<input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>';
+  let mid;
+  if (v === "buyer") mid = name + two(phone, '<label>Your position<select name="position"><option value="">Choose</option><option>First-time buyer</option><option>Cash buyer</option><option>Mortgage agreed in principle</option><option>Need to sell first: already on the market</option><option>Need to sell first: not yet on the market</option><option>Landlord or investor</option></select></label>')
+    + email + '<label>Areas you are looking in<input type="text" name="areas" placeholder="e.g. Stoke-on-Trent, Lichfield"></label>';
+  else if (v === "auction") mid = name + two(phone, email)
+    + '<fieldset><legend>I am interested in</legend><div class="gf-rad"><label><input type="radio" name="interest" value="Buying" checked>Buying</label><label><input type="radio" name="interest" value="Selling">Selling</label><label><input type="radio" name="interest" value="Both">Both</label></div></fieldset>';
+  else mid = name + two(phone, '<label>Postcode<input type="text" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="8"></label>')
+    + email + '<label>Property address<input type="text" name="address" autocomplete="address-line1" placeholder="House number and street"></label>';
+  return '<form id="gf-form" class="gf-form" data-v="' + v + '" novalidate><p class="gf-from" id="gf-from"></p><p class="gf-msg" role="alert"></p>' + mid
+    + '<input class="gf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="gf-ts"></div>'
+    + '<button type="submit">' + t.b + "</button>"
+    + '<small>We use these details to contact you about your enquiry and never share them. <a href="/privacy">Privacy notice</a>.</small></form>';
+}
+const GF_ALT = '<small>Or call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</small>';
+function gfBox(v, side) {
+  const t = GF_TEXT[v];
+  return '<div class="' + (side ? "box " : "") + 'gf-card" id="gf"><h3>' + t.h + "</h3><p>" + t.p + "</p>" + gfForm(v) + GF_ALT + "</div>";
+}
+function gfBand(v) {
+  const t = GF_TEXT[v];
+  return '<section class="gf-band" aria-label="' + t.band + '"><div class="gf-in"><div class="gf-copy"><h2>' + t.band + "</h2><p>" + t.bp + "</p>"
+    + (t.li.length ? "<ul>" + t.li.map((x) => "<li>" + x + "</li>").join("") + "</ul>" : "") + '</div><div class="gf-card" id="gf">' + gfForm(v) + GF_ALT + "</div></div></section>";
+}
+// Runs in the visitor's browser. Must never contain a closing script tag. Listeners sit on the document, because some
+// pages rebuild themselves after loading.
+function GF_SCRIPT(SK) {
+  var W = window, D = document;
+  if (W.__aeGf) return; W.__aeGf = 1;
+  function F() { return D.getElementById("gf-form"); }
+  function track(n) { try { if (W.umami) W.umami.track(n, { page: location.pathname }); } catch (e) {} }
+  function whenTs(g) {
+    if (W.turnstile && W.turnstile.render) return g();
+    (W.__aeLbQ = W.__aeLbQ || []).push(g);
+    if (W.__aeLbTsJs) return; W.__aeLbTsJs = 1;
+    W.__aeLbTs = function () { var a = W.__aeLbQ || []; W.__aeLbQ = []; a.forEach(function (x) { try { x(); } catch (e) {} }); };
+    var s = D.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__aeLbTs"; s.async = true; D.head.appendChild(s);
+  }
+  function renderTs(f) {
+    var box = f.querySelector(".gf-ts"); if (!box || box.__w != null || box.__q) return; box.__q = 1;
+    whenTs(function () {
+      if (!box.isConnected || box.__w != null) return;
+      try {
+        box.__w = W.turnstile.render(box, { sitekey: SK, size: "flexible", appearance: "interaction-only",
+          callback: function (t) { f.__tok = t; }, "expired-callback": function () { f.__tok = ""; try { W.turnstile.reset(box.__w); } catch (e) {} }, "error-callback": function () { f.__tok = ""; } });
+      } catch (e) {}
+    });
+  }
+  function waitTok(f, ms, cb) {
+    var t0 = Date.now();
+    (function chk() {
+      var box = f.querySelector(".gf-ts"), tok = f.__tok;
+      if (!tok && W.turnstile && box && box.__w != null) { try { tok = W.turnstile.getResponse(box.__w); } catch (e) {} }
+      if (tok) return cb(tok);
+      if (Date.now() - t0 > ms) return cb("");
+      setTimeout(chk, 150);
+    })();
+  }
+  function say(f, t) { var m = f.querySelector(".gf-msg"); if (m) m.textContent = t || ""; }
+  function val(f, n) { var el = f.elements[n]; return el ? String(el.value || "").trim() : ""; }
+  // Bring the form into view and put the cursor in its first empty box. note: what the visitor came from, shown
+  // above the form and sent with the enquiry.
+  function go(note, pc) {
+    var f = F(); if (!f) return false;
+    var card = D.getElementById("gf") || f;
+    if (note != null) { f.__note = note; var fr = D.getElementById("gf-from"); if (fr) fr.textContent = note; }
+    if (pc && f.elements.postcode && !f.elements.postcode.value) f.elements.postcode.value = pc;
+    var calm = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { card.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
+    card.classList.remove("gf-flash"); void card.offsetWidth; card.classList.add("gf-flash");
+    renderTs(f);
+    var first = null, els = f.querySelectorAll("input:not(.gf-hp):not([type=radio]),select");
+    for (var i = 0; i !== els.length; i++) if (!els[i].value) { first = els[i]; break; }
+    if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, calm ? 0 : 450);
+    return true;
+  }
+  W.__aeGfGo = go;
+  function done(f) {
+    var first = val(f, "name").split(/\s+/)[0] || "", v = f.getAttribute("data-v"), d = D.createElement("div");
+    d.className = "gf-done"; d.setAttribute("role", "status"); d.tabIndex = -1;
+    var b = D.createElement("b"); b.textContent = "Thank you" + (first ? ", " + first : "") + "."; d.appendChild(b);
+    d.appendChild(D.createTextNode(v === "buyer" ? "You are registered. We will contact you about homes that fit what you are looking for."
+      : v === "auction" ? "We will tell you as soon as our first auction lots are listed."
+      : "We will call you within one working day. We are open Monday to Saturday, 8am to 6pm."));
+    f.parentNode.replaceChild(d, f);
+    try { d.focus({ preventScroll: true }); } catch (e) {}
+    track(v === "buyer" ? "Buyer registered" : v === "auction" ? "Auction interest sent" : "Valuation sent");
+  }
+  function send(f) {
+    if (f.__busy) return;
+    var v = f.getAttribute("data-v"), first = null, why = "", need = v === "buyer" ? ["name", "phone", "email", "position", "areas"] : v === "auction" ? ["name", "phone", "email"] : ["name", "phone", "postcode", "email", "address"];
+    need.forEach(function (n) {
+      var el = f.elements[n], x = val(f, n), bad = !x;
+      if (!bad && n === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)) { bad = true; why = why || "Please check your email address."; }
+      if (!bad && n === "phone" && x.replace(/\D/g, "").length < 10) { bad = true; why = why || "Please check your phone number."; }
+      if (!bad && n === "postcode" && !/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(x)) { bad = true; why = why || "Please enter the full postcode of the property, for example ST4 5AB."; }
+      el.classList.toggle("gf-bad", bad); if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      if (bad && !first) first = el;
+    });
+    if (first) { say(f, why || "Please fill in the boxes marked in red."); first.focus(); return; }
+    say(f, ""); f.__busy = 1;
+    var btn = f.querySelector("button"), lab = btn.textContent; btn.disabled = true; btn.textContent = "Sending...";
+    function fail(t) { f.__busy = 0; btn.disabled = false; btn.textContent = lab; say(f, t); }
+    renderTs(f);
+    waitTok(f, 12000, function (tok) {
+      if (!tok) return fail("Please complete the security check above the button, then press it again.");
+      var fd = new FormData(), form = v === "buyer" ? "buyer" : v === "auction" ? "auction" : "seller";
+      fd.append("form", form);
+      need.forEach(function (n) { fd.append(n, n === "postcode" ? val(f, n).toUpperCase() : val(f, n)); });
+      if (v === "auction") { var r = f.querySelector('input[name="interest"]:checked'); fd.append("interest", r ? r.value : "Both"); }
+      if (v === "appraisal") fd.append("route", "Auction");
+      fd.append("notes", (f.__note ? f.__note + " | " : "") + (v === "appraisal" ? "Free auction appraisal request. " : "") + "Sent from the form on " + location.pathname);
+      fd.append("website", val(f, "website")); fd.append("cf-turnstile-response", tok);
+      f.__tok = "";
+      fetch("/register/submit", { method: "POST", body: fd }).then(function (x) { return x.json(); }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || "error");
+        f.__busy = 0; done(f);
+      }).catch(function (err) {
+        var box = f.querySelector(".gf-ts"); try { if (box && box.__w != null) W.turnstile.reset(box.__w); } catch (x) {}
+        fail(String(err && err.message).indexOf("check") > -1 ? "Please complete the security check and try again." : "Sorry, that did not send. Please try again, or call us on 0121 815 0208.");
+      });
+    });
+  }
+  D.addEventListener("submit", function (e) { var f = e.target; if (f && f.id === "gf-form") { e.preventDefault(); send(f); } });
+  D.addEventListener("focusin", function (e) { var f = F(); if (f && f.contains(e.target)) renderTs(f); });
+  D.addEventListener("input", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("gf-bad")) { t.classList.remove("gf-bad"); t.removeAttribute("aria-invalid"); } });
+  // Valuation links and buttons scroll to the form on this page instead of opening another page.
+  D.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null, f = F(); if (!a || !f) return;
+    var h = a.getAttribute("href"), v = f.getAttribute("data-v");
+    var mine = (v === "seller" || v === "appraisal") ? (h === "/sell#form" || (v === "appraisal" && h === "/auctions/appraisal")) : (v === "buyer" && (h === "/register" || h === "/register#buyer"));
+    if (!mine) return;
+    e.preventDefault(); go(null);
+  });
+  // The postcode typed into the homepage box, if any.
+  try { var f0 = F(), pc0 = sessionStorage.getItem("aeLbPc") || ""; if (f0 && pc0 && f0.elements.postcode && !f0.elements.postcode.value) f0.elements.postcode.value = pc0; } catch (e) {}
+}
+// Which form a page gets. null = the page already has its own form. side: the page's side column, or "".
+function gfVariant(path, side) {
+  if (GF_SKIP.includes(path) || /^\/(auctions|properties|account|news)\//.test(path)) return null;
+  if (path === "/auctions") return "auction";
+  if (/^\/property-auction-/.test(path)) return "appraisal";
+  if (path === "/buy" || /^<aside class="side">\s*<div class="box"><h3>Looking to buy\?<\/h3>/.test(side)) return "buyer";
+  return "seller";
+}
+const GF_BOX_RE = {
+  seller: /<div class="box"><h3>Free valuation<\/h3>[\s\S]*?<\/div>/,
+  appraisal: /<div class="box"><h3>Free auction appraisal<\/h3>[\s\S]*?<\/div>/,
+  buyer: /<div class="box"><h3>(?:Register as a buyer|Looking to buy\?)<\/h3>[\s\S]*?<\/div>/,
+  auction: /<div class="box"><h3>Hear about our first auction<\/h3>[\s\S]*?<\/div>/,
+};
+function gfAfter(h, path) {
+  if (h.includes('id="gf-form"') || h.includes('id=\\"gf-form\\"')) return h;
+  const FOOT = '<footer id="ae-foot"', TFOOT = '<footer id=\\"ae-foot\\"';
+  if (grCount(h, FOOT) !== 1) return h;
+  const a = h.indexOf('<aside class="side">'), z = a < 0 ? -1 : h.indexOf("</aside>", a);
+  const v = gfVariant(path, a > -1 && z > a ? h.slice(a, z) : "");
+  if (!v) return h;
+  const js = grFn(GF_SCRIPT, typeof LB_SITEKEY === "string" ? LB_SITEKEY : "");
+  let placed = false;
+  if (a > -1 && z > a) {
+    const side = h.slice(a, z), m = GF_BOX_RE[v].exec(side);
+    if (m && !/<div/.test(m[0].slice(5))) {
+      h = h.slice(0, a) + '<aside class="side gf-side">' + (side.slice(0, m.index) + gfBox(v, true) + side.slice(m.index + m[0].length)).slice('<aside class="side">'.length) + h.slice(z);
+      placed = true;
+    }
+  }
+  if (!placed) {
+    const band = gfBand(v);
+    if (grCount(h, TFOOT) === 1) {
+      // Bundler page: the visible page is rebuilt from the JSON template, so the band and its script go in there too.
+      const t = h.indexOf(TFOOT); h = h.slice(0, t) + grTpl(band) + h.slice(t);
+      const TB = "<\\u002Fbody>", TH = "<\\u002Fhead>";
+      if (grCount(h, TB) === 1 && grCount(h, TH) === 1) {
+        const tb = h.indexOf(TB); h = h.slice(0, tb) + grTpl(js) + h.slice(tb);
+        const th = h.indexOf(TH); h = h.slice(0, th) + grTpl(GF_CSS) + h.slice(th);
+      }
+    }
+    const f = h.lastIndexOf(FOOT); h = h.slice(0, f) + band + h.slice(f);
+  }
+  if (path === "/") {
+    // The homepage postcode boxes used to open /sell#form. They now carry the postcode to the form on the homepage.
+    const tail = 'if(v){sessionStorage.setItem("aePostcode",v);sessionStorage.setItem("aeLbPc",v);}}catch(x){}', old = 'location.href="/sell#form";';
+    for (const [lead, note] of [['sessionStorage.removeItem("aeLbCom");', "null"], ['sessionStorage.setItem("aeLbCom","1");', '"Commercial property"']]) {
+      const from = lead + tail + old;
+      if (grCount(h, from) === 1) h = h.replace(from, () => lead + tail + "if(window.__aeGfGo&&window.__aeGfGo(" + note + ",v))return;" + old);
+    }
+  }
+  return grBody(grHead(h, GF_CSS, "gf-css"), js);
+}
+
+// ---- Growth v1 (2): one calculator on every page where it helps, set up for that page (the way lenders put a
+// loan calculator on each product page), with a next step that leads into the enquiry form on the same page; and a
+// page of its own for each calculator. The fees are boxes the visitor can change; no fee of ours is stated here. ----
+const GC_FEES = { agency: 1, auction: 1.5, auctionMin: 2000 };
+const GC_CHECKED = "20 December 2026";
+const GC_CSS = `<style id="gc-css">
+.gc{background:#fff;border:1px solid #E4DED1;border-radius:22px;padding:26px 28px;margin:8px 0 34px;max-width:780px;box-sizing:border-box;scroll-margin-top:110px}
+.gc-pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#E7EBF2;color:#1E3A6E;border-radius:999px;padding:5px 10px;margin:0 0 10px}
+.gc h2.gc-h{font-size:26px;line-height:1.2;margin:0 0 6px;color:#12213F;font-weight:800}
+.gc p.gc-p{font-size:15.5px;line-height:1.5;color:#5B5E66;margin:0 0 18px;max-width:none}
+.gc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.gc-f{display:grid;gap:12px;min-width:0}.gc-r{min-width:0}
+.gc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.gc-f label{display:grid;gap:5px;font-weight:600;font-size:14px;line-height:1.3;color:#181A1F}
+.gc-f label small{font-weight:400;font-size:12.5px;color:#5B5E66}
+.gc-in{display:flex;align-items:center;border:1.5px solid #C9C3B6;border-radius:8px;background:#fff;height:44px;box-sizing:border-box;overflow:hidden}
+.gc-in:focus-within{border-color:#1E3A6E;box-shadow:0 0 0 3px rgba(30,58,110,.18)}
+.gc-in span{padding:0 0 0 12px;color:#5B5E66;font-weight:600;font-size:16px}.gc-in span.gc-u{padding:0 12px 0 0;font-weight:400;font-size:14px;white-space:nowrap}
+.gc-in input{font:inherit;font-size:16px;font-weight:400;border:0;outline:0;background:transparent;width:100%;min-width:0;padding:0 10px;height:100%;color:#181A1F}
+.gc-f select{font:inherit;font-size:16px;font-weight:400;border:1.5px solid #C9C3B6;border-radius:8px;padding:0 10px;width:100%;box-sizing:border-box;background:#fff;color:#181A1F;height:44px}
+.gc-f label.gc-chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14.5px}.gc-chk input{margin-top:3px}
+.gc-r{background:#F6F3EC;border-radius:16px;padding:20px}
+.gc-big{margin:0;font-size:14.5px;font-weight:600;color:#5B5E66}
+.gc-big b{display:block;font-size:34px;line-height:1.15;color:#12213F;font-weight:800;margin-top:2px}
+.gc-vs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.gc-vs>div{background:#fff;border-radius:12px;padding:11px 14px;border:2px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.gc-vs>div.win{border-color:#12213F}.gc-vs span{display:block;font-size:13.5px;line-height:1.3;font-weight:600;color:#5B5E66}.gc-vs b{font-size:22px;color:#12213F;font-weight:800;white-space:nowrap}
+.gc-msg{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#181A1F}.gc-msg:empty{display:none}
+ul.gc-rows{list-style:none;margin:14px 0 0;padding:0;font-size:14.5px;display:grid;gap:0}
+ul.gc-rows li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #E4DED1;margin:0;position:static}
+ul.gc-rows li:before{content:none!important}
+ul.gc-rows li.t{font-weight:700}ul.gc-rows li b{font-weight:600;white-space:nowrap}
+.gc-next{display:grid;gap:8px;margin-top:16px}
+.gc-go{font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;background:var(--coral,#C9A66B);color:#12213F;border-radius:10px;padding:13px;text-align:center;display:block;text-decoration:none;box-sizing:border-box}
+.gc-go:hover{filter:brightness(.97)}.gc a.gc-go,.gc a.gc-go:hover{text-decoration:none!important}
+.gc-more{font-size:14px;color:#5B5E66;margin:0}.gc-more a{font-weight:600}
+.gc-small{font-size:12.5px;line-height:1.45;color:#5B5E66;margin:14px 0 0}
+@media (max-width:760px){.gc{padding:20px 16px;border-radius:18px}.gc-body{grid-template-columns:minmax(0,1fr);gap:18px}.gc h2.gc-h{font-size:22px}.gc-big b{font-size:30px}}
+@media (max-width:360px){.gc-two{grid-template-columns:1fr}}
+</style>`;
+function gcMoney(id, label, val, hint) { return '<label>' + label + (hint ? " <small>" + hint + "</small>" : "") + '<span class="gc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="gc-' + id + '" value="' + val + '" data-m="1"></span></label>'; }
+function gcNum(id, label, val, unit, hint) { return '<label>' + label + (hint ? " <small>" + hint + "</small>" : "") + '<span class="gc-in"><input type="text" inputmode="decimal" id="gc-' + id + '" value="' + val + '"><span class="gc-u">' + unit + "</span></span></label>"; }
+const GC_BUYER = '<label>Who is buying?<select id="gc-t"><option value="home">Moving home (not a first-time buyer)</option><option value="ftb">First-time buyer</option><option value="add">Buy-to-let, second home or extra property</option></select></label>'
+  + '<label class="gc-chk"><input type="checkbox" id="gc-nr"> <span>Buyer is not a UK resident (adds 2%)</span></label>';
+function gcTwo(a, b) { return '<div class="gc-two">' + a + b + "</div>"; }
+function gcFmt(n) { return Math.round(n).toLocaleString("en-GB"); }
+// k: sell | route | sdlt | abuy | yield. o: { h, p, price, rent, more:[[href,text]...] }.
+function gcHtml(k, o) {
+  const price = gcFmt(o.price || { sell: 250000, route: 200000, sdlt: 250000, abuy: 150000, yield: 150000 }[k]);
+  const feeA = gcNum("fa", "Estate agent's fee", GC_FEES.agency, "% + VAT", "Change it to the fee you have been quoted"), feeU = gcNum("fu", "Auction fee", GC_FEES.auction, "% + VAT");
+  let f, r, go, note;
+  if (k === "sell") {
+    f = gcMoney("p", "Sale price", price) + gcTwo(feeA, gcMoney("l", "Solicitor", "1,200", "Estimate, incl. VAT")) + gcTwo(gcMoney("m", "Mortgage to pay off", "0"), gcMoney("o", "Other costs", "0", "Removals, EPC"));
+    r = '<p class="gc-big">You could walk away with about<b id="gc-out">&pound;0</b></p><ul class="gc-rows" id="gc-rows"></ul>';
+    go = "Get my free valuation"; note = "Before any capital gains tax, which does not usually apply to your own home.";
+  } else if (k === "route") {
+    f = gcTwo(gcMoney("pm", "Open-market price", price), gcMoney("pa", "Auction price", price)) + gcTwo(feeA.replace(' <small>Change it to the fee you have been quoted</small>', ""), feeU)
+      + gcMoney("h", "Monthly cost of keeping the property", "0", "Mortgage interest, council tax, insurance, bills")
+      + gcTwo(gcNum("mm", "Months to complete, open market", "5", "months"), gcNum("ma", "Months to complete, auction", "2", "months"));
+    r = '<div class="gc-vs"><div id="gc-bm"><span>Open market, you keep</span><b id="gc-om">&pound;0</b></div><div id="gc-ba"><span>Auction, you keep</span><b id="gc-oa">&pound;0</b></div></div><p class="gc-msg" id="gc-msg" style="font-weight:700"></p><ul class="gc-rows" id="gc-rows"></ul>';
+    go = "Get a free valuation for both routes"; note = "Auction prices can differ from open-market prices, so enter the price you expect for each. The auction fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Solicitor's costs are left out because they are similar for both.";
+  } else if (k === "sdlt") {
+    f = gcMoney("p", "Purchase price", price) + GC_BUYER;
+    r = '<p class="gc-big">Stamp duty to pay<b id="gc-out">&pound;0</b></p><p class="gc-msg" id="gc-eff"></p><ul class="gc-rows" id="gc-rows"></ul><p class="gc-msg" id="gc-msg" style="font-size:13.5px;color:#5B5E66"></p>';
+    go = "Register as a buyer"; note = "Residential property in England, at the rates in force since 1 April 2025. Checked " + GC_CHECKED + ".";
+  } else if (k === "abuy") {
+    f = gcMoney("p", "Winning bid", price) + gcTwo(gcNum("d", "Deposit", "10", "%"), gcNum("fu", "Buyer's fee", GC_FEES.auction, "% + VAT")) + GC_BUYER + gcTwo(gcMoney("l", "Solicitor", "1,500", "Estimate"), gcMoney("s", "Survey", "0", "Optional"));
+    r = '<p class="gc-big">To pay on auction day<b id="gc-out">&pound;0</b></p><ul class="gc-rows" id="gc-rows"></ul>';
+    go = "Hear about our first auction"; note = "The buyer's fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Check each lot's legal pack for any extra costs set by the seller. Our auctions are launching soon.";
+  } else {
+    f = gcMoney("p", "Purchase price", price) + gcTwo(gcMoney("r", "Monthly rent", gcFmt(o.rent || 850)), gcNum("v", "Empty weeks a year", "2", "weeks")) + gcTwo(gcMoney("c", "Yearly running costs", "1,000", "Insurance, repairs"), gcMoney("l", "Solicitor and survey", "2,000"))
+      + '<label class="gc-chk"><input type="checkbox" id="gc-sd" checked> <span>Include stamp duty at the additional property rate</span></label>';
+    r = '<div class="gc-vs"><div><span>Gross yield</span><b id="gc-g">0%</b></div><div><span>Net yield</span><b id="gc-n">0%</b></div></div><ul class="gc-rows" id="gc-rows"></ul>';
+    go = "Tell us what you are looking for"; note = "Before mortgage costs and income tax. We sell property only; we do not offer lettings or management.";
+  }
+  const more = (o.more || []).map((m) => '<a href="' + m[0] + '">' + m[1] + "</a>").join(" &middot; ");
+  return '<section class="gc" id="gc" data-k="' + k + '" aria-labelledby="gc-title"><span class="gc-pill">Calculator</span><h2 class="gc-h" id="gc-title">' + o.h + '</h2><p class="gc-p">' + o.p + "</p>"
+    + '<div class="gc-body"><div class="gc-f">' + f + '</div><div class="gc-r" aria-live="polite">' + r
+    + '<div class="gc-next"><a class="gc-go" id="gc-go" href="' + (o.href || "/sell#form") + '">' + (o.go || go) + "</a>" + (more ? '<p class="gc-more">' + more + "</p>" : "") + "</div></div></div>"
+    + '<p class="gc-small">A guide, not advice or a quote. ' + note + "</p></section>";
+}
+// Runs in the visitor's browser. Must never contain a closing script tag.
+function GC_SCRIPT(C) {
+  var W = window, D = document;
+  if (W.__aeGc) return; W.__aeGc = 1;
+  var RATES = { standard: [[125000, 0], [250000, 0.02], [925000, 0.05], [1500000, 0.10], [Infinity, 0.12]], ftb: [[300000, 0], [500000, 0.05]], ftbMax: 500000, additional: 0.05, additionalFrom: 40000, nonResident: 0.02 };
+  function $(id) { return D.getElementById("gc-" + id); }
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(String(el.value).replace(/[^0-9.]/g, "")); return isFinite(v) && v > 0 ? v : 0; }
+  function gbp(n) { var neg = n < 0; n = Math.round(Math.abs(n)); return (neg ? "-\u00a3" : "\u00a3") + n.toLocaleString("en-GB"); }
+  function minus(n) { return Math.round(n) ? "-" + gbp(n) : gbp(0); }
+  function pct(n) { return (isFinite(n) ? n : 0).toFixed(2) + "%"; }
+  function set(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function rows(list) {
+    var ul = $("rows"); if (!ul) return; ul.textContent = "";
+    list.forEach(function (r) { var li = D.createElement("li"), s = D.createElement("span"), b = D.createElement("b"); if (r[2]) li.className = "t"; s.textContent = r[0]; b.textContent = r[1]; li.appendChild(s); li.appendChild(b); ul.appendChild(li); });
+  }
+  function sdlt(price, type, nonRes) {
+    var useFtb = type === "ftb" && price <= RATES.ftbMax, bands = useFtb ? RATES.ftb : RATES.standard;
+    var extra = (type === "add" && price >= RATES.additionalFrom ? RATES.additional : 0) + (nonRes ? RATES.nonResident : 0), tax = 0, lower = 0, parts = [];
+    for (var i = 0; i !== bands.length && price > lower; i++) {
+      var top = bands[i][0], slice = Math.min(price, top) - lower, rate = bands[i][1] + extra;
+      if (slice > 0) { tax += slice * rate; parts.push([lower, Math.min(price, top), rate, slice * rate]); }
+      lower = top;
+    }
+    return { tax: Math.floor(tax + 1e-6), parts: parts, ftbLost: type === "ftb" && !useFtb };
+  }
+  function band(p) { return (p[0] === 0 ? "Up to " + gbp(p[1]) : gbp(p[0] + 1) + " to " + gbp(p[1])) + " at " + +(p[2] * 100).toFixed(2) + "%"; }
+  function aFee(p, rate) { return p ? Math.max(p * rate / 100, C.auctionMin) * 1.2 : 0; }
+  var note = "";
+  var run = {
+    sell: function () {
+      var p = num("p"), fa = Math.min(num("fa"), 100), fee = p * fa / 100, vat = fee * 0.2, l = num("l"), m = num("m"), o = num("o"), out = p - fee - vat - l - o - m;
+      set("out", gbp(out));
+      rows([["Sale price", gbp(p)], ["Estate agent's fee, " + +fa.toFixed(2) + "%", minus(fee)], ["VAT on the fee", minus(vat)], ["Solicitor", minus(l)], ["Other costs", minus(o)], ["Mortgage paid off", minus(m)], ["You walk away with", gbp(out), 1]]);
+      note = "Selling costs calculator: sale price " + gbp(p) + ", walk away with about " + gbp(out);
+    },
+    route: function () {
+      var pm = num("pm"), pa = num("pa"), fa = Math.min(num("fa"), 100), fu = Math.min(num("fu"), 100), h = num("h"), mm = num("mm"), ma = num("ma");
+      var feeM = pm * fa / 100 * 1.2, feeA = aFee(pa, fu), keepM = pm - feeM - h * mm, keepA = pa - feeA - h * ma, d = keepM - keepA;
+      set("om", gbp(keepM)); set("oa", gbp(keepA));
+      $("bm").className = d > 0.5 ? "win" : ""; $("ba").className = d < -0.5 ? "win" : "";
+      set("msg", Math.abs(d) < 0.5 ? "Both routes leave you about the same." : d > 0 ? "The open market leaves you about " + gbp(d) + " more." : "Auction leaves you about " + gbp(-d) + " more.");
+      rows([["Estate agent's fee incl. VAT", minus(feeM)], ["Auction fee incl. VAT", minus(feeA)], ["Keeping the property, open market", minus(h * mm)], ["Keeping the property, auction", minus(h * ma)]]);
+      note = "Auction or estate agency calculator: open market " + gbp(pm) + " (keeps " + gbp(keepM) + "), auction " + gbp(pa) + " (keeps " + gbp(keepA) + ")";
+    },
+    sdlt: function () {
+      var p = num("p"), t = $("t").value, nr = $("nr").checked, r = sdlt(p, t, nr), m = [];
+      set("out", gbp(r.tax)); set("eff", p ? "That is " + pct(r.tax / p * 100) + " of the price." : "");
+      rows(r.parts.map(function (x) { return [band(x), gbp(x[3])]; }).concat([["Total stamp duty", gbp(r.tax), 1]]));
+      if (r.ftbLost) m.push("First-time buyer relief only applies up to \u00a3500,000, so the standard rates are used.");
+      if (t === "add") m.push("You may get the 5% surcharge back if you sell your previous main home within 3 years.");
+      m.push("Stamp duty is due within 14 days of completion. Your solicitor usually pays it for you.");
+      set("msg", m.join(" "));
+      note = "Stamp duty calculator: purchase price " + gbp(p) + ", stamp duty " + gbp(r.tax);
+    },
+    abuy: function () {
+      var p = num("p"), dp = Math.min(num("d"), 100), fu = Math.min(num("fu"), 100), l = num("l"), s = num("s"), dep = p * dp / 100, fee = aFee(p, fu), r = sdlt(p, $("t").value, $("nr").checked);
+      set("out", gbp(dep + fee));
+      rows([["Deposit, " + +dp.toFixed(2) + "% (auction day)", gbp(dep)], ["Buyer's fee incl. VAT (auction day)", gbp(fee)], ["Rest of the price, normally within 28 days", gbp(p - dep)], ["Stamp duty", gbp(r.tax)], ["Solicitor", gbp(l)], ["Survey", gbp(s)], ["Total cost of buying", gbp(p + fee + r.tax + l + s), 1]]);
+      note = "Auction buying costs calculator: winning bid " + gbp(p) + ", total cost " + gbp(p + fee + r.tax + l + s);
+    },
+    yield: function () {
+      var p = num("p"), rent = num("r") * 12, v = Math.min(num("v"), 52), c = num("c"), l = num("l"), sd = $("sd").checked ? sdlt(p, "add", false).tax : 0;
+      var got = rent * (52 - v) / 52, net = got - c, cost = p + sd + l;
+      set("g", p ? pct(rent / p * 100) : "0%"); set("n", cost ? pct(net / cost * 100) : "0%");
+      rows([["A full year's rent", gbp(rent)], ["Lost to empty weeks", minus(rent - got)], ["Running costs", minus(c)], ["Net income a year", gbp(net), 1], ["Stamp duty", gbp(sd)], ["Total cost to buy", gbp(cost)]]);
+      note = "Rental yield calculator: price " + gbp(p) + ", rent " + gbp(rent / 12) + " a month, gross yield " + (p ? pct(rent / p * 100) : "0%");
+    }
+  };
+  function calc() { var box = D.getElementById("gc"); if (!box) return; var f = run[box.getAttribute("data-k")]; if (f) { try { f(); } catch (e) {} } }
+  D.addEventListener("input", function (e) { if (e.target && e.target.id && e.target.id.indexOf("gc-") === 0) calc(); });
+  D.addEventListener("change", function (e) { if (e.target && e.target.id && e.target.id.indexOf("gc-") === 0) calc(); });
+  D.addEventListener("focusout", function (e) { var t = e.target; if (!t || !t.getAttribute || !t.getAttribute("data-m")) return; var v = parseFloat(String(t.value).replace(/[^0-9.]/g, "")); t.value = isFinite(v) && v > 0 ? Math.round(v).toLocaleString("en-GB") : "0"; });
+  // The next step: carry the figures into the enquiry form on this page when the form suits; otherwise follow the link.
+  D.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("#gc-go") : null; if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { if (W.umami) W.umami.track("Calculator next step", { page: location.pathname }); } catch (x) {}
+    var f = D.getElementById("gf-form"), v = f ? f.getAttribute("data-v") : "", h = a.getAttribute("href");
+    var hp = String(h).split("#")[0], fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (hp === "/buy" && v === "buyer") || (hp === "/auctions" && v === "auction");
+    if (fits && W.__aeGfGo) { e.preventDefault(); e.stopPropagation(); calc(); W.__aeGfGo(note); }
+  }, true);
+  calc(); setTimeout(calc, 1500);
+}
+function gcJs() { return grFn(GC_SCRIPT, { auctionMin: GC_FEES.auctionMin }); }
+
+// ---- Growth v1 (3): where each calculator goes, and the five single-calculator pages ----
+const GR_TOWNS = { "stoke-on-trent": "Stoke-on-Trent", birmingham: "Birmingham", solihull: "Solihull", coventry: "Coventry", wolverhampton: "Wolverhampton", walsall: "Walsall",
+  staffordshire: "Staffordshire", warwickshire: "Warwickshire", "newcastle-under-lyme": "Newcastle-under-Lyme", stafford: "Stafford", lichfield: "Lichfield", tamworth: "Tamworth",
+  "burton-upon-trent": "Burton upon Trent", cannock: "Cannock", dudley: "Dudley", "west-bromwich": "West Bromwich", "sutton-coldfield": "Sutton Coldfield", nuneaton: "Nuneaton", rugby: "Rugby", "leamington-spa": "Leamington Spa" };
+// The house price report pages (/market-reports, /house-prices/*) are a separate Worker. Links to them, and the
+// local prices used to set up the calculators, only appear once this is true and the figures can be read.
+const GR_REPORTS = true;
+const GR_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports/";
+let GR_IDX = null, GR_IDX_AT = 0;
+async function grIndex() {
+  if (!GR_REPORTS) return null;
+  const now = Date.now();
+  if (GR_IDX_AT && now - GR_IDX_AT < 3600000) return GR_IDX;
+  try {
+    const r = await fetch(GR_DATA + "index.json", { cf: { cacheTtl: 3600, cacheEverything: true } });
+    const j = r.ok ? await r.json() : null;
+    GR_IDX = j && Array.isArray(j.towns) && Array.isArray(j.districts) ? j : null;
+  } catch (e) { GR_IDX = null; }
+  GR_IDX_AT = GR_IDX ? now : now - 3300000; // a failed read is tried again after five minutes
+  return GR_IDX;
+}
+function grTown(idx, slug) { return idx ? idx.towns.find((t) => t.slug === slug) || null : null; }
+const GC_GUIDES = {
+  sdlt: ["how-to-buy-a-house-step-by-step", "first-time-buyer-guide", "stamp-duty-in-england", "buying-a-home-in-stoke-on-trent", "buying-a-rural-home-in-staffordshire", "conveyancing-for-buyers", "leasehold-flats-extra-checks", "choosing-the-right-survey"],
+  abuy: ["how-to-buy-at-auction-step-by-step", "registering-to-bid", "auction-buyer-fees-compared", "what-is-in-an-auction-legal-pack", "special-conditions-and-hidden-costs", "legal-pack-checklist-for-buyers", "viewing-an-auction-property", "what-happens-on-auction-day", "after-the-hammer-falls", "bridging-loans-and-auction-finance", "funding-options-at-a-glance", "how-a-property-auction-works-solihull"],
+  route: ["selling-at-auction-solihull", "is-auction-right-for-my-property", "auction-seller-fees-compared", "tips-for-a-successful-auction-sale", "traditional-vs-modern-method-auction", "guide-price-vs-reserve-price", "pre-auction-offers-and-unsold-lots", "how-to-sell-a-property-fast", "property-auctions-stoke-on-trent", "selling-a-house-with-structural-problems", "selling-a-property-that-needs-refurbishment", "probate-sales-steps-for-executors", "selling-an-inherited-property", "beware-of-quick-sale-companies", "cost-of-holding-an-empty-property", "tenants-in-situ-or-vacant-possession"],
+  sell: ["how-to-sell-your-house-step-by-step", "choosing-an-estate-agent", "estate-agent-fees-solihull-compared", "handling-offers", "paperwork-before-marketing", "preparing-your-home-for-viewings", "should-i-renovate-before-selling", "selling-a-house-during-divorce", "divorce-options-for-the-family-home", "conveyancing-for-sellers", "conveyancing-costs-and-delays", "capital-gains-tax-when-you-sell", "selling-a-house-in-stoke-on-trent", "stoke-on-trent-house-prices", "selling-before-probate-is-granted", "inheriting-with-siblings", "landlords-selling-up-2026", "selling-a-rental-or-hmo-in-stoke-on-trent", "selling-an-hmo-birmingham", "selling-a-house-flat-or-hmo"],
+  yield: ["residential-and-buy-to-let-mortgages", "refurbishment-and-development-finance", "buying-commercial-property-use-classes-and-leases", "commercial-property-costs-tax-and-checks"],
+};
+const GC_PAGE = { sell: "/calculators/cost-of-selling-a-house", route: "/calculators/auction-or-estate-agent", sdlt: "/calculators/stamp-duty-calculator", abuy: "/calculators/auction-buying-costs", yield: "/calculators/rental-yield-calculator" };
+const GC_ALL = ['<a href="/calculators">All calculators</a>'];
+// Which calculator a page gets, and how it is set up. null = none.
+function gcPick(path, idx) {
+  let m;
+  const more = (k) => [[GC_PAGE[k], "Open this calculator on its own page"], ["/calculators", "All calculators"]];
+  if ((m = /^\/estate-agents-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
+    const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
+    return { k: "sell", pos: "top", h: "What could you walk away with in " + n + "?", price: t && t.med,
+      p: "Put in the price you hope for and the costs of selling." + (t && t.med ? " The sale price starts at the middle price of homes sold in " + n + " in the last 12 months." : ""), more: more("sell") };
+  }
+  if ((m = /^\/property-auction-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
+    const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
+    return { k: "route", pos: "top", h: "Auction or estate agency in " + n + ": which leaves you more?", price: t && t.med,
+      p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
+  }
+  if (path === "/estate-agency") return { k: "sell", pos: "top", h: "What could you walk away with?", p: "Put in the price you hope for and the costs of selling.", more: more("sell") };
+  if (path === "/auctions") return { k: "route", pos: "top", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
+  if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
+  if (path === "/buy") return { k: "sdlt", pos: "top", h: "How much stamp duty will you pay?", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf", more: more("sdlt") };
+  if ((m = /^\/guides\/([a-z0-9-]+)$/.exec(path))) {
+    for (const k of Object.keys(GC_GUIDES)) if (GC_GUIDES[k].includes(m[1])) {
+      const o = { sell: { h: "Work out what you would walk away with", p: "Put in the price you hope for and the costs of selling." },
+        route: { h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell." },
+        sdlt: { h: "Work out your stamp duty", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf" },
+        abuy: { h: "Work out the full cost of buying at auction", p: "What you pay on auction day and in total if you win a lot.", href: "/auctions#gf" },
+        yield: { h: "Work out the rental yield", p: "The yield before mortgage costs and income tax.", href: "/buy#gf" } }[k];
+      return Object.assign({ k, pos: "end", more: more(k) }, o);
+    }
+  }
+  return null;
+}
+async function gcAfter(h, path, idx) {
+  if (h.includes('id="gc"')) return h;
+  const o = gcPick(path, idx);
+  if (!o) return h;
+  const html = "<!--gr-->" + gcHtml(o.k, o) + "<!--/gr-->";
+  const PROSE = '<div class="prose">', BODY = '<div class="bj-body">', REL = '<section class="related">', ART = "</article>";
+  let at = -1;
+  if (o.pos === "top") at = grCount(h, PROSE) === 1 ? h.indexOf(PROSE) : grCount(h, BODY) === 1 ? h.indexOf(BODY) : -1;
+  if (o.pos === "end") at = grCount(h, REL) === 1 ? h.indexOf(REL) : grCount(h, ART) === 1 ? h.indexOf(ART) : -1;
+  if (at < 0) return h;
+  h = h.slice(0, at) + html + h.slice(at);
+  return grBody(grHead(h, GC_CSS, "gc-css"), gcJs());
+}
+
+// The five pages. Each is built from the price guide page's frame, like /which-route and /instant-valuation.
+const GC_PAGES = {
+  "stamp-duty-calculator": { k: "sdlt", crumb: "Stamp duty calculator", h1: "Stamp duty calculator",
+    title: "Stamp duty calculator for England: 2026 rates | Assured Estates",
+    desc: "Work out Stamp Duty Land Tax on a home in England at the current rates, for home movers, first-time buyers and second homes. Free, no sign-up.",
+    lede: "Work out the Stamp Duty Land Tax on a home in England at the rates in force now, whether you are moving home, buying for the first time or buying an extra property.",
+    calc: { h: "How much stamp duty will you pay?", p: "Enter the price and who is buying. The answer updates as you type.", href: "/buy#gf" },
+    body: `<h2 id="c2">Stamp duty rates in England</h2><p>These are the residential rates in force since 1 April 2025. You pay each rate only on the part of the price inside that band.</p>
+<table><thead><tr><th>Part of the price</th><th>Moving home</th><th>Extra property</th></tr></thead><tbody><tr><td>Up to &pound;125,000</td><td>0%</td><td>5%</td></tr><tr><td>&pound;125,001 to &pound;250,000</td><td>2%</td><td>7%</td></tr><tr><td>&pound;250,001 to &pound;925,000</td><td>5%</td><td>10%</td></tr><tr><td>&pound;925,001 to &pound;1.5 million</td><td>10%</td><td>15%</td></tr><tr><td>Above &pound;1.5 million</td><td>12%</td><td>17%</td></tr></tbody></table>
+<p>First-time buyers pay nothing on the first &pound;300,000 and 5% from &pound;300,001 to &pound;500,000. Above &pound;500,000 there is no first-time buyer relief and the standard rates apply. Buyers who are not UK residents pay 2% more on every band.</p>
+<h2 id="c3">Worked example</h2><p>On a &pound;250,000 home, someone moving home pays nothing on the first &pound;125,000 and 2% on the next &pound;125,000, which is &pound;2,500. A first-time buyer pays nothing. Someone buying it as a second home or buy-to-let pays &pound;15,000.</p>`,
+    faq: [["When do I pay stamp duty?", "Within 14 days of completion. Your solicitor normally sends the return and pays it for you from the money you give them for completion."],
+      ["Do first-time buyers pay stamp duty?", "Not on the first &pound;300,000, as long as the price is &pound;500,000 or less and everyone buying has never owned a home anywhere in the world. From &pound;300,001 to &pound;500,000 the rate is 5%."],
+      ["Do you pay stamp duty on a property bought at auction?", "Yes. Stamp duty is the same however you buy. At auction it is worked out on the winning bid and is due within 14 days of completion, which is normally 28 days after the auction."],
+      ["Does this cover Scotland and Wales?", "No. Scotland has Land and Buildings Transaction Tax and Wales has Land Transaction Tax, each with its own rates."]],
+    rel: [["/guides/stamp-duty-in-england", "Stamp duty in England: the guide"], ["/guides/first-time-buyer-guide", "First-time buyer guide"], ["/guides/how-to-buy-a-house-step-by-step", "How to buy a house, step by step"], ["/buy", "Register as a buyer"]] },
+  "cost-of-selling-a-house": { k: "sell", crumb: "Cost of selling a house", h1: "Cost of selling a house calculator",
+    title: "Cost of selling a house calculator: what you walk away with",
+    desc: "Work out what it costs to sell a house and what you would walk away with after the estate agent, solicitor and mortgage. Free, no sign-up.",
+    lede: "Put in the price you hope for, the fee you have been quoted and what is left on the mortgage, and see what you would walk away with.",
+    calc: { h: "What would you walk away with?", p: "Change any figure and the answer updates as you type." },
+    body: `<h2 id="c2">What it costs to sell a house</h2><p>Most sellers pay for four things.</p><ul><li><b>The estate agent.</b> Usually a percentage of the sale price plus VAT, paid on completion. Ask whether there is a tie-in, a withdrawal fee or anything to pay upfront.</li><li><b>The solicitor or conveyancer.</b> The calculator starts at &pound;1,200 including VAT, which is our estimate for a straightforward sale. A leasehold flat usually costs more, so ask for a quote.</li><li><b>An energy performance certificate</b>, if the home does not have one from the last ten years.</li><li><b>Removals</b>, and paying off the mortgage, including any early repayment charge.</li></ul>
+<h2 id="c3">Worked example</h2><p>On a &pound;250,000 sale with an estate agent's fee of 1% + VAT (&pound;3,000), a solicitor at &pound;1,200 and no mortgage, you would walk away with about &pound;245,800.</p>`,
+    faq: [["How much does it cost to sell a house?", "For most homes it is the estate agent's fee plus VAT, the solicitor, an energy performance certificate if you need one, and removals. Put your own quotes into the calculator above to see the total, before paying off any mortgage."],
+      ["When do I pay the estate agent?", "Normally on completion, out of the sale money, through your solicitor. Check your agreement for anything charged upfront or if you withdraw."],
+      ["Is there tax to pay when I sell my home?", "Not usually. Your main home is normally free of capital gains tax. A second home, a rental or an inherited property can be different, so ask a tax adviser."]],
+    rel: [["/guides/how-to-sell-your-house-step-by-step", "How to sell your house, step by step"], ["/guides/conveyancing-for-sellers", "Conveyancing for sellers"], ["/fees", "Our fees"], ["/instant-valuation", "Instant online valuation"]] },
+  "auction-or-estate-agent": { k: "route", crumb: "Auction or estate agent", h1: "Auction or estate agent calculator",
+    title: "Auction or estate agent calculator: which leaves you more?",
+    desc: "Compare what you would keep selling a house at auction or through an estate agent, including fees and the cost of waiting. Free, no sign-up.",
+    lede: "Compare what you would keep selling at auction or on the open market, once the fees and the cost of waiting are taken off.",
+    calc: { h: "Which route leaves you more?", p: "Enter the price you expect each way. Change any figure and the answer updates as you type." },
+    body: `<h2 id="c2">How to compare the two</h2><p>The open market usually aims for the higher price but takes longer and a buyer can pull out until contracts are exchanged. At auction, contracts are exchanged when the hammer falls and completion is normally 28 days later, so the sale is quicker and certain, but the price can be lower.</p><p>Every month you keep the property costs money: mortgage interest, council tax, insurance and bills. For an empty or inherited home, that cost is often what decides it.</p>
+<h2 id="c3">Worked example</h2><p>A &pound;200,000 home that costs &pound;600 a month to keep. On the open market with an estate agent's fee of 1% + VAT, completing in five months, you keep about &pound;194,600. At auction with a fee of 1.5% + VAT, completing in two months, you keep about &pound;195,200. If the auction price were &pound;10,000 lower, the open market would be ahead.</p>`,
+    faq: [["Is it better to sell at auction or through an estate agent?", "It depends on the property and how quickly you need the money. Auction suits homes that need work, tenanted or probate properties and anything hard to mortgage. A home in good order usually does better on the open market."],
+      ["How quickly does an auction sale complete?", "Normally 28 days after the auction, because contracts are exchanged the moment the hammer falls."],
+      ["Can I try both?", "Yes. We value for both routes at the same visit and tell you which we would choose. Our auctions are launching soon."]],
+    rel: [["/which-route", "Which route suits your property? A two-minute check"], ["/guides/is-auction-right-for-my-property", "Is auction right for my property?"], ["/guides/auction-seller-fees-compared", "Auction seller fees compared"], ["/auctions", "Our auctions"]] },
+  "auction-buying-costs": { k: "abuy", crumb: "Auction buying costs", h1: "Auction buying costs calculator",
+    title: "Auction buying costs calculator: fees, deposit and stamp duty",
+    desc: "Work out what you pay on auction day and the full cost of buying a property at auction: deposit, buyer's fee, stamp duty and solicitor.",
+    lede: "See what you would pay on auction day and in total if your bid wins: the deposit, the buyer's fee, stamp duty and your solicitor.",
+    calc: { h: "What does it cost to buy at auction?", p: "Enter your winning bid. Change any figure and the answer updates as you type.", href: "/auctions#gf" },
+    body: `<h2 id="c2">What you pay, and when</h2><ul><li><b>On auction day:</b> the deposit, usually 10% of your bid, and the auction house's buyer's fee.</li><li><b>Within about 28 days:</b> the rest of the price, on completion.</li><li><b>Within 14 days of completion:</b> stamp duty, usually paid by your solicitor.</li><li><b>Along the way:</b> your solicitor, a survey if you want one, and anything the seller has added in the special conditions, such as their search fees.</li></ul>
+<h2 id="c3">Worked example</h2><p>A winning bid of &pound;150,000 with a 10% deposit and a buyer's fee of 1.5% + VAT. On the day you pay &pound;15,000 deposit and &pound;2,700 in fees. With &pound;500 stamp duty for a home mover and &pound;1,500 for a solicitor, the total cost of buying is about &pound;154,700.</p>`,
+    faq: [["What fees do buyers pay at auction?", "A buyer's fee to the auction house, sometimes called a buyer's premium or administration fee, on top of the winning bid. It varies a lot between auction houses, so check before you bid."],
+      ["Do you pay stamp duty on auction property?", "Yes, at the same rates as any other purchase, worked out on the winning bid."],
+      ["What happens if I cannot complete?", "You lose your deposit and the seller can claim their losses from you. Have your money and your solicitor ready before you bid."]],
+    rel: [["/guides/how-to-buy-at-auction-step-by-step", "How to buy at auction, step by step"], ["/guides/auction-buyer-fees-compared", "Auction buyer fees compared"], ["/guides/legal-pack-checklist-for-buyers", "Legal pack checklist for buyers"], ["/auctions", "Our auctions"]] },
+  "rental-yield-calculator": { k: "yield", crumb: "Rental yield calculator", h1: "Rental yield calculator",
+    title: "Rental yield calculator: gross and net yield on a buy-to-let",
+    desc: "Work out the gross and net rental yield on a buy-to-let, including empty weeks, running costs and stamp duty. Free, no sign-up.",
+    lede: "Work out the gross and net yield on a rental property, with empty weeks, running costs and stamp duty taken into account.",
+    calc: { h: "What yield would it give you?", p: "Enter the price and the rent. Change any figure and the answer updates as you type.", href: "/buy#gf" },
+    body: `<h2 id="c2">Gross and net yield</h2><p><b>Gross yield</b> is a full year's rent divided by the purchase price. It is the quick figure used to compare properties.</p><p><b>Net yield</b> takes off the weeks the property is empty and the yearly running costs, and divides by everything it cost you to buy: the price, stamp duty, and your solicitor and survey. It is the more honest figure.</p>
+<h2 id="c3">Worked example</h2><p>A &pound;150,000 property let at &pound;850 a month brings in &pound;10,200 a year, a gross yield of 6.8%. Allow two empty weeks and &pound;1,000 of running costs, and add &pound;8,000 stamp duty and &pound;2,000 of buying costs, and the net yield is about 5.5%.</p>`,
+    faq: [["What is a good rental yield?", "It depends on the area and the type of property. Yields are usually higher where prices are lower, and a higher yield often comes with more management and more risk. Compare like with like, and look at the net figure."],
+      ["Does this include mortgage costs?", "No. It shows the yield before mortgage interest and income tax, so you can compare properties on the same footing."],
+      ["Do you let or manage property?", "No. We sell property only. We help landlords and investors buy and sell, including at auction."]],
+    rel: [["/landlords-and-investors", "Landlords and investors"], ["/guides/residential-and-buy-to-let-mortgages", "Residential and buy-to-let mortgages"], ["/guides/tenants-in-situ-or-vacant-possession", "Tenants in place or vacant possession?"], ["/buy", "Register as a buyer"]] },
+};
+function gcPageHtml(frame, slug) {
+  const pg = GC_PAGES[slug], path = "/calculators/" + slug;
+  frame = grStrip(frame);
+  const a = frame.indexOf('<div class="bj-body">'), z = frame.indexOf("</article>", a);
+  if (a < 0 || z < 0) return null;
+  const others = Object.keys(GC_PAGES).filter((s) => s !== slug).map((s) => '<a href="/calculators/' + s + '">' + GC_PAGES[s].h1 + "</a>");
+  const faq = '<h2 id="c4">Questions people ask</h2>' + pg.faq.map((q) => "<h3>" + q[0] + "</h3><p>" + q[1] + "</p>").join("");
+  const rel = '<h2 id="c5">Related pages</h2><ul>' + pg.rel.map((r) => '<li><a href="' + r[0] + '">' + r[1] + "</a></li>").join("") + "</ul><p>More calculators: " + others.join(", ") + ', or <a href="/calculators">see them all on one page</a>.</p>';
+  const note = '<p style="font-size:14px;color:#5B5E66">These results are a guide, not advice or a quote. They use the figures you enter and the rules as we understand them on ' + GC_CHECKED + '. Stamp duty rates come from <a href="https://www.gov.uk/stamp-duty-land-tax/residential-property-rates" target="_blank" rel="noopener">GOV.UK</a>. Please check with your solicitor or a tax adviser before you rely on any figure.</p>';
+  let h = frame.slice(0, a) + '<div class="bj-body">' + gcHtml(pg.k, Object.assign({ more: [["/calculators", "All calculators"]] }, pg.calc)) + pg.body + faq + rel + note + "</div>\n" + frame.slice(z);
+  const r = (re, s) => { h = h.replace(re, () => s); };
+  r(/<h1>[^<]*<\/h1>/, "<h1>" + pg.h1 + "</h1>");
+  r(/<p class="lede">[^<]*<\/p>/, '<p class="lede">' + pg.lede + "</p>");
+  r(/<div class="meta">[\s\S]*?<\/div>/, '<div class="meta"><span><b>Free</b></span><span>No sign-up needed</span><span>Rates checked ' + GC_CHECKED + "</span></div>");
+  r(/<div class="crumbs">[\s\S]*?<\/div>/, '<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/calculators">Calculators</a><span>/</span>' + pg.crumb + "</div>");
+  r(/<div class="box toc">[\s\S]*?<\/div>/, '<div class="box toc"><h3 style="font-size:18px">On this page</h3><a href="#gc">The calculator</a><a href="#c2">' + (/<h2 id="c2">([^<]*)</.exec(pg.body) || [0, "How it works"])[1] + '</a><a href="#c3">Worked example</a><a href="#c4">Questions people ask</a><a href="#c5">Related pages</a></div>');
+  h = h.split('https://assuredestates.co.uk/price-guide"').join("https://assuredestates.co.uk" + path + '"').split("Instant price guide: what homes in your postcode sold for").join(pg.title);
+  r(/(<meta name="description" content=")[^"]*/, '<meta name="description" content="' + pg.desc);
+  r(/(<meta property="og:description" content=")[^"]*/, '<meta property="og:description" content="' + pg.desc);
+  r(/("@type":"WebPage","name":"[^"]*","description":")[^"]*/, '"@type":"WebPage","name":"' + pg.title + '","description":"' + pg.desc);
+  r(/<h2>Want a figure for your own home\?<\/h2><p>[^<]*<\/p>/, "<h2>Want a figure for your own home?</h2><p>A free valuation from sold prices near you, with no obligation.</p>");
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pg.faq.map((q) => ({ "@type": "Question", name: q[0].replace(/&pound;/g, "£"), acceptedAnswer: { "@type": "Answer", text: q[1].replace(/&pound;/g, "£") } })) };
+  h = grHead(h, '<script type="application/ld+json" id="gc-ld">' + JSON.stringify(ld).split("</").join("<\\/") + "</script>", "gc-ld");
+  h = grBody(grHead(h, GC_CSS, "gc-css"), gcJs());
+  return h.includes('id="gc"') && h.includes("<h1>" + pg.h1 + "</h1>") ? h : null;
+}
+
+// ---- Growth v1 (4): links between our own pages. A "related pages" block at the end of each article, a sentence
+// linking town and auction pages to their house price report, and a band of grouped links above the footer on
+// every page. ----
+const GL_CSS = `<style id="gl-css">
+.gl{border-top:1px solid #E4DED1;margin:36px 0 0;padding:24px 0 0;max-width:780px}
+.gl>h2{font-size:24px;line-height:1.2;margin:0 0 16px;color:#12213F}
+.gl-g{margin:0 0 18px}.gl-g h3{font-size:14px;margin:0 0 9px;color:#5B5E66;font-weight:700}
+.gl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gl-chips a{display:inline-block;background:#fff;border:1px solid #DCD6CA;border-radius:999px;padding:8px 14px;font-size:14.5px;line-height:1.3;font-weight:600;color:#12213F;text-decoration:none!important}
+.gl-chips a:hover{border-color:#12213F}
+.gl-band{background:#F6F3EC;border-top:1px solid #E4DED1;padding:40px 0 34px;margin:0}
+.gl-bin{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;box-sizing:border-box}
+.gl-band h2{font-size:15px;line-height:1.3;font-weight:800;color:#12213F;margin:0 0 11px}
+.gl-band ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gl-band li{margin:0;padding:0}.gl-band li:before{content:none!important}
+.gl-band a{font-size:14.5px;line-height:1.35;color:#3A3D45;text-decoration:none}.gl-band a:hover{text-decoration:underline;color:#12213F}
+@media (max-width:900px){.gl-bin{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px;gap:26px 16px}.gl-band{padding:30px 0 24px}.gl-band a{display:inline-block;padding:3px 0}}
+</style>`;
+const GL_TOP = ["stoke-on-trent", "birmingham", "wolverhampton", "coventry", "solihull", "walsall", "stafford", "staffordshire"];
+function glChips(list) { return '<div class="gl-chips">' + list.map((l) => '<a href="' + l[0] + '">' + l[1] + "</a>").join("") + "</div>"; }
+function glGroup(title, list) { return list.length ? '<div class="gl-g"><h3>' + title + "</h3>" + glChips(list) + "</div>" : ""; }
+function glKind(slug) { for (const k of Object.keys(GC_GUIDES)) if (GC_GUIDES[k].includes(slug)) return k; return ""; }
+// The groups of related links for a page. idx: the report figures, or null while the reports are not live.
+function glGroups(path, idx) {
+  const rep = !!idx, out = [];
+  const tools = { sell: [["/instant-valuation", "Instant online valuation"], [GC_PAGE.sell, "Cost of selling a house calculator"], ["/price-guide", "Sold prices in your postcode"], ["/which-route", "Estate agency or auction? A one-minute check"]],
+    route: [["/which-route", "Estate agency or auction? A one-minute check"], [GC_PAGE.route, "Auction or estate agent calculator"], ["/instant-valuation", "Instant online valuation"], ["/auctions", "Our auctions"]],
+    sdlt: [[GC_PAGE.sdlt, "Stamp duty calculator"], ["/buy", "Register as a buyer"], ["/price-guide", "Sold prices in your postcode"]],
+    abuy: [[GC_PAGE.abuy, "Auction buying costs calculator"], [GC_PAGE.sdlt, "Stamp duty calculator"], ["/auctions", "Our auctions"]],
+    yield: [[GC_PAGE.yield, "Rental yield calculator"], ["/landlords-and-investors", "Landlords and investors"], [GC_PAGE.abuy, "Auction buying costs calculator"]],
+    "": [["/instant-valuation", "Instant online valuation"], ["/calculators", "Property calculators"], ["/price-guide", "Sold prices in your postcode"], ["/areas", "Areas we cover"]] };
+  const local = (slug) => { const n = GR_TOWNS[slug]; return [["/estate-agents-" + slug, "Estate agents in " + n], ["/property-auction-" + slug, "Sell at auction in " + n]].concat(rep && grTown(idx, slug) ? [["/house-prices/" + slug, n + " house prices"]] : []); };
+  const pcs = (slug) => rep ? idx.districts.filter((d) => d.town === slug).slice(0, 14).map((d) => ["/house-prices/" + d.d.toLowerCase(), d.d + " " + d.name]) : [];
+  let m;
+  if ((m = /^\/(estate-agents|property-auction)-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[2]]) {
+    const s = m[2], n = GR_TOWNS[s], ea = m[1] === "estate-agents";
+    out.push(["More for " + n, local(s).filter((l) => l[0] !== path).concat(ea ? tools.sell.slice(0, 3) : tools.route.slice(0, 2))]);
+    out.push(["House prices by postcode in " + n, pcs(s)]);
+    out.push([ea ? "Estate agents in other areas" : "Auctions in other areas", Object.keys(GR_TOWNS).filter((x) => x !== s).map((x) => ["/" + m[1] + "-" + x, GR_TOWNS[x]])]);
+    return out;
+  }
+  if ((m = /^\/guides\/([a-z0-9-]+)$/.exec(path))) {
+    const k = glKind(m[1]);
+    out.push(["Tools", tools[k]]);
+    const place = /stoke-on-trent/.test(m[1]) ? "stoke-on-trent" : /solihull/.test(m[1]) ? "solihull" : /birmingham/.test(m[1]) ? "birmingham" : /staffordshire/.test(m[1]) ? "staffordshire" : "";
+    if (place) out.push([GR_TOWNS[place], local(place)]);
+    else if (rep) out.push(["House prices", [["/market-reports", "House price reports by town and postcode"]].concat(GL_TOP.slice(0, 4).map((s) => ["/house-prices/" + s, GR_TOWNS[s] + " house prices"]))]);
+    return out;
+  }
+  const core = { "/estate-agency": "sell", "/auctions": "route", "/buy": "sdlt", "/landlords-and-investors": "yield", "/price-guide": "sell", "/our-promise": "sell", "/about": "", "/faq": "", "/developers-and-land": "route", "/instruct": "sell" };
+  if (path in core) {
+    out.push(["Tools", tools[core[path]].filter((l) => l[0] !== path)]);
+    if (rep) out.push(["House prices", [["/market-reports", "House price reports by town and postcode"]].concat(GL_TOP.slice(0, 5).map((s) => ["/house-prices/" + s, GR_TOWNS[s] + " house prices"]))]);
+    out.push(["Areas", GL_TOP.slice(0, 6).map((s) => ["/estate-agents-" + s, "Estate agents in " + GR_TOWNS[s]]).concat([["/areas", "All areas"]])]);
+    return out;
+  }
+  return out;
+}
+function glBand(idx) {
+  const col = (t, list) => "<div><h2>" + t + "</h2><ul>" + list.map((l) => '<li><a href="' + l[0] + '">' + l[1] + "</a></li>").join("") + "</ul></div>";
+  const prices = (idx ? [["/market-reports", "House price reports"]].concat(GL_TOP.map((s) => ["/house-prices/" + s, GR_TOWNS[s] + " house prices"])) : []).concat([["/price-guide", "Sold prices by postcode"]]);
+  return '<nav class="gl-band" aria-label="More on this site"><div class="gl-bin">'
+    + col("Selling", [["/sell#form", "Free valuation"], ["/instant-valuation", "Instant online valuation"], ["/which-route", "Estate agency or auction?"], ["/estate-agency", "Estate agency"], ["/auctions", "Auctions"], ["/probate-property-auction", "Probate property"], ["/landlords-and-investors", "Landlords and investors"], ["/our-promise", "Our 12 promises"]])
+    + col("House prices", prices)
+    + col("Calculators", [[GC_PAGE.sdlt, "Stamp duty calculator"], [GC_PAGE.sell, "Cost of selling a house"], [GC_PAGE.route, "Auction or estate agent?"], [GC_PAGE.abuy, "Auction buying costs"], [GC_PAGE.yield, "Rental yield calculator"], ["/calculators", "All calculators"]])
+    + col("Areas", GL_TOP.map((s) => ["/estate-agents-" + s, "Estate agents in " + GR_TOWNS[s]]).concat([["/areas", "All areas we cover"]]))
+    + "</div></nav>";
+}
+function glAfter(h, path, idx) {
+  if (h.includes('class="gl-band"') || h.includes('class=\\"gl-band\\"')) return h;
+  const FOOT = '<footer id="ae-foot"', TFOOT = '<footer id=\\"ae-foot\\"', ART = "</article>";
+  if (grCount(h, FOOT) !== 1) return h;
+  let m;
+  // A sentence from the price section of a town or auction page to its full report.
+  if (idx && (m = /^\/(estate-agents|property-auction)-([a-z-]+)$/.exec(path)) && grTown(idx, m[2])) {
+    const n = GR_TOWNS[m[2]], link = '<!--gr--><p>See the full <a href="/house-prices/' + m[2] + '">' + n + " house price report</a>, with prices by postcode and by street, from HM Land Registry sold prices.</p><!--/gr-->";
+    const re = m[1] === "estate-agents" ? /<h2 id="s3">Local prices<\/h2>/g : /<h2 id="u3">[^<]* house prices<\/h2>/g, hits = h.match(re);
+    if (hits && hits.length === 1) h = h.replace(re, (x) => x + link);
+  }
+  const groups = glGroups(path, idx).filter((g) => g[1] && g[1].length);
+  if (groups.length && grCount(h, ART) === 1) {
+    const at = h.indexOf(ART);
+    h = h.slice(0, at) + '<!--gr--><section class="gl" aria-labelledby="gr-rel"><h2 id="gr-rel">Related pages</h2>' + groups.map((g) => glGroup(g[0], g[1])).join("") + "</section><!--/gr-->" + h.slice(at);
+  }
+  const band = glBand(idx);
+  if (grCount(h, TFOOT) === 1) {
+    const t = h.indexOf(TFOOT); h = h.slice(0, t) + grTpl(band) + h.slice(t);
+    const TH = "<\\u002Fhead>"; if (grCount(h, TH) === 1 && !h.includes('id=\\"gl-css\\"')) { const th = h.indexOf(TH); h = h.slice(0, th) + grTpl(GL_CSS) + h.slice(th); }
+  }
+  const f = h.lastIndexOf(FOOT); h = h.slice(0, f) + band + h.slice(f);
+  return grHead(h, GL_CSS, "gl-css");
+}
+
+// ---- Growth v1 (5): the wording people actually type into Google (Search Console, 5 to 18 December 2026), worked
+// into the twelve pages Google already shows for those searches, as short questions and answers. ----
+const GQ_CSS = `<style id="gq-css">
+.gq{margin:36px 0 0;max-width:720px}
+.gq>h2{font-size:26px;line-height:1.2;margin:0 0 6px;color:#12213F}
+.gq h3{font-size:18.5px;line-height:1.3;margin:20px 0 6px;color:#181A1F}
+.gq p{font-size:16.5px;line-height:1.6;margin:0 0 8px;color:#3A3D45}
+.gq p a{text-decoration:underline;text-underline-offset:2px}
+.gq-band{background:#fff;border-top:1px solid #E4DED1;padding:48px 0;margin:0;max-width:none}
+.gq-band .gq-in{max-width:860px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+</style>`;
+const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our auctions are launching soon.";
+const GQ = {
+  "/estate-agents-stoke-on-trent": [
+    ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
+    ["Are you an independent estate agent in Stoke-on-Trent?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise, and we cover all six towns of Stoke-on-Trent and the rest of Staffordshire."],
+    ["Should I sell to a cash house buyer in Stoke-on-Trent?", 'Companies that advertise as cash house buyers usually pay well below market value in return for speed. If you need a quick and certain sale, auction can give you a fixed date with buyers competing on price. Our guide to <a href="/guides/beware-of-quick-sale-companies">quick sale companies</a> explains what to check first.'],
+    ["How do I list my house for sale with you?", "Ask for a free valuation with the form on this page, or call 0121 815 0208. Once you are happy with the price and our terms, we prepare the photographs and the description and list your house when you have approved them."]],
+  "/property-auction-stoke-on-trent": [
+    ["How do I auction my house in Stoke-on-Trent?", "Ask for a free auction appraisal. We agree a guide price and a reserve with you, your solicitor prepares the legal pack, and the property is marketed before the auction. " + GQ_AUCTION],
+    ["Can I auction my flat?", "Yes. Flats sell at auction, and it often suits flats that are hard to mortgage, such as those with a short lease. The legal pack needs the lease and the management information, so tell your solicitor early."],
+    ["Can I sell my home at auction if I still live in it?", "Yes. You can sell your own home at auction as long as you can move out by completion, which is normally 28 days after the auction."],
+    ["What happens to an unsold auction property in Stoke-on-Trent?", 'If the bidding does not reach the reserve, the property is unsold. Buyers often make offers straight afterwards, and it can go into a later auction. See our guide to <a href="/guides/pre-auction-offers-and-unsold-lots">pre-auction offers and unsold lots</a>.']],
+  "/guides/auction-seller-fees-compared": [
+    ["What percentage do auction houses take?", "Typical auctioneer fees for sellers are a commission, charged as a percentage of the sale price plus VAT and often with a minimum. Many auction houses add an entry or marketing fee on top. The table above sets the usual charges side by side."],
+    ["Who pays auction fees, the buyer or the seller?", "Both can. The seller normally pays a commission. Many auction houses also charge the buyer a fee on top of the winning bid, and with the modern method of auction the buyer's reservation fee often takes the place of the seller's commission. Check the auction's terms before you sell or bid."],
+    ["Are auction commission rates in the UK negotiable?", "Often, particularly for several lots or a higher-value property. Ask for every fee in writing before you sign, including any entry fee, the minimum commission and what you pay if the lot does not sell."]],
+  "/property-auction-staffordshire": [
+    ["How do I sell my property at auction in Staffordshire?", "Ask for a free auction appraisal. We agree a guide price and a reserve with you, your solicitor prepares the legal pack, and the property is marketed before the auction. " + GQ_AUCTION],
+    ["Can I auction my flat in Staffordshire?", "Yes. Flats sell at auction, and it often suits flats that are hard to mortgage, such as those with a short lease. The legal pack needs the lease and the management information, so tell your solicitor early."]],
+  "/probate-property-auction": [
+    ["What is a probate sale?", "A probate sale is the sale of a property that belonged to someone who has died, carried out by the executors or administrators of their estate."],
+    ["Can you sell a house before probate is granted?", 'You can put it on the market and accept an offer, but you normally cannot complete the sale until the grant of probate has been issued, because the buyer\'s solicitor will ask to see it. Our guide to <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> explains the steps.'],
+    ["Is auction a good way to handle a probate property sale?", "It often is. The property is sold as it stands, the date is fixed and every executor can see that the price was set by open bidding. " + GQ_AUCTION]],
+  "/estate-agents-staffordshire": [
+    ["Are you an independent estate agent in Staffordshire?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
+    ["Do you cover North Staffordshire?", 'Yes. We cover Stoke-on-Trent, Newcastle-under-Lyme, Kidsgrove, Leek and Cheadle, as well as Stafford, Stone, Lichfield, Cannock, Tamworth and Burton upon Trent. See the <a href="/areas">areas we cover</a>.'],
+    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our honest view on which suits it."]],
+  "/estate-agents-wolverhampton": [
+    ["Are you an independent estate agent in Wolverhampton?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
+    ["Do you cover Wednesfield?", "Yes. We sell homes across Wolverhampton and the areas around it, including Wednesfield, Tettenhall, Penn, Bushbury and Bilston."],
+    ["How do I choose an estate agent in Wolverhampton?", 'Ask each agent for the sold prices behind their valuation, every fee in writing, how long you are tied in and who you will deal with. Our guide to <a href="/guides/choosing-an-estate-agent">choosing an estate agent</a> has the full list of questions.']],
+  "/estate-agents-warwickshire": [
+    ["Do you cover Warwick?", "Yes. We sell homes in Warwick and across Warwickshire, including Leamington Spa, Kenilworth, Stratford-upon-Avon, Rugby and Nuneaton."],
+    ["How do I choose between Warwickshire estate agents?", 'Ask each agent for the sold prices behind their valuation, every fee in writing, how long you are tied in and who you will deal with. Our guide to <a href="/guides/choosing-an-estate-agent">choosing an estate agent</a> has the full list of questions.']],
+  "/guides/first-time-buyer-guide": [
+    ["What is a first-time buyer?", "For stamp duty, a first-time buyer is someone who has never owned a home, or a share in one, anywhere in the world, and who is buying a home to live in."],
+    ["Who counts as a first-time buyer if two people buy together?", "Everyone buying must be a first-time buyer. If one of you has owned a home before, including one you inherited, you do not get first-time buyer relief on that purchase."]],
+  "/guides/auction-buyer-fees-compared": [
+    ["Do you pay stamp duty on auction property?", 'Yes. Stamp duty is charged at the same rates however you buy, worked out on the winning bid and due within 14 days of completion. Our <a href="/calculators/auction-buying-costs">auction buying costs calculator</a> adds it up for you.'],
+    ["What fees do you pay when buying at auction?", "A buyer's fee to the auction house on top of your winning bid, which some call a buyer's premium or an administration fee, then your solicitor, stamp duty and anything the seller has added in the special conditions. Read the legal pack before you bid."],
+    ["When do I pay the auction buyer fee?", "On auction day, together with the deposit, which is usually 10% of your winning bid."]],
+  "/price-guide": [
+    ["How do I find out what a house sold for?", "Type its postcode into the box above. The price guide lists the sales HM Land Registry has recorded at that postcode over the last two to three years, with the address, the date and the price paid."],
+    ["Is this house price checker free?", "Yes. You can check house prices as often as you like without signing up or giving us your details."],
+    ["Can I see a house's sale history by address?", "Enter the postcode and look for the address in the list. Each sale from the last two to three years is shown on its own line, so a home that has sold more than once in that time appears more than once."]],
+  "/sell": [
+    ["How do I sell my house with Assured Estates?", "Fill in the form on this page. We visit, compare your home with recent sales nearby and send you a written valuation within one working day, for the open market and for auction. If you go ahead, we handle the photographs, the listing, viewings, offers and the sale through to completion."],
+    ["How can I sell my house fast in Birmingham or Solihull?", 'A realistic price from the first day and having your paperwork ready do the most to speed up a sale. If speed matters more than the last pound, auction gives you a fixed date. Our guide on <a href="/guides/how-to-sell-a-property-fast">how to sell a property fast</a> goes through the options.'],
+    ["What should I know about selling a house in Staffordshire in 2026?", 'Prices and demand vary a lot from town to town and even street to street, so look at recent sold prices for your own postcode before you settle on a price. Our <a href="/price-guide">price guide</a> shows them for free.']],
+};
+function gqHtml(path, band) {
+  const list = GQ[path];
+  const strip = (s) => s.replace(/<[^>]+>/g, "");
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: strip(q[1]) } })) };
+  const qa = list.map((q) => "<h3>" + q[0] + "</h3><p>" + q[1] + "</p>").join("");
+  return { open: '<section class="gq' + (band ? " gq-band" : "") + '" id="gr-qa" aria-labelledby="gr-qa-h">' + (band ? '<div class="gq-in">' : "") + '<h2 id="gr-qa-h">Questions people ask</h2>' + qa,
+    ld: '<script type="application/ld+json">' + JSON.stringify(ld).split("</").join("<\\/") + "</script>", close: (band ? "</div>" : "") + "</section>" };
+}
+function gqAfter(h, path) {
+  if (!GQ[path] || h.includes('id="gr-qa"') || h.includes('id=\\"gr-qa\\"')) return h;
+  const REL = '<section class="related">', ART = "</article>", FOOT = '<footer id="ae-foot"', TFOOT = '<footer id=\\"ae-foot\\"';
+  // Only one FAQ list per page may be marked up for search engines.
+  const hasFaq = /"@type":\s*"FAQPage"/.test(h) || /\\"@type\\":\s*\\"FAQPage\\"/.test(h);
+  if (grCount(h, TFOOT) === 1 && grCount(h, FOOT) === 1) {
+    // Bundler page: a band above the footer, in the page and in its template.
+    const q = gqHtml(path, true), sec = q.open + q.close;
+    const t = h.indexOf(TFOOT); h = h.slice(0, t) + grTpl(sec) + h.slice(t);
+    const TH = "<\\u002Fhead>"; if (grCount(h, TH) === 1) { const th = h.indexOf(TH); h = h.slice(0, th) + grTpl(GQ_CSS) + h.slice(th); }
+    const f = h.lastIndexOf(FOOT); h = h.slice(0, f) + sec + h.slice(f);
+    if (!hasFaq) h = grHead(h, q.ld.replace("<script ", '<script id="gr-qa-ld" '), "gr-qa-ld");
+    return grHead(h, GQ_CSS, "gq-css");
+  }
+  const at = grCount(h, REL) === 1 ? h.indexOf(REL) : grCount(h, ART) === 1 ? h.indexOf(ART) : -1;
+  if (at < 0) return h;
+  const q = gqHtml(path, false);
+  h = h.slice(0, at) + "<!--gr-->" + q.open + (hasFaq ? "" : q.ld) + q.close + "<!--/gr-->" + h.slice(at);
+  return grHead(h, GQ_CSS, "gq-css");
+}
+
+// ---- Growth v1 (6): the instant valuation only uses sales within a quarter of a mile (thanby 20 Dec 2026: "Go 0.25
+// miles for valuations max"). If there are too few it looks further back in time, never further away, and if there are
+// still too few it gives no figure and offers a visit. Nearby sales, homes for sale nearby and the local market come
+// from PropertyData (thanby's paid API plan); the key is the Worker secret PROPERTYDATA_KEY, never written in code.
+// PropertyData's terms allow showing figures to visitors and keeping them for up to 60 days, not republishing them
+// as a dataset, so nothing from it is saved outside Cloudflare's cache. Each lookup is only made after the visitor
+// passes the same security check as the enquiry forms, so robots cannot use up the monthly allowance. ----
+const GV_MILES = 0.25, GV_MIN = 3;
+const GV_PD = "https://api.propertydata.co.uk/";
+const GV_TYPES = { D: "detached_house", S: "semi-detached_house", T: "terraced_house", F: "flat" };
+function gvMed(v) { const p = v.slice().sort((a, b) => a - b), n = p.length; return !n ? 0 : n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2; }
+function gvQ(v, f) { const p = v.slice().sort((a, b) => a - b), i = (p.length - 1) * f, lo = Math.floor(i), hi = Math.ceil(i); return p[lo] + (p[hi] - p[lo]) * (i - lo); }
+function gvRnd(n) { const s = n < 100000 ? 1000 : n < 500000 ? 5000 : 10000; return Math.round(n / s) * s; }
+function gvMonthsAgo(date, now) { const d = new Date(date + "T12:00:00Z"); return (now.getUTCFullYear() - d.getUTCFullYear()) * 12 + now.getUTCMonth() - d.getUTCMonth() + (now.getUTCDate() < d.getUTCDate() ? -1 : 0); }
+// One PropertyData lookup, kept in Cloudflare's cache for `days` (never longer than their 60-day limit).
+async function gvPd(endpoint, params, days) {
+  const key = GR_ENV && GR_ENV.PROPERTYDATA_KEY;
+  if (!key) return null;
+  const qs = new URLSearchParams(params).toString();
+  const ck = new Request("https://assuredestates.co.uk/__gr/pd/" + endpoint + "?" + qs);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  if (cache) { try { const hit = await cache.match(ck); if (hit) return await hit.json(); } catch (e) {} }
+  let j = null;
+  try {
+    const r = await fetch(GV_PD + endpoint + "?" + qs, { headers: { "X-API-Key": key, accept: "application/json" } });
+    j = await r.json();
+  } catch (e) { return null; }
+  if (!j || j.status !== "success") return null;
+  if (cache) { try { await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + Math.min(days, 59) * 86400 } })); } catch (e) {} }
+  return j;
+}
+function gvAddr(a) { return String(a || "").replace(/,\s*[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\s*$/i, "").replace(/^(\d+[A-Za-z]?),\s*/, "$1 ").trim(); }
+// The figure itself. sales: [{date:"yyyy-mm-dd", price, addr, dist (miles, or null when at the same postcode), beds}],
+// already limited to the right type of home and to GV_MILES. idx: {year: factor} to bring older prices up to date.
+function gvFigure(sales, beds, idx, now) {
+  const all = sales.filter((s) => s.price >= 20000 && s.date).map((s) => Object.assign({ m: gvMonthsAgo(s.date, now) }, s));
+  let months = 0, set = [];
+  for (const w of [12, 24, 36]) { set = all.filter((s) => s.m < w); months = w; if (set.length >= 5) break; }
+  if (set.length < GV_MIN) return null;
+  const want = beds === "5+" ? 5 : parseInt(beds, 10) || 0;
+  const same = want ? set.filter((s) => s.beds != null && (want === 5 ? s.beds >= 5 : s.beds === want)) : [];
+  const use = same.length >= 4 ? same : set, adj = use.map((s) => s.price * (idx[+s.date.slice(0, 4)] || 1));
+  const mid = gvMed(adj);
+  let lo = mid * 0.9, hi = mid * 1.1;
+  if (adj.length >= 5) { lo = Math.max(Math.min(gvQ(adj, 0.25), mid * 0.92), mid * 0.75); hi = Math.min(Math.max(gvQ(adj, 0.75), mid * 1.08), mid * 1.25); }
+  return { lo: gvRnd(lo), hi: gvRnd(hi), mid: gvRnd(mid), n: use.length, months, beds: same.length >= 4,
+    conf: use.length >= 10 ? "Plenty of nearby sales to go on" : use.length >= 5 ? "A fair number of nearby sales to go on" : "Only a few nearby sales, so a visit matters more",
+    comps: use.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 6).map((s) => ({ addr: s.addr, date: s.date, price: s.price, dist: s.dist, beds: s.beds })) };
+}
+async function gvEstimate(pcRaw, type, beds, now) {
+  const v = String(pcRaw || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), m = ENG_PC_RE.exec(v);
+  if (!m || !GV_TYPES[type]) return { error: "postcode" };
+  if (!ENG_NAMES[m[1]]) return { error: "area" };
+  const pc = m[1] + " " + m[2], sector = m[1] + " " + m[2][0], out = { ok: true, pc, miles: GV_MILES, src: "", est: null, asking: null, market: null };
+  // How prices in the postcode district have moved, year by year, from our own Land Registry figures.
+  let lr = null; const idx = {};
+  try { lr = await engLookup(pc, engLoad); } catch (e) {}
+  if (lr && !lr.error && lr.years && lr.years.length) { const last = lr.years[lr.years.length - 1]; for (const y of lr.years) idx[y[0]] = y[2] >= 30 && last[2] >= 30 && y[1] ? last[1] / y[1] : 1; }
+  const want = beds === "5+" ? 5 : parseInt(beds, 10) || 0;
+  const [sold, prices, demand] = await Promise.all([
+    gvPd("sold-prices", { postcode: pc, type: GV_TYPES[type], max_age: 36, points: 100 }, 30),
+    want && want < 5 ? gvPd("prices", { postcode: pc, type: GV_TYPES[type], bedrooms: want }, 7) : null,
+    gvPd("demand", { postcode: sector }, 30),
+  ]);
+  if (sold && sold.data && Array.isArray(sold.data.raw_data)) {
+    out.src = "pd";
+    const near = sold.data.raw_data.filter((r) => parseFloat(r.distance) <= GV_MILES).map((r) => ({ date: r.date, price: +r.price, addr: gvAddr(r.address), dist: parseFloat(r.distance), beds: r.bedrooms == null ? null : +r.bedrooms }));
+    out.est = gvFigure(near, beds, idx, now);
+  } else if (lr && !lr.error) {
+    // PropertyData could not be reached: fall back to Land Registry sales at this exact postcode, which is always
+    // inside the quarter-mile limit.
+    out.src = "lr";
+    const want2 = { D: "Detached", S: "Semi-detached", T: "Terraced", F: "Flat" }[type];
+    out.est = gvFigure((lr.exact || []).filter((r) => r.type === want2).map((r) => ({ date: r.date, price: r.price, addr: r.addr, dist: null, beds: null })), "", idx, now);
+  }
+  if (prices && prices.data && Array.isArray(prices.data.raw_data)) {
+    const near = prices.data.raw_data.filter((r) => parseFloat(r.distance) <= GV_MILES && +r.price > 0).map((r) => +r.price);
+    if (near.length >= 2) out.asking = { n: near.length, lo: Math.min(...near), hi: Math.max(...near), mid: gvRnd(gvMed(near)), beds: want };
+  }
+  if (demand && demand.total_for_sale != null) out.market = { area: sector, forSale: +demand.total_for_sale, sstc: +demand.total_sstc || 0, perMonth: +demand.average_sales_per_month || 0, rating: String(demand.demand_rating || "") };
+  return out;
+}
+async function gvRoute(request, url) {
+  const reply = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  try {
+    const tok = request.headers.get("x-ts") || "";
+    if (!tok || typeof RG_TS_SECRET !== "string") return reply({ error: "check" }, 400);
+    const tv = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST",
+      body: new URLSearchParams({ secret: RG_TS_SECRET, response: tok, remoteip: request.headers.get("CF-Connecting-IP") || "" }) });
+    const tj = await tv.json();
+    if (!tj.success) return reply({ error: "check" }, 400);
+    const o = await gvEstimate(url.searchParams.get("postcode"), url.searchParams.get("type"), url.searchParams.get("beds"), new Date());
+    return reply(o, o.error ? 400 : 200);
+  } catch (e) { return reply({ error: "server" }, 500); }
+}
+
+const GV_CSS = `<style id="gv-css">
+.iv-list li span small{display:block;font-size:13px;color:#5B5E66}
+.iv-facts{display:grid;gap:10px;margin:0 0 16px}
+.iv-fact{background:#F3EFE6;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;color:#12213F}
+.iv-fact b{display:block;font-size:13px;letter-spacing:.02em;color:#5B5E66;font-weight:700;margin-bottom:2px}
+</style>`;
+// Runs in the visitor's browser, in place of the page's first script (it sets the same flag, so that one stands down).
+function GV_SCRIPT() {
+  if (window.__aeIv) return; window.__aeIv = 1;
+  var W = window, D = document, $ = function (i) { return D.getElementById(i); }, box = $("iv"); if (!box) return;
+  var SK = box.getAttribute("data-sk"), st = { type: "", beds: "", pc: "", res: null, key: "", tok: "", w: null }, TW = { D: "Detached", S: "Semi-detached", T: "Terraced", F: "Flat" }, TL = { D: "detached", S: "semi-detached", T: "terraced", F: "flat" };
+  function track(n) { try { if (W.umami) W.umami.track(n, { page: location.pathname }); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function gbp(n) { return "\u00a3" + Math.round(n).toLocaleString("en-GB"); }
+  function say(id, t) { var m = $(id); m.textContent = t || ""; m.hidden = !t; }
+  function step(n) {
+    $("iv-step").textContent = n === 1 ? "Step 1 of 2: your home" : n === 2 ? "Step 2 of 2: your details" : "Your instant estimate"; $("iv-bar").style.width = (n === 1 ? 50 : n === 2 ? 85 : 100) + "%";
+    $("iv-1").hidden = n !== 1; $("iv-2").hidden = n !== 2; $("iv-3").hidden = n !== 3;
+    var y = box.getBoundingClientRect().top + (W.pageYOffset || 0) - 96; if (box.getBoundingClientRect().top < 80) W.scrollTo(0, Math.max(0, y));
+  }
+  function opts(id, key) {
+    var g = $(id);
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button") : null; if (!b) return; st[key] = b.getAttribute("data-v"); g.classList.remove("lb-bad");
+      var bs = g.querySelectorAll("button"); for (var i = 0; i !== bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i] === b ? "true" : "false");
+    });
+  }
+  opts("iv-type", "type"); opts("iv-beds", "beds");
+  function whenTs(g) {
+    if (W.turnstile && W.turnstile.render) return g();
+    (W.__aeLbQ = W.__aeLbQ || []).push(g); if (W.__aeLbTsJs) return; W.__aeLbTsJs = 1;
+    W.__aeLbTs = function () { var a = W.__aeLbQ || []; W.__aeLbQ = []; a.forEach(function (x) { try { x(); } catch (e) {} }); };
+    var s = D.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__aeLbTs"; s.async = true; D.head.appendChild(s);
+  }
+  function ts() {
+    whenTs(function () {
+      if (st.w != null) return;
+      try { st.w = W.turnstile.render($("iv-ts"), { sitekey: SK, size: "flexible", appearance: "interaction-only", callback: function (t) { st.tok = t; }, "expired-callback": function () { st.tok = ""; try { W.turnstile.reset(st.w); } catch (e) {} }, "error-callback": function () { st.tok = ""; } }); } catch (e) {}
+    });
+  }
+  // A fresh pass of the security check. Each pass can be used once, so it is cleared as it is handed over.
+  function tok(ms, cb) {
+    var t0 = Date.now();
+    (function c() {
+      var t = st.tok; if (!t && W.turnstile && st.w != null) { try { t = W.turnstile.getResponse(st.w); } catch (e) {} }
+      if (t) { st.tok = ""; return cb(t); }
+      if (Date.now() - t0 > ms) return cb("");
+      setTimeout(c, 300);
+    })();
+  }
+  function again() { st.tok = ""; try { if (st.w != null) W.turnstile.reset(st.w); } catch (e) {} }
+  $("iv-1").addEventListener("submit", function (e) {
+    e.preventDefault(); var pc = $("iv-pc").value.trim().toUpperCase(), bad = null;
+    if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { $("iv-pc").classList.add("lb-bad"); bad = "Please enter the full postcode of the property, for example ST4 5AB."; } else $("iv-pc").classList.remove("lb-bad");
+    if (!st.type) { $("iv-type").classList.add("lb-bad"); bad = bad || "Please choose the type of home."; }
+    if (!st.beds) { $("iv-beds").classList.add("lb-bad"); bad = bad || "Please choose the number of bedrooms."; }
+    if (bad) { say("iv-m1", bad); return; } say("iv-m1", "");
+    var b = this.querySelector(".iv-go"); b.disabled = true; b.textContent = "Checking your postcode...";
+    fetch("/price-guide/data?postcode=" + encodeURIComponent(pc)).then(function (r) { return r.json(); }).then(function (d) {
+      b.disabled = false; b.textContent = "Next";
+      if (d.error === "area") { say("iv-m1", "That postcode is outside the areas we cover (Staffordshire, the West Midlands and Warwickshire). Call us on 0121 815 0208 and we will point you in the right direction."); return; }
+      if (d.error) { say("iv-m1", d.error === "postcode" ? "Please check the postcode." : "Sorry, the sold prices are not loading just now. Please try again in a minute."); return; }
+      st.pc = pc; track("Instant estimate started");
+      $("iv-teaser").innerHTML = "We work your estimate out from <b>" + TL[st.type] + " homes sold within a quarter of a mile</b> of " + esc(pc) + ", and nothing further away.";
+      $("iv-send").textContent = "Show my estimate"; step(2); ts(); setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
+    }).catch(function () { b.disabled = false; b.textContent = "Next"; say("iv-m1", "Sorry, the sold prices are not loading just now. Please try again in a minute."); });
+  });
+  $("iv-back").addEventListener("click", function () { step(1); });
+  ["iv-name", "iv-phone", "iv-email", "iv-addr", "iv-when", "iv-pc"].forEach(function (i) { $(i).addEventListener("input", function () { this.classList.remove("lb-bad"); }); $(i).addEventListener("change", function () { this.classList.remove("lb-bad"); }); });
+  function when(m) { return m === 12 ? "the last 12 months" : m === 24 ? "the last two years" : "the last three years"; }
+  function estText() {
+    var r = st.res, e = r && r.est;
+    return e ? "estimate " + gbp(e.lo) + " to " + gbp(e.hi) + ", typical about " + gbp(e.mid) + " (" + e.n + " " + TL[st.type] + " sales within a quarter of a mile in " + when(e.months) + ")" : "not enough sales within a quarter of a mile for an instant figure";
+  }
+  // The figure, asked for once per property. A failure is not shown as an error: the enquiry still goes through and
+  // we value by hand.
+  function figure(cb) {
+    var key = st.pc + "|" + st.type + "|" + st.beds; if (st.res && st.key === key) return cb();
+    tok(10000, function (t) {
+      if (!t) return cb("check");
+      fetch("/instant-valuation/estimate?postcode=" + encodeURIComponent(st.pc) + "&type=" + st.type + "&beds=" + encodeURIComponent(st.beds), { headers: { "x-ts": t } })
+        .then(function (r) { return r.json(); }).then(function (j) { st.res = j && j.ok ? j : { est: null }; st.key = key; again(); cb(); })
+        .catch(function () { st.res = { est: null }; st.key = key; again(); cb(); });
+    });
+  }
+  function post(notes, cb, fail) {
+    tok(12000, function (t) {
+      if (!t) return fail("Please complete the security check above the button, then press it again.");
+      var f = $("iv-2"), fd = new FormData(); fd.append("form", "seller");
+      ["name", "phone", "email"].forEach(function (n) { fd.append(n, f.elements[n].value.trim()); }); fd.append("address", f.elements.address.value.trim()); fd.append("postcode", st.pc); fd.append("type", TW[st.type]); fd.append("beds", st.beds);
+      fd.append("timescale", f.elements.timescale.value); fd.append("notes", notes); fd.append("website", f.elements.website.value); fd.append("cf-turnstile-response", t);
+      fetch("/register/submit", { method: "POST", body: fd }).then(function (r) { return r.json(); }).then(function (j) { again(); if (!j || !j.ok) throw new Error((j && j.error) || "error"); cb(); })
+        .catch(function (err) { again(); fail(String(err && err.message).indexOf("check") > -1 ? "Please complete the security check and try again." : "Sorry, that did not send. Please try again, or call us on 0121 815 0208."); });
+    });
+  }
+  $("iv-2").addEventListener("submit", function (e) {
+    e.preventDefault(); var first = null, why = "";
+    ["iv-addr", "iv-name", "iv-phone", "iv-email", "iv-when"].forEach(function (id) {
+      var el = $(id), v = el.value.trim(), bad = !v;
+      if (!bad && id === "iv-email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { bad = true; why = why || "Please check your email address."; }
+      if (!bad && id === "iv-phone" && v.replace(/\D/g, "").length < 10) { bad = true; why = why || "Please check your phone number."; }
+      el.classList.toggle("lb-bad", bad); if (bad && !first) first = el;
+    });
+    if (first) { say("iv-m2", why || "Please fill in the boxes marked in red."); first.focus(); return; } say("iv-m2", "");
+    var b = $("iv-send"), lab = b.textContent; b.disabled = true; b.textContent = "Working it out...";
+    function stop(t) { b.disabled = false; b.textContent = lab; say("iv-m2", t); }
+    ts();
+    figure(function (err) {
+      if (err) return stop("Please complete the security check above the button, then press it again.");
+      var has = !!(st.res && st.res.est);
+      post((has ? "Instant online valuation: " : "Instant online valuation (asked for a valuation visit): ") + estText() + " | Sent from the instant valuation page", function () { b.disabled = false; b.textContent = lab; track(has ? "Instant estimate sent" : "Valuation visit booked"); show(); }, stop);
+    });
+  });
+  function show() {
+    var r = st.res || {}, e = r.est, f = $("iv-2"), first = (f.elements.name.value.trim().split(/\s+/)[0] || ""), h = "";
+    var acts = '<div class="iv-acts"><a class="iv-wabtn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a><a class="iv-call" href="tel:+441218150208">Call 0121 815 0208</a></div>';
+    if (e) {
+      h += '<div class="iv-res"><p class="iv-k">Your instant estimate' + (first ? ", " + esc(first) : "") + '</p><p class="iv-big">' + gbp(e.lo) + " to " + gbp(e.hi) + '</p><p class="iv-mid">Typical for similar homes nearby: about ' + gbp(e.mid) + "</p>"
+        + '<p class="iv-basis">For a ' + esc(st.beds) + " bedroom " + TL[st.type] + " home at " + esc(st.pc) + ". The middle price of " + e.n + " " + (e.beds ? esc(st.beds) + " bedroom " : "") + TL[st.type] + " homes sold within a quarter of a mile in " + when(e.months) + ", with the range most of them sold within. It cannot see inside your home, so size, condition and the exact street can move it either way.</p><span class=\"iv-chip\">" + esc(e.conf) + "</span></div>";
+      if (e.comps && e.comps.length) {
+        h += "<h3>Recent " + TL[st.type] + " sales within a quarter of a mile</h3><ul class=\"iv-list\">" + e.comps.map(function (c) {
+          var dt = new Date(c.date + "T12:00:00"), bits = [dt.toLocaleDateString("en-GB", { month: "short", year: "numeric" })];
+          if (c.beds) bits.push(c.beds + " bed"); bits.push(c.dist == null ? "same postcode" : c.dist < 0.01 ? "same street" : c.dist.toFixed(2) + " miles away");
+          return "<li><span>" + esc(c.addr) + "<small>" + esc(bits.join(" \u00b7 ")) + "</small></span><b>" + gbp(c.price) + "</b></li>";
+        }).join("") + "</ul>";
+      }
+      var facts = "";
+      if (r.asking) facts += '<div class="iv-fact"><b>For sale near you now</b>' + r.asking.n + " " + TL[st.type] + " homes with " + r.asking.beds + (r.asking.beds === 1 ? " bedroom" : " bedrooms") + " are for sale within a quarter of a mile, asking " + gbp(r.asking.lo) + (r.asking.hi > r.asking.lo ? " to " + gbp(r.asking.hi) + (r.asking.n > 2 ? ", typically about " + gbp(r.asking.mid) : "") : "") + ". Asking prices are usually higher than the price finally agreed.</div>";
+      if (r.market && r.market.forSale) facts += '<div class="iv-fact"><b>The market in ' + esc(r.market.area) + "</b>" + r.market.forSale + " homes for sale" + (r.market.sstc ? ", " + r.market.sstc + " of them already sold subject to contract" : "") + (r.market.perMonth ? ". About " + r.market.perMonth + " sales a month" : "") + "." + (r.market.rating ? " Right now it is a " + esc(r.market.rating.toLowerCase()) + "." : "") + "</div>";
+      if (facts) h += '<div class="iv-facts">' + facts + "</div>";
+      h += '<div class="iv-book" id="iv-book"><h4>Turn this into a figure you can rely on</h4><p>Book a free valuation visit. We look round, compare your home with the sales near it and send a written valuation within one working day of the visit. No obligation.</p><button class="iv-go" type="button" id="iv-visit">Book my free valuation visit</button><p class="iv-msg" id="iv-m3" role="alert" hidden></p>' + acts + "</div>";
+    } else {
+      h += '<div class="iv-ok"><b>Thank you' + (first ? ", " + esc(first) : "") + ".</b> There are not enough recent sales of " + TL[st.type] + " homes within a quarter of a mile of " + esc(st.pc) + " for a fair instant figure, and we do not stretch further away to make one up. We will work your valuation out by hand and call you within one working day. We are open Monday to Saturday, 8am to 6pm.</div>" + acts;
+    }
+    h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures supplied by PropertyData. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
+    $("iv-3").innerHTML = h; step(3);
+    var v = $("iv-visit");
+    if (v) v.addEventListener("click", function () {
+      var b = this; b.disabled = true; b.textContent = "Booking...";
+      post("Asked for a free valuation visit after the instant online valuation: " + estText() + " | Sent from the instant valuation page", function () { track("Valuation visit booked"); $("iv-book").innerHTML = '<div class="iv-ok"><b>Booked.</b> We will call you within one working day to arrange a time to visit. We are open Monday to Saturday, 8am to 6pm.</div>' + acts; },
+        function (t) { b.disabled = false; b.textContent = "Book my free valuation visit"; var m = $("iv-m3"); m.textContent = t; m.hidden = false; });
+    });
+  }
+}
+// The instant valuation page as the earlier block builds it, with the new script put in front of the old one.
+function gvPage(h) {
+  const OLD = "<script>(function(){if(window.__aeIv)return;window.__aeIv=1;";
+  if (grCount(h, OLD) !== 1 || h.includes('id="gv-css"')) return null;
+  const at = h.indexOf(OLD);
+  h = h.slice(0, at) + "<script>(" + GV_SCRIPT.toString() + ")();</script>" + h.slice(at);
+  const swap = (a, b) => { if (grCount(h, a) === 1) h = h.replace(a, () => b); };
+  swap("<p>We take the homes of your type that sold near your postcode over the last 12 months, from HM Land Registry records, and show the middle price with the range most of the similar homes nearby sold within. Older sales are adjusted for how prices in the area have moved since.</p>",
+    "<p>We take the homes of your type that sold within a quarter of a mile of your postcode in the last 12 months, and show the middle price with the range most of them sold within. If there are too few, we look further back in time, up to three years, and never further away. Older sales are adjusted for how prices in the area have moved since. If there are still too few, we do not give an instant figure and value your home by hand instead.</p>");
+  swap("<span>From HM Land Registry sold prices</span>", "<span>From sales within a quarter of a mile</span>");
+  return grHead(h, GV_CSS, "gv-css");
+}
+
+// ---- Growth v1: the two entry points wired into the Worker ----
+function grPath(p) { p = String(p || "/").replace(/\.html$/, ""); return p.length > 1 ? p.replace(/\/$/, "") : p; }
+async function grFrame(request) {
+  const url = new URL(request.url), src = new Request(url.origin + "/price-guide", { headers: request.headers });
+  const res = await nxAfter(src, await AE_MAIN.fetch(src));
+  return res && res.status === 200 ? res : null;
+}
+function grReply(res, body, type) {
+  const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+  if (type) hd.set("content-type", type);
+  return new Response(body, { status: 200, headers: hd });
+}
+async function grRoute(request) {
+  const url = new URL(request.url), p = grPath(url.pathname);
+  if (request.method !== "GET") return null;
+  let m;
+  if (p === "/instant-valuation/estimate") return gvRoute(request, url);
+  if (p === "/instant-valuation") {
+    const res = await lbRoute(request);
+    if (!res || res.status !== 200) return res;
+    const html = await res.text();
+    return grReply(res, gvPage(html) || html);
+  }
+  if ((m = /^\/calculators\/([a-z-]+)$/.exec(p)) && GC_PAGES[m[1]]) {
+    if (url.pathname !== p) return Response.redirect(url.origin + p, 301);
+    const res = await grFrame(request);
+    if (!res) return null;
+    const html = gcPageHtml(await res.text(), m[1]);
+    return html ? grReply(res, html) : null;
+  }
+  // The report pages have their own Worker on exact addresses, which Cloudflare does not match once a "?" follows
+  // (a tracking code, say). Those land here: send them to the plain address.
+  if ((p === "/market-reports" || p === "/house-prices") && url.search) return new Response(null, { status: 301, headers: { location: "/market-reports", "cache-control": "public, max-age=3600" } });
+  if (p === "/robots.txt" && GR_REPORTS) {
+    const res = await AE_MAIN.fetch(request, GR_ENV);
+    if (!res || res.status !== 200) return res;
+    let t = await res.text();
+    const line = "Sitemap: https://assuredestates.co.uk/house-prices/sitemap.xml";
+    if (/^Sitemap:/m.test(t) && !t.includes(line)) t = t.replace(/\s*$/, "\n" + line + "\n");
+    return grReply(res, t);
+  }
+  if (p === "/sitemap.xml") {
+    const res = await lbRoute(request);
+    if (!res || res.status !== 200) return res;
+    let x = await res.text();
+    const add = Object.keys(GC_PAGES).map((s) => "/calculators/" + s).filter((u) => !x.includes(u + "</loc>"))
+      .map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
+    if (add && x.includes("</urlset>")) x = x.replace("</urlset>", add + "</urlset>");
+    return grReply(res, x);
+  }
+  return null;
+}
+async function grAfter(html, path) {
+  try {
+    if (typeof html !== "string" || html.indexOf("</body>") < 0) return html;
+    const p = grPath(path);
+    let h = html, idx = null;
+    try { idx = await grIndex(); } catch (e) {}
+    try { h = gqAfter(h, p); } catch (e) {}
+    try { h = await gcAfter(h, p, idx); } catch (e) {}
+    try { h = gfAfter(h, p); } catch (e) {}
+    try { h = glAfter(h, p, idx); } catch (e) {}
+    return h;
+  } catch (e) { return html; }
+}
+// ---------- end of Growth v1 ----------

@@ -1,0 +1,30 @@
+// Local preview: writes every report page as a plain HTML file, inside a saved copy of the live page shell.
+// Nothing is published. Usage: node dev/build.mjs <shell.html> <out folder> [--base]
+//   <shell.html>  a saved copy of https://assuredestates.co.uk/glossary
+//   --base        add <base href="https://assuredestates.co.uk/"> so styles and pictures load from the live site
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { hubPage, townPage, districtPage, notFoundPage, sitemapXml, merge } from "../src/render.js";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.join(here, "..", "..", "site-data", "reports");
+const [shellFile, out = path.join(here, "out")] = process.argv.slice(2);
+if (!shellFile) { console.error("usage: node dev/build.mjs <shell.html> <out folder> [--base]"); process.exit(1); }
+const withBase = process.argv.includes("--base");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+let shell = fs.readFileSync(shellFile, "utf8");
+if (withBase) shell = shell.replace("<head>", '<head><base href="https://assuredestates.co.uk/">');
+
+const index = read("index.json");
+const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index))];
+fs.mkdirSync(path.join(out, "house-prices"), { recursive: true });
+let bytes = 0;
+for (const p of pages) {
+  const html = merge(shell, p);
+  bytes += html.length;
+  fs.writeFileSync(path.join(out, p.path.slice(1) + ".html"), html);
+}
+fs.writeFileSync(path.join(out, "house-prices", "not-found.html"), merge(shell, notFoundPage()));
+fs.writeFileSync(path.join(out, "house-prices", "sitemap.xml"), sitemapXml(index));
+console.log(`built ${pages.length} pages into ${out} (${Math.round(bytes / pages.length / 1024)} KB each on average)`);

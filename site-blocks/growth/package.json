@@ -1,0 +1,15 @@
+{
+  "name": "assured-growth-block",
+  "private": true,
+  "type": "module",
+  "description": "Growth v1 block for the main site Worker: forms on every page, calculators, links, questions, 0.25-mile instant valuation",
+  "scripts": {
+    "build": "node harness/make.mjs",
+    "test": "node harness/make.mjs && node harness/test.mjs",
+    "bulk": "node harness/bulk.mjs",
+    "axe": "node harness/axe.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}
