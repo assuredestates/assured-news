@@ -327,7 +327,7 @@
   // shows where the money goes: one colour for each row, the same row always the same colour, and a dot beside the
   // row says which is which. The bar is redrawn whenever the calculator changes its rows. On the single pages the
   // questions open on a tap. Sliders and the share button are switched on with CV_MORE (or ?try=1 to look first).
-  var CV_MORE=false,CVON=path==='/calculators'||path.indexOf('/calculators/')===0;
+  var CV_MORE=true,CVON=path==='/calculators'||path.indexOf('/calculators/')===0;
   var CVC=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
   var CVI={'stamp-duty':'M3 12V4h8l10 10-8 8zM7.5 8h.01','selling-costs':PI.house,'auction-or-agency':'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z','auction-buying-costs':'M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9','rental-yield':'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','mortgage':'M14 9a5 5 0 11-10 0 5 5 0 0110 0zM12.5 12.5L21 21M17 17l2-2M19.5 19.5l1.5-1.5'};
   function cvNum(t){var m=/£\s?([\d,]+(?:\.\d+)?)/.exec(t||'');return m?Number(m[1].replace(/,/g,'')):null;}
