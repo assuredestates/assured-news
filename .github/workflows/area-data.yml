@@ -1,8 +1,13 @@
 name: Refresh area data
 on:
   schedule:
-    - cron: "0 6 6 * *"   # 6th of each month: schools (DfE) and flood risk (Environment Agency) per postcode district
+    - cron: "0 6 6 * *"   # 6th of each month: schools (DfE), flood risk (Environment Agency), stations (NaPTAN)
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these parts (schools flood stations), blank for all"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -13,12 +18,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 tools/area-data/build.py --inspect
+      - run: python3 tools/area-data/build.py --inspect $ONLY
+        env:
+          ONLY: ${{ inputs.only }}
       - run: |
           git config user.name "area-data bot"
           git config user.email "area-data@users.noreply.github.com"
           git add site-data/area
           git diff --cached --quiet && echo "No change" && exit 0
-          git commit -m "Area data: monthly refresh of schools and flood risk"
+          git commit -m "Area data: monthly refresh of schools, flood risk and stations"
           git pull --rebase
           git push

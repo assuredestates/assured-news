@@ -5,9 +5,11 @@
       (Get Information about Schools, Department for Education, Open Government Licence)
   site-data/area/flood/<DISTRICT>.json    homes in areas at risk of flooding from rivers and the sea, per postcode
       (Environment Agency "Risk of Flooding from Rivers and Sea: postcodes in areas at risk", Open Government Licence)
+  site-data/area/stations.json            train stations and tram stops in and around the counties we cover
+      (NaPTAN, Department for Transport, Open Government Licence)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations]
 """
 import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
 
@@ -211,10 +213,65 @@ def flood(dset):
     return True
 
 
+# ---------- Train stations and tram stops ----------
+# NaPTAN (Department for Transport, Open Government Licence): one row per stop. RLY is a railway station's access area
+# (one per station), TMU a tram or metro stop's access area. Only stops in and around the counties we cover are kept.
+NAPTAN = "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv"
+BOX = (51.6, 53.6, -3.5, -0.8)  # south, north, west, east
+
+
+def tidy_stop(name, kind):
+    n = re.sub(r"\s+", " ", name or "").strip()
+    if kind == "r":
+        n = re.sub(r"\s+(Rail(way)? Station|Station)$", "", n, flags=re.I)
+    else:
+        n = re.sub(r"\s*\((Midland )?Metro( Stop)?\)$|\s+(Tram|Metro) Stop$", "", n, flags=re.I)
+    return n
+
+
+def stations():
+    try:
+        raw = get(NAPTAN, timeout=900)
+    except Exception as e:
+        print("NO NAPTAN FILE:", str(e)[:120]); return False
+    text = raw.decode("utf-8-sig", errors="replace")
+    rd = csv.DictReader(io.StringIO(text))
+    print("naptan columns:", (rd.fieldnames or [])[:40])
+    keep, seen, kinds = [], set(), {}
+    for r in rd:
+        st = (r.get("StopType") or "").strip().upper()
+        kinds[st] = kinds.get(st, 0) + 1
+        kind = "r" if st == "RLY" else "t" if st == "TMU" else None
+        if not kind: continue
+        if re.search(r"inactive|del", r.get("Status") or "", re.I): continue
+        try:
+            lat, lng = float(r.get("Latitude") or "nan"), float(r.get("Longitude") or "nan")
+        except ValueError:
+            continue
+        if not (BOX[0] <= lat <= BOX[1] and BOX[2] <= lng <= BOX[3]): continue
+        name = tidy_stop(r.get("CommonName"), kind)
+        if not name: continue
+        key = (kind, name.lower())
+        if key in seen: continue
+        seen.add(key)
+        keep.append([name, round(lat, 5), round(lng, 5), kind])
+    if INSPECT: print("naptan stop types:", sorted(kinds.items(), key=lambda x: -x[1])[:20])
+    keep.sort(key=lambda x: (x[3], x[0]))
+    print("stations kept:", sum(1 for k in keep if k[3] == "r"), "rail,", sum(1 for k in keep if k[3] == "t"), "tram")
+    if len([k for k in keep if k[3] == "r"]) < 50:
+        print("TOO FEW STATIONS, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "stations.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "naptan", "s": keep}, f, separators=(",", ":"), ensure_ascii=False)
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
-    ok1 = schools(ds)
-    ok2 = flood(ds)
-    if not (ok1 or ok2):
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    ok1 = schools(ds) if not only or "schools" in only else False
+    ok2 = flood(ds) if not only or "flood" in only else False
+    ok3 = stations() if not only or "stations" in only else False
+    if not (ok1 or ok2 or ok3):
         sys.exit(1)
