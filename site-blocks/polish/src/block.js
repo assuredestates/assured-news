@@ -42,16 +42,17 @@ function po2Home(s) {
       s = s.slice(0, at) + '\n<a class="hx-cta" href="/sell#form"><span>Get a free valuation</span>' + PO2_ARROW + '</a>' + s.slice(at);
     }
   }
-  // "How we market your home" above its button, so the three buttons line up.
-  const mi = s.indexOf('<a class="hx-svc-more" href="/how-we-market">');
-  if (mi !== -1) {
-    const me = s.indexOf('</a>', mi) + 4, more = s.slice(mi, me);
-    const bi = s.lastIndexOf('<a class="hx-btn" href="/sell#form">', mi);
-    const cs = s.lastIndexOf('<section class="hx-svc', mi);
-    if (me > 3 && bi !== -1 && bi > cs && s.indexOf('</a>', bi) + 4 === mi) s = s.slice(0, bi) + more + s.slice(bi, mi) + s.slice(me);
+  // "What we do" cards: one button per card (thanby 21 Dec 13:22 UTC: take "How we market your home" off the
+  // Residential card; the page stays in the menus and footer). Only the link inside the cards is removed.
+  const vi = s.indexOf('<div class="hx-svc3"');
+  const mi = vi === -1 ? -1 : s.indexOf('<a class="hx-svc-more" href="/how-we-market">', vi);
+  const ve = vi === -1 ? -1 : s.indexOf('</div></section></div>', vi);
+  if (mi !== -1 && ve !== -1 && mi < ve) {
+    const me = s.indexOf('</a>', mi);
+    if (me !== -1 && me < ve) s = s.slice(0, mi) + s.slice(me + 4);
   }
   // Photo sizes: phones get about twice their width in pixels, computers about the card's width.
-  s = po2All(s, 'sizes="(max-width:900px) 100vw, 55vw"', 'sizes="(max-width:700px) 58vw, (max-width:900px) 100vw, 33vw"', 3);
+  s = po2All(s, 'sizes="(max-width:900px) 100vw, 55vw"', 'sizes="(max-width:700px) 75vw, (max-width:900px) 100vw, 33vw"', 3);
   s = po2All(s, 'sizes="(max-width:900px) 78vw, 45vw"', 'sizes="(max-width:700px) 50vw, (max-width:900px) 78vw, 45vw"', 1);
   const fi = s.indexOf('<figure class="hx-full">');
   if (fi !== -1) {
