@@ -9,13 +9,13 @@ html.rs :focus-visible{outline:2px solid #2F4558!important;outline-offset:2px!im
 html.rs body :is(a[href*="wa.me/"][class*=btn],a.gf-wa,a.us-wa,a.iv-wabtn,a.lb-wabtn,a.ae-mm-wa):not(.hx-wa):not(#po2n1):not(#po2n2):not(#po2n3):not(#po2n4),
 html.rs body :is(a[href*="wa.me/"][class*=btn],a.gf-wa,a.us-wa,a.iv-wabtn,a.lb-wabtn,a.ae-mm-wa):not(.hx-wa):not(#po2n1):not(#po2n2):not(#po2n3):not(#po2n4) *{color:#0B2416!important}
 /* Homepage hero: the line sits under the headline, then one button. */
-/* The line under the headline keeps the site's own position and size (thanby 21 Dec 12:27: "i liked where this was before"). The button sits under it, lined up with its left edge. */
-html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){display:flex;width:max-content;align-items:center;gap:18px;margin:30px 0 0 clamp(0px,52vw,56%);min-height:58px;padding:0 26px;background:#1E2328;color:#fff!important;font:600 17px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid rgba(255,255,255,.55);transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
-html.rs .hx-home a.hx-cta svg{width:40px;height:12px;flex:none}
-@media (hover:hover){html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2):hover{background:#2F4558;border-color:#2F4558}}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){html.rs .hx-home a.hx-cta:hover{transform:translateY(-2px)}}
+/* The line under the headline keeps the site's own position and size (thanby 21 Dec 12:27: "i liked where this was before"). Under it, a quiet underlined text link with an arrow (thanby 12:56: the dark button looked ugly), like the header's Free valuation link. */
+html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){display:flex;width:max-content;align-items:center;gap:12px;margin:26px 0 0 clamp(0px,52vw,56%);padding:0 0 5px;background:none;color:#fff!important;font:500 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;border:0;border-bottom:1px solid rgba(255,255,255,.75);transition:border-color .25s ease,gap .25s ease}
+html.rs .hx-home a.hx-cta svg{width:30px;height:12px;flex:none}
+@media (hover:hover){html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2):hover{border-bottom-color:#fff}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2):hover{gap:16px}}
 @media (max-width:860px){
-html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){display:flex;justify-content:space-between;width:100%;max-width:none;margin:24px 0 0;min-height:54px;font-size:16px}
+html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){width:max-content;margin:20px auto 0}
 html.rs .hx-home .hx-hero-in:not(#po2n1){padding-bottom:34px!important}
 }
 /* What we do: same title lettering as the hero tiles, buttons level, auctions in the hero tile's pale steel. */
