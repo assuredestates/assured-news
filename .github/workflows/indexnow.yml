@@ -1,0 +1,34 @@
+name: Tell search engines about changed pages (IndexNow)
+# Sends new and changed pages (by sitemap lastmod) to IndexNow, which shares
+# them with Bing and the other IndexNow search engines. Google reads the
+# sitemaps instead. Sends nothing until the key file is live on the site.
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day 06:17 UTC: pages with lastmod today or yesterday
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changed (today/yesterday), all (every sitemap page) or list (the addresses below)"
+        required: false
+        default: changed
+      urls:
+        description: "For mode list: page addresses, one per line"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/indexnow/ping.py
+        env:
+          MODE: ${{ github.event.inputs.mode || 'changed' }}
+          URLS: ${{ github.event.inputs.urls }}
