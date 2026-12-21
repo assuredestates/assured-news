@@ -106,8 +106,10 @@ function rsLd(h, p, home) {
   return h;
 }
 function rsRobots(t) {
-  if (t.indexOf("Disallow: /account/api/") >= 0) return t;
-  return t.replace(/(User-agent: \*\r?\n)/, "$1Disallow: /account/api/\nDisallow: /auctions/api/\nDisallow: /price-guide/data\n");
+  if (t.indexOf("Disallow: /account/api/") < 0) t = t.replace(/(User-agent: \*\r?\n)/, "$1Disallow: /account/api/\nDisallow: /auctions/api/\nDisallow: /price-guide/data\n");
+  // local facts pages have their own sitemap (assured-data Worker, indexing thread 21 Dec 2026)
+  if (t.indexOf("/local-data/sitemap.xml") < 0) t = t.replace(/\s*$/, "\nSitemap: https://assuredestates.co.uk/local-data/sitemap.xml\n");
+  return t;
 }
 
 // ---- recently sold nearby (HM Land Registry figures already kept for the price guide) ----
