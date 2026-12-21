@@ -39,7 +39,12 @@ async function grRoute(request) {
     let t = await res.text();
     const line = "Sitemap: https://assuredestates.co.uk/house-prices/sitemap.xml";
     if (/^Sitemap:/m.test(t) && !t.includes(line)) t = t.replace(/\s*$/, "\n" + line + "\n");
+    try { t = gzRobots(t); } catch (e) {}
     return grReply(res, t);
+  }
+  if (p === "/llms.txt") {
+    let idx = null; try { idx = await grIndex(); } catch (e) {}
+    return new Response(gzLlms(idx), { status: 200, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
   if (p === "/sitemap.xml") {
     const res = await lbRoute(request);
@@ -67,6 +72,7 @@ async function grAfter(html, path) {
     try { h = gfuPrivacy(h, p); } catch (e) {}
     try { h = gsAfter(h, p); } catch (e) {}
     try { h = guAfter(h, p); } catch (e) {}
+    try { h = gzAfter(h, p); } catch (e) {}
     try { h = gmAfter(h); } catch (e) {}
     return h;
   } catch (e) { return html; }
