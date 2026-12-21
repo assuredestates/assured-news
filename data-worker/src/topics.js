@@ -7,14 +7,14 @@
 // Data: site-data/topics/schools.json + primary/<town>.json and topics/towns.json (stations, crime), built monthly by
 // tools/topics/build.py; site-data/area/air.json; site-data/rates/boe.json and the live rates; commercial rents from
 // KV (PropertyData, never stored in the repository). Finished pages are kept in Cloudflare's cache for an hour.
-import { dataJson } from "./sitedata.js";
+import { dataJson, placeForPath } from "./sitedata.js";
 import { esc, fillFrame, getFrame, keepFrame, SITE_URL } from "./frame.js";
 import { getRates } from "./rates.js";
 import { commercialRents } from "./comrents.js";
-import { WHO_PM25 } from "./area.js";
+import { WHO_PM25, centreFor, practicesNear, NHS_R } from "./area.js";
 
 export const TOPIC_ROOT = "/local-data";
-const PAGE_CACHE_V = "2";
+const PAGE_CACHE_V = "3"; // 3: GPs and dentists, Census pages (21 Dec 2026)
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const n0 = (x) => Number(x).toLocaleString("en-GB");
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -237,6 +237,80 @@ function connectMain(c) {
   return h;
 }
 
+// ---------- GPs and dentists (site-data/area/nhs.json; each town's centre as on its area page) ----------
+export async function nhsTowns(env, fetchImpl) {
+  const [idx, data] = await Promise.all([dataJson(env, "reports/index.json", fetchImpl), dataJson(env, "area/nhs.json", fetchImpl)]);
+  if (!idx || !data || !Array.isArray(data.g)) return null;
+  const towns = (idx.towns || []).filter((t) => !t.county).sort((a, b) => (a.name < b.name ? -1 : 1));
+  const rows = await Promise.all(towns.map(async (t) => {
+    const place = await placeForPath(env, "/estate-agents-" + t.slug, fetchImpl);
+    const c = place ? await centreFor(env, place, fetchImpl) : null;
+    return c ? { slug: t.slug, name: t.name, gp: practicesNear(data.g, c), dent: practicesNear(data.d, c) } : null;
+  }));
+  return { built: data.built, towns: rows.filter(Boolean) };
+}
+
+function nhsList(list) {
+  return '<ul class="tp-st">' + list.map((s) => "<li><b>" + esc(s.n) + " <small>" + esc(s.pc) + "</small></b><span>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</span></li>").join("") + "</ul>";
+}
+
+function nhsMain(d) {
+  const towns = d.towns || [];
+  let h = '<p class="lede">The GP practices and NHS dental practices nearest the centre of each main town we cover, with straight-line distances, and how many are within ' + NHS_R + " miles.</p>";
+  h += '<div class="tp-warn">Whether a practice is taking on new patients changes week to week. Before you register, check on the NHS website: <a href="https://www.nhs.uk/service-search/find-a-gp" target="_blank" rel="noopener">find a GP</a> or <a href="https://www.nhs.uk/service-search/find-a-dentist" target="_blank" rel="noopener">find a dentist</a>.</div>';
+  h += jump(towns);
+  h += '<h2 id="compare">GPs and dentists within ' + NHS_R + ' miles of each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cg rs-x" style="--c:3;--cp:3"><thead><tr><th>Town</th><th>GP practices</th><th>NHS dentists</th><th>Nearest GP</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const g = t.gp.near[0];
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + '</a></td><td data-l="GP practices">' + t.gp.n + '</td><td data-l="NHS dentists">' + t.dent.n + '</td><td data-l="Nearest GP">' + (g ? g.mi.toFixed(1) + " miles" : "None close by") + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>GPs and dentists in ' + esc(t.name) + "</h2>";
+    h += "<p>" + t.gp.n + " GP practice" + (t.gp.n === 1 ? "" : "s") + " and " + t.dent.n + " NHS dental practice" + (t.dent.n === 1 ? "" : "s") + " within " + NHS_R + " miles of the centre.</p>";
+    h += '<div class="tp-two">';
+    if (t.gp.near.length) h += '<div><p class="tp-sub">Nearest GP practices</p>' + nhsList(t.gp.near) + "</div>";
+    if (t.dent.near.length) h += '<div><p class="tp-sub">Nearest NHS dentists</p>' + nhsList(t.dent.near) + "</div>";
+    h += '</div><p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Distances are in a straight line from the middle of each town. Dental practices are those with an NHS contract; some only see NHS patients for some treatments. Source: NHS Organisation Data Service (GP practices and dental practices), Open Government Licence; positions from the ONS Postcode Directory. Updated ' + esc(monthYear(d.built)) + ".</p>";
+  return h;
+}
+
+// ---------- Census 2021 (site-data/area/census.json) ----------
+const pc0 = (x) => (x === undefined || x === null ? "" : Math.round(x) + "%");
+function cgTable(cols, rows, eng, c, cp) {
+  let h = '<div class="tp-scroll"><table class="tp-tb tp-cg rs-x" style="--c:' + c + ";--cp:" + cp + '"><thead><tr><th>' + esc(cols[0]) + "</th>" + cols.slice(1).map((c) => "<th>" + esc(c[0]) + "</th>").join("") + "</tr></thead><tbody>";
+  const tr = (name, v, cls) => "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + name + "</td>" + cols.slice(1).map(([l, f]) => '<td data-l="' + esc(l) + '">' + f(v) + "</td>").join("") + "</tr>";
+  h += rows.map((r) => tr(r.label, r.v)).join("") + (eng ? tr("England", eng, "tp-eng") : "");
+  return h + "</tbody></table></div>";
+}
+
+function censusMain(c) {
+  const towns = Object.entries(c.towns || {}).map(([slug, v]) => ({ slug, v })).sort((a, b) => (a.v.bua < b.v.bua ? -1 : 1));
+  const name = (t) => t.v.name || t.v.bua;
+  towns.sort((a, b) => (name(a) < name(b) ? -1 : 1));
+  const e = c.eng;
+  const old = towns.slice().sort((a, b) => b.v.med - a.v.med), deg = towns.slice().sort((a, b) => b.v.deg - a.v.deg);
+  const own = towns.slice().sort((a, b) => (b.v.ten.out + b.v.ten.mort) - (a.v.ten.out + a.v.ten.mort));
+  let h = '<p class="lede">Who lives in each main town we cover, from the 2021 Census: how many people, their age, the homes they live in, whether they own or rent, and how people get to work.</p>';
+  h += "<p>Oldest: <b>" + esc(name(old[0])) + "</b> (median age " + old[0].v.med + "). Youngest: <b>" + esc(name(old[old.length - 1])) + "</b> (" + old[old.length - 1].v.med + "). Most people with a degree-level qualification: <b>" + esc(name(deg[0])) + "</b> (" + pc0(deg[0].v.deg) + "). Most homeowners: <b>" + esc(name(own[0])) + "</b> (" + pc0(own[0].v.ten.out + own[0].v.ten.mort) + " of households). England's median age is " + e.med + ".</p>";
+  h += '<nav class="tp-jump" aria-label="Jump to a table"><a href="#people">People</a><a href="#homes">Homes</a><a href="#owning">Owning and renting</a><a href="#work">Getting to work</a></nav>';
+  const rows = towns.map((t) => ({ label: '<a href="/house-prices/' + esc(t.slug) + '">' + esc(name(t)) + "</a>", v: t.v }));
+  h += '<section class="tp-town" id="people"><h2>People</h2>' + cgTable(["Town", ["People", (v) => (v.pop ? n0(v.pop) : "\u2013")], ["Median age", (v) => String(v.med)], ["Under 15", (v) => pc0(v.age && v.age.u15)], ["65 and over", (v) => pc0(v.age && v.age.o65)], ["Degree-level", (v) => pc0(v.deg)], ["In work", (v) => pc0(v.emp)]], rows, e, 3, 3) + "</section>";
+  h += '<section class="tp-town" id="homes"><h2>Homes by type</h2>' + cgTable(["Town", ["Detached", (v) => pc0(v.homes.det)], ["Semi-detached", (v) => pc0(v.homes.semi)], ["Terraced", (v) => pc0(v.homes.ter)], ["Flat or maisonette", (v) => pc0(v.homes.flat)]], rows, e, 4, 2) + "</section>";
+  h += '<section class="tp-town" id="owning"><h2>Owning and renting</h2>' + cgTable(["Town", ["Own outright", (v) => pc0(v.ten.out)], ["Own with a mortgage", (v) => pc0(v.ten.mort)], ["Rent privately", (v) => pc0(v.ten.priv)], ["Social rent", (v) => pc0(v.ten.soc)]], rows, e, 4, 2) + "</section>";
+  const work = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) { const w = Object.values(c.work || {}).find((x) => x.n === n); if (w) work.push({ label: esc(w.n) + " <small>" + esc(county) + "</small>", v: w }); }
+  if (work.length) {
+    h += '<section class="tp-town" id="work"><h2>Getting to work, by council</h2><p>How working people usually travelled to work. Census day was in March 2021, during lockdown, so more people than usual worked from home.</p>';
+    h += cgTable(["Council", ["Drove", (v) => pc0(v.car)], ["Passenger", (v) => pc0(v.pass)], ["From home", (v) => pc0(v.home)], ["Walked", (v) => pc0(v.walk)], ["Bus", (v) => pc0(v.bus)], ["Train, metro or tram", (v) => pc0(v.train + v.tram)], ["Cycled", (v) => pc0(v.cycle)]], work, (c.work || {}).E92000001, 4, 4) + "</section>";
+  }
+  h += '<div class="tp-note"><h3>About these figures</h3><p>Town figures are for each town\'s built-up area, the continuous area of buildings that ONS maps from satellite images, so they can differ from council totals. England figures for people and homes are for all of England\'s towns and cities; the median age and travel to work are for the whole of England. Degree-level means a level 4 qualification or above. In work is the share of people aged 16 and over.</p></div>';
+  h += '<p class="tp-src">Source: Office for National Statistics, Census 2021: "Towns and cities, characteristics of built-up areas" and travel to work (TS061, via Nomis). Open Government Licence. The next census is due in 2031.</p>';
+  return h;
+}
+
 // ---------- Council tax ----------
 const gbp = (v) => "£" + n0(Math.round(v));
 function ctaxMain(c) {
@@ -318,12 +392,18 @@ export const TOPICS = [
   { slug: "schools", name: "Schools and Ofsted results", blurb: "Every state secondary school in each town with its latest Ofsted result, and the primary schools on request.",
     title: "Schools and Ofsted Results in Staffordshire and the Midlands | Assured Estates", h1: "Schools and Ofsted results",
     desc: "State secondary and primary schools in 24 towns across Staffordshire and the Midlands, with each school's latest Ofsted result. Updated monthly." },
+  { slug: "gps-and-dentists", part: "nhs", name: "GPs and dentists", blurb: "The nearest GP practices and NHS dentists to each town centre, and how many are within two miles.",
+    title: "GPs and Dentists in Staffordshire and the Midlands | Assured Estates", h1: "GPs and NHS dentists by town",
+    desc: "The nearest GP practices and NHS dental practices to the centre of 24 towns across Staffordshire and the Midlands, with distances. NHS data, updated monthly." },
   { slug: "stations", name: "Train and tram stations", blurb: "The nearest train stations and tram stops to each town centre, with distances.",
     title: "Train Stations Near Towns in Staffordshire and the Midlands | Assured Estates", h1: "Train and tram stations by town",
     desc: "The nearest train stations and West Midlands Metro tram stops to the centre of 24 towns in Staffordshire and the Midlands, with distances." },
   { slug: "crime", name: "Crime by town", blurb: "Crimes recorded near each town centre, against a year earlier, and the most common types.",
     title: "Crime by Town in Staffordshire and the Midlands | Assured Estates", h1: "Crime by town",
     desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly." },
+  { slug: "census", part: "census", name: "Who lives here: Census 2021", blurb: "People, age, homes, owning and renting, and how people get to work, for each town.",
+    title: "Census 2021 Town Profiles for Staffordshire and the Midlands | Assured Estates", h1: "Who lives here: Census 2021 town profiles",
+    desc: "Population, median age, homes by type, owning and renting, qualifications and travel to work for 24 towns across Staffordshire and the Midlands. ONS Census 2021." },
   { slug: "council-tax", name: "Council tax by council", blurb: "This year's council tax for every band, A to H, in each council area we cover.",
     title: "Council Tax Bands and Charges in Staffordshire and the Midlands | Assured Estates", h1: "Council tax by council area",
     desc: "This year's council tax for every band, A to H, in 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
@@ -401,6 +481,12 @@ const STYLE = `<style>
 @media (max-width:1100px){.tp-cn,.tp-cn tbody{display:block}.tp-cn thead{display:none}.tp-cn tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cn tr:first-child{border-top:0}
 .tp-cn td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cn td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cn td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cn .tp-eng{background:#f3f5f7}.tp-cn .tp-eng td{background:none}}
 @media (max-width:640px){.tp-cn tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tp-cg th,.tp-cg td{padding:9px 10px;text-align:right}.tp-cg td{white-space:nowrap}.tp-cg th:first-child,.tp-cg td:first-child{text-align:left;padding-left:12px;white-space:normal}.tp-cg td:first-child small{display:block;font-size:12.5px}.tp-cg .tp-eng td{background:#f3f5f7;font-weight:600}
+@media (max-width:1100px){.tp-cg,.tp-cg tbody{display:block}.tp-cg thead{display:none}.tp-cg tr{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cg tr:first-child{border-top:0}
+.tp-cg td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cg td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cg td:first-child small{font-weight:400}.tp-cg td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cg .tp-eng{background:#f3f5f7}.tp-cg .tp-eng td{background:none}}
+@media (max-width:640px){.tp-cg tr{grid-template-columns:repeat(var(--cp,3),minmax(0,1fr))}}
+.tp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.tp-two .tp-st{max-width:none}.tp-st b small{display:block;font-weight:400;color:#5b6570;font-size:13px}
+@media (max-width:760px){.tp-two{grid-template-columns:1fr}}
 @media (max-width:1100px){.tp-ct,.tp-ct tbody{display:block}.tp-ct thead{display:none}.tp-ct tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-ct tr:first-child{border-top:0}
 .tp-ct td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px}.tp-ct td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-ct td:first-child small{font-weight:400}.tp-ct td[data-l]:before{content:"Band " attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400}.tp-ct .tp-d{background:none}}
 @media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
@@ -448,6 +534,7 @@ export async function topicPage(env, ctx, path, fetchImpl) {
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
     facts["broadband-and-mobile"] = "29 council areas";
+    if (towns) { facts["gps-and-dentists"] = towns.towns.length + " towns"; facts.census = towns.towns.length + " towns"; }
     body = hubMain(facts, shownTopics(env));
   } else {
     title = topic.title; desc = topic.desc; h1 = topic.h1;
@@ -459,6 +546,8 @@ export async function topicPage(env, ctx, path, fetchImpl) {
     else if (slug === "broadband-and-mobile") { const d = await dataJson(env, "area/connect.json", fetchImpl); if (!d || !d.la || !d.england) return { status: 503 }; body = connectMain(d); }
     else if (slug === "air-quality") { const d = await dataJson(env, "area/air.json", fetchImpl); if (!d || !d.england) return { status: 503 }; body = airMain(d); }
     else if (slug === "mortgage-rates") { const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]); if (!r) return { status: 503 }; body = mortgageMain(r, boe); }
+    else if (slug === "gps-and-dentists") { const d = await nhsTowns(env, fetchImpl); if (!d || !d.towns.length) return { status: 503 }; body = nhsMain(d); }
+    else if (slug === "census") { const d = await dataJson(env, "area/census.json", fetchImpl); if (!d || !d.towns || !d.eng) return { status: 503 }; body = censusMain(d); }
     else if (slug === "commercial-rents") { body = comRentsMain(await commercialRents(env, fetchImpl)); }
   }
   return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug, shownTopics(env)), path };
@@ -471,7 +560,7 @@ export function sitemapXml(built, topics = TOPICS) {
 }
 
 // For previews and tests.
-export const _mains = { connectMain, ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
+export const _mains = { nhsMain, censusMain, connectMain, ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
 
 // The request handler for /local-data and everything under it.
 export async function topicRoute(request, env, ctx, path, fetchImpl) {
