@@ -55,3 +55,28 @@
   function sc(){var h=d.getElementById('hx-hdr');if(h&&!h.classList.contains('hx-inner'))h.classList.toggle('hx-solid',window.scrollY>Math.max(200,window.innerHeight-90));}
   window.addEventListener('scroll',sc,{passive:true});sc();
 })();
+/* News pages come from the news Worker, which borrows this script: pictures are added here. */
+(function(){
+  var d=document,nw=d.querySelector('main .nw');
+  if(!nw||nw.classList.contains('nx')||nw.classList.contains('nx-a'))return;
+  var P={stoke:'1584132214649-86e5d5f185c9',birmingham:'1719669753130-38c2245c014b',solihull:'1697055783300-c9b593501aa7',coventry:'1597585444434-9d80cad08290',wolverhampton:'1706608936557-58e29826a511',walsall:'1653478344992-f6766a5c985f',staffordshire:'1629845964841-7e4287c36c71',warwick:'1698515497507-31ea92e47607',lichfield:'1775883513933-c497c933821d',sutton:'1642193928196-5d6f07892e53',leamington:'1771153607888-b144a86a2d8f',house:'1732721176814-c0bc82db3971',street:'1773665230660-161c58f76c5f'};
+  var T=[[/stoke|burslem|hanley|longton|tunstall|fenton/i,'stoke'],[/birmingham/i,'birmingham'],[/solihull/i,'solihull'],[/coventry/i,'coventry'],[/wolverhampton/i,'wolverhampton'],[/walsall/i,'walsall'],[/lichfield/i,'lichfield'],[/sutton/i,'sutton'],[/leamington/i,'leamington'],[/warwick/i,'warwick'],[/stafford/i,'staffordshire'],
+    [/auction/i,'leamington'],[/landlord|rent|let/i,'walsall'],[/mortgage|lend/i,'house'],[/interest|rate|bank/i,'birmingham'],[/price/i,'stoke'],[/market|survey/i,'sutton'],[/rule|law|tax|budget/i,'lichfield']];
+  var R=['street','sutton','house','staffordshire','solihull','warwick'];
+  function key(t,n){for(var i=0;i<T.length;i++)if(T[i][0].test(t))return T[i][1];return R[(n||0)%R.length];}
+  function img(k,cls,big){var u='https://images.unsplash.com/photo-'+P[k]+'?q=72&auto=format&fit=crop&w=',ws=big?[800,1200,1600,2000]:[480,800,1200],e=d.createElement('img');
+    e.className=cls;e.alt='';e.sizes=big?'100vw':'(max-width:700px) 100vw, 400px';e.srcset=ws.map(function(w){return u+w+' '+w+'w'}).join(', ');e.src=u+ws[1];if(!big)e.loading='lazy';return e;}
+  var p=location.pathname.replace(/\/$/,'');
+  if(p==='/news'){
+    var lead=nw.querySelector('.nw-lead'),la=lead&&lead.querySelector('a[href^="/news/"]');
+    if(la){var f=d.createElement('a');f.className='nx-fig';f.href=la.getAttribute('href');f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.appendChild(img('street','nx-img',1));lead.classList.add('nx-lead');lead.insertBefore(f,lead.firstChild);}
+    [].forEach.call(nw.querySelectorAll('.nw-hl li a'),function(a){var s=a.querySelector('small');a.insertBefore(img(key(s?s.textContent:a.textContent,0),'nx-img'),a.firstChild);});
+  }
+  if(p==='/news'||p==='/news/guides'){
+    [].forEach.call(nw.querySelectorAll('.nw-arc li a'),function(a,i){var k=a.querySelector('.nw-k');a.insertBefore(img(key(k?k.textContent:'',i+1),'nx-img'),a.firstChild);});
+    nw.classList.add('nx');return;
+  }
+  var art=nw.querySelector('article.nw-art');
+  if(art&&!art.querySelector('.nw-img')){var sm=art.querySelector('.nw-sum'),h=art.querySelector('h1');if(sm)sm.parentNode.insertBefore(img(key(h?h.textContent:'',0),'nw-img nx-top',1),sm.nextSibling);}
+  nw.classList.add('nx-a');
+})();
