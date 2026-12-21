@@ -61,7 +61,7 @@ fetched = [];
 const again = await get("/site-photos/viewings/mews-640.jpg"); assert.equal(again.status, 200); assert.equal(fetched.length, 0, "second request comes from the cache");
 const head = await get("/site-photos/viewings/mews-1024.jpg", "HEAD"); assert.equal(head.status, 200); assert.equal(head.body, null);
 let before = globalThis.__inner;
-const bad = await get("/site-photos/viewings/front-door-1536.jpg"); assert.equal(bad.status, 404); assert.equal(globalThis.__inner, before + 1, "unknown size goes to the rest of the Worker");
+const bad = await get("/site-photos/viewings/garden-2400.jpg"); assert.equal(bad.status, 404); assert.equal(globalThis.__inner, before + 1, "unknown size goes to the rest of the Worker");
 const bad2 = await get("/site-photos/other/x.jpg"); assert.equal(bad2.status, 404);
 // pages not on the list pass straight through, POST passes through
 before = globalThis.__inner;

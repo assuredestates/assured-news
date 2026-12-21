@@ -8,14 +8,15 @@
 //   /our-promise      garden      above "While your home is on the market"
 //   /how-we-market    townhouse   inside "From your go-ahead to your first viewing", above the five steps
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
-// from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days).
+// from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
+// (mews, front-door, townhouse) were doubled with an EDSR 2x upscaler on 21 December (owner asked for sharper photos).
 // This block wraps the finished Worker, so it sees each page last. A page whose anchor text is missing is served
 // unchanged, so a change to a page by another block can only drop the photo, never break the page.
 // OFF SWITCH: set VW_ON to false. Nothing else needs undoing.
 const VW_ON = true;
-const VW_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/8bc8e2fabef9a37f911e71f88bf0e8bd80bf28c3/site-media/photos/viewings/";
-const VW_FILES = { "mews": [640, 1024, 1536], "front-door": [640, 1024], "garden": [640, 1024, 1536], "townhouse": [640, 1024, 1536], "doorstep": [640, 1024, 1536] };
-const VW_SIZE = { "mews": [1536, 1024], "front-door": [1024, 683], "garden": [1536, 1024], "townhouse": [1536, 973], "doorstep": [1536, 984] };
+const VW_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/c7f89807046531954aebee8f365ece1f1b3ded21/site-media/photos/viewings/";
+const VW_FILES = { "mews": [640, 1024, 1536, 2400], "front-door": [640, 1024, 1536, 2048], "garden": [640, 1024, 1536], "townhouse": [640, 1024, 1536, 2400], "doorstep": [640, 1024, 1536] };
+const VW_SIZE = { "mews": [2400, 1600], "front-door": [2048, 1366], "garden": [1536, 1024], "townhouse": [2400, 1520], "doorstep": [1536, 984] };
 const VW_ALT = {
   "mews": "Looking at property details on a tablet in a cobbled mews street",
   "front-door": "Arriving for a viewing at a Victorian front door",
@@ -74,7 +75,7 @@ function vwPage(path, html) {
 async function vwMedia(request, p, ctx) {
   const m = /^\/site-photos\/viewings\/([a-z-]+)-(\d+)\.jpg$/.exec(p);
   if (!m || !VW_FILES[m[1]] || VW_FILES[m[1]].indexOf(Number(m[2])) < 0) return null;
-  const key = new Request(new URL(request.url).origin + p + "?v=8bc8e2fabef9a37f911e71f88bf0e8bd80bf28c3");
+  const key = new Request(new URL(request.url).origin + p + "?v=c7f89807046531954aebee8f365ece1f1b3ded21");
   let cache = null;
   try { cache = caches.default; const hit = await cache.match(key); if (hit) return request.method === "HEAD" ? new Response(null, { status: 200, headers: hit.headers }) : hit; } catch (e) {}
   const r = await fetch(VW_MEDIA + m[1] + "-" + m[2] + ".jpg", { cf: { cacheTtl: 86400 * 30, cacheEverything: true } });
