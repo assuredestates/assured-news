@@ -156,6 +156,7 @@ html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a
 .rp .rp-rg{display:block;position:relative;height:6px;background:#E6E9ED;margin:0 0 6px;max-width:160px}
 .rp .rp-rg i{position:absolute;top:0;bottom:0;background:#2F4558}
 .rp .rp-tb td.rp-h{font-size:13.5px;color:#5B6B7A;text-align:left}.rp .rp-tb td.rp-n.rp-h{text-align:right;white-space:nowrap}
+.rp .rp-tb td.rp-s .rp-new,.rp .rp-tb td.rp-s .rp-sv{text-indent:0}.rp .rp-tb td.rp-s .rp-new{margin-left:8px;vertical-align:1px}.rp .rp-tb td.rp-s a{color:inherit;font-weight:inherit;text-decoration:none}.rp .rp-tb td.rp-s a::after{content:"\xA0\u203A";color:#8E96A0}.rp .rp-tb td.rp-s a:hover{text-decoration:underline}
 @media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb td.rp-s:has(>.rp-sv){padding-left:40px;text-indent:-24px}.rp .rp-tb td{height:52px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
 .rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:18px;height:24px;margin:0 6px 0 0;padding:0;border:0;border-radius:0;background:none;color:#8FA5B7;vertical-align:-5px;cursor:pointer}.rp .rp-sv svg{width:16px;height:16px}
 .rp .rp-sv:hover,.rp .rp-sv[aria-expanded=true]{background:none;color:#1E2328}
