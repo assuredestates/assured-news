@@ -1,3 +1,1037 @@
+// src/util.js
+var JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "x-robots-tag": "noindex" };
+function json(body, status = 200, maxAge = 0) {
+  const h = Object.assign({}, JSON_HEADERS, {
+    "cache-control": maxAge > 0 ? "public, max-age=" + maxAge : "private, no-store"
+  });
+  return new Response(JSON.stringify(body), { status, headers: h });
+}
+function fromOurSite(request) {
+  const s = request.headers.get("sec-fetch-site");
+  return !s || s === "same-origin" || s === "none";
+}
+async function allowance(request, bucket, perDay) {
+  const ip = request.headers.get("cf-connecting-ip") || "x";
+  const day = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  if (!cache) return true;
+  const key = new Request("https://assuredestates.co.uk/__ad/limit/" + bucket + "/" + day + "/" + encodeURIComponent(ip));
+  let n = 0;
+  try {
+    const hit = await cache.match(key);
+    if (hit) n = parseInt(await hit.text(), 10) || 0;
+  } catch (e) {
+  }
+  if (n >= perDay) return false;
+  try {
+    await cache.put(key, new Response(String(n + 1), { headers: { "cache-control": "public, max-age=86400" } }));
+  } catch (e) {
+  }
+  return true;
+}
+async function fetchWithTimeout(url, init = {}, ms = 8e3) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    return await fetch(url, Object.assign({}, init, { signal: ctl.signal }));
+  } finally {
+    clearTimeout(t);
+  }
+}
+async function kvGet(env, key) {
+  if (!env.AD) return null;
+  try {
+    const s = await env.AD.get(key);
+    return s ? JSON.parse(s) : null;
+  } catch (e) {
+    return null;
+  }
+}
+async function kvPut(env, key, v, keepDays) {
+  if (!env.AD) return;
+  try {
+    await env.AD.put(key, JSON.stringify({ at: Date.now(), v }), keepDays ? { expirationTtl: Math.round(keepDays * 86400) } : void 0);
+  } catch (e) {
+  }
+}
+function isFresh(rec, days) {
+  return !!rec && Date.now() - rec.at < days * 864e5;
+}
+function cleanPostcode(s) {
+  const t = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = t.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+  return m ? m[1] + " " + m[2] : "";
+}
+function cleanDistrict(s) {
+  const t = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return /^[A-Z]{1,2}\d[A-Z\d]?$/.test(t) ? t : "";
+}
+function median(v) {
+  const p = v.slice().sort((a, b) => a - b), n = p.length;
+  return !n ? 0 : n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2;
+}
+
+// src/sitedata.js
+var MEM = /* @__PURE__ */ new Map();
+var DATA_CACHE_V = "2";
+async function dataJson(env, path, fetchImpl) {
+  const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
+  const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
+  const url = base + "/" + path;
+  const m = MEM.get(url);
+  if (m && Date.now() - m.at < 36e5) return m.j;
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + DATA_CACHE_V + "/" + path);
+  if (cache) {
+    try {
+      const hit = await cache.match(ck);
+      if (hit) {
+        const j2 = await hit.json();
+        MEM.set(url, { at: Date.now(), j: j2 });
+        return j2;
+      }
+    } catch (e) {
+    }
+  }
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(url, {}, 9e3);
+    if (!r.ok) return null;
+    j = await r.json();
+  } catch (e) {
+    return null;
+  }
+  if (MEM.size > 40) MEM.clear();
+  MEM.set(url, { at: Date.now(), j });
+  if (cache) {
+    try {
+      await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } }));
+    } catch (e) {
+    }
+  }
+  return j;
+}
+async function placeForPath(env, path, fetchImpl) {
+  const p = String(path || "").toLowerCase().replace(/\/+$/, "");
+  let m = p.match(/^\/house-prices\/([a-z0-9]+)$/);
+  if (m) {
+    const d = cleanDistrict(m[1]);
+    if (!d) return null;
+    const idx2 = await dataJson(env, "reports/index.json", fetchImpl);
+    if (!idx2 || !(idx2.districts || []).some((x) => x.d === d)) return null;
+    return { key: "d:" + d, name: d, parts: [{ d, sectors: "" }] };
+  }
+  m = p.match(/^\/estate-agents-([a-z0-9-]+)$/);
+  if (!m) return null;
+  const slug = m[1];
+  const idx = await dataJson(env, "reports/index.json", fetchImpl);
+  if (!idx) return null;
+  const place = (idx.places || []).find((x) => x.slug === slug);
+  if (place) {
+    const full = await dataJson(env, "reports/place/" + slug + ".json", fetchImpl);
+    const sectors = full && full.sectors || {};
+    return { key: "p:" + slug, name: place.name, parts: (place.districts || []).map((d) => ({ d, sectors: sectors[d] || "" })) };
+  }
+  const town = (idx.towns || []).find((x) => x.slug === slug);
+  if (town) {
+    const t = await dataJson(env, "reports/town/" + slug + ".json", fetchImpl);
+    const ds = (t && t.dists || []).map((x) => x.d).filter(Boolean);
+    if (!ds.length) return null;
+    return { key: "t:" + slug, name: town.name, county: !!town.county, parts: ds.map((d) => ({ d, sectors: "" })) };
+  }
+  return null;
+}
+async function districtPostcodes(env, d, sectors, fetchImpl) {
+  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
+  if (!sold || !Array.isArray(sold.s)) return [];
+  const n = /* @__PURE__ */ new Map();
+  for (const r of sold.s) {
+    const inward = String(r[2] || "").toUpperCase();
+    if (!/^\d[A-Z]{2}$/.test(inward)) continue;
+    if (sectors && !sectors.includes(inward[0])) continue;
+    n.set(inward, (n.get(inward) || 0) + 1);
+  }
+  return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map((x) => d + " " + x[0]);
+}
+async function streetInfo(env, d, slug, fetchImpl) {
+  const rep = await dataJson(env, "reports/street/" + d + ".json", fetchImpl);
+  const st = rep && rep.streets && rep.streets[slug];
+  if (!st || !st.s) return null;
+  const want = st.s.toUpperCase();
+  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
+  const n = /* @__PURE__ */ new Map();
+  if (sold && Array.isArray(sold.s)) {
+    for (const r of sold.s) {
+      if (String(r[8] || "").toUpperCase() !== want) continue;
+      const inward = String(r[2] || "").toUpperCase();
+      if (/^\d[A-Z]{2}$/.test(inward)) n.set(inward, (n.get(inward) || 0) + 1);
+    }
+  }
+  const pcs = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
+  if (!pcs.length && st.pc) pcs.push(st.pc);
+  return { name: st.s, postcodes: pcs };
+}
+
+// src/frame.js
+var FRAME_PATH = "/glossary";
+var SITE_URL = "https://assuredestates.co.uk";
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+function fillFrame(frame, { path, title, desc, crumbs, main, ld }) {
+  const a = frame.indexOf("<main"), b = frame.indexOf("</main>");
+  if (a < 0 || b < a || frame.indexOf("<main", a + 5) !== -1) return null;
+  let head = frame.slice(0, a);
+  const url = SITE_URL + path;
+  head = head.replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>").replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">').replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">').replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(desc) + '">').replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">').replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">').replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(desc) + '">');
+  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" }].concat((crumbs || []).map(([name, p], i) => ({ "@type": "ListItem", position: i + 2, name, item: SITE_URL + p })));
+  const blocks = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items }].concat(ld || []);
+  const tags = blocks.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, "\\u003c") + "<\/script>").join("");
+  const LD = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+  let first = true;
+  head = head.replace(LD, () => first ? (first = false, tags) : "");
+  let tail = frame.slice(b + 7).replace(LD, () => first ? (first = false, tags) : "");
+  if (first) head = head.replace("</head>", tags + "</head>");
+  const html = head + main + tail;
+  return html;
+}
+async function getFrame(env, fetchImpl = fetch) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(SITE_URL + "/ae-data/frame-cache/v2" + FRAME_PATH);
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return { frame: await hit.text(), fresh: false };
+  }
+  const req = new Request(SITE_URL + FRAME_PATH, { headers: { accept: "text/html", "user-agent": "assured-data" } });
+  const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
+  if (!r.ok) return null;
+  return { frame: await r.text(), fresh: true };
+}
+function keepFrame(ctx, frame) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (!cache || !ctx || !ctx.waitUntil) return;
+  ctx.waitUntil(cache.put(
+    new Request(SITE_URL + "/ae-data/frame-cache/v2" + FRAME_PATH),
+    new Response(frame, { headers: { "cache-control": "public, max-age=600" } })
+  ));
+}
+
+// src/rates.js
+var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV37", "IUMBV42", "IUM2WTL", "IUMTLMV"];
+var MPC_DATES = [
+  "2026-02-05",
+  "2026-03-19",
+  "2026-04-30",
+  "2026-06-18",
+  "2026-07-30",
+  "2026-09-17",
+  "2026-11-05",
+  "2026-12-17",
+  "2027-02-04",
+  "2027-03-18",
+  "2027-04-29",
+  "2027-06-17",
+  "2027-07-29",
+  "2027-09-16",
+  "2027-11-04",
+  "2027-12-16"
+];
+var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+var MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function boeUrl(now = /* @__PURE__ */ new Date()) {
+  const from = "01/Jan/" + (now.getUTCFullYear() - 3);
+  const to = String(now.getUTCDate()).padStart(2, "0") + "/" + MON3[now.getUTCMonth()] + "/" + now.getUTCFullYear();
+  return "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=" + from + "&Dateto=" + to + "&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
+}
+function isoDate(s) {
+  const m = String(s).trim().match(/^(\d{1,2})[ \-\/]([A-Za-z]{3})[A-Za-z]*[ \-\/](\d{4})$/);
+  if (!m || !(m[2].toUpperCase() in MON)) return "";
+  const d = new Date(Date.UTC(+m[3], MON[m[2].toUpperCase()], +m[1]));
+  return d.toISOString().slice(0, 10);
+}
+function parseBoeCsv(text) {
+  const lines2 = String(text || "").replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const hi = lines2.findIndex((l) => /^"?DATE"?\s*,/i.test(l));
+  if (hi < 0) return null;
+  const cols = lines2[hi].split(",").map((c) => c.replace(/"/g, "").trim().toUpperCase());
+  const out = {};
+  for (const c of cols.slice(1)) out[c] = [];
+  for (const l of lines2.slice(hi + 1)) {
+    const cells = l.split(",").map((c) => c.replace(/"/g, "").trim());
+    const d = isoDate(cells[0]);
+    if (!d) continue;
+    for (let i = 1; i < cols.length; i++) {
+      const v = parseFloat(cells[i]);
+      if (cells[i] !== "" && isFinite(v)) out[cols[i]].push([d, v]);
+    }
+  }
+  for (const c of Object.keys(out)) out[c].sort((a, b) => a[0] < b[0] ? -1 : 1);
+  return out;
+}
+function summarise(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
+  if (!series) return null;
+  const br = series.IUDBEDR || [];
+  if (!br.length) return null;
+  const last = br[br.length - 1];
+  let since = last[0];
+  for (let i = br.length - 1; i >= 0 && br[i][1] === last[1]; i--) since = br[i][0];
+  const prev = (() => {
+    for (let i = br.length - 1; i >= 0; i--) if (br[i][1] !== last[1]) return br[i][1];
+    return null;
+  })();
+  const latest = (code) => {
+    const s = series[code] || [];
+    const x = s[s.length - 1];
+    return x ? { rate: x[1], month: x[0].slice(0, 7) } : null;
+  };
+  const next = MPC_DATES.find((d) => d > today) || "";
+  return {
+    bank: { rate: last[1], since, prev, asOf: last[0], next },
+    fix2: latest("IUMBV34"),
+    fix3: latest("IUMBV37"),
+    fix5: latest("IUMBV42"),
+    fix2s: latest("IUM2WTL"),
+    svr: latest("IUMTLMV")
+  };
+}
+var UA = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" };
+async function liveRates() {
+  try {
+    const r = await fetchWithTimeout(boeUrl(), { headers: UA }, 1e4);
+    if (!r.ok) return null;
+    return summarise(parseBoeCsv(await r.text()));
+  } catch (e) {
+    return null;
+  }
+}
+function copyUrl(env) {
+  return (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "") + "/rates/boe.json";
+}
+async function copyRates(env) {
+  try {
+    const r = await fetchWithTimeout(copyUrl(env), { headers: { accept: "application/json" }, cf: { cacheTtl: 300 } }, 9e3);
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.series ? summarise(j.series) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function newest(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  if (a.bank.asOf !== b.bank.asOf) return a.bank.asOf > b.bank.asOf ? a : b;
+  const m = (x) => x.fix5 && x.fix5.month || "";
+  return m(b) > m(a) ? b : a;
+}
+async function getRates(env, ctx) {
+  const rec = await kvGet(env, "rates");
+  if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
+  const refresh = async () => {
+    const [live, copy] = await Promise.all([liveRates(), copyRates(env)]);
+    let s = newest(live, copy);
+    if (!s) return null;
+    if (rec && rec.v && rec.v.bank && "svr" in rec.v && newest(rec.v, s) === rec.v && rec.v.bank.asOf > s.bank.asOf) return rec.v;
+    await kvPut(env, "rates", s, 60);
+    return s;
+  };
+  if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return await refresh() || rec.v;
+  if (rec && isFresh(rec, 45)) {
+    if (ctx && ctx.waitUntil) ctx.waitUntil(refresh());
+    else await refresh();
+    return rec.v;
+  }
+  return await refresh();
+}
+
+// src/comrents.js
+var PD_CR = "https://api.propertydata.co.uk/rents-commercial";
+var CR_TOWNS = [
+  ["Birmingham", "B2"],
+  ["Coventry", "CV1"],
+  ["Wolverhampton", "WV1"],
+  ["Stoke-on-Trent", "ST1"],
+  ["Walsall", "WS1"],
+  ["Solihull", "B91"],
+  ["Stafford", "ST16"],
+  ["Worcester", "WR1"]
+];
+var CR_TYPES = ["offices", "retail", "industrial"];
+var MIN_ADS = 5;
+var PER_CALL = 4;
+function parseRent(j) {
+  if (!j || j.status !== "success" || !j.data) return { n: 0 };
+  const n = parseInt(j.data.points_analysed, 10) || 0;
+  const psf = parseFloat(j.data.avg_quoting_rent_per_sqft);
+  return n >= MIN_ADS && isFinite(psf) && psf > 0 ? { n, psf: Math.round(psf * 100) / 100 } : { n };
+}
+async function spendCr(env) {
+  const key = "crent:day:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const rec = await kvGet(env, key);
+  const n = rec && typeof rec.v === "number" ? rec.v : 0;
+  if (n >= 30) return false;
+  await kvPut(env, key, n + 1, 3);
+  return true;
+}
+async function commercialRents(env, fetchImpl) {
+  if (!env.PROPERTYDATA_KEY) return { none: true };
+  let budget = PER_CALL, pending = 0, at = "";
+  const rows = [];
+  for (const [town, pc] of CR_TOWNS) {
+    const row = { town };
+    for (const type of CR_TYPES) {
+      const key = "crent:" + pc + ":" + type;
+      let rec = await kvGet(env, key);
+      if (!isFresh(rec, 30) && budget > 0 && await spendCr(env)) {
+        budget--;
+        try {
+          const r = await (fetchImpl || fetchWithTimeout)(
+            PD_CR + "?postcode=" + encodeURIComponent(pc) + "&type=" + type,
+            { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } },
+            9e3
+          );
+          const j = await r.json();
+          if (j && (j.status === "success" || j.code === "X08")) {
+            const v = parseRent(j);
+            await kvPut(env, key, v, 55);
+            rec = { at: Date.now(), v };
+          }
+        } catch (e) {
+        }
+      }
+      if (!rec) {
+        pending++;
+        continue;
+      }
+      if (rec.v.psf) row[type] = rec.v.psf;
+      const d = new Date(rec.at).toISOString().slice(0, 7);
+      if (d > at) at = d;
+    }
+    rows.push(row);
+  }
+  const shown = rows.filter((r) => CR_TYPES.some((t) => r[t]));
+  return { rows: shown, pending, month: at };
+}
+
+// src/area.js
+var POLICE = "https://data.police.uk/api";
+var PIO = "https://api.postcodes.io";
+var EA = "https://environment.data.gov.uk/flood-monitoring";
+var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var CRIME_NAMES = {
+  "anti-social-behaviour": "Anti-social behaviour",
+  "bicycle-theft": "Bicycle theft",
+  "burglary": "Burglary",
+  "criminal-damage-arson": "Criminal damage and arson",
+  "drugs": "Drugs",
+  "other-theft": "Other theft",
+  "possession-of-weapons": "Possession of weapons",
+  "public-order": "Public order",
+  "robbery": "Robbery",
+  "shoplifting": "Shoplifting",
+  "theft-from-the-person": "Theft from the person",
+  "vehicle-crime": "Vehicle crime",
+  "violent-crime": "Violence and sexual offences",
+  "other-crime": "Other crime"
+};
+var SETTLEMENT = /^(City|Town|Suburban Area|Village|Hamlet|Other Settlement)$/;
+async function getJson(url, fetchImpl, ms = 8e3) {
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(url, { headers: UA2 }, ms);
+    if (!r.ok) return { status: r.status, j: null };
+    return { status: r.status, j: await r.json() };
+  } catch (e) {
+    return { status: 0, j: null };
+  }
+}
+function monthsBack(ym, n) {
+  const [y, m] = ym.split("-").map(Number);
+  const t = y * 12 + (m - 1) - n;
+  return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0");
+}
+async function centreFor(env, place, fetchImpl) {
+  const key = "ctr:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 180)) return rec.v;
+  let c = null;
+  if (place.key.startsWith("d:")) {
+    const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+    if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
+  } else {
+    const names = [place.name, String(place.name).split(/ and |, /)[0]];
+    for (const nm of names) {
+      const { j } = await getJson(PIO + "/places?limit=20&q=" + encodeURIComponent(nm), fetchImpl);
+      const hit = (j && j.result || []).find((p) => SETTLEMENT.test(p.local_type || "") && /West Midlands/i.test(p.region || "") && String(p.name_1 || "").toLowerCase() === String(nm).toLowerCase());
+      if (hit) {
+        c = { lat: hit.latitude, lng: hit.longitude };
+        break;
+      }
+    }
+    if (!c && place.parts.length) {
+      const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+      if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
+    }
+  }
+  if (c && isFinite(c.lat) && isFinite(c.lng)) {
+    await kvPut(env, key, c, 365);
+    return c;
+  }
+  return null;
+}
+function countCrimes(list) {
+  const by = {};
+  for (const c of list || []) {
+    const k = c.category || "other-crime";
+    by[k] = (by[k] || 0) + 1;
+  }
+  const cats = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => [CRIME_NAMES[k] || k.replace(/-/g, " "), n]);
+  return { n: (list || []).length, cats };
+}
+async function crimeFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  let latest = await kvGet(env, "cr:latest");
+  if (!isFresh(latest, 1)) {
+    const { j } = await getJson(POLICE + "/crimes-street-dates", fetchImpl);
+    const m = j && j[0] && j[0].date;
+    if (m && /^\d{4}-\d{2}$/.test(m)) {
+      await kvPut(env, "cr:latest", m, 40);
+      latest = { v: m };
+    }
+  }
+  const month = latest && latest.v;
+  if (!month) return { none: true };
+  const key = "cr:" + place.key + ":" + month;
+  const rec = await kvGet(env, key);
+  if (rec) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return { none: true };
+  const q = "lat=" + c.lat.toFixed(5) + "&lng=" + c.lng.toFixed(5);
+  const now = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + month, fetchImpl, 12e3);
+  if (!Array.isArray(now.j)) return { none: true, why: now.status === 503 ? "busy" : "source" };
+  const prevM = monthsBack(month, 12);
+  const prev = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + prevM, fetchImpl, 12e3);
+  const t = countCrimes(now.j);
+  const v = { name: place.name, month, n: t.n, cats: t.cats.slice(0, 6), prevMonth: prevM, prev: Array.isArray(prev.j) ? prev.j.length : null };
+  await kvPut(env, key, v, 70);
+  return v;
+}
+function inSectors(pc, sectors) {
+  if (!sectors) return true;
+  const m = String(pc || "").match(/\s(\d)[A-Z]{2}$/);
+  return !!m && sectors.includes(m[1]);
+}
+async function schoolsFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const all = [];
+  for (const part of place.parts.slice(0, 8)) {
+    const f = await dataJson(env, "area/schools/" + part.d + ".json", fetchImpl);
+    for (const s of f && f.schools || []) if (inSectors(s.pc, part.sectors)) all.push(s);
+  }
+  if (!all.length) return { none: true };
+  const counts = { P: 0, S: 0, A: 0, "16": 0, N: 0, Independent: 0, Special: 0 };
+  for (const s of all) {
+    if (s.t === "Independent") counts.Independent++;
+    else if (s.t === "Special") counts.Special++;
+    else if (s.p in counts) counts[s.p]++;
+  }
+  const rank = (s) => s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7;
+  const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1)).slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
+  return { name: place.name, n: all.length, counts, schools: list };
+}
+var WHO_PM25 = 5;
+async function councilFor(env, place, fetchImpl) {
+  const key = "aq:la:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 365)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return null;
+  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
+  const hit = j && j.result && j.result[0];
+  const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
+  if (la) await kvPut(env, key, la, 365);
+  return la;
+}
+async function airFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, air] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
+  if (!la || !air || !air.la || !air.england) return { none: true };
+  let v = air.la[la.code];
+  if (!v && la.name) v = Object.values(air.la).find((x) => x.n === la.name);
+  if (!v || !isFinite(v.v)) return { none: true };
+  return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
+}
+function floodSum(pcsMap, pcs) {
+  const sum = [0, 0, 0, 0];
+  let atRisk = 0;
+  for (const pc of pcs) {
+    const v = pcsMap[pc];
+    if (!v) continue;
+    if (v.some((x) => x > 0)) atRisk++;
+    for (let i = 0; i < 4; i++) sum[i] += v[i] || 0;
+  }
+  return { sum, atRisk };
+}
+async function liveWarnings(env, pc, fetchImpl) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const ck = new Request("https://assuredestates.co.uk/__ad/flood-live/" + encodeURIComponent(pc));
+  if (cache) {
+    try {
+      const hit = await cache.match(ck);
+      if (hit) return await hit.json();
+    } catch (e) {
+    }
+  }
+  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
+  if (!p || !p.result) return null;
+  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
+  if (!j || !Array.isArray(j.items)) return null;
+  const w = j.items.filter((x) => +x.severityLevel >= 1 && +x.severityLevel <= 3).map((x) => ({ s: x.severity || "", l: +x.severityLevel, a: x.description || x.eaAreaName || "" })).sort((a, b) => a.l - b.l).slice(0, 5);
+  const out = { w, at: (/* @__PURE__ */ new Date()).toISOString() };
+  if (cache) {
+    try {
+      await cache.put(ck, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=1800" } }));
+    } catch (e) {
+    }
+  }
+  return out;
+}
+async function floodForStreet(env, d, name, postcodes, fetchImpl) {
+  const f = await dataJson(env, "area/flood/" + d + ".json", fetchImpl);
+  if (!f || !f.pcs) return { none: true };
+  const { sum, atRisk } = floodSum(f.pcs, postcodes);
+  const live = postcodes.length ? await liveWarnings(env, postcodes[0], fetchImpl) : null;
+  return { name, pcs: postcodes.length, atRisk, h: sum[0], m: sum[1], l: sum[2], vl: sum[3], built: f.built, live };
+}
+
+// src/topics.js
+var TOPIC_ROOT = "/local-data";
+var PAGE_CACHE_V = "1";
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var n0 = (x) => Number(x).toLocaleString("en-GB");
+var monthYear = (iso) => {
+  const p = String(iso || "").split("-");
+  return p.length >= 2 ? MONTHS[+p[1] - 1] + " " + p[0] : "";
+};
+var dayMonthYear = (iso) => {
+  const p = String(iso || "").split("-");
+  return p.length >= 3 ? +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0] : "";
+};
+var pct = (x) => (Math.round(x * 100) / 100).toFixed(2) + "%";
+var PHASE_NAME = { P: "Primary", S: "Secondary", A: "All-through", "16": "Sixth form", N: "Nursery" };
+var RC_ORDER = ["Exceptional", "Strong standard", "Expected standard", "Needs attention", "Urgent improvement"];
+var RC_SHORT = { "Exceptional": "Exceptional", "Strong standard": "Strong", "Expected standard": "Expected", "Needs attention": "Needs attention", "Urgent improvement": "Urgent improvement" };
+var monYr = (iso) => {
+  const p = String(iso || "").split("-");
+  return p.length >= 2 ? MONTHS[+p[1] - 1].slice(0, 3) + " " + p[0] : "";
+};
+function schoolKind(s) {
+  const k = s.t === "Special" ? "Special school" : PHASE_NAME[s.p] || "School";
+  const extra = [];
+  if (s.t && s.t !== "Special") extra.push(s.t === "Council" ? "council-run" : s.t.toLowerCase());
+  if (s.g) extra.push(s.g.toLowerCase() + " only");
+  if (s.rel) extra.push(s.rel);
+  return k + (extra.length ? " (" + extra.join(", ") + ")" : "");
+}
+function ugNote(uo) {
+  if (/concern|not as strong/i.test(uo)) return "concerns at a later check";
+  if (/improv/i.test(uo)) return "improving at a later check";
+  return "confirmed at a later check";
+}
+function ofstedText(s) {
+  const o = s.o;
+  if (!o) return "Not inspected yet";
+  let txt = "", last = "";
+  if (o.rc && (!o.od || o.rc >= o.od)) {
+    const n = {};
+    for (const k of Object.keys(o.g || {})) n[o.g[k]] = (n[o.g[k]] || 0) + 1;
+    txt = "Report card " + monYr(o.rc) + ": " + RC_ORDER.filter((g) => n[g]).map((g) => n[g] + " " + RC_SHORT[g]).join(", ");
+    if (o.sg === "Not met") txt += "; safeguarding not met";
+    last = o.rc;
+  } else if (o.oe) {
+    txt = o.oe + " (" + o.od.slice(0, 4) + ")";
+    last = o.od;
+  } else if (o.od) {
+    txt = "Inspected " + monYr(o.od) + (o.qe ? ": quality of education " + o.qe : "");
+    last = o.od;
+  }
+  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + o.uo.replace(/ - S5 Next$/, "");
+  return txt || "Not inspected yet";
+}
+function ofstedBucket(s) {
+  const o = s.o;
+  if (!o) return "none";
+  if (o.rc && (!o.od || o.rc >= o.od)) return "rc";
+  if (o.oe) return o.oe;
+  if (o.qe) return o.qe;
+  const m = String(o.uo || "").match(/remains (Outstanding|Good)/i);
+  return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : "none";
+}
+var ofstedLink = (u) => "https://www.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/" + encodeURIComponent(u);
+function schoolRows(list) {
+  return list.map((s) => "<tr><td>" + esc(s.n) + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="tp-of">' + (s.o ? '<a href="' + ofstedLink(s.u) + '" rel="noopener">' + esc(ofstedText(s)) + "</a>" : esc(ofstedText(s))) + "</td></tr>").join("");
+}
+var SCHOOL_HEAD = '<table class="tp-tb tp-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
+function schoolSummary(t) {
+  const b = {};
+  for (const s of t.sec) {
+    const k = ofstedBucket(s);
+    b[k] = (b[k] || 0) + 1;
+  }
+  const good = (b.Outstanding || 0) + (b.Good || 0), graded = good + (b["Requires improvement"] || 0) + (b.Inadequate || 0);
+  return { good, graded, outstanding: b.Outstanding || 0, rc: b.rc || 0 };
+}
+function schoolsMain(data) {
+  const towns = data.towns || [];
+  let tot = { sec: 0, pri: 0 };
+  for (const t of towns) {
+    tot.sec += t.count.secondary;
+    tot.pri += t.count.primary;
+  }
+  let h = '<p class="lede">Every state secondary school in the ' + towns.length + " main towns we cover, with its latest Ofsted result, and the primary schools on request. " + n0(tot.sec) + " secondary and " + n0(tot.pri) + " primary schools in all, updated monthly from the Department for Education and Ofsted.</p>";
+  h += jump(towns);
+  h += '<h2 id="compare">Compare towns</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Secondary</th><th>Primary</th><th>Good or better*</th><th>New report cards</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const m = schoolSummary(t);
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + t.count.secondary + "</td><td>" + t.count.primary + "</td><td>" + (m.graded ? m.good + " of " + m.graded : "None graded") + "</td><td>" + m.rc + "</td></tr>";
+  }
+  h += '</tbody></table></div><p class="tp-src">* Secondary schools rated Good or Outstanding at their last graded inspection, out of those with a grade. For inspections from September 2024 to November 2025, which gave no overall grade, we use the quality of education grade. Schools with the new report cards are counted separately.</p>';
+  h += '<div class="tp-note"><h3>Reading Ofsted results</h3><p>Since November 2025, each Ofsted inspection gives a report card with a grade for each area of the school (Exceptional, Strong, Expected, Needs attention or Urgent improvement). We show how many areas got each grade. Schools not inspected since then still show their last overall grade (Outstanding, Good, Requires improvement or Inadequate), with the year. Click a result to read the full report on the Ofsted website.</p><p>Living near a school does not guarantee a place. Always check the admissions rules with the school or the council.</p></div>';
+  for (const t of towns) {
+    const m = schoolSummary(t);
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Schools in ' + esc(t.name) + "</h2>";
+    h += "<p>" + esc(t.name) + " has <b>" + t.count.secondary + " state secondary school" + (t.count.secondary === 1 ? "" : "s") + "</b> and <b>" + t.count.primary + " primary</b>" + (t.count.special ? ", plus " + t.count.special + " special school" + (t.count.special === 1 ? "" : "s") : "") + ".";
+    if (m.graded) h += " " + m.good + " of the " + m.graded + " graded secondary schools were Good or Outstanding at their last graded inspection" + (m.outstanding ? " (" + m.outstanding + " Outstanding)" : "") + ".";
+    if (m.rc) h += " " + m.rc + " ha" + (m.rc === 1 ? "s" : "ve") + " the new report card.";
+    h += "</p>";
+    if (t.sec.length) h += '<div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(t.sec) + "</tbody></table></div>";
+    if (t.special.length) h += '<details class="tp-more"><summary>Special schools (' + t.special.length + ')</summary><div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(t.special) + "</tbody></table></div></details>";
+    if (t.count.primary) h += '<div class="tp-pri" data-t="' + esc(t.slug) + '"><button type="button" class="tp-btn">Show the ' + t.count.primary + " primary schools in " + esc(t.name) + "</button></div>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Sources: Department for Education, Get Information about Schools; Ofsted school inspection results. Open Government Licence. Independent schools are inspected separately and are not listed. Updated ' + esc(monthYear(data.built)) + ".</p>";
+  h += `<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest(".tp-pri .tp-btn");if(!b)return;var w=b.parentNode;b.disabled=true;b.textContent="Loading...";fetch("/ae-data/topic/primary?t="+encodeURIComponent(w.getAttribute("data-t"))).then(function(r){return r.json()}).then(function(j){if(!j||!j.html)throw 0;w.innerHTML=j.html}).catch(function(){b.disabled=false;b.textContent="Could not load the list. Try again"})})})();<\/script>`;
+  return h;
+}
+async function primaryHtml(env, slug, fetchImpl) {
+  if (!/^[a-z0-9-]{2,40}$/.test(slug)) return null;
+  const f = await dataJson(env, "topics/primary/" + slug + ".json", fetchImpl);
+  if (!f || !Array.isArray(f.schools)) return null;
+  return '<h3 class="tp-h3">Primary schools in ' + esc(f.name) + " (" + f.schools.length + ')</h3><div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(f.schools) + "</tbody></table></div>";
+}
+function stationsMain(data) {
+  const towns = (data.towns || []).filter((t) => t.rail && t.rail.length || t.tram && t.tram.length);
+  let h = '<p class="lede">The nearest train stations and tram stops to the centre of each main town we cover, with straight-line distances. Handy if you commute, or are buying near a station.</p>';
+  h += jump(towns);
+  h += '<h2 id="compare">Nearest station to each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Nearest station</th><th>Miles</th><th>Stations within 4 miles</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const r = (t.rail || [])[0];
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? r.mi.toFixed(1) : "") + "</td><td>" + (t.rail || []).length + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Stations near ' + esc(t.name) + "</h2>";
+    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Distances are in a straight line from the middle of each town, so the walk or drive is longer. For times and fares, see <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail</a> and <a href="https://westmidlandsmetro.com/" target="_blank" rel="noopener">West Midlands Metro</a>. Source: Department for Transport, NaPTAN. Open Government Licence. Updated ' + esc(monthYear(data.built)) + ".</p>";
+  return h;
+}
+function crimeMain(data) {
+  const towns = (data.towns || []).filter((t) => t.crime);
+  const month = towns.length ? towns[0].crime.month : "";
+  let h = '<p class="lede">How much crime police recorded within a mile of the centre of each main town we cover, compared with a year earlier, and the most common types. From police.uk, updated monthly.</p>';
+  h += '<p class="tp-warn">These are counts, not a rate per person. A one-mile circle takes in shops, stations and nightlife, so city and town centres show far more crime than the streets around them. Compare a town with itself over time rather than with another town.</p>';
+  h += jump(towns);
+  h += '<h2 id="compare">Crimes recorded in ' + esc(monthYear(month + "-01")) + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>' + esc(monthYear(month + "-01")) + "</th><th>A year earlier</th><th>Change</th><th>Most common</th></tr></thead><tbody>";
+  for (const t of towns) {
+    const c = t.crime, ch = c.prev ? Math.round((c.n - c.prev) / c.prev * 100) : null;
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + n0(c.n) + "</td><td>" + (c.prev != null ? n0(c.prev) : "") + "</td><td>" + (ch == null ? "" : (ch > 0 ? "+" : "") + ch + "%") + "</td><td>" + esc((c.cats[0] || [""])[0]) + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    const c = t.crime, max = Math.max(1, ...c.cats.map((x) => x[1]));
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Crime in ' + esc(t.name) + "</h2><p>Police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(t.name) + " in " + esc(monthYear(c.month + "-01")) + (c.prev != null ? ", against " + n0(c.prev) + " in " + esc(monthYear(c.prevMonth + "-01")) : "") + ".</p>";
+    h += '<div class="tp-bars">' + c.cats.map((x) => '<div class="tp-bar"><span>' + esc(x[0]) + '</span><i style="width:' + Math.max(2, Math.round(x[1] / max * 100)) + '%"></i><b>' + n0(x[1]) + "</b></div>").join("") + "</div>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a> for any street.</p>';
+  return h;
+}
+var AIR_COUNCILS = [
+  ["Staffordshire", ["Cannock Chase", "East Staffordshire", "Lichfield", "Newcastle-under-Lyme", "South Staffordshire", "Stafford", "Staffordshire Moorlands", "Tamworth", "Stoke-on-Trent"]],
+  ["West Midlands", ["Birmingham", "Coventry", "Dudley", "Sandwell", "Solihull", "Walsall", "Wolverhampton"]],
+  ["Warwickshire", ["North Warwickshire", "Nuneaton and Bedworth", "Rugby", "Stratford-on-Avon", "Warwick"]],
+  ["Worcestershire", ["Bromsgrove", "Malvern Hills", "Redditch", "Worcester", "Wychavon", "Wyre Forest"]],
+  ["Shropshire", ["Shropshire", "Telford and Wrekin"]]
+];
+function airMain(air) {
+  const byName = {};
+  for (const v of Object.values(air.la || {})) byName[v.n] = v;
+  const eng = air.england.v, year = air.england.y;
+  const all = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) if (byName[n] && isFinite(byName[n].v)) all.push({ county, n, v: byName[n].v, y: byName[n].y });
+  const lo = 3, top = Math.max(...all.map((x) => x.v), eng) + 0.3, w = (v) => Math.max(4, Math.round((v - lo) / (top - lo) * 100));
+  const col = (v) => {
+    const d = Math.round((v - eng) * 10) / 10;
+    return d >= 0.2 ? "#b4572e" : d <= -0.2 ? "#3f7d5a" : "#5b7083";
+  };
+  const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
+  let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + " \xB5g/m\xB3 in " + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
+  h += "<p>Cleanest: <b>" + esc(sorted[0].n) + "</b> (" + sorted[0].v.toFixed(1) + "). Highest: <b>" + esc(sorted[sorted.length - 1].n) + "</b> (" + sorted[sorted.length - 1].v.toFixed(1) + "). Lower is better.</p>";
+  for (const [county] of AIR_COUNCILS) {
+    const rows = all.filter((x) => x.county === county).sort((a, b) => a.v - b.v);
+    if (!rows.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + '</h2><div class="tp-bars tp-air">';
+    h += rows.map((x) => '<div class="tp-bar"><span>' + esc(x.n) + '</span><i style="width:' + w(x.v) + "%;background:" + col(x.v) + '"></i><b>' + x.v.toFixed(1) + "</b></div>").join("");
+    h += '<div class="tp-bar tp-ref"><span>England</span><i style="width:' + w(eng) + '%"></i><b>' + eng.toFixed(1) + "</b></div></div></section>";
+  }
+  h += '<p class="tp-key"><span class="g"></span>Below England <span class="m"></span>About the same <span class="r"></span>Above England (by 0.2 or more)</p>';
+  h += '<p class="tp-src">Yearly average for each whole council area, in micrograms per cubic metre, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+  return h;
+}
+function mortgageMain(r, boe) {
+  let h = '<p class="lede">The Bank of England base rate and typical mortgage rates across all lenders, updated automatically from the Bank of England. A quick way to see where rates are before you speak to a lender or a mortgage adviser.</p>';
+  if (r && r.bank) {
+    const b = r.bank;
+    h += '<div class="tp-hero"><div><b>' + pct(b.rate) + "</b><span>Bank of England base rate</span></div><p>Set at " + pct(b.rate) + " since " + esc(dayMonthYear(b.since)) + (b.prev != null ? " (it was " + pct(b.prev) + " before)" : "") + "." + (b.next ? " The next decision is due on " + esc(dayMonthYear(b.next)) + "." : "") + "</p></div>";
+  }
+  const tiles = [["fix2", "2-year fixed"], ["fix3", "3-year fixed"], ["fix5", "5-year fixed"], ["fix2s", "2-year fixed, 5% deposit"], ["svr", "Standard variable rate"]];
+  const month = r && r.fix5 ? r.fix5.month : "";
+  const shown = tiles.filter(([k]) => r && r[k] && r[k].month === month);
+  if (shown.length) {
+    h += "<h2>Typical mortgage rates, " + esc(monthYear(month + "-01")) + '</h2><ul class="tp-tiles">' + shown.map(([k, l]) => "<li><b>" + pct(r[k].rate) + "</b><span>" + l + "</span></li>").join("") + "</ul>";
+    h += '<p class="tp-src">Averages across lenders for new mortgages. Fixed rates are for a 25% deposit unless shown; the standard variable rate is what most lenders charge once a fixed rate ends.</p>';
+  }
+  const s = boe && boe.series;
+  if (s && s.IUMBV34 && s.IUMBV42) {
+    const last = (code) => (s[code] || []).slice(-12);
+    const by = (code) => Object.fromEntries((s[code] || []).map((x) => [x[0].slice(0, 7), x[1]]));
+    const f2 = by("IUMBV34"), f5 = by("IUMBV42"), f2s = by("IUM2WTL"), sv = by("IUMTLMV");
+    const rows = last("IUMBV42").map((x) => x[0].slice(0, 7)).reverse();
+    const v = (m, x) => x[m] != null ? pct(x[m]) : "";
+    h += '<h2>The last 12 months</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Month</th><th>2-year fixed</th><th>5-year fixed</th><th>2-year, 5% deposit</th><th>Standard variable</th></tr></thead><tbody>' + rows.map((m) => "<tr><td>" + esc(monthYear(m + "-01")) + "</td><td>" + v(m, f2) + "</td><td>" + v(m, f5) + "</td><td>" + v(m, f2s) + "</td><td>" + v(m, sv) + "</td></tr>").join("") + "</tbody></table></div>";
+  }
+  if (s && s.IUDBEDR) {
+    const ch = [];
+    const br = s.IUDBEDR;
+    for (let i = 1; i < br.length; i++) if (br[i][1] !== br[i - 1][1]) ch.push([br[i][0], br[i - 1][1], br[i][1]]);
+    if (ch.length) h += '<h2>Base rate changes</h2><ul class="tp-chg">' + ch.reverse().slice(0, 10).map((c) => "<li><b>" + esc(dayMonthYear(c[0])) + "</b><span>" + (c[2] < c[1] ? "Cut" : "Raised") + " from " + pct(c[1]) + " to " + pct(c[2]) + "</span></li>").join("") + "</ul>";
+  }
+  h += '<div class="tp-note"><h3>Work out your payments</h3><p>Try our <a href="/calculators">mortgage and stamp duty calculators</a>. We are estate agents, not mortgage advisers: these figures are averages, not offers, so speak to a lender or a qualified mortgage adviser before you decide. Your home may be repossessed if you do not keep up repayments on your mortgage.</p></div>';
+  h += '<p class="tp-src">Source: Bank of England Database (Bank Rate, and quoted household interest rates). Checked several times each weekday.</p>';
+  return h;
+}
+function comRentsMain(v) {
+  let h = '<p class="lede">Typical asking rents for offices, shops and industrial units near the centre of the main towns we cover, in pounds per square foot a year. Useful whether you are buying a commercial property to let, or checking what a tenant might pay.</p>';
+  const rows = v && v.rows || [];
+  if (rows.length) {
+    const cell = (x) => x ? "\xA3" + x.toFixed(2) : '<span class="tp-na">Too few adverts</span>';
+    h += "<h2>Asking rents" + (v.month ? ", " + esc(monthYear(v.month + "-01")) : "") + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Offices</th><th>Retail</th><th>Industrial</th></tr></thead><tbody>' + rows.map((r) => "<tr><td>" + esc(r.town) + "</td><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>").join("") + "</tbody></table></div>";
+    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Source: PropertyData. Refreshed monthly.</p>';
+  } else {
+    h += "<p>The latest figures are being gathered. Please check back shortly.</p>";
+  }
+  h += '<div class="tp-note"><h3>Selling or buying commercial property?</h3><p>See <a href="/commercial">commercial property for sale</a>, how we <a href="/how-we-market-commercial">market commercial property</a>, or <a href="/auctions/commercial">sell commercial property at auction</a>.</p></div>';
+  return h;
+}
+var TOPICS = [
+  {
+    slug: "schools",
+    name: "Schools and Ofsted results",
+    blurb: "Every state secondary school in each town with its latest Ofsted result, and the primary schools on request.",
+    title: "Schools and Ofsted Results in Staffordshire and the Midlands | Assured Estates",
+    h1: "Schools and Ofsted results",
+    desc: "State secondary and primary schools in 24 towns across Staffordshire and the Midlands, with each school's latest Ofsted result. Updated monthly."
+  },
+  {
+    slug: "stations",
+    name: "Train and tram stations",
+    blurb: "The nearest train stations and tram stops to each town centre, with distances.",
+    title: "Train Stations Near Towns in Staffordshire and the Midlands | Assured Estates",
+    h1: "Train and tram stations by town",
+    desc: "The nearest train stations and West Midlands Metro tram stops to the centre of 24 towns in Staffordshire and the Midlands, with distances."
+  },
+  {
+    slug: "crime",
+    name: "Crime by town",
+    blurb: "Crimes recorded near each town centre, against a year earlier, and the most common types.",
+    title: "Crime by Town in Staffordshire and the Midlands | Assured Estates",
+    h1: "Crime by town",
+    desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly."
+  },
+  {
+    slug: "air-quality",
+    name: "Air quality",
+    blurb: "Fine-particle pollution for every council area we cover, against England.",
+    title: "Air Quality by Council in Staffordshire and the Midlands | Assured Estates",
+    h1: "Air quality by council area",
+    desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire."
+  },
+  {
+    slug: "mortgage-rates",
+    name: "Mortgage rates today",
+    blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
+    title: "Mortgage Rates Today and the Bank of England Base Rate | Assured Estates",
+    h1: "Mortgage rates today",
+    desc: "The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates across lenders, updated automatically."
+  },
+  {
+    slug: "commercial-rents",
+    name: "Commercial rents",
+    blurb: "Typical asking rents for offices, shops and industrial units in eight towns.",
+    title: "Commercial Rents in Birmingham and the Midlands | Assured Estates",
+    h1: "Commercial rents by town",
+    desc: "Typical asking rents per square foot for offices, retail and industrial units in Birmingham, Coventry, Wolverhampton, Stoke-on-Trent and more."
+  }
+];
+function jump(towns) {
+  return '<nav class="tp-jump" aria-label="Jump to a town">' + towns.map((t) => '<a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a>").join("") + "</nav>";
+}
+var STYLE = `<style>
+.tp .lede{max-width:760px}
+.tp h2{scroll-margin-top:110px}
+.tp-town{scroll-margin-top:110px;margin:38px 0 0;padding-top:6px;border-top:1px solid #D8DDE2}
+.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.tp-jump a{display:inline-block;padding:7px 12px;border:1px solid #c9d2db;border-radius:999px;font-size:14px;line-height:1.2;text-decoration:none;color:#1E2328;background:#fff}
+.tp-jump a:hover{background:#1E2328;color:#fff;border-color:#1E2328}
+.tp-scroll{overflow-x:auto;margin:12px 0 6px}
+.tp-tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;font-size:14.5px;background:#fff}
+.tp-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;padding:10px 14px;vertical-align:bottom}
+.tp-tb td{border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top}
+.tp-tb small{color:#5b6570}
+.tp-sch td:nth-child(3),.tp-sch td:nth-child(4){white-space:nowrap}
+.tp-of{font-size:13.5px;line-height:1.45}.tp-of a{color:#2f4558;text-decoration:underline}
+.tp-more{margin:8px 0}.tp-more summary{cursor:pointer;text-decoration:underline;font-size:15px;padding:6px 0}
+.tp-btn{margin:10px 0 4px;padding:10px 16px;border:1px solid #1E2328;border-radius:8px;background:#fff;color:#1E2328;font:inherit;font-size:15px;cursor:pointer}
+.tp-btn:hover{background:#1E2328;color:#fff}
+.tp-h3{margin:16px 0 4px;font-size:18px}
+.tp-down{margin:12px 0 0;font-size:15px}.tp-down a:after{content:" \\2192"}
+.tp-src{font-size:13px;color:#5b6570;margin-top:14px;max-width:760px}
+.tp-warn{background:#f6f2ea;border-left:3px solid #b08a3e;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
+.tp-note{background:#f3f5f7;border-radius:10px;padding:16px 20px;margin:26px 0}.tp-note h3{margin:0 0 6px;font-size:18px}.tp-note p{margin:6px 0;font-size:15px}
+.tp-st,.tp-chg{list-style:none;margin:10px 0;padding:0;max-width:560px}
+.tp-st li,.tp-chg li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e3e8ed}
+.tp-st li:first-child,.tp-chg li:first-child{border-top:0}.tp-st span,.tp-chg span{color:#4a545e;white-space:nowrap}
+.tp-chg span{white-space:normal;text-align:right}
+.tp-sub{margin:14px 0 0;font-weight:600;font-size:14px;color:#4a545e}
+.tp-bars{display:grid;gap:8px;max-width:680px;margin:12px 0}
+.tp-bar{display:grid;grid-template-columns:minmax(130px,38%) 1fr auto;align-items:center;gap:10px;font-size:14.5px}
+.tp-bar i{display:block;height:14px;border-radius:7px;background:#5b7083}
+.tp-bar b{font-weight:600;min-width:34px;text-align:right}
+.tp-ref span,.tp-ref b{color:#5b6570}.tp-ref i{background:#c9d1d9}
+.tp-key{font-size:13px;color:#4a545e}.tp-key span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}.tp-key span:first-child{margin-left:0}
+.tp-key .g{background:#3f7d5a}.tp-key .m{background:#5b7083}.tp-key .r{background:#b4572e}
+.tp-hero{display:flex;gap:22px;align-items:center;background:#1E2328;color:#fff;border-radius:12px;padding:20px 24px;margin:20px 0}
+.tp-hero b{display:block;font-size:44px;line-height:1;font-weight:600}.tp-hero span{display:block;font-size:13px;opacity:.85;margin-top:6px}.tp-hero p{margin:0;font-size:16px;line-height:1.5}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;list-style:none;margin:12px 0;padding:0}
+.tp-tiles li{border:1px solid #dde3e9;border-radius:10px;padding:14px;background:#fff}.tp-tiles b{display:block;font-size:24px;font-weight:600}.tp-tiles span{display:block;font-size:13.5px;color:#4a545e;margin-top:4px}
+.tp-na{color:#8a96a3;font-size:13px}
+.tp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.tp-card{display:block;border:1px solid #dde3e9;border-radius:12px;padding:18px 20px;text-decoration:none;color:#1E2328;background:#fff;transition:border-color .15s,transform .15s}
+.tp-card:hover{border-color:#1E2328;transform:translateY(-2px)}
+.tp-card b{display:block;font-size:18px;margin-bottom:6px}.tp-card span{display:block;font-size:15px;line-height:1.5;color:#3d4650}.tp-card em{display:block;font-style:normal;font-weight:600;margin-top:10px;font-size:14px}
+.tp-side li{margin:6px 0}
+@media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
+.tp-sch,.tp-sch tbody{display:block}.tp-sch thead{display:none}.tp-sch tr{display:block;padding:10px 14px;border-top:1px solid #e3e8ed}.tp-sch tr:first-child{border-top:0}
+.tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
+.tp-sch td:nth-child(3):not(:empty):before{content:"Ages "}.tp-sch td:nth-child(4):not(:empty):before{content:"\\00b7  Pupils "}.tp-sch td.tp-of{display:block;margin-top:3px}.tp-sch td.tp-of:before{content:"Ofsted: ";color:#4a545e}}
+</style>`;
+function side(current) {
+  const others = TOPICS.filter((t) => t.slug !== current);
+  return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div><div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div><div class="box tp-side"><h3>More local facts</h3><ul>' + (current ? '<li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' : "") + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div></aside>';
+}
+function shell(crumbs, h1, body, current) {
+  const cr = '<a href="/">Home</a>' + crumbs.map(([n, p], i) => "<span>/</span>" + (i < crumbs.length - 1 ? '<a href="' + p + '">' + esc(n) + "</a>" : esc(n))).join("");
+  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current) + "</div></div>" + STYLE + "</main>";
+}
+function hubMain(facts) {
+  let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
+  for (const t of TOPICS) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
+  h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
+  h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  return h;
+}
+async function topicPage(env, ctx, path, fetchImpl) {
+  const slug = path === TOPIC_ROOT ? "" : path.slice(TOPIC_ROOT.length + 1);
+  const topic = TOPICS.find((t) => t.slug === slug);
+  if (slug && !topic) return null;
+  let body = "", crumbs, title, desc, h1;
+  if (!slug) {
+    const [sch, towns, rates] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx)]);
+    const facts = {};
+    if (sch) {
+      let n = 0;
+      for (const t of sch.towns) n += t.count.secondary + t.count.primary;
+      facts.schools = n0(n) + " schools in " + sch.towns.length + " towns";
+    }
+    if (towns) facts.stations = towns.towns.length + " towns";
+    if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
+    facts["air-quality"] = AIR_COUNCILS.reduce((n, c) => n + c[1].length, 0) + " council areas";
+    title = "Local Area Facts for Staffordshire and the Midlands | Assured Estates";
+    desc = "Schools and Ofsted results, stations, crime, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
+    h1 = "Local area facts";
+    crumbs = [["Local area facts", TOPIC_ROOT]];
+    body = hubMain(facts);
+  } else {
+    title = topic.title;
+    desc = topic.desc;
+    h1 = topic.h1;
+    crumbs = [["Local area facts", TOPIC_ROOT], [topic.name, TOPIC_ROOT + "/" + slug]];
+    if (slug === "schools") {
+      const d = await dataJson(env, "topics/schools.json", fetchImpl);
+      if (!d) return { status: 503 };
+      body = schoolsMain(d);
+    } else if (slug === "stations") {
+      const d = await dataJson(env, "topics/towns.json", fetchImpl);
+      if (!d) return { status: 503 };
+      body = stationsMain(d);
+    } else if (slug === "crime") {
+      const d = await dataJson(env, "topics/towns.json", fetchImpl);
+      if (!d) return { status: 503 };
+      body = crimeMain(d);
+    } else if (slug === "air-quality") {
+      const d = await dataJson(env, "area/air.json", fetchImpl);
+      if (!d || !d.england) return { status: 503 };
+      body = airMain(d);
+    } else if (slug === "mortgage-rates") {
+      const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]);
+      if (!r) return { status: 503 };
+      body = mortgageMain(r, boe);
+    } else if (slug === "commercial-rents") {
+      body = comRentsMain(await commercialRents(env, fetchImpl));
+    }
+  }
+  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug), path };
+}
+function sitemapXml(built) {
+  const lm = built ? "<lastmod>" + built + "</lastmod>" : "";
+  const urls = [TOPIC_ROOT].concat(TOPICS.map((t) => TOPIC_ROOT + "/" + t.slug));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "<url><loc>" + SITE_URL + u + "</loc>" + lm + "</url>").join("\n") + "\n</urlset>\n";
+}
+async function topicRoute(request, env, ctx, path, fetchImpl) {
+  if (path === TOPIC_ROOT + "/sitemap.xml") {
+    const d = await dataJson(env, "topics/towns.json", fetchImpl);
+    return new Response(sitemapXml(d && d.built), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  }
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(SITE_URL + "/ae-data/page-cache/" + PAGE_CACHE_V + path);
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }
+  const p = await topicPage(env, ctx, path, fetchImpl);
+  if (!p) return null;
+  if (p.status !== 200) return new Response("Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } });
+  const got = await getFrame(env, fetchImpl);
+  const html = got && fillFrame(got.frame, p);
+  if (!html) return new Response("Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } });
+  if (got.fresh) keepFrame(ctx, got.frame);
+  const res = new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } });
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } })));
+  return res;
+}
+
 // src/site-js.gen.js
 var site_js_gen_default = `/* Assured Estates live data: base rate, address finder, energy ratings, broadband. Served by the Worker
    "assured-data" at /ae-data/site.js; the Worker puts window.__aeDataOn (the parts switched on) in front of it.
@@ -865,16 +1899,12 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
 
 // src/booking.js
 var BOOK_PATH = "/book-a-valuation";
-var FRAME_PATH = "/glossary";
 var TITLE = "Book a Free Valuation Visit | Assured Estates";
 var DESC = "Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written valuation within 72 hours, for estate agency and auction.";
 function bookEmbed(env) {
   const u = String(env.BOOK_EMBED || "").trim();
   if (!/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_\-]+/.test(u)) return "";
   return /[?&]gv=true/.test(u) ? u : u + (u.includes("?") ? "&" : "?") + "gv=true";
-}
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 function bookingMain(embed, shortUrl) {
   const open = shortUrl || embed.replace(/[?&]gv=true/, "");
@@ -912,419 +1942,27 @@ function bookingMain(embed, shortUrl) {
 </main>`;
 }
 function buildBookingPage(frame, embed, shortUrl) {
-  const a = frame.indexOf("<main"), b = frame.indexOf("</main>");
-  if (a < 0 || b < a || frame.indexOf("<main", a + 5) !== -1) return null;
-  let html = frame.slice(0, a) + bookingMain(embed, shortUrl) + frame.slice(b + 7);
-  const url = "https://assuredestates.co.uk" + BOOK_PATH;
-  html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(TITLE) + "</title>").replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(DESC) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">').replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(TITLE) + '">').replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(DESC) + '">').replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">').replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(TITLE) + '">').replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(DESC) + '">');
-  const ld = '<script type="application/ld+json">' + JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://assuredestates.co.uk/" },
-      { "@type": "ListItem", position: 2, name: "Book a valuation", item: url }
-    ]
-  }) + "<\/script>";
-  let first = true;
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => first ? (first = false, ld) : "");
-  if (first) html = html.replace("</head>", ld + "</head>");
-  return html;
+  return fillFrame(frame, { path: BOOK_PATH, title: TITLE, desc: DESC, crumbs: [["Book a valuation", BOOK_PATH]], main: bookingMain(embed, shortUrl) });
 }
 async function bookingPage(request, env, ctx, fetchImpl = fetch) {
   const embed = bookEmbed(env);
   if (!embed) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-  const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request("https://assuredestates.co.uk/ae-data/frame-cache/v2" + FRAME_PATH);
-  let frame = null, fresh = false;
-  if (cache) {
-    const hit = await cache.match(key);
-    if (hit) frame = await hit.text();
-  }
-  if (!frame) {
-    const req = new Request("https://assuredestates.co.uk" + FRAME_PATH, { headers: { accept: "text/html", "user-agent": "assured-data" } });
-    const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
-    if (!r.ok) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-    frame = await r.text();
-    fresh = true;
-  }
-  const html = buildBookingPage(frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
+  const got = await getFrame(env, fetchImpl);
+  if (!got) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+  const html = buildBookingPage(got.frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
   if (!html) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-  if (fresh && cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));
+  if (got.fresh) keepFrame(ctx, got.frame);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
-}
-
-// src/util.js
-var JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "x-robots-tag": "noindex" };
-function json(body, status = 200, maxAge = 0) {
-  const h = Object.assign({}, JSON_HEADERS, {
-    "cache-control": maxAge > 0 ? "public, max-age=" + maxAge : "private, no-store"
-  });
-  return new Response(JSON.stringify(body), { status, headers: h });
-}
-function fromOurSite(request) {
-  const s = request.headers.get("sec-fetch-site");
-  return !s || s === "same-origin" || s === "none";
-}
-async function allowance(request, bucket, perDay) {
-  const ip = request.headers.get("cf-connecting-ip") || "x";
-  const day = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  if (!cache) return true;
-  const key = new Request("https://assuredestates.co.uk/__ad/limit/" + bucket + "/" + day + "/" + encodeURIComponent(ip));
-  let n = 0;
-  try {
-    const hit = await cache.match(key);
-    if (hit) n = parseInt(await hit.text(), 10) || 0;
-  } catch (e) {
-  }
-  if (n >= perDay) return false;
-  try {
-    await cache.put(key, new Response(String(n + 1), { headers: { "cache-control": "public, max-age=86400" } }));
-  } catch (e) {
-  }
-  return true;
-}
-async function fetchWithTimeout(url, init = {}, ms = 8e3) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  try {
-    return await fetch(url, Object.assign({}, init, { signal: ctl.signal }));
-  } finally {
-    clearTimeout(t);
-  }
-}
-async function kvGet(env, key) {
-  if (!env.AD) return null;
-  try {
-    const s = await env.AD.get(key);
-    return s ? JSON.parse(s) : null;
-  } catch (e) {
-    return null;
-  }
-}
-async function kvPut(env, key, v, keepDays) {
-  if (!env.AD) return;
-  try {
-    await env.AD.put(key, JSON.stringify({ at: Date.now(), v }), keepDays ? { expirationTtl: Math.round(keepDays * 86400) } : void 0);
-  } catch (e) {
-  }
-}
-function isFresh(rec, days) {
-  return !!rec && Date.now() - rec.at < days * 864e5;
-}
-function cleanPostcode(s) {
-  const t = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const m = t.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
-  return m ? m[1] + " " + m[2] : "";
-}
-function cleanDistrict(s) {
-  const t = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  return /^[A-Z]{1,2}\d[A-Z\d]?$/.test(t) ? t : "";
-}
-function median(v) {
-  const p = v.slice().sort((a, b) => a - b), n = p.length;
-  return !n ? 0 : n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2;
-}
-
-// src/sitedata.js
-var MEM = /* @__PURE__ */ new Map();
-var DATA_CACHE_V = "2";
-async function dataJson(env, path, fetchImpl) {
-  const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
-  const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
-  const url = base + "/" + path;
-  const m = MEM.get(url);
-  if (m && Date.now() - m.at < 36e5) return m.j;
-  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + DATA_CACHE_V + "/" + path);
-  if (cache) {
-    try {
-      const hit = await cache.match(ck);
-      if (hit) {
-        const j2 = await hit.json();
-        MEM.set(url, { at: Date.now(), j: j2 });
-        return j2;
-      }
-    } catch (e) {
-    }
-  }
-  let j = null;
-  try {
-    const r = await (fetchImpl || fetchWithTimeout)(url, {}, 9e3);
-    if (!r.ok) return null;
-    j = await r.json();
-  } catch (e) {
-    return null;
-  }
-  if (MEM.size > 40) MEM.clear();
-  MEM.set(url, { at: Date.now(), j });
-  if (cache) {
-    try {
-      await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } }));
-    } catch (e) {
-    }
-  }
-  return j;
-}
-async function placeForPath(env, path, fetchImpl) {
-  const p = String(path || "").toLowerCase().replace(/\/+$/, "");
-  let m = p.match(/^\/house-prices\/([a-z0-9]+)$/);
-  if (m) {
-    const d = cleanDistrict(m[1]);
-    if (!d) return null;
-    const idx2 = await dataJson(env, "reports/index.json", fetchImpl);
-    if (!idx2 || !(idx2.districts || []).some((x) => x.d === d)) return null;
-    return { key: "d:" + d, name: d, parts: [{ d, sectors: "" }] };
-  }
-  m = p.match(/^\/estate-agents-([a-z0-9-]+)$/);
-  if (!m) return null;
-  const slug = m[1];
-  const idx = await dataJson(env, "reports/index.json", fetchImpl);
-  if (!idx) return null;
-  const place = (idx.places || []).find((x) => x.slug === slug);
-  if (place) {
-    const full = await dataJson(env, "reports/place/" + slug + ".json", fetchImpl);
-    const sectors = full && full.sectors || {};
-    return { key: "p:" + slug, name: place.name, parts: (place.districts || []).map((d) => ({ d, sectors: sectors[d] || "" })) };
-  }
-  const town = (idx.towns || []).find((x) => x.slug === slug);
-  if (town) {
-    const t = await dataJson(env, "reports/town/" + slug + ".json", fetchImpl);
-    const ds = (t && t.dists || []).map((x) => x.d).filter(Boolean);
-    if (!ds.length) return null;
-    return { key: "t:" + slug, name: town.name, county: !!town.county, parts: ds.map((d) => ({ d, sectors: "" })) };
-  }
-  return null;
-}
-async function districtPostcodes(env, d, sectors, fetchImpl) {
-  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
-  if (!sold || !Array.isArray(sold.s)) return [];
-  const n = /* @__PURE__ */ new Map();
-  for (const r of sold.s) {
-    const inward = String(r[2] || "").toUpperCase();
-    if (!/^\d[A-Z]{2}$/.test(inward)) continue;
-    if (sectors && !sectors.includes(inward[0])) continue;
-    n.set(inward, (n.get(inward) || 0) + 1);
-  }
-  return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map((x) => d + " " + x[0]);
-}
-async function streetInfo(env, d, slug, fetchImpl) {
-  const rep = await dataJson(env, "reports/street/" + d + ".json", fetchImpl);
-  const st = rep && rep.streets && rep.streets[slug];
-  if (!st || !st.s) return null;
-  const want = st.s.toUpperCase();
-  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
-  const n = /* @__PURE__ */ new Map();
-  if (sold && Array.isArray(sold.s)) {
-    for (const r of sold.s) {
-      if (String(r[8] || "").toUpperCase() !== want) continue;
-      const inward = String(r[2] || "").toUpperCase();
-      if (/^\d[A-Z]{2}$/.test(inward)) n.set(inward, (n.get(inward) || 0) + 1);
-    }
-  }
-  const pcs = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
-  if (!pcs.length && st.pc) pcs.push(st.pc);
-  return { name: st.s, postcodes: pcs };
-}
-
-// src/area.js
-var POLICE = "https://data.police.uk/api";
-var PIO = "https://api.postcodes.io";
-var EA = "https://environment.data.gov.uk/flood-monitoring";
-var UA = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
-var CRIME_NAMES = {
-  "anti-social-behaviour": "Anti-social behaviour",
-  "bicycle-theft": "Bicycle theft",
-  "burglary": "Burglary",
-  "criminal-damage-arson": "Criminal damage and arson",
-  "drugs": "Drugs",
-  "other-theft": "Other theft",
-  "possession-of-weapons": "Possession of weapons",
-  "public-order": "Public order",
-  "robbery": "Robbery",
-  "shoplifting": "Shoplifting",
-  "theft-from-the-person": "Theft from the person",
-  "vehicle-crime": "Vehicle crime",
-  "violent-crime": "Violence and sexual offences",
-  "other-crime": "Other crime"
-};
-var SETTLEMENT = /^(City|Town|Suburban Area|Village|Hamlet|Other Settlement)$/;
-async function getJson(url, fetchImpl, ms = 8e3) {
-  try {
-    const r = await (fetchImpl || fetchWithTimeout)(url, { headers: UA }, ms);
-    if (!r.ok) return { status: r.status, j: null };
-    return { status: r.status, j: await r.json() };
-  } catch (e) {
-    return { status: 0, j: null };
-  }
-}
-function monthsBack(ym, n) {
-  const [y, m] = ym.split("-").map(Number);
-  const t = y * 12 + (m - 1) - n;
-  return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0");
-}
-async function centreFor(env, place, fetchImpl) {
-  const key = "ctr:" + place.key;
-  const rec = await kvGet(env, key);
-  if (isFresh(rec, 180)) return rec.v;
-  let c = null;
-  if (place.key.startsWith("d:")) {
-    const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
-    if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
-  } else {
-    const names = [place.name, String(place.name).split(/ and |, /)[0]];
-    for (const nm of names) {
-      const { j } = await getJson(PIO + "/places?limit=20&q=" + encodeURIComponent(nm), fetchImpl);
-      const hit = (j && j.result || []).find((p) => SETTLEMENT.test(p.local_type || "") && /West Midlands/i.test(p.region || "") && String(p.name_1 || "").toLowerCase() === String(nm).toLowerCase());
-      if (hit) {
-        c = { lat: hit.latitude, lng: hit.longitude };
-        break;
-      }
-    }
-    if (!c && place.parts.length) {
-      const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
-      if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
-    }
-  }
-  if (c && isFinite(c.lat) && isFinite(c.lng)) {
-    await kvPut(env, key, c, 365);
-    return c;
-  }
-  return null;
-}
-function countCrimes(list) {
-  const by = {};
-  for (const c of list || []) {
-    const k = c.category || "other-crime";
-    by[k] = (by[k] || 0) + 1;
-  }
-  const cats = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => [CRIME_NAMES[k] || k.replace(/-/g, " "), n]);
-  return { n: (list || []).length, cats };
-}
-async function crimeFor(env, place, fetchImpl) {
-  if (place.county) return { none: true };
-  let latest = await kvGet(env, "cr:latest");
-  if (!isFresh(latest, 1)) {
-    const { j } = await getJson(POLICE + "/crimes-street-dates", fetchImpl);
-    const m = j && j[0] && j[0].date;
-    if (m && /^\d{4}-\d{2}$/.test(m)) {
-      await kvPut(env, "cr:latest", m, 40);
-      latest = { v: m };
-    }
-  }
-  const month = latest && latest.v;
-  if (!month) return { none: true };
-  const key = "cr:" + place.key + ":" + month;
-  const rec = await kvGet(env, key);
-  if (rec) return rec.v;
-  const c = await centreFor(env, place, fetchImpl);
-  if (!c) return { none: true };
-  const q = "lat=" + c.lat.toFixed(5) + "&lng=" + c.lng.toFixed(5);
-  const now = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + month, fetchImpl, 12e3);
-  if (!Array.isArray(now.j)) return { none: true, why: now.status === 503 ? "busy" : "source" };
-  const prevM = monthsBack(month, 12);
-  const prev = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + prevM, fetchImpl, 12e3);
-  const t = countCrimes(now.j);
-  const v = { name: place.name, month, n: t.n, cats: t.cats.slice(0, 6), prevMonth: prevM, prev: Array.isArray(prev.j) ? prev.j.length : null };
-  await kvPut(env, key, v, 70);
-  return v;
-}
-function inSectors(pc, sectors) {
-  if (!sectors) return true;
-  const m = String(pc || "").match(/\s(\d)[A-Z]{2}$/);
-  return !!m && sectors.includes(m[1]);
-}
-async function schoolsFor(env, place, fetchImpl) {
-  if (place.county) return { none: true };
-  const all = [];
-  for (const part of place.parts.slice(0, 8)) {
-    const f = await dataJson(env, "area/schools/" + part.d + ".json", fetchImpl);
-    for (const s of f && f.schools || []) if (inSectors(s.pc, part.sectors)) all.push(s);
-  }
-  if (!all.length) return { none: true };
-  const counts = { P: 0, S: 0, A: 0, "16": 0, N: 0, Independent: 0, Special: 0 };
-  for (const s of all) {
-    if (s.t === "Independent") counts.Independent++;
-    else if (s.t === "Special") counts.Special++;
-    else if (s.p in counts) counts[s.p]++;
-  }
-  const rank = (s) => s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7;
-  const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1)).slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
-  return { name: place.name, n: all.length, counts, schools: list };
-}
-var WHO_PM25 = 5;
-async function councilFor(env, place, fetchImpl) {
-  const key = "aq:la:" + place.key;
-  const rec = await kvGet(env, key);
-  if (isFresh(rec, 365)) return rec.v;
-  const c = await centreFor(env, place, fetchImpl);
-  if (!c) return null;
-  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
-  const hit = j && j.result && j.result[0];
-  const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
-  if (la) await kvPut(env, key, la, 365);
-  return la;
-}
-async function airFor(env, place, fetchImpl) {
-  if (place.county) return { none: true };
-  const [la, air] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
-  if (!la || !air || !air.la || !air.england) return { none: true };
-  let v = air.la[la.code];
-  if (!v && la.name) v = Object.values(air.la).find((x) => x.n === la.name);
-  if (!v || !isFinite(v.v)) return { none: true };
-  return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
-}
-function floodSum(pcsMap, pcs) {
-  const sum = [0, 0, 0, 0];
-  let atRisk = 0;
-  for (const pc of pcs) {
-    const v = pcsMap[pc];
-    if (!v) continue;
-    if (v.some((x) => x > 0)) atRisk++;
-    for (let i = 0; i < 4; i++) sum[i] += v[i] || 0;
-  }
-  return { sum, atRisk };
-}
-async function liveWarnings(env, pc, fetchImpl) {
-  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const ck = new Request("https://assuredestates.co.uk/__ad/flood-live/" + encodeURIComponent(pc));
-  if (cache) {
-    try {
-      const hit = await cache.match(ck);
-      if (hit) return await hit.json();
-    } catch (e) {
-    }
-  }
-  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
-  if (!p || !p.result) return null;
-  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
-  if (!j || !Array.isArray(j.items)) return null;
-  const w = j.items.filter((x) => +x.severityLevel >= 1 && +x.severityLevel <= 3).map((x) => ({ s: x.severity || "", l: +x.severityLevel, a: x.description || x.eaAreaName || "" })).sort((a, b) => a.l - b.l).slice(0, 5);
-  const out = { w, at: (/* @__PURE__ */ new Date()).toISOString() };
-  if (cache) {
-    try {
-      await cache.put(ck, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=1800" } }));
-    } catch (e) {
-    }
-  }
-  return out;
-}
-async function floodForStreet(env, d, name, postcodes, fetchImpl) {
-  const f = await dataJson(env, "area/flood/" + d + ".json", fetchImpl);
-  if (!f || !f.pcs) return { none: true };
-  const { sum, atRisk } = floodSum(f.pcs, postcodes);
-  const live = postcodes.length ? await liveWarnings(env, postcodes[0], fetchImpl) : null;
-  return { name, pcs: postcodes.length, atRisk, h: sum[0], m: sum[1], l: sum[2], vl: sum[3], built: f.built, live };
 }
 
 // src/geo.js
 var PIO2 = "https://api.postcodes.io";
-var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
+var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
 async function postcodePoints(postcodes, fetchImpl) {
   const list = [...new Set(postcodes)].slice(0, 40);
   if (!list.length) return [];
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(PIO2 + "/postcodes", { method: "POST", headers: UA2, body: JSON.stringify({ postcodes: list }) }, 8e3);
+    const r = await (fetchImpl || fetchWithTimeout)(PIO2 + "/postcodes", { method: "POST", headers: UA3, body: JSON.stringify({ postcodes: list }) }, 8e3);
     if (!r.ok) return [];
     const j = await r.json();
     return (j && j.result || []).map((x) => x && x.result ? { pc: x.result.postcode, lat: x.result.latitude, lng: x.result.longitude } : null).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
@@ -1397,14 +2035,14 @@ function inside(rings, p) {
 // src/planning.js
 var PDG = "https://www.planning.data.gov.uk/entity.json";
 var PLAN_SETS = ["conservation-area", "article-4-direction-area", "listed-building", "tree-preservation-zone"];
-var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 var NEAR_LB = 100;
 function planningUrl(pts) {
   return PDG + "?" + PLAN_SETS.map((d) => "dataset=" + d).join("&") + "&geometry=" + encodeURIComponent(boxWkt(pts, 120)) + "&geometry_relation=intersects&limit=300";
 }
 var SMALL = /* @__PURE__ */ new Set(["of", "and", "the", "at", "in", "on", "to"]);
 var titleCase = (s) => String(s || "").toLowerCase().split(/\s+/).filter(Boolean).map((w, i) => i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-function summarise(entities, pts) {
+function summarise2(entities, pts) {
   const ca = [], a4 = { n: 0, names: [] }, lb = { n: 0, g: {}, names: [] };
   let tpz = 0;
   for (const e of entities || []) {
@@ -1442,12 +2080,12 @@ async function planningForStreet(env, d, slug, name, postcodes, fetchImpl) {
   if (!pts.length) return { none: true };
   let j = null;
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA3 }, 12e3);
+    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA4 }, 12e3);
     if (r.ok) j = await r.json();
   } catch (e) {
   }
   if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { pending: true };
-  const v = Object.assign({ name, pcs: pts.length, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, summarise(j.entities, pts));
+  const v = Object.assign({ name, pcs: pts.length, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, summarise2(j.entities, pts));
   await kvPut(env, key, v, 45);
   return v;
 }
@@ -1582,75 +2220,6 @@ async function ctaxForHome(env, pcIn, typed, fetchImpl) {
   return out;
 }
 
-// src/comrents.js
-var PD_CR = "https://api.propertydata.co.uk/rents-commercial";
-var CR_TOWNS = [
-  ["Birmingham", "B2"],
-  ["Coventry", "CV1"],
-  ["Wolverhampton", "WV1"],
-  ["Stoke-on-Trent", "ST1"],
-  ["Walsall", "WS1"],
-  ["Solihull", "B91"],
-  ["Stafford", "ST16"],
-  ["Worcester", "WR1"]
-];
-var CR_TYPES = ["offices", "retail", "industrial"];
-var MIN_ADS = 5;
-var PER_CALL = 4;
-function parseRent(j) {
-  if (!j || j.status !== "success" || !j.data) return { n: 0 };
-  const n = parseInt(j.data.points_analysed, 10) || 0;
-  const psf = parseFloat(j.data.avg_quoting_rent_per_sqft);
-  return n >= MIN_ADS && isFinite(psf) && psf > 0 ? { n, psf: Math.round(psf * 100) / 100 } : { n };
-}
-async function spendCr(env) {
-  const key = "crent:day:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-  const rec = await kvGet(env, key);
-  const n = rec && typeof rec.v === "number" ? rec.v : 0;
-  if (n >= 30) return false;
-  await kvPut(env, key, n + 1, 3);
-  return true;
-}
-async function commercialRents(env, fetchImpl) {
-  if (!env.PROPERTYDATA_KEY) return { none: true };
-  let budget = PER_CALL, pending = 0, at = "";
-  const rows = [];
-  for (const [town, pc] of CR_TOWNS) {
-    const row = { town };
-    for (const type of CR_TYPES) {
-      const key = "crent:" + pc + ":" + type;
-      let rec = await kvGet(env, key);
-      if (!isFresh(rec, 30) && budget > 0 && await spendCr(env)) {
-        budget--;
-        try {
-          const r = await (fetchImpl || fetchWithTimeout)(
-            PD_CR + "?postcode=" + encodeURIComponent(pc) + "&type=" + type,
-            { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } },
-            9e3
-          );
-          const j = await r.json();
-          if (j && (j.status === "success" || j.code === "X08")) {
-            const v = parseRent(j);
-            await kvPut(env, key, v, 55);
-            rec = { at: Date.now(), v };
-          }
-        } catch (e) {
-        }
-      }
-      if (!rec) {
-        pending++;
-        continue;
-      }
-      if (rec.v.psf) row[type] = rec.v.psf;
-      const d = new Date(rec.at).toISOString().slice(0, 7);
-      if (d > at) at = d;
-    }
-    rows.push(row);
-  }
-  const shown = rows.filter((r) => CR_TYPES.some((t) => r[t]));
-  return { rows: shown, pending, month: at };
-}
-
 // src/company.js
 var CH = "https://api.company-information.service.gov.uk";
 function chHeaders(env) {
@@ -1748,134 +2317,6 @@ async function googleReviews(env, fetchImpl) {
   } catch (e) {
     return { none: true, why: "error" };
   }
-}
-
-// src/rates.js
-var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV37", "IUMBV42", "IUM2WTL", "IUMTLMV"];
-var MPC_DATES = [
-  "2026-02-05",
-  "2026-03-19",
-  "2026-04-30",
-  "2026-06-18",
-  "2026-07-30",
-  "2026-09-17",
-  "2026-11-05",
-  "2026-12-17",
-  "2027-02-04",
-  "2027-03-18",
-  "2027-04-29",
-  "2027-06-17",
-  "2027-07-29",
-  "2027-09-16",
-  "2027-11-04",
-  "2027-12-16"
-];
-var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-var MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function boeUrl(now = /* @__PURE__ */ new Date()) {
-  const from = "01/Jan/" + (now.getUTCFullYear() - 3);
-  const to = String(now.getUTCDate()).padStart(2, "0") + "/" + MON3[now.getUTCMonth()] + "/" + now.getUTCFullYear();
-  return "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=" + from + "&Dateto=" + to + "&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
-}
-function isoDate(s) {
-  const m = String(s).trim().match(/^(\d{1,2})[ \-\/]([A-Za-z]{3})[A-Za-z]*[ \-\/](\d{4})$/);
-  if (!m || !(m[2].toUpperCase() in MON)) return "";
-  const d = new Date(Date.UTC(+m[3], MON[m[2].toUpperCase()], +m[1]));
-  return d.toISOString().slice(0, 10);
-}
-function parseBoeCsv(text) {
-  const lines2 = String(text || "").replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean);
-  const hi = lines2.findIndex((l) => /^"?DATE"?\s*,/i.test(l));
-  if (hi < 0) return null;
-  const cols = lines2[hi].split(",").map((c) => c.replace(/"/g, "").trim().toUpperCase());
-  const out = {};
-  for (const c of cols.slice(1)) out[c] = [];
-  for (const l of lines2.slice(hi + 1)) {
-    const cells = l.split(",").map((c) => c.replace(/"/g, "").trim());
-    const d = isoDate(cells[0]);
-    if (!d) continue;
-    for (let i = 1; i < cols.length; i++) {
-      const v = parseFloat(cells[i]);
-      if (cells[i] !== "" && isFinite(v)) out[cols[i]].push([d, v]);
-    }
-  }
-  for (const c of Object.keys(out)) out[c].sort((a, b) => a[0] < b[0] ? -1 : 1);
-  return out;
-}
-function summarise2(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
-  if (!series) return null;
-  const br = series.IUDBEDR || [];
-  if (!br.length) return null;
-  const last = br[br.length - 1];
-  let since = last[0];
-  for (let i = br.length - 1; i >= 0 && br[i][1] === last[1]; i--) since = br[i][0];
-  const prev = (() => {
-    for (let i = br.length - 1; i >= 0; i--) if (br[i][1] !== last[1]) return br[i][1];
-    return null;
-  })();
-  const latest = (code) => {
-    const s = series[code] || [];
-    const x = s[s.length - 1];
-    return x ? { rate: x[1], month: x[0].slice(0, 7) } : null;
-  };
-  const next = MPC_DATES.find((d) => d > today) || "";
-  return {
-    bank: { rate: last[1], since, prev, asOf: last[0], next },
-    fix2: latest("IUMBV34"),
-    fix3: latest("IUMBV37"),
-    fix5: latest("IUMBV42"),
-    fix2s: latest("IUM2WTL"),
-    svr: latest("IUMTLMV")
-  };
-}
-var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" };
-async function liveRates() {
-  try {
-    const r = await fetchWithTimeout(boeUrl(), { headers: UA4 }, 1e4);
-    if (!r.ok) return null;
-    return summarise2(parseBoeCsv(await r.text()));
-  } catch (e) {
-    return null;
-  }
-}
-function copyUrl(env) {
-  return (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "") + "/rates/boe.json";
-}
-async function copyRates(env) {
-  try {
-    const r = await fetchWithTimeout(copyUrl(env), { headers: { accept: "application/json" }, cf: { cacheTtl: 300 } }, 9e3);
-    if (!r.ok) return null;
-    const j = await r.json();
-    return j && j.series ? summarise2(j.series) : null;
-  } catch (e) {
-    return null;
-  }
-}
-function newest(a, b) {
-  if (!a) return b || null;
-  if (!b) return a;
-  if (a.bank.asOf !== b.bank.asOf) return a.bank.asOf > b.bank.asOf ? a : b;
-  const m = (x) => x.fix5 && x.fix5.month || "";
-  return m(b) > m(a) ? b : a;
-}
-async function getRates(env, ctx) {
-  const rec = await kvGet(env, "rates");
-  if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
-  const refresh = async () => {
-    const [live, copy] = await Promise.all([liveRates(), copyRates(env)]);
-    let s = newest(live, copy);
-    if (!s) return null;
-    if (rec && rec.v && rec.v.bank && "svr" in rec.v && newest(rec.v, s) === rec.v && rec.v.bank.asOf > s.bank.asOf) return rec.v;
-    await kvPut(env, "rates", s, 60);
-    return s;
-  };
-  if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return await refresh() || rec.v;
-  if (rec && isFresh(rec, 45)) {
-    if (ctx && ctx.waitUntil) ctx.waitUntil(refresh());
-    else await refresh();
-    return rec.v;
-  }
-  return await refresh();
 }
 
 // src/ev.js
@@ -2195,7 +2636,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2220,6 +2661,17 @@ async function handle(request, env, ctx) {
     return bookingPage(request, env, ctx);
   }
   if (path.startsWith(BOOK_PATH)) return Response.redirect("https://assuredestates.co.uk" + BOOK_PATH, 301);
+  if (path === TOPIC_ROOT || path.startsWith(TOPIC_ROOT + "/")) {
+    if (!partsOn(env).includes("topics")) return Response.redirect("https://assuredestates.co.uk/market-reports", 302);
+    if (url.pathname !== path) return Response.redirect("https://assuredestates.co.uk" + path, 301);
+    const r = await topicRoute(request, env, ctx, path);
+    return r || Response.redirect("https://assuredestates.co.uk" + TOPIC_ROOT, 301);
+  }
+  if (path === "/ae-data/topic/primary") {
+    if (!partsOn(env).includes("topics")) return json({ none: true }, 404);
+    const html = await primaryHtml(env, q("t"));
+    return html ? json({ html }, 200, 21600) : json({ none: true }, 404, 600);
+  }
   if (path === "/ae-data/site.js") {
     const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + site_js_gen_default;
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });

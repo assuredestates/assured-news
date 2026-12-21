@@ -4,8 +4,9 @@
 //
 // Plain variables: BOOK_EMBED = the booking page's inline embed address
 // (https://calendar.google.com/calendar/appointments/schedules/...), BOOK_URL = its public short link (optional).
+import { esc, fillFrame, getFrame, keepFrame } from "./frame.js";
+
 export const BOOK_PATH = "/book-a-valuation";
-const FRAME_PATH = "/glossary";
 const TITLE = "Book a Free Valuation Visit | Assured Estates";
 const DESC = "Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written valuation within 72 hours, for estate agency and auction.";
 
@@ -13,10 +14,6 @@ export function bookEmbed(env) {
   const u = String(env.BOOK_EMBED || "").trim();
   if (!/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_\-]+/.test(u)) return "";
   return /[?&]gv=true/.test(u) ? u : u + (u.includes("?") ? "&" : "?") + "gv=true";
-}
-
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
 export function bookingMain(embed, shortUrl) {
@@ -57,56 +54,16 @@ export function bookingMain(embed, shortUrl) {
 
 // Put the booking page into a copy of the frame page. Returns null if the frame does not look as expected.
 export function buildBookingPage(frame, embed, shortUrl) {
-  const a = frame.indexOf("<main"), b = frame.indexOf("</main>");
-  if (a < 0 || b < a || frame.indexOf("<main", a + 5) !== -1) return null;
-  let html = frame.slice(0, a) + bookingMain(embed, shortUrl) + frame.slice(b + 7);
-  const url = "https://assuredestates.co.uk" + BOOK_PATH;
-  html = html
-    .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(TITLE) + "</title>")
-    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(DESC) + '">')
-    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
-    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(TITLE) + '">')
-    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(DESC) + '">')
-    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
-    .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(TITLE) + '">')
-    .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(DESC) + '">');
-  // The frame's structured data describes the glossary; swap it for this page's breadcrumb.
-  const ld = '<script type="application/ld+json">' + JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://assuredestates.co.uk/" },
-      { "@type": "ListItem", position: 2, name: "Book a valuation", item: url },
-    ],
-  }) + "</script>";
-  let first = true;
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => (first ? ((first = false), ld) : ""));
-  if (first) html = html.replace("</head>", ld + "</head>");
-  return html;
+  return fillFrame(frame, { path: BOOK_PATH, title: TITLE, desc: DESC, crumbs: [["Book a valuation", BOOK_PATH]], main: bookingMain(embed, shortUrl) });
 }
 
 export async function bookingPage(request, env, ctx, fetchImpl = fetch) {
   const embed = bookEmbed(env);
   if (!embed) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-  const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request("https://assuredestates.co.uk/ae-data/frame-cache/v2" + FRAME_PATH);
-  let frame = null, fresh = false;
-  if (cache) {
-    const hit = await cache.match(key);
-    if (hit) frame = await hit.text();
-  }
-  if (!frame) {
-    // A Worker's own fetch to this domain skips the other Workers and goes straight to the origin, so the
-    // finished page (header, footer, styles) comes through the service binding SITE to the main Worker.
-    const req = new Request("https://assuredestates.co.uk" + FRAME_PATH, { headers: { accept: "text/html", "user-agent": "assured-data" } });
-    const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
-    if (!r.ok) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-    frame = await r.text();
-    fresh = true;
-  }
-  const html = buildBookingPage(frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
+  const got = await getFrame(env, fetchImpl);
+  if (!got) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+  const html = buildBookingPage(got.frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
   if (!html) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
-  // Only a frame that built a page is kept, so one bad answer is not reused for ten minutes.
-  if (fresh && cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));
+  if (got.fresh) keepFrame(ctx, got.frame);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }

@@ -1,0 +1,24 @@
+name: Refresh topic pages data
+on:
+  schedule:
+    - cron: "40 7 * * 1"   # Mondays 07:40 UTC: schools (from the monthly area files), stations and police crime figures
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/topics/build.py
+      - run: |
+          git config user.name "topics bot"
+          git config user.email "topics@users.noreply.github.com"
+          git add site-data/topics
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Topic pages: schools, stations and crime figures refreshed"
+          git pull --rebase
+          git push
