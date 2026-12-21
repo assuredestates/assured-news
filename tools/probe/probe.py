@@ -1,49 +1,56 @@
-"""Temporary: look at the layout of open data sources (Ofcom, Nomis Census 2021, NHS ODS) from GitHub Actions."""
+"""Temporary: look at the layout of open data sources (Ofcom, Nomis Census 2021) from GitHub Actions."""
 import io, json, re, sys, urllib.request, zipfile
-UA = {"User-Agent": "assured-estates-data-bot"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-GB,en;q=0.9"}
 def get(u, n=None):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90) as r:
+    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120) as r:
         return r.read() if n is None else r.read(n)
+def section(t): print("\n=========", t, flush=True)
+CN = "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/connected-nations-2026/"
+COUNCILS = ["Lichfield", "Tamworth", "Stoke-on-Trent", "Birmingham", "Worcester", "Shropshire"]
 
-def section(t): print("\n=========", t)
-
-section("OFCOM data downloads 2026")
+section("OFCOM page")
 try:
     h = get("https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026").decode("utf8", "replace")
-    links = sorted(set(re.findall(r'href="([^"]+\.(?:zip|csv|xlsx|ods)[^"]*)"', h, re.I)))
-    for l in links: print("LINK", l)
-    for l in sorted(set(re.findall(r'href="([^"]*(?:mobile|coverage|download)[^"]*)"', h, re.I)))[:40]: print("PAGE", l)
-except Exception as e: print("ERR", e)
-
-section("NOMIS Census 2021 datasets")
-for code in ["TS001", "TS007A", "TS054", "TS061", "TS044", "TS066", "TS037", "TS003", "TS067", "TS017"]:
+    print("page OK", len(h), sorted(set(re.findall(r'(\d{6}-[a-z-]+\.zip)', h))))
+except Exception as e: print("page ERR", e)
+for f in ["202607-mobile-coverage.zip", "202607-fixed-broadband-coverage.zip"]:
+    section("OFCOM " + f)
     try:
-        j = json.loads(get("https://www.nomisweb.co.uk/api/v01/dataset/def.sdmx.json?search=*" + code + "*"))
-        for k in (j.get("structure", {}).get("keyfamilies", {}) or {}).get("keyfamily", []) or []:
-            print(code, k.get("id"), k.get("name", {}).get("value"))
-    except Exception as e: print(code, "ERR", e)
-try:
-    j = json.loads(get("https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json"))
-    for c in j["structure"]["codelists"]["codelist"][0]["code"]:
-        print("GEOTYPE", c.get("value"), c["description"]["value"])
-except Exception as e: print("geo ERR", e)
+        b = get(CN + f)
+        z = zipfile.ZipFile(io.BytesIO(b))
+        for i in z.infolist(): print("FILE", i.filename, i.file_size)
+        for i in z.infolist():
+            if not i.filename.lower().endswith(".csv"): continue
+            lines = z.read(i.filename).decode("utf-8-sig", "replace").splitlines()
+            print("--", i.filename, "rows", len(lines)); print("  HEAD", lines[0][:1500])
+            shown = 0
+            for line in lines[1:]:
+                if any(c.lower() in line.lower() for c in COUNCILS) or re.match(r'"?WS13 6', line):
+                    print("  ", line[:700]); shown += 1
+                    if shown >= 4: break
+            if shown == 0: print("  ROW1", lines[1][:700] if len(lines) > 1 else "")
+    except Exception as e: print("ERR", f, e)
 
-section("NHS ODS")
-for u in ["https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=epraccur", "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=egdpprac",
-          "https://files.digital.nhs.uk/assets/ods/current/epraccur.zip", "https://files.digital.nhs.uk/assets/ods/current/egdpprac.zip"]:
+section("NOMIS geography types for NM_2072_1")
+for u in ["https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography/2092957703TYPE.def.sdmx.json",
+          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography/2092957699.def.sdmx.json",
+          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=lichfield*",
+          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=leamington*",
+          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=sutton*coldfield*"]:
     try:
-        b = get(u)
-        print("OK", u, len(b), b[:4])
-        if b[:2] == b"PK":
-            z = zipfile.ZipFile(io.BytesIO(b)); n = z.namelist(); print(" files", n); b = z.read(n[0])
-        txt = b.decode("latin1").splitlines()
-        print(" rows", len(txt)); print(" ", txt[0][:300]); 
-        for line in txt:
-            if "LICHFIELD" in line.upper(): print(" ", line[:300]); break
+        j = json.loads(get(u))
+        cl = j["structure"]["codelists"]["codelist"][0]["code"]
+        print("URL", u.split("/api/v01/")[1], "codes", len(cl))
+        for c in cl[:30]:
+            ann = {a["annotationtitle"]: a["annotationtext"] for a in (c.get("annotations", {}) or {}).get("annotation", [])}
+            print("  ", c.get("value"), c["description"]["value"], ann.get("TypeName", ""), ann.get("TypeCode", ""), ann.get("GeogCode", ""))
     except Exception as e: print("ERR", u, e)
 
-section("NHS GP patients registered (latest)")
-try:
-    h = get("https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice").decode("utf8", "replace")
-    for l in re.findall(r'href="(/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/[^"]+)"', h)[:5]: print("PUB", l)
-except Exception as e: print("ERR", e)
+section("NOMIS sample: TS054 tenure for Lichfield LAD")
+for u in ["https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.data.csv?date=latest&geography=lichfield&measures=20100,20301&select=geography_name,geography_type,c2021_tenure_9_name,measures_name,obs_value",
+          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.def.sdmx.json"]:
+    try:
+        t = get(u).decode("utf8", "replace")
+        print("URL", u[:120]); print(t[:2500])
+    except Exception as e: print("ERR", u, e)
