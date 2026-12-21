@@ -27,7 +27,7 @@ async function snap(mode, dev, p) {
     if (u.hostname === 'assuredestates.co.uk' && r.resourceType() === 'document') {
       const s = byPath.get(u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : '/');
       if (!s) return route.continue();
-      const body = mode === 'after' ? await (await call(u.href)).text() : s;
+      const body = mode === 'after' && !process.env.SAME ? await (await call(u.href)).text() : s;
       return route.fulfill({ status: 200, headers: { 'content-type': 'text/html; charset=utf-8' }, body });
     }
     if (u.hostname === 'assuredestates.co.uk' && u.pathname.startsWith('/_po2/')) {

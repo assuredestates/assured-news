@@ -69,3 +69,24 @@ html.rs .hx-home .hx-steps-fee a:last-child:not(#po2n1){margin-left:0;text-decor
 html.rs .hx-home .hx-doors>.hx-door:not(#po2n1){opacity:var(--po2f,1);translate:0 calc((1 - var(--po2f,1)) * -12px)}
 html.rs .hx-home .hx-doors>.hx-door.po2-gone:not(#po2n1){pointer-events:none}
 html.rs .hx-home .hx-doors>.hx-door:focus-visible:not(#po2n1){opacity:1;translate:none}
+
+/* Homepage calculator: more breathing room (thanby 21 Dec: "looks too tight") */
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-k{margin-bottom:8px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-fee{margin-bottom:20px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-keep{margin-bottom:16px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-key{margin-top:14px;margin-bottom:6px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-key li{margin-bottom:6px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-pts{margin-top:8px;padding-top:14px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-pts li{margin-bottom:10px}
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-link{margin-top:10px}
+html.rs .hx-home .hx-calc .us:not(#po2n1) .us-routes{gap:20px}
+html.rs .hx-home .hx-calc .us:not(#po2n1) .us-in{margin-bottom:30px}
+html.rs .hx-home .hx-calc .us:not(#po2n1) .us-msg{margin-top:30px;margin-bottom:10px;line-height:1.55}
+html.rs .hx-home .hx-calc .us:not(#po2n1) .us-note{margin-bottom:26px;line-height:1.6}
+html.rs .hx-home .hx-calc .us:not(#po2n1) .us-cta{margin-bottom:24px}
+html.rs .hx-home .hx-calc #gc.gc:not(#po2n1) .gc-h{margin-bottom:12px}
+html.rs .hx-home .hx-calc #gc.gc:not(#po2n1) .gc-p{margin-bottom:30px;line-height:1.6}
+@media (min-width:700px){
+html.rs .hx-home .hx-calc .us .us-r:not(#po2n1){padding:30px 30px 28px}
+html.rs .hx-home .hx-calc #gc.gc:not(#po2n1){padding-top:54px;padding-bottom:50px}
+}
