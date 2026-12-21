@@ -143,40 +143,40 @@ html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a
 /* Tables, 21 Dec 2026: light header, room to breathe, shaded rows, strong prices, price-range bars, cards on phones */
 .rp .rp-sc{border:1px solid #D8DDE2;border-radius:0;background:#fff}
 .rp .rp-tb{font-size:15.5px;font-variant-numeric:tabular-nums}
-.rp .rp-tb th{background:#F4F6F8;color:#56606A;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid #1E2328}
+.rp .rp-tb th{background:#F3F5F7;color:#5B6B7A;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #C9D2DB}
 .rp .rp-tb td{padding:14px 16px;border-top:1px solid #E6E9ED;vertical-align:middle}
 @media(max-width:600px){.rp .rp-tb th,.rp .rp-tb td{padding:11px 7px}.rp .rp-tb{font-size:14.5px}.rp .rp-tb th{font-size:11px;letter-spacing:.03em}}
 .rp .rp-tb tbody tr:first-child td{border-top:0}
-.rp .rp-tb tbody tr:nth-child(even) td{background:#FAFBFC}
+.rp .rp-tb tbody tr:nth-child(even) td{background:none}
 .rp .rp-tb tbody tr:hover td{background:#EEF1F4}
 .rp .rp-tb td.rp-p,.rp .rp-tb td.rp-n:first-of-type{font-weight:700;color:#1E2328}
-.rp .rp-tb td.rp-k:first-child{color:#8E96A0;font-weight:600;width:1%}
+.rp .rp-tb td.rp-k:first-child,.rp .rp-tb.rp-cards th:first-child:empty{color:#8E96A0;font-weight:600;width:1%}
 .rp .rp-tb td a{font-weight:600}
 .rp .rp-rg{display:block;position:relative;height:6px;background:#E6E9ED;margin:0 0 6px;max-width:160px}
 .rp .rp-rg i{position:absolute;top:0;bottom:0;background:#2F4558}
-.rp .rp-tb td.rp-h{font-size:13px;color:#56606A;width:140px;text-align:left;white-space:nowrap}
-@media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
-.rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 0 0 8px;padding:0;border:1px solid #C6CDD4;border-radius:50%;background:#fff;color:#2F4558;vertical-align:middle;cursor:pointer}
-.rp .rp-sv:hover,.rp .rp-sv[aria-expanded=true]{background:#2F4558;border-color:#2F4558;color:#fff}
+.rp .rp-tb td.rp-h{font-size:13.5px;color:#5B6B7A;text-align:left}.rp .rp-tb td.rp-n.rp-h{text-align:right;white-space:nowrap}
+@media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb td.rp-s:has(>.rp-sv){padding-left:40px;text-indent:-24px}.rp .rp-tb td{height:52px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
+.rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:18px;height:24px;margin:0 6px 0 0;padding:0;border:0;border-radius:0;background:none;color:#8FA5B7;vertical-align:-5px;cursor:pointer}.rp .rp-sv svg{width:16px;height:16px}
+.rp .rp-sv:hover,.rp .rp-sv[aria-expanded=true]{background:none;color:#1E2328}
 html.rs .rp .rp-sv{border-radius:50%}
-@media(max-width:760px){.rp .rp-sv{display:inline-flex;margin:0 0 0 6px}}
+@media(max-width:760px){.rp .rp-sv{display:inline-flex;margin:0 6px 0 0}}
 @media(max-width:600px){
 .rp .rp-tb.rp-cards,.rp .rp-tb.rp-cards tbody{display:block}
 .rp .rp-tb.rp-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rp .rp-tb.rp-cards td{min-width:0!important;width:auto!important;white-space:normal!important}
-.rp .rp-tb.rp-cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:14px;border-top:1px solid #E6E9ED}
+.rp .rp-tb.rp-cards tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px;border-top:1px solid #E6E9ED;position:relative}
 .rp .rp-tb.rp-cards tbody tr:first-child{border-top:0}
-.rp .rp-tb.rp-cards tr.rp-x{display:none}.rp .rp-tb.rp-cards.rp-open tr.rp-x{display:grid}
+.rp .rp-tb.rp-cards tr.rp-x{display:none}.rp .rp-tb.rp-cards.rp-open tr.rp-x{display:flex}
 .rp .rp-tb.rp-cards tr.rp-svr{display:block;padding:0 14px 14px;border-top:0}
-.rp .rp-tb.rp-cards td{display:block;padding:0;border:0;background:none!important;text-align:left;white-space:normal}
-.rp .rp-tb.rp-cards td[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8E96A0;margin:0 0 2px}
-.rp .rp-tb.rp-cards td.rp-s,.rp .rp-tb.rp-cards td:first-child:not(.rp-k){grid-column:1/-1;font-size:17px;font-weight:700}
-.rp .rp-tb.rp-cards td.rp-s:before,.rp .rp-tb.rp-cards td:first-child:not(.rp-k):before{display:none}
+.rp .rp-tb.rp-cards td{display:block;padding:0;border:0;background:none!important;text-align:left;white-space:normal;font-size:13px;color:#56606A;font-weight:400}
+.rp .rp-tb.rp-cards td[data-l]:before{content:attr(data-l) " ";font-size:13px;color:#8E96A0}
+.rp .rp-tb.rp-cards td.rp-s,.rp .rp-tb.rp-cards td:first-child:not(.rp-k){flex:1 1 55%;min-width:0;font-size:16px;font-weight:700;color:#1E2328}
+.rp .rp-tb.rp-cards td.rp-s:before,.rp .rp-tb.rp-cards td:first-child:not(.rp-k):before,.rp .rp-tb.rp-cards td.rp-p:before,.rp .rp-tb.rp-cards td.rp-h:before{display:none}
 .rp .rp-tb.rp-cards td.rp-k:first-child{position:absolute;opacity:0;pointer-events:none}
-.rp .rp-tb.rp-cards tr{position:relative}
-.rp .rp-tb.rp-cards td.rp-h{display:block;grid-column:1/-1}
-.rp .rp-tb.rp-cards .rp-rg{margin:2px 0 6px;max-width:none}
-.rp .rp-tb.rp-cards td.rp-p{font-size:18px}
+.rp .rp-tb.rp-cards td.rp-p{order:-1;margin-left:auto;font-size:16px;font-weight:700;color:#1E2328}
+.rp .rp-tb.rp-cards td.rp-s{order:-2}
+.rp .rp-tb.rp-cards td.rp-h{flex-basis:100%;text-align:left}
+.rp .rp-tb.rp-cards .rp-rg{display:none}
 }
 /* Engage v1: postcode box, tap-to-open sections, compare two areas, where next */
 .rp-go{margin:0 0 22px;padding:16px 18px 18px;background:#F3F5F7;border:1px solid var(--line,#D8DDE2)}
@@ -258,6 +258,8 @@ function foldBody(body) {
   }).join("");
 }
 var AGENT_TOWNS = /* @__PURE__ */ new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+var AUCTION_PLACES = /* @__PURE__ */ new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+var auctionUrl = (slug) => AUCTION_PLACES.has(slug) ? "/property-auction-" + slug : "/auctions";
 var agentsUrl = (slug) => AGENT_TOWNS.has(slug) ? "/estate-agents-" + slug : "/estate-agency";
 var CARD_TOWN = {
   "stoke-on-trent": "1584132214649-86e5d5f185c9",
@@ -330,10 +332,7 @@ var table = (label, head2, rows, o = {}) => {
   const cols = (head2.match(/<th[\s>]/g) || []).length;
   return `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb${cols >= 5 ? " rp-cards" : ""}"${o.id ? ` id="${o.id}"` : ""}><thead><tr>${head2}</tr></thead><tbody>${labelRows(head2, rows)}</tbody></table></div>`;
 };
-var rangeCell = (s, max) => {
-  const a = max ? Math.max(0, Math.min(100, s.lo / max * 100)) : 0, b = max ? Math.max(1.5, Math.min(100 - a, (s.hi - s.lo) / max * 100)) : 0;
-  return `<td class="rp-n rp-h"><span class="rp-rg" aria-hidden="true"><i style="left:${a.toFixed(1)}%;width:${b.toFixed(1)}%"></i></span>${gbp(s.lo)} to ${gbp(s.hi)}</td>`;
-};
+var rangeCell = (s) => `<td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td>`;
 var th = (t, c) => `<th${c ? ` class="${c}"` : ""} scope="col">${t}</th>`;
 var chgCell = (c) => `<td class="rp-n ${pctCls(c)}">${pctSigned(c)}</td>`;
 var sName = (s) => s.u ? `<a href="${streetUrl(s.u)}">${esc(s.s)}</a>` : esc(s.s);
@@ -684,7 +683,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
   const streetRows = (a) => {
     const mx = Math.max(...a.map((s) => s.hi || 0));
-    return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join("");
+    return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join("");
   };
   let streets = "";
   if (t.top && t.top.length) {
@@ -697,7 +696,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   }
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
 <p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="${auctionUrl(t.slug)}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[
     `What is the average house price in ${name}?`,
@@ -772,7 +771,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   if (streets.length) {
     const SHOW = 25;
     const smx = Math.max(...streets.map((x) => x.hi || 0));
-    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, smx)}</tr>`).join("");
+    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, smx)}</tr>`).join("");
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201CNew homes\u201D marks a street where most of those sales were brand-new homes." : ""}</p>` + (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") + table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets" }) + `<p id="rp-streets-none" hidden>No street with three or more sales matches that. <a href="/price-guide#${D}">Search every sale in ${D}</a> instead.</p>` + (streets.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-streets">Show all ${streets.length} streets</button>` : "");
     if (ranked.length >= 12) {
@@ -1008,7 +1007,7 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
   const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), so = rows.reduce((a, d) => a + (live[d.d].so || 0), 0);
   const latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
   const ways = `<div class="rp-ways">
-<div><em>Fastest certain date</em><b>Auction</b><span>The sale is binding when the hammer falls and usually completes 28 days later. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is in late June 2027.</span><a href="/property-auction-${t.slug}">Auctions ${esc(inName)}</a></div>
+<div><em>Fastest certain date</em><b>Auction</b><span>The sale is binding when the hammer falls and usually completes 28 days later. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is in late June 2027.</span><a href="${auctionUrl(t.slug)}">Auctions ${esc(inName)}</a></div>
 <div><em>Best price, sensible pace</em><b>Estate agency, priced right</b><span>Most buyers are found in the first few weeks. A price drawn from what has sold near you, with good photos, gets offers sooner than a hopeful one.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 <div><em>Quick, at a cost</em><b>A cash buyer</b><span>Companies that buy homes for cash can move in weeks, but they usually pay well below market value. We do not buy homes ourselves. We put yours in front of cash buyers and investors as well as buyers with a mortgage.</span><a href="/sell#form">Ask us what yours would fetch</a></div>
 </div>`;
@@ -1101,7 +1100,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201CNew homes\u201D marks a street where most of those sales were brand-new homes." : ""}</p>` + table(
       `Streets in ${name} with the most sales`,
       th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
-      p.streets.map((s, i, a) => `<tr><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join("")
+      p.streets.map((s, i, a) => `<tr><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join("")
     );
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${sName(s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
@@ -1116,7 +1115,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>There are three free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">written valuation</a> comes from one of us within one working day. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself.</p>
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? par.county ? "across" : "in" : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
-<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you which suits it. Read about <a href="/property-auction-${p.auction}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you which suits it. Read about <a href="${auctionUrl(p.auction)}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     [`Do you cover ${name}?`, `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
     [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}.`]
