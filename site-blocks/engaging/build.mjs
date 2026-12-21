@@ -18,7 +18,7 @@ const rules = onlyFriday ? [] : JSON.parse(readFileSync(new URL("src/swaps.json"
 const friOld = '<div class="hx-msg"><div><b>Assured Estates</b><span>Friday, 4:02pm</span></div><p>Your listing went live on Tuesday. Two viewings are booked for next week. We will call you on Monday.</p></div>';
 rules.push({ why: "Homepage Friday update shown as an email", before: friOld, after: readFileSync(new URL("src/friday/" + fri + ".html", here), "utf8").trim(), paths: ["/"] });
 const byPath = new Map();
-for (const r of rules) for (const p of r.paths || []) { if (!byPath.has(p)) byPath.set(p, []); byPath.get(p).push([r.before, r.after]); }
+for (const r of rules) for (const p0 of r.paths || []) { const p = p0.length > 1 ? p0.replace(/\/+$/, "") : p0; if (!byPath.has(p)) byPath.set(p, []); byPath.get(p).push([r.before, r.after]); }
 const swaps = [...byPath.entries()];
 let src = readFileSync(new URL("src/block.js", here), "utf8");
 for (const k of ["__CSS__", "__CSSPATH__", "__SWAPS__", "__PORTALS__"]) if (src.split(k).length !== 2) throw new Error("placeholder " + k);
