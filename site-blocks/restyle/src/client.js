@@ -95,3 +95,22 @@
   [].forEach.call(m.querySelectorAll('.hx-statement,.hx-media,.hx-full,.hx-band,.hx-calc,.hx-sold-head,.hx-steps,.hx-sec-head,.hx-tricky,.egh-news,.hx-wa-band'),function(e){add(e);});
   [].forEach.call(m.querySelectorAll('.hx-svc3,.hx-ours-grid,.hx-areas-grid'),function(g){[].forEach.call(g.children,function(c,i){add(c,(i%3)+1>1?(i%3)+1:0);});});
 })();
+/* chat orb: "Ask a question" bubble on hover; shown once briefly on touch screens (thanby 21 Dec 2026) */
+(function(){
+  var tries=0,bub=null,tm=null;
+  function mk(){ if(bub) return bub; bub=document.createElement('div'); bub.className='hx-askb'; bub.setAttribute('aria-hidden','true'); bub.textContent='Ask a question'; document.body.appendChild(bub); return bub; }
+  function orb(sr){ var bs=sr.querySelectorAll('button'); for(var i=0;i<bs.length;i++){ var c=bs[i].classList; if(c.contains('rounded-full')&&c.contains('w-12')) return bs[i]; } return null; }
+  function show(b){ var r=b.getBoundingClientRect(); if(!r.width) return; var e=mk(); e.style.top=Math.round(r.top+r.height/2)+'px'; e.style.right=Math.round(window.innerWidth-r.left+12)+'px'; e.classList.add('on'); }
+  function hide(){ if(bub) bub.classList.remove('on'); clearTimeout(tm); }
+  function wire(){
+    var el=document.querySelector('elevenlabs-convai'), sr=el&&el.shadowRoot;
+    if(!sr||!orb(sr)){ if(++tries<40) setTimeout(wire,500); return; }
+    sr.addEventListener('mouseover',function(ev){ var b=orb(sr); if(b&&ev.composedPath().indexOf(b)>=0) show(b); });
+    sr.addEventListener('mouseout',function(ev){ var b=orb(sr); if(!b||ev.composedPath().indexOf(b)>=0) hide(); });
+    sr.addEventListener('click',hide); window.addEventListener('scroll',hide,{passive:true});
+    var touch=window.matchMedia&&window.matchMedia('(hover:none)').matches, seen=false;
+    try{ seen=sessionStorage.getItem('hxAsk')==='1'; }catch(e){}
+    if(touch&&!seen){ setTimeout(function(){ var b=orb(sr); if(!b) return; show(b); try{sessionStorage.setItem('hxAsk','1');}catch(e){} tm=setTimeout(hide,4500); },1800); }
+  }
+  if(document.readyState==='complete') setTimeout(wire,800); else window.addEventListener('load',function(){ setTimeout(wire,800); });
+})();

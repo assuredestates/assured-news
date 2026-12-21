@@ -189,3 +189,7 @@ html.hx-searching,html.hx-searching body{overflow:hidden}
 .hx-home .hx-sold-grid>li{border:1px solid var(--line)}
 .hx-home :is(.hx-ours-grid,.hx-sold-grid)>[hidden]{display:none!important}
 }
+/* chat orb bubble */
+.hx-askb{position:fixed;z-index:2147483601;transform:translate(6px,-50%);background:#1E2328;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 14px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hx-askb::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#1E2328;transform:translateY(-50%) rotate(45deg)}
+.hx-askb.on{opacity:1;transform:translate(0,-50%)}
