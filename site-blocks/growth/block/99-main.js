@@ -60,12 +60,13 @@ async function grAfter(html, path) {
     try { idx = await grIndex(); } catch (e) {}
     try { h = gqAfter(h, p); } catch (e) {}
     try { h = await gcAfter(h, p, idx); } catch (e) {}
-    try { h = gfAfter(h, p); } catch (e) {}
+    try { h = guAfter(h, p); } catch (e) {}
     try { h = gxAfter(h, p); } catch (e) {}
     try { h = await giAfter(h, p); } catch (e) {}
     try { h = glAfter(h, p, idx); } catch (e) {}
     try { h = gfuPrivacy(h, p); } catch (e) {}
     try { h = gsAfter(h, p); } catch (e) {}
+    try { h = guAfter(h, p); } catch (e) {}
     try { h = gmAfter(h); } catch (e) {}
     return h;
   } catch (e) { return html; }
