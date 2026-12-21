@@ -11,6 +11,7 @@ let calls = [];
 const pages = {};
 const ME_INNER = { async fetch(req) {
   const u = new URL(req.url);
+  if (req.method === "POST" && u.pathname === "/instant-valuation/email") { const j = await req.json(); calls.push({ iv: j }); return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json" } }); }
   if (req.method === "POST" && u.pathname === "/register/submit") { const fd = await req.formData(); calls.push({ inner: Object.fromEntries(fd) }); return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json" } }); }
   const p = pages[u.pathname]; return p ? new Response(p, { headers: { "content-type": "text/html; charset=utf-8" } }) : new Response("nf", { status: 404 });
 } };
@@ -82,6 +83,18 @@ check(rb && rb.t === "lichfield" && rb.asked[0].w === "news-v1" && rb.asked[0].s
 await sub({ form: "seller", name: "Cy", email: "cy@example.com", postcode: "B13 9AB", marketing: "yes" }, "/contact");
 const rc = JSON.parse(KV.get("ml:" + (await ml.hashOf("cy@example.com"))) || "null");
 check(rc && rc.asked[0].src === "contact" && rc.asked[0].w === "news-v2", "existing /contact box: added with the contact wording");
+
+// 2b. step 2 of the instant valuation (JSON to /instant-valuation/email)
+const ivPost = async (j) => { calls = []; ctx.waits = []; const r = await block.fetch(new Request("https://assuredestates.co.uk/instant-valuation/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(j) }), env, ctx); await Promise.all(ctx.waits); return r.json(); };
+await ivPost({ tk: "t", postcode: "WS13 6AA", email: "ivy@example.com", follow: false });
+check(calls[0] && calls[0].iv.email === "ivy@example.com" && !KV.get("ml:" + (await ml.hashOf("ivy@example.com"))), "instant valuation without the tick: goes through, nobody added");
+await ivPost({ tk: "t", postcode: "WS13 6AA", email: "ivy@example.com", follow: true, me: "monthly-instant" });
+const ri = JSON.parse(KV.get("ml:" + (await ml.hashOf("ivy@example.com"))) || "null");
+check(calls[0] && calls[0].iv.follow === true && ri && ri.d === "WS13" && ri.asked[0].src === "instant" && ri.asked[0].w === "monthly-v1", "instant valuation with the tick: added with WS13, form and wording; follow-up flag still reaches the handler");
+await ivPost({ tk: "t", postcode: "WS13 6AA", email: "ivo@example.com", me: "yes" });
+check(!KV.get("ml:" + (await ml.hashOf("ivo@example.com"))), "instant valuation: any other value adds nobody");
+const sellPage = await get("/sell");
+check(!/data-me value=\\"monthly-sell\\" style=\\"[^"]*!important/.test(sellPage) && /data-me value=\\"monthly-sell\\"/.test(sellPage), "bundler copies carry no !important (the page drops those when it rebuilds)");
 
 // 3. sign-up box
 const signup = async (fields) => { const fd = new FormData(); for (const [k, v] of Object.entries(fields)) fd.append(k, v); calls = []; const r = await block.fetch(new Request("https://assuredestates.co.uk/register/monthly", { method: "POST", body: fd }), env, ctx); return { status: r.status, j: await r.json() }; };
