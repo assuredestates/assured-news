@@ -96,11 +96,20 @@ const PX_PHOTO = {
   suburb: ["1784641337755-52a47cb15214", "A quiet street of brick houses and hedges", "50% 45%"],
   cott: ["1776163656886-825a1923c743", "A row of brick cottages beside a green", "50% 45%"],
   cott2: ["1776163656904-d71d1d6aea61", "A long terrace of brick cottages on a green", "50% 50%"],
-  newb: ["1710883727446-0bf5692fd709", "A newly built brick and weatherboard house", "50% 50%"],
-  newb2: ["1710883727426-0c9e50a5824a", "A newly built house with a timber car barn", "50% 50%"],
   works: ["1615469309844-c6146a57332c", "Red-brick workshop gables in Birmingham", "50% 50%"],
   oldst: ["1763236685771-5344bc239601", "An old street of painted and brick town houses", "50% 50%"],
   door: ["1578730261175-0f096e896fe0", "A red front door framed by ivy", "50% 50%"],
+  terr2: ["1618660920685-4505debb785a", "A brick terrace with brightly painted front doors", "50% 50%"],
+  villas: ["1683401456263-c72ac22fe857", "Victorian brick villas above a grassy bank", "50% 50%"],
+  lock: ["1669306021375-51f740968e2c", "A brick cottage beside a canal lock", "50% 50%"],
+  cott3: ["1539081628726-fabb7960a9e0", "Brick cottages with climbing plants on a village lane", "50% 50%"],
+  brick2: ["1761474910102-8759abf4771b", "Brick and timber-framed houses with red doors", "50% 50%"],
+  lane: ["1761474910869-843ede8dff64", "A cream house and a flint building on a village street", "50% 50%"],
+  gables: ["1676551744102-43f48c6121ff", "Victorian brick gables and tall chimneys", "50% 50%"],
+  front: ["1607900840367-a83dcd63296d", "The front of a brick house with sash windows", "50% 50%"],
+  door2: ["1592405747869-6da5c742b1ab", "A pale blue front door with a wreath", "50% 50%"],
+  air: ["1790685648282-50377b02785e", "Houses and tree-lined roads seen from above", "50% 50%"],
+  air2: ["1790685648157-7869fa42ecad", "A town of brick houses beside open fields, seen from above", "50% 50%"],
   leam: ["1771153607888-b144a86a2d8f", "A church spire and red-brick houses above the river in Leamington Spa", "50% 50%"],
 };
 const pxU = (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&amp;q=72&amp;auto=format&amp;fit=crop";
@@ -295,7 +304,7 @@ const PX_STOP = '<i class="ae-hero-img" hidden></i>';
 Object.assign(PX_I, { gavel: "M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9", clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
   people: "M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5", scale: "M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" });
 // Guides with no town photo of their own get one of the site's real local street photos, by guide section.
-const PX_POOL = ["homes", "stoke2", "walsall", "leam", "solihull", "sutton", "stafford2", "coventry2", "wolv2", "bham", "bham2", "lichfield", "dudley", "warwick", "terr", "semis", "suburb", "cott", "cott2", "newb", "newb2", "works", "oldst", "door"];
+const PX_POOL = ["homes", "stoke2", "walsall", "leam", "solihull", "sutton", "stafford2", "coventry2", "wolv2", "bham", "bham2", "lichfield", "dudley", "warwick", "terr", "semis", "suburb", "cott", "cott2", "works", "oldst", "door", "terr2", "villas", "lock", "cott3", "brick2", "lane", "gables", "front", "door2", "air", "air2"];
 const PX_SEC = { "auction-basics": "walsall", buying: "homes", selling: "leam", "selling-situations": "homes", "legal-checks": "solihull", "finance-and-tax": "bham", "commercial-land-and-property-types": "walsall" };
 // The top of an ordinary page: where its breadcrumb, heading, first lines, facts and (if it follows them) its own photo are.
 function pxHead(b, head, body) {
