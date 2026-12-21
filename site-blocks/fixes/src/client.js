@@ -323,9 +323,126 @@
     W.addEventListener('resize',pxBleed);
   }
 
+  // 21. Calculators. The photo top and the cards arrive with the page. Here each result gets a thin colour bar that
+  // shows where the money goes: one colour for each row, the same row always the same colour, and a dot beside the
+  // row says which is which. The bar is redrawn whenever the calculator changes its rows. On the single pages the
+  // questions open on a tap. Sliders and the share button are switched on with CV_MORE (or ?try=1 to look first).
+  var CV_MORE=false,CVON=path==='/calculators'||path.indexOf('/calculators/')===0;
+  var CVC=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
+  var CVI={'stamp-duty':'M3 12V4h8l10 10-8 8zM7.5 8h.01','selling-costs':PI.house,'auction-or-agency':'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z','auction-buying-costs':'M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9','rental-yield':'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','mortgage':'M14 9a5 5 0 11-10 0 5 5 0 0110 0zM12.5 12.5L21 21M17 17l2-2M19.5 19.5l1.5-1.5'};
+  function cvNum(t){var m=/£\s?([\d,]+(?:\.\d+)?)/.exec(t||'');return m?Number(m[1].replace(/,/g,'')):null;}
+  function cvGbp(n){return '£'+Math.round(n).toLocaleString('en-GB');}
+  function cvRows(ul){return [].map.call(ul.children,function(li){var sp=li.querySelector('span')||li,b=li.querySelector('b')||li;return {li:li,sp:sp,t:li.classList.contains('t'),label:(sp.textContent||'').trim(),v:cvNum(b.textContent)};});}
+  function cvNot(re){return function(r){return r.filter(function(x){return !x.t&&!(re&&re.test(x.label));});};}
+  var CVR={
+    sd:{cap:'Tax by band',pick:cvNot()},
+    sc:{cap:'What comes off the sale price',pick:cvNot(/^sale price/i)},
+    ab:{cap:'What the purchase costs in total',pick:cvNot()},
+    ry:{cap:"Where a year's rent goes",pick:function(r){var i=-1;r.forEach(function(x,k){if(i<0&&x.t)i=k;});return i<0?[]:[r[i]].concat(r.slice(1,i));}},
+    mg:{cap:'What you repay in total',pick:function(r){return r.filter(function(x){return /^loan$|^interest/i.test(x.label);});}}
+  };
+  function cvBox(ul,cls,cap,extra){
+    var host=ul.parentNode,box=host.querySelector('.cb[data-for="'+ul.id+'"]');
+    if(!box){box=pxEl('<div class="cb'+cls+'" data-for="'+ul.id+'"><p class="cb-cap">'+cap+'</p>'+extra+'</div>');host.insertBefore(box,ul);}
+    return box;
+  }
+  // Fills one bar with the parts given as [label, value, colour number]. The same element is kept for a part, so a change slides.
+  function cvFill(bar,parts,whole,name){
+    var vis=[],say=[];
+    parts.forEach(function(p){
+      var e=bar.querySelector('i[data-i="'+p[2]+'"]');
+      if(!e){e=D.createElement('i');e.setAttribute('data-i',p[2]);e.tabIndex=0;e.style.background=CVC[p[2]%CVC.length];bar.appendChild(e);}
+      if(p[1]>0){var f=p[1]/whole;e.style.display='';e.style.flex=Math.max(f,0.006).toFixed(4)+' 1 0';e.setAttribute('data-tip',p[0]+': '+cvGbp(p[1])+' ('+(100*f).toFixed(f<0.1?1:0)+'%)');vis.push(e);say.push(p[0]+' '+cvGbp(p[1]));}
+      else e.style.display='none';
+    });
+    [].forEach.call(bar.children,function(e){if(!parts.some(function(p){return String(p[2])===e.getAttribute('data-i');}))e.style.display='none';});
+    vis.forEach(function(e,k){e.style.borderRadius=(k===0?'4px':'0')+' '+(k===vis.length-1?'4px 4px':'0 0')+' '+(k===0?'4px':'0');});
+    bar.setAttribute('aria-label',name+': '+say.join(', '));
+  }
+  function cvDraw(ul,rule){
+    var box=cvBox(ul,'',rule.cap,'<div class="cb-bar" role="img"></div>'),rows=rule.pick(cvRows(ul)),whole=0,parts=[];
+    [].forEach.call(ul.querySelectorAll('.cb-dot'),function(d){d.parentNode.removeChild(d);});
+    rows.forEach(function(x,i){if(x.v==null)return;whole+=x.v;parts.push([x.label,x.v,i]);
+      var d=D.createElement('i');d.className='cb-dot';d.style.background=CVC[i%CVC.length];if(!(x.v>0))d.style.opacity='.3';x.sp.insertBefore(d,x.sp.firstChild);});
+    box.hidden=!(whole>0);if(whole>0)cvFill(box.querySelector('.cb-bar'),parts,whole,rule.cap);
+  }
+  // Auction or estate agency: one bar for each route on the same scale, costs only.
+  function cvVs(ul){
+    var box=cvBox(ul,' cb-vs','What each route costs you','<div class="cb-rowset"><div class="cb-row"><span>Open market</span><div class="cb-bar" role="img"></div><b></b></div><div class="cb-row"><span>Auction</span><div class="cb-bar" role="img"></div><b></b></div></div><ul class="cb-key"></ul>');
+    var r=cvRows(ul),find=function(re){for(var i=0;i<r.length;i++)if(re.test(r[i].label))return r[i];return null;};
+    var two=function(x){var a=[],re=/£\s?([\d,]+)/g,m,t=x?(x.li.querySelector('b')||x.li).textContent:'';while((m=re.exec(t)))a.push(Number(m[1].replace(/,/g,'')));return a.length>1?a:[a[0]||0,a[0]||0];};
+    var fo=find(/open.?market fee|estate agen.*fee/i),fa=find(/auction fee/i),sol=find(/solicitor/i),kp=r.filter(function(x){return /^keeping the property/i.test(x.label);});
+    var so=sol?two(sol):[0,0],ho=kp.length===2?[kp[0].v||0,kp[1].v||0]:two(find(/holding/i));
+    var P=[['Our fee incl. VAT',fo?fo.v||0:0,fa?fa.v||0:0,1],['Solicitor',so[0],so[1],2],['Holding costs',ho[0],ho[1],3]];
+    var tot=[0,1].map(function(k){return P.reduce(function(a,p){return a+p[k+1];},0);}),max=Math.max(tot[0],tot[1]);
+    box.hidden=!(max>0);if(!(max>0))return;
+    [].forEach.call(box.querySelectorAll('.cb-row'),function(row,k){var bar=row.querySelector('.cb-bar');bar.style.width=(100*tot[k]/max).toFixed(2)+'%';
+      if(tot[k]>0)cvFill(bar,P.map(function(p){return [(k?'Auction':'Open market')+', '+p[0].toLowerCase(),p[k+1],p[3]];}),tot[k],k?'Auction':'Open market');
+      row.querySelector('b').textContent=cvGbp(tot[k]);});
+    box.querySelector('.cb-key').innerHTML=P.map(function(p){return p[1]+p[2]>0?'<li><i class="cb-dot" style="background:'+CVC[p[3]]+'"></i>'+p[0]+'</li>':'';}).join('');
+  }
+  function cvWatch(ul,fn){
+    if(ul.getAttribute('data-cv'))return;ul.setAttribute('data-cv','1');
+    var busy=false,go=function(){if(busy)return;busy=true;try{fn();}catch(x){}setTimeout(function(){busy=false;},0);};
+    go();try{new MutationObserver(go).observe(ul,{childList:true,subtree:true,characterData:true});}catch(x){}
+  }
+  // A slider under a typed box. Both move together, and the calculator hears the change as if it had been typed.
+  function cvRange(lab,unit,v){
+    var L=lab.toLowerCase();
+    if(unit==='£')return /price|bid/.test(L)?[25000,1000000,5000]:/mortgage|loan|deposit/.test(L)?[0,500000,1000]:/rent/.test(L)?[0,5000,25]:/holding|monthly cost|keeping/.test(L)?[0,3000,25]:[0,10000,50];
+    if(/%/.test(unit))return /interest|rate/.test(L)?[0.5,12,0.1]:/deposit/.test(L)?[0,30,0.5]:/vat/i.test(unit)?[0.5,3,0.1]:/agent|manag/.test(L)?[0,20,0.5]:[0,100,1];
+    if(/week/.test(unit))return [0,12,1];if(/month/.test(unit))return [1,18,1];if(/year/.test(unit))return [5,40,1];
+    return null;
+  }
+  function cvSliders(root){
+    [].forEach.call(root.querySelectorAll('.cx-f input[type=text],.gc-f input[type=text]'),function(inp){
+      if(inp.getAttribute('data-cs'))return;inp.setAttribute('data-cs','1');
+      var wrap=inp.parentNode,lab=inp.closest('label');if(!lab||!wrap||wrap===lab)return;
+      var unit=(wrap.textContent||'').replace(/\s+/g,' ').trim(),name=(lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent:lab.textContent).trim();
+      var val=function(){return Number(String(inp.value).replace(/[^\d.]/g,''))||0;},R=cvRange(name,unit.indexOf('£')>-1?'£':unit,val());
+      if(!R)return;
+      var r=D.createElement('input');r.type='range';r.className='cs';r.min=R[0];r.max=R[1];r.step=R[2];r.setAttribute('aria-label',name+' (slider)');
+      var paint=function(){var v=Math.min(Math.max(val(),R[0]),R[1]);r.value=v;r.style.setProperty('--p',(100*(v-R[0])/(R[1]-R[0])).toFixed(1)+'%');};
+      r.addEventListener('input',function(){var v=Number(r.value);inp.value=unit.indexOf('£')>-1?v.toLocaleString('en-GB'):String(Math.round(v*10)/10);
+        r.style.setProperty('--p',(100*(v-R[0])/(R[1]-R[0])).toFixed(1)+'%');
+        inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));});
+      inp.addEventListener('input',function(e){if(e.isTrusted)paint();});
+      wrap.parentNode.insertBefore(r,wrap.nextSibling);paint();
+    });
+  }
+  function cvShare(res,title,hash){
+    if(res.querySelector('.cs-share'))return;
+    var at=res.querySelector('.cx-next,.gc-next'),b=pxEl('<button type="button" class="cs-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span>Share this result</span></button>');
+    if(!at)return;at.parentNode.insertBefore(b,at);
+    b.addEventListener('click',function(){
+      var lines=[title];[].forEach.call(res.querySelectorAll('.cx-big,.cx-vs>*,.gc-vs>*,.gc-big'),function(e){lines.push(e.textContent.replace(/\s+/g,' ').replace(/([a-z])(£|\d)/,'$1: $2').trim());});
+      [].forEach.call(res.querySelectorAll('ul.cx-rows li,ul.gc-rows li'),function(li){var sp=li.querySelector('span'),v=li.querySelector('b');if(sp&&v)lines.push(sp.textContent.trim()+': '+v.textContent.trim());});
+      var url=location.origin+path+(hash||''),text=lines.join('\n'),lab=b.querySelector('span'),done=function(t){lab.textContent=t;setTimeout(function(){lab.textContent='Share this result';},2200);};
+      if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+'\n'+url).then(function(){done('Copied');},function(){done('Could not copy');});}
+      else done('Could not copy');
+    });
+  }
+  function calcViz(){
+    if(!CVON||!D.getElementById('px-css'))return;
+    var more=CV_MORE||/[?&]try=1(&|$)/.test(location.search),KEY={'stamp-duty':'sd','selling-costs':'sc','auction-or-agency':'av','auction-buying-costs':'ab','rental-yield':'ry','mortgage':'mg',stamp:'sd',sdlt:'sd',sell:'sc',selling:'sc',cost:'sc',versus:'av',vs:'av',compare:'av',buying:'ab',auction:'ab',yield:'ry'};
+    var SLUG={'stamp-duty-calculator':'sd','cost-of-selling-a-house':'sc','auction-or-estate-agent':'av','auction-buying-costs':'ab','rental-yield-calculator':'ry'};
+    [].forEach.call(D.querySelectorAll('section.cx[id],section.gc'),function(s){
+      var hub=s.classList.contains('cx'),k=hub?KEY[s.id]:SLUG[path.split('/').pop()],ul=s.querySelector('ul.cx-rows,ul.gc-rows'),h2=s.querySelector('h2');
+      if(hub&&h2&&CVI[s.id]&&!h2.querySelector('.cc-ico')){s.classList.add('cc-sec');var n=Object.keys(CVI).indexOf(s.id);h2.insertBefore(pxEl('<span class="cc-ico" style="background:'+CVC[n]+'1f;color:'+CVC[n]+'">'+pxIco(CVI[s.id])+'</span>'),h2.firstChild);}
+      if(ul&&ul.id&&k){if(k==='av')cvWatch(ul,function(){cvVs(ul);});else if(CVR[k])cvWatch(ul,function(){cvDraw(ul,CVR[k]);});}
+      if(more){cvSliders(s);var res=s.querySelector('.cx-r,.gc-r');if(res&&h2)cvShare(res,h2.textContent.trim(),hub?'#'+s.id:'');}
+    });
+    if(path!=='/calculators')[].forEach.call(D.querySelectorAll('.bj-body h3'),function(h){
+      var p=h.nextElementSibling;if(!p||p.tagName!=='P'||h.closest('section,details'))return;
+      var d=pxEl('<details class="px-fold px-q"><summary></summary></details>');d.firstChild.innerHTML=h.innerHTML;h.parentNode.insertBefore(d,h);d.appendChild(p);h.parentNode.removeChild(h);
+    });
+  }
+
   ready(function(){
     calcs();links();viewer();
     try{pxArticle();pxBundled();}catch(x){}
+    try{calcViz();}catch(x){}
     // 2. The price guide also accepts a postcode in its address (the homepage box without scripts, or an old link).
     if(path==='/price-guide'){
       var m=/[?&]pc=([^&#]*)/.exec(location.search),v='';
@@ -335,5 +452,5 @@
       if(m){try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(x){}}
     }
   });
-  W.addEventListener('load',function(){setTimeout(function(){links();calcs();},1200);});
+  W.addEventListener('load',function(){setTimeout(function(){links();calcs();try{calcViz();}catch(x){}},1200);});
 })();

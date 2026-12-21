@@ -286,8 +286,43 @@ function pxGuide(b, head, body, slug) {
   if (strip) edits.push([w, 0, fxBytes(strip)]);
   return edits;
 }
+// ---- Calculators (21 December 2026): photo top and a card for each calculator. The colour bars are drawn in the browser. ----
+const PXC = { sec: fxBytes('<section class="cx"'), more: fxBytes("<p>More calculators:"), pEnd: fxBytes("</p>") };
+const PX_CCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"];
+const PX_CALC = [["stamp-duty", "Stamp duty", "The tax on a purchase in England, band by band.", "tag", "stamp-duty-calculator", "homes"], ["selling-costs", "Selling costs", "What you walk away with after fees and your mortgage.", "house", "cost-of-selling-a-house", "leam"],
+  ["auction-or-agency", "Auction or estate agency?", "What each route leaves you, side by side.", "scale", "auction-or-estate-agent", "walsall"], ["auction-buying-costs", "Auction buying costs", "What to pay on the day and in total.", "gavel", "auction-buying-costs", "bham"],
+  ["rental-yield", "Rental yield", "Gross and net yield on a buy to let.", "chart", "rental-yield-calculator", "homes"], ["mortgage", "Mortgage", "The monthly payment, and what a rate change does.", "key", "", ""]];
+const pxCard = (c, i, href) => '<li><a href="' + href + '"><span class="cc-ico" style="background:' + PX_CCOL[i] + "1f;color:" + PX_CCOL[i] + '">' + pxIco(PX_I[c[3]]) + "</span><b>" + c[1] + "</b><span>" + c[2] + "</span><em>Open calculator</em></a></li>";
+function pxCalcHub(b, head, body) {
+  const P = PX_P, m = fxFind(b, P.main, head, body);
+  if (m < 0) return null;
+  const at = pxGt(b, m), c = fxFind(b, P.crumbs, at, body), sec = c < 0 ? -1 : fxFind(b, PXC.sec, c, body), end = fxFind(b, P.mainEnd, at, body);
+  if (sec < 0 || sec - c > 6000 || end < 0) return null;
+  const t = pxTxt(b, c, sec), cr = /<div class="crumbs">([\s\S]*?)<\/div>/.exec(t), h1 = /<h1>([\s\S]*?)<\/h1>/.exec(t), le = /<p class="lede">([\s\S]*?)<\/p>/.exec(t), me = /<div class="meta">([\s\S]*?)<\/div>/.exec(t);
+  if (!cr || !h1 || !le) return null;
+  const facts = me ? [...me[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : [];
+  const edits = [[at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg("leam", true), crumbs: cr[1].trim(), kick: "Free tools", h1: h1[1].trim(), lede: le[1].trim(), facts,
+    btns: pxBtn("px-w", "Start with stamp duty", "#stamp-duty") + pxBtn("px-o", "Get a free valuation", "/sell#form") }) + PX_STOP)],
+    [c, sec - c, fxBytes('<ul class="cc-cards cc-hub">' + PX_CALC.map((x, i) => pxCard(x, i, "#" + x[0])).join("") + "</ul>")]];
+  const strip = pxSold("mix", "px-grey");
+  if (strip) edits.push([end, 0, fxBytes(strip)]);
+  return edits;
+}
+function pxCalcOne(b, head, body, slug) {
+  const k = PX_CALC.findIndex((x) => x[4] === slug), H = k < 0 ? null : pxHead(b, head, body);
+  if (!H) return null;
+  const t = H.t, edits = [[H.at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg(PX_CALC[k][5], true), crumbs: t.crumbs, kick: "Calculator", h1: t.h1, lede: t.lede, facts: t.facts.slice(0, 3),
+    btns: pxBtn("px-w", "Use the calculator", "#gc") + pxBtn("px-o", "All calculators", "/calculators") }) + PX_STOP)], [H.c, H.cz - H.c, PX_NONE], [H.a0, H.end - H.a0, PX_NONE]];
+  const mo = fxFind(b, PXC.more, H.end, body), mz = mo < 0 ? -1 : fxFind(b, PXC.pEnd, mo, mo + 1500);
+  if (mz > -1) edits.push([mo, mz + PXC.pEnd.length - mo, fxBytes('<div class="cc-more"><h2>More calculators</h2><ul class="cc-cards cc-four">' + PX_CALC.map((x, i) => (x[4] && i !== k ? pxCard(x, i, "/calculators/" + x[4]) : "")).join("") + "</ul></div>")]);
+  const w = fxFind(b, PX2.wrapCta, H.end, body), strip = w < 0 ? "" : pxSold("mix", "px-grey");
+  if (strip) edits.push([w, 0, fxBytes(strip)]);
+  return edits;
+}
 // The page-specific picture edits for this address, or null.
 function pxEdits(b, p, head, body) {
+  if (p === "/calculators") return pxCalcHub(b, head, body);
+  if (p.indexOf("/calculators/") === 0 && p.indexOf("/", 13) < 0) return pxCalcOne(b, head, body, p.slice(13));
   if (p === "/estate-agency") return pxRes(b, head, body);
   if (p === "/commercial") return [];
   if (p.indexOf("/estate-agents-") === 0) return pxTown(b, head, body, p.slice(15));
