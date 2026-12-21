@@ -94,6 +94,7 @@
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
@@ -508,6 +509,23 @@
     });
   }
 
+  // ---------- Electric car charging (Open Charge Map) ----------
+  function doEv() {
+    var holder = areaSlot("ev-charging");
+    if (!holder) return;
+    getJson("/ae-data/ev?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !(v.sites > 0) || !v.near || !v.near.length) { holder.remove(); return; }
+      var h = "<p>There " + (v.sites === 1 ? "is <b>1 public charging place</b>" : "are <b>" + n0(v.sites) + " public charging places</b>") +
+        " within " + v.r + " miles of the middle of " + esc(v.name) + ", with " + n0(v.points) + " charge point" + (v.points === 1 ? "" : "s") + " between them" +
+        (v.rapid ? ". " + (v.rapid === 1 ? "One has" : n0(v.rapid) + " have") + " rapid chargers (50 kW or more)." : ".") + "</p>";
+      h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
+        return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
@@ -805,6 +823,7 @@
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("air")) doAir();
+      if (on("ev")) doEv();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }

@@ -95,6 +95,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
@@ -509,6 +510,23 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Electric car charging (Open Charge Map) ----------
+  function doEv() {
+    var holder = areaSlot("ev-charging");
+    if (!holder) return;
+    getJson("/ae-data/ev?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !(v.sites > 0) || !v.near || !v.near.length) { holder.remove(); return; }
+      var h = "<p>There " + (v.sites === 1 ? "is <b>1 public charging place</b>" : "are <b>" + n0(v.sites) + " public charging places</b>") +
+        " within " + v.r + " miles of the middle of " + esc(v.name) + ", with " + n0(v.points) + " charge point" + (v.points === 1 ? "" : "s") + " between them" +
+        (v.rapid ? ". " + (v.rapid === 1 ? "One has" : n0(v.rapid) + " have") + " rapid chargers (50 kW or more)." : ".") + "</p>";
+      h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
+        return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
@@ -806,6 +824,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("air")) doAir();
+      if (on("ev")) doEv();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
@@ -1814,6 +1833,61 @@ async function getRates(env, ctx, fetchImpl = fetch) {
   return await refresh();
 }
 
+// src/ev.js
+var OCM = "https://api.openchargemap.io/v3/poi";
+var EV_RADIUS = 2;
+var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
+var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
+var RAPID_KW = 50;
+function ocmUrl(c, key) {
+  return OCM + "?output=json&countrycode=GB&latitude=" + c.lat.toFixed(5) + "&longitude=" + c.lng.toFixed(5) + "&distance=" + EV_RADIUS + "&distanceunit=Miles&maxresults=100&compact=true&verbose=false&key=" + encodeURIComponent(key);
+}
+function tidy(s) {
+  return String(s || "").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+function evSummary(list, c, name) {
+  const sites = [];
+  for (const p of Array.isArray(list) ? list : []) {
+    const a = p && p.AddressInfo;
+    if (!a || !isFinite(a.Latitude) || !isFinite(a.Longitude)) continue;
+    if (PRIVATE_USE.has(p.UsageTypeID) || NOT_WORKING.has(p.StatusTypeID)) continue;
+    const conns = (p.Connections || []).filter((k) => k && !NOT_WORKING.has(k.StatusTypeID));
+    const kw = conns.reduce((m, k) => Math.max(m, +k.PowerKW || 0), 0);
+    const pts = p.NumberOfPoints > 0 ? p.NumberOfPoints : Math.max(1, conns.reduce((t, k) => t + (k.Quantity > 0 ? k.Quantity : 1), 0));
+    const mi = miles(metres(c, { lat: a.Latitude, lng: a.Longitude }));
+    if (mi > EV_RADIUS + 0.05) continue;
+    sites.push({ n: tidy(a.Title) || tidy(a.AddressLine1) || "Charging point", t: tidy(a.Town), mi: Math.round(mi * 10) / 10, kw: Math.round(kw), pts });
+  }
+  if (!sites.length) return { name, none: true, r: EV_RADIUS };
+  sites.sort((x, y) => x.mi - y.mi);
+  return {
+    name,
+    r: EV_RADIUS,
+    sites: sites.length,
+    points: sites.reduce((t, s) => t + s.pts, 0),
+    rapid: sites.filter((s) => s.kw >= RAPID_KW).length,
+    near: sites.slice(0, 6)
+  };
+}
+async function evFor(env, place, fetchImpl) {
+  if (place.county || !env.OCM_KEY) return { none: true };
+  const key = "ev:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 14)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return { none: true };
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA4 }, 1e4);
+    if (!r.ok) return rec ? rec.v : { none: true };
+    const v = evSummary(await r.json(), c, place.name);
+    await kvPut(env, key, v, 30);
+    return v;
+  } catch (e) {
+    return rec ? rec.v : { none: true };
+  }
+}
+
 // src/address.js
 var IDEAL_API = "https://api.ideal-postcodes.co.uk/v1";
 function idealGet(env, path, fetchImpl) {
@@ -2076,7 +2150,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2106,7 +2180,7 @@ async function handle(request, env, ctx) {
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, ocm: !!env.OCM_KEY, kv: !!env.AD });
   }
   if (path === "/ae-data/rates.json") {
     const r = await getRates(env, ctx);
@@ -2144,10 +2218,10 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : await schoolsFor(env, place);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
   if (path === "/ae-data/flood/street") {
