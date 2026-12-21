@@ -395,6 +395,7 @@
     return null;
   }
   function cvSliders(root){
+    if(root.querySelector('.gc-pv,.gc-ch'))return;
     [].forEach.call(root.querySelectorAll('.cx-f input[type=text],.gc-f input[type=text]'),function(inp){
       if(inp.getAttribute('data-cs'))return;inp.setAttribute('data-cs','1');
       var wrap=inp.parentNode,lab=inp.closest('label');if(!lab||!wrap||wrap===lab)return;
