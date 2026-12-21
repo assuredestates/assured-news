@@ -85,7 +85,7 @@ const PX_PHOTO = {
   bham: ["1719669753130-38c2245c014b", "Narrowboats in the canal basin near Brindleyplace, central Birmingham", "50% 50%"],
   walsall: ["1653478344992-f6766a5c985f", "Victorian red-brick buildings in Walsall", "50% 60%"],
   solihull: ["1697055783300-c9b593501aa7", "Solihull town centre from the air, with a church spire among autumn trees", "50% 55%"],
-  stoke2: ["1616874677279-3ef0e41027e5", "The clock tower of Burslem's old town hall, Stoke-on-Trent", "80% 40%"], sutton: ["1642193928196-5d6f07892e53", "Morning haze over rooftops in Sutton Coldfield", "50% 55%"],
+  stoke2: ["1616874677279-3ef0e41027e5", "The clock tower of Burslem's old town hall, Stoke-on-Trent", "80% 40%"], sutton: ["1642193928196-5d6f07892e53", "Morning haze over rooftops in Sutton Coldfield", "50% 55%"], calcdesk: ["1709880945165-d2208c6ad2ec", "A calculator on a desk beside printed charts", "50% 60%"],
   stafford2: ["1453170274705-39f988a5b1ec", "Homes and farmland around Stafford, seen from the air near Brocton", "50% 60%"], coventry2: ["1651589198784-5c9ddca3ceee", "The Coventry skyline and its spires at dusk", "50% 55%"],
   wolv2: ["1509881511796-3a0c5a059ec1", "West Park, Wolverhampton, from the air in autumn", "50% 50%"], bham2: ["1548860258-be5cfff4f165", "The Selfridges building at the Bullring, Birmingham", "50% 50%"],
   lichfield: ["1775883513933-c497c933821d", "The three spires of Lichfield Cathedral above a park with spring flowers", "50% 28%"], dudley: ["1615469309092-35a9530b2da0", "Canal basin and old works at the Black Country Living Museum in Dudley", "50% 50%"],
@@ -392,7 +392,7 @@ function pxCalcHub(b, head, body) {
   const t = pxTxt(b, c, sec), cr = /<div class="crumbs">([\s\S]*?)<\/div>/.exec(t), h1 = /<h1>([\s\S]*?)<\/h1>/.exec(t), le = /<p class="lede">([\s\S]*?)<\/p>/.exec(t), me = /<div class="meta">([\s\S]*?)<\/div>/.exec(t);
   if (!cr || !h1 || !le) return null;
   const facts = me ? [...me[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : [];
-  const edits = [[at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg("sutton", true), crumbs: cr[1].trim(), kick: "Free tools", h1: h1[1].trim(), lede: le[1].trim(), facts,
+  const edits = [[at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg("calcdesk", true), crumbs: cr[1].trim(), kick: "Free tools", h1: h1[1].trim(), lede: le[1].trim(), facts,
     btns: pxBtn("px-w", "Start with stamp duty", "#stamp-duty") + pxBtn("px-o", "Get a free valuation", "/sell#form") }) + PX_STOP)],
     [c, sec - c, fxBytes('<ul class="cc-cards cc-hub">' + PX_CALC.map((x, i) => pxCard(x, i, "#" + x[0])).join("") + "</ul>")]];
   const strip = pxSold("mix", "px-grey");
