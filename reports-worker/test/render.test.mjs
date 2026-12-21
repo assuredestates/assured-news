@@ -171,7 +171,8 @@ test("worker serves the reports and leaves everything else to the main site", as
     r = await get("/house-prices/zz99");
     assert.equal(r.status, 404); assert.equal(r.headers.get("x-robots-tag"), "noindex");
     r = await get("/house-prices/sitemap.xml");
-    assert.equal(r.status, 200); assert.equal(((await r.text()).match(/<loc>/g) || []).length, pages.length);
+    assert.equal(r.status, 200); const thinN = Object.values(read("street/thin.json")).reduce((a, v) => a + v.length, 0);
+    assert.ok(thinN > 0); assert.equal(((await r.text()).match(/<loc>/g) || []).length, pages.length - thinN);
     r = await get("/glossary");
     assert.equal(await r.text(), SHELL, "other addresses go to the main site untouched");
     r = await get("/house-prices-guide");

@@ -907,7 +907,7 @@ function streetPage(sd, slug, index, base = "https://assuredestates.co.uk", opt 
     toc,
     cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: sd.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
+  return { path, title, desc, h1, built: sd.built, main, noindex: Number(s.n) < STREET_MIN, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
 }
 function investFragment(t, index, live = {}) {
   const hasReport = new Set(index.districts.map((d) => d.d));
@@ -1370,7 +1370,8 @@ function notFoundPage() {
 </article></div></div>`;
   return { path: "", title: "Report not found", desc: "", h1: "We do not have a report for that place yet", main, noindex: true, status: 404 };
 }
-function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}) {
+var STREET_MIN = 10;
+function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}, thin = {}) {
   const added = index.added || {}, at = (k) => added[k] && added[k] > index.built ? added[k] : index.built;
   const urls = [
     ["/market-reports", index.built],
@@ -1381,7 +1382,7 @@ function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}) 
     ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]),
     ["/probate-valuation", index.built],
     ["/sell-at-auction", "2026-12-21"],
-    ...Object.keys(streets).flatMap((d) => streets[d].map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))
+    ...Object.keys(streets).flatMap((d) => streets[d].filter((u) => !(thin[d] || []).includes(u)).map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -2141,7 +2142,7 @@ var index_default = {
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
-      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({})), await data(env, "street/thin.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       const sf = /^\/sell-my-house-fast-([a-z0-9-]+)$/.exec(p);
       if (sf) {
         const town = index.towns.find((t2) => t2.slug === sf[1]);

@@ -959,7 +959,8 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
     body: salesSec + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
     toc, cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."],
   });
-  return { path, title, desc, h1, built: sd.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
+  // Thin street pages (fewer than STREET_MIN sales in two years) stay open to visitors but are kept out of Google.
+  return { path, title, desc, h1, built: sd.built, main, noindex: Number(s.n) < STREET_MIN, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
 }
 
 // ---------- rents and yields for investors: a block the main site adds to its /property-auction-<town> pages ----------
@@ -1456,14 +1457,17 @@ export function notFoundPage() {
   return { path: "", title: "Report not found", desc: "", h1: "We do not have a report for that place yet", main, noindex: true, status: 404 };
 }
 
-export function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}) {
+// Street pages with fewer sales than this in two years are marked noindex and left out of the sitemap (thanby, 21 Dec 2026).
+export const STREET_MIN = 10;
+
+export function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}, thin = {}) {
   // lastmod = when the page's figures last changed (index.built only moves with the sales data), or the day the page
   // first appeared if that is later (index.added, written by reports.py).
   const added = index.added || {}, at = (k) => (added[k] && added[k] > index.built ? added[k] : index.built);
   const urls = [["/market-reports", index.built], ...index.towns.map((t) => [townUrl(t.slug), at("t:" + t.slug)]), ...index.districts.map((d) => [distUrl(d.d), at("d:" + d.d)]),
     ...index.towns.map((t) => [valUrl(t.slug), at("t:" + t.slug)]), ...index.towns.map((t) => [fastUrl(t.slug), at("t:" + t.slug)]),
     ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]), ["/probate-valuation", index.built], ["/sell-at-auction", "2026-12-21"],
-    ...Object.keys(streets).flatMap((d) => streets[d].map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))];
+    ...Object.keys(streets).flatMap((d) => streets[d].filter((u) => !(thin[d] || []).includes(u)).map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
 }
