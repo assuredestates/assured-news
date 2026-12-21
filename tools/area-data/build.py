@@ -11,9 +11,11 @@
       (DEFRA modelling, published by OHID Fingertips, Open Government Licence)
   Ofsted results are added to the schools files ("o" per school, by URN)
       (Ofsted monthly management information, latest inspections of state-funded schools, Open Government Licence)
+  site-data/area/nhs.json                 GP practices and NHS dental practices, with their position
+      (NHS Organisation Data Service epraccur/egdpprac, Open Government Licence; postcodes.io, ONS Postcode Directory)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs]
 """
 import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
 
@@ -401,6 +403,116 @@ def air():
     return True
 
 
+# ---------- GP practices and NHS dental practices (NHS Organisation Data Service) ----------
+ODS = "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report="
+PIO_BULK = "https://api.postcodes.io/postcodes"
+# Postcode areas in and around the counties we cover; anything outside BOX is dropped after the lookup.
+NHS_AREAS = {"B", "CV", "DY", "ST", "TF", "SY", "WR", "WS", "WV", "DE", "CW", "HR", "GL", "LE", "NN", "OX"}
+NOT_HIGH_STREET = re.compile(r"orthodont|community dental|domiciliary|sedation|oral surgery|special care|prison|\bhmp\b|"
+                             r"\bhmyoi\b|young offender|immigration|out of hours|urgent|walk.?in|\bcds\b|salaried|"
+                             r"hospital|university|dental school|training", re.I)
+SMALL = {"and", "of", "the", "at", "on", "in", "for", "by", "&"}
+KEEP_UPPER = {"NHS", "GP", "UK", "PMS", "GMS", "APMS", "LLP", "MDS", "BDS", "II", "III", "ABC", "DR", "ST"}
+
+
+def tidy_name(n):
+    words = re.sub(r"\s+", " ", (n or "").strip()).split(" ")
+    out = []
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if w in KEEP_UPPER and w not in ("DR", "ST"):
+            out.append(w)
+        elif lw in ("dr", "dr."):
+            out.append("Dr")
+        elif lw in ("st", "st."):
+            out.append("St")
+        elif i > 0 and lw in SMALL:
+            out.append(lw)
+        else:
+            t = "-".join(x[:1].upper() + x[1:].lower() for x in w.split("-"))
+            t = re.sub(r"'S\b", "'s", t)
+            t = re.sub(r"^Mc([a-z])", lambda m: "Mc" + m.group(1).upper(), t)
+            out.append(t)
+    return " ".join(out)
+
+
+def ods_rows(report):
+    raw = get(ODS + report, timeout=300).decode("latin1")
+    return list(csv.reader(io.StringIO(raw)))
+
+
+def geocode(pcs):
+    out = {}
+    pcs = sorted(set(pcs))
+    for i in range(0, len(pcs), 100):
+        chunk = pcs[i:i + 100]
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(PIO_BULK, data=json.dumps({"postcodes": chunk}).encode(),
+                                             headers=dict(UA, **{"Content-Type": "application/json"}))
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    res = json.load(r).get("result") or []
+                for x in res:
+                    g = x.get("result")
+                    if g and g.get("latitude") is not None:
+                        out[x["query"]] = (round(g["latitude"], 5), round(g["longitude"], 5))
+                break
+            except Exception as e:
+                print("postcodes.io retry", i, str(e)[:80])
+                import time; time.sleep(3 * (attempt + 1))
+    return out
+
+
+def nhs():
+    """site-data/area/nhs.json: active GP practices ("g") and NHS dental practices ("d") in and around the counties we
+    cover, as [name, lat, lng, postcode]. Source: NHS Organisation Data Service (epraccur, egdpprac), Open Government
+    Licence; positions from postcodes.io (ONS Postcode Directory, Open Government Licence)."""
+    try:
+        gp, dent = ods_rows("epraccur"), ods_rows("egdpprac")
+    except Exception as e:
+        print("NO ODS FILES:", str(e)[:120]); return False
+    if INSPECT:
+        from collections import Counter
+        for label, rows in (("epraccur", gp), ("egdpprac", dent)):
+            print(label, "rows", len(rows), "width", Counter(len(r) for r in rows).most_common(3))
+            for c in (12, 13, 25):
+                print("  col", c + 1, Counter(r[c] for r in rows if len(r) > c).most_common(8))
+    def pick(rows, is_gp):
+        keep, seen = [], set()
+        for r in rows:
+            if len(r) < 13 or r[12].strip().upper() not in ("ACTIVE", "A"): continue
+            if is_gp and len(r) > 25 and r[25].strip() not in ("RO76", "4"): continue
+            name, pc = r[1].strip(), norm_pc(r[9])
+            if not name or not pc or pc.split(" ")[0].rstrip("0123456789") not in NHS_AREAS: continue
+            if not is_gp and NOT_HIGH_STREET.search(name): continue
+            key = (re.sub(r"[^a-z0-9]", "", name.lower()), pc)
+            if key in seen: continue
+            seen.add(key)
+            keep.append((tidy_name(name), pc))
+        return keep
+    g, d = pick(gp, True), pick(dent, False)
+    print("nhs candidates:", len(g), "gp,", len(d), "dental")
+    where = geocode([x[1] for x in g + d])
+    def place(lst):
+        out = []
+        for name, pc in lst:
+            ll = where.get(pc)
+            if not ll or not (BOX[0] <= ll[0] <= BOX[1] and BOX[2] <= ll[1] <= BOX[3]): continue
+            out.append([name, ll[0], ll[1], pc])
+        out.sort(key=lambda x: (x[0], x[3]))
+        return out
+    G, Dn = place(g), place(d)
+    print("nhs kept:", len(G), "gp,", len(Dn), "dental; postcodes found", len(where))
+    if INSPECT:
+        for x in G[:5] + Dn[:5]: print("  sample", x)
+    if len(G) < 300 or len(Dn) < 300:
+        print("TOO FEW NHS PRACTICES, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "nhs.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "ods", "g": G, "d": Dn}, f, separators=(",", ":"), ensure_ascii=False)
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -410,5 +522,6 @@ if __name__ == "__main__":
     ok3 = stations() if not only or "stations" in only else False
     ok4 = ofsted(ds) if not only or "ofsted" in only else False
     ok5 = air() if not only or "air" in only else False
-    if not (ok1 or ok2 or ok3 or ok4 or ok5):
+    ok6 = nhs() if not only or "nhs" in only else False
+    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6):
         sys.exit(1)
