@@ -154,7 +154,7 @@ html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a
 /* Tables, 21 Dec 2026: light header, room to breathe, shaded rows, strong prices, price-range bars, cards on phones */
 .rp .rp-sc{border:1px solid #D8DDE2;border-radius:0;background:#fff}
 .rp .rp-tb{font-size:15.5px;font-variant-numeric:tabular-nums}
-.rp .rp-tb th{background:#F4F6F8;color:#56606A;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid #1E2328}
+.rp .rp-tb th{background:#F3F5F7;color:#5B6B7A;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #C9D2DB}
 .rp .rp-tb td{padding:14px 16px;border-top:1px solid #E6E9ED;vertical-align:middle}
 @media(max-width:600px){.rp .rp-tb th,.rp .rp-tb td{padding:11px 7px}.rp .rp-tb{font-size:14.5px}.rp .rp-tb th{font-size:11px;letter-spacing:.03em}}
 .rp .rp-tb tbody tr:first-child td{border-top:0}
@@ -165,12 +165,12 @@ html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a
 .rp .rp-tb td a{font-weight:600}
 .rp .rp-rg{display:block;position:relative;height:6px;background:#E6E9ED;margin:0 0 6px;max-width:160px}
 .rp .rp-rg i{position:absolute;top:0;bottom:0;background:#2F4558}
-.rp .rp-tb td.rp-h{font-size:13px;color:#56606A;text-align:right;white-space:nowrap}
-@media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
-.rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 0 0 4px;padding:0;border:0;border-radius:0;background:none;color:#8FA5B7;vertical-align:-5px;cursor:pointer}.rp .rp-sv svg{width:16px;height:16px}
+.rp .rp-tb td.rp-h{font-size:13.5px;color:#5B6B7A;text-align:left}.rp .rp-tb td.rp-n.rp-h{text-align:right;white-space:nowrap}
+@media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb td.rp-s:has(>.rp-sv){padding-left:40px;text-indent:-24px}.rp .rp-tb td{height:52px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
+.rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:18px;height:24px;margin:0 6px 0 0;padding:0;border:0;border-radius:0;background:none;color:#8FA5B7;vertical-align:-5px;cursor:pointer}.rp .rp-sv svg{width:16px;height:16px}
 .rp .rp-sv:hover,.rp .rp-sv[aria-expanded=true]{background:none;color:#1E2328}
 html.rs .rp .rp-sv{border-radius:50%}
-@media(max-width:760px){.rp .rp-sv{display:inline-flex;margin:0 0 0 6px}}
+@media(max-width:760px){.rp .rp-sv{display:inline-flex;margin:0 6px 0 0}}
 @media(max-width:600px){
 .rp .rp-tb.rp-cards,.rp .rp-tb.rp-cards tbody{display:block}
 .rp .rp-tb.rp-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -703,7 +703,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   }
 
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
-  const streetRows = (a) => { const mx = Math.max(...a.map((s) => s.hi || 0)); return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join(""); };
+  const streetRows = (a) => { const mx = Math.max(...a.map((s) => s.hi || 0)); return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join(""); };
   let streets = "";
   if (t.top && t.top.length) {
     streets += `<h2 id="top">Most expensive streets in ${esc(name)}</h2>
@@ -796,7 +796,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
   if (streets.length) {
     const SHOW = 25;
     const smx = Math.max(...streets.map((x) => x.hi || 0));
-    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, smx)}</tr>`).join("");
+    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, smx)}</tr>`).join("");
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") +
@@ -1173,7 +1173,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     streets = `<h2 id="streets">Where homes sell in ${esc(name)}</h2>
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
-        p.streets.map((s, i, a) => `<tr><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""));
+        p.streets.map((s, i, a) => `<tr><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""));
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${sName(s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
       streets += `<div class="rp-two"><div><h3 id="top">Most expensive streets in ${esc(name)}</h3><ol class="rp-rank">${p.top.map(li).join("")}</ol></div>` +
