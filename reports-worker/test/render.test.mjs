@@ -264,5 +264,5 @@ test("report, valuation and neighbourhood pages open with the photo top and take
 });
 
 test("wording the owner ruled out is on no page: 'honest', 'real person', 'launching soon'", () => {
-  for (const p of pages) assert.ok(!/\bhonest(ly|y)?\b|real person|launching soon/i.test(p.main + " " + p.title + " " + p.desc), p.path);
+  for (const p of pages) assert.ok(!/\bhonest(ly|y)?\b|real person|launching soon|\bwe reply\b/i.test(p.main + " " + p.title + " " + p.desc), p.path);
 });

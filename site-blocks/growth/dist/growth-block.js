@@ -33,6 +33,11 @@ const GF_CSS = `<style id="gf-css">
 .gf-card>p{color:#5B5E66;font-size:15px;line-height:1.5;margin:0 0 16px}
 .gf-card>small,.gf-form small{display:block;margin-top:12px;color:#5B5E66;font-size:13px;line-height:1.45}
 .gf-card small a{text-decoration:underline;text-underline-offset:2px}
+.gf-cw,.gf-card>p.gf-cw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.gf-cw a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none!important;text-align:center;white-space:nowrap;box-sizing:border-box}
+.gf-cw a.gf-call{background:#fff;color:#2F4558!important;border:1px solid #2F4558}
+.gf-cw a.gf-wa{background:#25D366;color:#fff!important;border:1px solid #25D366}
+.gf-cw a:hover{filter:brightness(.96)}
 .gf-form{display:grid;gap:11px;margin:0}
 .gf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gf-form label,.gf-form legend{display:grid;gap:5px;font-weight:600;font-size:14px;line-height:1.3;color:#181A1F;padding:0}
@@ -94,7 +99,7 @@ function gfForm(v) {
     + '<button type="submit">' + t.b + "</button>"
     + '<small>We use these details to contact you about your enquiry and never share them. <a href="/privacy">Privacy notice</a>.</small></form>';
 }
-const GF_ALT = '<small>Or call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</small>';
+const GF_ALT = '<p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>';
 function gfBox(v, side) {
   const t = GF_TEXT[v];
   return '<div class="' + (side ? "box " : "") + 'gf-card" id="gf"><h3>' + t.h + "</h3><p>" + t.p + "</p>" + gfForm(v) + GF_ALT + "</div>";
