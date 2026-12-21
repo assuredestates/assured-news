@@ -125,6 +125,7 @@ function rsPortals(h) {
   h = h.slice(0, i) + RS_PORTALS + h.slice(i);
   // footer Estate agency column: How we market (how-we-market thread, 21 Dec 2026)
   if (h.indexOf('<a href="/how-we-market">') < 0) h = h.replace('<li><a href="/estate-agency">How it works</a></li>', '<li><a href="/estate-agency">How it works</a></li><li><a href="/how-we-market">How we market your home</a></li>');
+  if (h.indexOf('<li><a href="/how-we-market-commercial">') < 0) h = h.replace('<li><a href="/how-we-market">How we market your home</a></li>', '<li><a href="/how-we-market">How we market your home</a></li><li><a href="/how-we-market-commercial">How we market your commercial property</a></li>');
   return h;
 }
 
