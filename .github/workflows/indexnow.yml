@@ -12,7 +12,11 @@ on:
         required: false
         default: changed
       urls:
-        description: "For mode list: page addresses, one per line"
+        description: "For mode list: page addresses, separated by spaces, commas or new lines"
+        required: false
+        default: ""
+      endpoint:
+        description: "Leave empty for api.indexnow.org (all engines), or e.g. https://www.bing.com/indexnow to test one engine"
         required: false
         default: ""
 permissions:
@@ -32,3 +36,4 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode || 'changed' }}
           URLS: ${{ github.event.inputs.urls }}
+          ENDPOINT: ${{ github.event.inputs.endpoint }}
