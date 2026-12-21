@@ -53,9 +53,10 @@
       ".ae-tile span{display:block;font-size:13px;line-height:1.35;color:#4a545e}",
       ".ae-tile b small{font-size:15px;font-weight:600}",
       "@media (max-width:700px){.ae-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      ".ae-bars{margin:12px 0;display:grid;gap:7px}",
-      ".ae-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:14px}",
-      ".ae-bar i{display:block;height:16px;background:#eef1f4;position:relative}",
+      ".ae-bars{margin:14px 0 6px;display:grid;gap:9px;max-width:680px}",
+      ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
+      "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
+      ".ae-bar i{display:block;height:18px;background:#eef1f4;position:relative}",
       ".ae-bar i em{position:absolute;left:0;top:0;bottom:0;display:block}",
       ".ae-bar b{text-align:right}",
       ".ae-epc{display:grid;gap:4px;margin:14px 0;max-width:560px}",
@@ -307,16 +308,12 @@
       css();
       var title = "Broadband in " + esc(b.name);
       var head = holder.tagName === "DETAILS" ? '<summary><h2 id="broadband">' + title + "</h2></summary>" : '<h2 id="broadband">' + title + "</h2>";
-      var h = head + "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often.</p>";
-      h += '<div class="ae-tiles">' +
-        '<div class="ae-tile"><b>' + b.gig + '%</b><span>can get gigabit broadband (1,000 Mbps)</span></div>' +
-        '<div class="ae-tile"><b>' + b.ultra + '%</b><span>can get ultrafast (300 Mbps or more)</span></div>' +
-        '<div class="ae-tile"><b>' + b.sf + '%</b><span>can get superfast (30 Mbps or more)</span></div>' +
-        '<div class="ae-tile"><b>' + n0(b.med) + '<small> Mbps</small></b><span>typical top download speed</span></div></div>';
-      h += '<div class="ae-bars" aria-hidden="true">' +
-        [["Gigabit", b.gig, "#257de0"], ["Ultrafast", b.ultra, "#00b894"], ["Superfast", b.sf, "#f2a600"]].map(function (x) {
+      var h = head + "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
+      h += '<div class="ae-bars" role="img" aria-label="Gigabit ' + b.gig + '%, ultrafast ' + b.ultra + '%, superfast ' + b.sf + '% of homes">' +
+        [["Gigabit, 1,000 Mbps", b.gig, "#257de0"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600"]].map(function (x) {
           return '<div class="ae-bar"><span>' + x[0] + '</span><i><em style="width:' + x[1] + "%;background:" + x[2] + '"></em></i><b>' + x[1] + "%</b></div>";
         }).join("") + "</div>";
+      h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
       h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband checker</a>.</p>';
       holder.innerHTML = h;
       holder.hidden = false;

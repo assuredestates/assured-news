@@ -1,4 +1,4 @@
-// data-worker/src/site-js.gen.js
+// src/site-js.gen.js
 var site_js_gen_default = `/* Assured Estates live data: base rate, address finder, energy ratings, broadband. Served by the Worker
    "assured-data" at /ae-data/site.js; the Worker puts window.__aeDataOn (the parts switched on) in front of it.
    Every part only adds to a page and quietly does nothing if its data is missing. ?ae-try=1 shows every part for
@@ -54,9 +54,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-tile span{display:block;font-size:13px;line-height:1.35;color:#4a545e}",
       ".ae-tile b small{font-size:15px;font-weight:600}",
       "@media (max-width:700px){.ae-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      ".ae-bars{margin:12px 0;display:grid;gap:7px}",
-      ".ae-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:14px}",
-      ".ae-bar i{display:block;height:16px;background:#eef1f4;position:relative}",
+      ".ae-bars{margin:14px 0 6px;display:grid;gap:9px;max-width:680px}",
+      ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
+      "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
+      ".ae-bar i{display:block;height:18px;background:#eef1f4;position:relative}",
       ".ae-bar i em{position:absolute;left:0;top:0;bottom:0;display:block}",
       ".ae-bar b{text-align:right}",
       ".ae-epc{display:grid;gap:4px;margin:14px 0;max-width:560px}",
@@ -308,16 +309,12 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       css();
       var title = "Broadband in " + esc(b.name);
       var head = holder.tagName === "DETAILS" ? '<summary><h2 id="broadband">' + title + "</h2></summary>" : '<h2 id="broadband">' + title + "</h2>";
-      var h = head + "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often.</p>";
-      h += '<div class="ae-tiles">' +
-        '<div class="ae-tile"><b>' + b.gig + '%</b><span>can get gigabit broadband (1,000 Mbps)</span></div>' +
-        '<div class="ae-tile"><b>' + b.ultra + '%</b><span>can get ultrafast (300 Mbps or more)</span></div>' +
-        '<div class="ae-tile"><b>' + b.sf + '%</b><span>can get superfast (30 Mbps or more)</span></div>' +
-        '<div class="ae-tile"><b>' + n0(b.med) + '<small> Mbps</small></b><span>typical top download speed</span></div></div>';
-      h += '<div class="ae-bars" aria-hidden="true">' +
-        [["Gigabit", b.gig, "#257de0"], ["Ultrafast", b.ultra, "#00b894"], ["Superfast", b.sf, "#f2a600"]].map(function (x) {
+      var h = head + "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
+      h += '<div class="ae-bars" role="img" aria-label="Gigabit ' + b.gig + '%, ultrafast ' + b.ultra + '%, superfast ' + b.sf + '% of homes">' +
+        [["Gigabit, 1,000 Mbps", b.gig, "#257de0"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600"]].map(function (x) {
           return '<div class="ae-bar"><span>' + x[0] + '</span><i><em style="width:' + x[1] + "%;background:" + x[2] + '"></em></i><b>' + x[1] + "%</b></div>";
         }).join("") + "</div>";
+      h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
       h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\\'s broadband checker</a>.</p>';
       holder.innerHTML = h;
       holder.hidden = false;
@@ -344,7 +341,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
 })();
 `;
 
-// data-worker/src/util.js
+// src/util.js
 var JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "x-robots-tag": "noindex" };
 function json(body, status = 200, maxAge = 0) {
   const h = Object.assign({}, JSON_HEADERS, {
@@ -417,7 +414,7 @@ function median(v) {
   return !n ? 0 : n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2;
 }
 
-// data-worker/src/rates.js
+// src/rates.js
 var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
 var MPC_DATES = [
   "2026-02-05",
@@ -511,7 +508,7 @@ async function getRates(env, ctx, fetchImpl = fetch) {
   return await refresh();
 }
 
-// data-worker/src/address.js
+// src/address.js
 var IDEAL_API = "https://api.ideal-postcodes.co.uk/v1";
 function idealGet(env, path, fetchImpl) {
   return (fetchImpl || fetchWithTimeout)(IDEAL_API + path, {
@@ -558,7 +555,7 @@ async function resolve(env, id, fetchImpl) {
   }
 }
 
-// data-worker/src/epc.js
+// src/epc.js
 var EPC_API = "https://api.get-energy-performance-data.communities.gov.uk";
 var BANDS = ["A", "B", "C", "D", "E", "F", "G"];
 async function epcGet(env, path, fetchImpl) {
@@ -686,7 +683,7 @@ async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
   return v;
 }
 
-// data-worker/src/sitedata.js
+// src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
 async function dataJson(env, path, fetchImpl) {
   const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
@@ -785,7 +782,7 @@ async function streetInfo(env, d, slug, fetchImpl) {
   return { name: st.s, postcodes: pcs };
 }
 
-// data-worker/src/broadband.js
+// src/broadband.js
 var OFCOM_API = "https://api-proxy.ofcom.org.uk/broadband/coverage/";
 var SAMPLE = 10;
 function bestDown(p) {
@@ -871,7 +868,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
   };
 }
 
-// data-worker/src/index.js
+// src/index.js
 var PARTS = ["rates", "address", "epc", "street", "broadband"];
 function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));

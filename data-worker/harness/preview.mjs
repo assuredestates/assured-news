@@ -63,7 +63,7 @@ async function shotOf(page, sel, file, pad = 24) {
   const b = await el.boundingBox();
   const vw = page.viewportSize().width;
   const y = Math.max(0, b.y - pad - 90);
-  await page.evaluate(() => { document.querySelectorAll("header, .nv, .hx, [class*=sticky]").forEach((h) => { if (getComputedStyle(h).position === "fixed" || getComputedStyle(h).position === "sticky") h.style.visibility = "hidden"; }); });
+  await page.evaluate(() => { document.querySelectorAll("header, .nv, .hx, [class*=sticky]").forEach((h) => { if (getComputedStyle(h).position === "fixed" || getComputedStyle(h).position === "sticky") h.style.visibility = "hidden"; }); document.querySelectorAll("a").forEach((x) => { if (/^skip to/i.test(x.textContent.trim())) x.style.display = "none"; }); });
   await page.screenshot({ path: out + "/" + file, clip: { x: 0, y: b.y - pad + (await page.evaluate(() => window.scrollY)), width: vw, height: Math.min(b.height + pad * 2, 2400) }, fullPage: true, type: "jpeg", quality: 82 });
   console.log("saved", file);
   return true;
