@@ -5,6 +5,9 @@ import { fetchWithTimeout, cleanDistrict } from "./util.js";
 
 const MEM = new Map();
 
+// Bump to make every copy of the data files kept at the edge (up to a day) be fetched again, e.g. after new fields.
+export const DATA_CACHE_V = "2"; // 2: Ofsted results added to the schools files (21 Dec 2026)
+
 export async function dataJson(env, path, fetchImpl) {
   // AREA_URL (optional) points the monthly area files somewhere else, e.g. a branch before it is merged.
   const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
@@ -13,7 +16,7 @@ export async function dataJson(env, path, fetchImpl) {
   const m = MEM.get(url);
   if (m && Date.now() - m.at < 3600000) return m.j;
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + path);
+  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + DATA_CACHE_V + "/" + path);
   if (cache) { try { const hit = await cache.match(ck); if (hit) { const j = await hit.json(); MEM.set(url, { at: Date.now(), j }); return j; } } catch (e) {} }
   let j = null;
   try {
