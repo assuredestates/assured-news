@@ -30,7 +30,7 @@ const mod = await import("data:text/javascript;base64," + Buffer.from(inner + di
 const W = mod.default;
 const ctx = { waitUntil() {} };
 const get = (p, method = "GET") => W.fetch(new Request("https://assuredestates.co.uk" + p, { method }), {}, ctx);
-const want = { "/about": "mews", "/buy": "front-door", "/book-a-valuation": "doorstep", "/our-promise": "garden", "/how-we-market": "townhouse" };
+const want = { "/buy": "front-door", "/book-a-valuation": "doorstep", "/our-promise": "garden", "/how-we-market": "townhouse" };
 let ok = 0;
 for (const [p, k] of Object.entries(want)) {
   const f = raw + "/" + p.slice(1) + ".html";
@@ -52,7 +52,7 @@ for (const [p, k] of Object.entries(want)) {
   ok++;
 }
 // photo route
-for (const k of Object.keys(want).map((p) => want[p])) {
+for (const k of [...Object.values(want), "mews"]) {
   const r = await get("/site-photos/viewings/" + k + "-640.jpg");
   assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "image/jpeg");
   assert.ok(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(media + k + "-640.jpg")));
@@ -64,6 +64,8 @@ let before = globalThis.__inner;
 const bad = await get("/site-photos/viewings/garden-2400.jpg"); assert.equal(bad.status, 404); assert.equal(globalThis.__inner, before + 1, "unknown size goes to the rest of the Worker");
 const bad2 = await get("/site-photos/other/x.jpg"); assert.equal(bad2.status, 404);
 // pages not on the list pass straight through, POST passes through
+before = globalThis.__inner;
+if (fs.existsSync(raw + "/about.html")) { const ab = await (await get("/about")).text(); assert.equal(ab, fs.readFileSync(raw + "/about.html", "utf8"), "/about is left alone"); assert.equal(ab.indexOf("vw-pic"), -1); console.log("/about             no photo, page unchanged"); }
 before = globalThis.__inner;
 const other = await get("/contact"); assert.equal(globalThis.__inner, before + 1); assert.equal(other.headers.get("x-inner"), fs.existsSync(raw + "/contact.html") ? "1" : null);
 const post = await W.fetch(new Request("https://assuredestates.co.uk/about", { method: "POST", body: "x" }), {}, ctx); assert.equal(post.status, 200);

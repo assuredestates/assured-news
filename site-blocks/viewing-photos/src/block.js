@@ -2,7 +2,7 @@
 // On 21 December 2026 the owner sent five photos of viewings (thread "Add new viewing photos to the site") and
 // asked for the mews street one on the About page. This block puts each photo on one page, as a plain picture with
 // no caption, no names and no credit, and never beside "our team" or "founders" wording.
-//   /about            mews        own strip between "What we went through" and "What we decided to do differently"
+//   /about            (none)      the mews photo was here until 21 Dec 2026 16:57 UTC; taken off at the owner's request
 //   /buy              front-door  under the intro cards (takes the place of the old hallway picture from ae-media.js)
 //   /book-a-valuation doorstep    above "What happens next"
 //   /our-promise      garden      above "While your home is on the market"
@@ -38,9 +38,8 @@ function vwFig(cls, k, sizes, pos) { return '<figure class="vw-pic ' + cls + '">
 
 // [anchor, "before" or "after", html]. The anchor must be on the page exactly once, or the page is left alone.
 const VW_PAGES = {
-  "/about": [['<section class="px-grey"><div class="px-band"><div class="px-head"><div><h2>What we decided to do differently</h2>', "before",
-    '<section class="vw-sec">' + VW_CSS + '<div class="px-band" style="padding-top:0">'
-    + vwFig("vw-strip", "mews", "(max-width: 1240px) 100vw, 1200px", "50% 40%") + "</div></section>"]],
+  // "/about" had the mews photo until 21 Dec 2026 16:57 UTC, when the owner asked for it to be taken off.
+  // The mews files stay in VW_FILES so a page someone already has open still loads its picture.
   "/buy": [['<div class="layout"><article>', "before",
     VW_CSS + vwFig("vw-wide", "front-door", "(max-width: 1240px) 100vw, 1160px", "50% 20%") + '<i class="ae-hero-img" hidden></i>']],
   "/book-a-valuation": [['<h2 id="next">What happens next</h2>', "before",

@@ -6,7 +6,7 @@ no credit, and never beside "our team" or "founders" wording.
 
 | Page | Photo | Where |
 | --- | --- | --- |
-| `/about` | `mews` | own strip between "What we went through" and "What we decided to do differently" |
+| `/about` | (none) | mews photo taken off 21 Dec 2026 at the owner's request (files still served) |
 | `/buy` | `front-door` (cropped to 3:2 from the portrait original) | under the three intro cards; its hidden `<i class="ae-hero-img">` stops `/ae-media.js` adding the old hallway picture there |
 | `/book-a-valuation` | `doorstep` | above "What happens next" |
 | `/our-promise` | `garden` | above "While your home is on the market" |
