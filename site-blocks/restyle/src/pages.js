@@ -1,9 +1,9 @@
 // ---- Resources hub (/guides) and News pages in the new look ----
 const RS_PG = true;
-const RP = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1773665230660-161c58f76c5f" };
-const RP_CAT = [[/auction/i, "leamington"], [/landlord|rent|let/i, "walsall"], [/mortgage|lend/i, "house"], [/interest|rate|bank/i, "birmingham"], [/price/i, "stoke"], [/market|survey/i, "sutton"], [/rule|law|tax|budget/i, "lichfield"]];
+const RP = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5" , terrace: "1562235366-71082ae38803", estate: "1710883727427-59d1ccc368fa", newroad: "1710883727433-7ab092fcfb88", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36"};
+const RP_CAT = [[/auction/i, "row"], [/landlord|rent|let/i, "terrace"], [/mortgage|lend/i, "keys"], [/interest|rate|bank/i, "doors"], [/price/i, "brickst"], [/market|survey/i, "aerial"], [/rule|law|tax|budget/i, "door"]];
 const RP_TOWN = [[/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"], [/birmingham/i, "birmingham"], [/solihull/i, "solihull"], [/coventry/i, "coventry"], [/wolverhampton/i, "wolverhampton"], [/walsall/i, "walsall"], [/lichfield/i, "lichfield"], [/sutton/i, "sutton"], [/leamington/i, "leamington"], [/warwick/i, "warwick"], [/stafford/i, "staffordshire"]];
-const RP_ROT = ["street", "sutton", "house", "staffordshire", "solihull", "warwick"];
+const RP_ROT = ["estate", "bay", "doors2", "newroad", "terrace", "row"];
 function rpKey(text, n) {
   for (const [re, k] of RP_TOWN) if (re.test(text)) return k;
   for (const [re, k] of RP_CAT) if (re.test(text)) return k;
@@ -44,7 +44,7 @@ function rsHub(h, p) {
   const a = h.indexOf('<div class="who">');
   if (a >= 0) {
     const b = h.indexOf("</section>", a);
-    const ph = { w1: "house", w2: "solihull", w3: "sutton", w4: "walsall" };
+    const ph = { w1: "doors", w2: "bay", w3: "terrace", w4: "row" };
     h = h.slice(0, a) + h.slice(a, b).replace(/<div class="wcard (w[1-4])">/g, (x, w) => x + rpImg(ph[w], "hb-ph")) + h.slice(b);
   }
   return h;
