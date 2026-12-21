@@ -1765,6 +1765,8 @@ const GZ_NAMES = { "/contact": "Contact us", "/about": "About us", "/auctions": 
 const GZ_SKIP = /^\/(properties|account|news|local-data|house-prices|admin|auctions\/(lot|api|admin|account))/;
 function gzText(s) { return String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim(); }
 function gzLd(o) { return '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>"; }
+// Our official profiles, listed in the business details so search engines link them to the site.
+const GZ_SAME = ["https://www.instagram.com/assured.estates/", "https://www.tiktok.com/@assured.estates", "https://www.linkedin.com/company/147104509/", "https://www.facebook.com/profile.php?id=61597239700481"];
 function gzAfter(h, path) {
   if (h.includes('\\"@context')) return h; // pages built in the browser from a template carry their own data
   // Business details: one business everywhere (same @id), covering the counties we now serve.
@@ -1776,6 +1778,11 @@ function gzAfter(h, path) {
       if (!it["@id"]) { it["@id"] = GZ_ORG; it.url = GZ_BASE + "/"; changed = true; }
       if (it["@id"] === GZ_ORG && Array.isArray(it.areaServed)) for (const n of ["Worcestershire", "Shropshire"])
         if (!it.areaServed.some((x) => x && x.name === n)) { it.areaServed.push({ "@type": "AdministrativeArea", name: n }); changed = true; }
+      if (it["@id"] === GZ_ORG) {
+        const sa = Array.isArray(it.sameAs) ? it.sameAs : (it.sameAs ? [it.sameAs] : []);
+        for (const u of GZ_SAME) if (!sa.some((x) => String(x).replace(/\/$/, "") === u.replace(/\/$/, ""))) { sa.push(u); changed = true; }
+        if (sa.length) it.sameAs = sa;
+      }
     };
     if (Array.isArray(j["@graph"])) j["@graph"].forEach(fix); else fix(j);
     return changed ? a + JSON.stringify(j).replace(/</g, "\\u003c") + c : all;
