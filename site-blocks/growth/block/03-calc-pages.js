@@ -35,25 +35,25 @@ function gcPick(path, idx) {
   const more = (k) => [[GC_PAGE[k], "Open this calculator on its own page"], ["/calculators", "All calculators"]];
   if ((m = /^\/estate-agents-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
     const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
-    return { k: "sell", pos: "top", h: "What could you walk away with in " + n + "?", price: t && t.med,
-      p: "Slide to the price you hope for and tap your fee." + (t && t.med ? " The sale price starts at the middle price of homes sold in " + n + " in the last 12 months." : ""), more: more("sell") };
+    return { k: "sell", pos: "top", h: "Selling in " + n + " with Assured Estates: what you would keep", price: t && t.med,
+      p: "Slide to the price you hope for. It uses our fee of 1% + VAT, paid on completion." + (t && t.med ? " The sale price starts at the middle price of homes sold in " + n + " in the last 12 months." : ""), more: more("sell") };
   }
   if ((m = /^\/property-auction-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
     const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
-    return { k: "route", pos: "top", h: "Auction or estate agency in " + n + ": which leaves you more?", price: t && t.med,
-      p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
+    return { k: "route", pos: "top", h: "Our estate agency or our auction in " + n + ": which leaves you more?", price: t && t.med,
+      p: "Slide to your price. It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction.", more: more("route") };
   }
-  if (path === "/estate-agency") return { k: "sell", pos: "top", h: "What could you walk away with?", p: "Slide to the price you hope for and tap your fee.", more: more("sell") };
-  if (path === "/auctions") return { k: "route", pos: "top", h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
-  if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
-  if (path === "/buy") return { k: "sdlt", pos: "top", h: "How much stamp duty will you pay?", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf", more: more("sdlt") };
+  if (path === "/estate-agency") return { k: "sell", pos: "top", h: "Selling with Assured Estates: what you would keep", p: "Slide to the price you hope for. It uses our fee of 1% + VAT, paid on completion.", more: more("sell") };
+  if (path === "/auctions") return { k: "route", pos: "top", h: "Our estate agency or our auction: which leaves you more?", p: "Slide to your price. It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction.", more: more("route") };
+  if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Our estate agency or our auction: which leaves you more?", p: "Slide to your price. It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction.", more: more("route") };
+  if (path === "/buy") return { k: "sdlt", pos: "top", h: "Buying through Assured Estates? Your stamp duty", p: "Slide to the price and tap who is buying.", href: "/buy#gf", more: more("sdlt") };
   if ((m = /^\/guides\/([a-z0-9-]+)$/.exec(path))) {
     for (const k of Object.keys(GC_GUIDES)) if (GC_GUIDES[k].includes(m[1])) {
-      const o = { sell: { h: "Work out what you would walk away with", p: "Slide to the price you hope for and tap your fee." },
-        route: { h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go." },
-        sdlt: { h: "Work out your stamp duty", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf" },
-        abuy: { h: "Work out the full cost of buying at auction", p: "What you pay on auction day and in total if you win a lot.", href: "/auctions#gf" },
-        yield: { h: "Work out the rental yield", p: "The yield before mortgage costs and income tax.", href: "/buy#gf" } }[k];
+      const o = { sell: { h: "Selling with Assured Estates: what you would keep", p: "Slide to the price you hope for. It uses our fee of 1% + VAT, paid on completion." },
+        route: { h: "Our estate agency or our auction: which leaves you more?", p: "Slide to your price. It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction." },
+        sdlt: { h: "Buying through Assured Estates? Your stamp duty", p: "Slide to the price and tap who is buying.", href: "/buy#gf" },
+        abuy: { h: "Buying at our auctions: what you would pay", p: "Slide to your winning bid. Our first auction is in late June 2027.", href: "/auctions#gf" },
+        yield: { h: "Investing with us: the rental yield", p: "Slide to the price and the rent. Before mortgage costs and income tax.", href: "/buy#gf" } }[k];
       return Object.assign({ k, pos: "end", more: more(k) }, o);
     }
   }
@@ -79,7 +79,7 @@ const GC_PAGES = {
     title: "Stamp duty calculator for England: 2026 rates | Assured Estates",
     desc: "Work out Stamp Duty Land Tax on a home in England at the current rates, for home movers, first-time buyers and second homes. Free, no sign-up.",
     lede: "Work out the Stamp Duty Land Tax on a home in England at the rates in force now, whether you are moving home, buying for the first time or buying an extra property.",
-    calc: { h: "How much stamp duty will you pay?", p: "Enter the price and who is buying. The answer updates as you type.", href: "/buy#gf" },
+    calc: { h: "How much stamp duty will you pay?", p: "Slide to the price and tap who is buying. The answer updates as you go.", href: "/buy#gf" },
     body: `<h2 id="c2">Stamp duty rates in England</h2><p>These are the residential rates in force since 1 April 2025. You pay each rate only on the part of the price inside that band.</p>
 <table><thead><tr><th>Part of the price</th><th>Moving home</th><th>Extra property</th></tr></thead><tbody><tr><td>Up to &pound;125,000</td><td>0%</td><td>5%</td></tr><tr><td>&pound;125,001 to &pound;250,000</td><td>2%</td><td>7%</td></tr><tr><td>&pound;250,001 to &pound;925,000</td><td>5%</td><td>10%</td></tr><tr><td>&pound;925,001 to &pound;1.5 million</td><td>10%</td><td>15%</td></tr><tr><td>Above &pound;1.5 million</td><td>12%</td><td>17%</td></tr></tbody></table>
 <p>First-time buyers pay nothing on the first &pound;300,000 and 5% from &pound;300,001 to &pound;500,000. Above &pound;500,000 there is no first-time buyer relief and the standard rates apply. Buyers who are not UK residents pay 2% more on every band.</p>
@@ -93,7 +93,7 @@ const GC_PAGES = {
     title: "Cost of selling a house calculator: what you walk away with",
     desc: "Work out what it costs to sell a house and what you would walk away with after the estate agent, solicitor and mortgage. Free, no sign-up.",
     lede: "Put in the price you hope for, the fee you have been quoted and what is left on the mortgage, and see what you would walk away with.",
-    calc: { h: "What would you walk away with?", p: "Change any figure and the answer updates as you type." },
+    calc: { h: "Selling with Assured Estates: what you would keep", p: "Slide to your price. It uses our fee of 1% + VAT, paid on completion." },
     body: `<h2 id="c2">What it costs to sell a house</h2><p>Most sellers pay for four things.</p><ul><li><b>The estate agent.</b> Usually a percentage of the sale price plus VAT, paid on completion. Ask whether there is a tie-in, a withdrawal fee or anything to pay upfront.</li><li><b>The solicitor or conveyancer.</b> The calculator starts at &pound;1,200 including VAT, which is our estimate for a straightforward sale. A leasehold flat usually costs more, so ask for a quote.</li><li><b>An energy performance certificate</b>, if the home does not have one from the last ten years.</li><li><b>Removals</b>, and paying off the mortgage, including any early repayment charge.</li></ul>
 <h2 id="c3">Worked example</h2><p>On a &pound;250,000 sale with an estate agent's fee of 1% + VAT (&pound;3,000), a solicitor at &pound;1,200 and no mortgage, you would walk away with about &pound;245,800.</p>`,
     faq: [["How much does it cost to sell a house?", "For most homes it is the estate agent's fee plus VAT, the solicitor, an energy performance certificate if you need one, and removals. Put your own quotes into the calculator above to see the total, before paying off any mortgage."],
@@ -104,7 +104,7 @@ const GC_PAGES = {
     title: "Auction or estate agent calculator: which leaves you more?",
     desc: "Compare what you would keep selling a house at auction or through an estate agent, including fees and the cost of waiting. Free, no sign-up.",
     lede: "Compare what you would keep selling at auction or on the open market, once the fees and the cost of waiting are taken off.",
-    calc: { h: "Which route leaves you more?", p: "Enter the price you expect each way. Change any figure and the answer updates as you type." },
+    calc: { h: "Which route leaves you more?", p: "Slide to your price. It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction." },
     body: `<h2 id="c2">How to compare the two</h2><p>The open market usually aims for the higher price but takes longer and a buyer can pull out until contracts are exchanged. At auction, contracts are exchanged when the hammer falls and completion is normally 28 days later, so the sale is quicker and certain, but the price can be lower.</p><p>Every month you keep the property costs money: mortgage interest, council tax, insurance and bills. For an empty or inherited home, that cost is often what decides it.</p>
 <h2 id="c3">Worked example</h2><p>A &pound;200,000 home that costs &pound;600 a month to keep. On the open market with an estate agent's fee of 1% + VAT, completing in five months, you keep about &pound;194,600. At auction with a fee of 1.5% + VAT, completing in two months, you keep about &pound;195,200. If the auction price were &pound;10,000 lower, the open market would be ahead.</p>`,
     faq: [["Is it better to sell at auction or through an estate agent?", "It depends on the property and how quickly you need the money. Auction suits homes that need work, tenanted or probate properties and anything hard to mortgage. A home in good order usually does better on the open market."],
@@ -115,7 +115,7 @@ const GC_PAGES = {
     title: "Auction buying costs calculator: fees, deposit and stamp duty",
     desc: "Work out what you pay on auction day and the full cost of buying a property at auction: deposit, buyer's fee, stamp duty and solicitor.",
     lede: "See what you would pay on auction day and in total if your bid wins: the deposit, the buyer's fee, stamp duty and your solicitor.",
-    calc: { h: "What does it cost to buy at auction?", p: "Enter your winning bid. Change any figure and the answer updates as you type.", href: "/auctions#gf" },
+    calc: { h: "What does it cost to buy at auction?", p: "Slide to your winning bid. The answer updates as you go.", href: "/auctions#gf" },
     body: `<h2 id="c2">What you pay, and when</h2><ul><li><b>On auction day:</b> the deposit, usually 10% of your bid, and the auction house's buyer's fee.</li><li><b>Within about 28 days:</b> the rest of the price, on completion.</li><li><b>Within 14 days of completion:</b> stamp duty, usually paid by your solicitor.</li><li><b>Along the way:</b> your solicitor, a survey if you want one, and anything the seller has added in the special conditions, such as their search fees.</li></ul>
 <h2 id="c3">Worked example</h2><p>A winning bid of &pound;150,000 with a 10% deposit and a buyer's fee of 1.5% + VAT. On the day you pay &pound;15,000 deposit and &pound;2,700 in fees. With &pound;500 stamp duty for a home mover and &pound;1,500 for a solicitor, the total cost of buying is about &pound;154,700.</p>`,
     faq: [["What fees do buyers pay at auction?", "A buyer's fee to the auction house, sometimes called a buyer's premium or administration fee, on top of the winning bid. It varies a lot between auction houses, so check before you bid."],
@@ -126,7 +126,7 @@ const GC_PAGES = {
     title: "Rental yield calculator: gross and net yield on a buy-to-let",
     desc: "Work out the gross and net rental yield on a buy-to-let, including empty weeks, running costs and stamp duty. Free, no sign-up.",
     lede: "Work out the gross and net yield on a rental property, with empty weeks, running costs and stamp duty taken into account.",
-    calc: { h: "What yield would it give you?", p: "Enter the price and the rent. Change any figure and the answer updates as you type.", href: "/buy#gf" },
+    calc: { h: "What yield would it give you?", p: "Slide to the price and the rent. The answer updates as you go.", href: "/buy#gf" },
     body: `<h2 id="c2">Gross and net yield</h2><p><b>Gross yield</b> is a full year's rent divided by the purchase price. It is the quick figure used to compare properties.</p><p><b>Net yield</b> takes off the weeks the property is empty and the yearly running costs, and divides by everything it cost you to buy: the price, stamp duty, and your solicitor and survey. It is the fuller figure.</p>
 <h2 id="c3">Worked example</h2><p>A &pound;150,000 property let at &pound;850 a month brings in &pound;10,200 a year, a gross yield of 6.8%. Allow two empty weeks and &pound;1,000 of running costs, and add &pound;8,000 stamp duty and &pound;2,000 of buying costs, and the net yield is about 5.5%.</p>`,
     faq: [["What is a good rental yield?", "It depends on the area and the type of property. Yields are usually higher where prices are lower, and a higher yield often comes with more management and more risk. Compare like with like, and look at the net figure."],

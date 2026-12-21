@@ -1,6 +1,6 @@
 // ---- Growth v1 (2): one calculator on every page where it helps, set up for that page (the way lenders put a
 // loan calculator on each product page), with a next step that leads into the enquiry form on the same page; and a
-// page of its own for each calculator. The fees are boxes the visitor can change; no fee of ours is stated here. ----
+// page of its own for each calculator. Selling calculators use our own fees (1% + VAT, auction 1.5% + VAT). ----
 const GC_FEES = { agency: 1, auction: 1.5, auctionMin: 2000 };
 const GC_CHECKED = "20 December 2026";
 const GC_CSS = `<style id="gc-css">
@@ -88,13 +88,14 @@ const gcFine = (inner) => '<details class="gc-fine"><summary>Change the exact fi
 // k: sell | route | sdlt | abuy | yield. o: { h, p, price, rent, more:[[href,text]...] }.
 function gcHtml(k, o) {
   const pn = Math.round(o.price || { sell: 250000, route: 200000, sdlt: 250000, abuy: 150000, yield: 150000 }[k]), price = gcFmt(pn);
-  const feeA = gcNum("fa", "Estate agent's fee", GC_FEES.agency, "% + VAT", "Change it to the fee you have been quoted"), feeU = gcNum("fu", "Auction fee", GC_FEES.auction, "% + VAT");
+  // Our own fees (thanby, 21 Dec 2026: "use our fee"): fixed, not something the visitor picks.
+  const feeA = '<input type="hidden" id="gc-fa" value="' + GC_FEES.agency + '">', feeU = '<input type="hidden" id="gc-fu" value="' + GC_FEES.auction + '">';
   let f, r, go, note;
   if (k === "sell") {
     f = gcBig("Sale price", 50000, 1000000, 5000, pn)
-      + gcChips("fa", "Estate agent's fee, + VAT", [["0.75", "0.75%"], ["1", "1%"], ["1.25", "1.25%"], ["1.5", "1.5%"], ["2", "2%"]])
       + gcSlide("m", "Mortgage to pay off", 0, 1000000, 5000, 0, "max")
-      + gcFine(gcTwo(feeA, gcMoney("l", "Solicitor", "1,200", "Estimate, incl. VAT")) + gcTwo(gcMoney("m", "Mortgage to pay off", "0"), gcMoney("o", "Other costs", "0", "Removals, EPC")));
+      + gcChips("l", "Solicitor <small>(estimate, incl. VAT)</small>", [["900", "&pound;900"], ["1200", "&pound;1,200"], ["1800", "&pound;1,800"]]) + feeA
+      + gcFine(gcMoney("l", "Solicitor", "1,200", "Estimate, incl. VAT") + gcTwo(gcMoney("m", "Mortgage to pay off", "0"), gcMoney("o", "Other costs", "0", "Removals, EPC")));
     r = '<p class="gc-big">You could walk away with about<b id="gc-out">&pound;0</b></p><div class="gc-bar" aria-hidden="true"><i id="gc-b1" style="background:#1E2328"></i><i id="gc-b2" style="background:#8FA5B7"></i><i id="gc-b3" style="background:#C6CDD4"></i></div><ul class="gc-rows" id="gc-rows"></ul>';
     go = "Get my free valuation"; note = "Before any capital gains tax, which does not usually apply to your own home.";
   } else if (k === "route") {
@@ -102,18 +103,18 @@ function gcHtml(k, o) {
       + gcChips("pa", "Auction price compared", [["x1", "The same"], ["x0.95", "5% lower"], ["x0.9", "10% lower"]])
       + gcChips("h", "Monthly cost of keeping it <small>(mortgage, council tax, bills)</small>", [["0", "&pound;0"], ["250", "&pound;250"], ["500", "&pound;500"], ["1000", "&pound;1,000"]])
       + gcChips("mm", "Months to complete on the open market", [["3", "3"], ["5", "5"], ["7", "7"], ["9", "9"]])
-      + gcFine(gcMoney("pa", "Auction price", price) + gcTwo(feeA.replace(' <small>Change it to the fee you have been quoted</small>', ""), feeU)
+      + feeA + feeU + gcFine(gcMoney("pa", "Auction price", price)
         + gcMoney("h", "Monthly cost of keeping the property", "0", "Mortgage interest, council tax, insurance, bills")
         + gcTwo(gcNum("mm", "Months to complete, open market", "5", "months"), gcNum("ma", "Months to complete, auction", "2", "months")));
-    r = '<div class="gc-vs"><div id="gc-bm"><span>Open market, you keep</span><b id="gc-om">&pound;0</b></div><div id="gc-ba"><span>Auction, you keep</span><b id="gc-oa">&pound;0</b></div></div><p class="gc-msg" id="gc-msg" style="font-weight:700"></p><ul class="gc-rows" id="gc-rows"></ul>';
-    go = "Get a free valuation for both routes"; note = "Auction prices can differ from open-market prices, so enter the price you expect for each. The auction fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Solicitor's costs are left out because they are similar for both.";
+    r = '<div class="gc-vs"><div id="gc-bm"><span>With our estate agency, you keep</span><b id="gc-om">&pound;0</b></div><div id="gc-ba"><span>At our auction, you keep</span><b id="gc-oa">&pound;0</b></div></div><p class="gc-msg" id="gc-msg" style="font-weight:700"></p><ul class="gc-rows" id="gc-rows"></ul>';
+    go = "Get our free valuation for both routes"; note = "Auction prices can differ from open-market prices. Our auction fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Solicitor's costs are left out because they are similar for both.";
   } else if (k === "sdlt") {
     f = gcBig("Purchase price", 50000, 1500000, 5000, pn)
       + gcChips("t", "Who is buying?", [["home", "Moving home"], ["ftb", "First-time buyer"], ["add", "Buy-to-let or second home"]])
       + gcChips("nr", "Is the buyer a UK resident?", [["0", "Yes"], ["1", "No <small>(adds 2%)</small>"]])
       + gcFine(GC_BUYER);
     r = '<p class="gc-big">Stamp duty to pay<b id="gc-out">&pound;0</b></p><p class="gc-msg" id="gc-eff"></p><ul class="gc-rows" id="gc-rows"></ul><p class="gc-msg" id="gc-msg" style="font-size:13.5px;color:#5B5E66"></p>';
-    go = "Register as a buyer"; note = "Residential property in England, at the rates in force since 1 April 2025. Checked " + GC_CHECKED + ".";
+    go = "Register with us as a buyer"; note = "Residential property in England, at the rates in force since 1 April 2025. Checked " + GC_CHECKED + ".";
   } else if (k === "abuy") {
     f = gcBig("Winning bid", 25000, 750000, 5000, pn)
       + gcChips("t", "Who is buying?", [["home", "Moving home"], ["ftb", "First-time buyer"], ["add", "Investor or second home"]])
@@ -131,7 +132,7 @@ function gcHtml(k, o) {
     go = "Tell us what you are looking for"; note = "Before mortgage costs and income tax. We sell property only; we do not offer lettings or management.";
   }
   const more = (o.more || []).map((m) => '<a href="' + m[0] + '">' + m[1] + "</a>").join(" &middot; ");
-  return '<section class="gc" id="gc" data-k="' + k + '" aria-labelledby="gc-title"><span class="gc-pill">Calculator</span><h2 class="gc-h" id="gc-title">' + o.h + '</h2><p class="gc-p">' + o.p + "</p>"
+  return '<section class="gc" id="gc" data-k="' + k + '" aria-labelledby="gc-title"><span class="gc-pill">Assured Estates calculator</span><h2 class="gc-h" id="gc-title">' + o.h + '</h2><p class="gc-p">' + o.p + "</p>"
     + '<div class="gc-body"><div class="gc-f">' + f + '</div><div class="gc-r" aria-live="polite">' + r
     + '<div class="gc-next"><a class="gc-go" id="gc-go" href="' + (o.href || "/sell#form") + '">' + (o.go || go) + "</a>" + (more ? '<p class="gc-more">' + more + "</p>" : "") + "</div></div></div>"
     + '<p class="gc-small">A guide, not advice or a quote. ' + note + "</p></section>";
@@ -205,7 +206,7 @@ function GC_SCRIPT(C) {
       var p = num("p"), fa = Math.min(num("fa"), 100), fee = p * fa / 100, vat = fee * 0.2, l = num("l"), m = num("m"), o = num("o"), out = p - fee - vat - l - o - m;
       set("out", gbp(out));
       bar([out, fee + vat, l + o + m]);
-      rows([["Sale price", gbp(p)], ["Estate agent's fee, " + +fa.toFixed(2) + "%", minus(fee), 0, K2], ["VAT on the fee", minus(vat), 0, K2], ["Solicitor", minus(l), 0, K3], ["Other costs", minus(o), 0, K3], ["Mortgage paid off", minus(m), 0, K3], ["You walk away with", gbp(out), 1, K1]]);
+      rows([["Sale price", gbp(p)], ["Our fee, " + +fa.toFixed(2) + "% (paid on completion)", minus(fee), 0, K2], ["VAT on the fee", minus(vat), 0, K2], ["Solicitor", minus(l), 0, K3], ["Other costs", minus(o), 0, K3], ["Mortgage paid off", minus(m), 0, K3], ["You walk away with", gbp(out), 1, K1]]);
       note = "Selling costs calculator: sale price " + gbp(p) + ", walk away with about " + gbp(out);
     },
     route: function () {
@@ -213,8 +214,8 @@ function GC_SCRIPT(C) {
       var feeM = pm * fa / 100 * 1.2, feeA = aFee(pa, fu), keepM = pm - feeM - h * mm, keepA = pa - feeA - h * ma, d = keepM - keepA;
       set("om", gbp(keepM)); set("oa", gbp(keepA));
       $("bm").className = d > 0.5 ? "win" : ""; $("ba").className = d < -0.5 ? "win" : "";
-      set("msg", Math.abs(d) < 0.5 ? "Both routes leave you about the same." : d > 0 ? "The open market leaves you about " + gbp(d) + " more." : "Auction leaves you about " + gbp(-d) + " more.");
-      rows([["Estate agent's fee incl. VAT", minus(feeM)], ["Auction fee incl. VAT", minus(feeA)], ["Keeping the property, open market", minus(h * mm)], ["Keeping the property, auction", minus(h * ma)]]);
+      set("msg", Math.abs(d) < 0.5 ? "Both routes leave you about the same." : d > 0 ? "Our estate agency leaves you about " + gbp(d) + " more." : "Our auction leaves you about " + gbp(-d) + " more.");
+      rows([["Our estate agency fee, " + +fa.toFixed(2) + "% + VAT", minus(feeM)], ["Our auction fee, " + +fu.toFixed(2) + "% + VAT", minus(feeA)], ["Keeping the property, open market", minus(h * mm)], ["Keeping the property, auction", minus(h * ma)]]);
       note = "Auction or estate agency calculator: open market " + gbp(pm) + " (keeps " + gbp(keepM) + "), auction " + gbp(pa) + " (keeps " + gbp(keepA) + ")";
     },
     sdlt: function () {
