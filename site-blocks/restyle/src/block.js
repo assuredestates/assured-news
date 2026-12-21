@@ -242,6 +242,27 @@ async function rsMedia(request, p, ctx) {
   return out;
 }
 
+// ---- homepage hero video (Pexels, free licence; files in site-media/video) ----
+async function rsVideo(request, p, ctx) {
+  const m = /^\/site-video\/(hero-b|hero-b-phone)\.(mp4|webm|jpg)$/.exec(p);
+  if (!m || (m[1] === "hero-b-phone" && m[2] !== "mp4")) return new Response("Not found", { status: 404 });
+  const key = new Request(new URL(request.url).origin + p + "?v=__MEDIA_SHA__");
+  let cache = null, full = null;
+  try { cache = caches.default; full = await cache.match(key); } catch (e) {}
+  if (!full) {
+    const r = await fetch(RS_MEDIA.replace("/sold/", "/video/") + m[1] + "." + m[2], { cf: { cacheTtl: 86400 * 30, cacheEverything: true } });
+    if (!r.ok) return new Response("Not found", { status: 404 });
+    full = new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": m[2] === "jpg" ? "image/jpeg" : "video/" + m[2], "cache-control": "public, max-age=2592000, immutable", "accept-ranges": "bytes", "x-content-type-options": "nosniff" } });
+    try { if (cache) { const put = cache.put(key, full.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); } } catch (e) {}
+  }
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
+  if (!rg) return full;
+  const buf = await full.arrayBuffer(), n = buf.byteLength;
+  let a = rg[1] === "" ? Math.max(0, n - Number(rg[2] || 0)) : Number(rg[1]), b = rg[1] !== "" && rg[2] !== "" ? Math.min(Number(rg[2]), n - 1) : n - 1;
+  if (a >= n || a > b) return new Response(null, { status: 416, headers: { "content-range": "bytes */" + n } });
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: { "content-type": "video/" + m[2], "content-range": "bytes " + a + "-" + b + "/" + n, "content-length": String(b - a + 1), "accept-ranges": "bytes", "cache-control": "public, max-age=2592000, immutable" } });
+}
+
 // ---- maps on town and contact pages (only when the Google Maps key is set on the Worker) ----
 const RS_TOWN_MAP = /^\/(?:estate-agents|property-auction)-([a-z-]+)$/;
 function rsPlaceMap(html, p) {
@@ -459,6 +480,7 @@ async function rsFetch(request, env, ctx, inner) {
       if (url.pathname === "/search-index.json") return new Response(JSON.stringify(RS_SEARCH), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
       if (RS_ICON_ON && url.pathname === "/og-share.jpg") { const og = await rsMedia(request, "/sold-media/site/og-share.jpg", ctx); if (og && og.status === 200) return og; }
       if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);
+      if (p.indexOf("/site-video/") === 0) return await rsVideo(request, p, ctx);
       if (p === "/sold" || p.indexOf("/sold/") === 0) {
         if (url.pathname !== p) return Response.redirect(url.origin + p, 301);
         const r = await rsSoldRoute(request, p, inner, env, ctx);

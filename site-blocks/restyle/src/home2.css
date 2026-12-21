@@ -70,3 +70,6 @@ html.rs .tk2 .tk-n{transition:transform .3s}
 html.rs .tk2 li a.on .tk-n,html.rs .tk2 li a:hover .tk-n{transform:translateX(6px)}
 html.rs .tk2 li a.on::after,html.rs .tk2 li a:hover::after{transform:translateX(4px)}
 html.rs .tk-card strong{font:400 22px/1.25 var(--serif)!important;color:#fff!important}
+/* hero video (thanby 21 Dec 2026, option B): no zoom on the video; still poster for reduced motion */
+html.rs .hx-home video.hx-hero-vid{animation:none!important;transform:none!important;background:#1E2328}
+@media (prefers-reduced-motion:reduce){html.rs .hx-home video.hx-hero-vid{display:none}html.rs .hx-home .hx-hero:has(video.hx-hero-vid){background:#1E2328 url(/site-video/hero-b.jpg) center/cover no-repeat}}

@@ -215,3 +215,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')open(null);}
   });
   ls[0].classList.add('on');
 })();
+/* hero video: pause for reduced motion, retry play when it comes into view */
+(function(){var v=document.querySelector('video.hx-hero-vid');if(!v)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){try{v.pause();v.removeAttribute('autoplay');}catch(e){}return;}v.muted=true;var p=function(){var r=v.play();if(r&&r.catch)r.catch(function(){});};if(v.readyState>=2)p();else v.addEventListener('canplay',p,{once:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();
