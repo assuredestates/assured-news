@@ -181,7 +181,7 @@ html.rs .rp .rp-sv{border-radius:50%}
 .rp .rp-tb.rp-cards .rp-rg{display:none}
 }
 /* Engage v1: postcode box, tap-to-open sections, compare two areas, where next */
-.rp-go{margin:0 0 22px;padding:16px 18px 18px;background:#F3F5F7;border:1px solid var(--line,#D8DDE2)}
+.rp-go{margin:0 0 32px;padding:16px 18px 18px;background:#F3F5F7;border:1px solid var(--line,#D8DDE2)}
 .rp-go label{display:block;font-weight:700;font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--ink,#191919)}
 .rp-go div{display:flex;flex-wrap:wrap;gap:8px}
 .rp-go input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #8A8D94;border-radius:0;background:#fff;text-transform:uppercase}
@@ -247,7 +247,7 @@ function compareSec(self, groups, month) {
 <div class="rp-cmp" data-rp-cmp="${esc(JSON.stringify({ l: self.l, m: self.m, c: self.c == null ? "" : self.c, n: self.n }))}"><label class="rp-find"><span>Compare ${esc(self.l)} with</span><select>` + gs.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(opt).join("")}</optgroup>`).join("") + `</select></label><div class="rp-cmp-out" aria-live="polite">${cmpHtml(self, first)}</div></div>`;
 }
 var GO_EX = { wo: "WR1 2EY", sh: "SY2 6ND" };
-var goBar = (index, key) => !index || !index.districts ? "" : `<form class="rp-go" data-rp-go="${index.districts.map((d) => d.d).join(" ")}" role="search" action="/market-reports" method="get"><label for="rp-go-i">See sold prices for your postcode</label><div><input id="rp-go-i" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="For example ${GO_EX[key] || "ST4 5EY"}"><button type="submit">See sold prices</button></div><p class="rp-go-m" role="status" hidden></p></form>`;
+var goBar = (index, key) => !index || !index.districts ? "" : `<form class="rp-go" data-rp-go="${index.districts.map((d) => d.d).join(" ")}" role="search" action="/market-reports" method="get"><label for="rp-go-i">See sold prices for your postcode</label><div><input id="rp-go-i" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="For example ${GO_EX[key] || "ST4 5EY"}"><button type="submit">See sold prices</button></div><p class="rp-go-m" role="status" hidden></p></form>`;
 var OPEN_IDS = /* @__PURE__ */ new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "prices", "towns"]);
 function foldBody(body) {
   let n = 0;
