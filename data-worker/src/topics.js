@@ -14,9 +14,11 @@ import { commercialRents } from "./comrents.js";
 import { WHO_PM25 } from "./area.js";
 
 export const TOPIC_ROOT = "/local-data";
-const PAGE_CACHE_V = "1";
+const PAGE_CACHE_V = "2";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const n0 = (x) => Number(x).toLocaleString("en-GB");
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthName = (ym) => { const m = String(ym || "").match(/^(\d{4})-(\d{2})/); return m ? MONTH_NAMES[+m[2] - 1] + " " + m[1] : ""; };
 const monthYear = (iso) => { const p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1] + " " + p[0] : ""; };
 const dayMonthYear = (iso) => { const p = String(iso || "").split("-"); return p.length >= 3 ? +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0] : ""; };
 const pct = (x) => (Math.round(x * 100) / 100).toFixed(2) + "%";
@@ -210,6 +212,56 @@ function airMain(air) {
   return h;
 }
 
+// ---------- Broadband and mobile signal ----------
+const pcs = (v) => (v >= 99.5 && v < 100 ? "over 99%" : Math.round(v) + "%");
+function connectMain(c) {
+  const rows = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) { const v = Object.values(c.la).find((x) => x.n === n); if (v) rows.push({ county, v }); }
+  const e = c.england, when = c.date ? monthName(c.date) : "";
+  const byFf = rows.slice().sort((a, b) => b.v.ff - a.v.ff), by4 = rows.slice().sort((a, b) => b.v.g4all - a.v.g4all);
+  let h = '<p class="lede">How many homes can get full fibre, gigabit and superfast broadband, and how good the mobile signal is, in every council area we cover' + (when ? ", from Ofcom's figures for " + esc(when) : "") + ".</p>";
+  h += "<p>Most full fibre: <b>" + esc(byFf[0].v.n) + "</b> (" + pcs(byFf[0].v.ff) + " of homes). Least: <b>" + esc(byFf[byFf.length - 1].v.n) + "</b> (" + pcs(byFf[byFf.length - 1].v.ff) + "). Best 4G indoors from all four networks: <b>" + esc(by4[0].v.n) + "</b> (" + pcs(by4[0].v.g4all) + "). Across England, " + pcs(e.ff) + " of homes can get full fibre and " + pcs(e.g4all) + " get 4G indoors from all four networks.</p>";
+  h += jump(AIR_COUNCILS.map(([county]) => ({ slug: county.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: county })));
+  const cols = [["ff", "Full fibre"], ["gig", "Gigabit-capable"], ["sf", "Superfast, 30 Mbps+"], ["g4all", "4G indoors, all networks"], ["g5any", "5G outdoors"]];
+  const tr = (name, v, cls) => "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + esc(name) + "</td>" + cols.map(([k, l]) => '<td data-l="' + esc(l) + '">' + pcs(v[k]) + "</td>").join("") + "</tr>";
+  for (const [county] of AIR_COUNCILS) {
+    const rs = rows.filter((x) => x.county === county);
+    if (!rs.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + '</h2><div class="tp-scroll"><table class="tp-tb tp-cn rs-x"><thead><tr><th>Council</th>' + cols.map(([, l]) => "<th>" + esc(l) + "</th>").join("") + "</tr></thead><tbody>";
+    h += rs.map((x) => tr(x.v.n, x.v)).join("") + tr("England", e, "tp-eng");
+    h += "</tbody></table></div></section>";
+  }
+  h += '<div class="tp-note"><h3>What the terms mean</h3><p><b>Full fibre</b> runs fibre all the way into the home. <b>Gigabit-capable</b> means 1,000 Mbps is available, over full fibre or upgraded cable. <b>Superfast</b> is 30 Mbps or more. Figures show the share of homes that can order each, not what people pay for.</p>';
+  h += "<p><b>4G indoors, all networks</b> is the share of homes and businesses where all four mobile networks give a good 4G signal inside. <b>5G outdoors</b> is where at least one network gives 5G outside. Signal varies street by street, so check an address with <a href=\"https://checker.ofcom.org.uk/\">Ofcom's broadband and mobile checker</a> before you move.</p></div>";
+  h += '<p class="tp-src">Whole council areas. Source: Ofcom Connected Nations' + (when ? ", coverage at " + esc(when) : "") + ' (<a href="' + esc(c.url) + '">data downloads</a>); broadband figures are for homes, mobile figures for all premises. Open Government Licence.</p>';
+  return h;
+}
+
+// ---------- Council tax ----------
+const gbp = (v) => "£" + n0(Math.round(v));
+function ctaxMain(c) {
+  const rows = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) if (c.la[n]) rows.push({ county, n, b: c.la[n].b, prev: c.la[n].prev });
+  const byD = rows.slice().sort((a, b) => a.b[3] - b.b[3]);
+  const lo = byD[0], hi = byD[byD.length - 1];
+  const chg = (d, p) => { if (!p) return ""; const x = Math.round((d / p - 1) * 1000) / 10; return x === 0 ? "no change" : (x > 0 ? "up " : "down ") + Math.abs(x).toFixed(1) + "%"; };
+  const e = c.england || {};
+  let h = '<p class="lede">Council tax for ' + esc(c.year) + " in every council area we cover, for each band from A to H. These are the average yearly bills for each area, with the county, police, fire and parish charges included.</p>";
+  h += "<p>Lowest Band D: <b>" + esc(lo.n) + "</b> (" + gbp(lo.b[3]) + "). Highest: <b>" + esc(hi.n) + "</b> (" + gbp(hi.b[3]) + ")." + (e.d ? " The average Band D across England is " + gbp(e.d) + (e.prev ? ", " + chg(e.d, e.prev) + " on last year" : "") + "." : "") + "</p>";
+  h += jump(AIR_COUNCILS.map(([county]) => ({ slug: county.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: county })));
+  for (const [county] of AIR_COUNCILS) {
+    const rs = rows.filter((x) => x.county === county);
+    if (!rs.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + '</h2><div class="tp-scroll"><table class="tp-tb tp-ct rs-x"><thead><tr><th>Council</th>' + "ABCDEFGH".split("").map((l) => "<th>Band " + l + "</th>").join("") + "</tr></thead><tbody>";
+    h += rs.map((x) => "<tr><td>" + esc(x.n) + (x.prev ? "<small>Band D " + chg(x.b[3], x.prev) + "</small>" : "") + "</td>" + x.b.map((v, i) => '<td data-l="' + "ABCDEFGH"[i] + '"' + (i === 3 ? ' class="tp-d"' : "") + ">" + gbp(v) + "</td>").join("") + "</tr>").join("");
+    h += "</tbody></table></div></section>";
+  }
+  h += '<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to £40,000) to H (over £320,000). You can check any home\'s band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows the bands for the homes on that street. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  h += "<p>A home's actual bill can differ a little, because parish charges vary within a council area, and discounts such as the 25% single person discount bring it down.</p></div>";
+  h += '<p class="tp-src">Average area council tax by band, including parish precepts. Source: Ministry of Housing, Communities and Local Government, <a href="' + esc(c.src) + '">Council Tax levels set by local authorities in England ' + esc(c.year) + "</a>, Table 9; changes compare with the year before. Open Government Licence.</p>";
+  return h;
+}
+
 // ---------- Mortgage rates ----------
 function mortgageMain(r, boe) {
   let h = '<p class="lede">The Bank of England base rate and typical mortgage rates across all lenders, updated automatically from the Bank of England. A quick way to see where rates are before you speak to a lender or a mortgage adviser.</p>';
@@ -272,9 +324,15 @@ export const TOPICS = [
   { slug: "crime", name: "Crime by town", blurb: "Crimes recorded near each town centre, against a year earlier, and the most common types.",
     title: "Crime by Town in Staffordshire and the Midlands | Assured Estates", h1: "Crime by town",
     desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly." },
+  { slug: "council-tax", name: "Council tax by council", blurb: "This year's council tax for every band, A to H, in each council area we cover.",
+    title: "Council Tax Bands and Charges in Staffordshire and the Midlands | Assured Estates", h1: "Council tax by council area",
+    desc: "This year's council tax for every band, A to H, in 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
   { slug: "air-quality", name: "Air quality", blurb: "Fine-particle pollution for every council area we cover, against England.",
     title: "Air Quality by Council in Staffordshire and the Midlands | Assured Estates", h1: "Air quality by council area",
     desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
+  { slug: "broadband-and-mobile", part: "connect", name: "Broadband and mobile signal", blurb: "Full fibre, gigabit and superfast broadband, and 4G and 5G signal, in each council area we cover.",
+    title: "Broadband and Mobile Signal in Staffordshire and the Midlands | Assured Estates", h1: "Broadband and mobile signal by council area",
+    desc: "How many homes can get full fibre, gigabit and superfast broadband, and 4G and 5G signal, in 29 council areas across Staffordshire and the Midlands. Ofcom figures." },
   { slug: "mortgage-rates", name: "Mortgage rates today", blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
     title: "Mortgage Rates Today and the Bank of England Base Rate | Assured Estates", h1: "Mortgage rates today",
     desc: "The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates across lenders, updated automatically." },
@@ -282,6 +340,12 @@ export const TOPICS = [
     title: "Commercial Rents in Birmingham and the Midlands | Assured Estates", h1: "Commercial rents by town",
     desc: "Typical asking rents per square foot for offices, retail and industrial units in Birmingham, Coventry, Wolverhampton, Stoke-on-Trent and more." },
 ];
+
+// A topic with a "part" only shows once that part is in AD_ON (the same switch as the rest of the data service).
+export function shownTopics(env) {
+  const on = String((env && env.AD_ON) || "").split(",").map((x) => x.trim());
+  return TOPICS.filter((t) => !t.part || on.includes(t.part));
+}
 
 function jump(towns) {
   return '<nav class="tp-jump" aria-label="Jump to a town">' + towns.map((t) => '<a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a>").join("") + "</nav>";
@@ -331,27 +395,35 @@ const STYLE = `<style>
 .tp-card:hover{border-color:#1E2328;transform:translateY(-2px)}
 .tp-card b{display:block;font-size:18px;margin-bottom:6px}.tp-card span{display:block;font-size:15px;line-height:1.5;color:#3d4650}.tp-card em{display:block;font-style:normal;font-weight:600;margin-top:10px;font-size:14px}
 .tp-side li{margin:6px 0}
+.tp-ct th,.tp-ct td{padding:9px 8px;white-space:nowrap;text-align:right}.tp-ct th{letter-spacing:.02em}.tp-ct td:first-child,.tp-ct th:first-child{padding-left:12px}.tp-ct th:first-child,.tp-ct td:first-child{text-align:left;white-space:normal}
+.tp-ct td:first-child small{display:block;font-size:12.5px;margin-top:2px}.tp-ct .tp-d{background:#f3f5f7;font-weight:600}
+.tp-cn th,.tp-cn td{padding:9px 10px;text-align:right}.tp-cn td{white-space:nowrap}.tp-cn th:first-child,.tp-cn td:first-child{text-align:left;padding-left:12px}.tp-cn .tp-eng td{background:#f3f5f7;font-weight:600}
+@media (max-width:1100px){.tp-cn,.tp-cn tbody{display:block}.tp-cn thead{display:none}.tp-cn tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cn tr:first-child{border-top:0}
+.tp-cn td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cn td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cn td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cn .tp-eng{background:#f3f5f7}.tp-cn .tp-eng td{background:none}}
+@media (max-width:640px){.tp-cn tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.tp-ct,.tp-ct tbody{display:block}.tp-ct thead{display:none}.tp-ct tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-ct tr:first-child{border-top:0}
+.tp-ct td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px}.tp-ct td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-ct td:first-child small{font-weight:400}.tp-ct td[data-l]:before{content:"Band " attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400}.tp-ct .tp-d{background:none}}
 @media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
 .tp-sch,.tp-sch tbody{display:block}.tp-sch thead{display:none}.tp-sch tr{display:block;padding:10px 14px;border-top:1px solid #e3e8ed}.tp-sch tr:first-child{border-top:0}
 .tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
 .tp-sch td:nth-child(3):not(:empty):before{content:"Ages "}.tp-sch td:nth-child(4):not(:empty):before{content:"\\00b7  Pupils "}.tp-sch td.tp-of{display:block;margin-top:3px}.tp-sch td.tp-of:before{content:"Ofsted: ";color:#4a545e}}
 </style>`;
 
-function side(current) {
-  const others = TOPICS.filter((t) => t.slug !== current);
+function side(current, topics = TOPICS) {
+  const others = topics.filter((t) => t.slug !== current);
   return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div>' +
     '<div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div>' +
     '<div class="box tp-side"><h3>More local facts</h3><ul>' + (current ? '<li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' : "") + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div></aside>';
 }
 
-function shell(crumbs, h1, body, current) {
+function shell(crumbs, h1, body, current, topics = TOPICS) {
   const cr = '<a href="/">Home</a>' + crumbs.map(([n, p], i) => "<span>/</span>" + (i < crumbs.length - 1 ? '<a href="' + p + '">' + esc(n) + "</a>" : esc(n))).join("");
-  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current) + "</div></div>" + STYLE + "</main>";
+  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current, topics) + "</div></div>" + STYLE + "</main>";
 }
 
-function hubMain(facts) {
+function hubMain(facts, topics = TOPICS) {
   let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
-  for (const t of TOPICS) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
+  for (const t of topics) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
   h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
   h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
   return h;
@@ -360,48 +432,52 @@ function hubMain(facts) {
 // Builds one page's HTML. Returns { status, html } or null when the path is not a topic page.
 export async function topicPage(env, ctx, path, fetchImpl) {
   const slug = path === TOPIC_ROOT ? "" : path.slice(TOPIC_ROOT.length + 1);
-  const topic = TOPICS.find((t) => t.slug === slug);
+  const topic = shownTopics(env).find((t) => t.slug === slug);
   if (slug && !topic) return null;
   let body = "", crumbs, title, desc, h1;
   if (!slug) {
-    const [sch, towns, rates] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx)]);
+    const [sch, towns, rates, ct] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx), dataJson(env, "topics/ctax.json", fetchImpl)]);
     const facts = {};
     if (sch) { let n = 0; for (const t of sch.towns) n += t.count.secondary + t.count.primary; facts.schools = n0(n) + " schools in " + sch.towns.length + " towns"; }
     if (towns) facts.stations = towns.towns.length + " towns";
     if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
+    if (ct && ct.la) facts["council-tax"] = Object.keys(ct.la).length + " council areas, " + ct.year;
     facts["air-quality"] = AIR_COUNCILS.reduce((n, c) => n + c[1].length, 0) + " council areas";
     title = "Local Area Facts for Staffordshire and the Midlands | Assured Estates";
-    desc = "Schools and Ofsted results, stations, crime, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
+    desc = "Schools and Ofsted results, stations, crime, council tax, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
-    body = hubMain(facts);
+    facts["broadband-and-mobile"] = "29 council areas";
+    body = hubMain(facts, shownTopics(env));
   } else {
     title = topic.title; desc = topic.desc; h1 = topic.h1;
     crumbs = [["Local area facts", TOPIC_ROOT], [topic.name, TOPIC_ROOT + "/" + slug]];
     if (slug === "schools") { const d = await dataJson(env, "topics/schools.json", fetchImpl); if (!d) return { status: 503 }; body = schoolsMain(d); }
     else if (slug === "stations") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = stationsMain(d); }
     else if (slug === "crime") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = crimeMain(d); }
+    else if (slug === "council-tax") { const d = await dataJson(env, "topics/ctax.json", fetchImpl); if (!d || !d.la) return { status: 503 }; body = ctaxMain(d); }
+    else if (slug === "broadband-and-mobile") { const d = await dataJson(env, "area/connect.json", fetchImpl); if (!d || !d.la || !d.england) return { status: 503 }; body = connectMain(d); }
     else if (slug === "air-quality") { const d = await dataJson(env, "area/air.json", fetchImpl); if (!d || !d.england) return { status: 503 }; body = airMain(d); }
     else if (slug === "mortgage-rates") { const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]); if (!r) return { status: 503 }; body = mortgageMain(r, boe); }
     else if (slug === "commercial-rents") { body = comRentsMain(await commercialRents(env, fetchImpl)); }
   }
-  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug), path };
+  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug, shownTopics(env)), path };
 }
 
-export function sitemapXml(built) {
+export function sitemapXml(built, topics = TOPICS) {
   const lm = built ? "<lastmod>" + built + "</lastmod>" : "";
-  const urls = [TOPIC_ROOT].concat(TOPICS.map((t) => TOPIC_ROOT + "/" + t.slug));
+  const urls = [TOPIC_ROOT].concat(topics.map((t) => TOPIC_ROOT + "/" + t.slug));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "<url><loc>" + SITE_URL + u + "</loc>" + lm + "</url>").join("\n") + "\n</urlset>\n";
 }
 
 // For previews and tests.
-export const _mains = { schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
+export const _mains = { connectMain, ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
 
 // The request handler for /local-data and everything under it.
 export async function topicRoute(request, env, ctx, path, fetchImpl) {
   if (path === TOPIC_ROOT + "/sitemap.xml") {
     const d = await dataJson(env, "topics/towns.json", fetchImpl);
-    return new Response(sitemapXml(d && d.built), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    return new Response(sitemapXml(d && d.built, shownTopics(env)), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const key = new Request(SITE_URL + "/ae-data/page-cache/" + PAGE_CACHE_V + path);
