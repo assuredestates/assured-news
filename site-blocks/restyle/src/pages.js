@@ -69,6 +69,11 @@ function rsNews(h, p) {
 }
 // ---- wording (thanby, 21 Dec 2026): "we reply" in place of "a real person replies"; no "honest", "honestly" about ourselves ----
 const RS_WORDS = [
+  [/Staffordshire, the West Midlands or Warwickshire/g, "Staffordshire or the Midlands"],
+  [/Staffordshire or the West Midlands/g, "Staffordshire or the Midlands"],
+  [/Staffordshire, (?:the )?West Midlands and Warwickshire/g, "Staffordshire and the Midlands"],
+  [/Staffordshire and the West Midlands/g, "Staffordshire and the Midlands"],
+  [/Staffordshire &amp; West Midlands/g, "Staffordshire and the Midlands"],
   [/\b(tell you) honestly\b/g, "$1"],
   [/\b([Aa])n honest recommendation\b/g, "$1 clear recommendation"],
   [/\b([Oo]ur) honest (recommendation|view)\b/g, "$1 $2"],

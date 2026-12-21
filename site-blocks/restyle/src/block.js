@@ -183,7 +183,7 @@ function rsMeta(html, title, desc, path) {
 }
 async function rsSoldRoute(request, p, inner, env, ctx) {
   let m, main, title, desc;
-  if (p === "/sold") { main = rsSoldIndex(); title = "Recently sold homes and commercial property | Assured Estates"; desc = "Homes sold by Assured Estates and projects delivered by our founders across Staffordshire and the West Midlands, with photos and sold prices."; }
+  if (p === "/sold") { main = rsSoldIndex(); title = "Recently sold homes and commercial property | Assured Estates"; desc = "Homes sold by Assured Estates and projects delivered by our founders across Staffordshire and the Midlands, with photos and sold prices."; }
   else if ((m = /^\/sold\/([a-z0-9-]+)$/.exec(p))) {
     const h = RS_SOLD.find((x) => x.slug === m[1]);
     if (!h) return null;
@@ -330,7 +330,7 @@ function rsAucPage(h) {
   if (b < 0 || b - a > 3000) return h;
   const bar = '<div class="aup-bar"><b>Auctions</b><a class="on" href="/auctions">Overview</a><a href="/auctions/lots">All lots</a><a href="/auctions/residential">Residential</a><a href="/auctions/commercial">Commercial</a><a href="/auctions/results">Results</a><span class="sp"></span><a href="/account/login">Log in</a></div>';
   const top = '<div class="aup-hero"><span class="aup-pill">Entries now open</span><h1>First auction: ' + RS_AUC_WHEN + '</h1>' +
-    '<p class="aup-lede">Online property auctions for Staffordshire, the West Midlands and Warwickshire. Enter a property now, or register to bid and be first to see the catalogue.</p>' +
+    '<p class="aup-lede">Online property auctions for Staffordshire and the Midlands. Enter a property now, or register to bid and be first to see the catalogue.</p>' +
     '<div class="aup-btns"><a class="p" href="/auctions/appraisal">Enter a property</a><a class="s" href="/account/create?for=auctions">Register to bid</a><a class="g" href="/auctions/lots">View the catalogue</a></div>' +
     '<div class="aup-dates"><div><small>Now</small><b>Entries open</b><span>Free appraisal within one working day</span></div>' +
     '<div><small>4 to 6 weeks before</small><b>Catalogue published</b><span>Viewings and legal packs for every lot</span></div>' +
@@ -380,8 +380,8 @@ async function rsHtml(html, path, mapped) {
   h = rsFees(h, p);
   h = rsWords(rsNews(rsHub(h, p), p));
   if (home) {
-    h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the West Midlands</title>");
-    h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the West Midlands. Every fee published, no sale no fee."');
+    h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the Midlands</title>");
+    h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the Midlands. Every fee published, no sale no fee."');
   }
   h = rsPlaceMap(h, p);
   // footer: the name without the icon
