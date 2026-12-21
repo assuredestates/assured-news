@@ -103,6 +103,11 @@ export const CSS = `<style id="rp-css">
 .rp-ways b{display:block;font-size:19px;line-height:1.25;font-weight:800;color:var(--blue,#12213F);margin:4px 0 6px}
 .rp-ways span{display:block;font-size:15px;line-height:1.5;color:#3A3D45;margin:0 0 12px;flex:1}
 .rp-ways a{font-weight:700;color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
+.gf-cw,.gf-card>p.gf-cw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.gf-cw a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none!important;text-align:center;white-space:nowrap;box-sizing:border-box}
+.gf-cw a.gf-call{background:#fff;color:#2F4558!important;border:1px solid #2F4558}
+.gf-cw a.gf-wa{background:#25D366;color:#fff!important;border:1px solid #25D366}
+.gf-cw a:hover{filter:brightness(.96)}
 .rp-pts{margin:10px 0 14px;padding:0 0 0 22px}.rp-pts li{font-size:17px;line-height:1.6;margin:0 0 8px}.rp-pts li a{color:#1E3A6E;text-decoration:underline;text-underline-offset:2px}
 #rp-now th,#rp-local th{white-space:normal;line-height:1.25;vertical-align:bottom}#rp-now td:nth-child(2){min-width:140px}
 .rp-asof{display:inline-block;margin:0 0 4px;padding:4px 12px;border-radius:999px;background:var(--sand,#ECE6D8);font-size:13.5px;font-weight:600}
@@ -262,7 +267,7 @@ const sourceNote = (built, extra = "") =>
 
 function aside(toc) {
   return `<aside class="side">
-<div class="box" data-rp-form><h3>Free valuation</h3><p>A written valuation within one working day, from sold prices near you. No obligation.</p><a class="btn block" href="/sell#form">Request my free valuation</a><small>Or call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</small></div>
+<div class="box" data-rp-form><h3>Free valuation</h3><p>A written valuation within one working day, from sold prices near you. No obligation.</p><a class="btn block" href="/sell#form">Request my free valuation</a><p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p></div>
 <div class="box toc"><h3 style="font-size:18px">On this page</h3>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</div>
 </aside>`;
 }
@@ -953,7 +958,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <li><b>A free written valuation within one working day.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
 <li><b>Every fee published before you sign anything.</b> No sale, no fee, and no tie-in. <a href="/fees">See our fees</a>.</li>
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
-<li><b>WhatsApp when it suits you.</b> Message us on 0121 815 0208 and we reply.</li>
+<li><b>Call or WhatsApp, whichever suits you.</b> <a href="tel:+441218150208">Call 0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</li>
 </ul>
 <p>We sell homes and do not do lettings. Read <a href="/our-promise">our 12 promises to sellers</a>, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>.</p>`;
 
