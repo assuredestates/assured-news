@@ -39,3 +39,5 @@ html.rs .hx-home .hx-tricky{padding-bottom:130px}
 .hx-wa-band .hx-btn svg.hx-wa-ic{width:22px;height:22px}
 /* hero auctions button: pale steel blue (thanby's card pick, 21 Dec 2026) */
 html.rs .hx-home .hx-door.hx-door-auc{background:#DCE6EE;color:#1E2328!important}
+/* phones: cards in swipe rows are never held back by the reveal animation */
+@media (max-width:700px){.hx-ours-grid>.hx-rv,.hx-areas-grid>.hx-rv,.egh-row>.hx-rv{opacity:1!important;transform:none!important}}
