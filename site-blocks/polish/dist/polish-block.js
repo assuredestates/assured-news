@@ -124,18 +124,215 @@ function po2Page(s, path) {
   if (bi !== -1) s = s.slice(0, bi) + '<script id="po2-js">' + PO2_JS + '</script>\n' + s.slice(bi);
   return s;
 }
+// ---------- Lighter pages: shared style and script blocks become cached files ----------
+// About 230 KB of each page's 380 KB of HTML is the same inline CSS and JS on every page. Blocks of 1,000+ characters
+// whose content is exactly on a reference page (/glossary or /, rendered once per Worker copy and again every 10
+// minutes) are replaced by links to /_po2/<name>.<hash>.css or .js, which browsers and Google keep for a year.
+//  - Style blocks after </head> and outside <main> move to the end of <head>, in the same order, so the cascade is
+//    unchanged and nothing is drawn unstyled. Style blocks already in <head> stay where they are.
+//  - Scripts stay exactly where they are (same order, same timing); only their text moves into a file.
+//  - Untouched: anything inside <main>, blocks a script reads by id, blocks with media/async/defer/type=module and
+//    the like, CSS with @import or relative url(), and bundler-template pages (/sell, /fees, ...).
+// /_po2/ files are rebuilt from the reference pages when asked for, kept at the edge for 30 days, and an unknown
+// hash (a page from before a deploy) gets today's version of the same block for 5 minutes.
+// NOTE for blocks added after this one: they see the links, not the CSS/JS text, so a string swap inside one of these
+// shared blocks must be done in a block before Polish v2.
+// OFF SWITCH for this part only: set PO2_LIGHT to false (pages go back to inline code at once).
+const PO2_LIGHT = true;
+const PO2_MIN = 1000, PO2_REF_TTL = 600000, PO2_REF_PATHS = ["/glossary", "/"];
+let po2Ref = null, po2RefBusy = 0;
+const po2Kept = new Set();
+function po2Scan(s) {
+  const out = [], re = /<(!--|script\b|style\b|noscript\b|textarea\b|template\b|title\b)/gi;
+  let m;
+  while ((m = re.exec(s))) {
+    const tag = m[1].toLowerCase(), at = m.index;
+    if (tag === "!--") { const e = s.indexOf("-->", at + 4); re.lastIndex = e === -1 ? s.length : e + 3; continue; }
+    let i = at + 1 + tag.length, q = "";
+    for (; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ""; } else if (c === '"' || c === "'") q = c; else if (c === ">") break; }
+    if (i >= s.length) break;
+    const close = new RegExp("</" + tag + "\\s*>", "ig"); close.lastIndex = i + 1;
+    const cm = close.exec(s); if (!cm) break;
+    re.lastIndex = cm.index + cm[0].length;
+    if (tag === "script" || tag === "style") out.push({ tag, at, attrs: s.slice(at + 1 + tag.length, i), cs: i + 1, ce: cm.index, end: re.lastIndex });
+  }
+  return out;
+}
+function po2Attrs(a) {
+  const o = {}, re = /\s*([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  a = a.replace(/\/\s*$/, "");
+  let m, last = 0;
+  while (last < a.length && (m = re.exec(a)) && m.index === last && m[0].length) { o[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? ""; last = re.lastIndex; }
+  return a.slice(last).trim() ? null : o;
+}
+function po2Ok(tag, o) {
+  for (const k in o) {
+    if (k === "id") continue;
+    if (k === "type" && (tag === "style" ? /^text\/css$/i : /^(text|application)\/javascript$/i).test(o[k])) continue;
+    return false;
+  }
+  return !o.id || /^[A-Za-z][\w-]{0,59}$/.test(o.id);
+}
+function po2CssOk(c) {
+  if (/@import|@charset|@namespace/i.test(c)) return false;
+  if (/url\(\s*(?:"(?!https?:|\/|data:|#)|'(?!https?:|\/|data:|#)|(?!["']|https?:|\/|data:|#))/i.test(c)) return false;
+  let d = 0;   // braces balanced outside comments and strings, so files can be joined safely
+  for (let i = 0; i < c.length; i++) {
+    const ch = c[i];
+    if (ch === "/" && c[i + 1] === "*") { const e = c.indexOf("*/", i + 2); if (e === -1) return false; i = e + 1; continue; }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      for (; j < c.length && c[j] !== ch; j++) { if (c[j] === "\\") j++; else if (c[j] === "\n") return false; }
+      if (j >= c.length) return false; i = j; continue;
+    }
+    if (ch === "{") d++; else if (ch === "}" && --d < 0) return false;
+  }
+  return d === 0;
+}
+function po2Fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+async function po2Sha(s) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  let h = ""; for (let i = 0; i < 6; i++) h += d[i].toString(16).padStart(2, "0"); return h;
+}
+function po2Main(s) { const ms = s.search(/<main[\s>]/), me = ms === -1 ? -1 : s.indexOf("</main>", ms); return me === -1 ? null : [ms, me]; }
+function po2HeadEnd(s, bl) {
+  const re = /<\/head\s*>/gi; let m;
+  while ((m = re.exec(s))) { const i = m.index; if (!bl.some(b => i > b.at && i < b.end)) return i; }
+  return -1;
+}
+async function po2RefBuild(origin, ua, env, ctx, inner) {
+  const ref = { at: Date.now(), byKey: new Map(), byName: new Map(), byLen: new Map(), prev: null };
+  for (const p of PO2_REF_PATHS) {
+    let s;
+    try {
+      const r = await inner.fetch(new Request(origin + p, { headers: { "user-agent": ua || "Mozilla/5.0", accept: "text/html" } }), env, ctx);
+      if (!r || r.status !== 200 || !(r.headers.get("content-type") || "").includes("text/html") || r.headers.get("content-encoding")) continue;
+      s = po2Page(await r.text(), p);
+    } catch (e) { continue; }
+    if (s.indexOf("__bundler/template") !== -1) continue;
+    const bl = po2Scan(s), mn = po2Main(s);
+    const js = bl.filter(b => b.tag === "script").map(b => s.slice(b.cs, b.ce)).join("\n");
+    for (const b of bl) {
+      if (mn && b.at > mn[0] && b.at < mn[1]) continue;
+      if (b.ce - b.cs < PO2_MIN) continue;
+      const o = po2Attrs(b.attrs); if (!o || !po2Ok(b.tag, o)) continue;
+      const body = s.slice(b.cs, b.ce);
+      if (b.tag === "style" && !po2CssOk(body)) continue;
+      if (o.id && (js.includes("'" + o.id + "'") || js.includes('"' + o.id + '"'))) continue;   // a script reads it by id
+      const list = ref.byLen.get(body.length);
+      if (list && list.some(x => x.body === body)) continue;
+      const ext = b.tag === "style" ? "css" : "js", id = (o.id || "").toLowerCase();
+      const name = /^[a-z][a-z0-9-]{0,39}$/.test(id) ? id : "b" + po2Fnv(body.slice(0, 200));
+      const e = { body, ext, name, key: name + "." + await po2Sha(body) };
+      ref.byKey.set(e.key + "." + ext, e); ref.byName.set(name + "." + ext, e);
+      if (list) list.push(e); else ref.byLen.set(body.length, [e]);
+    }
+  }
+  return ref.byKey.size ? ref : null;
+}
+async function po2RefNow(origin, request, env, ctx, inner) {
+  try {
+    const r = await po2RefBuild(origin, request.headers.get("user-agent"), env, ctx, inner);
+    if (!r) return po2Ref;
+    if (po2Ref) r.prev = po2Ref.byKey;
+    po2Ref = r;
+    if (typeof caches !== "undefined" && caches.default) {
+      const todo = [...r.byKey.values()].filter(e => !po2Kept.has(e.key + "." + e.ext));
+      todo.forEach(e => po2Kept.add(e.key + "." + e.ext));
+      if (todo.length) ctx.waitUntil(Promise.all(todo.map(e => caches.default.put(origin + "/_po2/k/" + e.key + "." + e.ext,
+        new Response(e.body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=2592000" } })))).catch(() => {}));
+    }
+    return r;
+  } catch (e) { return po2Ref; }
+}
+function po2RefSoon(origin, request, env, ctx, inner) {
+  const now = Date.now();
+  if (po2Ref && now - po2Ref.at < PO2_REF_TTL) return po2Ref;
+  if (now - po2RefBusy > 30000) { po2RefBusy = now; ctx.waitUntil(po2RefNow(origin, request, env, ctx, inner).finally(() => { po2RefBusy = 0; })); }
+  return po2Ref;   // an older reference is still right: a block only becomes a link when its content matches exactly
+}
+function po2Light(s, ref) {
+  if (!ref || s.indexOf("__bundler/template") !== -1) return s;
+  const bl = po2Scan(s), he = po2HeadEnd(s, bl);
+  if (he === -1) return s;
+  const mn = po2Main(s), edits = [], moved = [];
+  for (const b of bl) {
+    if (mn && b.at > mn[0] && b.at < mn[1]) continue;
+    const len = b.ce - b.cs, list = len >= PO2_MIN ? ref.byLen.get(len) : null;
+    let e = list ? list.find(x => s.startsWith(x.body, b.cs)) : null;
+    const o = e ? po2Attrs(b.attrs) : null;
+    if (e && !(o && po2Ok(b.tag, o))) e = null;
+    const idA = o && o.id ? ' id="' + o.id + '"' : "";
+    if (b.tag === "script") { if (e) edits.push({ at: b.at, end: b.end, text: '<script src="/_po2/' + e.key + '.js"' + idA + "></script>" }); continue; }
+    if (b.at < he) { if (e) edits.push({ at: b.at, end: b.end, css: [e.key], id: idA }); continue; }
+    const sv = s.lastIndexOf("<svg", b.at);
+    if (sv !== -1 && sv > s.lastIndexOf("</svg>", b.at)) continue;   // a style inside an SVG stays put
+    edits.push({ at: b.at, end: b.end, text: "" });
+    moved.push(e ? { css: [e.key], id: idA } : { text: s.slice(b.at, b.end) });
+  }
+  if (!edits.length) return s;
+  const link = (x) => '<link rel="stylesheet" href="/_po2/' + x.css.join("~") + '.css"' + (x.css.length === 1 ? x.id : "") + ">";
+  // styles in <head> that sit side by side become one file
+  for (let i = edits.length - 1; i > 0; i--) {
+    const a = edits[i - 1], b = edits[i];
+    if (a.css && b.css && !s.slice(a.end, b.at).trim()) { a.css = a.css.concat(b.css); a.end = b.end; edits.splice(i, 1); }
+  }
+  const add = [];
+  for (const x of moved) { const l = add[add.length - 1]; if (x.css && l && l.css) l.css = l.css.concat(x.css); else add.push(x.css ? { css: x.css.slice(), id: x.id } : x); }
+  edits.push({ at: he, end: he, text: add.map(x => x.css ? link(x) : x.text).join("\n") + (add.length ? "\n" : "") });
+  edits.sort((a, b) => a.at - b.at || (a.end - b.end));
+  let out = "", pos = 0;
+  for (const x of edits) { if (x.at < pos) return s; out += s.slice(pos, x.at) + (x.css ? link(x) : x.text); pos = x.end; }
+  return out + s.slice(pos);
+}
+async function po2Serve(request, env, ctx, inner, url) {
+  const nf = () => new Response("Not found", { status: 404, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
+  const m = /^\/_po2\/([a-z0-9.~-]{1,1500})\.(css|js)$/.exec(url.pathname);
+  if (!m) return nf();
+  const ext = m[2], keys = m[1].split("~");
+  if ((ext === "js" && keys.length !== 1) || keys.length > 40 || keys.some(k => !/^[a-z][a-z0-9-]{0,39}\.[0-9a-f]{12}$/.test(k))) return nf();
+  let ref = po2Ref, stale = false, rebuilt = false;
+  const parts = [];
+  for (const k of keys) {
+    const kk = k + "." + ext;
+    let e = ref && (ref.byKey.get(kk) || (ref.prev && ref.prev.get(kk))), body = e ? e.body : null;
+    if (body === null && typeof caches !== "undefined" && caches.default) {
+      try { const c = await caches.default.match(url.origin + "/_po2/k/" + kk); if (c) body = await c.text(); } catch (x) {}
+    }
+    if (body === null && !rebuilt && (!ref || Date.now() - ref.at > 60000)) {
+      rebuilt = true; ref = await po2RefNow(url.origin, request, env, ctx, inner);
+      e = ref && ref.byKey.get(kk); body = e ? e.body : null;
+    }
+    if (body === null && ref) { e = ref.byName.get(k.slice(0, k.indexOf(".")) + "." + ext); if (e) { body = e.body; stale = true; } }
+    if (body === null) return nf();
+    parts.push(body);
+  }
+  return new Response(request.method === "HEAD" ? null : parts.join("\n"), { status: 200, headers: {
+    "content-type": ext === "css" ? "text/css; charset=utf-8" : "text/javascript; charset=utf-8",
+    "cache-control": stale ? "public, max-age=300" : "public, max-age=31536000, immutable",
+    "x-content-type-options": "nosniff" } });
+}
 async function po2Fetch(request, env, ctx, inner) {
-  if (!PO2_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
-  let path = "/";
-  try { path = new URL(request.url).pathname; if (path.length > 1) path = path.replace(/\/+$/, ""); } catch (e) { return inner.fetch(request, env, ctx); }
+  if (!PO2_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
+  let path = "/", url;
+  try { url = new URL(request.url); path = url.pathname; if (path.length > 1) path = path.replace(/\/+$/, ""); } catch (e) { return inner.fetch(request, env, ctx); }
+  if (PO2_LIGHT && path.startsWith("/_po2/")) return po2Serve(request, env, ctx, inner, url);
+  if (request.method !== "GET") return inner.fetch(request, env, ctx);
   const res = await inner.fetch(request, env, ctx);
   try {
     if (!res || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;
     let text = null;
     try {
       text = await res.text();
-      const out = po2Page(text, path);
+      let out = po2Page(text, path);
+      if (PO2_LIGHT) { try { out = po2Light(out, po2RefSoon(url.origin, request, env, ctx, inner)); } catch (e) {} }
       const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+      // Let the browser (and Cloudflare's early hints) start on the shared style files before the page arrives.
+      if (PO2_LIGHT) {
+        const he = out.search(/<\/head\s*>/i), pre = [];
+        for (const m of out.slice(0, he === -1 ? 0 : he).matchAll(/<link rel="stylesheet" href="(\/_po2\/[^"]+\.css)"/g)) if (pre.length < 8) pre.push("<" + m[1] + ">; rel=preload; as=style");
+        if (pre.length) hd.append("link", pre.join(", "));
+      }
       return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
     } catch (e) { return text !== null ? new Response(text, { status: res.status, statusText: res.statusText, headers: res.headers }) : inner.fetch(request, env, ctx); }
   } catch (e) { return res; }
