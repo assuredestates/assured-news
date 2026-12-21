@@ -1,56 +1,54 @@
-"""Temporary: look at the layout of open data sources (Ofcom, Nomis Census 2021) from GitHub Actions."""
-import io, json, re, sys, urllib.request, zipfile
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-GB,en;q=0.9"}
-def get(u, n=None):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120) as r:
-        return r.read() if n is None else r.read(n)
+"""Temporary: look at the layout of open data sources (ONS built-up areas, postcodes.io, nhs.uk) from GitHub Actions."""
+import io, json, re, sys, urllib.request
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+def get(u, data=None, ctype=None):
+    h = dict(UA)
+    if ctype: h["Content-Type"] = ctype
+    with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=180) as r:
+        return r.read()
 def section(t): print("\n=========", t, flush=True)
-CN = "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/connected-nations-2026/"
-COUNCILS = ["Lichfield", "Tamworth", "Stoke-on-Trent", "Birmingham", "Worcester", "Shropshire"]
+TOWNS = ["Lichfield", "Sutton Coldfield", "Leamington", "Stoke-on-Trent", "Birmingham", "Burton upon Trent", "Newcastle-under-Lyme", "West Bromwich", "Telford"]
 
-section("OFCOM page")
+section("ONS built-up areas xlsx")
 try:
-    h = get("https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026").decode("utf8", "replace")
-    print("page OK", len(h), sorted(set(re.findall(r'(\d{6}-[a-z-]+\.zip)', h))))
-except Exception as e: print("page ERR", e)
-for f in ["202607-mobile-coverage.zip", "202607-fixed-broadband-coverage.zip"]:
-    section("OFCOM " + f)
-    try:
-        b = get(CN + f)
-        z = zipfile.ZipFile(io.BytesIO(b))
-        for i in z.infolist(): print("FILE", i.filename, i.file_size)
-        for i in z.infolist():
-            if not i.filename.lower().endswith(".csv"): continue
-            lines = z.read(i.filename).decode("utf-8-sig", "replace").splitlines()
-            print("--", i.filename, "rows", len(lines)); print("  HEAD", lines[0][:1500])
-            shown = 0
-            for line in lines[1:]:
-                if any(c.lower() in line.lower() for c in COUNCILS) or re.match(r'"?WS13 6', line):
-                    print("  ", line[:700]); shown += 1
-                    if shown >= 4: break
-            if shown == 0: print("  ROW1", lines[1][:700] if len(lines) > 1 else "")
-    except Exception as e: print("ERR", f, e)
+    import openpyxl
+    b = get("https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/housing/datasets/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021/2021/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021.xlsx")
+    print("bytes", len(b))
+    wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
+    for ws in wb.worksheets:
+        rows = list(ws.iter_rows(values_only=True))
+        print("SHEET", ws.title, "rows", len(rows))
+        for r in rows[:8]:
+            cells = [str(c)[:60] for c in r if c is not None]
+            if cells: print("   ", " | ".join(cells)[:600])
+        hit = 0
+        for r in rows:
+            s = " | ".join(str(c) for c in r if c is not None)
+            if any(t in s for t in TOWNS[:3]):
+                print("   HIT", s[:700]); hit += 1
+                if hit >= 3: break
+except Exception as e: print("ERR", repr(e))
 
-section("NOMIS geography types for NM_2072_1")
-for u in ["https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography/2092957703TYPE.def.sdmx.json",
-          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography/2092957699.def.sdmx.json",
-          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=lichfield*",
-          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=leamington*",
-          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1/geography.def.sdmx.json?search=sutton*coldfield*"]:
-    try:
-        j = json.loads(get(u))
-        cl = j["structure"]["codelists"]["codelist"][0]["code"]
-        print("URL", u.split("/api/v01/")[1], "codes", len(cl))
-        for c in cl[:30]:
-            ann = {a["annotationtitle"]: a["annotationtext"] for a in (c.get("annotations", {}) or {}).get("annotation", [])}
-            print("  ", c.get("value"), c["description"]["value"], ann.get("TypeName", ""), ann.get("TypeCode", ""), ann.get("GeogCode", ""))
-    except Exception as e: print("ERR", u, e)
+section("postcodes.io")
+try:
+    print(get("https://api.postcodes.io/postcodes", json.dumps({"postcodes": ["WS13 6HX", "B73 6AA"]}).encode(), "application/json")[:400])
+    print(get("https://api.postcodes.io/places?q=Lichfield&limit=3")[:500])
+except Exception as e: print("ERR", e)
 
-section("NOMIS sample: TS054 tenure for Lichfield LAD")
-for u in ["https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.data.csv?date=latest&geography=lichfield&measures=20100,20301&select=geography_name,geography_type,c2021_tenure_9_name,measures_name,obs_value",
-          "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.def.sdmx.json"]:
+section("nhs.uk pages")
+for u in ["https://www.nhs.uk/services/dentist/x/V00001", "https://www.nhs.uk/service-search/find-a-dentist/results/WS13%206HX",
+          "https://www.nhs.uk/service-search/find-a-gp/results/WS13%206HX"]:
     try:
         t = get(u).decode("utf8", "replace")
-        print("URL", u[:120]); print(t[:2500])
+        print("OK", u, len(t), re.findall(r"<title>(.*?)</title>", t)[:1], len(re.findall(r"accept", t, re.I)))
+        for m in re.findall(r".{80}accepting.{120}", t, re.I)[:3]: print("   ", re.sub(r"<[^>]+>", " ", m))
     except Exception as e: print("ERR", u, e)
+
+section("ODS dental + GP rows near Lichfield")
+for rep in ["epraccur", "egdpprac"]:
+    try:
+        t = get("https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=" + rep).decode("latin1").splitlines()
+        rows = [l for l in t if '"WS13' in l or ',WS13' in l]
+        print(rep, len(t), "WS13 rows", len(rows))
+        for l in rows[:3]: print("   ", l[:400])
+    except Exception as e: print("ERR", rep, e)
