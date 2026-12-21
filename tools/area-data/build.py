@@ -433,7 +433,30 @@ def tidy_name(n):
             t = re.sub(r"'S\b", "'s", t)
             t = re.sub(r"^Mc([a-z])", lambda m: "Mc" + m.group(1).upper(), t)
             out.append(t)
-    return " ".join(out)
+    t = " ".join(out)
+    for pat, rep in ((r"\bH/Ctr\b\.?", "Health Centre"), (r"\bHc\b", "Health Centre"), (r"\bCtr\b\.?", "Centre"),
+                     (r"\bPract\b\.?", "Practice"), (r"\bMed\b\.?", "Medical"), (r"\bSurg\b\.?", "Surgery"),
+                     (r"\bHlth\b\.?", "Health"), (r"\bRd\b\.?", "Road"), (r"\bSt\b\.?$", "Street")):
+        t = re.sub(pat, rep, t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+GENERIC_DENTAL = re.compile(r"^(the )?dental (surgery|practice|centre|clinic)s?$", re.I)
+DENTAL_SUFFIX = re.compile(r"\s*[\(\[]\s*dental (surgery|practice)\s*[\)\]]\s*$", re.I)
+
+
+def dental_name(name, addr1):
+    """Some NHS dental contracts are filed under an address, or just "Dental Surgery": show those as
+    "Dental surgery, <address>". Returns (name, generic)."""
+    n = name.strip()
+    if GENERIC_DENTAL.match(n):
+        a = tidy_name(addr1)
+        return ("Dental surgery, " + a if a else "Dental surgery"), True
+    if DENTAL_SUFFIX.search(n):
+        return "Dental surgery, " + tidy_name(DENTAL_SUFFIX.sub("", n)), True
+    if re.match(r"^\d", n) and not re.search(r"dent|smile|teeth|tooth|orthodont", n, re.I):
+        return "Dental surgery, " + tidy_name(n), True
+    return tidy_name(n), False
 
 
 def ods_rows(report):
@@ -488,8 +511,13 @@ def nhs():
             key = (re.sub(r"[^a-z0-9]", "", name.lower()), pc)
             if key in seen: continue
             seen.add(key)
-            keep.append((tidy_name(name), pc))
-        return keep
+            nice, generic = (tidy_name(name), False) if is_gp else dental_name(name, r[4] if len(r) > 4 else "")
+            keep.append((nice, pc, generic))
+        if not is_gp:
+            # A contract filed under an address often sits beside the named practice at the same postcode.
+            named = {pc for _, pc, gen in keep if not gen}
+            keep = [k for k in keep if not (k[2] and k[1] in named)]
+        return [(n, pc) for n, pc, _ in keep]
     g, d = pick(gp, True), pick(dent, False)
     print("nhs candidates:", len(g), "gp,", len(d), "dental")
     where = geocode([x[1] for x in g + d])
