@@ -2,7 +2,7 @@
 //
 //   /ae-data/site.js                 the small browser script every page loads (added by the main Worker's
 //                                    "Data hook" block); it draws the parts listed in AD_ON
-//   /ae-data/rates.json              Bank of England base rate + typical 2- and 5-year fixed mortgage rates
+//   /ae-data/rates.json              Bank of England base rate + typical mortgage rates (2/3/5-year fixed, 95%, variable)
 //   /ae-data/address/find?q=&pc=     address suggestions while typing (Ideal Postcodes, free)
 //   /ae-data/address/get?id=         the full address for a picked suggestion (one Ideal Postcodes lookup)
 //   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
