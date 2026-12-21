@@ -62,7 +62,8 @@ async function shell(env, req) {
   // The frame is also kept in Cloudflare's cache for ten minutes, so a page view on a fresh copy of this Worker
   // does not have to run the main site's Worker again (that one is the busiest and has the least CPU to spare).
   const edge = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const edgeKey = new Request(origin(env, req) + "/house-prices/__frame?a=" + acct);
+  // The ten-minute bucket in the key means a stale copy can never outlive ten minutes, even if the cache keeps it.
+  const edgeKey = new Request(origin(env, req) + "/house-prices/__frame?a=" + acct + "&b=" + Math.floor(Date.now() / 600000));
   if (edge) {
     try {
       const c = await edge.match(edgeKey), html = c ? await c.text() : "";

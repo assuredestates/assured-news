@@ -151,6 +151,44 @@ html.rs .rp :is(.rp-sv,.rp-svr iframe,.rp-risk){border-radius:0}html.rs .rp .rp-
 html.rs .rp :is(.rp-st div,.rp-sc,.rp-new,.rp-show,.rp-find input,.rp-chart,.rp-bar i,.rp-list,.rp-rank,.rp-faq,.rp-ch a,.rp-ways div,.rp-asof,.rp-map iframe){border-radius:0}
 html.rs .rp :is(.rp-st div,.rp-sc,.rp-chart,.rp-list,.rp-faq,.rp-ways div){border-color:var(--line,#D8DDE2)}
 html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a){color:var(--pop,#2F4558)}
+/* Tables, 21 Dec 2026: light header, room to breathe, shaded rows, strong prices, price-range bars, cards on phones */
+.rp .rp-sc{border:1px solid #D8DDE2;border-radius:0;background:#fff}
+.rp .rp-tb{font-size:15.5px;font-variant-numeric:tabular-nums}
+.rp .rp-tb th{background:#F4F6F8;color:#56606A;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid #1E2328}
+.rp .rp-tb td{padding:14px 16px;border-top:1px solid #E6E9ED;vertical-align:middle}
+@media(max-width:600px){.rp .rp-tb th,.rp .rp-tb td{padding:11px 7px}.rp .rp-tb{font-size:14.5px}.rp .rp-tb th{font-size:11px;letter-spacing:.03em}}
+.rp .rp-tb tbody tr:first-child td{border-top:0}
+.rp .rp-tb tbody tr:nth-child(even) td{background:#FAFBFC}
+.rp .rp-tb tbody tr:hover td{background:#EEF1F4}
+.rp .rp-tb td.rp-p,.rp .rp-tb td.rp-n:first-of-type{font-weight:700;color:#1E2328}
+.rp .rp-tb td.rp-k:first-child{color:#8E96A0;font-weight:600;width:1%}
+.rp .rp-tb td a{font-weight:600}
+.rp .rp-rg{display:block;position:relative;height:6px;background:#E6E9ED;margin:0 0 6px;max-width:160px}
+.rp .rp-rg i{position:absolute;top:0;bottom:0;background:#2F4558}
+.rp .rp-tb td.rp-h{font-size:13px;color:#56606A;width:140px;text-align:left;white-space:nowrap}
+@media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
+.rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 0 0 8px;padding:0;border:1px solid #C6CDD4;border-radius:50%;background:#fff;color:#2F4558;vertical-align:middle;cursor:pointer}
+.rp .rp-sv:hover,.rp .rp-sv[aria-expanded=true]{background:#2F4558;border-color:#2F4558;color:#fff}
+html.rs .rp .rp-sv{border-radius:50%}
+@media(max-width:760px){.rp .rp-sv{display:inline-flex;margin:0 0 0 6px}}
+@media(max-width:600px){
+.rp .rp-tb.rp-cards,.rp .rp-tb.rp-cards tbody{display:block}
+.rp .rp-tb.rp-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rp .rp-tb.rp-cards td{min-width:0!important;width:auto!important;white-space:normal!important}
+.rp .rp-tb.rp-cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:14px;border-top:1px solid #E6E9ED}
+.rp .rp-tb.rp-cards tbody tr:first-child{border-top:0}
+.rp .rp-tb.rp-cards tr.rp-x{display:none}.rp .rp-tb.rp-cards.rp-open tr.rp-x{display:grid}
+.rp .rp-tb.rp-cards tr.rp-svr{display:block;padding:0 14px 14px;border-top:0}
+.rp .rp-tb.rp-cards td{display:block;padding:0;border:0;background:none!important;text-align:left;white-space:normal}
+.rp .rp-tb.rp-cards td[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8E96A0;margin:0 0 2px}
+.rp .rp-tb.rp-cards td.rp-s,.rp .rp-tb.rp-cards td:first-child:not(.rp-k){grid-column:1/-1;font-size:17px;font-weight:700}
+.rp .rp-tb.rp-cards td.rp-s:before,.rp .rp-tb.rp-cards td:first-child:not(.rp-k):before{display:none}
+.rp .rp-tb.rp-cards td.rp-k:first-child{position:absolute;opacity:0;pointer-events:none}
+.rp .rp-tb.rp-cards tr{position:relative}
+.rp .rp-tb.rp-cards td.rp-h{display:block;grid-column:1/-1}
+.rp .rp-tb.rp-cards .rp-rg{margin:2px 0 6px;max-width:none}
+.rp .rp-tb.rp-cards td.rp-p{font-size:18px}
+}
 /* Engage v1: postcode box, tap-to-open sections, compare two areas, where next */
 .rp-go{margin:0 0 22px;padding:16px 18px 18px;background:#F3F5F7;border:1px solid var(--line,#D8DDE2)}
 .rp-go label{display:block;font-weight:700;font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--ink,#191919)}
@@ -286,8 +324,24 @@ unfold();addEventListener("hashchange",unfold);
 })();</script>`;
 
 // ---------- small building blocks ----------
-const table = (label, head, rows, o = {}) =>
-  `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb"${o.id ? ` id="${o.id}"` : ""}><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+// Each cell carries its column's name (data-l), so on a phone a wide table can show as one card per row.
+function labelRows(head, rows) {
+  const names = [...head.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;").trim());
+  return rows.split("<tr").map((r, i) => {
+    if (!i || /colspan/i.test(r)) return r;
+    let k = 0;
+    return r.replace(/<td(?=[\s>])/g, () => { const n = names[k++]; return n ? `<td data-l="${n}"` : "<td"; });
+  }).join("<tr");
+}
+const table = (label, head, rows, o = {}) => {
+  const cols = (head.match(/<th[\s>]/g) || []).length;
+  return `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb${cols >= 5 ? " rp-cards" : ""}"${o.id ? ` id="${o.id}"` : ""}><thead><tr>${head}</tr></thead><tbody>${labelRows(head, rows)}</tbody></table></div>`;
+};
+// Lowest to highest price as a small bar on one scale for the whole table, with the figures under it.
+const rangeCell = (s, max) => {
+  const a = max ? Math.max(0, Math.min(100, s.lo / max * 100)) : 0, b = max ? Math.max(1.5, Math.min(100 - a, (s.hi - s.lo) / max * 100)) : 0;
+  return `<td class="rp-n rp-h"><span class="rp-rg" aria-hidden="true"><i style="left:${a.toFixed(1)}%;width:${b.toFixed(1)}%"></i></span>${gbp(s.lo)} to ${gbp(s.hi)}</td>`;
+};
 const th = (t, c) => `<th${c ? ` class="${c}"` : ""} scope="col">${t}</th>`;
 const chgCell = (c) => `<td class="rp-n ${pctCls(c)}">${pctSigned(c)}</td>`;
 const sName = (s) => (s.u ? `<a href="${streetUrl(s.u)}">${esc(s.s)}</a>` : esc(s.s));   // links a street that has its own page
@@ -468,7 +522,8 @@ const mapBox = (key, q, label, sv) => {
     (sv && sv.pc ? `<button type="button" class="rp-show" data-rp-sv="${esc(sv.pc)}" data-n="${esc(sv.s)}" aria-expanded="false">Look along ${esc(label)} in Street View</button>` : "") + `</div><div class="rp-mapf"></div><small>Maps and Street View come from Google and only load when you tap.</small></div>`;
 };
 // A Street View button for one street row; s.pc is the postcode with the most of the street's sales.
-const svBtn = (key, s) => (key && s && s.pc ? `<button type="button" class="rp-sv" data-rp-sv="${esc(s.pc)}" data-n="${esc(s.s)}" aria-expanded="false" aria-label="Street View of ${esc(s.s)}">Street View</button>` : "");
+const SV_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const svBtn = (key, s) => (key && s && s.pc ? `<button type="button" class="rp-sv" data-rp-sv="${esc(s.pc)}" data-n="${esc(s.s)}" aria-expanded="false" aria-label="Street View of ${esc(s.s)}" title="Street View of ${esc(s.s)}">${SV_ICON}</button>` : "");
 
 // ---------- schools, crime and flood risk (src/local.js keeps the figures) ----------
 const PHASES = { P: "Primary", S: "Secondary", A: "All-through", X: "Special", N: "Nursery", 6: "16 plus", U: "Pupil referral unit" };
@@ -651,7 +706,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   }
 
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
-  const streetRows = (a) => a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
+  const streetRows = (a) => { const mx = Math.max(...a.map((s) => s.hi || 0)); return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join(""); };
   let streets = "";
   if (t.top && t.top.length) {
     streets += `<h2 id="top">Most expensive streets in ${esc(name)}</h2>
@@ -743,7 +798,8 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
   let streetSec = "";
   if (streets.length) {
     const SHOW = 25;
-    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join("");
+    const smx = Math.max(...streets.map((x) => x.hi || 0));
+    const rows = streets.map((s, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""} data-k="${esc(s.s.toLowerCase())}"><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, smx)}</tr>`).join("");
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") +
@@ -1120,7 +1176,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     streets = `<h2 id="streets">Where homes sell in ${esc(name)}</h2>
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
-        p.streets.map((s) => `<tr><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n">${gbp(s.med)}</td><td class="rp-n">${s.n}</td><td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td></tr>`).join(""));
+        p.streets.map((s, i, a) => `<tr><td class="rp-s">${sName(s)}${newTag(s)}${svBtn(opt.mapKey, s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""));
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${sName(s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
       streets += `<div class="rp-two"><div><h3 id="top">Most expensive streets in ${esc(name)}</h3><ol class="rp-rank">${p.top.map(li).join("")}</ol></div>` +
