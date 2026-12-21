@@ -1539,6 +1539,11 @@ const GS_TITLES = {
   "/our-promise": "Our Promise: 12 Commitments to Every Seller",
   "/probate-property-auction": "Probate Property Auction for Inherited Homes",
   "/sold": "Recently Sold Homes and Commercial Property",
+  // Search Console 21 Dec 2026 (28 days to 19 Dec): words people searched with, put in the title.
+  "/estate-agents-stoke-on-trent": "Independent Estate Agents in Stoke-on-Trent",
+  "/guides/auction-seller-fees-compared": "Auction Fees for Sellers: Auctioneer Commission Compared",
+  "/guides/first-time-buyer-guide": "What Is a First-Time Buyer? A Plain-English Guide",
+  "/guides/how-to-buy-a-house-step-by-step": "How to Buy a House in England: Step by Step",
 };
 function gsTitle(p, cur) {
   if (GS_TITLES[p]) return GS_TITLES[p];
@@ -1594,11 +1599,15 @@ const GS_ANS = {
   "/guides/stamp-duty-in-england": ["Do you pay stamp duty on an auction property?", "Yes. An auction purchase pays stamp duty in the same way as any other purchase, at the rates in force on the completion date. Buy-to-let homes and second homes pay a higher rate. Use our stamp duty calculator to see the figure for your purchase."],
   "/guides/capital-gains-tax-when-you-sell": ["Do I pay capital gains tax when I sell a rental property?", "Usually yes, on the gain since you bought it, after allowable costs and your annual allowance. For UK residential property you must report and pay within 60 days of completion. Ask an accountant, as your own figures and reliefs change the answer."],
   "/guides/selling-an-inherited-property": ["Who signs when selling an inherited house?", "The executors named in the grant of probate sign the contract, or the administrators named in letters of administration if there was no will. Every executor who has taken up the role must sign."],
+  "/guides/first-time-buyer-guide": ["What is a first-time buyer?", "Someone buying their first home who has never owned a home, or a share of one, anywhere in the world, including one they inherited. For first-time buyer stamp duty relief in England, every buyer must qualify and the home must be their main residence. They pay no stamp duty on the first \u00a3300,000 of a home costing up to \u00a3500,000."],
   "/guides/traditional-vs-modern-method-auction": ["What is the modern method of auction?", "A conditional online auction where the buyer usually has 28 working days to exchange and 56 to complete, and often pays a non-refundable reservation fee on top of the price. It allows mortgage buyers but is less certain than a traditional auction, where contracts exchange when the hammer falls."],
 };
 
 // The Staffordshire page owns "independent estate agents staffordshire".
-const GS_H1 = { "/estate-agents-staffordshire": ["Estate agents in Staffordshire", "Independent estate agents in Staffordshire"] };
+const GS_H1 = { "/estate-agents-staffordshire": ["Estate agents in Staffordshire", "Independent estate agents in Staffordshire"],
+  "/estate-agents-stoke-on-trent": ["Estate agents in Stoke-on-Trent and Staffordshire", "Independent estate agents in Stoke-on-Trent"],
+  "/property-auction-stoke-on-trent": ["Property auctions in Stoke-on-Trent", "Sell your house at auction in Stoke-on-Trent"],
+  "/property-auction-staffordshire": ["Property auctions in Staffordshire", "Sell your house at auction in Staffordshire"] };
 
 const GS_CSS = '<style id="gs-css">.gs-ans{margin:0 0 26px;padding:18px 20px;background:#F3F5F7;border-left:3px solid #2F4558;border-radius:6px}.gs-ans h2{margin:0 0 8px!important;font-size:20px!important;line-height:1.3}.gs-ans p{margin:0;font-size:16px;line-height:1.6}.gs-pick{margin:0 0 22px;padding:12px 16px;border:1px solid #D5DCE3;border-radius:6px;font-size:15px;line-height:1.55;background:#fff}.gs-pick a{font-weight:600}.gs-wrap{max-width:860px;margin:28px auto 0;padding:0 20px}</style>';
 
