@@ -65,6 +65,7 @@ async function grAfter(html, path) {
     try { h = await giAfter(h, p); } catch (e) {}
     try { h = glAfter(h, p, idx); } catch (e) {}
     try { h = gfuPrivacy(h, p); } catch (e) {}
+    try { h = gmAfter(h); } catch (e) {}
     return h;
   } catch (e) { return html; }
 }
