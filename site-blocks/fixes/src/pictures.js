@@ -22,7 +22,13 @@ const PX_PHOTO = {
   homes: ["1584132214649-86e5d5f185c9", "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent", "50% 55%"],
   bham: ["1719669753130-38c2245c014b", "Narrowboats in the canal basin near Brindleyplace, central Birmingham", "50% 50%"],
   walsall: ["1653478344992-f6766a5c985f", "Victorian red-brick buildings in Walsall", "50% 60%"],
-  solihull: ["1697055783300-c9b593501aa7", "Solihull town centre from the air, with a church spire among autumn trees", "50% 55%"],  leam: ["1771153607888-b144a86a2d8f", "A church spire and red-brick houses above the river in Leamington Spa", "50% 50%"],
+  solihull: ["1697055783300-c9b593501aa7", "Solihull town centre from the air, with a church spire among autumn trees", "50% 55%"],
+  stoke2: ["1616874677279-3ef0e41027e5", "The clock tower of Burslem's old town hall, Stoke-on-Trent", "80% 40%"], sutton: ["1642193928196-5d6f07892e53", "Morning haze over rooftops in Sutton Coldfield", "50% 55%"],
+  stafford2: ["1453170274705-39f988a5b1ec", "Homes and farmland around Stafford, seen from the air near Brocton", "50% 60%"], coventry2: ["1651589198784-5c9ddca3ceee", "The Coventry skyline and its spires at dusk", "50% 55%"],
+  wolv2: ["1509881511796-3a0c5a059ec1", "West Park, Wolverhampton, from the air in autumn", "50% 50%"], bham2: ["1548860258-be5cfff4f165", "The Selfridges building at the Bullring, Birmingham", "50% 50%"],
+  lichfield: ["1775883513933-c497c933821d", "The three spires of Lichfield Cathedral above a park with spring flowers", "50% 28%"], dudley: ["1615469309092-35a9530b2da0", "Canal basin and old works at the Black Country Living Museum in Dudley", "50% 50%"],
+  warwick: ["1698515497507-31ea92e47607", "The towers of Warwick Castle in Warwickshire", "50% 45%"],
+  leam: ["1771153607888-b144a86a2d8f", "A church spire and red-brick houses above the river in Leamington Spa", "50% 50%"],
 };
 const pxU = (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&amp;q=72&amp;auto=format&amp;fit=crop";
 function pxImg(k, top) {
@@ -130,7 +136,7 @@ function pxComMain() {
       .replace(/(<div class="gf-copy"><h2>[^<]*<\/h2><p>)[^<]*(<\/p>)/, "$1Say what it is and where, and we will come back to you within one working day with a written appraisal. It is free and there is no obligation.$2")
       .replace("<li>A written valuation, for the open market and for auction</li>", "<li>A written appraisal, for the open market and for auction</li>").replace(">Request my free valuation</button>", ">Request my free appraisal</button>");
   } catch (e) { band = ""; }
-  const html = '<main class="px-com">' + pxHero({ k: "px-k-com", img: pxImg("bham", true), crumbs: '<a href="/">Home</a><span>/</span>Commercial', kick: "Commercial property &middot; sales only",
+  const html = '<main class="px-com">' + pxHero({ k: "px-k-com", img: pxImg("bham2", true), crumbs: '<a href="/">Home</a><span>/</span>Commercial', kick: "Commercial property &middot; sales only",
     h1: "Sell commercial property with clear advice and no surprises",
     lede: "Shops, offices, mixed-use buildings, land and going concerns across Staffordshire and the West Midlands. One named person, a written recommendation and every cost set out before you sign.",
     facts: ["Free written appraisal", "Open market or auction", "Nothing to pay upfront"], btns: pxBtn("px-w", "Ask for a free appraisal", band ? "#gf" : "/contact") + pxBtn("px-o", "Read the commercial guides", "#px-guides") }) +
@@ -141,7 +147,7 @@ function pxComMain() {
     '<section class="px-grey"><div class="px-band"><div class="px-head"><div><h2>Two ways to sell</h2><p>We look at the property first, then recommend one route in writing. You choose.</p></div></div><div class="px-routes">' +
     '<div class="px-route">' + pxImg("walsall", false) + '<div class="px-route-in"><small>Open market</small><h3>Private treaty sale</h3><ul><li>Marketed to occupiers, investors and developers</li><li>Accompanied viewings and every offer reported to you</li>' +
     "<li>Suits let investments and property with a clear market price</li></ul>" + pxBtn("px-s", "Ask for an appraisal", band ? "#gf" : "/contact") + "</div></div>" +
-    '<div class="px-route">' + pxImg("solihull", false) + '<div class="px-route-in"><small>Auction</small><h3>Sale by auction</h3><ul><li>A fixed date, with exchange when the hammer falls</li><li>Suits vacant units, land, short leases and property that needs work</li>' +
+    '<div class="px-route">' + pxImg("dudley", false) + '<div class="px-route-in"><small>Auction</small><h3>Sale by auction</h3><ul><li>A fixed date, with exchange when the hammer falls</li><li>Suits vacant units, land, short leases and property that needs work</li>' +
     "<li>Our first auction is in late June 2027</li></ul>" + pxBtn("px-s", "How our auctions work", "/auctions") + "</div></div></div></div></section>" + band +
     '<section id="px-guides"><div class="px-band"><div class="px-head"><div><h2>Commercial guides</h2><p>Plain-English reading before you decide.</p></div></div><ul class="px-tiles">' +
     [["selling-a-development-site-with-planning", "Selling a development site with planning", "The four types of permission and what buyers ask for."], ["selling-land-without-planning", "Selling land without planning", "Hope value, overage and subject-to-planning sales."],
@@ -216,6 +222,7 @@ const PX_STOP = '<i class="ae-hero-img" hidden></i>';
 Object.assign(PX_I, { gavel: "M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9", clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
   people: "M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5", scale: "M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" });
 // Guides with no town photo of their own get one of the site's real local street photos, by guide section.
+const PX_POOL = ["homes", "stoke2", "walsall", "leam", "solihull", "sutton", "stafford2", "coventry2", "wolv2", "bham", "bham2", "lichfield", "dudley", "warwick"];
 const PX_SEC = { "auction-basics": "walsall", buying: "homes", selling: "leam", "selling-situations": "homes", "legal-checks": "solihull", "finance-and-tax": "bham", "commercial-land-and-property-types": "walsall" };
 // The top of an ordinary page: where its breadcrumb, heading, first lines, facts and (if it follows them) its own photo are.
 function pxHead(b, head, body) {
@@ -277,7 +284,9 @@ function pxGuide(b, head, body, slug) {
   const t = H.t;
   let img = H.img;
   if (!img) {
-    const sec = /stoke-on-trent/.test(slug) ? "homes" : PX_SEC[slug] || PX_SEC[([...t.crumbs.matchAll(/href="\/guides\/([^"\/]+)\/?"/g)].map((x) => x[1]).find((x) => PX_SEC[x])) || ""] || "leam";
+    // Fourteen local photos shared out by the guide's own address, so guides next to each other rarely show the same one.
+    let n = 0; for (let i = 0; i < slug.length; i++) n = (n * 31 + slug.charCodeAt(i)) >>> 0;
+    const sec = /stoke-on-trent/.test(slug) ? (n % 2 ? "homes" : "stoke2") : PX_POOL[n % PX_POOL.length];
     img = pxImg(sec, true);
   }
   const edits = [[H.at, 0, fxBytes(pxHero({ k: "px-k-art px-k-gd", img, crumbs: t.crumbs, kick: "Guide", h1: t.h1, lede: t.lede, facts: t.facts.slice(0, 3),
@@ -289,9 +298,9 @@ function pxGuide(b, head, body, slug) {
 // ---- Calculators (21 December 2026): photo top and a card for each calculator. The colour bars are drawn in the browser. ----
 const PXC = { sec: fxBytes('<section class="cx"'), more: fxBytes("<p>More calculators:"), pEnd: fxBytes("</p>") };
 const PX_CCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"];
-const PX_CALC = [["stamp-duty", "Stamp duty", "The tax on a purchase in England, band by band.", "tag", "stamp-duty-calculator", "homes"], ["selling-costs", "Selling costs", "What you walk away with after fees and your mortgage.", "house", "cost-of-selling-a-house", "leam"],
-  ["auction-or-agency", "Auction or estate agency?", "What each route leaves you, side by side.", "scale", "auction-or-estate-agent", "walsall"], ["auction-buying-costs", "Auction buying costs", "What to pay on the day and in total.", "gavel", "auction-buying-costs", "bham"],
-  ["rental-yield", "Rental yield", "Gross and net yield on a buy to let.", "chart", "rental-yield-calculator", "homes"], ["mortgage", "Mortgage", "The monthly payment, and what a rate change does.", "key", "", ""]];
+const PX_CALC = [["stamp-duty", "Stamp duty", "The tax on a purchase in England, band by band.", "tag", "stamp-duty-calculator", "stafford2"], ["selling-costs", "Selling costs", "What you walk away with after fees and your mortgage.", "house", "cost-of-selling-a-house", "leam"],
+  ["auction-or-agency", "Auction or estate agency?", "What each route leaves you, side by side.", "scale", "auction-or-estate-agent", "walsall"], ["auction-buying-costs", "Auction buying costs", "What to pay on the day and in total.", "gavel", "auction-buying-costs", "dudley"],
+  ["rental-yield", "Rental yield", "Gross and net yield on a buy to let.", "chart", "rental-yield-calculator", "coventry2"], ["mortgage", "Mortgage", "The monthly payment, and what a rate change does.", "key", "", ""]];
 const pxCard = (c, i, href) => '<li><a href="' + href + '"><span class="cc-ico" style="background:' + PX_CCOL[i] + "1f;color:" + PX_CCOL[i] + '">' + pxIco(PX_I[c[3]]) + "</span><b>" + c[1] + "</b><span>" + c[2] + "</span><em>Open calculator</em></a></li>";
 function pxCalcHub(b, head, body) {
   const P = PX_P, m = fxFind(b, P.main, head, body);
@@ -301,7 +310,7 @@ function pxCalcHub(b, head, body) {
   const t = pxTxt(b, c, sec), cr = /<div class="crumbs">([\s\S]*?)<\/div>/.exec(t), h1 = /<h1>([\s\S]*?)<\/h1>/.exec(t), le = /<p class="lede">([\s\S]*?)<\/p>/.exec(t), me = /<div class="meta">([\s\S]*?)<\/div>/.exec(t);
   if (!cr || !h1 || !le) return null;
   const facts = me ? [...me[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : [];
-  const edits = [[at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg("leam", true), crumbs: cr[1].trim(), kick: "Free tools", h1: h1[1].trim(), lede: le[1].trim(), facts,
+  const edits = [[at, 0, fxBytes(pxHero({ k: "px-k-art px-k-calc", img: pxImg("sutton", true), crumbs: cr[1].trim(), kick: "Free tools", h1: h1[1].trim(), lede: le[1].trim(), facts,
     btns: pxBtn("px-w", "Start with stamp duty", "#stamp-duty") + pxBtn("px-o", "Get a free valuation", "/sell#form") }) + PX_STOP)],
     [c, sec - c, fxBytes('<ul class="cc-cards cc-hub">' + PX_CALC.map((x, i) => pxCard(x, i, "#" + x[0])).join("") + "</ul>")]];
   const strip = pxSold("mix", "px-grey");
