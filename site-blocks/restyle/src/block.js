@@ -469,7 +469,10 @@ async function rsHtml(html, path, mapped) {
   h = h.replace(/<html\b([^>]*)>/, (m, a) => (/class="/.test(a) ? "<html" + a.replace(/class="/, 'class="' + cls + " ") + ">" : "<html" + a + ' class="' + cls + '">'));
   // the page's own Google font links go: ours (below) carries every font the new look uses
   if (RS_FAST) h = h.replace(/<link\b[^>]*fonts\.googleapis\.com\/css2[^>]*rel="stylesheet"[^>]*>/g, "").replace(/<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/g, "");
-  const head = RS_FONTS + '<style id="rs-css">' + RS_CSS + "</style>";
+  // town pages outside Stoke-on-Trent: no "Recently sold in Stoke-on-Trent" strip (thanby 21 Dec, "get rid")
+  const noStokeSold = /^\/estate-agents-(lichfield|stafford|cannock|burton-upon-trent|tamworth|staffordshire)$/.test(p);
+  if (noStokeSold) h = h.replace(/<section class="px-sold[^"]*">[\s\S]*?<\/ul><\/div><\/section>/, "");
+  const head = RS_FONTS + '<style id="rs-css">' + RS_CSS + "</style>" + (noStokeSold ? "<style>.px-sold{display:none!important}</style>" : "");
   const hdr = RS_HDR.replace('class="hx-hdr"', 'class="hx-hdr' + (home ? "" : " hx-solid hx-inner") + '"');
   const js = "<script>" + RS_JS + "</script>";
   const i = h.indexOf("</head>");
