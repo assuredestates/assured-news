@@ -33,8 +33,8 @@ const GF_CSS = `<style id="gf-css">
 .gf-card>p{color:#5B5E66;font-size:15px;line-height:1.5;margin:0 0 16px}
 .gf-card>small,.gf-form small{display:block;margin-top:12px;color:#5B5E66;font-size:13px;line-height:1.45}
 .gf-card small a{text-decoration:underline;text-underline-offset:2px}
-.gf-cw,.gf-card>p.gf-cw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
-.gf-cw a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none!important;text-align:center;white-space:nowrap;box-sizing:border-box}
+.gf-cw,.gf-card>p.gf-cw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important;padding:0}
+.gf-cw a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none!important;text-align:center;white-space:nowrap;box-sizing:border-box}
 .gf-cw a.gf-call{background:#fff;color:#2F4558!important;border:1px solid #2F4558}
 .gf-cw a.gf-wa{background:#25D366;color:#fff!important;border:1px solid #25D366}
 .gf-cw a:hover{filter:brightness(.96)}
