@@ -283,3 +283,4 @@ html.rs .nv .nv-p.three .nv-s em{font-size:12.5px!important}
 html.rs .nv .nv-p.three .nv-ls:first-child{align-content:start!important;padding-top:26px}
 /* /auctions: centre "How our auctions will work" under the appraisal button (thanby 21 Dec 2026) */
 @media (min-width:861px){html.rs .aua-cta{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;align-self:center;width:max-content}}
+html.rs .aua-cta .aua-link{display:none!important}
