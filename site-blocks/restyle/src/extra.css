@@ -207,3 +207,8 @@ html.rs main button:not([class]):hover,html.rs main input[type=submit]:hover{fil
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 html.rs :is(a.hx-btn,button.hx-btn,a.btn,a.px-btn,a.gc-go,a.gf-btn,a.gf-call,a.aef-val,a.aef-wabtn,a.aua-btn,a.au-btn,a.aec-b,button.aec-b,a.nw-btn,button.nw-btn,button.ac-btn,button.iv-go,button.cs-share,button.rp-show,a.us-go,a.us-wa):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,35,40,.18)}
 }
+/* header: login / my account icon, right of WhatsApp (thanby 21 Dec 2026) */
+.hx-acct{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid currentColor;color:inherit!important;text-decoration:none!important;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.hx-acct svg{width:21px;height:21px}
+@media (hover:hover){html.rs .hx-hdr a.hx-acct:hover{background:#2F4558;border-color:#2F4558;color:#fff!important}}
+@media (max-width:860px){.hx-acct{width:36px;height:36px}.hx-acct svg{width:19px;height:19px}}
