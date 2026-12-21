@@ -14,6 +14,9 @@ const SCH = { built: "2026-12-21", towns: [{ slug: "testtown", name: "Testtown",
 const TOWNS = { built: "2026-12-21", towns: [{ slug: "testtown", name: "Testtown", rail: [{ n: "Testtown Central", mi: 0.4 }], tram: [], crime: { month: "2026-10", n: 120, cats: [["Shoplifting", 40]], prevMonth: "2025-10", prev: 100 } }] };
 const PRI = { built: "2026-12-21", name: "Testtown", schools: [{ n: "Small Primary", u: 9, p: "P", t: "Council", a: "4-11", pu: 200 }] };
 
+const CT = { year: "2030 to 2031", src: "https://www.gov.uk/example", england: { d: 2000, prev: 1900 },
+  la: { Lichfield: { b: [1000, 1166.67, 1333.33, 1500, 1833.33, 2166.67, 2500, 3000], prev: 1400 }, Tamworth: { b: [900, 1050, 1200, 1350, 1650, 1950, 2250, 2700], prev: null } } };
+
 function env(on = "topics") {
   return { AD_ON: on, AD: kv(), DATA_URL: "https://data.test",
     SITE: { fetch: async () => new Response(FRAME, { headers: { "content-type": "text/html" } }) } };
@@ -22,6 +25,7 @@ function data(url) {
   if (url.endsWith("/topics/schools.json")) return res(200, SCH);
   if (url.endsWith("/topics/towns.json")) return res(200, TOWNS);
   if (url.endsWith("/topics/primary/testtown.json")) return res(200, PRI);
+  if (url.endsWith("/topics/ctax.json")) return res(200, CT);
   return res(404, {});
 }
 
@@ -69,4 +73,21 @@ test("sitemap lists the hub and every topic", () => {
   const x = sitemapXml("2026-12-21");
   assert.ok(x.includes("<loc>https://assuredestates.co.uk/local-data</loc><lastmod>2026-12-21</lastmod>"));
   for (const t of TOPICS) assert.ok(x.includes("/local-data/" + t.slug + "</loc>"));
+});
+
+test("council tax page: bands A to H per council, Band D change, lowest and highest, source", async () => {
+  const p = await topicPage(env(), {}, "/local-data/council-tax", async (u) => data(String(u)));
+  assert.equal(p.status, 200);
+  assert.match(p.main, /<h1>Council tax by council area<\/h1>/);
+  assert.match(p.main, /Council tax for 2030 to 2031/);
+  assert.match(p.main, /Lowest Band D: <b>Tamworth<\/b> \(£1,350\)\. Highest: <b>Lichfield<\/b> \(£1,500\)/);
+  assert.match(p.main, /average Band D across England is £2,000, up 5\.3% on last year/);
+  assert.match(p.main, /<td>Lichfield<small>Band D up 7\.1%<\/small><\/td><td data-l="A">£1,000<\/td><td data-l="B">£1,167<\/td>/);
+  assert.match(p.main, /<td data-l="D" class="tp-d">£1,500<\/td>/);
+  assert.match(p.main, /<td>Tamworth<\/td>/);
+  assert.match(p.main, /id="staffordshire"/);
+  assert.doesNotMatch(p.main, /id="shropshire"/);
+  assert.match(p.main, /Table 9/);
+  const hub = await topicPage(env(), {}, "/local-data", async (u) => data(String(u)));
+  assert.match(hub.main, /2 council areas, 2030 to 2031/);
 });
