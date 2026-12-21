@@ -36,7 +36,7 @@ ENGLAND_MEDIAN_AGE = 40  # Census 2021, England (ONS, "Age and sex, England and 
 INSPECT = "--inspect" in sys.argv
 
 # Our town names where the ONS built-up area has another name.
-ALIAS = {"Leamington Spa": "Royal Leamington Spa"}
+ALIAS = {"Leamington Spa": "Royal Leamington Spa", "Dudley": "Dudley (Dudley)", "Sutton Coldfield": "Royal Sutton Coldfield"}
 
 
 def get(url, timeout=300):
