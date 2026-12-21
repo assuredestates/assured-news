@@ -225,7 +225,10 @@ def tidy_stop(name, kind):
     if kind == "r":
         n = re.sub(r"\s+(Rail(way)? Station|Station)$", "", n, flags=re.I)
     else:
-        n = re.sub(r"\s*\((Midland )?Metro( Stop)?\)$|\s+(Tram|Metro) Stop$", "", n, flags=re.I)
+        # Only West Midlands Metro: the one tram network in the areas we cover. NaPTAN also files heritage railways
+        # and other cities' trams (by platform) under the same stop type, and the site labels these "West Midlands Metro".
+        if not re.search(r"\((West )?Midlands? Metro( Stop)?\)$", n, flags=re.I): return ""
+        n = re.sub(r"\s*\((West )?Midlands? Metro( Stop)?\)$", "", n, flags=re.I)
     return n
 
 

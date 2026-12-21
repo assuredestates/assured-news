@@ -76,6 +76,9 @@
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
+      ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
+      ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
+      ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -465,6 +468,89 @@
     });
   }
 
+  // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  function streetSection(flag) {
+    var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W[flag]) return null;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return null;
+    W[flag] = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    return { sec: sec, d: m[1], s: m[2] };
+  }
+  function caName(n) { n = String(n || "").trim(); return /conservation area/i.test(n) ? n : n + " Conservation Area"; }
+
+  // ---------- Planning: conservation areas, Article 4, protected trees, listed buildings (planning.data.gov.uk) ----------
+  function doStreetPlanning() {
+    var t = streetSection("__aePlanDone");
+    if (!t) return;
+    getJson("/ae-data/planning/street?d=" + t.d + "&s=" + t.s).then(function (p) {
+      if (!p || p.none || p.pending || !p.name) { t.sec.remove(); return; }
+      css();
+      var nm = esc(p.name), ins = (p.ca || []).filter(function (c) { return c.in; }), near = (p.ca || []).filter(function (c) { return !c.in; });
+      var h = '<h2 id="planning">Planning and listed buildings on ' + nm + "</h2>";
+      if (ins.length) {
+        h += "<p>" + (p.pcs > 1 ? "Part of " + nm + " is" : nm + " is") + " in the <b>" + ins.map(function (c) { return esc(caName(c.n)); }).join("</b> and the <b>") + "</b>. " +
+          "In a conservation area, most changes to the outside of a home, and work on trees, need the council's permission first.</p>";
+      } else if (near.length) {
+        h += "<p>" + nm + " is not in a conservation area, but the " + esc(caName(near[0].n)) + " is close by.</p>";
+      } else {
+        h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
+      }
+      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
+        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
+      var lb = p.lb || { n: 0 };
+      if (lb.n) {
+        var g = Object.keys(lb.g || {}).sort().map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
+        h += "<p><b>" + lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + "</b> within 100 metres (" + g + ")" +
+          (lb.names && lb.names.length ? ", including " + lb.names.map(function (x) { return esc(x[0]) + " (Grade " + esc(x[1]) + ")"; }).join(", ") : "") + ". " +
+          "A listed building needs listed building consent for most changes, inside and out.</p>";
+      } else {
+        h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
+      }
+      h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Trains and trams (NaPTAN) ----------
+  function stationList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  var ST_SRC = '<p class="ae-src">Distances are in a straight line from the middle of the area, so the walk or drive is a little longer. Source: NaPTAN (Department for Transport), Open Government Licence.</p>';
+  function doStreetTransport() {
+    var t = streetSection("__aeTransDone");
+    if (!t) return;
+    getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
+      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
+      t.sec.hidden = false;
+    });
+  }
+  function doTransport() {
+    var holder = areaSlot("transport");
+    if (!holder) return;
+    getJson("/ae-data/transport?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { holder.remove(); return; }
+      var h = "";
+      if (v.rail.length) h += "<p>Train stations within " + (v.rail.length > 1 ? "a few miles" : "reach") + " of the middle of " + esc(v.name) + ":</p>" + stationList(v.rail, "Train stations");
+      if (v.tram.length) h += "<p>Tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Tram stops");
+      fillSlot(holder, "transport", "Train stations near " + esc(v.name), h + ST_SRC);
+    });
+  }
+
   // ---------- Valuation visit booking (Google Calendar booking page, plain variable BOOK_URL) ----------
   function doBooking() {
     var url = W.__aeBook || "";
@@ -528,6 +614,8 @@
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("book")) doBooking();
+      if (on("planning")) doStreetPlanning();
+      if (on("transport")) { doStreetTransport(); doTransport(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }

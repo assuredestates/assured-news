@@ -77,6 +77,9 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\\"Ages \\"}.ae-tb td:nth-child(4):not(:empty)::before{content:\\"\\\\00b7  Pupils \\"}}",
+      ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
+      ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
+      ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -466,6 +469,89 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  function streetSection(flag) {
+    var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W[flag]) return null;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return null;
+    W[flag] = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    return { sec: sec, d: m[1], s: m[2] };
+  }
+  function caName(n) { n = String(n || "").trim(); return /conservation area/i.test(n) ? n : n + " Conservation Area"; }
+
+  // ---------- Planning: conservation areas, Article 4, protected trees, listed buildings (planning.data.gov.uk) ----------
+  function doStreetPlanning() {
+    var t = streetSection("__aePlanDone");
+    if (!t) return;
+    getJson("/ae-data/planning/street?d=" + t.d + "&s=" + t.s).then(function (p) {
+      if (!p || p.none || p.pending || !p.name) { t.sec.remove(); return; }
+      css();
+      var nm = esc(p.name), ins = (p.ca || []).filter(function (c) { return c.in; }), near = (p.ca || []).filter(function (c) { return !c.in; });
+      var h = '<h2 id="planning">Planning and listed buildings on ' + nm + "</h2>";
+      if (ins.length) {
+        h += "<p>" + (p.pcs > 1 ? "Part of " + nm + " is" : nm + " is") + " in the <b>" + ins.map(function (c) { return esc(caName(c.n)); }).join("</b> and the <b>") + "</b>. " +
+          "In a conservation area, most changes to the outside of a home, and work on trees, need the council's permission first.</p>";
+      } else if (near.length) {
+        h += "<p>" + nm + " is not in a conservation area, but the " + esc(caName(near[0].n)) + " is close by.</p>";
+      } else {
+        h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
+      }
+      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
+        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
+      var lb = p.lb || { n: 0 };
+      if (lb.n) {
+        var g = Object.keys(lb.g || {}).sort().map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
+        h += "<p><b>" + lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + "</b> within 100 metres (" + g + ")" +
+          (lb.names && lb.names.length ? ", including " + lb.names.map(function (x) { return esc(x[0]) + " (Grade " + esc(x[1]) + ")"; }).join(", ") : "") + ". " +
+          "A listed building needs listed building consent for most changes, inside and out.</p>";
+      } else {
+        h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
+      }
+      h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Trains and trams (NaPTAN) ----------
+  function stationList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  var ST_SRC = '<p class="ae-src">Distances are in a straight line from the middle of the area, so the walk or drive is a little longer. Source: NaPTAN (Department for Transport), Open Government Licence.</p>';
+  function doStreetTransport() {
+    var t = streetSection("__aeTransDone");
+    if (!t) return;
+    getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
+      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
+      t.sec.hidden = false;
+    });
+  }
+  function doTransport() {
+    var holder = areaSlot("transport");
+    if (!holder) return;
+    getJson("/ae-data/transport?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { holder.remove(); return; }
+      var h = "";
+      if (v.rail.length) h += "<p>Train stations within " + (v.rail.length > 1 ? "a few miles" : "reach") + " of the middle of " + esc(v.name) + ":</p>" + stationList(v.rail, "Train stations");
+      if (v.tram.length) h += "<p>Tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Tram stops");
+      fillSlot(holder, "transport", "Train stations near " + esc(v.name), h + ST_SRC);
+    });
+  }
+
   // ---------- Valuation visit booking (Google Calendar booking page, plain variable BOOK_URL) ----------
   function doBooking() {
     var url = W.__aeBook || "";
@@ -529,6 +615,8 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("book")) doBooking();
+      if (on("planning")) doStreetPlanning();
+      if (on("transport")) { doStreetTransport(); doTransport(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -969,6 +1057,168 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
   return { name, pcs: postcodes.length, atRisk, h: sum[0], m: sum[1], l: sum[2], vl: sum[3], built: f.built, live };
 }
 
+// src/geo.js
+var PIO2 = "https://api.postcodes.io";
+var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
+async function postcodePoints(postcodes, fetchImpl) {
+  const list = [...new Set(postcodes)].slice(0, 40);
+  if (!list.length) return [];
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(PIO2 + "/postcodes", { method: "POST", headers: UA2, body: JSON.stringify({ postcodes: list }) }, 8e3);
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j && j.result || []).map((x) => x && x.result ? { pc: x.result.postcode, lat: x.result.latitude, lng: x.result.longitude } : null).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
+  } catch (e) {
+    return [];
+  }
+}
+async function streetPoints(env, d, slug, postcodes, fetchImpl) {
+  const key = "pts:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 180) && rec.v && rec.v.length) return rec.v;
+  const pts = await postcodePoints(postcodes, fetchImpl);
+  if (pts.length) await kvPut(env, key, pts, 365);
+  return pts;
+}
+function middle(pts) {
+  if (!pts.length) return null;
+  return { lat: pts.reduce((a, p) => a + p.lat, 0) / pts.length, lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length };
+}
+function metres(a, b) {
+  const R = 6371e3, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function miles(m) {
+  return m / 1609.344;
+}
+function boxWkt(pts, pad) {
+  let s = 90, n = -90, w = 180, e = -180;
+  for (const p of pts) {
+    s = Math.min(s, p.lat);
+    n = Math.max(n, p.lat);
+    w = Math.min(w, p.lng);
+    e = Math.max(e, p.lng);
+  }
+  const dLat = pad / 111320, dLng = pad / (111320 * Math.cos((s + n) / 2 * Math.PI / 180));
+  s -= dLat;
+  n += dLat;
+  w -= dLng;
+  e += dLng;
+  const f = (x) => x.toFixed(6);
+  return "POLYGON((" + [[w, s], [e, s], [e, n], [w, n], [w, s]].map((c) => f(c[0]) + " " + f(c[1])).join(",") + "))";
+}
+function wktRings(wkt) {
+  const rings = [];
+  const re = /\(([^()]+)\)/g;
+  let m;
+  while (m = re.exec(String(wkt || ""))) {
+    const ring = m[1].split(",").map((pair) => pair.trim().split(/\s+/).map(Number)).filter((c) => c.length >= 2 && isFinite(c[0]) && isFinite(c[1]));
+    if (ring.length >= 3) rings.push(ring);
+  }
+  return rings;
+}
+function wktPoint(wkt) {
+  const m = /POINT\s*\(\s*([-\d.]+)\s+([-\d.]+)\s*\)/i.exec(String(wkt || ""));
+  return m ? { lng: +m[1], lat: +m[2] } : null;
+}
+function inside(rings, p) {
+  let odd = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > p.lat !== yj > p.lat && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) odd = !odd;
+    }
+  }
+  return odd;
+}
+
+// src/planning.js
+var PDG = "https://www.planning.data.gov.uk/entity.json";
+var PLAN_SETS = ["conservation-area", "article-4-direction-area", "listed-building", "tree-preservation-zone"];
+var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var NEAR_LB = 100;
+function planningUrl(pts) {
+  return PDG + "?" + PLAN_SETS.map((d) => "dataset=" + d).join("&") + "&geometry=" + encodeURIComponent(boxWkt(pts, 120)) + "&geometry_relation=intersects&limit=300";
+}
+var SMALL = /* @__PURE__ */ new Set(["of", "and", "the", "at", "in", "on", "to"]);
+var titleCase = (s) => String(s || "").toLowerCase().split(/\s+/).filter(Boolean).map((w, i) => i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+function summarise(entities, pts) {
+  const ca = [], a4 = { n: 0, names: [] }, lb = { n: 0, g: {}, names: [] };
+  let tpz = 0;
+  for (const e of entities || []) {
+    const ds = e.dataset;
+    if (ds === "listed-building") {
+      const p = wktPoint(e.point || e.geometry);
+      if (!p || !pts.some((q) => metres(p, q) <= NEAR_LB)) continue;
+      lb.n++;
+      const g = String(e["listed-building-grade"] || "").toUpperCase().replace(/\s+/g, "") || "?";
+      lb.g[g] = (lb.g[g] || 0) + 1;
+      const nm = String(e.name || "").trim();
+      if (nm && !/\d/.test(nm) && lb.names.length < 4) lb.names.push([titleCase(nm), g]);
+      continue;
+    }
+    const rings = wktRings(e.geometry);
+    if (!rings.length) continue;
+    const isIn = pts.some((q) => inside(rings, q));
+    if (ds === "conservation-area") {
+      if (!ca.some((c) => c.n === e.name)) ca.push({ n: String(e.name || "").trim(), in: isIn });
+    } else if (ds === "article-4-direction-area" && isIn) {
+      const nm = String(e.name || "").trim();
+      a4.n++;
+      if (nm && !a4.names.includes(nm) && a4.names.length < 2) a4.names.push(nm);
+    } else if (ds === "tree-preservation-zone" && isIn) tpz++;
+  }
+  ca.sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0));
+  return { ca: ca.slice(0, 3), a4, tpz, lb };
+}
+async function planningForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const key = "plan:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 30)) return rec.v;
+  const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
+  if (!pts.length) return { none: true };
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA3 }, 12e3);
+    if (r.ok) j = await r.json();
+  } catch (e) {
+  }
+  if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { pending: true };
+  const v = Object.assign({ name, pcs: pts.length, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, summarise(j.entities, pts));
+  await kvPut(env, key, v, 45);
+  return v;
+}
+
+// src/transport.js
+function nearest(list, at, kind, n, maxMiles) {
+  return (list || []).filter((s) => s[3] === kind).map((s) => ({ n: s[0], mi: Math.round(miles(metres(at, { lat: s[1], lng: s[2] })) * 10) / 10 })).filter((s) => s.mi <= maxMiles).sort((a, b) => a.mi - b.mi || (a.n < b.n ? -1 : 1)).slice(0, n);
+}
+function stationsNear(data, at, wide) {
+  const rail = nearest(data.s, at, "r", wide ? 6 : 3, wide ? 4 : 8);
+  const tram = nearest(data.s, at, "t", 2, wide ? 3 : 1.5);
+  if (!rail.length && !tram.length) return null;
+  return { rail, tram, built: data.built };
+}
+async function transportForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const data = await dataJson(env, "area/stations.json", fetchImpl);
+  if (!data || !Array.isArray(data.s)) return { none: true };
+  const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
+  const at = middle(pts);
+  if (!at) return { none: true };
+  const v = stationsNear(data, at, false);
+  return v ? Object.assign({ name }, v) : { none: true };
+}
+async function transportForPlace(env, place, fetchImpl) {
+  const data = await dataJson(env, "area/stations.json", fetchImpl);
+  if (!data || !Array.isArray(data.s)) return { none: true };
+  const at = await centreFor(env, place, fetchImpl);
+  if (!at) return { none: true };
+  const v = stationsNear(data, at, true);
+  return v ? Object.assign({ name: place.name }, v) : { none: true };
+}
+
 // src/rates.js
 var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
 var MPC_DATES = [
@@ -1019,7 +1269,7 @@ function parseBoeCsv(text) {
   for (const c of Object.keys(out)) out[c].sort((a, b) => a[0] < b[0] ? -1 : 1);
   return out;
 }
-function summarise(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
+function summarise2(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
   if (!series) return null;
   const br = series.IUDBEDR || [];
   if (!br.length) return null;
@@ -1047,7 +1297,7 @@ async function getRates(env, ctx, fetchImpl = fetch) {
         headers: { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" }
       }, 1e4);
       if (!r.ok) return null;
-      const s = summarise(parseBoeCsv(await r.text()));
+      const s = summarise2(parseBoeCsv(await r.text()));
       if (!s) return null;
       await kvPut(env, "rates", s, 60);
       return s;
@@ -1325,7 +1575,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -1400,6 +1650,20 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
+  }
+  if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/planning/street" ? await planningForStreet(env, d, s, info.name, info.postcodes) : await transportForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+  if (path === "/ae-data/transport") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await transportForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
   }
   return json({ error: "notfound" }, 404);
 }

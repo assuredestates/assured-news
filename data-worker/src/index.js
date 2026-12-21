@@ -11,6 +11,9 @@
 //   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
 //   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
+//   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
+//   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street
+//   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //
@@ -22,13 +25,15 @@ import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
+import { planningForStreet } from "./planning.js";
+import { transportForStreet, transportForPlace } from "./transport.js";
 import { getRates } from "./rates.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -119,6 +124,24 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
+  }
+
+  if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/planning/street"
+      ? await planningForStreet(env, d, s, info.name, info.postcodes)
+      : await transportForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/transport") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await transportForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
   }
 
   return json({ error: "notfound" }, 404);

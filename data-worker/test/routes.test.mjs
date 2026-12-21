@@ -10,6 +10,8 @@ test("site.js carries the switched-on parts", async () => {
   const t = await r.text();
   assert.match(r.headers.get("content-type"), /javascript/);
   assert.ok(t.startsWith('window.__aeDataOn=["rates","epc"];window.__aeBook="";'));
+  const t2 = await (await worker.fetch(req("/ae-data/site.js"), { AD_ON: "planning,transport" }, {})).text();
+  assert.ok(t2.startsWith('window.__aeDataOn=["planning","transport"];'));
   assert.ok(t.includes("__aeData"));
 });
 
@@ -40,6 +42,9 @@ test("street and broadband check their inputs", async () => {
   stubFetch([]);
   assert.equal((await worker.fetch(req("/ae-data/epc/street?d=../&s=x"), {}, {})).status, 400);
   assert.equal((await worker.fetch(req("/ae-data/broadband?p=/about"), {}, {})).status, 404);
+  assert.equal((await worker.fetch(req("/ae-data/planning/street?d=ST4&s=../x"), {}, {})).status, 400);
+  assert.equal((await worker.fetch(req("/ae-data/transport/street?d=../&s=x"), {}, {})).status, 400);
+  assert.equal((await worker.fetch(req("/ae-data/transport?p=/about"), {}, {})).status, 404);
   assert.equal((await worker.fetch(req("/ae-data/nothing"), {}, {})).status, 404);
   assert.equal((await worker.fetch(new Request("https://assuredestates.co.uk/ae-data/rates.json", { method: "POST" }), {}, {})).status, 405);
 });
