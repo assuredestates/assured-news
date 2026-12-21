@@ -43,6 +43,7 @@ test("summary: in or near a conservation area, listed buildings close by, no hou
     { dataset: "tree-preservation-zone", name: "TPO 1", geometry: SQUARE },
     { dataset: "listed-building", name: "CHURCH OF ST MARY", "listed-building-grade": "II*", point: "POINT (-2.1905 53.0502)" },
     { dataset: "listed-building", name: "12 HIGH STREET", "listed-building-grade": "II", point: "POINT (-2.1901 53.0501)" },
+    { dataset: "listed-building", name: "OLD DELISTED BARN", "listed-building-grade": "II", "end-date": "2020-01-01", point: "POINT (-2.1902 53.0501)" },
     { dataset: "listed-building", name: "FAR AWAY HALL", "listed-building-grade": "I", point: "POINT (-2.10 53.20)" },
   ], pts);
   assert.deepEqual(v.ca, [{ n: "Old Town", in: true }, { n: "Canal Side", in: false }]);

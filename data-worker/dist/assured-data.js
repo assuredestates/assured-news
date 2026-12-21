@@ -1149,6 +1149,7 @@ function summarise(entities, pts) {
   let tpz = 0;
   for (const e of entities || []) {
     const ds = e.dataset;
+    if (e["end-date"]) continue;
     if (ds === "listed-building") {
       const p = wktPoint(e.point || e.geometry);
       if (!p || !pts.some((q) => metres(p, q) <= NEAR_LB)) continue;
