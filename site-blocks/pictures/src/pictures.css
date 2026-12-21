@@ -240,3 +240,34 @@ section.cc-sec>h2{display:flex;align-items:center;gap:12px}
 .us .cs::-moz-range-progress{background:#2F4558}
 .us .cs::-webkit-slider-thumb{border-color:#2F4558}
 .us .cs::-moz-range-thumb{border-color:#2F4558}
+
+/* Calculators without boxes */
+.cs-nb label.cs-l{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;margin:0 0 6px;font-weight:500!important;font-size:15px!important;color:#4A525B!important}
+.cs-nb label.cs-l>small{grid-column:1/-1;grid-row:2;margin:0!important}
+.cs-nb label.cs-l>.cs-v{grid-column:2;grid-row:1;display:inline-flex!important;align-items:baseline!important;border:0!important;background:none!important;box-shadow:none!important;height:auto!important;margin:0!important;overflow:visible!important}
+.cs-nb label.cs-l>.cs{grid-column:1/-1;grid-row:3;margin:0}
+.cs-nb .cs-v span{padding:0!important;font:700 21px/1.2 var(--sans,inherit)!important;color:#1E2328!important;white-space:nowrap}
+.cs-nb .cs-v span.gc-u,.cs-nb .cs-v span.r{font:500 14px/1.2 var(--sans,inherit)!important;color:#4A525B!important;padding:0 0 0 5px!important}
+.cs-nb .cs-v input{min-width:0;height:auto!important;padding:0 1px!important;border:0!important;border-bottom:1px dashed transparent!important;background:none!important;font:700 21px/1.2 var(--sans,inherit)!important;color:#1E2328!important;text-align:right;font-variant-numeric:tabular-nums;border-radius:0}
+.cs-nb .cs-v input:hover,.cs-nb .cs-v input:focus{border-bottom-color:#2F4558!important;outline:0}
+.cs-nb .cs::-webkit-slider-runnable-track{background:linear-gradient(90deg,#2F4558 var(--p),#D9DDE2 var(--p))}
+.cs-nb .cs::-moz-range-progress{background:#2F4558}
+.cs-nb .cs::-webkit-slider-thumb{border-color:#2F4558}
+.cs-nb .cs::-moz-range-thumb{border-color:#2F4558}
+.cs-pick{margin:0 0 14px}
+.cs-pick-t{margin:0 0 8px!important;font:500 15px/1.3 var(--sans,inherit)!important;color:#4A525B!important}
+.cs-hid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cs-chip{min-height:44px;padding:0 16px;border:1.5px solid #C6CDD4;background:#fff;color:#1E2328;font:600 14.5px/1.2 var(--sans,inherit);cursor:pointer;text-align:left}
+.cs-chip:hover{border-color:#2F4558}
+.cs-chip[aria-pressed=true]{background:#2F4558;border-color:#2F4558;color:#fff}
+.cs-nb .cx-f input[type=checkbox],.cs-nb .gc-f input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:26px;margin:0 10px 0 0;border-radius:13px;background:#C6CDD4;position:relative;cursor:pointer;vertical-align:middle;transition:background .2s}
+.cs-nb .cx-f input[type=checkbox]:after,.cs-nb .gc-f input[type=checkbox]:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(30,35,40,.3);transition:left .2s}
+.cs-nb .cx-f input[type=checkbox]:checked,.cs-nb .gc-f input[type=checkbox]:checked{background:#2F4558}
+.cs-nb .cx-f input[type=checkbox]:checked:after,.cs-nb .gc-f input[type=checkbox]:checked:after{left:21px}
+.cs-nb .cx-f input[type=checkbox]:focus-visible,.cs-nb .gc-f input[type=checkbox]:focus-visible{outline:2px solid #1E2328;outline-offset:2px}
+.cs-fold{margin:6px 0 0;border-top:1px solid #E6E9EC}
+.cs-fold>summary{padding:14px 0;font:600 15px/1.3 var(--sans,inherit);color:#1E2328;cursor:pointer}
+.cs-fold-in{display:grid;gap:14px;padding:4px 0 6px}
+.cs-nb .gc-two,.cs-nb .cx-two{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+.cs-nb .cs-v input{box-sizing:content-box}

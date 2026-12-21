@@ -253,7 +253,7 @@
     if(!h1||!lede||!grid||grid.children.length<2)return false;
     var calc=secs.filter(function(s){return pxHas(s,/Fee calculator/);})[0];if(calc)calc.id='px-calc';
     var hero=pxEl('<section class="px-hero px-k-fees"><img src="/ae-img/fees.jpg" alt="Calculator, notepad and house keys on a kitchen table" width="1280" height="720" style="object-position:50% 45%"><div class="px-hero-in"><p class="px-crumbs"><a href="/">Home</a><span>/</span>Fees</p><p class="px-kick">Fees</p><h1></h1><p class="px-lede"></p><div class="px-btns">'+
-      (calc?'<a class="px-btn px-w" href="#px-calc">Work out your fee</a>':'')+'<a class="px-btn px-o" href="/sell#form">Get a free valuation</a></div><ul class="px-facts"><li>No sale, no fee</li><li>Nothing to pay upfront</li><li>No tie-in period</li></ul></div></section>');
+      (calc?'<a class="px-btn px-w" href="#px-calc">Work out your fee</a>':'')+'<a class="px-btn px-o" href="/sell#form">Get a free valuation</a></div><ul class="px-facts"><li>No sale, no fee</li><li>Nothing to pay upfront</li><li>12-week agreement</li></ul></div></section>');
     hero.querySelector('img').onerror=function(){this.remove();};
     hero.querySelector('h1').textContent=h1.textContent;hero.querySelector('.px-lede').textContent=lede.textContent;
     function card(k,n,t,lis,dark){return '<div class="px-fee'+(dark?' px-dark':'')+'"><p class="px-fee-k">'+k+'</p><p class="px-fee-n">'+n+'</p><p>'+t+'</p>'+(lis.length?'<ul>'+lis.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>':'')+'</div>';}
@@ -408,7 +408,29 @@
         inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));});
       inp.addEventListener('input',function(e){if(e.isTrusted)paint();});
       wrap.parentNode.insertBefore(r,wrap.nextSibling);paint();
+      if(CVNB){lab.classList.add('cs-l');wrap.classList.add('cs-v');var fit=function(){inp.style.setProperty('width',(String(inp.value).length+0.6)+'ch','important');};inp.addEventListener('input',fit);fit();}
     });
+    if(CVNB)cvNoBox(root);
+  }
+  var CV_NB=false,CVNB=CV_NB||W.__cvnb===1||/[?&]try=3(&|$)/.test(location.search);
+  function cvNoBox(root){
+    var f=root.querySelector('.cx-f,.gc-f');if(!f||root.classList.contains('cs-nb'))return;root.classList.add('cs-nb');
+    var lead=root.querySelector('.gc-p');if(lead&&/as you type/.test(lead.textContent))lead.textContent=lead.textContent.replace(/^Enter\b/,'Set').replace(/Put in\b/,'Set').replace('as you type','as you move the sliders');
+    [].forEach.call(f.querySelectorAll('select'),function(sel){
+      var box=D.createElement('div');box.className='cs-chips';box.setAttribute('role','group');
+      var lab=sel.closest('label');if(lab){var nm=(lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent:'').trim();if(nm)box.setAttribute('aria-label',nm);}
+      [].forEach.call(sel.options,function(o){
+        var bt=D.createElement('button');bt.type='button';bt.className='cs-chip';bt.textContent=o.textContent.trim();bt.setAttribute('aria-pressed',o.value===sel.value?'true':'false');
+        bt.addEventListener('click',function(e){e.preventDefault();sel.value=o.value;[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c===bt?'true':'false');});
+          sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));});
+        box.appendChild(bt);});
+      var host=sel.parentNode===lab||!lab?sel:sel.parentNode;host.style.display='none';
+      if(lab){var d=D.createElement('div');d.className='cs-pick';var t=D.createElement('p');t.className='cs-pick-t';t.textContent=box.getAttribute('aria-label')||'';d.appendChild(t);d.appendChild(box);lab.parentNode.insertBefore(d,lab);d.appendChild(lab);lab.classList.add('cs-hid');}
+      else sel.parentNode.insertBefore(box,sel);
+    });
+    var rows=[].slice.call(f.children),n=f.querySelectorAll('input.cs').length;
+    if(n>4&&rows.length>3){var det=D.createElement('details');det.className='cs-fold';var sm=D.createElement('summary');sm.textContent='Fine-tune the figures';det.appendChild(sm);
+      var bx=D.createElement('div');bx.className='cs-fold-in';det.appendChild(bx);f.appendChild(det);rows.slice(2).forEach(function(r){bx.appendChild(r);});}
   }
   function cvShare(res,title,hash){
     if(res.querySelector('.cs-share'))return;
