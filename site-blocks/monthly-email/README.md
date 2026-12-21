@@ -46,3 +46,12 @@ the inner Worker returns.
 pagefees.html, ...). The harness runs the block against them with a fake inner
 Worker, a fake REPORTS running the real list code, and mocked Turnstile and
 Apps Script. It prints "all passed" at the end.
+
+End to end, both Workers together (the real house price Worker and this block, wired like the SITE and REPORTS
+bindings, fake KV, the repository's data files, mocked Turnstile and Apps Script; nothing leaves the machine):
+
+    node harness/e2e.mjs /tmp/live          # needs pageglossary.html and page_home.html
+    E2E_DUMP=/tmp/e2e node harness/e2e.mjs /tmp/live   # also keeps every page and email it made
+
+It walks the whole journey: box on the report pages, tick on a form, sign-up with confirm, the office preview,
+Send, nothing before Tuesday 10am, one email each, Change my area, Unsubscribe, a forged send refused.

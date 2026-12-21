@@ -69,6 +69,9 @@ test("sign-up box: confirm email first, on the list only after the Confirm press
   const bad = new URL(url); bad.searchParams.set("s", "y".repeat(43));
   assert.equal((await ml.confirm(env, new Request(bad, { method: "POST" }), bad, NOW)).state, "bad");
   assert.match(mlp.confirmPage({ state: "ask" }).main, /<form method="post"/);
+  const box = mlp.signupBox("Stoke-on-Trent", "stoke-on-trent", "ST4");
+  assert.ok(box.startsWith('<style id="ml-css">') && box.includes(".ml-hp{position:absolute"), "the report-page box brings its own styles (the robot trap stays hidden)");
+  assert.match(box, /value="ST4 "/);
 });
 
 test("unsubscribe: one tap, never added again by a ticked box, and the change-area page saves", async () => {

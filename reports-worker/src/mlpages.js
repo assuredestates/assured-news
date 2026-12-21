@@ -49,7 +49,7 @@ export function officePage(what, r, when) {
 
 // The sign-up box on a town or postcode report. It posts to the main site, which runs the security check.
 export function signupBox(name, slug, d) {
-  return `<div class="ml-box" data-ml-box><p class="ml-k">Free monthly email</p><h2 class="ml-h">Get ${esc(name)} house prices by email each month</h2>
+  return `${ML_CSS}<div class="ml-box" data-ml-box><p class="ml-k">Free monthly email</p><h2 class="ml-h">Get ${esc(name)} house prices by email each month</h2>
 <p class="ml-p">One short email a month with the latest sold prices for ${esc(name)} and your postcode, straight from HM Land Registry. Unsubscribe any time.</p>
 <form class="ml-f" novalidate data-t="${esc(slug)}"><label><b class="ml-l">Email</b><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
 <label><b class="ml-l">Your postcode <i>(optional)</i></b><input type="text" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="8" value="${d ? esc(d) + " " : ""}"></label>
