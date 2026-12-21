@@ -88,8 +88,8 @@ export async function bookingPage(request, env, ctx, fetchImpl = fetch) {
   const embed = bookEmbed(env);
   if (!embed) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request("https://assuredestates.co.uk/ae-data/frame-cache" + FRAME_PATH);
-  let frame = null;
+  const key = new Request("https://assuredestates.co.uk/ae-data/frame-cache/v2" + FRAME_PATH);
+  let frame = null, fresh = false;
   if (cache) {
     const hit = await cache.match(key);
     if (hit) frame = await hit.text();
@@ -101,9 +101,11 @@ export async function bookingPage(request, env, ctx, fetchImpl = fetch) {
     const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
     if (!r.ok) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
     frame = await r.text();
-    if (cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));
+    fresh = true;
   }
   const html = buildBookingPage(frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
   if (!html) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+  // Only a frame that built a page is kept, so one bad answer is not reused for ten minutes.
+  if (fresh && cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
