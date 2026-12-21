@@ -55,6 +55,12 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-tile b small{font-size:15px;font-weight:600}",
       "@media (max-width:700px){.ae-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}",
       ".ae-bars{margin:14px 0 6px;display:grid;gap:9px;max-width:680px}",
+      ".ae-tb{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 4px}",
+      ".ae-tb th{text-align:left;font-weight:600;background:#f3f5f7;border-bottom:1px solid #c9d2db;padding:8px 10px}",
+      ".ae-tb td{border-bottom:1px solid #e3e8ed;padding:8px 10px;vertical-align:top}",
+      ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
+      "@media (max-width:560px){.ae-tb thead{display:none}.ae-tb tr{display:block;padding:8px 0;border-bottom:1px solid #e3e8ed}.ae-tb td{display:inline;border:0;padding:0 8px 0 0}.ae-tb td:first-child{display:block;font-weight:600;margin-bottom:2px}.ae-tb td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\\"Ages \\"}.ae-tb td:nth-child(4):not(:empty)::before{content:\\"\\\\00b7  Pupils \\"}}",
+      ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
       ".ae-bar i{display:block;height:18px;background:#eef1f4;position:relative}",
@@ -281,43 +287,143 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
-  // ---------- Broadband (Ofcom) ----------
-  function doBroadband() {
+  // ---------- Area sections: broadband, crime, schools (town, neighbourhood and postcode report pages) ----------
+  // Each section gets its own slot, one after the other: after the "Local area" fold on report pages, or after the
+  // "Living in ..." text on town pages. Slots stay hidden until their data arrives, and are removed if there is none.
+  W.__aeSlots = W.__aeSlots || {};
+  function areaSlot(id) {
     var isReport = /^\\/house-prices\\/[a-z0-9]+$/i.test(PATH), isPlace = /^\\/estate-agents-[a-z0-9-]+$/i.test(PATH);
-    if ((!isReport && !isPlace) || W.__aeBbDone) return;
+    if ((!isReport && !isPlace) || W.__aeSlots[id]) return null;
     var local = D.getElementById("local"), living = D.getElementById("living");
-    if (!local && !living) return;
-    W.__aeBbDone = 1;
-    var holder, where;
-    if (local) {
-      var det = local.closest("details");
-      holder = D.createElement(det ? "details" : "section");
-      if (det) { holder.className = det.className; holder.open = det.open; }
-      where = function (el) { var after = det || local; after.parentNode.insertBefore(el, after.nextSibling); };
-    } else if (living) {
-      // A town page: after the "Living in ..." text, before the next heading.
-      var nxt = living.nextElementSibling;
-      while (nxt && !/^H2$/.test(nxt.tagName)) nxt = nxt.nextElementSibling;
-      holder = D.createElement("section");
-      where = function (el) { if (nxt) nxt.parentNode.insertBefore(el, nxt); else living.parentNode.appendChild(el); };
-    } else return;
+    if (!local && !living) return null;
+    W.__aeSlots[id] = 1;
+    var det = local ? local.closest("details") : null;
+    var holder = D.createElement(det ? "details" : "section");
+    if (det) { holder.className = det.className; holder.open = det.open; }
     holder.classList.add("ae-d");
     holder.hidden = true;
-    where(holder);
+    var last = W.__aeSlotLast && W.__aeSlotLast.isConnected ? W.__aeSlotLast : null;
+    if (last) last.parentNode.insertBefore(holder, last.nextSibling);
+    else if (local) { var after = det || local; after.parentNode.insertBefore(holder, after.nextSibling); }
+    else {
+      var nxt = living.nextElementSibling;
+      while (nxt && !/^H2$/.test(nxt.tagName)) nxt = nxt.nextElementSibling;
+      if (nxt) nxt.parentNode.insertBefore(holder, nxt); else living.parentNode.appendChild(holder);
+    }
+    W.__aeSlotLast = holder;
+    return holder;
+  }
+  function fillSlot(holder, id, title, body) {
+    css();
+    var head = holder.tagName === "DETAILS" ? '<summary><h2 id="' + id + '">' + title + "</h2></summary>" : '<h2 id="' + id + '">' + title + "</h2>";
+    holder.innerHTML = head + body;
+    holder.hidden = false;
+  }
+  function bars(rows, label) {
+    return '<div class="ae-bars" role="img" aria-label="' + esc(label) + '">' + rows.map(function (x) {
+      return '<div class="ae-bar"><span>' + esc(x[0]) + '</span><i><em style="width:' + x[1] + "%;background:" + x[2] + '"></em></i><b>' + esc(x[3]) + "</b></div>";
+    }).join("") + "</div>";
+  }
+
+  function doBroadband() {
+    var holder = areaSlot("broadband");
+    if (!holder) return;
     getJson("/ae-data/broadband?p=" + encodeURIComponent(PATH)).then(function (b) {
       if (!b || b.none || b.pending || !b.homes) { holder.remove(); return; }
-      css();
-      var title = "Broadband in " + esc(b.name);
-      var head = holder.tagName === "DETAILS" ? '<summary><h2 id="broadband">' + title + "</h2></summary>" : '<h2 id="broadband">' + title + "</h2>";
-      var h = head + "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
-      h += '<div class="ae-bars" role="img" aria-label="Gigabit ' + b.gig + '%, ultrafast ' + b.ultra + '%, superfast ' + b.sf + '% of homes">' +
-        [["Gigabit, 1,000 Mbps", b.gig, "#257de0"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600"]].map(function (x) {
-          return '<div class="ae-bar"><span>' + x[0] + '</span><i><em style="width:' + x[1] + "%;background:" + x[2] + '"></em></i><b>' + x[1] + "%</b></div>";
-        }).join("") + "</div>";
+      var h = "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
+      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#257de0", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600", b.sf + "%"]],
+        "Gigabit " + b.gig + "%, ultrafast " + b.ultra + "%, superfast " + b.sf + "% of homes");
       h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
       h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\\'s broadband checker</a>.</p>';
-      holder.innerHTML = h;
-      holder.hidden = false;
+      fillSlot(holder, "broadband", "Broadband in " + esc(b.name), h);
+    });
+  }
+
+  function doCrime() {
+    var holder = areaSlot("crime");
+    if (!holder) return;
+    getJson("/ae-data/crime?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.n) { holder.remove(); return; }
+      var max = 1;
+      c.cats.forEach(function (x) { max = Math.max(max, x[1]); });
+      var h = "<p>In " + monthYear(c.month + "-01") + ", the police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(c.name) + ".";
+      if (c.prev != null) h += " In " + monthYear(c.prevMonth + "-01") + " it was " + n0(c.prev) + ".";
+      h += "</p>";
+      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#5b7083", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
+      h += '<p class="ae-src" style="margin-top:4px">The most common types, for one month. A one-mile circle takes in shops and town centres, so busier places show more crime. These are counts, not a rate per person.</p>';
+      h += '<p class="ae-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a>.</p>';
+      fillSlot(holder, "crime", "Crime in " + esc(c.name), h);
+    });
+  }
+
+  var PHASE_NAME = { P: "Primary", S: "Secondary", A: "All-through", "16": "Sixth form", N: "Nursery" };
+  function schoolKind(s) {
+    var k = s.t === "Independent" ? "Independent" : s.t === "Special" ? "Special school" : (PHASE_NAME[s.p] || "School");
+    var extra = [];
+    if (s.t && s.t !== "Independent" && s.t !== "Special") extra.push(s.t === "Council" ? "council-run" : s.t.toLowerCase());
+    if (s.g) extra.push(s.g.toLowerCase() + " only");
+    if (s.rel) extra.push(s.rel);
+    return k + (extra.length ? " (" + extra.join(", ") + ")" : "");
+  }
+  function doSchools() {
+    var holder = areaSlot("schools");
+    if (!holder) return;
+    getJson("/ae-data/schools?p=" + encodeURIComponent(PATH)).then(function (r) {
+      if (!r || r.none || !r.n) { holder.remove(); return; }
+      var c = r.counts, parts = [];
+      if (c.P) parts.push(c.P + " primary");
+      if (c.S + c.A) parts.push((c.S + c.A) + " secondary");
+      if (c.Independent) parts.push(c.Independent + " independent");
+      if (c.Special) parts.push(c.Special + " special");
+      var h = "<p>There are <b>" + r.n + " schools</b> in " + esc(r.name) + (parts.length ? ": " + parts.join(", ") : "") + ".</p>";
+      function row(s) {
+        return "<tr><td><a href=\\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\\" target=\\"_blank\\" rel=\\"noopener\\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + "</td></tr>";
+      }
+      var head = '<table class="ae-tb"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th></tr></thead><tbody>';
+      var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
+      h += head + first.map(row).join("") + "</tbody></table>";
+      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more" + (r.n > r.schools.length ? " (of " + (r.n - 8) + ")" : "") + "</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      h += '<p class="ae-src">Living near a school does not guarantee a place: check admissions with the council. Each school\\'s page on GOV.UK links to its latest Ofsted report.</p>';
+      h += '<p class="ae-src">Source: Department for Education, Get Information about Schools, Open Government Licence. Updated monthly.</p>';
+      fillSlot(holder, "schools", "Schools in " + esc(r.name), h);
+    });
+  }
+
+  // ---------- Flood risk on a street page (Environment Agency) ----------
+  function doStreetFlood() {
+    var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W.__aeFloodDone) return;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return;
+    W.__aeFloodDone = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    getJson("/ae-data/flood/street?d=" + m[1] + "&s=" + m[2]).then(function (f) {
+      if (!f || f.none || !f.pcs) { sec.remove(); return; }
+      css();
+      var tot = f.h + f.m + f.l + f.vl;
+      var h = '<h2 id="flood">Flood risk on ' + esc(f.name) + "</h2>";
+      if (!tot) {
+        h += "<p>None of the homes in " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + " are in an area the Environment Agency shows at risk of flooding from rivers or the sea.</p>";
+      } else {
+        h += "<p>In " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + ", <b>" + n0(tot) + " homes</b> are in areas with some risk of flooding from rivers or the sea.</p>";
+        var mx = Math.max(1, f.h, f.m, f.l, f.vl);
+        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#c0392b", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#e67e22", n0(f.m)],
+          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#f1c40f", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#7fb3d5", n0(f.vl)]],
+          "Homes at high risk " + f.h + ", medium " + f.m + ", low " + f.l + ", very low " + f.vl);
+        h += '<p class="ae-src" style="margin-top:4px">Homes in each band: the chance of flooding in any one year.</p>';
+      }
+      if (f.live && f.live.w) {
+        if (f.live.w.length) h += "<p><b>In force nearby now:</b> " + f.live.w.map(function (w) { return esc(w.s) + " for " + esc(w.a); }).join("; ") + '. <a href="https://check-for-flooding.service.gov.uk/" target="_blank" rel="noopener">Latest from the Environment Agency</a>.</p>';
+        else h += "<p>No flood alerts or warnings are in force within 5 km right now.</p>";
+      }
+      h += '<p class="ae-src">This covers rivers and the sea, not surface water. To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\\'s long term flood risk service</a>.</p>';
+      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
+      sec.innerHTML = h;
+      sec.hidden = false;
     });
   }
 
@@ -330,7 +436,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("address")) doAddress();
       if (on("epc")) doHomeEpc();
       if (on("street")) doStreetEpc();
+      if (on("flood")) doStreetFlood();
       if (on("broadband")) doBroadband();
+      if (on("crime")) doCrime();
+      if (on("schools")) doSchools();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -412,6 +521,273 @@ function cleanDistrict(s) {
 function median(v) {
   const p = v.slice().sort((a, b) => a - b), n = p.length;
   return !n ? 0 : n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2;
+}
+
+// src/sitedata.js
+var MEM = /* @__PURE__ */ new Map();
+async function dataJson(env, path, fetchImpl) {
+  const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
+  const url = base + "/" + path;
+  const m = MEM.get(url);
+  if (m && Date.now() - m.at < 36e5) return m.j;
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + path);
+  if (cache) {
+    try {
+      const hit = await cache.match(ck);
+      if (hit) {
+        const j2 = await hit.json();
+        MEM.set(url, { at: Date.now(), j: j2 });
+        return j2;
+      }
+    } catch (e) {
+    }
+  }
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(url, {}, 9e3);
+    if (!r.ok) return null;
+    j = await r.json();
+  } catch (e) {
+    return null;
+  }
+  if (MEM.size > 40) MEM.clear();
+  MEM.set(url, { at: Date.now(), j });
+  if (cache) {
+    try {
+      await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } }));
+    } catch (e) {
+    }
+  }
+  return j;
+}
+async function placeForPath(env, path, fetchImpl) {
+  const p = String(path || "").toLowerCase().replace(/\/+$/, "");
+  let m = p.match(/^\/house-prices\/([a-z0-9]+)$/);
+  if (m) {
+    const d = cleanDistrict(m[1]);
+    if (!d) return null;
+    const idx2 = await dataJson(env, "reports/index.json", fetchImpl);
+    if (!idx2 || !(idx2.districts || []).some((x) => x.d === d)) return null;
+    return { key: "d:" + d, name: d, parts: [{ d, sectors: "" }] };
+  }
+  m = p.match(/^\/estate-agents-([a-z0-9-]+)$/);
+  if (!m) return null;
+  const slug = m[1];
+  const idx = await dataJson(env, "reports/index.json", fetchImpl);
+  if (!idx) return null;
+  const place = (idx.places || []).find((x) => x.slug === slug);
+  if (place) {
+    const full = await dataJson(env, "reports/place/" + slug + ".json", fetchImpl);
+    const sectors = full && full.sectors || {};
+    return { key: "p:" + slug, name: place.name, parts: (place.districts || []).map((d) => ({ d, sectors: sectors[d] || "" })) };
+  }
+  const town = (idx.towns || []).find((x) => x.slug === slug);
+  if (town) {
+    const t = await dataJson(env, "reports/town/" + slug + ".json", fetchImpl);
+    const ds = (t && t.dists || []).map((x) => x.d).filter(Boolean);
+    if (!ds.length) return null;
+    return { key: "t:" + slug, name: town.name, county: !!town.county, parts: ds.map((d) => ({ d, sectors: "" })) };
+  }
+  return null;
+}
+async function districtPostcodes(env, d, sectors, fetchImpl) {
+  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
+  if (!sold || !Array.isArray(sold.s)) return [];
+  const n = /* @__PURE__ */ new Map();
+  for (const r of sold.s) {
+    const inward = String(r[2] || "").toUpperCase();
+    if (!/^\d[A-Z]{2}$/.test(inward)) continue;
+    if (sectors && !sectors.includes(inward[0])) continue;
+    n.set(inward, (n.get(inward) || 0) + 1);
+  }
+  return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map((x) => d + " " + x[0]);
+}
+async function streetInfo(env, d, slug, fetchImpl) {
+  const rep = await dataJson(env, "reports/street/" + d + ".json", fetchImpl);
+  const st = rep && rep.streets && rep.streets[slug];
+  if (!st || !st.s) return null;
+  const want = st.s.toUpperCase();
+  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
+  const n = /* @__PURE__ */ new Map();
+  if (sold && Array.isArray(sold.s)) {
+    for (const r of sold.s) {
+      if (String(r[8] || "").toUpperCase() !== want) continue;
+      const inward = String(r[2] || "").toUpperCase();
+      if (/^\d[A-Z]{2}$/.test(inward)) n.set(inward, (n.get(inward) || 0) + 1);
+    }
+  }
+  const pcs = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
+  if (!pcs.length && st.pc) pcs.push(st.pc);
+  return { name: st.s, postcodes: pcs };
+}
+
+// src/area.js
+var POLICE = "https://data.police.uk/api";
+var PIO = "https://api.postcodes.io";
+var EA = "https://environment.data.gov.uk/flood-monitoring";
+var UA = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var CRIME_NAMES = {
+  "anti-social-behaviour": "Anti-social behaviour",
+  "bicycle-theft": "Bicycle theft",
+  "burglary": "Burglary",
+  "criminal-damage-arson": "Criminal damage and arson",
+  "drugs": "Drugs",
+  "other-theft": "Other theft",
+  "possession-of-weapons": "Possession of weapons",
+  "public-order": "Public order",
+  "robbery": "Robbery",
+  "shoplifting": "Shoplifting",
+  "theft-from-the-person": "Theft from the person",
+  "vehicle-crime": "Vehicle crime",
+  "violent-crime": "Violence and sexual offences",
+  "other-crime": "Other crime"
+};
+var SETTLEMENT = /^(City|Town|Suburban Area|Village|Hamlet|Other Settlement)$/;
+async function getJson(url, fetchImpl, ms = 8e3) {
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(url, { headers: UA }, ms);
+    if (!r.ok) return { status: r.status, j: null };
+    return { status: r.status, j: await r.json() };
+  } catch (e) {
+    return { status: 0, j: null };
+  }
+}
+function monthsBack(ym, n) {
+  const [y, m] = ym.split("-").map(Number);
+  const t = y * 12 + (m - 1) - n;
+  return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0");
+}
+async function centreFor(env, place, fetchImpl) {
+  const key = "ctr:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 180)) return rec.v;
+  let c = null;
+  if (place.key.startsWith("d:")) {
+    const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+    if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
+  } else {
+    const names = [place.name, String(place.name).split(/ and |, /)[0]];
+    for (const nm of names) {
+      const { j } = await getJson(PIO + "/places?limit=20&q=" + encodeURIComponent(nm), fetchImpl);
+      const hit = (j && j.result || []).find((p) => SETTLEMENT.test(p.local_type || "") && /West Midlands/i.test(p.region || "") && String(p.name_1 || "").toLowerCase() === String(nm).toLowerCase());
+      if (hit) {
+        c = { lat: hit.latitude, lng: hit.longitude };
+        break;
+      }
+    }
+    if (!c && place.parts.length) {
+      const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+      if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
+    }
+  }
+  if (c && isFinite(c.lat) && isFinite(c.lng)) {
+    await kvPut(env, key, c, 365);
+    return c;
+  }
+  return null;
+}
+function countCrimes(list) {
+  const by = {};
+  for (const c of list || []) {
+    const k = c.category || "other-crime";
+    by[k] = (by[k] || 0) + 1;
+  }
+  const cats = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => [CRIME_NAMES[k] || k.replace(/-/g, " "), n]);
+  return { n: (list || []).length, cats };
+}
+async function crimeFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  let latest = await kvGet(env, "cr:latest");
+  if (!isFresh(latest, 1)) {
+    const { j } = await getJson(POLICE + "/crimes-street-dates", fetchImpl);
+    const m = j && j[0] && j[0].date;
+    if (m && /^\d{4}-\d{2}$/.test(m)) {
+      await kvPut(env, "cr:latest", m, 40);
+      latest = { v: m };
+    }
+  }
+  const month = latest && latest.v;
+  if (!month) return { none: true };
+  const key = "cr:" + place.key + ":" + month;
+  const rec = await kvGet(env, key);
+  if (rec) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return { none: true };
+  const q = "lat=" + c.lat.toFixed(5) + "&lng=" + c.lng.toFixed(5);
+  const now = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + month, fetchImpl, 12e3);
+  if (!Array.isArray(now.j)) return { none: true, why: now.status === 503 ? "busy" : "source" };
+  const prevM = monthsBack(month, 12);
+  const prev = await getJson(POLICE + "/crimes-street/all-crime?" + q + "&date=" + prevM, fetchImpl, 12e3);
+  const t = countCrimes(now.j);
+  const v = { name: place.name, month, n: t.n, cats: t.cats.slice(0, 6), prevMonth: prevM, prev: Array.isArray(prev.j) ? prev.j.length : null };
+  await kvPut(env, key, v, 70);
+  return v;
+}
+function inSectors(pc, sectors) {
+  if (!sectors) return true;
+  const m = String(pc || "").match(/\s(\d)[A-Z]{2}$/);
+  return !!m && sectors.includes(m[1]);
+}
+async function schoolsFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const all = [];
+  for (const part of place.parts.slice(0, 8)) {
+    const f = await dataJson(env, "area/schools/" + part.d + ".json", fetchImpl);
+    for (const s of f && f.schools || []) if (inSectors(s.pc, part.sectors)) all.push(s);
+  }
+  if (!all.length) return { none: true };
+  const counts = { P: 0, S: 0, A: 0, "16": 0, N: 0, Independent: 0, Special: 0 };
+  for (const s of all) {
+    if (s.t === "Independent") counts.Independent++;
+    else if (s.t === "Special") counts.Special++;
+    else if (s.p in counts) counts[s.p]++;
+  }
+  const rank = (s) => s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7;
+  const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1)).slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel }));
+  return { name: place.name, n: all.length, counts, schools: list };
+}
+function floodSum(pcsMap, pcs) {
+  const sum = [0, 0, 0, 0];
+  let atRisk = 0;
+  for (const pc of pcs) {
+    const v = pcsMap[pc];
+    if (!v) continue;
+    if (v.some((x) => x > 0)) atRisk++;
+    for (let i = 0; i < 4; i++) sum[i] += v[i] || 0;
+  }
+  return { sum, atRisk };
+}
+async function liveWarnings(env, pc, fetchImpl) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const ck = new Request("https://assuredestates.co.uk/__ad/flood-live/" + encodeURIComponent(pc));
+  if (cache) {
+    try {
+      const hit = await cache.match(ck);
+      if (hit) return await hit.json();
+    } catch (e) {
+    }
+  }
+  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
+  if (!p || !p.result) return null;
+  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
+  if (!j || !Array.isArray(j.items)) return null;
+  const w = j.items.filter((x) => +x.severityLevel >= 1 && +x.severityLevel <= 3).map((x) => ({ s: x.severity || "", l: +x.severityLevel, a: x.description || x.eaAreaName || "" })).sort((a, b) => a.l - b.l).slice(0, 5);
+  const out = { w, at: (/* @__PURE__ */ new Date()).toISOString() };
+  if (cache) {
+    try {
+      await cache.put(ck, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=1800" } }));
+    } catch (e) {
+    }
+  }
+  return out;
+}
+async function floodForStreet(env, d, name, postcodes, fetchImpl) {
+  const f = await dataJson(env, "area/flood/" + d + ".json", fetchImpl);
+  if (!f || !f.pcs) return { none: true };
+  const { sum, atRisk } = floodSum(f.pcs, postcodes);
+  const live = postcodes.length ? await liveWarnings(env, postcodes[0], fetchImpl) : null;
+  return { name, pcs: postcodes.length, atRisk, h: sum[0], m: sum[1], l: sum[2], vl: sum[3], built: f.built, live };
 }
 
 // src/rates.js
@@ -683,105 +1059,6 @@ async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
   return v;
 }
 
-// src/sitedata.js
-var MEM = /* @__PURE__ */ new Map();
-async function dataJson(env, path, fetchImpl) {
-  const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
-  const url = base + "/" + path;
-  const m = MEM.get(url);
-  if (m && Date.now() - m.at < 36e5) return m.j;
-  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + path);
-  if (cache) {
-    try {
-      const hit = await cache.match(ck);
-      if (hit) {
-        const j2 = await hit.json();
-        MEM.set(url, { at: Date.now(), j: j2 });
-        return j2;
-      }
-    } catch (e) {
-    }
-  }
-  let j = null;
-  try {
-    const r = await (fetchImpl || fetchWithTimeout)(url, {}, 9e3);
-    if (!r.ok) return null;
-    j = await r.json();
-  } catch (e) {
-    return null;
-  }
-  if (MEM.size > 40) MEM.clear();
-  MEM.set(url, { at: Date.now(), j });
-  if (cache) {
-    try {
-      await cache.put(ck, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } }));
-    } catch (e) {
-    }
-  }
-  return j;
-}
-async function placeForPath(env, path, fetchImpl) {
-  const p = String(path || "").toLowerCase().replace(/\/+$/, "");
-  let m = p.match(/^\/house-prices\/([a-z0-9]+)$/);
-  if (m) {
-    const d = cleanDistrict(m[1]);
-    if (!d) return null;
-    const idx2 = await dataJson(env, "reports/index.json", fetchImpl);
-    if (!idx2 || !(idx2.districts || []).some((x) => x.d === d)) return null;
-    return { key: "d:" + d, name: d, parts: [{ d, sectors: "" }] };
-  }
-  m = p.match(/^\/estate-agents-([a-z0-9-]+)$/);
-  if (!m) return null;
-  const slug = m[1];
-  const idx = await dataJson(env, "reports/index.json", fetchImpl);
-  if (!idx) return null;
-  const place = (idx.places || []).find((x) => x.slug === slug);
-  if (place) {
-    const full = await dataJson(env, "reports/place/" + slug + ".json", fetchImpl);
-    const sectors = full && full.sectors || {};
-    return { key: "p:" + slug, name: place.name, parts: (place.districts || []).map((d) => ({ d, sectors: sectors[d] || "" })) };
-  }
-  const town = (idx.towns || []).find((x) => x.slug === slug);
-  if (town) {
-    const t = await dataJson(env, "reports/town/" + slug + ".json", fetchImpl);
-    const ds = (t && t.dists || []).map((x) => x.d).filter(Boolean);
-    if (!ds.length) return null;
-    return { key: "t:" + slug, name: town.name, parts: ds.map((d) => ({ d, sectors: "" })) };
-  }
-  return null;
-}
-async function districtPostcodes(env, d, sectors, fetchImpl) {
-  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
-  if (!sold || !Array.isArray(sold.s)) return [];
-  const n = /* @__PURE__ */ new Map();
-  for (const r of sold.s) {
-    const inward = String(r[2] || "").toUpperCase();
-    if (!/^\d[A-Z]{2}$/.test(inward)) continue;
-    if (sectors && !sectors.includes(inward[0])) continue;
-    n.set(inward, (n.get(inward) || 0) + 1);
-  }
-  return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map((x) => d + " " + x[0]);
-}
-async function streetInfo(env, d, slug, fetchImpl) {
-  const rep = await dataJson(env, "reports/street/" + d + ".json", fetchImpl);
-  const st = rep && rep.streets && rep.streets[slug];
-  if (!st || !st.s) return null;
-  const want = st.s.toUpperCase();
-  const sold = await dataJson(env, "sold/" + d + ".json", fetchImpl);
-  const n = /* @__PURE__ */ new Map();
-  if (sold && Array.isArray(sold.s)) {
-    for (const r of sold.s) {
-      if (String(r[8] || "").toUpperCase() !== want) continue;
-      const inward = String(r[2] || "").toUpperCase();
-      if (/^\d[A-Z]{2}$/.test(inward)) n.set(inward, (n.get(inward) || 0) + 1);
-    }
-  }
-  const pcs = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
-  if (!pcs.length && st.pc) pcs.push(st.pc);
-  return { name: st.s, postcodes: pcs };
-}
-
 // src/broadband.js
 var OFCOM_API = "https://api-proxy.ofcom.org.uk/broadband/coverage/";
 var SAMPLE = 10;
@@ -869,7 +1146,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
 function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
 }
@@ -920,6 +1197,20 @@ async function handle(request, env, ctx) {
     if (!place) return json({ none: true }, 404, 3600);
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
+  }
+  if (path === "/ae-data/crime" || path === "/ae-data/schools") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : await schoolsFor(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
+  }
+  if (path === "/ae-data/flood/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await floodForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 600 : 1800);
   }
   return json({ error: "notfound" }, 404);
 }

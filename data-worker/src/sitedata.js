@@ -55,7 +55,7 @@ export async function placeForPath(env, path, fetchImpl) {
     const t = await dataJson(env, "reports/town/" + slug + ".json", fetchImpl);
     const ds = ((t && t.dists) || []).map((x) => x.d).filter(Boolean);
     if (!ds.length) return null;
-    return { key: "t:" + slug, name: town.name, parts: ds.map((d) => ({ d, sectors: "" })) };
+    return { key: "t:" + slug, name: town.name, county: !!town.county, parts: ds.map((d) => ({ d, sectors: "" })) };
   }
   return null;
 }

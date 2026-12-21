@@ -8,6 +8,9 @@
 //   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
 //   /ae-data/epc/street?d=&s=        counts of energy ratings on one of our street pages
 //   /ae-data/broadband?p=<page>      Ofcom broadband speeds for a town, neighbourhood or postcode report page
+//   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
+//   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
+//   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //
 // Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY. KV binding AD keeps totals.
@@ -16,13 +19,14 @@
 // draws every part for that visit only, for checking before a part is switched on.
 import SITE_JS from "./site-js.gen.js";
 import { json, fromOurSite, allowance } from "./util.js";
+import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
 import { getRates } from "./rates.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
 
 export function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
@@ -83,6 +87,22 @@ async function handle(request, env, ctx) {
     if (!place) return json({ none: true }, 404, 3600);
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
+  }
+
+  if (path === "/ae-data/crime" || path === "/ae-data/schools") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : await schoolsFor(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/flood/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await floodForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 600 : 1800);
   }
 
   return json({ error: "notfound" }, 404);

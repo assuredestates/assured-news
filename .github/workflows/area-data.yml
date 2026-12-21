@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: "0 6 6 * *"   # 6th of each month: schools (DfE) and flood risk (Environment Agency) per postcode district
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-o7reir]
-    paths: ["tools/area-data/**", ".github/workflows/area-data.yml"]
 permissions:
   contents: write
 jobs:
