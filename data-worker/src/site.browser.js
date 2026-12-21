@@ -79,6 +79,8 @@
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      // Area pages number their own lists with ::before counters; these lists stay plain.
+      "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -506,7 +508,8 @@
       if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
       var lb = p.lb || { n: 0 };
       if (lb.n) {
-        var g = Object.keys(lb.g || {}).sort().map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
+        var rank = function (k) { var i = ["I", "II*", "II"].indexOf(k); return i < 0 ? 9 : i; };
+        var g = Object.keys(lb.g || {}).sort(function (x, y) { return rank(x) - rank(y); }).map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
         h += "<p><b>" + lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + "</b> within 100 metres (" + g + ")" +
           (lb.names && lb.names.length ? ", including " + lb.names.map(function (x) { return esc(x[0]) + " (Grade " + esc(x[1]) + ")"; }).join(", ") : "") + ". " +
           "A listed building needs listed building consent for most changes, inside and out.</p>";

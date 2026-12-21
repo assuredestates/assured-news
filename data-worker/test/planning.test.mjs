@@ -86,4 +86,6 @@ test("nearest stations: rail and tram, closest first, within the limit", () => {
   assert.equal(v.tram[0].n, "Tram Stop");
   assert.equal(v.built, "2026-12-21");
   assert.equal(stationsNear({ s: [["Far Central", 53.6, -2.19, "r"]] }, at, true), null);
+  const twin = nearest([["Middleton High Level", 53.0601, -2.19, "r"], ["Middleton", 53.06, -2.19, "r"]], at, "r", 3, 8);
+  assert.deepEqual(twin.map((s) => s.n), ["Middleton"], "high-level platforms are the same station");
 });

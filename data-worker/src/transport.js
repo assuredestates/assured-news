@@ -8,7 +8,9 @@ export function nearest(list, at, kind, n, maxMiles) {
   return (list || []).filter((s) => s[3] === kind)
     .map((s) => ({ n: s[0], mi: Math.round(miles(metres(at, { lat: s[1], lng: s[2] })) * 10) / 10 }))
     .filter((s) => s.mi <= maxMiles)
-    .sort((a, b) => a.mi - b.mi || (a.n < b.n ? -1 : 1))
+    .sort((a, b) => a.mi - b.mi || (a.n.length - b.n.length) || (a.n < b.n ? -1 : 1))
+    // One station can be listed twice (e.g. "X" and "X High Level" platforms): keep the shorter name.
+    .filter((s, i, all) => !all.slice(0, i).some((k) => s.n.startsWith(k.n + " ") && Math.abs(s.mi - k.mi) <= 0.3))
     .slice(0, n);
 }
 
