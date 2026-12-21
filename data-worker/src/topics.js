@@ -1,0 +1,419 @@
+// Topic pages under /local-data: one page per subject (schools, stations, crime, air quality, mortgage rates,
+// commercial rents) for people interested in that subject across Staffordshire and the Midlands, with a section per
+// town. Thanby asked for these on 21 Dec 2026 ("separate for people that may be interested in those things"). Agreed
+// with the search thread the same day: one page per topic, no per-town pages (no thin pages), aimed at the topic across
+// the area, linking down to the town reports (/house-prices/<town>), and our own sitemap at /local-data/sitemap.xml.
+//
+// Data: site-data/topics/schools.json + primary/<town>.json and topics/towns.json (stations, crime), built monthly by
+// tools/topics/build.py; site-data/area/air.json; site-data/rates/boe.json and the live rates; commercial rents from
+// KV (PropertyData, never stored in the repository). Finished pages are kept in Cloudflare's cache for an hour.
+import { dataJson } from "./sitedata.js";
+import { esc, fillFrame, getFrame, keepFrame, SITE_URL } from "./frame.js";
+import { getRates } from "./rates.js";
+import { commercialRents } from "./comrents.js";
+import { WHO_PM25 } from "./area.js";
+
+export const TOPIC_ROOT = "/local-data";
+const PAGE_CACHE_V = "1";
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const n0 = (x) => Number(x).toLocaleString("en-GB");
+const monthYear = (iso) => { const p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1] + " " + p[0] : ""; };
+const dayMonthYear = (iso) => { const p = String(iso || "").split("-"); return p.length >= 3 ? +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0] : ""; };
+const pct = (x) => (Math.round(x * 100) / 100).toFixed(2) + "%";
+
+// ---------- Schools ----------
+const PHASE_NAME = { P: "Primary", S: "Secondary", A: "All-through", "16": "Sixth form", N: "Nursery" };
+const RC_ORDER = ["Exceptional", "Strong standard", "Expected standard", "Needs attention", "Urgent improvement"];
+const RC_SHORT = { "Exceptional": "Exceptional", "Strong standard": "Strong", "Expected standard": "Expected", "Needs attention": "Needs attention", "Urgent improvement": "Urgent improvement" };
+const monYr = (iso) => { const p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1].slice(0, 3) + " " + p[0] : ""; };
+
+export function schoolKind(s) {
+  const k = s.t === "Special" ? "Special school" : (PHASE_NAME[s.p] || "School");
+  const extra = [];
+  if (s.t && s.t !== "Special") extra.push(s.t === "Council" ? "council-run" : s.t.toLowerCase());
+  if (s.g) extra.push(s.g.toLowerCase() + " only");
+  if (s.rel) extra.push(s.rel);
+  return k + (extra.length ? " (" + extra.join(", ") + ")" : "");
+}
+
+function ugNote(uo) {
+  if (/concern|not as strong/i.test(uo)) return "concerns at a later check";
+  if (/improv/i.test(uo)) return "improving at a later check";
+  return "confirmed at a later check";
+}
+
+// Report cards (from November 2025) grade each area; older inspections gave one overall grade. Same wording as the
+// schools tables on the area pages.
+export function ofstedText(s) {
+  const o = s.o;
+  if (!o) return "Not inspected yet";
+  let txt = "", last = "";
+  if (o.rc && (!o.od || o.rc >= o.od)) {
+    const n = {};
+    for (const k of Object.keys(o.g || {})) n[o.g[k]] = (n[o.g[k]] || 0) + 1;
+    txt = "Report card " + monYr(o.rc) + ": " + RC_ORDER.filter((g) => n[g]).map((g) => n[g] + " " + RC_SHORT[g]).join(", ");
+    if (o.sg === "Not met") txt += "; safeguarding not met";
+    last = o.rc;
+  } else if (o.oe) {
+    txt = o.oe + " (" + o.od.slice(0, 4) + ")"; last = o.od;
+  } else if (o.od) {
+    txt = "Inspected " + monYr(o.od) + (o.qe ? ": quality of education " + o.qe : ""); last = o.od;
+  }
+  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + o.uo.replace(/ - S5 Next$/, "");
+  return txt || "Not inspected yet";
+}
+
+// The latest result in one word, for the town comparison: "rc" for a report card; otherwise the overall grade, or,
+// for inspections from September 2024 to November 2025 (which gave no overall grade), the quality of education grade,
+// or what a later short check said ("School remains Good"); "none" if never inspected.
+export function ofstedBucket(s) {
+  const o = s.o;
+  if (!o) return "none";
+  if (o.rc && (!o.od || o.rc >= o.od)) return "rc";
+  if (o.oe) return o.oe;
+  if (o.qe) return o.qe;
+  const m = String(o.uo || "").match(/remains (Outstanding|Good)/i);
+  return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : "none";
+}
+
+const ofstedLink = (u) => "https://www.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/" + encodeURIComponent(u);
+
+export function schoolRows(list) {
+  // School names are plain text here (the page lists hundreds); the Ofsted result links to the school's reports.
+  return list.map((s) => "<tr><td>" + esc(s.n) + "</td><td>" + esc(schoolKind(s)) +
+    "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="tp-of">' +
+    (s.o ? '<a href="' + ofstedLink(s.u) + '" rel="noopener">' + esc(ofstedText(s)) + "</a>" : esc(ofstedText(s))) + "</td></tr>").join("");
+}
+const SCHOOL_HEAD = '<table class="tp-tb tp-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
+
+export function schoolSummary(t) {
+  const b = {};
+  for (const s of t.sec) { const k = ofstedBucket(s); b[k] = (b[k] || 0) + 1; }
+  const good = (b.Outstanding || 0) + (b.Good || 0), graded = good + (b["Requires improvement"] || 0) + (b.Inadequate || 0);
+  return { good, graded, outstanding: b.Outstanding || 0, rc: b.rc || 0 };
+}
+
+function schoolsMain(data) {
+  const towns = data.towns || [];
+  let tot = { sec: 0, pri: 0 };
+  for (const t of towns) { tot.sec += t.count.secondary; tot.pri += t.count.primary; }
+  let h = '<p class="lede">Every state secondary school in the ' + towns.length + " main towns we cover, with its latest Ofsted result, and the primary schools on request. " + n0(tot.sec) + " secondary and " + n0(tot.pri) + " primary schools in all, updated monthly from the Department for Education and Ofsted.</p>";
+  h += jump(towns);
+  h += '<h2 id="compare">Compare towns</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Secondary</th><th>Primary</th><th>Good or better*</th><th>New report cards</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const m = schoolSummary(t);
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + t.count.secondary + "</td><td>" + t.count.primary + "</td><td>" +
+      (m.graded ? m.good + " of " + m.graded : "None graded") + "</td><td>" + m.rc + "</td></tr>";
+  }
+  h += '</tbody></table></div><p class="tp-src">* Secondary schools rated Good or Outstanding at their last graded inspection, out of those with a grade. For inspections from September 2024 to November 2025, which gave no overall grade, we use the quality of education grade. Schools with the new report cards are counted separately.</p>';
+  h += '<div class="tp-note"><h3>Reading Ofsted results</h3><p>Since November 2025, each Ofsted inspection gives a report card with a grade for each area of the school (Exceptional, Strong, Expected, Needs attention or Urgent improvement). We show how many areas got each grade. Schools not inspected since then still show their last overall grade (Outstanding, Good, Requires improvement or Inadequate), with the year. Click a result to read the full report on the Ofsted website.</p><p>Living near a school does not guarantee a place. Always check the admissions rules with the school or the council.</p></div>';
+  for (const t of towns) {
+    const m = schoolSummary(t);
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Schools in ' + esc(t.name) + "</h2>";
+    h += "<p>" + esc(t.name) + " has <b>" + t.count.secondary + " state secondary school" + (t.count.secondary === 1 ? "" : "s") + "</b> and <b>" + t.count.primary + " primary</b>" +
+      (t.count.special ? ", plus " + t.count.special + " special school" + (t.count.special === 1 ? "" : "s") : "") + ".";
+    if (m.graded) h += " " + m.good + " of the " + m.graded + " graded secondary schools were Good or Outstanding at their last graded inspection" + (m.outstanding ? " (" + m.outstanding + " Outstanding)" : "") + ".";
+    if (m.rc) h += " " + m.rc + " ha" + (m.rc === 1 ? "s" : "ve") + " the new report card.";
+    h += "</p>";
+    if (t.sec.length) h += '<div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(t.sec) + "</tbody></table></div>";
+    if (t.special.length) h += '<details class="tp-more"><summary>Special schools (' + t.special.length + ")</summary>" + '<div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(t.special) + "</tbody></table></div></details>";
+    if (t.count.primary) h += '<div class="tp-pri" data-t="' + esc(t.slug) + '"><button type="button" class="tp-btn">Show the ' + t.count.primary + " primary schools in " + esc(t.name) + "</button></div>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Sources: Department for Education, Get Information about Schools; Ofsted school inspection results. Open Government Licence. Independent schools are inspected separately and are not listed. Updated ' + esc(monthYear(data.built)) + ".</p>";
+  h += `<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest(".tp-pri .tp-btn");if(!b)return;var w=b.parentNode;b.disabled=true;b.textContent="Loading...";fetch("/ae-data/topic/primary?t="+encodeURIComponent(w.getAttribute("data-t"))).then(function(r){return r.json()}).then(function(j){if(!j||!j.html)throw 0;w.innerHTML=j.html}).catch(function(){b.disabled=false;b.textContent="Could not load the list. Try again"})})})();</script>`;
+  return h;
+}
+
+export async function primaryHtml(env, slug, fetchImpl) {
+  if (!/^[a-z0-9-]{2,40}$/.test(slug)) return null;
+  const f = await dataJson(env, "topics/primary/" + slug + ".json", fetchImpl);
+  if (!f || !Array.isArray(f.schools)) return null;
+  return '<h3 class="tp-h3">Primary schools in ' + esc(f.name) + " (" + f.schools.length + ')</h3><div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(f.schools) + "</tbody></table></div>";
+}
+
+// ---------- Stations ----------
+function stationsMain(data) {
+  const towns = (data.towns || []).filter((t) => (t.rail && t.rail.length) || (t.tram && t.tram.length));
+  let h = '<p class="lede">The nearest train stations and tram stops to the centre of each main town we cover, with straight-line distances. Handy if you commute, or are buying near a station.</p>';
+  h += jump(towns);
+  h += '<h2 id="compare">Nearest station to each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Nearest station</th><th>Miles</th><th>Stations within 4 miles</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const r = (t.rail || [])[0];
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? r.mi.toFixed(1) : "") + "</td><td>" + (t.rail || []).length + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Stations near ' + esc(t.name) + "</h2>";
+    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Distances are in a straight line from the middle of each town, so the walk or drive is longer. For times and fares, see <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail</a> and <a href="https://westmidlandsmetro.com/" target="_blank" rel="noopener">West Midlands Metro</a>. Source: Department for Transport, NaPTAN. Open Government Licence. Updated ' + esc(monthYear(data.built)) + ".</p>";
+  return h;
+}
+
+// ---------- Crime ----------
+function crimeMain(data) {
+  const towns = (data.towns || []).filter((t) => t.crime);
+  const month = towns.length ? towns[0].crime.month : "";
+  let h = '<p class="lede">How much crime police recorded within a mile of the centre of each main town we cover, compared with a year earlier, and the most common types. From police.uk, updated monthly.</p>';
+  h += '<p class="tp-warn">These are counts, not a rate per person. A one-mile circle takes in shops, stations and nightlife, so city and town centres show far more crime than the streets around them. Compare a town with itself over time rather than with another town.</p>';
+  h += jump(towns);
+  h += '<h2 id="compare">Crimes recorded in ' + esc(monthYear(month + "-01")) + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>' + esc(monthYear(month + "-01")) + "</th><th>A year earlier</th><th>Change</th><th>Most common</th></tr></thead><tbody>";
+  for (const t of towns) {
+    const c = t.crime, ch = c.prev ? Math.round((c.n - c.prev) / c.prev * 100) : null;
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + n0(c.n) + "</td><td>" + (c.prev != null ? n0(c.prev) : "") + "</td><td>" + (ch == null ? "" : (ch > 0 ? "+" : "") + ch + "%") + "</td><td>" + esc((c.cats[0] || [""])[0]) + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    const c = t.crime, max = Math.max(1, ...c.cats.map((x) => x[1]));
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Crime in ' + esc(t.name) + "</h2><p>Police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(t.name) + " in " + esc(monthYear(c.month + "-01")) + (c.prev != null ? ", against " + n0(c.prev) + " in " + esc(monthYear(c.prevMonth + "-01")) : "") + ".</p>";
+    h += '<div class="tp-bars">' + c.cats.map((x) => '<div class="tp-bar"><span>' + esc(x[0]) + '</span><i style="width:' + Math.max(2, Math.round(x[1] / max * 100)) + '%"></i><b>' + n0(x[1]) + "</b></div>").join("") + "</div>";
+    h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a> for any street.</p>';
+  return h;
+}
+
+// ---------- Air quality ----------
+// The councils we cover, by county.
+export const AIR_COUNCILS = [
+  ["Staffordshire", ["Cannock Chase", "East Staffordshire", "Lichfield", "Newcastle-under-Lyme", "South Staffordshire", "Stafford", "Staffordshire Moorlands", "Tamworth", "Stoke-on-Trent"]],
+  ["West Midlands", ["Birmingham", "Coventry", "Dudley", "Sandwell", "Solihull", "Walsall", "Wolverhampton"]],
+  ["Warwickshire", ["North Warwickshire", "Nuneaton and Bedworth", "Rugby", "Stratford-on-Avon", "Warwick"]],
+  ["Worcestershire", ["Bromsgrove", "Malvern Hills", "Redditch", "Worcester", "Wychavon", "Wyre Forest"]],
+  ["Shropshire", ["Shropshire", "Telford and Wrekin"]],
+];
+
+function airMain(air) {
+  const byName = {};
+  for (const v of Object.values(air.la || {})) byName[v.n] = v;
+  const eng = air.england.v, year = air.england.y;
+  const all = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) if (byName[n] && isFinite(byName[n].v)) all.push({ county, n, v: byName[n].v, y: byName[n].y });
+  // Bars start at 3 µg/m³ so the differences between councils can be seen; the figure is always printed beside each bar.
+  const lo = 3, top = Math.max(...all.map((x) => x.v), eng) + 0.3, w = (v) => Math.max(4, Math.round((v - lo) / (top - lo) * 100));
+  const col = (v) => { const d = Math.round((v - eng) * 10) / 10; return d >= 0.2 ? "#b4572e" : d <= -0.2 ? "#3f7d5a" : "#5b7083"; };
+  const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
+  let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + ' µg/m³ in ' + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
+  h += '<p>Cleanest: <b>' + esc(sorted[0].n) + "</b> (" + sorted[0].v.toFixed(1) + "). Highest: <b>" + esc(sorted[sorted.length - 1].n) + "</b> (" + sorted[sorted.length - 1].v.toFixed(1) + "). Lower is better.</p>";
+  for (const [county] of AIR_COUNCILS) {
+    const rows = all.filter((x) => x.county === county).sort((a, b) => a.v - b.v);
+    if (!rows.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + "</h2><div class=\"tp-bars tp-air\">";
+    h += rows.map((x) => '<div class="tp-bar"><span>' + esc(x.n) + '</span><i style="width:' + w(x.v) + "%;background:" + col(x.v) + '"></i><b>' + x.v.toFixed(1) + "</b></div>").join("");
+    h += '<div class="tp-bar tp-ref"><span>England</span><i style="width:' + w(eng) + '%"></i><b>' + eng.toFixed(1) + "</b></div></div></section>";
+  }
+  h += '<p class="tp-key"><span class="g"></span>Below England <span class="m"></span>About the same <span class="r"></span>Above England (by 0.2 or more)</p>';
+  h += '<p class="tp-src">Yearly average for each whole council area, in micrograms per cubic metre, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+  return h;
+}
+
+// ---------- Mortgage rates ----------
+function mortgageMain(r, boe) {
+  let h = '<p class="lede">The Bank of England base rate and typical mortgage rates across all lenders, updated automatically from the Bank of England. A quick way to see where rates are before you speak to a lender or a mortgage adviser.</p>';
+  if (r && r.bank) {
+    const b = r.bank;
+    h += '<div class="tp-hero"><div><b>' + pct(b.rate) + "</b><span>Bank of England base rate</span></div><p>Set at " + pct(b.rate) + " since " + esc(dayMonthYear(b.since)) + (b.prev != null ? " (it was " + pct(b.prev) + " before)" : "") + "." + (b.next ? " The next decision is due on " + esc(dayMonthYear(b.next)) + "." : "") + "</p></div>";
+  }
+  const tiles = [["fix2", "2-year fixed"], ["fix3", "3-year fixed"], ["fix5", "5-year fixed"], ["fix2s", "2-year fixed, 5% deposit"], ["svr", "Standard variable rate"]];
+  const month = r && r.fix5 ? r.fix5.month : "";
+  const shown = tiles.filter(([k]) => r && r[k] && r[k].month === month);
+  if (shown.length) {
+    h += "<h2>Typical mortgage rates, " + esc(monthYear(month + "-01")) + '</h2><ul class="tp-tiles">' + shown.map(([k, l]) => "<li><b>" + pct(r[k].rate) + "</b><span>" + l + "</span></li>").join("") + "</ul>";
+    h += '<p class="tp-src">Averages across lenders for new mortgages. Fixed rates are for a 25% deposit unless shown; the standard variable rate is what most lenders charge once a fixed rate ends.</p>';
+  }
+  const s = boe && boe.series;
+  if (s && s.IUMBV34 && s.IUMBV42) {
+    const last = (code) => (s[code] || []).slice(-12);
+    const by = (code) => Object.fromEntries((s[code] || []).map((x) => [x[0].slice(0, 7), x[1]]));
+    const f2 = by("IUMBV34"), f5 = by("IUMBV42"), f2s = by("IUM2WTL"), sv = by("IUMTLMV");
+    const rows = last("IUMBV42").map((x) => x[0].slice(0, 7)).reverse();
+    const v = (m, x) => (x[m] != null ? pct(x[m]) : "");
+    h += '<h2>The last 12 months</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Month</th><th>2-year fixed</th><th>5-year fixed</th><th>2-year, 5% deposit</th><th>Standard variable</th></tr></thead><tbody>' +
+      rows.map((m) => "<tr><td>" + esc(monthYear(m + "-01")) + "</td><td>" + v(m, f2) + "</td><td>" + v(m, f5) + "</td><td>" + v(m, f2s) + "</td><td>" + v(m, sv) + "</td></tr>").join("") + "</tbody></table></div>";
+  }
+  if (s && s.IUDBEDR) {
+    const ch = [];
+    const br = s.IUDBEDR;
+    for (let i = 1; i < br.length; i++) if (br[i][1] !== br[i - 1][1]) ch.push([br[i][0], br[i - 1][1], br[i][1]]);
+    if (ch.length) h += '<h2>Base rate changes</h2><ul class="tp-chg">' + ch.reverse().slice(0, 10).map((c) => "<li><b>" + esc(dayMonthYear(c[0])) + "</b><span>" + (c[2] < c[1] ? "Cut" : "Raised") + " from " + pct(c[1]) + " to " + pct(c[2]) + "</span></li>").join("") + "</ul>";
+  }
+  h += '<div class="tp-note"><h3>Work out your payments</h3><p>Try our <a href="/calculators">mortgage and stamp duty calculators</a>. We are estate agents, not mortgage advisers: these figures are averages, not offers, so speak to a lender or a qualified mortgage adviser before you decide. Your home may be repossessed if you do not keep up repayments on your mortgage.</p></div>';
+  h += '<p class="tp-src">Source: Bank of England Database (Bank Rate, and quoted household interest rates). Checked several times each weekday.</p>';
+  return h;
+}
+
+// ---------- Commercial rents ----------
+function comRentsMain(v) {
+  let h = '<p class="lede">Typical asking rents for offices, shops and industrial units near the centre of the main towns we cover, in pounds per square foot a year. Useful whether you are buying a commercial property to let, or checking what a tenant might pay.</p>';
+  const rows = (v && v.rows) || [];
+  if (rows.length) {
+    const cell = (x) => (x ? "£" + x.toFixed(2) : "<span class=\"tp-na\">Too few adverts</span>");
+    h += "<h2>Asking rents" + (v.month ? ", " + esc(monthYear(v.month + "-01")) : "") + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Offices</th><th>Retail</th><th>Industrial</th></tr></thead><tbody>' +
+      rows.map((r) => "<tr><td>" + esc(r.town) + "</td><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>").join("") + "</tbody></table></div>";
+    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Source: PropertyData. Refreshed monthly.</p>';
+  } else {
+    h += "<p>The latest figures are being gathered. Please check back shortly.</p>";
+  }
+  h += '<div class="tp-note"><h3>Selling or buying commercial property?</h3><p>See <a href="/commercial">commercial property for sale</a>, how we <a href="/how-we-market-commercial">market commercial property</a>, or <a href="/auctions/commercial">sell commercial property at auction</a>.</p></div>';
+  return h;
+}
+
+// ---------- The pages ----------
+export const TOPICS = [
+  { slug: "schools", name: "Schools and Ofsted results", blurb: "Every state secondary school in each town with its latest Ofsted result, and the primary schools on request.",
+    title: "Schools and Ofsted Results in Staffordshire and the Midlands | Assured Estates", h1: "Schools and Ofsted results",
+    desc: "State secondary and primary schools in 24 towns across Staffordshire and the Midlands, with each school's latest Ofsted result. Updated monthly." },
+  { slug: "stations", name: "Train and tram stations", blurb: "The nearest train stations and tram stops to each town centre, with distances.",
+    title: "Train Stations Near Towns in Staffordshire and the Midlands | Assured Estates", h1: "Train and tram stations by town",
+    desc: "The nearest train stations and West Midlands Metro tram stops to the centre of 24 towns in Staffordshire and the Midlands, with distances." },
+  { slug: "crime", name: "Crime by town", blurb: "Crimes recorded near each town centre, against a year earlier, and the most common types.",
+    title: "Crime by Town in Staffordshire and the Midlands | Assured Estates", h1: "Crime by town",
+    desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly." },
+  { slug: "air-quality", name: "Air quality", blurb: "Fine-particle pollution for every council area we cover, against England.",
+    title: "Air Quality by Council in Staffordshire and the Midlands | Assured Estates", h1: "Air quality by council area",
+    desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
+  { slug: "mortgage-rates", name: "Mortgage rates today", blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
+    title: "Mortgage Rates Today and the Bank of England Base Rate | Assured Estates", h1: "Mortgage rates today",
+    desc: "The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates across lenders, updated automatically." },
+  { slug: "commercial-rents", name: "Commercial rents", blurb: "Typical asking rents for offices, shops and industrial units in eight towns.",
+    title: "Commercial Rents in Birmingham and the Midlands | Assured Estates", h1: "Commercial rents by town",
+    desc: "Typical asking rents per square foot for offices, retail and industrial units in Birmingham, Coventry, Wolverhampton, Stoke-on-Trent and more." },
+];
+
+function jump(towns) {
+  return '<nav class="tp-jump" aria-label="Jump to a town">' + towns.map((t) => '<a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a>").join("") + "</nav>";
+}
+
+const STYLE = `<style>
+.tp .lede{max-width:760px}
+.tp h2{scroll-margin-top:110px}
+.tp-town{scroll-margin-top:110px;margin:38px 0 0;padding-top:6px;border-top:1px solid #D8DDE2}
+.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.tp-jump a{display:inline-block;padding:7px 12px;border:1px solid #c9d2db;border-radius:999px;font-size:14px;line-height:1.2;text-decoration:none;color:#1E2328;background:#fff}
+.tp-jump a:hover{background:#1E2328;color:#fff;border-color:#1E2328}
+.tp-scroll{overflow-x:auto;margin:12px 0 6px}
+.tp-tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;font-size:14.5px;background:#fff}
+.tp-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;padding:10px 14px;vertical-align:bottom}
+.tp-tb td{border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top}
+.tp-tb small{color:#5b6570}
+.tp-sch td:nth-child(3),.tp-sch td:nth-child(4){white-space:nowrap}
+.tp-of{font-size:13.5px;line-height:1.45}.tp-of a{color:#2f4558;text-decoration:underline}
+.tp-more{margin:8px 0}.tp-more summary{cursor:pointer;text-decoration:underline;font-size:15px;padding:6px 0}
+.tp-btn{margin:10px 0 4px;padding:10px 16px;border:1px solid #1E2328;border-radius:8px;background:#fff;color:#1E2328;font:inherit;font-size:15px;cursor:pointer}
+.tp-btn:hover{background:#1E2328;color:#fff}
+.tp-h3{margin:16px 0 4px;font-size:18px}
+.tp-down{margin:12px 0 0;font-size:15px}.tp-down a:after{content:" \\2192"}
+.tp-src{font-size:13px;color:#5b6570;margin-top:14px;max-width:760px}
+.tp-warn{background:#f6f2ea;border-left:3px solid #b08a3e;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
+.tp-note{background:#f3f5f7;border-radius:10px;padding:16px 20px;margin:26px 0}.tp-note h3{margin:0 0 6px;font-size:18px}.tp-note p{margin:6px 0;font-size:15px}
+.tp-st,.tp-chg{list-style:none;margin:10px 0;padding:0;max-width:560px}
+.tp-st li,.tp-chg li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e3e8ed}
+.tp-st li:first-child,.tp-chg li:first-child{border-top:0}.tp-st span,.tp-chg span{color:#4a545e;white-space:nowrap}
+.tp-chg span{white-space:normal;text-align:right}
+.tp-sub{margin:14px 0 0;font-weight:600;font-size:14px;color:#4a545e}
+.tp-bars{display:grid;gap:8px;max-width:680px;margin:12px 0}
+.tp-bar{display:grid;grid-template-columns:minmax(130px,38%) 1fr auto;align-items:center;gap:10px;font-size:14.5px}
+.tp-bar i{display:block;height:14px;border-radius:7px;background:#5b7083}
+.tp-bar b{font-weight:600;min-width:34px;text-align:right}
+.tp-ref span,.tp-ref b{color:#5b6570}.tp-ref i{background:#c9d1d9}
+.tp-key{font-size:13px;color:#4a545e}.tp-key span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}.tp-key span:first-child{margin-left:0}
+.tp-key .g{background:#3f7d5a}.tp-key .m{background:#5b7083}.tp-key .r{background:#b4572e}
+.tp-hero{display:flex;gap:22px;align-items:center;background:#1E2328;color:#fff;border-radius:12px;padding:20px 24px;margin:20px 0}
+.tp-hero b{display:block;font-size:44px;line-height:1;font-weight:600}.tp-hero span{display:block;font-size:13px;opacity:.85;margin-top:6px}.tp-hero p{margin:0;font-size:16px;line-height:1.5}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;list-style:none;margin:12px 0;padding:0}
+.tp-tiles li{border:1px solid #dde3e9;border-radius:10px;padding:14px;background:#fff}.tp-tiles b{display:block;font-size:24px;font-weight:600}.tp-tiles span{display:block;font-size:13.5px;color:#4a545e;margin-top:4px}
+.tp-na{color:#8a96a3;font-size:13px}
+.tp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.tp-card{display:block;border:1px solid #dde3e9;border-radius:12px;padding:18px 20px;text-decoration:none;color:#1E2328;background:#fff;transition:border-color .15s,transform .15s}
+.tp-card:hover{border-color:#1E2328;transform:translateY(-2px)}
+.tp-card b{display:block;font-size:18px;margin-bottom:6px}.tp-card span{display:block;font-size:15px;line-height:1.5;color:#3d4650}.tp-card em{display:block;font-style:normal;font-weight:600;margin-top:10px;font-size:14px}
+.tp-side li{margin:6px 0}
+@media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
+.tp-sch,.tp-sch tbody{display:block}.tp-sch thead{display:none}.tp-sch tr{display:block;padding:10px 14px;border-top:1px solid #e3e8ed}.tp-sch tr:first-child{border-top:0}
+.tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
+.tp-sch td:nth-child(3):not(:empty):before{content:"Ages "}.tp-sch td:nth-child(4):not(:empty):before{content:"\\00b7  Pupils "}.tp-sch td.tp-of{display:block;margin-top:3px}.tp-sch td.tp-of:before{content:"Ofsted: ";color:#4a545e}}
+</style>`;
+
+function side(current) {
+  const others = TOPICS.filter((t) => t.slug !== current);
+  return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div>' +
+    '<div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div>' +
+    '<div class="box tp-side"><h3>More local facts</h3><ul>' + (current ? '<li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' : "") + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div></aside>';
+}
+
+function shell(crumbs, h1, body, current) {
+  const cr = '<a href="/">Home</a>' + crumbs.map(([n, p], i) => "<span>/</span>" + (i < crumbs.length - 1 ? '<a href="' + p + '">' + esc(n) + "</a>" : esc(n))).join("");
+  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current) + "</div></div>" + STYLE + "</main>";
+}
+
+function hubMain(facts) {
+  let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
+  for (const t of TOPICS) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
+  h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
+  h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  return h;
+}
+
+// Builds one page's HTML. Returns { status, html } or null when the path is not a topic page.
+export async function topicPage(env, ctx, path, fetchImpl) {
+  const slug = path === TOPIC_ROOT ? "" : path.slice(TOPIC_ROOT.length + 1);
+  const topic = TOPICS.find((t) => t.slug === slug);
+  if (slug && !topic) return null;
+  let body = "", crumbs, title, desc, h1;
+  if (!slug) {
+    const [sch, towns, rates] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx)]);
+    const facts = {};
+    if (sch) { let n = 0; for (const t of sch.towns) n += t.count.secondary + t.count.primary; facts.schools = n0(n) + " schools in " + sch.towns.length + " towns"; }
+    if (towns) facts.stations = towns.towns.length + " towns";
+    if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
+    facts["air-quality"] = AIR_COUNCILS.reduce((n, c) => n + c[1].length, 0) + " council areas";
+    title = "Local Area Facts for Staffordshire and the Midlands | Assured Estates";
+    desc = "Schools and Ofsted results, stations, crime, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
+    h1 = "Local area facts";
+    crumbs = [["Local area facts", TOPIC_ROOT]];
+    body = hubMain(facts);
+  } else {
+    title = topic.title; desc = topic.desc; h1 = topic.h1;
+    crumbs = [["Local area facts", TOPIC_ROOT], [topic.name, TOPIC_ROOT + "/" + slug]];
+    if (slug === "schools") { const d = await dataJson(env, "topics/schools.json", fetchImpl); if (!d) return { status: 503 }; body = schoolsMain(d); }
+    else if (slug === "stations") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = stationsMain(d); }
+    else if (slug === "crime") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = crimeMain(d); }
+    else if (slug === "air-quality") { const d = await dataJson(env, "area/air.json", fetchImpl); if (!d || !d.england) return { status: 503 }; body = airMain(d); }
+    else if (slug === "mortgage-rates") { const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]); if (!r) return { status: 503 }; body = mortgageMain(r, boe); }
+    else if (slug === "commercial-rents") { body = comRentsMain(await commercialRents(env, fetchImpl)); }
+  }
+  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug), path };
+}
+
+export function sitemapXml(built) {
+  const lm = built ? "<lastmod>" + built + "</lastmod>" : "";
+  const urls = [TOPIC_ROOT].concat(TOPICS.map((t) => TOPIC_ROOT + "/" + t.slug));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "<url><loc>" + SITE_URL + u + "</loc>" + lm + "</url>").join("\n") + "\n</urlset>\n";
+}
+
+// For previews and tests.
+export const _mains = { schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
+
+// The request handler for /local-data and everything under it.
+export async function topicRoute(request, env, ctx, path, fetchImpl) {
+  if (path === TOPIC_ROOT + "/sitemap.xml") {
+    const d = await dataJson(env, "topics/towns.json", fetchImpl);
+    return new Response(sitemapXml(d && d.built), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  }
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(SITE_URL + "/ae-data/page-cache/" + PAGE_CACHE_V + path);
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  const p = await topicPage(env, ctx, path, fetchImpl);
+  if (!p) return null;
+  if (p.status !== 200) return new Response("Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } });
+  const got = await getFrame(env, fetchImpl);
+  const html = got && fillFrame(got.frame, p);
+  if (!html) return new Response("Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } });
+  if (got.fresh) keepFrame(ctx, got.frame);
+  const res = new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } });
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } })));
+  return res;
+}

@@ -22,12 +22,16 @@
 //   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
+//   /local-data, /local-data/<topic> topic pages: schools, stations, crime, air quality, mortgage rates, commercial
+//                                    rents (part "topics", see topics.js); /local-data/sitemap.xml lists them
+//   /ae-data/topic/primary?t=<town>  a town's primary schools for the schools topic page (loaded on request)
 //   https://ae-internal/company/search?q=  and  /company/check?no=   office only, through a service binding (company.js)
 //
 // Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY, PROPERTYDATA_KEY, CH_KEY, PLACES_KEY. KV binding AD keeps totals.
 // OFF SWITCH: the plain variable AD_ON lists the parts the public sees, e.g. "rates,address,epc,street,broadband".
 // Empty = nothing is drawn on any page (the script still loads but does nothing). Adding ?ae-try=1 to a page address
 // draws every part for that visit only, for checking before a part is switched on.
+import { topicRoute, primaryHtml, TOPIC_ROOT } from "./topics.js";
 import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
@@ -45,7 +49,7 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -81,6 +85,19 @@ async function handle(request, env, ctx) {
     return bookingPage(request, env, ctx);
   }
   if (path.startsWith(BOOK_PATH)) return Response.redirect("https://assuredestates.co.uk" + BOOK_PATH, 301);
+
+  // Topic pages (/local-data, /local-data/schools, ...): one page per subject across the towns we cover.
+  if (path === TOPIC_ROOT || path.startsWith(TOPIC_ROOT + "/")) {
+    if (!partsOn(env).includes("topics")) return Response.redirect("https://assuredestates.co.uk/market-reports", 302);
+    if (url.pathname !== path) return Response.redirect("https://assuredestates.co.uk" + path, 301);
+    const r = await topicRoute(request, env, ctx, path);
+    return r || Response.redirect("https://assuredestates.co.uk" + TOPIC_ROOT, 301);
+  }
+  if (path === "/ae-data/topic/primary") {
+    if (!partsOn(env).includes("topics")) return json({ none: true }, 404);
+    const html = await primaryHtml(env, q("t"));
+    return html ? json({ html }, 200, 21600) : json({ none: true }, 404, 600);
+  }
 
   if (path === "/ae-data/site.js") {
     const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + SITE_JS;
