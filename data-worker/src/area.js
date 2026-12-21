@@ -7,8 +7,11 @@
 //            of the Environment Agency's "postcodes in areas at risk" file (site-data/area/flood), plus any flood
 //            alerts or warnings in force nearby right now (Environment Agency real-time flood-monitoring API).
 //   air      Yearly fine-particle pollution (PM2.5) for the place's council (DEFRA modelling via OHID Fingertips).
+//   nhs      The nearest GP practices and NHS dental practices (NHS Organisation Data Service, monthly copy).
+//   census   A town's Census 2021 profile (ONS built-up areas) and how people in its council travel to work.
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 import { dataJson } from "./sitedata.js";
+import { metres, miles } from "./geo.js";
 
 export const POLICE = "https://data.police.uk/api";
 export const PIO = "https://api.postcodes.io";
@@ -164,6 +167,43 @@ export async function connectFor(env, place, fetchImpl) {
   if (!v && la.name) v = Object.values(c.la).find((x) => x.n === la.name);
   if (!v) return { none: true };
   return { name: place.name, council: v.n, v, england: c.england, date: c.date || "" };
+}
+
+// ---------- GP practices and NHS dental practices (site-data/area/nhs.json, tools/area-data/build.py) ----------
+// [name, lat, lng, postcode] per practice. Counts are within NHS_R miles of the place's centre; the list shows the
+// nearest few within NHS_MAX miles. Distances are in a straight line.
+export const NHS_R = 2, NHS_MAX = 5;
+
+export function practicesNear(list, at, n = 5) {
+  const all = (list || []).map((x) => ({ n: x[0], pc: x[3], mi: Math.round(miles(metres(at, { lat: x[1], lng: x[2] })) * 10) / 10 }))
+    .filter((x) => x.mi <= NHS_MAX)
+    .sort((a, b) => a.mi - b.mi || (a.n < b.n ? -1 : 1));
+  return { n: all.filter((x) => x.mi <= NHS_R).length, near: all.slice(0, n) };
+}
+
+export async function nhsFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [c, data] = await Promise.all([centreFor(env, place, fetchImpl), dataJson(env, "area/nhs.json", fetchImpl)]);
+  if (!c || !data || !Array.isArray(data.g) || !Array.isArray(data.d)) return { none: true };
+  const gp = practicesNear(data.g, c), dent = practicesNear(data.d, c);
+  if (!gp.near.length && !dent.near.length) return { none: true };
+  return { name: place.name, r: NHS_R, gp, dent, built: data.built || "" };
+}
+
+// ---------- Census 2021 (site-data/area/census.json, tools/topics/census.py) ----------
+// Towns only: the ONS figures are for the town's built-up area. Travel to work is for the council the town is in.
+export async function censusFor(env, place, fetchImpl) {
+  if (!place.key || !place.key.startsWith("t:") || place.county) return { none: true };
+  const slug = place.key.slice(2);
+  const cen = await dataJson(env, "area/census.json", fetchImpl);
+  const t = cen && cen.towns && cen.towns[slug];
+  if (!t || !cen.eng) return { none: true };
+  let work = null;
+  if (cen.work) {
+    const la = await councilFor(env, place, fetchImpl);
+    if (la) work = cen.work[la.code] || Object.values(cen.work).find((x) => x.n === la.name) || null;
+  }
+  return { name: place.name, t, eng: cen.eng, work, workEng: (cen.work && cen.work.E92000001) || null };
 }
 
 // ---------- Flood ----------

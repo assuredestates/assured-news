@@ -95,6 +95,9 @@
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
       ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
+      ".ae-nhs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;max-width:980px}.ae-nhs .ae-st{max-width:none}",
+      "p.ae-nhs-h:not(#ae-x){margin:12px 0 0;font-weight:600}",
+      "@media (max-width:760px){.ae-nhs{grid-template-columns:1fr}}",
       ".ae-mct{margin:28px 0 8px}.ae-mct p.ae-mct-c:not(#ae-x){font-size:13px;line-height:1.4;color:#5b6570;margin:8px 0 0}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
@@ -571,6 +574,64 @@
     });
   }
 
+  // ---------- GP practices and NHS dental practices (NHS Organisation Data Service) ----------
+  function practiceList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + ' <small class="ae-kw">' + esc(s.pc) + "</small></span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  function doNhs() {
+    var holder = areaSlot("gps-and-dentists");
+    if (!holder) return;
+    getJson("/ae-data/nhs?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.gp || !v.dent) { holder.remove(); return; }
+      function count(n, one, many) { return n === 0 ? "no " + many : n === 1 ? "1 " + one : n0(n) + " " + many; }
+      var h = "<p>There " + (v.gp.n === 1 ? "is" : "are") + " <b>" + count(v.gp.n, "GP practice", "GP practices") + "</b> and <b>" +
+        count(v.dent.n, "NHS dental practice", "NHS dental practices") + "</b> within " + v.r + " miles of the middle of " + esc(v.name) + ".</p>";
+      h += '<div class="ae-nhs">';
+      if (v.gp.near.length) h += '<div><p class="ae-nhs-h">Nearest GP practices</p>' + practiceList(v.gp.near, "Nearest GP practices") + "</div>";
+      if (v.dent.near.length) h += '<div><p class="ae-nhs-h">Nearest NHS dentists</p>' + practiceList(v.dent.near, "Nearest NHS dental practices") + "</div>";
+      h += "</div>";
+      h += '<p>Whether a practice is taking on new patients can change week to week. To check, search the NHS website: <a href="https://www.nhs.uk/service-search/find-a-gp" target="_blank" rel="noopener">find a GP</a> or <a href="https://www.nhs.uk/service-search/find-a-dentist" target="_blank" rel="noopener">find a dentist</a>.</p>';
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Source: NHS Organisation Data Service (GP practices, and dental practices with an NHS contract), Open Government Licence. See <a href="/local-data/gps-and-dentists">GPs and dentists in every town we cover</a>.</p>';
+      fillSlot(holder, "gps-and-dentists", "GPs and dentists near " + esc(v.name), h);
+    });
+  }
+
+  // ---------- Census 2021 town profile (ONS built-up areas; travel to work by council) ----------
+  function doCensus() {
+    var holder = areaSlot("census");
+    if (!holder) return;
+    getJson("/ae-data/census?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.t || !c.eng) { holder.remove(); return; }
+      var t = c.t, e = c.eng, a = t.age || {}, ea = e.age || {}, hm = t.homes || {}, eh = e.homes || {}, tn = t.ten || {}, et = e.ten || {};
+      function pc(x) { return Math.round(x) + "%"; }
+      var where = t.bua && t.bua !== c.name ? esc(c.name) + " (the " + esc(t.bua) + " built-up area)" : esc(c.name);
+      var h = "<p>At the 2021 Census, <b>" + n0(t.pop) + " people</b> lived in " + where + ". The median age was " + t.med +
+        ", against " + e.med + " across England" + (t.med >= e.med + 3 ? ", so it is an older town than most" : t.med <= e.med - 3 ? ", so it is a younger town than most" : "") + ".</p>";
+      h += '<div class="ae-tiles">' +
+        '<div class="ae-tile"><b>' + pc(a.u15) + "</b><span>children under 15 (England " + pc(ea.u15) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(a.o65) + "</b><span>aged 65 and over (England " + pc(ea.o65) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(t.deg) + "</b><span>of people 16 and over have a degree-level qualification (England " + pc(e.deg) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(t.emp) + "</b><span>of people 16 and over were in work (England " + pc(e.emp) + ")</span></div></div>";
+      h += "<p><b>Homes by type.</b> " + pc(hm.semi) + " are semi-detached, " + pc(hm.det) + " detached, " + pc(hm.ter) + " terraced and " + pc(hm.flat) + " flats or maisonettes.</p>";
+      h += bars([["Semi-detached", hm.semi, "#2f4558", pc(hm.semi)], ["Detached", hm.det, "#5b7083", pc(hm.det)], ["Terraced", hm.ter, "#8a96a3", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#b7a27a", pc(hm.flat)]],
+        "Homes by type: semi-detached " + pc(hm.semi) + ", detached " + pc(hm.det) + ", terraced " + pc(hm.ter) + ", flats " + pc(hm.flat));
+      h += '<p class="ae-src" style="margin-top:4px">England: semi-detached ' + pc(eh.semi) + ", detached " + pc(eh.det) + ", terraced " + pc(eh.ter) + ", flats " + pc(eh.flat) + ".</p>";
+      h += "<p><b>Owning and renting.</b> " + pc(tn.out + tn.mort) + " of households own their home (" + pc(tn.out) + " outright), " + pc(tn.priv) + " rent privately and " + pc(tn.soc) + " rent from a council or housing association.</p>";
+      h += bars([["Own outright", tn.out, "#2f4558", pc(tn.out)], ["Own with a mortgage", tn.mort, "#5b7083", pc(tn.mort)], ["Rent privately", tn.priv, "#8a96a3", pc(tn.priv)], ["Social rent", tn.soc, "#b7a27a", pc(tn.soc)]],
+        "Households: own outright " + pc(tn.out) + ", own with a mortgage " + pc(tn.mort) + ", rent privately " + pc(tn.priv) + ", social rent " + pc(tn.soc));
+      h += '<p class="ae-src" style="margin-top:4px">England: own outright ' + pc(et.out) + ", with a mortgage " + pc(et.mort) + ", rent privately " + pc(et.priv) + ", social rent " + pc(et.soc) + ".</p>";
+      var w = c.work, we = c.workEng;
+      if (w && we) {
+        h += "<p><b>Getting to work.</b> Across " + esc(w.n) + ", " + pc(w.car) + " of working people drove to work, " + pc(w.home) + " worked mainly from home, " + pc(w.walk) + " walked, " + pc(w.bus) + " took the bus and " + (w.train + w.tram < 1 ? "under 1%" : pc(w.train + w.tram)) + " the train, metro or tram (England: " + pc(we.car) + " drove, " + pc(we.home) + " from home).</p>";
+        h += '<p class="ae-src" style="margin-top:4px">Census day was in March 2021, during lockdown, so more people than usual worked from home.</p>';
+      }
+      h += '<p class="ae-src">Source: Office for National Statistics, Census 2021 (towns and cities by built-up area; travel to work by council), Open Government Licence. England figures for homes and people are for all of England\'s towns and cities. See <a href="/local-data/census">every town we cover</a>.</p>';
+      fillSlot(holder, "census", "Who lives in " + esc(c.name) + ": Census 2021", h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
@@ -865,8 +926,10 @@
       if (on("street")) doStreetEpc();
       if (on("flood")) doStreetFlood();
       if (on("broadband")) doBroadband();
+      if (on("census")) doCensus();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("nhs")) doNhs();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();

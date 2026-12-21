@@ -413,11 +413,88 @@ async function commercialRents(env, fetchImpl) {
   return { rows: shown, pending, month: at };
 }
 
+// src/geo.js
+var PIO = "https://api.postcodes.io";
+var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
+async function postcodePoints(postcodes, fetchImpl) {
+  const list = [...new Set(postcodes)].slice(0, 40);
+  if (!list.length) return [];
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(PIO + "/postcodes", { method: "POST", headers: UA2, body: JSON.stringify({ postcodes: list }) }, 8e3);
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j && j.result || []).map((x) => x && x.result ? { pc: x.result.postcode, lat: x.result.latitude, lng: x.result.longitude } : null).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
+  } catch (e) {
+    return [];
+  }
+}
+async function streetPoints(env, d, slug, postcodes, fetchImpl) {
+  const key = "pts:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 180) && rec.v && rec.v.length) return rec.v;
+  const pts = await postcodePoints(postcodes, fetchImpl);
+  if (pts.length) await kvPut(env, key, pts, 365);
+  return pts;
+}
+function middle(pts) {
+  if (!pts.length) return null;
+  return { lat: pts.reduce((a, p) => a + p.lat, 0) / pts.length, lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length };
+}
+function metres(a, b) {
+  const R = 6371e3, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function miles(m) {
+  return m / 1609.344;
+}
+function boxWkt(pts, pad) {
+  let s = 90, n = -90, w = 180, e = -180;
+  for (const p of pts) {
+    s = Math.min(s, p.lat);
+    n = Math.max(n, p.lat);
+    w = Math.min(w, p.lng);
+    e = Math.max(e, p.lng);
+  }
+  const dLat = pad / 111320, dLng = pad / (111320 * Math.cos((s + n) / 2 * Math.PI / 180));
+  s -= dLat;
+  n += dLat;
+  w -= dLng;
+  e += dLng;
+  const f = (x) => x.toFixed(6);
+  return "POLYGON((" + [[w, s], [e, s], [e, n], [w, n], [w, s]].map((c) => f(c[0]) + " " + f(c[1])).join(",") + "))";
+}
+function wktRings(wkt) {
+  const rings = [];
+  const re = /\(([^()]+)\)/g;
+  let m;
+  while (m = re.exec(String(wkt || ""))) {
+    const ring = m[1].split(",").map((pair) => pair.trim().split(/\s+/).map(Number)).filter((c) => c.length >= 2 && isFinite(c[0]) && isFinite(c[1]));
+    if (ring.length >= 3) rings.push(ring);
+  }
+  return rings;
+}
+function wktPoint(wkt) {
+  const m = /POINT\s*\(\s*([-\d.]+)\s+([-\d.]+)\s*\)/i.exec(String(wkt || ""));
+  return m ? { lng: +m[1], lat: +m[2] } : null;
+}
+function inside(rings, p) {
+  let odd = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > p.lat !== yj > p.lat && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) odd = !odd;
+    }
+  }
+  return odd;
+}
+
 // src/area.js
 var POLICE = "https://data.police.uk/api";
-var PIO = "https://api.postcodes.io";
+var PIO2 = "https://api.postcodes.io";
 var EA = "https://environment.data.gov.uk/flood-monitoring";
-var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 var CRIME_NAMES = {
   "anti-social-behaviour": "Anti-social behaviour",
   "bicycle-theft": "Bicycle theft",
@@ -437,7 +514,7 @@ var CRIME_NAMES = {
 var SETTLEMENT = /^(City|Town|Suburban Area|Village|Hamlet|Other Settlement)$/;
 async function getJson(url, fetchImpl, ms = 8e3) {
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(url, { headers: UA2 }, ms);
+    const r = await (fetchImpl || fetchWithTimeout)(url, { headers: UA3 }, ms);
     if (!r.ok) return { status: r.status, j: null };
     return { status: r.status, j: await r.json() };
   } catch (e) {
@@ -455,12 +532,12 @@ async function centreFor(env, place, fetchImpl) {
   if (isFresh(rec, 180)) return rec.v;
   let c = null;
   if (place.key.startsWith("d:")) {
-    const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+    const { j } = await getJson(PIO2 + "/outcodes/" + place.parts[0].d, fetchImpl);
     if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
   } else {
     const names = [place.name, String(place.name).split(/ and |, /)[0]];
     for (const nm of names) {
-      const { j } = await getJson(PIO + "/places?limit=20&q=" + encodeURIComponent(nm), fetchImpl);
+      const { j } = await getJson(PIO2 + "/places?limit=20&q=" + encodeURIComponent(nm), fetchImpl);
       const hit = (j && j.result || []).find((p) => SETTLEMENT.test(p.local_type || "") && /West Midlands/i.test(p.region || "") && String(p.name_1 || "").toLowerCase() === String(nm).toLowerCase());
       if (hit) {
         c = { lat: hit.latitude, lng: hit.longitude };
@@ -468,7 +545,7 @@ async function centreFor(env, place, fetchImpl) {
       }
     }
     if (!c && place.parts.length) {
-      const { j } = await getJson(PIO + "/outcodes/" + place.parts[0].d, fetchImpl);
+      const { j } = await getJson(PIO2 + "/outcodes/" + place.parts[0].d, fetchImpl);
       if (j && j.result) c = { lat: j.result.latitude, lng: j.result.longitude };
     }
   }
@@ -545,7 +622,7 @@ async function councilFor(env, place, fetchImpl) {
   if (isFresh(rec, 365)) return rec.v;
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return null;
-  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
+  const { j } = await getJson(PIO2 + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
   const hit = j && j.result && j.result[0];
   const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
   if (la) await kvPut(env, key, la, 365);
@@ -569,6 +646,33 @@ async function connectFor(env, place, fetchImpl) {
   if (!v) return { none: true };
   return { name: place.name, council: v.n, v, england: c.england, date: c.date || "" };
 }
+var NHS_R = 2;
+var NHS_MAX = 5;
+function practicesNear(list, at, n = 5) {
+  const all = (list || []).map((x) => ({ n: x[0], pc: x[3], mi: Math.round(miles(metres(at, { lat: x[1], lng: x[2] })) * 10) / 10 })).filter((x) => x.mi <= NHS_MAX).sort((a, b) => a.mi - b.mi || (a.n < b.n ? -1 : 1));
+  return { n: all.filter((x) => x.mi <= NHS_R).length, near: all.slice(0, n) };
+}
+async function nhsFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [c, data] = await Promise.all([centreFor(env, place, fetchImpl), dataJson(env, "area/nhs.json", fetchImpl)]);
+  if (!c || !data || !Array.isArray(data.g) || !Array.isArray(data.d)) return { none: true };
+  const gp = practicesNear(data.g, c), dent = practicesNear(data.d, c);
+  if (!gp.near.length && !dent.near.length) return { none: true };
+  return { name: place.name, r: NHS_R, gp, dent, built: data.built || "" };
+}
+async function censusFor(env, place, fetchImpl) {
+  if (!place.key || !place.key.startsWith("t:") || place.county) return { none: true };
+  const slug = place.key.slice(2);
+  const cen = await dataJson(env, "area/census.json", fetchImpl);
+  const t = cen && cen.towns && cen.towns[slug];
+  if (!t || !cen.eng) return { none: true };
+  let work = null;
+  if (cen.work) {
+    const la = await councilFor(env, place, fetchImpl);
+    if (la) work = cen.work[la.code] || Object.values(cen.work).find((x) => x.n === la.name) || null;
+  }
+  return { name: place.name, t, eng: cen.eng, work, workEng: cen.work && cen.work.E92000001 || null };
+}
 function floodSum(pcsMap, pcs2) {
   const sum = [0, 0, 0, 0];
   let atRisk = 0;
@@ -590,7 +694,7 @@ async function liveWarnings(env, pc, fetchImpl) {
     } catch (e) {
     }
   }
-  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
+  const { j: p } = await getJson(PIO2 + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
   if (!p || !p.result) return null;
   const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
   if (!j || !Array.isArray(j.items)) return null;
@@ -614,7 +718,7 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
 
 // src/topics.js
 var TOPIC_ROOT = "/local-data";
-var PAGE_CACHE_V = "2";
+var PAGE_CACHE_V = "3";
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var n0 = (x) => Number(x).toLocaleString("en-GB");
 var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -830,6 +934,76 @@ function connectMain(c) {
   h += '<p class="tp-src">Whole council areas. Source: Ofcom Connected Nations' + (when ? ", coverage at " + esc(when) : "") + ' (<a href="' + esc(c.url) + '">data downloads</a>); broadband figures are for homes, mobile figures for all premises. Open Government Licence.</p>';
   return h;
 }
+async function nhsTowns(env, fetchImpl) {
+  const [idx, data] = await Promise.all([dataJson(env, "reports/index.json", fetchImpl), dataJson(env, "area/nhs.json", fetchImpl)]);
+  if (!idx || !data || !Array.isArray(data.g)) return null;
+  const towns = (idx.towns || []).filter((t) => !t.county).sort((a, b) => a.name < b.name ? -1 : 1);
+  const rows = await Promise.all(towns.map(async (t) => {
+    const place = await placeForPath(env, "/estate-agents-" + t.slug, fetchImpl);
+    const c = place ? await centreFor(env, place, fetchImpl) : null;
+    return c ? { slug: t.slug, name: t.name, gp: practicesNear(data.g, c), dent: practicesNear(data.d, c) } : null;
+  }));
+  return { built: data.built, towns: rows.filter(Boolean) };
+}
+function nhsList(list) {
+  return '<ul class="tp-st">' + list.map((s) => "<li><b>" + esc(s.n) + " <small>" + esc(s.pc) + "</small></b><span>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</span></li>").join("") + "</ul>";
+}
+function nhsMain(d) {
+  const towns = d.towns || [];
+  let h = '<p class="lede">The GP practices and NHS dental practices nearest the centre of each main town we cover, with straight-line distances, and how many are within ' + NHS_R + " miles.</p>";
+  h += '<div class="tp-warn">Whether a practice is taking on new patients changes week to week. Before you register, check on the NHS website: <a href="https://www.nhs.uk/service-search/find-a-gp" target="_blank" rel="noopener">find a GP</a> or <a href="https://www.nhs.uk/service-search/find-a-dentist" target="_blank" rel="noopener">find a dentist</a>.</div>';
+  h += jump(towns);
+  h += '<h2 id="compare">GPs and dentists within ' + NHS_R + ' miles of each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cg rs-x" style="--c:3;--cp:3"><thead><tr><th>Town</th><th>GP practices</th><th>NHS dentists</th><th>Nearest GP</th></tr></thead><tbody>';
+  for (const t of towns) {
+    const g = t.gp.near[0];
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + '</a></td><td data-l="GP practices">' + t.gp.n + '</td><td data-l="NHS dentists">' + t.dent.n + '</td><td data-l="Nearest GP">' + (g ? g.mi.toFixed(1) + " miles" : "None close by") + "</td></tr>";
+  }
+  h += "</tbody></table></div>";
+  for (const t of towns) {
+    h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>GPs and dentists in ' + esc(t.name) + "</h2>";
+    h += "<p>" + t.gp.n + " GP practice" + (t.gp.n === 1 ? "" : "s") + " and " + t.dent.n + " NHS dental practice" + (t.dent.n === 1 ? "" : "s") + " within " + NHS_R + " miles of the centre.</p>";
+    h += '<div class="tp-two">';
+    if (t.gp.near.length) h += '<div><p class="tp-sub">Nearest GP practices</p>' + nhsList(t.gp.near) + "</div>";
+    if (t.dent.near.length) h += '<div><p class="tp-sub">Nearest NHS dentists</p>' + nhsList(t.dent.near) + "</div>";
+    h += '</div><p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
+  }
+  h += '<p class="tp-src">Distances are in a straight line from the middle of each town. Dental practices are those with an NHS contract; some only see NHS patients for some treatments. Source: NHS Organisation Data Service (GP practices and dental practices), Open Government Licence; positions from the ONS Postcode Directory. Updated ' + esc(monthYear(d.built)) + ".</p>";
+  return h;
+}
+var pc0 = (x) => x === void 0 || x === null ? "" : Math.round(x) + "%";
+function cgTable(cols, rows, eng, c, cp) {
+  let h = '<div class="tp-scroll"><table class="tp-tb tp-cg rs-x" style="--c:' + c + ";--cp:" + cp + '"><thead><tr><th>' + esc(cols[0]) + "</th>" + cols.slice(1).map((c2) => "<th>" + esc(c2[0]) + "</th>").join("") + "</tr></thead><tbody>";
+  const tr = (name, v, cls) => "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + name + "</td>" + cols.slice(1).map(([l, f]) => '<td data-l="' + esc(l) + '">' + f(v) + "</td>").join("") + "</tr>";
+  h += rows.map((r) => tr(r.label, r.v)).join("") + (eng ? tr("England", eng, "tp-eng") : "");
+  return h + "</tbody></table></div>";
+}
+function censusMain(c) {
+  const towns = Object.entries(c.towns || {}).map(([slug, v]) => ({ slug, v })).sort((a, b) => a.v.bua < b.v.bua ? -1 : 1);
+  const name = (t) => t.v.bua.replace(/^Royal /, "").replace(/ \(Dudley\)$/, "");
+  towns.sort((a, b) => name(a) < name(b) ? -1 : 1);
+  const e = c.eng;
+  const old = towns.slice().sort((a, b) => b.v.med - a.v.med), deg = towns.slice().sort((a, b) => b.v.deg - a.v.deg);
+  const own = towns.slice().sort((a, b) => b.v.ten.out + b.v.ten.mort - (a.v.ten.out + a.v.ten.mort));
+  let h = '<p class="lede">Who lives in each main town we cover, from the 2021 Census: how many people, their age, the homes they live in, whether they own or rent, and how people get to work.</p>';
+  h += "<p>Oldest: <b>" + esc(name(old[0])) + "</b> (median age " + old[0].v.med + "). Youngest: <b>" + esc(name(old[old.length - 1])) + "</b> (" + old[old.length - 1].v.med + "). Most people with a degree-level qualification: <b>" + esc(name(deg[0])) + "</b> (" + pc0(deg[0].v.deg) + "). Most homeowners: <b>" + esc(name(own[0])) + "</b> (" + pc0(own[0].v.ten.out + own[0].v.ten.mort) + " of households). England's median age is " + e.med + ".</p>";
+  h += '<nav class="tp-jump" aria-label="Jump to a table"><a href="#people">People</a><a href="#homes">Homes</a><a href="#owning">Owning and renting</a><a href="#work">Getting to work</a></nav>';
+  const rows = towns.map((t) => ({ label: '<a href="/house-prices/' + esc(t.slug) + '">' + esc(name(t)) + "</a>", v: t.v }));
+  h += '<section class="tp-town" id="people"><h2>People</h2>' + cgTable(["Town", ["People", (v) => v.pop ? n0(v.pop) : "\u2013"], ["Median age", (v) => String(v.med)], ["Under 15", (v) => pc0(v.age && v.age.u15)], ["65 and over", (v) => pc0(v.age && v.age.o65)], ["Degree-level", (v) => pc0(v.deg)], ["In work", (v) => pc0(v.emp)]], rows, e, 3, 3) + "</section>";
+  h += '<section class="tp-town" id="homes"><h2>Homes by type</h2>' + cgTable(["Town", ["Detached", (v) => pc0(v.homes.det)], ["Semi-detached", (v) => pc0(v.homes.semi)], ["Terraced", (v) => pc0(v.homes.ter)], ["Flat or maisonette", (v) => pc0(v.homes.flat)]], rows, e, 4, 2) + "</section>";
+  h += '<section class="tp-town" id="owning"><h2>Owning and renting</h2>' + cgTable(["Town", ["Own outright", (v) => pc0(v.ten.out)], ["Own with a mortgage", (v) => pc0(v.ten.mort)], ["Rent privately", (v) => pc0(v.ten.priv)], ["Social rent", (v) => pc0(v.ten.soc)]], rows, e, 4, 2) + "</section>";
+  const work = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) {
+    const w = Object.values(c.work || {}).find((x) => x.n === n);
+    if (w) work.push({ label: esc(w.n) + " <small>" + esc(county) + "</small>", v: w });
+  }
+  if (work.length) {
+    h += '<section class="tp-town" id="work"><h2>Getting to work, by council</h2><p>How working people usually travelled to work. Census day was in March 2021, during lockdown, so more people than usual worked from home.</p>';
+    h += cgTable(["Council", ["Drove", (v) => pc0(v.car)], ["Passenger", (v) => pc0(v.pass)], ["From home", (v) => pc0(v.home)], ["Walked", (v) => pc0(v.walk)], ["Bus", (v) => pc0(v.bus)], ["Train, metro or tram", (v) => pc0(v.train + v.tram)], ["Cycled", (v) => pc0(v.cycle)]], work, (c.work || {}).E92000001, 4, 4) + "</section>";
+  }
+  h += `<div class="tp-note"><h3>About these figures</h3><p>Town figures are for each town's built-up area, the continuous area of buildings that ONS maps from satellite images, so they can differ from council totals. England figures for people and homes are for all of England's towns and cities; the median age and travel to work are for the whole of England. Degree-level means a level 4 qualification or above. In work is the share of people aged 16 and over.</p></div>`;
+  h += '<p class="tp-src">Source: Office for National Statistics, Census 2021: "Towns and cities, characteristics of built-up areas" and travel to work (TS061, via Nomis). Open Government Licence. The next census is due in 2031.</p>';
+  return h;
+}
 var gbp = (v) => "\xA3" + n0(Math.round(v));
 function ctaxMain(c) {
   const rows = [];
@@ -912,6 +1086,15 @@ var TOPICS = [
     desc: "State secondary and primary schools in 24 towns across Staffordshire and the Midlands, with each school's latest Ofsted result. Updated monthly."
   },
   {
+    slug: "gps-and-dentists",
+    part: "nhs",
+    name: "GPs and dentists",
+    blurb: "The nearest GP practices and NHS dentists to each town centre, and how many are within two miles.",
+    title: "GPs and Dentists in Staffordshire and the Midlands | Assured Estates",
+    h1: "GPs and NHS dentists by town",
+    desc: "The nearest GP practices and NHS dental practices to the centre of 24 towns across Staffordshire and the Midlands, with distances. NHS data, updated monthly."
+  },
+  {
     slug: "stations",
     name: "Train and tram stations",
     blurb: "The nearest train stations and tram stops to each town centre, with distances.",
@@ -926,6 +1109,15 @@ var TOPICS = [
     title: "Crime by Town in Staffordshire and the Midlands | Assured Estates",
     h1: "Crime by town",
     desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly."
+  },
+  {
+    slug: "census",
+    part: "census",
+    name: "Who lives here: Census 2021",
+    blurb: "People, age, homes, owning and renting, and how people get to work, for each town.",
+    title: "Census 2021 Town Profiles for Staffordshire and the Midlands | Assured Estates",
+    h1: "Who lives here: Census 2021 town profiles",
+    desc: "Population, median age, homes by type, owning and renting, qualifications and travel to work for 24 towns across Staffordshire and the Midlands. ONS Census 2021."
   },
   {
     slug: "council-tax",
@@ -1026,6 +1218,12 @@ var STYLE = `<style>
 @media (max-width:1100px){.tp-cn,.tp-cn tbody{display:block}.tp-cn thead{display:none}.tp-cn tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cn tr:first-child{border-top:0}
 .tp-cn td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cn td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cn td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cn .tp-eng{background:#f3f5f7}.tp-cn .tp-eng td{background:none}}
 @media (max-width:640px){.tp-cn tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tp-cg th,.tp-cg td{padding:9px 10px;text-align:right}.tp-cg td{white-space:nowrap}.tp-cg th:first-child,.tp-cg td:first-child{text-align:left;padding-left:12px;white-space:normal}.tp-cg td:first-child small{display:block;font-size:12.5px}.tp-cg .tp-eng td{background:#f3f5f7;font-weight:600}
+@media (max-width:1100px){.tp-cg,.tp-cg tbody{display:block}.tp-cg thead{display:none}.tp-cg tr{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cg tr:first-child{border-top:0}
+.tp-cg td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cg td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cg td:first-child small{font-weight:400}.tp-cg td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cg .tp-eng{background:#f3f5f7}.tp-cg .tp-eng td{background:none}}
+@media (max-width:640px){.tp-cg tr{grid-template-columns:repeat(var(--cp,3),minmax(0,1fr))}}
+.tp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.tp-two .tp-st{max-width:none}.tp-st b small{display:block;font-weight:400;color:#5b6570;font-size:13px}
+@media (max-width:760px){.tp-two{grid-template-columns:1fr}}
 @media (max-width:1100px){.tp-ct,.tp-ct tbody{display:block}.tp-ct thead{display:none}.tp-ct tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-ct tr:first-child{border-top:0}
 .tp-ct td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px}.tp-ct td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-ct td:first-child small{font-weight:400}.tp-ct td[data-l]:before{content:"Band " attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400}.tp-ct .tp-d{background:none}}
 @media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
@@ -1070,6 +1268,10 @@ async function topicPage(env, ctx, path, fetchImpl) {
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
     facts["broadband-and-mobile"] = "29 council areas";
+    if (towns) {
+      facts["gps-and-dentists"] = towns.towns.length + " towns";
+      facts.census = towns.towns.length + " towns";
+    }
     body = hubMain(facts, shownTopics(env));
   } else {
     title = topic.title;
@@ -1104,6 +1306,14 @@ async function topicPage(env, ctx, path, fetchImpl) {
       const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]);
       if (!r) return { status: 503 };
       body = mortgageMain(r, boe);
+    } else if (slug === "gps-and-dentists") {
+      const d = await nhsTowns(env, fetchImpl);
+      if (!d || !d.towns.length) return { status: 503 };
+      body = nhsMain(d);
+    } else if (slug === "census") {
+      const d = await dataJson(env, "area/census.json", fetchImpl);
+      if (!d || !d.towns || !d.eng) return { status: 503 };
+      body = censusMain(d);
     } else if (slug === "commercial-rents") {
       body = comRentsMain(await commercialRents(env, fetchImpl));
     }
@@ -1236,6 +1446,9 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
       ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
+      ".ae-nhs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;max-width:980px}.ae-nhs .ae-st{max-width:none}",
+      "p.ae-nhs-h:not(#ae-x){margin:12px 0 0;font-weight:600}",
+      "@media (max-width:760px){.ae-nhs{grid-template-columns:1fr}}",
       ".ae-mct{margin:28px 0 8px}.ae-mct p.ae-mct-c:not(#ae-x){font-size:13px;line-height:1.4;color:#5b6570;margin:8px 0 0}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
@@ -1712,6 +1925,64 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- GP practices and NHS dental practices (NHS Organisation Data Service) ----------
+  function practiceList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + ' <small class="ae-kw">' + esc(s.pc) + "</small></span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  function doNhs() {
+    var holder = areaSlot("gps-and-dentists");
+    if (!holder) return;
+    getJson("/ae-data/nhs?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.gp || !v.dent) { holder.remove(); return; }
+      function count(n, one, many) { return n === 0 ? "no " + many : n === 1 ? "1 " + one : n0(n) + " " + many; }
+      var h = "<p>There " + (v.gp.n === 1 ? "is" : "are") + " <b>" + count(v.gp.n, "GP practice", "GP practices") + "</b> and <b>" +
+        count(v.dent.n, "NHS dental practice", "NHS dental practices") + "</b> within " + v.r + " miles of the middle of " + esc(v.name) + ".</p>";
+      h += '<div class="ae-nhs">';
+      if (v.gp.near.length) h += '<div><p class="ae-nhs-h">Nearest GP practices</p>' + practiceList(v.gp.near, "Nearest GP practices") + "</div>";
+      if (v.dent.near.length) h += '<div><p class="ae-nhs-h">Nearest NHS dentists</p>' + practiceList(v.dent.near, "Nearest NHS dental practices") + "</div>";
+      h += "</div>";
+      h += '<p>Whether a practice is taking on new patients can change week to week. To check, search the NHS website: <a href="https://www.nhs.uk/service-search/find-a-gp" target="_blank" rel="noopener">find a GP</a> or <a href="https://www.nhs.uk/service-search/find-a-dentist" target="_blank" rel="noopener">find a dentist</a>.</p>';
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Source: NHS Organisation Data Service (GP practices, and dental practices with an NHS contract), Open Government Licence. See <a href="/local-data/gps-and-dentists">GPs and dentists in every town we cover</a>.</p>';
+      fillSlot(holder, "gps-and-dentists", "GPs and dentists near " + esc(v.name), h);
+    });
+  }
+
+  // ---------- Census 2021 town profile (ONS built-up areas; travel to work by council) ----------
+  function doCensus() {
+    var holder = areaSlot("census");
+    if (!holder) return;
+    getJson("/ae-data/census?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.t || !c.eng) { holder.remove(); return; }
+      var t = c.t, e = c.eng, a = t.age || {}, ea = e.age || {}, hm = t.homes || {}, eh = e.homes || {}, tn = t.ten || {}, et = e.ten || {};
+      function pc(x) { return Math.round(x) + "%"; }
+      var where = t.bua && t.bua !== c.name ? esc(c.name) + " (the " + esc(t.bua) + " built-up area)" : esc(c.name);
+      var h = "<p>At the 2021 Census, <b>" + n0(t.pop) + " people</b> lived in " + where + ". The median age was " + t.med +
+        ", against " + e.med + " across England" + (t.med >= e.med + 3 ? ", so it is an older town than most" : t.med <= e.med - 3 ? ", so it is a younger town than most" : "") + ".</p>";
+      h += '<div class="ae-tiles">' +
+        '<div class="ae-tile"><b>' + pc(a.u15) + "</b><span>children under 15 (England " + pc(ea.u15) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(a.o65) + "</b><span>aged 65 and over (England " + pc(ea.o65) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(t.deg) + "</b><span>of people 16 and over have a degree-level qualification (England " + pc(e.deg) + ")</span></div>" +
+        '<div class="ae-tile"><b>' + pc(t.emp) + "</b><span>of people 16 and over were in work (England " + pc(e.emp) + ")</span></div></div>";
+      h += "<p><b>Homes by type.</b> " + pc(hm.semi) + " are semi-detached, " + pc(hm.det) + " detached, " + pc(hm.ter) + " terraced and " + pc(hm.flat) + " flats or maisonettes.</p>";
+      h += bars([["Semi-detached", hm.semi, "#2f4558", pc(hm.semi)], ["Detached", hm.det, "#5b7083", pc(hm.det)], ["Terraced", hm.ter, "#8a96a3", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#b7a27a", pc(hm.flat)]],
+        "Homes by type: semi-detached " + pc(hm.semi) + ", detached " + pc(hm.det) + ", terraced " + pc(hm.ter) + ", flats " + pc(hm.flat));
+      h += '<p class="ae-src" style="margin-top:4px">England: semi-detached ' + pc(eh.semi) + ", detached " + pc(eh.det) + ", terraced " + pc(eh.ter) + ", flats " + pc(eh.flat) + ".</p>";
+      h += "<p><b>Owning and renting.</b> " + pc(tn.out + tn.mort) + " of households own their home (" + pc(tn.out) + " outright), " + pc(tn.priv) + " rent privately and " + pc(tn.soc) + " rent from a council or housing association.</p>";
+      h += bars([["Own outright", tn.out, "#2f4558", pc(tn.out)], ["Own with a mortgage", tn.mort, "#5b7083", pc(tn.mort)], ["Rent privately", tn.priv, "#8a96a3", pc(tn.priv)], ["Social rent", tn.soc, "#b7a27a", pc(tn.soc)]],
+        "Households: own outright " + pc(tn.out) + ", own with a mortgage " + pc(tn.mort) + ", rent privately " + pc(tn.priv) + ", social rent " + pc(tn.soc));
+      h += '<p class="ae-src" style="margin-top:4px">England: own outright ' + pc(et.out) + ", with a mortgage " + pc(et.mort) + ", rent privately " + pc(et.priv) + ", social rent " + pc(et.soc) + ".</p>";
+      var w = c.work, we = c.workEng;
+      if (w && we) {
+        h += "<p><b>Getting to work.</b> Across " + esc(w.n) + ", " + pc(w.car) + " of working people drove to work, " + pc(w.home) + " worked mainly from home, " + pc(w.walk) + " walked, " + pc(w.bus) + " took the bus and " + (w.train + w.tram < 1 ? "under 1%" : pc(w.train + w.tram)) + " the train, metro or tram (England: " + pc(we.car) + " drove, " + pc(we.home) + " from home).</p>";
+        h += '<p class="ae-src" style="margin-top:4px">Census day was in March 2021, during lockdown, so more people than usual worked from home.</p>';
+      }
+      h += '<p class="ae-src">Source: Office for National Statistics, Census 2021 (towns and cities by built-up area; travel to work by council), Open Government Licence. England figures for homes and people are for all of England\\'s towns and cities. See <a href="/local-data/census">every town we cover</a>.</p>';
+      fillSlot(holder, "census", "Who lives in " + esc(c.name) + ": Census 2021", h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
@@ -2006,8 +2277,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("street")) doStreetEpc();
       if (on("flood")) doStreetFlood();
       if (on("broadband")) doBroadband();
+      if (on("census")) doCensus();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("nhs")) doNhs();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();
@@ -2084,83 +2357,6 @@ async function bookingPage(request, env, ctx, fetchImpl = fetch) {
   if (!html) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
   if (got.fresh) keepFrame(ctx, got.frame);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
-}
-
-// src/geo.js
-var PIO2 = "https://api.postcodes.io";
-var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
-async function postcodePoints(postcodes, fetchImpl) {
-  const list = [...new Set(postcodes)].slice(0, 40);
-  if (!list.length) return [];
-  try {
-    const r = await (fetchImpl || fetchWithTimeout)(PIO2 + "/postcodes", { method: "POST", headers: UA3, body: JSON.stringify({ postcodes: list }) }, 8e3);
-    if (!r.ok) return [];
-    const j = await r.json();
-    return (j && j.result || []).map((x) => x && x.result ? { pc: x.result.postcode, lat: x.result.latitude, lng: x.result.longitude } : null).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
-  } catch (e) {
-    return [];
-  }
-}
-async function streetPoints(env, d, slug, postcodes, fetchImpl) {
-  const key = "pts:" + d + ":" + slug;
-  const rec = await kvGet(env, key);
-  if (isFresh(rec, 180) && rec.v && rec.v.length) return rec.v;
-  const pts = await postcodePoints(postcodes, fetchImpl);
-  if (pts.length) await kvPut(env, key, pts, 365);
-  return pts;
-}
-function middle(pts) {
-  if (!pts.length) return null;
-  return { lat: pts.reduce((a, p) => a + p.lat, 0) / pts.length, lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length };
-}
-function metres(a, b) {
-  const R = 6371e3, r = Math.PI / 180;
-  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
-}
-function miles(m) {
-  return m / 1609.344;
-}
-function boxWkt(pts, pad) {
-  let s = 90, n = -90, w = 180, e = -180;
-  for (const p of pts) {
-    s = Math.min(s, p.lat);
-    n = Math.max(n, p.lat);
-    w = Math.min(w, p.lng);
-    e = Math.max(e, p.lng);
-  }
-  const dLat = pad / 111320, dLng = pad / (111320 * Math.cos((s + n) / 2 * Math.PI / 180));
-  s -= dLat;
-  n += dLat;
-  w -= dLng;
-  e += dLng;
-  const f = (x) => x.toFixed(6);
-  return "POLYGON((" + [[w, s], [e, s], [e, n], [w, n], [w, s]].map((c) => f(c[0]) + " " + f(c[1])).join(",") + "))";
-}
-function wktRings(wkt) {
-  const rings = [];
-  const re = /\(([^()]+)\)/g;
-  let m;
-  while (m = re.exec(String(wkt || ""))) {
-    const ring = m[1].split(",").map((pair) => pair.trim().split(/\s+/).map(Number)).filter((c) => c.length >= 2 && isFinite(c[0]) && isFinite(c[1]));
-    if (ring.length >= 3) rings.push(ring);
-  }
-  return rings;
-}
-function wktPoint(wkt) {
-  const m = /POINT\s*\(\s*([-\d.]+)\s+([-\d.]+)\s*\)/i.exec(String(wkt || ""));
-  return m ? { lng: +m[1], lat: +m[2] } : null;
-}
-function inside(rings, p) {
-  let odd = false;
-  for (const ring of rings) {
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j];
-      if (yi > p.lat !== yj > p.lat && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) odd = !odd;
-    }
-  }
-  return odd;
 }
 
 // src/planning.js
@@ -2795,7 +2991,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2874,10 +3070,10 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect" || path === "/ae-data/nhs" || path === "/ae-data/census") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/connect" ? await connectFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/connect" ? await connectFor(env, place) : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
   if (path === "/ae-data/flood/street") {
