@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,7 +21,7 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 
 const index = read("index.json");
 const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)), ...index.towns.map((t) => sellFastPage(read(`town/${t.slug}.json`), index)), ...index.towns.filter((t) => t.slug !== "solihull").map((t) => feesPage(read(`town/${t.slug}.json`), index)),
-  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index), sellAuctionPage(index)];
+  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index), sellAuctionPage(index), ...[...CASH_TOWNS].map((s) => cashPage(read(`town/${s}.json`), index)), ...[...LIST_TOWNS].map((s) => listPage(read(`town/${s}.json`), index))];
 const streets = read("street/index.json");
 const streetPages = Object.keys(streets).flatMap((d) => { const sd = read(`street/${d}.json`); return streets[d].map((u) => streetPage(sd, u, index)); });
 const nReports = pages.length;
@@ -32,7 +32,7 @@ const isPlace = (p) => index.places.some((x) => p.path === "/estate-agents-" + x
 const mainSite = new Set(index.towns.flatMap((t) => ["/estate-agents-" + t.slug, "/property-auction-" + t.slug]));
 
 test("there is a page for the hub, every town (report and valuation), every postcode, every neighbourhood and probate valuations", () => {
-  assert.equal(nReports, 1 + 4 * index.towns.length - 1 + index.districts.length + index.places.length + 2);   // + fees pages (not Solihull, which has its own guide) + probate valuation + selling at auction
+  assert.equal(nReports, 1 + 4 * index.towns.length - 1 + index.districts.length + index.places.length + 2 + CASH_TOWNS.size + LIST_TOWNS.size);   // + fees pages (not Solihull, which has its own guide) + probate valuation + selling at auction
   assert.equal(streetPages.length, index.street_pages);
   assert.ok(streetPages.length >= 1000);
   assert.ok(index.places.length >= 10);
@@ -49,9 +49,10 @@ test("every page is complete and tidy", () => {
     assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
     // only /sell-at-auction states a fee: our published auction fee (1.5% + VAT, min £2,000 + VAT), as /fees and the auction pages do
     if (p.path === "/sell-at-auction") assert.ok(p.main.includes("1.5% + VAT") && !/\b1% \+ VAT/.test(p.main), where + ": auction fee only");
-    else if (p.path.startsWith("/estate-agent-fees-")) assert.ok(p.main.includes("1% + VAT") && p.main.includes("\u00a3300 + VAT") && p.main.includes("12 weeks"), where + ": our published fee and terms");
+    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("1% + VAT") && p.main.includes("1.5% + VAT") && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
+    else if (p.path.startsWith("/estate-agent-fees-") || p.path.startsWith("/list-my-house-")) assert.ok(p.main.includes("1% + VAT") && p.main.includes("\u00a3300 + VAT") && p.main.includes("12 weeks"), where + ": our published fee and terms");
     else assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
-    if (!isPlace(p) && !p.path.startsWith("/estate-agent-fees-")) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");
+    if (!isPlace(p) && !/^\/(estate-agent-fees|cash-house-buyers|list-my-house)-/.test(p.path)) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");
     assert.ok(p.title.length >= 20 && p.title.length <= 70, where + ": title length " + p.title.length);
     assert.ok(p.desc.length >= 70 && p.desc.length <= 160, where + ": description length " + p.desc.length);
     assert.ok(!titles.has(p.title), where + ": title is unique"); titles.add(p.title);
