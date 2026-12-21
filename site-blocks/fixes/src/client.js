@@ -423,7 +423,7 @@
       else done('Could not copy');
     });
   }
-  var CV_US=false,CVUS=path==='/'&&(CV_US||/[?&]try=2(&|$)/.test(location.search));
+  var CV_US=true,CVUS=path==='/'&&(CV_US||/[?&]try=2(&|$)/.test(location.search));
   function cvUs(){
     if(!CVUS||!D.getElementById('px-css'))return;
     var sec=D.querySelector('.hx-calc section.gc');if(!sec||sec.getAttribute('data-us'))return;sec.setAttribute('data-us','1');
