@@ -953,6 +953,7 @@ function median(v) {
 
 // src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
+var DATA_CACHE_V = "2";
 async function dataJson(env, path, fetchImpl) {
   const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
   const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
@@ -960,7 +961,7 @@ async function dataJson(env, path, fetchImpl) {
   const m = MEM.get(url);
   if (m && Date.now() - m.at < 36e5) return m.j;
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + path);
+  const ck = new Request("https://assuredestates.co.uk/__ad/data/" + DATA_CACHE_V + "/" + path);
   if (cache) {
     try {
       const hit = await cache.match(ck);
