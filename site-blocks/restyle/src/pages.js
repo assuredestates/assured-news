@@ -1,9 +1,9 @@
 // ---- Resources hub (/guides) and News pages in the new look ----
 const RS_PG = true;
-const RP = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5" , terrace: "1562235366-71082ae38803", estate: "1710883727427-59d1ccc368fa", newroad: "1710883727433-7ab092fcfb88", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36"};
+const RP = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5" , terrace: "1562235366-71082ae38803", estate: "1710883727427-59d1ccc368fa", newroad: "1710883727433-7ab092fcfb88", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", redsemi: "1596292748295-1ab106b1f5a2", newhome: "1710883727434-01c65fc14c76", vterrace: "1547638599-d4bf222cf5d1", bluedoors: "1654522003210-3a862b908a19", reddoor: "1578730261175-0f096e896fe0", brickrow: "1761474910102-8759abf4771b", lane: "1763236685771-5344bc239601", close: "1784641337755-52a47cb15214", green: "1776163656886-825a1923c743", newhome2: "1710883727446-0bf5692fd709", green2: "1776163656904-d71d1d6aea61", newhome3: "1710883727426-0c9e50a5824a", brickwall: "1761474911445-3e5b46b50f3f", brum1: "1741846562658-833add670241", brum2: "1615469309844-c6146a57332c", brum3: "1610818648166-c25a926453fb", brum4: "1587995430048-dff2c324ce2f", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729"};
 const RP_CAT = [[/auction/i, "row"], [/landlord|rent|let/i, "terrace"], [/mortgage|lend/i, "keys"], [/interest|rate|bank/i, "doors"], [/price/i, "brickst"], [/market|survey/i, "aerial"], [/rule|law|tax|budget/i, "door"]];
 const RP_TOWN = [[/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"], [/birmingham/i, "birmingham"], [/solihull/i, "solihull"], [/coventry/i, "coventry"], [/wolverhampton/i, "wolverhampton"], [/walsall/i, "walsall"], [/lichfield/i, "lichfield"], [/sutton/i, "sutton"], [/leamington/i, "leamington"], [/warwick/i, "warwick"], [/stafford/i, "staffordshire"]];
-const RP_ROT = ["estate", "bay", "doors2", "newroad", "terrace", "row"];
+const RP_ROT = ["estate", "bay", "doors2", "newroad", "terrace", "row", "culdesac", "brum2", "green2", "brum3"];
 function rpKey(text, n) {
   for (const [re, k] of RP_TOWN) if (re.test(text)) return k;
   for (const [re, k] of RP_CAT) if (re.test(text)) return k;
@@ -66,6 +66,13 @@ function rsNews(h, p) {
     h = h.replace(/(<p class="nw-sum">[\s\S]*?<\/p>)/, (x) => x + rpImg(rpKey(t, 0), "nw-img nx-top", true, true));
   }
   return h.replace('<div class="nw">', '<div class="nw nx-a">');
+}
+// ---- photo band on pages that had no picture (thanby 21 Dec 2026 "add more poctures from unsplash"). Inserted before <main>, nothing moved. ----
+const RS_TOPS = { "/guides/selling": "redsemi", "/guides/buying": "newhome", "/guides/auction-basics": "vterrace", "/guides/finance-and-tax": "bluedoors", "/guides/legal-checks": "reddoor", "/guides/selling-situations": "brickrow", "/guides/commercial-land-and-property-types": "brum1", "/faq": "lane", "/price-guide": "close", "/which-route": "hillrow", "/our-promise": "green", "/buy": "newhome2", "/landlords-and-investors": "brum4", "/developers-and-land": "newhome3", "/instant-valuation": "brickwall" };
+function rsTop(h, p) {
+  const k = RS_PG && RS_TOPS[p];
+  if (!k || h.indexOf('<main><div class="wrap">') < 0 || h.indexOf('class="pt-band"') >= 0) return h;
+  return h.replace('<main><div class="wrap">', () => '<div class="pt-band">' + rpImg(k, "pt-img", true, true) + '</div><main><div class="wrap">');
 }
 // ---- wording (thanby, 21 Dec 2026): "we reply" in place of "a real person replies"; no "honest", "honestly" about ourselves ----
 const RS_WORDS = [
