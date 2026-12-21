@@ -771,7 +771,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     `${cheap.d} (${cheap.name}) has the lowest middle price of ${where}'s postcodes, at ${gbp(cheap.med)}.` + (t.low && t.low.length ? ` The most affordable street with at least five sales is ${t.low[0].s} (${t.low[0].d}), at ${gbp(t.low[0].med)}.` : "")
   ]);
   faq.push(["How up to date are these figures?", `They include every sale registered with HM Land Registry up to ${month} and are rebuilt each month. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added.`]);
-  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees in ${esc(name)}</a>`}<a href="/market-reports">All market reports</a></div>`;
+  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees in ${esc(name)}</a>`}${LIST_TOWNS.has(t.slug) ? `<a href="${listUrl(t.slug)}">List your house for sale in ${esc(name)}</a>` : ""}${CASH_TOWNS.has(t.slug) ? `<a href="${cashUrl(t.slug)}">Cash house buyers in ${esc(name)}</a>` : ""}<a href="/market-reports">All market reports</a></div>`;
   const h1 = `${name} house prices: sold price report`;
   const title0 = `${name} house prices: sold prices to ${month}`;
   const title = title0.length <= 60 ? title0 : `${name} house prices and sold prices`;
@@ -1198,7 +1198,7 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
 <li><b>Pick one clear route.</b> <a href="/which-route">Answer five questions</a> to see whether estate agency or auction fits your home and your deadline, or start with an <a href="/instant-valuation">instant online estimate</a>.</li></ul>`;
   const cash = `<h2 id="cash">Cash house buyers ${esc(inName)}: what to know</h2>
 <p>"We buy any house" companies offer speed and certainty, and that has a price: the offer is usually well below what the home would fetch on the open market or at auction, and some reduce it again after a survey. Ask for the offer in writing, ask who is paying the legal fees, and check the firm belongs to a redress scheme before you sign anything.</p>
-<p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures, with <a href="/fees">every fee published</a>.</p>`;
+<p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures, with <a href="/fees">every fee published</a>.${CASH_TOWNS.has(t.slug) ? ` See <a href="${cashUrl(t.slug)}">what a cash offer would mean ${esc(inName)}</a>, worked out on local sold prices.` : ""}</p>`;
   const faq = [
     [
       `How quickly can I sell my house ${inName}?`,
@@ -1228,6 +1228,143 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
     body: speed + worth + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
     toc,
     cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and our recommendation on the fastest route."]
+  });
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+}
+var CASH_TOWNS = /* @__PURE__ */ new Set(["stoke-on-trent"]);
+var LIST_TOWNS = /* @__PURE__ */ new Set(["stoke-on-trent", "staffordshire"]);
+var cashUrl = (slug) => "/cash-house-buyers-" + slug;
+var listUrl = (slug) => "/list-my-house-" + slug;
+var CASH_CHECKED = "2026-12-21";
+function cashPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
+  const month = monthOf(t.latest), name = t.name, path = cashUrl(t.slug), M = t.med;
+  const inName = t.county ? `across ${name}` : `in ${name}`;
+  const vat = (x) => Math.round(x * 1.2), r10 = (x) => Math.round(x / 10) * 10, r500 = (x) => Math.round(x / 500) * 500;
+  const agency = (p) => r10(vat(p * 0.01)), auc = (p) => r10(vat(Math.max(p * 0.015, 2e3)));
+  const lo = (p) => r500(p * 0.75), hi = (p) => r500(p * 0.85);
+  const types = t.types.filter((x) => x.n >= 10);
+  const top = `<div class="rp-ways">
+<div><em>Weeks, at a discount</em><b>A cash buying company</b><span>On a ${gbp(M)} home, an offer at 75% to 85% of market value is ${gbp(lo(M))} to ${gbp(hi(M))}: between ${gbp(M - hi(M))} and ${gbp(M - lo(M))} less than the home is worth. Some offers are cut again after a survey.</span><a href="#before">What to check first</a></div>
+<div><em>A fixed date, open bidding</em><b>Auction</b><span>Binding when the hammer falls, usually completing 28 days later. Our fee is 1.5% + VAT, minimum \xA32,000 + VAT: ${gbp(auc(M))} on a ${gbp(M)} sale. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
+<div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1% + VAT, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
+</div>`;
+  const gap = `<h2 id="gap">What a cash offer would mean ${esc(inName)}</h2>
+<p>Consumer groups put typical cash buyer offers at around 75% to 85% of market value. Here is what that range means for each type of home ${esc(inName)}, using middle sold prices for the 12 months to ${month} from ${num(t.n)} sales registered with HM Land Registry, set against our estate agency fee of 1% + VAT, shown with VAT.</p>` + table(
+    `Cash offers against our fees ${inName}, by type of home`,
+    th("Type of home") + th("Middle price", "rp-n") + th("Cash offer at 75% to 85%", "rp-n") + th("Our agency fee", "rp-n"),
+    types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(lo(x.med))} to ${gbp(hi(x.med))}</td><td class="rp-n">${gbp(agency(x.med))}</td></tr>`).join("")
+  );
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const live = opt.live || {}, areas = t.dists.filter((d) => d.core && d.n >= 10).sort(dSort);
+  const withDom = areas.filter((d) => live[d.d] && live[d.d].dom != null);
+  const latest = withDom.length ? Math.max(...withDom.map((d) => live[d.d].t)) : 0;
+  let wait = "";
+  if (areas.length > 1) {
+    const big = areas.slice().sort((a, b) => b.med - a.med)[0];
+    wait = `<h2 id="by-area">The cost of a cash sale in each part of ${esc(name)}</h2>
+<p>The higher the price, the more a discount costs. In ${esc(big.name)} (${big.d}), where the middle home sold for ${gbp(big.med)}, a 20% discount would be ${gbp(r500(big.med * 0.2))}.${withDom.length ? ` The last column shows how long homes still for sale have been listed, as at ${asAt(latest)}: the time a cash sale would save you.` : ""}</p>` + table(
+      `Cash offers by postcode ${inName}`,
+      th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("A 20% discount", "rp-n") + (withDom.length ? th("Days listed now", "rp-n") : ""),
+      areas.map((d) => `<tr><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${gbp(d.med)}</td><td class="rp-n rp-p">${gbp(r500(d.med * 0.2))}</td>${withDom.length ? `<td class="rp-n">${live[d.d] && live[d.d].dom != null ? num(live[d.d].dom) : "\u2013"}</td>` : ""}</tr>`).join("")
+    );
+  }
+  const before = `<h2 id="before">Before you accept a cash offer</h2><ul class="rp-pts">
+<li><b>Get the offer in writing.</b> Ask how it was worked out and whether it can change after a survey. If it is cut late on, ask to see the survey report.</li>
+<li><b>Ask about every fee.</b> Who pays the legal fees, and is there anything to pay if you pull out?</li>
+<li><b>Check for a tie-in.</b> Some agreements stop you selling to anyone else for a period.</li>
+<li><b>Check redress.</b> Cash buying companies are not regulated as a group. Ask whether the firm belongs to The Property Ombudsman or the National Association of Property Buyers, so you have somewhere to complain.</li>
+<li><b>Compare two figures.</b> Set the offer against a free valuation of your home. We will give you a written figure within 72 hours, and our view on whether auction or estate agency would leave you better off.</li></ul>`;
+  const when = `<h2 id="when">When a cash buyer can make sense</h2>
+<p>If you must complete within a few weeks, for example to stop a repossession or to fund a move that cannot wait, certainty can matter more than price. A cash buyer may also take a home that no lender will, though auction often does that for less. If your deadline is months rather than weeks, a home priced from local sold prices usually leaves you far more money.</p>`;
+  const faq = [
+    [`Do you buy houses for cash?`, `No. We are estate agents and auctioneers, so we do not buy homes ourselves. We market your home to cash buyers and investors as well as to buyers with a mortgage.`],
+    [`How much below market value do cash house buyers pay?`, `Consumer groups put typical offers at around 75% to 85% of market value. On a ${gbp(M)} home ${inName}, that is ${gbp(lo(M))} to ${gbp(hi(M))}.`],
+    [`Can a cash buyer lower their offer?`, `It happens, often after a survey and close to completion. The Property Ombudsman's code says an offer should not be reduced late on without a valid reason, so ask for the reason and the survey in writing.`],
+    [`Is auction quicker than estate agency?`, `Usually. An auction sale is binding on the day and normally completes 28 days later. Our first auction is in late June 2027.`],
+    [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(M)} in the 12 months to ${month}. Our written valuation is free and arrives within 72 hours.`]
+  ];
+  const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees ${esc(inName)}</a>`}<a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="/guides/beware-of-quick-sale-companies">Quick sale companies: what to watch</a></div>`;
+  const h1 = `Cash house buyers ${inName}: what you would get`;
+  const title = `Cash House Buyers in ${name}: Offers Compared`;
+  const desc = clip(`What a cash house buyer would pay ${inName}, worked out on real sold prices, set against auction and estate agency fees. A middle home here sold for ${gbp(M)}.`, 158);
+  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const toc = [["gap", "What a cash offer would mean"]];
+  if (wait) toc.push(["by-area", "Each part of " + name]);
+  toc.push(["before", "Before you accept"], ["when", "When it can make sense"], ["faq", "Questions people ask"]);
+  const main = frame({
+    index,
+    crumbs,
+    h1,
+    lede: `Companies that buy houses for cash can complete in weeks. The cost is price. Here is what a cash offer, an auction and an estate agent would leave you with on a typical home ${esc(inName)}, worked out from real sold prices.`,
+    meta: metaLine(t.built, t.latest),
+    top,
+    body: gap + wait + before + when + faqHtml(faq) + `<p class="rp-note">The 75% to 85% range is the typical figure HomeOwners Alliance gives for quick sale firms, checked ${asAt(Date.parse(CASH_CHECKED) / 1e3)}. Every offer differs, so treat it as a guide.</p>` + near + sourceNote(t.built),
+    toc,
+    cta: [`Weighing up a cash offer ${inName}?`, "Get a free written valuation to compare it with, within 72 hours."]
+  });
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+}
+function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
+  const month = monthOf(t.latest), name = t.name, path = listUrl(t.slug), M = t.med;
+  const inName = t.county ? `across ${name}` : `in ${name}`;
+  const vat = (x) => Math.round(x * 1.2), r10 = (x) => Math.round(x / 10) * 10;
+  const types = t.types.filter((x) => x.n >= 10);
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const live = opt.live || {}, areas = t.dists.filter((d) => d.core && hasReport.has(d.d)).sort(dSort);
+  const rows = areas.filter((d) => live[d.d] && live[d.d].fs != null);
+  const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
+  const steps = `<h2 id="steps">How your home gets listed</h2><ol class="rp-pts">
+<li><b>A free valuation.</b> We visit, look at what has sold near you and send a written figure within 72 hours.</li>
+<li><b>Our terms, in writing.</b> 1% + VAT, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \xA3300 + VAT withdrawal fee.</li>
+<li><b>ID checks.</b> Money laundering rules mean we must confirm who you are and that the home is yours to sell before we market it.</li>
+<li><b>EPC, photos and floor plan.</b> A home must have an Energy Performance Certificate before it is marketed. We arrange it, with professional photos and a floor plan, all included in the fee.</li>
+<li><b>Live on the portals.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket. Your listing goes live as soon as the photos, floor plan and EPC are ready.</li></ol>`;
+  const ready3 = `<h2 id="ready">What the listing must show</h2>
+<p>Trading Standards guidance says a listing must give buyers the material facts up front: the price, the council tax band and the tenure, and for a leasehold the years left on the lease and the charges. We gather these with you before the listing goes live, so a buyer does not pull out over something that could have been said at the start.</p>`;
+  let comp = "";
+  if (rows.length) {
+    comp = `<h2 id="competition">What your listing is up against ${esc(inName)}</h2>
+<p><span class="rp-asof">As at ${asAt(latest)}</span></p>
+<p>${num(fs)} homes are listed for sale ${esc(inName)}, across ${plural(rows.length, "postcode", "postcodes")}. A buyer scrolling the portals compares yours with these, so price and photos decide which ones they book to view.</p>` + table(
+      `Homes listed for sale ${inName} by postcode`,
+      th("Postcode") + th("Area", "rp-h") + th("Listed for sale", "rp-n") + th("Share under offer", "rp-n") + th("Middle sold price", "rp-n"),
+      rows.map((d) => {
+        const x = live[d.d];
+        return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(x.fs)}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${gbp(d.med)}</td></tr>`;
+      }).join("")
+    ) + `<p class="rp-note">Listings gathered from the main property portals by PropertyData, refreshed about once a month. Sold prices are for the 12 months to ${month}.</p>`;
+  }
+  const price = `<h2 id="prices">Set the asking price from sold prices</h2>
+<p>An asking price drawn from what has actually sold near you gets more viewings in the first fortnight, when interest is highest. These are middle sold prices ${esc(inName)} for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry, and what our fee would be on each.</p>` + table(
+    `Middle sold prices and our fee ${inName}`,
+    th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
+    types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(r10(vat(x.med * 0.01)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")
+  ) + `<p>See every postcode and street in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>`;
+  const faq = [
+    [`Can I list my house on Rightmove myself?`, `No. Rightmove, Zoopla, OnTheMarket and PrimeLocation take listings from estate agents, so a private seller has to go through an agent of some kind.`],
+    [`How much does it cost to list my house ${inName} with you?`, `Nothing upfront. Our fee is 1% + VAT, paid only when the sale completes: ${gbp(r10(vat(M * 0.01)))} on a ${gbp(M)} home, the middle sold price ${inName}.`],
+    [`Do I need an EPC before I list?`, `Yes. A home must have an Energy Performance Certificate before it is marketed for sale. We arrange it as part of our fee.`],
+    [`How long am I tied in?`, `Our agreement is 12 weeks of sole agency, then two weeks' notice. Taking your home off the market during the 12 weeks costs \xA3300 + VAT.`],
+    [`How quickly will my house be listed?`, `As soon as the photos, floor plan and EPC are ready. Book a valuation and we will give you a date.`]
+  ];
+  const others = [...LIST_TOWNS].filter((s) => s !== t.slug).map((s) => index.towns.find((x) => x.slug === s)).filter(Boolean);
+  const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch">` + others.map((o) => `<a href="${listUrl(o.slug)}">List your house in ${esc(o.name)}</a>`).join("") + `<a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees ${esc(inName)}</a>`}<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="/how-we-market">How we market homes</a></div>`;
+  const h1 = `List your house for sale ${inName}`;
+  const title = `List My House for Sale in ${name}`;
+  const desc = clip(`How to list your house on Rightmove, Zoopla, OnTheMarket and PrimeLocation ${inName}: the steps, what you need ready${fs ? `, and the ${num(fs)} homes already listed` : ""}.`, 158);
+  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const toc = [["steps", "How your home gets listed"]];
+  if (comp) toc.push(["competition", "What you're up against"]);
+  toc.push(["prices", "Set the asking price"], ["ready", "What the listing must show"], ["faq", "Questions people ask"]);
+  const main = frame({
+    index,
+    crumbs,
+    h1,
+    lede: `The big property portals take listings from estate agents, so getting your home onto Rightmove and the rest starts with one. Here is how listing with us works, what you need ready, and what your home will be up against ${esc(inName)} right now.`,
+    meta: metaLine(t.built, t.latest),
+    body: steps + comp + price + ready3 + faqHtml(faq) + near + sourceNote(t.built),
+    toc,
+    cta: [`Ready to list ${inName}?`, "Book a free valuation. Your written figure arrives within 72 hours."]
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
@@ -1536,6 +1673,8 @@ function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}, 
     ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]),
     ["/probate-valuation", index.built],
     ["/sell-at-auction", "2026-12-21"],
+    ...index.towns.filter((t) => CASH_TOWNS.has(t.slug)).map((t) => [cashUrl(t.slug), at("t:" + t.slug) > "2026-12-21" ? at("t:" + t.slug) : "2026-12-21"]),
+    ...index.towns.filter((t) => LIST_TOWNS.has(t.slug)).map((t) => [listUrl(t.slug), at("t:" + t.slug) > "2026-12-21" ? at("t:" + t.slug) : "2026-12-21"]),
     ...Object.keys(streets).flatMap((d) => streets[d].filter((u) => !(thin[d] || []).includes(u)).map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -2256,7 +2395,7 @@ var index_default = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);
-    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
+    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) || agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
     const pass = () => env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
     if (!mine) return pass();
     const p = raw.replace(/\/+$/, "").toLowerCase();
@@ -2305,6 +2444,16 @@ var index_default = {
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
         return respond(env, req, sellFastPage(t, index, base, { live }));
+      }
+      const cl = /^\/(cash-house-buyers|list-my-house)-([a-z0-9-]+)$/.exec(p);
+      if (cl) {
+        const set = cl[1] === "cash-house-buyers" ? CASH_TOWNS : LIST_TOWNS;
+        const town = set.has(cl[2]) && index.towns.find((t2) => t2.slug === cl[2]);
+        if (!town) return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
+        const t = await data(env, `town/${town.slug}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
+        return respond(env, req, (cl[1] === "cash-house-buyers" ? cashPage : listPage)(t, index, base, { live }));
       }
       const ef = /^\/estate-agent-fees-([a-z0-9-]+)$/.exec(p);
       if (ef) {
