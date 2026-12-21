@@ -153,7 +153,7 @@ def flood(dset):
         cols = rd.fieldnames or []
         if cols_seen is None:
             cols_seen = cols; print("flood columns:", cols)
-        pcc = next((c for c in cols if re.search(r"post ?code|pcds|pcd", c, re.I)), None)
+        pcc = "PC" if "PC" in cols else next((c for c in cols if re.search(r"post ?code|pcds|pcd", c, re.I)), None)
         if not pcc: print("no postcode column in", name); continue
         # Counts per likelihood band; residential if the file splits property types.
         band_cols = {}
@@ -165,7 +165,11 @@ def flood(dset):
             kind = "res" if re.search(r"res", lc) and not re.search(r"non", lc) else "non" if re.search(r"non", lc) else "all"
             band_cols.setdefault(kind, {})[band] = c
         if INSPECT: print("band columns:", band_cols)
-        use = band_cols.get("res") or band_cols.get("all") or {}
+        if all(("RES_CNT_" + b) in cols for b in ("High", "Medium", "Low", "VeryLow")):
+            use = {"h": "RES_CNT_High", "m": "RES_CNT_Medium", "l": "RES_CNT_Low", "vl": "RES_CNT_VeryLow"}
+        else:
+            use = band_cols.get("res") or band_cols.get("all") or {}
+        print("flood uses:", use, "postcode column:", pcc)
         if not use:
             # Long format: one row per postcode and band
             bc = next((c for c in cols if re.search(r"risk|likelihood|band|prob", c, re.I)), None)
