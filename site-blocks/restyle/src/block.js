@@ -376,13 +376,6 @@ function rsAucPage(h) {
 
 //__PAGES__
 
-// homepage news section as "The Assured Estates Journal" (thanby 21 Dec 2026 "may a section stating assured estates journal")
-function rsJournal(x) {
-  return x.replace('<section class="egh egh-news" id="latest">', '<section class="egh egh-news egh-jn" id="latest">')
-    .replace(/<h2>Latest from Assured Estates<\/h2><p>[^<]*<\/p>/, '<p class="jn-k">Notes, news and guides</p><h2>The Assured Estates Journal</h2><p>Local property news, market notes and plain guides for Staffordshire and the Midlands.</p>')
-    .replace("querySelectorAll('item'),0,3)", "querySelectorAll('item'),0,5)")
-    .replace("All news and guides \u2192", "Read the Journal \u2192").replace("All news and guides →", "Read the Journal →");
-}
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
   if (html.indexOf('id="rs-css"') >= 0) {
@@ -399,7 +392,7 @@ async function rsHtml(html, path, mapped) {
       const old = h.slice(a, b);
       const news = /<section class="egh egh-news" id="latest">[\s\S]*?<\/section>\s*<script>[\s\S]*?<\/script>/.exec(old);
       const calc = rsCalc();
-      let main = RS_HOME.replace("<!--RS_CALC-->", calc).replace("<!--RS_OURS-->", rsOurs()).replace("<!--RS_NEARBY-->", await rsNearby()).replace("<!--RS_NEWS-->", news ? rsJournal(news[0]) : "");
+      let main = RS_HOME.replace("<!--RS_CALC-->", calc).replace("<!--RS_OURS-->", rsOurs()).replace("<!--RS_NEARBY-->", await rsNearby()).replace("<!--RS_NEWS-->", news ? news[0] : "");
       h = h.slice(0, a) + '<main class="hx-home">' + main + h.slice(b);
       home = true;
       if (calc) h = grBody(grHead(h, GC_CSS, "gc-css"), gcJs());
