@@ -730,6 +730,8 @@ const GL_CSS = `<style id="gl-css">
 .gl-chips{display:flex;flex-wrap:wrap;gap:8px}
 .gl-chips a{display:inline-block;background:#fff;border:1px solid #DCD6CA;border-radius:999px;padding:8px 14px;font-size:14.5px;line-height:1.3;font-weight:600;color:#12213F;text-decoration:none!important}
 .gl-chips a:hover{border-color:#12213F}
+.gl-wide{max-width:1200px;margin:0 auto 40px;padding:0 48px;box-sizing:border-box}.gl-wide .gl{max-width:none}
+@media (max-width:900px){.gl-wide{padding:0 20px}}
 .gl-band{background:#F6F3EC;border-top:1px solid #E4DED1;padding:40px 0 34px;margin:0}
 .gl-bin{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;box-sizing:border-box}
 .gl-band h2{font-size:15px;line-height:1.3;font-weight:800;color:#12213F;margin:0 0 11px}
@@ -738,6 +740,8 @@ const GL_CSS = `<style id="gl-css">
 .gl-band a{font-size:14.5px;line-height:1.35;color:#3A3D45;text-decoration:none}.gl-band a:hover{text-decoration:underline;color:#12213F}
 @media (max-width:900px){.gl-bin{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px;gap:26px 16px}.gl-band{padding:30px 0 24px}.gl-band a{display:inline-block;padding:3px 0}}
 </style>`;
+// Seller pages the report Worker serves for some towns only (render.js LIST_TOWNS / CASH_TOWNS).
+const GL_LIST = new Set(["stoke-on-trent", "staffordshire"]), GL_CASH = new Set(["stoke-on-trent"]);
 const GL_TOP = ["stoke-on-trent", "birmingham", "wolverhampton", "coventry", "solihull", "walsall", "stafford", "staffordshire"];
 function glChips(list) { return '<div class="gl-chips">' + list.map((l) => '<a href="' + l[0] + '">' + l[1] + "</a>").join("") + "</div>"; }
 function glGroup(title, list) { return list.length ? '<div class="gl-g"><h3>' + title + "</h3>" + glChips(list) + "</div>" : ""; }
@@ -753,11 +757,16 @@ function glGroups(path, idx) {
     "": [["/instant-valuation", "Instant online valuation"], ["/calculators", "Property calculators"], ["/price-guide", "Sold prices in your postcode"], ["/areas", "Areas we cover"]] };
   const local = (slug) => { const n = GR_TOWNS[slug]; return [["/estate-agents-" + slug, "Estate agents in " + n], ["/property-auction-" + slug, "Sell at auction in " + n]].concat(rep && grTown(idx, slug) ? [["/house-prices/" + slug, n + " house prices"]].concat(slug !== "solihull" ? [["/estate-agent-fees-" + slug, "Estate agent fees in " + n]] : []) : []); };
   const feesBy = () => rep ? GL_TOP.filter((s) => s !== "solihull" && grTown(idx, s)).slice(0, 6).map((s) => ["/estate-agent-fees-" + s, "Estate agent fees in " + GR_TOWNS[s]]) : [];
+  // The neighbourhood pages under a town (index.places, served by the report Worker), and the seller pages for it.
+  const hoods = (slug) => rep ? (idx.places || []).filter((x) => x.parent === slug).map((x) => ["/estate-agents-" + x.slug, "Estate agents in " + x.name]) : [];
+  const selling = (slug) => { const n = GR_TOWNS[slug]; return rep && grTown(idx, slug) ? [["/house-valuation-" + slug, "House valuation in " + n], ["/sell-my-house-fast-" + slug, "Sell my house fast in " + n]]
+    .concat(GL_LIST.has(slug) ? [["/list-my-house-" + slug, "List your house in " + n]] : [], GL_CASH.has(slug) ? [["/cash-house-buyers-" + slug, "Cash house buyers in " + n]] : []) : []; };
   const pcs = (slug) => rep ? idx.districts.filter((d) => d.town === slug).slice(0, 14).map((d) => ["/house-prices/" + d.d.toLowerCase(), d.d + " " + d.name]) : [];
   let m;
   if ((m = /^\/(estate-agents|property-auction)-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[2]]) {
     const s = m[2], n = GR_TOWNS[s], ea = m[1] === "estate-agents";
     out.push(["More for " + n, local(s).filter((l) => l[0] !== path).concat(ea ? tools.sell.slice(0, 3) : tools.route.slice(0, 2))]);
+    if (ea) out.push(["Neighbourhoods in " + n, hoods(s)], ["Selling in " + n, selling(s)]);
     out.push(["House prices by postcode in " + n, pcs(s)]);
     out.push([ea ? "Estate agents in other areas" : "Auctions in other areas", Object.keys(GR_TOWNS).filter((x) => x !== s).map((x) => ["/" + m[1] + "-" + x, GR_TOWNS[x]])]);
     return out;
@@ -769,6 +778,11 @@ function glGroups(path, idx) {
     if (place) out.push([GR_TOWNS[place], local(place)]);
     if (k === "sell" || k === "route") out.push(["Estate agent fees by area", feesBy()]);
     else if (rep) out.push(["House prices", [["/market-reports", "House price reports by town and postcode"]].concat(GL_TOP.slice(0, 4).map((s) => ["/house-prices/" + s, GR_TOWNS[s] + " house prices"]))]);
+    return out;
+  }
+  if (path === "/areas") {
+    // /areas has "</article>" only inside a script string, so glAfter puts these above the footer band instead.
+    for (const s of Object.keys(GR_TOWNS)) { const h = hoods(s); if (h.length) out.push(["Neighbourhoods in " + GR_TOWNS[s], h]); }
     return out;
   }
   const core = { "/estate-agency": "sell", "/auctions": "route", "/buy": "sdlt", "/landlords-and-investors": "yield", "/price-guide": "sell", "/our-promise": "sell", "/about": "", "/faq": "", "/developers-and-land": "route", "/instruct": "sell" };
@@ -803,7 +817,10 @@ function glAfter(h, path, idx) {
     if (hits && hits.length === 1) h = h.replace(re, (x) => x + link);
   }
   const groups = glGroups(path, idx).filter((g) => g[1] && g[1].length);
-  if (groups.length && grCount(h, ART) === 1) {
+  if (groups.length && path === "/areas") {
+    const f0 = h.lastIndexOf(FOOT);
+    h = h.slice(0, f0) + '<!--gr--><div class="gl-wide"><section class="gl" aria-labelledby="gr-rel"><h2 id="gr-rel">Neighbourhood pages</h2>' + groups.map((g) => glGroup(g[0], g[1])).join("") + "</section></div><!--/gr-->" + h.slice(f0);
+  } else if (groups.length && grCount(h, ART) === 1) {
     const at = h.indexOf(ART);
     h = h.slice(0, at) + '<!--gr--><section class="gl" aria-labelledby="gr-rel"><h2 id="gr-rel">Related pages</h2>' + groups.map((g) => glGroup(g[0], g[1])).join("") + "</section><!--/gr-->" + h.slice(at);
   }
