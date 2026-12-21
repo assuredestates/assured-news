@@ -6,13 +6,14 @@ const { po2Page } = await loadBlock();
 const out = process.argv[2] || '/tmp/po2-preview'; fs.mkdirSync(out, { recursive: true });
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['/', '/sell', '/fees', '/faq', '/estate-agency', '/contact', '/how-we-market'];
 const OFF = process.env.PO2_OFF === '1';
+const LIVE = process.env.PO2_LIVE === '1'; // check the deployed site as served (no routing, full checks)
 const browser = await chromium.launch();
 let problems = 0;
 for (const mode of ['desktop', 'phone']) {
   const ctx = mode === 'phone' ? await browser.newContext({ ...devices['iPhone 14'] }) : await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   await ctx.route('https://assuredestates.co.uk/**', async (route) => {
     const r = route.request();
-    if (r.resourceType() !== 'document' || OFF) return route.continue();
+    if (r.resourceType() !== 'document' || OFF || LIVE) return route.continue();
     const resp = await route.fetch();
     const ct = resp.headers()['content-type'] || '';
     if (resp.status() !== 200 || !ct.includes('text/html')) return route.fulfill({ response: resp });
@@ -58,7 +59,7 @@ for (const mode of ['desktop', 'phone']) {
     if (errs.length) bad.push('errors: ' + errs.slice(0, 2).join(' | '));
     problems += bad.length;
     console.log(mode.padEnd(7), p.padEnd(16), JSON.stringify(m), bad.length ? 'PROBLEMS: ' + bad.join('; ') : 'ok');
-    const name = (p === '/' ? 'home' : p.slice(1).replace(/\//g, '_')) + '-' + mode + (OFF ? '-off' : '');
+    const name = (p === '/' ? 'home' : p.slice(1).replace(/\//g, '_')) + '-' + mode + (OFF ? '-off' : LIVE ? '-live' : '');
     await page.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 70, fullPage: true });
     await page.close();
   }
