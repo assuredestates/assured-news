@@ -18,11 +18,20 @@ const PO2_ON = true;
 // Ease-of-use fixes (21 Dec 2026 evening): the hidden last tile of numbered lists, calculator note width, keyboard
 // access to the homepage sold strip. OFF SWITCH for this part only: set PO2_UX to false.
 const PO2_UX = true;
-// LinkedIn company page link (21 Dec 2026, 21:12 UTC ask): footer contact list, /contact "ways to reach us" list and
-// the closing line on /about. OFF SWITCH for this part only: set PO2_LINKEDIN to false.
-const PO2_LINKEDIN = true;
+// Social logos (21 Dec 2026: 21:12 "Add a link to our LinkedIn page", 21:31 "logos in black and white transparent, put
+// blank holders in for facebook, instagram, tiktok, X"): a row of one-colour logos in the footer (white) and on /contact
+// (black), plus a LinkedIn line on /about. A logo with an address is a link; a logo with '' is a holder (shown, not a
+// link) until the address is filled in here. OFF SWITCH for this part only: set PO2_SOCIAL to false.
+const PO2_SOCIAL = true;
 const PO2_LI_URL = 'https://www.linkedin.com/company/147104509';
-const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '') + (PO2_LINKEDIN ? __LICSS__ : '');
+const PO2_SOCIAL_LIST = [
+  ['LinkedIn', PO2_LI_URL, '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'],
+  ['Facebook', '', '<path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/>'],
+  ['Instagram', '', '<rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.35"/>'],
+  ['TikTok', '', '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'],
+  ['X', '', '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>'],
+];
+const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '') + (PO2_SOCIAL ? __LICSS__ : '');
 const PO2_JS = __JS__;
 const PO2_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const PO2_SELL_IMG = 'https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?';
@@ -106,22 +115,29 @@ function po2Chat(s) {
   if (seg.split(PO2_CHAT_T).length !== 2) return s;
   return s.slice(0, ci) + seg.split(PO2_CHAT_EV).join('ev=["pointerdown","keydown"]').split(PO2_CHAT_T).join(PO2_CHAT_T2) + s.slice(ce);
 }
-// LinkedIn link. Each change is an exact string and is made only when it is on the page exactly once (the footer can
-// also sit, escaped, inside a bundler page's template, which gets the same change in its escaped form).
+// Social logos. Each change is an exact string, made only when it is on the page exactly once (the footer can also sit,
+// escaped, inside a bundler page's template, which gets the same change in its escaped form).
+function po2SoRow(cls) {
+  return '<div class="po2-so' + cls + '" aria-label="Follow us">' + PO2_SOCIAL_LIST.map(([n, u, d]) => {
+    const svg = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + '</svg>';
+    return u ? '<a class="po2-so-i" href="' + u + '" target="_blank" rel="noopener" aria-label="Assured Estates on ' + n + '">' + svg + '</a>'
+             : '<span class="po2-so-i po2-so-ph" aria-hidden="true">' + svg + '</span>';
+  }).join('') + '</div>';
+}
 function po2Li(s, path) {
-  if (s.indexOf('aef-li') !== -1) return s;
-  const a = ' href="' + PO2_LI_URL + '" target="_blank" rel="noopener"';
-  s = po2All(s, 'enquiries@assuredestates.co.uk</a></div><div class="aef-cta">', 'enquiries@assuredestates.co.uk</a><a class="aef-li"' + a + '>Follow us on LinkedIn</a></div><div class="aef-cta">', 1);
-  const q = a.split('"').join('\\"');
-  s = po2All(s, 'enquiries@assuredestates.co.uk<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 'enquiries@assuredestates.co.uk<\\u002Fa><a class=\\"aef-li\\"' + q + '>Follow us on LinkedIn<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 1);
-  if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>LinkedIn</span><a' + a + '>Follow us</a></li> <li><span>Opening hours</span>', 1);
-  if (path === '/about') s = po2All(s, 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p>', 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>. You can also follow us on <a' + a + '>LinkedIn</a>.</p>', 1);
+  if (s.indexOf('po2-so') !== -1) return s;
+  const row = po2SoRow('');
+  s = po2All(s, '</div></div><nav class="aef-cols" aria-label="Footer">', '</div>' + row + '</div><nav class="aef-cols" aria-label="Footer">', 1);
+  const esc = row.split('"').join('\\"').split('</').join('<\\u002F');
+  s = po2All(s, '<\\u002Fdiv><\\u002Fdiv><nav class=\\"aef-cols\\" aria-label=\\"Footer\\">', '<\\u002Fdiv>' + esc + '<\\u002Fdiv><nav class=\\"aef-cols\\" aria-label=\\"Footer\\">', 1);
+  if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>Follow us</span>' + po2SoRow(' po2-so-d') + '</li> <li><span>Opening hours</span>', 1);
+  if (path === '/about') s = po2All(s, 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p>', 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>. You can also follow us on <a href="' + PO2_LI_URL + '" target="_blank" rel="noopener">LinkedIn</a>.</p>', 1);
   return s;
 }
 function po2Page(s, path) {
   if (!/<html[^>]*class="rs[ "]/.test(s.slice(0, 400)) || s.indexOf('id="po2-css"') !== -1) return s;
   if (path === "/") s = po2Home(s);
-  if (PO2_LINKEDIN) s = po2Li(s, path);
+  if (PO2_SOCIAL) s = po2Li(s, path);
   // Chat widget: its script is 1.6 MB, and loading it on the first scroll made the page stutter just as people
   // started scrolling. It now loads once the page has been still for a moment, or on the first click or key press.
   // Only inside the loader's own <script> (found by its event list, which has raw quotes and so can never be inside a
