@@ -99,6 +99,19 @@ function rsFees(html, p) {
 
 // ---- recently sold nearby (HM Land Registry figures already kept for the price guide) ----
 const RS_TOWNS = [["ST1", "Hanley"], ["ST3", "Longton"], ["ST4", "Stoke"], ["ST6", "Burslem"], ["ST5", "Newcastle"]];
+// more towns: shown first to visitors nearest them (thanby 21 Dec 2026); [district, town, lat, lon]
+const RS_GEO = [["ST1", "Hanley", 53.024, -2.177], ["ST3", "Longton", 52.989, -2.135], ["ST4", "Stoke", 53.003, -2.180], ["ST6", "Burslem", 53.045, -2.199], ["ST5", "Newcastle", 53.011, -2.227],
+  ["ST16", "Stafford", 52.806, -2.117], ["ST15", "Stone", 52.902, -2.146], ["ST13", "Leek", 53.105, -2.024], ["WS13", "Lichfield", 52.683, -1.826], ["B79", "Tamworth", 52.634, -1.695],
+  ["DE14", "Burton", 52.803, -1.637], ["WS11", "Cannock", 52.691, -2.030], ["WS1", "Walsall", 52.586, -1.982], ["WV1", "Wolverhampton", 52.586, -2.128], ["DY1", "Dudley", 52.512, -2.081],
+  ["B70", "West Bromwich", 52.519, -1.995], ["B15", "Birmingham", 52.465, -1.920], ["B73", "Sutton Coldfield", 52.565, -1.830], ["B91", "Solihull", 52.413, -1.778], ["B63", "Halesowen", 52.449, -2.050],
+  ["DY8", "Stourbridge", 52.456, -2.148], ["B67", "Smethwick", 52.493, -1.968], ["CV3", "Coventry", 52.393, -1.500], ["CV11", "Nuneaton", 52.522, -1.465], ["CV21", "Rugby", 52.372, -1.263], ["CV32", "Leamington Spa", 52.292, -1.535]];
+function rsNearest(cf) {
+  const la = parseFloat(cf && cf.latitude), lo = parseFloat(cf && cf.longitude);
+  if (!isFinite(la) || !isFinite(lo)) return "";
+  let best = "", bd = 1e9;
+  for (const [, t, a, b] of RS_GEO) { const dx = (lo - b) * Math.cos(la * Math.PI / 180), dy = la - a, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = t; } }
+  return Math.sqrt(bd) * 111 <= 60 ? best : "";
+}
 const RS_TYPE = { D: "Detached house", S: "Semi-detached house", T: "Terraced house", F: "Flat" };
 let RS_NEAR = { at: 0, html: "" };
 function rsTitle(s) { return String(s || "").toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
@@ -106,19 +119,20 @@ function rsDate(n) { const s = String(n), M = ["Jan", "Feb", "Mar", "Apr", "May"
 async function rsNearby() {
   if (RS_NEAR.html && Date.now() - RS_NEAR.at < 6 * 3600 * 1000) return RS_NEAR.html;
   try {
-    const sets = await Promise.all(RS_TOWNS.map(async ([d, town]) => {
+    const sets = await Promise.all(RS_GEO.map(async ([d, town]) => {
       const r = await fetch(RS_SOLD_DATA + d + ".json", { cf: { cacheTtl: 21600, cacheEverything: true } });
       if (!r.ok) return [];
       const j = await r.json();
       return (j.s || []).filter((x) => x[9] === "A" && RS_TYPE[x[3]] && x[8]).slice(0, 6).map((x) => ({ d: x[0], p: x[1], t: RS_TYPE[x[3]], ten: x[4] === "F" ? "Freehold" : "Leasehold", st: rsTitle(x[8]), town, dist: d }));
     }));
     const all = [].concat(...sets);
-    if (all.length < 6) return RS_NEAR.html;
+    const base = [].concat(...sets.slice(0, RS_TOWNS.length));
+    if (base.length < 6) return RS_NEAR.html;
     const card = (x, show) => '<li class="hx-sold-card" data-town="' + x.town + '"' + (show ? "" : " hidden") + '><p class="hx-sold-price">&pound;' + Number(x.p).toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + rsEsc(x.st) + ", " + x.town + '</p><p class="hx-sold-meta">' + x.t + " &middot; " + x.ten + " &middot; " + x.dist + '</p><p class="hx-sold-date">Sold ' + rsDate(x.d) + "</p></li>";
-    const top = all.slice().sort((a, b) => b.d - a.d).slice(0, RS_SHORT ? 3 : 6);
+    const top = base.slice().sort((a, b) => b.d - a.d).slice(0, RS_SHORT ? 3 : 6);
     const year = String(top[0].d).slice(0, 4);
     const html = '<section class="hx-sold" id="recently-sold-nearby"><div class="hx-sold-head"><p class="hx-eyebrow">Local market</p><h2>Recently sold nearby</h2><p>The latest completed sales near you, straight from HM Land Registry. Updated every month.</p><div class="hx-sold-tabs"><button type="button" class="on" data-town="" aria-pressed="true">All towns</button>' +
-      RS_TOWNS.map(([d, t]) => '<button type="button" data-town="' + t + '" aria-pressed="false">' + t + "</button>").join("") + '</div></div><ul class="hx-sold-grid">' +
+      RS_GEO.map(([d, t], i) => sets[i].length ? '<button type="button" data-town="' + t + '" aria-pressed="false"' + (i < RS_TOWNS.length ? "" : " hidden") + ">" + t + "</button>" : "").join("") + '</div></div><ul class="hx-sold-grid">' +
       top.map((x) => card(Object.assign({}, x, { town: x.town }), true).replace('data-town="' + x.town + '"', 'data-town=""')).join("") + (RS_SHORT ? [].concat(...sets.map((s) => s.slice(0, 3))) : all).map((x) => card(x, false)).join("") +
       '</ul><p class="hx-sold-foot"><a href="/price-guide">See every sale on your street</a> &middot; Contains HM Land Registry data &copy; Crown copyright and database right ' + year + ". This data is licensed under the Open Government Licence v3.0.</p></section>";
     RS_NEAR = { at: Date.now(), html };
@@ -419,6 +433,7 @@ async function rsFetch(request, env, ctx, inner) {
   if (request.method === "GET" || request.method === "HEAD") {
     try {
       if (RS_ICON_ON && RS_ICONS[url.pathname]) return rsIcon(url.pathname);
+      if (url.pathname === "/rs-near.json") return new Response(JSON.stringify({ town: rsNearest(request.cf) }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex" } });
       if (url.pathname === "/search-index.json") return new Response(JSON.stringify(RS_SEARCH), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
       if (RS_ICON_ON && url.pathname === "/og-share.jpg") { const og = await rsMedia(request, "/sold-media/site/og-share.jpg", ctx); if (og && og.status === 200) return og; }
       if (p.indexOf("/sold-media/") === 0) return await rsMedia(request, p, ctx);

@@ -91,6 +91,7 @@
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hx-in-v');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
   var vh=innerHeight;
+  function late(){[].forEach.call(document.querySelectorAll('.hx-rv:not(.hx-in-v)'),function(x){if(x.getBoundingClientRect().top<window.innerHeight){x.classList.add('hx-in-v');io.unobserve(x);}});}window.addEventListener('scroll',function(){clearTimeout(late.t);late.t=setTimeout(late,80);},{passive:true});window.addEventListener('hashchange',late);setTimeout(late,400);
   function add(el,n){if(!el||el.getBoundingClientRect().top<vh*.9)return;el.classList.add('hx-rv');if(n)el.classList.add('hx-rv'+n);io.observe(el);}
   [].forEach.call(m.querySelectorAll('.hx-statement,.hx-media,.hx-full,.hx-band,.hx-calc,.hx-sold-head,.hx-steps,.hx-sec-head,.hx-tricky,.egh-news,.hx-wa-band'),function(e){add(e);});
   [].forEach.call(m.querySelectorAll('.hx-svc3,.hx-ours-grid,.hx-areas-grid'),function(g){[].forEach.call(g.children,function(c,i){add(c,(i%3)+1>1?(i%3)+1:0);});});
@@ -141,4 +142,15 @@ function swap(f,l){
   setTimeout(function(){f.querySelector('small').textContent=l.dataset.k;f.querySelector('strong').textContent=l.dataset.t;if(l.dataset.b)f.querySelector('b').textContent=l.dataset.b+' \u2192';f.href=l.getAttribute('href');f.classList.remove('sw');},180);
   n.onload=function(){requestAnimationFrame(function(){n.style.opacity='1';setTimeout(function(){old.remove();},380);});};
 }
+})();
+/* recently sold nearby: show the visitor's nearest town first (thanby 21 Dec 2026) */
+(function(){
+  var sec=document.getElementById('recently-sold-nearby');if(!sec||!window.fetch)return;
+  fetch('/rs-near.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{};}).then(function(j){
+    var t=j&&j.town;if(!t)return;
+    var tabs=sec.querySelector('.hx-sold-tabs'),b=tabs&&tabs.querySelector('button[data-town="'+t.replace(/"/g,'')+'"]');if(!b)return;
+    if(sec.querySelector('.hx-sold-tabs button.on')!==tabs.querySelector('button[data-town=""]'))return;
+    b.hidden=false;var all=tabs.querySelector('button[data-town=""]');if(all&&all.nextSibling!==b)tabs.insertBefore(b,all.nextSibling);
+    b.click();
+  }).catch(function(){});
 })();
