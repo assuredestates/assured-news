@@ -214,7 +214,8 @@ export async function run(env, base, deps, now = Date.now()) {
   const out = { step: "none", sent: 0, failed: 0 };
   if (!env.PD || !env.PROPERTYDATA_KEY || !deps.index || !deps.index.latest) return out;
   const latest = String(deps.index.latest), key = "mm:" + latest;
-  if (env.ML_FROM && latest < String(env.ML_FROM)) return { ...out, step: "not-yet" };   // first month to send
+  const from = env.ML_FROM || deps.from;
+  if (from && latest < String(from)) return { ...out, step: "not-yet" };   // first month to send
   let st = await env.PD.get(key, "json").catch(() => null);
   if (!st) {
     const first = ((await env.PD.list({ prefix: "ml:", limit: 1 })).keys || [])[0];

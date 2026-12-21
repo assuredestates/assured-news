@@ -142,13 +142,15 @@ async function followUps(env, base, now) {
 }
 
 // ---- The monthly house price email (mlist.js, mlpages.js, monthly.js) ----
-// Off until switched on: ML_BOX = "1" shows the sign-up box on town and postcode reports (needs the main site's
-// /register/monthly); the list and the run work whenever PD and PROPERTYDATA_KEY are there. ML_FROM = the first
-// month of figures to send (the "latest" sale date in index.json, e.g. "20261130"); earlier months are skipped.
-const ML_EVERY = 4 * 60, ML_OFFICE = "enquiries@assuredestates.co.uk";
+// The sign-up box shows on town and postcode reports (it posts to the main site's /register/monthly); a Worker
+// variable ML_BOX = "0" hides it. The list and the run work whenever PD and PROPERTYDATA_KEY are there.
+// ML_FIRST = the first month of figures to send (the "latest" sale date in index.json); earlier months are skipped.
+// "20261031" skips the December 2026 figures, so the first preview comes with the January 2027 refresh. A Worker
+// variable ML_FROM overrides it.
+const ML_EVERY = 4 * 60, ML_OFFICE = "enquiries@assuredestates.co.uk", ML_FIRST = "20261031";
 let mlLast = 0;
 function withBox(env, page, name, slug, d) {
-  if (env.ML_BOX !== "1" || !slug || !page.main.includes('<h2 id="types">')) return page;
+  if (env.ML_BOX === "0" || !slug || !page.main.includes('<h2 id="types">')) return page;
   return { ...page, main: page.main.replace('<h2 id="types">', () => mlp.signupBox(name, slug, d) + '<h2 id="types">') };
 }
 // One email out through the main site (which holds the mail settings). True when it went.
@@ -175,6 +177,7 @@ function mlDeps(env, base) {
     return out;
   };
   return {
+    from: ML_FIRST,
     office: ML_OFFICE,
     send: mlSend(env, base),
     district: (D) => data(env, `district/${D}.json`),

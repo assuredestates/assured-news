@@ -60,7 +60,7 @@ const ctx = { waits: [], waitUntil(p) { this.waits.push(p); } };
 const settle = async () => { while (ctx.waits.length) { const w = ctx.waits.splice(0); await Promise.all(w.map((p) => p.catch(() => null))); } };
 const asReq = (u, o) => (u instanceof Request ? u : new Request(u, o));
 const mainEnv = { PROPERTYDATA_KEY: KEY };
-const repEnv = { PD, PROPERTYDATA_KEY: KEY, DATA_URL: "https://data.test/site-data/reports", SITE_ORIGIN: SITE, ML_BOX: "1", ML_FROM: "20261030", PD_DAILY_CREDITS: "0", PD_MONTHLY_CREDITS: "0" };
+const repEnv = { PD, PROPERTYDATA_KEY: KEY, DATA_URL: "https://data.test/site-data/reports", SITE_ORIGIN: SITE, ML_FROM: "20261030", PD_DAILY_CREDITS: "0", PD_MONTHLY_CREDITS: "0" };
 mainEnv.REPORTS = { fetch: (u, o) => reports.fetch(asReq(u, o), repEnv, ctx) };
 repEnv.SITE = { fetch: (u, o) => block.fetch(asReq(u, o), mainEnv, ctx) };
 
@@ -80,9 +80,14 @@ const linkIn = (text, path) => (new RegExp("https://assuredestates\\.co\\.uk" + 
 const rec = async (e) => PD.get("ml:" + (await ml.hashOf(e)), "json");
 const unesc = (s) => s && s.replace(/&amp;/g, "&");
 
-// 1. A house price page with the box switched on
+// 0. With the box switched off by the Worker variable, the page is as before
+repEnv.ML_BOX = "0";
 let r = await visit("/house-prices/stoke-on-trent");
-check(r.status === 200 && r.body.includes("Get Stoke-on-Trent house prices by email each month"), "Stoke-on-Trent report: sign-up box shows (ML_BOX on)");
+check(r.status === 200 && !r.body.includes("ml-box"), "ML_BOX = 0: no box");
+delete repEnv.ML_BOX;
+// 1. A house price page (box on by default)
+r = await visit("/house-prices/stoke-on-trent");
+check(r.status === 200 && r.body.includes("Get Stoke-on-Trent house prices by email each month"), "Stoke-on-Trent report: sign-up box shows");
 check((r.body.match(/id="me-shim"/g) || []).length === 1, "report page: the tick-box script comes in once with the borrowed head");
 check(r.body.indexOf("ml-box") < r.body.indexOf('<h2 id="types">'), "report page: box sits just above the 'by type' section");
 check((r.body.match(/id="ml-css"/g) || []).length === 1, "report page: the box brings its own styles, once");

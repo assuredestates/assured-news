@@ -105,6 +105,7 @@ test("monthly run: preview to the office first, nothing to customers until Send,
   assert.equal((await ml.run(env, base, deps, NOW)).step, "none", "nobody on the list");
   for (let i = 0; i < 13; i++) await ml.add(env, post("/house-prices/ml/add", await ml.seal(env, tick({ e: "p" + i + "@example.com", pc: i % 2 ? "ST4 7LP" : "WS13 6AA" }), NOW)), NOW);
   assert.equal((await ml.run(env, base, { ...deps, index: { ...INDEX, latest: 20260930 } }, NOW)).step, "not-yet", "before ML_FROM");
+  assert.equal((await ml.run(env0(), base, { ...deps, from: "20261031", index: { ...INDEX, latest: 20261030 } }, NOW)).step, "not-yet", "the built-in first month: December 2026 figures are skipped");
   assert.equal((await ml.run(env, base, deps, NOW)).step, "preview");
   assert.equal(sent.length, 1); assert.equal(sent[0].to, "office@x.test"); assert.match(sent[0].mail.subject, /^\[Preview\] /);
   assert.match(sent[0].mail.text, /ready for 13 people/);
