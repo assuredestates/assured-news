@@ -1,7 +1,8 @@
 /* ---- Homepage "What a Friday update looks like": shown as a real email ---- */
 html body .hx-steps-r{padding:30px 30px 34px!important}
 html body .hx-steps-r .hx-eyebrow{margin:0 0 16px!important}
-html body .en-mail,html body .en-inbox{background:#fff;border:1px solid #D5DAE0;box-shadow:0 18px 40px -18px rgba(30,35,40,.35),0 2px 6px rgba(30,35,40,.06);font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328;text-align:left}
+html body .en-mail{background:#fff;border:1px solid #D5DAE0;box-shadow:0 18px 40px -18px rgba(30,35,40,.35),0 2px 6px rgba(30,35,40,.06);font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328;text-align:left}
+html body .en-inbox{background:#fff;border:1px solid #D5DAE0;box-shadow:0 18px 40px -18px rgba(30,35,40,.35),0 2px 6px rgba(30,35,40,.06);font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328;text-align:left}
 html body .en-mail-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#ECEFF2;border-bottom:1px solid #D5DAE0}
 html body .en-mail-bar i{width:10px;height:10px;border-radius:50%;background:#C9D0D7;display:block}
 html body .en-mail-bar span{margin-left:auto;font-size:12px;font-weight:600;color:#5B6470;letter-spacing:.02em}
