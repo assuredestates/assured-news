@@ -476,7 +476,11 @@ async function fxFetch(request, env, ctx, inner) {
     let buf = null;
     try {
       buf = new Uint8Array(await res.arrayBuffer());
-      const out = fxPage(buf, p.length > 1 ? p.replace(/\/+$/, "") : p, p === "/glossary" && request.headers.get("user-agent") === "assured-reports");
+      let out = fxPage(buf, p.length > 1 ? p.replace(/\/+$/, "") : p, p === "/glossary" && request.headers.get("user-agent") === "assured-reports");
+      // The search thread's answer box hangs off the picture hero, which only exists after fxPage.
+      if (out && p.indexOf("/property-auction-") === 0 && typeof gsAfter === "function") {
+        try { const h = new TextDecoder().decode(out); if (h.indexOf('class="gs-wrap"') < 0) { const h2 = gsAfter(h, p); if (h2 && h2 !== h) out = new TextEncoder().encode(h2); } } catch (e) {}
+      }
       if (!out) return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
       const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
       return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
