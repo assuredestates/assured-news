@@ -496,7 +496,7 @@ function articleHtml(row, banner = "") {
   const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
   const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>Related guides</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
   const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
-  const area = a.area || "Staffordshire and the West Midlands";
+  const area = a.area || "Staffordshire and the Midlands";
   return `<div class="nw-n">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", "/news/guides"], [short(a.title), ""]])}${banner}
 <article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Local guide · ${esc(area)}</span><h1>${esc(a.title)}</h1>
 <p class="nw-meta">By the Assured Estates team${pubDay ? ` · Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` · Updated ${esc(longDate(modDay))}` : ""} · ${mins} min read</p>
@@ -547,10 +547,10 @@ async function indexPage(env, req) {
   const guides = arts.length ? `<div class="nw-sechd"><h3 class="nw-sec">Local guides</h3>${arts.length > 6 ? `<a href="/news/guides">All ${arts.length} local guides</a>` : ""}</div>${guideCards(arts.slice(0, 6))}` : "";
   const arc = older.length ? `<h3 class="nw-sec">Earlier editions</h3><ul class="nw-arc">${older.map((r) => `<li><a href="/news/${r.id}"><span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", ""]])}
-<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the West Midlands.</p></div>
+<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p></div>
 ${lead}${guides}${arc}${cta}</div>`;
   return render(env, req, "UK property news, updated weekly | Assured Estates", main, { path: "/news",
-    desc: "Our weekly round-up of UK property news: house prices, mortgage rates, new rules and auctions, and what they mean for sellers in Staffordshire and the West Midlands.",
+    desc: "Our weekly round-up of UK property news: house prices, mortgage rates, new rules and auctions, and what they mean for sellers in Staffordshire and the Midlands.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "UK property news", publisher: ORG } });
 }
 
@@ -558,11 +558,11 @@ async function guidesPage(env, req) {
   const arts = await publishedArts(env);
   const base = origin(env, req);
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", ""]])}
-<div class="nw-hero"><span class="nw-k">Staffordshire and the West Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
+<div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
 ${arts.length ? guideCards(arts) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
 <p style="margin:0 0 40px">Looking for more? We also have <a href="/guides">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
-  return render(env, req, "Local property guides for Staffordshire and the West Midlands | Assured Estates", main, { path: "/news/guides",
-    desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the West Midlands: prices, timings, costs and checks.",
+  return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, { path: "/news/guides",
+    desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the Midlands: prices, timings, costs and checks.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Local property guides", publisher: ORG,
       hasPart: arts.slice(0, 50).map((r) => ({ "@type": "Article", headline: r.art.title, url: `${base}/news/${r.slug}` })) } });
 }
@@ -669,7 +669,7 @@ async function feed(env, req) {
   const all = [...eds.map((r) => ({ id: r.id, title: r.ed.title, desc: r.ed.summary, at: r.published_at })), ...arts.map((r) => ({ id: r.slug, title: r.art.title, desc: r.art.description, at: r.published_at }))]
     .sort((p, q) => q.at - p.at).slice(0, 40);
   const items = all.map((r) => `<item><title>${x(r.title)}</title><link>${base}/news/${r.id}</link><guid isPermaLink="true">${base}/news/${r.id}</guid><pubDate>${new Date(r.at).toUTCString()}</pubDate><description>${x(r.desc)}</description></item>`).join("");
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Assured Estates property news and guides</title><link>${base}/news</link><description>Weekly UK property news and local selling guides for Staffordshire and the West Midlands.</description><language>en-gb</language>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Assured Estates property news and guides</title><link>${base}/news</link><description>Weekly UK property news and local selling guides for Staffordshire and the Midlands.</description><language>en-gb</language>${items}</channel></rss>`;
   return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=900" } });
 }
 async function sitemap(env, req) {

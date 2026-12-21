@@ -1084,16 +1084,16 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
     ["What date is the property valued at?", "The date of death, even if the valuation is carried out months later. We use sold prices from around that date and the condition of the home as it was then."],
     ["Can a property be sold before probate is granted?", "It can be put on the market and a sale agreed, but the sale cannot complete until the grant of probate has been issued."],
     ["When does inheritance tax have to be paid?", "By the end of the sixth month after the person died. Interest is charged after that."],
-    ["Which areas do you cover?", "Staffordshire, the West Midlands and Warwickshire, including Stoke-on-Trent, Birmingham, Wolverhampton, Solihull and Coventry."],
+    ["Which areas do you cover?", "Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Wolverhampton, Solihull and Coventry."],
   ];
   const h1 = "Probate valuation of a house or flat";
   const title = "Probate valuation of a house: free and in writing";
-  const desc = "A free written probate valuation for executors in Staffordshire, the West Midlands and Warwickshire: the open market value at the date of death.";
+  const desc = "A free written probate valuation for executors in Staffordshire and the Midlands: the open market value at the date of death.";
   const crumbs = [["Home", "/"], ["Sell", "/sell"], ["Probate valuation", path]];
   const near = `<h2 id="nearby">More for executors</h2><div class="rp-ch"><a href="/probate-property-auction">Probate property auctions</a><a href="/guides/inheriting-with-siblings">Inheriting with siblings</a><a href="/guides/cost-of-holding-an-empty-property">The cost of an empty property</a><a href="/instant-valuation">Instant online estimate</a></div>`;
   const main = frame({
     crumbs, h1,
-    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire, the West Midlands and Warwickshire, and we tell you when HMRC is likely to want a RICS valuer instead.",
+    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead.",
     meta: [`<b>Updated:</b> ${builtMonth(built)}`, "England and Wales", "Free, no obligation"],
     top: steps,
     body: body + faqHtml(faq) + near +
@@ -1122,9 +1122,9 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
       mine.map((d) => `<a href="${distUrl(d.d)}" data-k="${esc((d.d + " " + d.name + " " + t.name).toLowerCase())}">${d.d} <small>${esc(d.name)} \u00b7 ${gbp(d.med)}</small></a>`).join("") + `</div></div>`;
   }).join("");
 
-  const h1 = "House price reports for Staffordshire and the West Midlands";
-  const title = "House price reports: Staffordshire, West Midlands, Warwickshire";
-  const desc = clip(`Free house price reports for ${towns.length} towns and counties and ${ds.length} postcodes across Staffordshire, the West Midlands and Warwickshire, rebuilt monthly from HM Land Registry sold prices.`, 158);
+  const h1 = "House price reports for Staffordshire and the Midlands";
+  const title = "House price reports: Staffordshire and the Midlands";
+  const desc = clip(`Free house price reports for ${towns.length} towns and counties and ${ds.length} postcodes across Staffordshire and the Midlands, rebuilt monthly from HM Land Registry sold prices.`, 158);
   const crumbs = [["Home", "/"], ["Market reports", path]];
   const faq = [
     ["Where do the figures come from?", "Every report is built from HM Land Registry's Price Paid Data, the official record of what each home in England and Wales sold for. We count standard sales of houses and flats at full market value."],
@@ -1147,7 +1147,7 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
     faqHtml(faq) + sourceNote(index.built);
   const main = frame({
     crumbs, h1,
-    lede: `What homes really sold for across Staffordshire, the West Midlands and Warwickshire, from HM Land Registry's record of every sale. ${towns.length} town and county reports and ${ds.length} postcode reports, free to read and rebuilt every month.`,
+    lede: `What homes really sold for across Staffordshire and the Midlands, from HM Land Registry's record of every sale. ${towns.length} town and county reports and ${ds.length} postcode reports, free to read and rebuilt every month.`,
     meta: metaLine(index.built, index.latest),
     top: `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>`,
     body, toc: [["towns", "Town and county reports"], ["postcodes", "Postcode reports"], ["how", "How we build these reports"], ["faq", "Questions people ask"]],
@@ -1171,7 +1171,7 @@ ${ok ? "<p>If you ask us for another instant valuation in future, the copy you r
 export function notFoundPage() {
   const main = `<div class="wrap rp">${CSS}<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/market-reports">Market reports</a></div>
 <div class="layout"><article><h1>We do not have a report for that place yet</h1>
-<p class="lede">We publish house price reports for towns and postcodes across Staffordshire, the West Midlands and Warwickshire.</p>
+<p class="lede">We publish house price reports for towns and postcodes across Staffordshire and the Midlands.</p>
 <div class="rp-cta"><a class="btn" href="/market-reports">See all market reports</a><a class="btn rp-ghost" href="/price-guide">Search sold prices by postcode</a></div>
 </article></div></div>`;
   return { path: "", title: "Report not found", desc: "", h1: "We do not have a report for that place yet", main, noindex: true, status: 404 };
