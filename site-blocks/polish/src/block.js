@@ -18,7 +18,11 @@ const PO2_ON = true;
 // Ease-of-use fixes (21 Dec 2026 evening): the hidden last tile of numbered lists, calculator note width, keyboard
 // access to the homepage sold strip. OFF SWITCH for this part only: set PO2_UX to false.
 const PO2_UX = true;
-const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '');
+// LinkedIn company page link (21 Dec 2026, 21:12 UTC ask): footer contact list, /contact "ways to reach us" list and
+// the closing line on /about. OFF SWITCH for this part only: set PO2_LINKEDIN to false.
+const PO2_LINKEDIN = true;
+const PO2_LI_URL = 'https://www.linkedin.com/company/147104509';
+const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '') + (PO2_LINKEDIN ? __LICSS__ : '');
 const PO2_JS = __JS__;
 const PO2_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const PO2_SELL_IMG = 'https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?';
@@ -102,9 +106,22 @@ function po2Chat(s) {
   if (seg.split(PO2_CHAT_T).length !== 2) return s;
   return s.slice(0, ci) + seg.split(PO2_CHAT_EV).join('ev=["pointerdown","keydown"]').split(PO2_CHAT_T).join(PO2_CHAT_T2) + s.slice(ce);
 }
+// LinkedIn link. Each change is an exact string and is made only when it is on the page exactly once (the footer can
+// also sit, escaped, inside a bundler page's template, which gets the same change in its escaped form).
+function po2Li(s, path) {
+  if (s.indexOf('aef-li') !== -1) return s;
+  const a = ' href="' + PO2_LI_URL + '" target="_blank" rel="noopener"';
+  s = po2All(s, 'enquiries@assuredestates.co.uk</a></div><div class="aef-cta">', 'enquiries@assuredestates.co.uk</a><a class="aef-li"' + a + '>Follow us on LinkedIn</a></div><div class="aef-cta">', 1);
+  const q = a.split('"').join('\\"');
+  s = po2All(s, 'enquiries@assuredestates.co.uk<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 'enquiries@assuredestates.co.uk<\\u002Fa><a class=\\"aef-li\\"' + q + '>Follow us on LinkedIn<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 1);
+  if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>LinkedIn</span><a' + a + '>Follow us on LinkedIn</a></li> <li><span>Opening hours</span>', 1);
+  if (path === '/about') s = po2All(s, 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p>', 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>. You can also follow us on <a' + a + '>LinkedIn</a>.</p>', 1);
+  return s;
+}
 function po2Page(s, path) {
   if (!/<html[^>]*class="rs[ "]/.test(s.slice(0, 400)) || s.indexOf('id="po2-css"') !== -1) return s;
   if (path === "/") s = po2Home(s);
+  if (PO2_LINKEDIN) s = po2Li(s, path);
   // Chat widget: its script is 1.6 MB, and loading it on the first scroll made the page stutter just as people
   // started scrolling. It now loads once the page has been still for a moment, or on the first click or key press.
   // Only inside the loader's own <script> (found by its event list, which has raw quotes and so can never be inside a
