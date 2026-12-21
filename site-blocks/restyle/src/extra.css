@@ -348,3 +348,20 @@ html.rs .hx-hdr a[data-tip]::after{top:calc(100% + 18px)!important}
 @media (hover:hover) and (min-width:701px){html.rs .hx-hdr a.hx-acct[data-tip]::before,html.rs .hx-hdr a.hx-acct[data-tip]:hover::before{display:none!important}}
 /* footer: let long links wrap so the columns fit (21 Dec 2026, commercial marketing link) */
 html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}html.rs footer#ae-foot .aef-cols>.aef-col:first-child{max-width:240px}
+/* sold pages: floor plan and location side by side, map picture shown straight away (thanby 21 Dec 2026) */
+.cs-loc{padding:0 var(--pad) 90px;display:grid;gap:clamp(28px,4vw,56px);max-width:1240px}
+.cs-loc2{grid-template-columns:1fr 1fr;align-items:start}
+.cs-loc h2{margin:0 0 8px}
+.cs-planx figure{margin:18px 0 0;border:1px solid var(--line,#D8DDE2);background:#fff;padding:clamp(10px,1.6vw,22px);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.cs-planx img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.cs-where .cs-map-note{margin:0!important;font-size:15px;color:var(--mute,#56606A)}
+.rs-map.rs-mapx{position:relative;margin-top:18px;padding:0;border:1px solid var(--line,#D8DDE2);background:#E9ECEF;aspect-ratio:16/10;overflow:hidden;max-width:none}
+.rs-mapx .rs-map-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rs-mapx .rs-map-ring{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(47,69,88,.10);border:2px solid rgba(47,69,88,.55);pointer-events:none}
+.rs-mapx .rs-map-btns{position:absolute;left:14px;top:14px;bottom:auto;gap:8px;z-index:2}
+.rs-chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#fff;color:#1E2328;border:0;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14px/1 var(--sans,Inter,sans-serif);cursor:pointer;transition:background .2s,color .2s}
+.rs-chip:hover,.rs-chip[aria-pressed=true]{background:#1E2328;color:#fff}
+.rs-mapx iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;z-index:1}
+.rs-mapx.rs-map-on .rs-map-img,.rs-mapx.rs-map-on .rs-map-ring{visibility:hidden}
+.cs-loc .rs-map-small{margin:10px 0 0!important}
+@media (max-width:900px){.cs-loc2{grid-template-columns:1fr}.cs-loc{padding-bottom:60px}.rs-mapx{aspect-ratio:4/3}}

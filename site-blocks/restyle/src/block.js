@@ -169,8 +169,20 @@ function rsMapBox(h) {
   const map = "https://www.google.com/maps/embed/v1/place?key=" + k + "&q=" + q + "&zoom=" + (h.zoom || 15);
   // Street View on sold pages: switch RS_SV (thanby 20 Dec 2026 chose to keep it on; its caption can show a nearby house number).
   const sv = RS_SV && h.ll ? "https://www.google.com/maps/embed/v1/streetview?key=" + k + "&location=" + h.ll + (h.heading != null ? "&heading=" + h.heading : "") + "&fov=80" : "";
-  return '<section class="cs-map" aria-label="Map"><h2>Where it is</h2><p class="cs-map-note">' + rsEsc(h.street + ", " + h.town) + ". The map shows the street, not the exact " + (h.noun === "hotel" ? "building" : "house") + ".</p>" +
-    '<div class="rs-map" data-map="' + rsEsc(map) + '"' + (sv ? ' data-sv="' + rsEsc(sv) + '"' : "") + '><div class="rs-map-btns"><button type="button" class="hx-btn" data-rs-map="map"><span>Show map</span>' + RS_ARROW + "</button>" + (sv ? '<button type="button" class="hx-btn" data-rs-map="sv"><span>Show Street View</span>' + RS_ARROW + "</button>" : "") + '</div><p class="rs-map-small">The map comes from Google and loads only when you ask for it.</p></div></section>';
+  // Map picture shown straight away (thanby 21 Dec 2026 "the where it is looks ugly"): Google Static Maps in muted greys, no pin (street only).
+  const st = ["feature:poi|visibility:off", "feature:transit|visibility:off", "element:geometry|saturation:-100|lightness:6", "feature:road|element:geometry|color:0xffffff", "feature:water|color:0xc9d6e0", "feature:landscape.natural|element:geometry|color:0xe6eae4", "element:labels.text.fill|color:0x56606a", "element:labels.icon|visibility:off"].map((x) => "&style=" + encodeURIComponent(x)).join("");
+  const img = "https://maps.googleapis.com/maps/api/staticmap?center=" + encodeURIComponent(h.ll || h.where) + "&zoom=" + ((h.zoom || 15) + 1) + "&size=640x400&scale=2" + st + "&key=" + k;
+  const what = h.noun === "hotel" ? "building" : h.noun === "flat" ? "flat" : h.noun === "home" ? "house" : "property";
+  return '<div class="cs-where"><h2>Where it is</h2><p class="cs-map-note">' + rsEsc(h.street + ", " + h.town) + '</p>' +
+    '<div class="rs-map rs-mapx" data-map="' + rsEsc(map) + '"' + (sv ? ' data-sv="' + rsEsc(sv) + '"' : "") + '><img class="rs-map-img" src="' + rsEsc(img) + '" alt="Map of the area around ' + rsEsc(h.street) + '" loading="lazy" width="640" height="400"><span class="rs-map-ring" aria-hidden="true"></span>' +
+    '<div class="rs-map-btns"><button type="button" class="rs-chip" data-rs-map="map">Open map</button>' + (sv ? '<button type="button" class="rs-chip" data-rs-map="sv">Street View</button>' : "") + "</div></div>" +
+    '<p class="rs-map-small">Shows the street, not the exact ' + what + '.</p></div>';
+}
+function rsLoc(h) {
+  const plan = h.plan ? '<div class="cs-planx"><h2>Floorplan</h2><figure><img src="/sold-media/' + h.slug + '/floorplan.png" alt="Floorplan of ' + rsEsc(h.street) + '" loading="lazy"></figure><p class="rs-map-small">For guidance only. Not to scale.</p></div>' : "";
+  const map = rsMapBox(h);
+  if (!plan && !map) return "";
+  return '<section class="cs-loc' + (plan && map ? " cs-loc2" : "") + '" aria-label="Floorplan and location">' + plan + map + "</section>";
 }
 function rsSoldPage(h) {
   const facts = [["Sold for", "&pound;" + h.price.toLocaleString("en-GB")]].concat(h.facts);
@@ -183,8 +195,7 @@ function rsSoldPage(h) {
     '<section class="cs-cols"><div><h2>About this ' + h.noun + "</h2>" + h.about.map((p) => "<p>" + p + "</p>").join("") + "</div>" +
     '<aside class="cs-cta"><h2>Thinking of selling nearby?</h2><p>We will tell you what your property is worth, in writing, within one working day. It is free and there is no obligation.</p><a class="hx-btn cs-btn" href="/sell#form"><span>Book a free valuation</span>' + RS_ARROW + '</a><a class="hx-btn hx-btn-wa" href="https://wa.me/441218150208"><span>WhatsApp us</span></a></aside></section>' +
     '<section class="cs-galwrap"><h2>Photos</h2><div class="cs-gal">' + gal + "</div></section>" +
-    (h.plan ? '<section class="cs-plan"><h2>Floorplan</h2><figure><img src="/sold-media/' + h.slug + '/floorplan.png" alt="Floorplan of ' + rsEsc(h.street) + '" loading="lazy"></figure><p>For guidance only. Not to scale.</p></section>' : "") +
-    rsMapBox(h) +
+    rsLoc(h) +
     '<section class="hx-ours cs-more"><div class="hx-sold-head"><h2>More sold property</h2></div>' + rsSoldGrid(others) + "</section></main>";
 }
 function rsSoldIndex() {
