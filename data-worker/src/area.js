@@ -153,6 +153,19 @@ export async function airFor(env, place, fetchImpl) {
   return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
 }
 
+// ---------- Broadband and mobile signal (Ofcom Connected Nations, council areas) ----------
+// From site-data/area/connect.json (tools/topics/connect.py): % of homes that can get each broadband speed and
+// % of premises with 4G / 5G signal, for the council the place is in, with England beside it.
+export async function connectFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, c] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/connect.json", fetchImpl)]);
+  if (!la || !c || !c.la || !c.england) return { none: true };
+  let v = c.la[la.code];
+  if (!v && la.name) v = Object.values(c.la).find((x) => x.n === la.name);
+  if (!v) return { none: true };
+  return { name: place.name, council: v.n, v, england: c.england, date: c.date || "" };
+}
+
 // ---------- Flood ----------
 export function floodSum(pcsMap, pcs) {
   const sum = [0, 0, 0, 0];

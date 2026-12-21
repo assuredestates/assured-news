@@ -167,9 +167,9 @@ async function streetInfo(env, d, slug, fetchImpl) {
       if (/^\d[A-Z]{2}$/.test(inward)) n.set(inward, (n.get(inward) || 0) + 1);
     }
   }
-  const pcs = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
-  if (!pcs.length && st.pc) pcs.push(st.pc);
-  return { name: st.s, postcodes: pcs };
+  const pcs2 = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => d + " " + x[0]);
+  if (!pcs2.length && st.pc) pcs2.push(st.pc);
+  return { name: st.s, postcodes: pcs2 };
 }
 
 // src/frame.js
@@ -560,10 +560,19 @@ async function airFor(env, place, fetchImpl) {
   if (!v || !isFinite(v.v)) return { none: true };
   return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
 }
-function floodSum(pcsMap, pcs) {
+async function connectFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, c] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/connect.json", fetchImpl)]);
+  if (!la || !c || !c.la || !c.england) return { none: true };
+  let v = c.la[la.code];
+  if (!v && la.name) v = Object.values(c.la).find((x) => x.n === la.name);
+  if (!v) return { none: true };
+  return { name: place.name, council: v.n, v, england: c.england, date: c.date || "" };
+}
+function floodSum(pcsMap, pcs2) {
   const sum = [0, 0, 0, 0];
   let atRisk = 0;
-  for (const pc of pcs) {
+  for (const pc of pcs2) {
     const v = pcsMap[pc];
     if (!v) continue;
     if (v.some((x) => x > 0)) atRisk++;
@@ -605,9 +614,14 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
 
 // src/topics.js
 var TOPIC_ROOT = "/local-data";
-var PAGE_CACHE_V = "1";
+var PAGE_CACHE_V = "2";
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var n0 = (x) => Number(x).toLocaleString("en-GB");
+var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var monthName = (ym) => {
+  const m = String(ym || "").match(/^(\d{4})-(\d{2})/);
+  return m ? MONTH_NAMES[+m[2] - 1] + " " + m[1] : "";
+};
 var monthYear = (iso) => {
   const p = String(iso || "").split("-");
   return p.length >= 2 ? MONTHS[+p[1] - 1] + " " + p[0] : "";
@@ -790,6 +804,32 @@ function airMain(air) {
   h += '<p class="tp-src">Yearly average for each whole council area, in micrograms per cubic metre, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
   return h;
 }
+var pcs = (v) => v >= 99.5 && v < 100 ? "over 99%" : Math.round(v) + "%";
+function connectMain(c) {
+  const rows = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) {
+    const v = Object.values(c.la).find((x) => x.n === n);
+    if (v) rows.push({ county, v });
+  }
+  const e = c.england, when = c.date ? monthName(c.date) : "";
+  const byFf = rows.slice().sort((a, b) => b.v.ff - a.v.ff), by4 = rows.slice().sort((a, b) => b.v.g4all - a.v.g4all);
+  let h = '<p class="lede">How many homes can get full fibre, gigabit and superfast broadband, and how good the mobile signal is, in every council area we cover' + (when ? ", from Ofcom's figures for " + esc(when) : "") + ".</p>";
+  h += "<p>Most full fibre: <b>" + esc(byFf[0].v.n) + "</b> (" + pcs(byFf[0].v.ff) + " of homes). Least: <b>" + esc(byFf[byFf.length - 1].v.n) + "</b> (" + pcs(byFf[byFf.length - 1].v.ff) + "). Best 4G indoors from all four networks: <b>" + esc(by4[0].v.n) + "</b> (" + pcs(by4[0].v.g4all) + "). Across England, " + pcs(e.ff) + " of homes can get full fibre and " + pcs(e.g4all) + " get 4G indoors from all four networks.</p>";
+  h += jump(AIR_COUNCILS.map(([county]) => ({ slug: county.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: county })));
+  const cols = [["ff", "Full fibre"], ["gig", "Gigabit-capable"], ["sf", "Superfast, 30 Mbps+"], ["g4all", "4G indoors, all networks"], ["g5any", "5G outdoors"]];
+  const tr = (name, v, cls) => "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + esc(name) + "</td>" + cols.map(([k, l]) => '<td data-l="' + esc(l) + '">' + pcs(v[k]) + "</td>").join("") + "</tr>";
+  for (const [county] of AIR_COUNCILS) {
+    const rs = rows.filter((x) => x.county === county);
+    if (!rs.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + '</h2><div class="tp-scroll"><table class="tp-tb tp-cn rs-x"><thead><tr><th>Council</th>' + cols.map(([, l]) => "<th>" + esc(l) + "</th>").join("") + "</tr></thead><tbody>";
+    h += rs.map((x) => tr(x.v.n, x.v)).join("") + tr("England", e, "tp-eng");
+    h += "</tbody></table></div></section>";
+  }
+  h += '<div class="tp-note"><h3>What the terms mean</h3><p><b>Full fibre</b> runs fibre all the way into the home. <b>Gigabit-capable</b> means 1,000 Mbps is available, over full fibre or upgraded cable. <b>Superfast</b> is 30 Mbps or more. Figures show the share of homes that can order each, not what people pay for.</p>';
+  h += `<p><b>4G indoors, all networks</b> is the share of homes and businesses where all four mobile networks give a good 4G signal inside. <b>5G outdoors</b> is where at least one network gives 5G outside. Signal varies street by street, so check an address with <a href="https://checker.ofcom.org.uk/">Ofcom's broadband and mobile checker</a> before you move.</p></div>`;
+  h += '<p class="tp-src">Whole council areas. Source: Ofcom Connected Nations' + (when ? ", coverage at " + esc(when) : "") + ' (<a href="' + esc(c.url) + '">data downloads</a>); broadband figures are for homes, mobile figures for all premises. Open Government Licence.</p>';
+  return h;
+}
 var gbp = (v) => "\xA3" + n0(Math.round(v));
 function ctaxMain(c) {
   const rows = [];
@@ -904,6 +944,15 @@ var TOPICS = [
     desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire."
   },
   {
+    slug: "broadband-and-mobile",
+    part: "connect",
+    name: "Broadband and mobile signal",
+    blurb: "Full fibre, gigabit and superfast broadband, and 4G and 5G signal, in each council area we cover.",
+    title: "Broadband and Mobile Signal in Staffordshire and the Midlands | Assured Estates",
+    h1: "Broadband and mobile signal by council area",
+    desc: "How many homes can get full fibre, gigabit and superfast broadband, and 4G and 5G signal, in 29 council areas across Staffordshire and the Midlands. Ofcom figures."
+  },
+  {
     slug: "mortgage-rates",
     name: "Mortgage rates today",
     blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
@@ -920,6 +969,10 @@ var TOPICS = [
     desc: "Typical asking rents per square foot for offices, retail and industrial units in Birmingham, Coventry, Wolverhampton, Stoke-on-Trent and more."
   }
 ];
+function shownTopics(env) {
+  const on = String(env && env.AD_ON || "").split(",").map((x) => x.trim());
+  return TOPICS.filter((t) => !t.part || on.includes(t.part));
+}
 function jump(towns) {
   return '<nav class="tp-jump" aria-label="Jump to a town">' + towns.map((t) => '<a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a>").join("") + "</nav>";
 }
@@ -969,6 +1022,10 @@ var STYLE = `<style>
 .tp-side li{margin:6px 0}
 .tp-ct th,.tp-ct td{padding:9px 8px;white-space:nowrap;text-align:right}.tp-ct th{letter-spacing:.02em}.tp-ct td:first-child,.tp-ct th:first-child{padding-left:12px}.tp-ct th:first-child,.tp-ct td:first-child{text-align:left;white-space:normal}
 .tp-ct td:first-child small{display:block;font-size:12.5px;margin-top:2px}.tp-ct .tp-d{background:#f3f5f7;font-weight:600}
+.tp-cn th,.tp-cn td{padding:9px 10px;text-align:right}.tp-cn td{white-space:nowrap}.tp-cn th:first-child,.tp-cn td:first-child{text-align:left;padding-left:12px}.tp-cn .tp-eng td{background:#f3f5f7;font-weight:600}
+@media (max-width:1100px){.tp-cn,.tp-cn tbody{display:block}.tp-cn thead{display:none}.tp-cn tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-cn tr:first-child{border-top:0}
+.tp-cn td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px;white-space:normal;display:flex;flex-direction:column;justify-content:space-between}.tp-cn td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-cn td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400;line-height:1.3}.tp-cn .tp-eng{background:#f3f5f7}.tp-cn .tp-eng td{background:none}}
+@media (max-width:640px){.tp-cn tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1100px){.tp-ct,.tp-ct tbody{display:block}.tp-ct thead{display:none}.tp-ct tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-ct tr:first-child{border-top:0}
 .tp-ct td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px}.tp-ct td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-ct td:first-child small{font-weight:400}.tp-ct td[data-l]:before{content:"Band " attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400}.tp-ct .tp-d{background:none}}
 @media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
@@ -976,24 +1033,24 @@ var STYLE = `<style>
 .tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
 .tp-sch td:nth-child(3):not(:empty):before{content:"Ages "}.tp-sch td:nth-child(4):not(:empty):before{content:"\\00b7  Pupils "}.tp-sch td.tp-of{display:block;margin-top:3px}.tp-sch td.tp-of:before{content:"Ofsted: ";color:#4a545e}}
 </style>`;
-function side(current) {
-  const others = TOPICS.filter((t) => t.slug !== current);
+function side(current, topics = TOPICS) {
+  const others = topics.filter((t) => t.slug !== current);
   return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div><div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div><div class="box tp-side"><h3>More local facts</h3><ul>' + (current ? '<li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' : "") + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div></aside>';
 }
-function shell(crumbs, h1, body, current) {
+function shell(crumbs, h1, body, current, topics = TOPICS) {
   const cr = '<a href="/">Home</a>' + crumbs.map(([n, p], i) => "<span>/</span>" + (i < crumbs.length - 1 ? '<a href="' + p + '">' + esc(n) + "</a>" : esc(n))).join("");
-  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current) + "</div></div>" + STYLE + "</main>";
+  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current, topics) + "</div></div>" + STYLE + "</main>";
 }
-function hubMain(facts) {
+function hubMain(facts, topics = TOPICS) {
   let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
-  for (const t of TOPICS) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
+  for (const t of topics) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
   h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
   h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
   return h;
 }
 async function topicPage(env, ctx, path, fetchImpl) {
   const slug = path === TOPIC_ROOT ? "" : path.slice(TOPIC_ROOT.length + 1);
-  const topic = TOPICS.find((t) => t.slug === slug);
+  const topic = shownTopics(env).find((t) => t.slug === slug);
   if (slug && !topic) return null;
   let body = "", crumbs, title, desc, h1;
   if (!slug) {
@@ -1012,7 +1069,8 @@ async function topicPage(env, ctx, path, fetchImpl) {
     desc = "Schools and Ofsted results, stations, crime, council tax, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
-    body = hubMain(facts);
+    facts["broadband-and-mobile"] = "29 council areas";
+    body = hubMain(facts, shownTopics(env));
   } else {
     title = topic.title;
     desc = topic.desc;
@@ -1034,6 +1092,10 @@ async function topicPage(env, ctx, path, fetchImpl) {
       const d = await dataJson(env, "topics/ctax.json", fetchImpl);
       if (!d || !d.la) return { status: 503 };
       body = ctaxMain(d);
+    } else if (slug === "broadband-and-mobile") {
+      const d = await dataJson(env, "area/connect.json", fetchImpl);
+      if (!d || !d.la || !d.england) return { status: 503 };
+      body = connectMain(d);
     } else if (slug === "air-quality") {
       const d = await dataJson(env, "area/air.json", fetchImpl);
       if (!d || !d.england) return { status: 503 };
@@ -1046,17 +1108,17 @@ async function topicPage(env, ctx, path, fetchImpl) {
       body = comRentsMain(await commercialRents(env, fetchImpl));
     }
   }
-  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug), path };
+  return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug, shownTopics(env)), path };
 }
-function sitemapXml(built) {
+function sitemapXml(built, topics = TOPICS) {
   const lm = built ? "<lastmod>" + built + "</lastmod>" : "";
-  const urls = [TOPIC_ROOT].concat(TOPICS.map((t) => TOPIC_ROOT + "/" + t.slug));
+  const urls = [TOPIC_ROOT].concat(topics.map((t) => TOPIC_ROOT + "/" + t.slug));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "<url><loc>" + SITE_URL + u + "</loc>" + lm + "</url>").join("\n") + "\n</urlset>\n";
 }
 async function topicRoute(request, env, ctx, path, fetchImpl) {
   if (path === TOPIC_ROOT + "/sitemap.xml") {
     const d = await dataJson(env, "topics/towns.json", fetchImpl);
-    return new Response(sitemapXml(d && d.built), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    return new Response(sitemapXml(d && d.built, shownTopics(env)), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const key = new Request(SITE_URL + "/ae-data/page-cache/" + PAGE_CACHE_V + path);
@@ -1589,6 +1651,28 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Broadband and mobile signal on area pages (Ofcom Connected Nations, whole council area) ----------
+  function pcs(v) { return v >= 99.5 && v < 100 ? "over 99%" : Math.round(v) + "%"; }
+  function pcb(v) { return v >= 99.5 && v < 100 ? "99%+" : Math.round(v) + "%"; }
+  function doConnect() {
+    var holder = areaSlot("broadband-and-mobile");
+    if (!holder) return;
+    getJson("/ae-data/connect?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.v) { holder.remove(); return; }
+      var v = c.v, e = c.england, when = c.date ? monthYear(c.date + "-01") : "";
+      var h = "<p>Across " + esc(c.council) + ", <b>" + pcs(v.ff) + " of homes can get full fibre</b> and " + pcs(v.gig) + " can get gigabit-capable broadband, against " + pcs(e.ff) + " and " + pcs(e.gig) + " across England. "
+        + (v.sf >= 99.5 ? "Almost every home" : pcs(v.sf) + " of homes") + " can get superfast broadband of 30 Mbps or more.</p>";
+      h += bars([["Full fibre", v.ff, "#257de0", pcb(v.ff)], ["Gigabit-capable", v.gig, "#00b894", pcb(v.gig)], ["100 Mbps or more", v.u100, "#2f8f9d", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#f2a600", pcb(v.sf)]],
+        "Homes that can get each: full fibre " + pcs(v.ff) + ", gigabit " + pcs(v.gig) + ", 100 Mbps " + pcs(v.u100) + ", superfast " + pcs(v.sf));
+      h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each. England: full fibre ' + pcs(e.ff) + ", gigabit " + pcs(e.gig) + ", 100 Mbps " + pcs(e.u100) + ", superfast " + pcs(e.sf) + ".</p>";
+      h += "<p><b>Mobile signal:</b> " + pcs(v.g4all) + " of homes and businesses get 4G indoors from all four networks (England " + pcs(e.g4all) + "), and " + pcs(v.g4any) + " get it from at least one. At least one network offers 5G outdoors at " + pcs(v.g5any) + " of them.</p>";
+      h += bars([["4G indoors, all four networks", v.g4all, "#5b7083", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#8a96a3", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#2f4558", pcb(v.g5any)]],
+        "Mobile signal: 4G indoors from all four networks " + pcs(v.g4all) + ", from at least one " + pcs(v.g4any) + ", 5G outdoors " + pcs(v.g5any));
+      h += '<p class="ae-src">Figures are for the whole council area' + (when ? ", at " + esc(when) : "") + ', so a single street can be better or worse. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\\'s broadband and mobile checker</a>. Source: Ofcom Connected Nations, Open Government Licence. See <a href="/local-data/broadband-and-mobile">every council area we cover</a>.</p>';
+      fillSlot(holder, "broadband-and-mobile", "Broadband and mobile signal in " + esc(c.name), h);
+    });
+  }
+
   // ---------- Lender mortgage rates table (Mortgage Compare's free embed, CC BY 4.0) ----------
   // Thanby's choice (21 Dec 2026): their table under the mortgage calculator on /calculators. It draws in its own
   // shadow root, sets no cookies (per Mortgage Compare) and carries its own representative example and warning;
@@ -1621,7 +1705,9 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
         return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
       }).join("") + "</ul>";
-      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      var others = (v.src || []).filter(function (p) { return p.n && !/open charge map/i.test(p.n); });
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0)' +
+        (others.length ? ", with data from " + others.map(function (p) { return (p.u ? '<a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
       fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
     });
   }
@@ -1923,6 +2009,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("air")) doAir();
+      if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
@@ -2370,6 +2457,7 @@ var UA5 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +htt
 var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
 var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
 var RAPID_KW = 50;
+var RESTRICTED = /\brestricted access\b|\b(customers|staff|residents|members|guests|patients) only\b|\bprivate\b/i;
 function ocmUrl(c, key) {
   return OCM + "?output=json&countrycode=GB&latitude=" + c.lat.toFixed(5) + "&longitude=" + c.lng.toFixed(5) + "&distance=" + EV_RADIUS + "&distanceunit=Miles&maxresults=100&compact=true&verbose=false&key=" + encodeURIComponent(key);
 }
@@ -2382,23 +2470,45 @@ function evSummary(list, c, name) {
     const a = p && p.AddressInfo;
     if (!a || !isFinite(a.Latitude) || !isFinite(a.Longitude)) continue;
     if (PRIVATE_USE.has(p.UsageTypeID) || NOT_WORKING.has(p.StatusTypeID)) continue;
+    if (RESTRICTED.test(String(a.Title || "") + " " + String(a.AccessComments || ""))) continue;
     const conns = (p.Connections || []).filter((k) => k && !NOT_WORKING.has(k.StatusTypeID));
     const kw = conns.reduce((m, k) => Math.max(m, +k.PowerKW || 0), 0);
     const pts = p.NumberOfPoints > 0 ? p.NumberOfPoints : Math.max(1, conns.reduce((t, k) => t + (k.Quantity > 0 ? k.Quantity : 1), 0));
     const mi = miles(metres(c, { lat: a.Latitude, lng: a.Longitude }));
     if (mi > EV_RADIUS + 0.05) continue;
-    sites.push({ n: tidy(a.Title) || tidy(a.AddressLine1) || "Charging point", t: tidy(a.Town), mi: Math.round(mi * 10) / 10, kw: Math.round(kw), pts });
+    sites.push({ n: tidy(a.Title) || tidy(a.AddressLine1) || "Charging point", t: tidy(a.Town), mi: Math.round(mi * 10) / 10, kw: Math.round(kw), pts, dp: +p.DataProviderID || 0 });
   }
   if (!sites.length) return { name, none: true, r: EV_RADIUS };
   sites.sort((x, y) => x.mi - y.mi);
+  const dp = {};
+  for (const s of sites) if (s.dp) dp[s.dp] = (dp[s.dp] || 0) + 1;
   return {
     name,
     r: EV_RADIUS,
     sites: sites.length,
     points: sites.reduce((t, s) => t + s.pts, 0),
     rapid: sites.filter((s) => s.kw >= RAPID_KW).length,
-    near: sites.slice(0, 6)
+    near: sites.slice(0, 6).map(({ dp: _, ...x }) => x),
+    prov: Object.keys(dp).map(Number).sort((a, b) => dp[b] - dp[a] || a - b)
   };
+}
+async function ocmProviders(env, fetchImpl) {
+  const rec = await kvGet(env, "ev:prov");
+  if (isFresh(rec, 30)) return rec.v;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)("https://api.openchargemap.io/v3/referencedata?key=" + encodeURIComponent(env.OCM_KEY), { headers: UA5 }, 1e4);
+    if (!r.ok) return rec ? rec.v : null;
+    const j = await r.json();
+    const v = {};
+    for (const d of j && j.DataProviders || []) {
+      if (!d || !d.ID) continue;
+      v[d.ID] = { n: tidy(d.Title), l: String(d.License || "").replace(/\s+/g, " ").trim().slice(0, 160), u: /^https?:\/\//.test(d.WebsiteURL || "") ? String(d.WebsiteURL).slice(0, 200) : "" };
+    }
+    await kvPut(env, "ev:prov", v, 60);
+    return v;
+  } catch (e) {
+    return rec ? rec.v : null;
+  }
 }
 async function evFor(env, place, fetchImpl) {
   if (place.county || !env.OCM_KEY) return { none: true };
@@ -2411,6 +2521,11 @@ async function evFor(env, place, fetchImpl) {
     const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA5 }, 1e4);
     if (!r.ok) return rec ? rec.v : { none: true };
     const v = evSummary(await r.json(), c, place.name);
+    if (!v.none) {
+      const ref = await ocmProviders(env, fetchImpl);
+      v.src = ref ? v.prov.map((id) => ref[id]).filter((x) => x && x.n) : [];
+    }
+    delete v.prov;
     await kvPut(env, key, v, 30);
     return v;
   } catch (e) {
@@ -2625,17 +2740,17 @@ async function partTotals(env, part, allowWork, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, 90)) return { t: rec.v, worked: false };
   if (!allowWork || !env.OFCOM_KEY) return { t: rec ? rec.v : null, worked: false };
-  const pcs = (await districtPostcodes(env, part.d, part.sectors, fetchImpl)).slice(0, SAMPLE);
-  if (!pcs.length) return { t: rec ? rec.v : null, worked: true };
+  const pcs2 = (await districtPostcodes(env, part.d, part.sectors, fetchImpl)).slice(0, SAMPLE);
+  if (!pcs2.length) return { t: rec ? rec.v : null, worked: true };
   let speeds = [], answered = 0;
-  for (const pc of pcs) {
+  for (const pc of pcs2) {
     const s = await postcodeSpeeds(env, pc, fetchImpl);
     if (s) {
       answered++;
       speeds = speeds.concat(s);
     }
   }
-  if (answered < Math.ceil(pcs.length / 2) || !speeds.length) return { t: rec ? rec.v : null, worked: true };
+  if (answered < Math.ceil(pcs2.length / 2) || !speeds.length) return { t: rec ? rec.v : null, worked: true };
   const t = Object.assign(totals(speeds), { pcs: answered });
   await kvPut(env, key, t, 120);
   return { t, worked: true };
@@ -2680,7 +2795,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2759,10 +2874,10 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/connect" ? await connectFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
   if (path === "/ae-data/flood/street") {

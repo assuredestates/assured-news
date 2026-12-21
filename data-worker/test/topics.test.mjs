@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { ofstedText, ofstedBucket, schoolSummary, topicPage, sitemapXml, TOPICS } from "../src/topics.js";
+import { ofstedText, ofstedBucket, schoolSummary, topicPage, sitemapXml, TOPICS, shownTopics } from "../src/topics.js";
 import { kv, res } from "./helpers.mjs";
 
 // All figures here are made up.
@@ -26,6 +26,7 @@ function data(url) {
   if (url.endsWith("/topics/towns.json")) return res(200, TOWNS);
   if (url.endsWith("/topics/primary/testtown.json")) return res(200, PRI);
   if (url.endsWith("/topics/ctax.json")) return res(200, CT);
+  if (url.endsWith("/area/connect.json")) return res(200, CN);
   return res(404, {});
 }
 
@@ -62,7 +63,8 @@ test("topic routes: off switch, trailing slash, unknown topic, sitemap and prima
   assert.ok(html.includes("BreadcrumbList") && !html.includes("DefinedTermSet"));
   r = await worker.fetch(new Request("https://assuredestates.co.uk/local-data/sitemap.xml"), env(), {});
   const xml = await r.text();
-  assert.equal((xml.match(/<loc>/g) || []).length, TOPICS.length + 1);
+  assert.equal((xml.match(/<loc>/g) || []).length, TOPICS.filter((t) => !t.part).length + 1);
+  assert.ok(!xml.includes("broadband-and-mobile"));
   r = await worker.fetch(new Request("https://assuredestates.co.uk/ae-data/topic/primary?t=testtown"), env(), {});
   assert.ok((await r.json()).html.includes("Small Primary"));
   r = await worker.fetch(new Request("https://assuredestates.co.uk/ae-data/topic/primary?t=../x"), env(), {});
@@ -73,6 +75,36 @@ test("sitemap lists the hub and every topic", () => {
   const x = sitemapXml("2026-12-21");
   assert.ok(x.includes("<loc>https://assuredestates.co.uk/local-data</loc><lastmod>2026-12-21</lastmod>"));
   for (const t of TOPICS) assert.ok(x.includes("/local-data/" + t.slug + "</loc>"));
+});
+
+const CN = { url: "https://ofcom.test/downloads", date: "2030-07", england: { sf: 98.4, u100: 91.6, ff: 84.6, gig: 90.9, nod: 0.1, g4all: 90.4, g4any: 99.7, g5any: 99.2, g5all: 68.8, vall: 91.6 },
+  la: { E1: { n: "Lichfield", p: 1, sf: 98, u100: 91.2, ff: 81.4, gig: 90.1, nod: 0, g4all: 76.6, g4any: 99.5, g5any: 100, g5all: 56.8, vall: 79.5 },
+        E2: { n: "Tamworth", p: 1, sf: 99.8, u100: 99, ff: 93, gig: 98.9, nod: 0, g4all: 97, g4any: 100, g5any: 100, g5all: 96.7, vall: 98.7 } } };
+
+test("broadband and mobile page: hidden until its part is on, then council rows with England", async () => {
+  globalThis.fetch = async (u) => data(String(u));
+  assert.ok(!shownTopics(env()).some((t) => t.slug === "broadband-and-mobile"));
+  assert.ok(shownTopics(env("topics,connect")).some((t) => t.slug === "broadband-and-mobile"));
+  let r = await worker.fetch(new Request("https://assuredestates.co.uk/local-data/broadband-and-mobile"), env(), {});
+  assert.equal(r.status, 301);
+  r = await worker.fetch(new Request("https://assuredestates.co.uk/local-data/sitemap.xml"), env("topics,connect"), {});
+  assert.ok((await r.text()).includes("/local-data/broadband-and-mobile</loc>"));
+  const p = await topicPage(env("topics,connect"), {}, "/local-data/broadband-and-mobile", async (u) => data(String(u)));
+  assert.equal(p.status, 200);
+  assert.match(p.main, /Most full fibre: <b>Tamworth<\/b> \(93% of homes\)\. Least: <b>Lichfield<\/b> \(81%\)/);
+  assert.match(p.main, /July 2030/);
+  assert.match(p.main, /<tr class="tp-eng"><td>England<\/td><td data-l="Full fibre">85%<\/td>/);
+  assert.match(p.main, /<td data-l="5G outdoors">100%<\/td>/);
+  assert.match(p.main, /<td data-l="4G indoors, all networks">over 99%|<td data-l="Superfast, 30 Mbps\+">over 99%/);
+  const hub = await topicPage(env("topics,connect"), {}, "/local-data", async (u) => data(String(u)));
+  assert.ok(hub.main.includes('href="/local-data/broadband-and-mobile"'));
+  assert.ok(p.main.includes('<li><a href="/local-data/council-tax">'));
+  const hub0 = await topicPage(env(), {}, "/local-data", async (u) => data(String(u)));
+  assert.ok(!hub0.main.includes("broadband-and-mobile"));
+  const ct0 = await topicPage(env(), {}, "/local-data/council-tax", async (u) => data(String(u)));
+  assert.ok(!ct0.main.includes("broadband-and-mobile"));
+  const ct1 = await topicPage(env("topics,connect"), {}, "/local-data/council-tax", async (u) => data(String(u)));
+  assert.ok(ct1.main.includes('<li><a href="/local-data/broadband-and-mobile">Broadband and mobile signal</a></li>'));
 });
 
 test("council tax page: bands A to H per council, Band D change, lowest and highest, source", async () => {
