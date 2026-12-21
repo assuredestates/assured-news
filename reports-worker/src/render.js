@@ -225,6 +225,28 @@ html.rs .rp .rp-sv{border-radius:50%}
 .rp-next-g b{display:block;font-size:18px;line-height:1.3}
 .rp-next-g a:hover b{text-decoration:underline}
 @media(max-width:760px){.rp-next-g{grid-template-columns:1fr;gap:12px}.rp-next-g a{flex-direction:row;align-items:stretch}.rp-next-g img{width:36%;flex:0 0 36%;aspect-ratio:auto;min-height:96px;height:auto}.rp-next-g span{padding:12px 14px;align-self:center}.rp-next-g b{font-size:16.5px}.rp-next h2{font-size:22px}.rp-go label{font-size:17px}.rp-go button{flex:1 1 100%}.rp-body .rp-fold>summary h2{font-size:19px}}
+.rp-pe{margin:20px 0 8px}
+.rp-pe-k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5B5E66);margin:0 0 10px}
+.rp-pe-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rp-pe-c{background:#fff;border:1px solid var(--line,#E4DED1);border-radius:16px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.rp-pe-c h3{font-size:15px;line-height:1.35;font-weight:700;color:#3A3D45;margin:0 0 6px}
+.rp-pe-c b{display:block;font-size:26px;line-height:1.15;font-weight:800;color:var(--blue,#12213F);margin:0 0 10px}
+.rp-pe-c p{font-size:15px;line-height:1.5;color:#3A3D45;margin:10px 0 0}
+.rp-pe-v{height:44px;position:relative}
+.rp-pe-rng{position:relative;height:10px;border-radius:5px;margin:14px 0 6px;background:linear-gradient(90deg,#BFD9F5,#257de0)}
+.rp-pe-rng i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue,#12213F);box-shadow:0 0 0 3px #fff}
+.rp-pe-ends span:last-child{text-align:right}
+.rp-pe-ends{display:flex;justify-content:space-between;line-height:1.35;font-size:12.5px;color:var(--muted,#5B5E66)}
+.rp-pe-tr{display:flex;align-items:center;gap:12px}
+.rp-pe-tr svg{flex:1 1 auto;height:44px;min-width:0}
+.rp-pe-ar{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
+.rp-pe-ar.u{background:#1E8C4A}.rp-pe-ar.d{background:#C2412B}.rp-pe-ar.f{background:#6B7280}
+.rp-pe-gg{position:relative;display:grid;grid-template-columns:5fr 4fr 3fr;gap:2px;height:10px;margin:14px 0 6px}
+.rp-pe-gg span{border-radius:5px}
+.rp-pe-gg span:nth-child(1){background:#1E8C4A}.rp-pe-gg span:nth-child(2){background:#E3A21A}.rp-pe-gg span:nth-child(3){background:#C9CED6}
+.rp-pe-gg i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue,#12213F);box-shadow:0 0 0 3px #fff}
+.rp-pe-gl{display:grid;grid-template-columns:5fr 4fr 3fr;font-size:12.5px;color:var(--muted,#5B5E66)}
+@media(max-width:860px){.rp-pe-g{grid-template-columns:1fr}}
 </style><noscript><style>.rp-tb tr.rp-x{display:table-row}.rp-show,.rp-find{display:none}</style></noscript>`;
 
 // Compare two areas. One function draws the result: here for the first pair, and in the visitor's browser (its text is
@@ -349,6 +371,52 @@ const th = (t, c) => `<th${c ? ` class="${c}"` : ""} scope="col">${t}</th>`;
 const chgCell = (c) => `<td class="rp-n ${pctCls(c)}">${pctSigned(c)}</td>`;
 const sName = (s) => (s.u ? `<a href="${streetUrl(s.u)}">${esc(s.s)}</a>` : esc(s.s));   // links a street that has its own page
 const newTag = (s) => (s.new ? '<span class="rp-new">New homes</span>' : "");
+
+// ---------- "In plain English": three takeaways at the top of a report, each with a small picture ----------
+// peers = the same kind of area we cover (towns, or postcodes); live = { D: summary } from PropertyData.
+function plainBox(o, place, peers, kind, liveRows, month) {
+  const meds = peers.map((x) => x.med).filter((m) => m > 0).sort((a, b) => a - b);
+  const lo = meds[0], hi = meds[meds.length - 1];
+  const pos = hi > lo ? Math.min(100, Math.max(0, Math.round(((o.med - lo) / (hi - lo)) * 100))) : 50;
+  const dearer = meds.filter((m) => m > o.med).length, cheaper = meds.filter((m) => m < o.med).length;
+  const rank = dearer >= cheaper ? `Cheaper than ${dearer} of the ${meds.length} ${kind} we cover.` : `Dearer than ${cheaper} of the ${meds.length} ${kind} we cover.`;
+  const c1 = `<div class="rp-pe-c"><h3>What a typical home sells for</h3><b>${gbp(o.med)}</b>` +
+    (meds.length >= 3 ? `<div class="rp-pe-rng" role="img" aria-label="${esc(`${place} at ${gbp(o.med)}, on a scale from ${gbp(lo)} to ${gbp(hi)}`)}"><i style="left:${pos}%"></i></div><div class="rp-pe-ends"><span>${gbpK(lo)}<br>cheapest</span><span>${gbpK(hi)}<br>dearest</span></div>` : "") +
+    `<p>The middle price paid in the 12 months to ${month}. ${meds.length >= 3 ? rank : ""}</p></div>`;
+
+  const full = (o.quarters || []).filter((q) => !q.part);
+  let spark = "";
+  if (full.length >= 4 && !full.some((q) => q.n < 10)) {
+    const v = full.map((q) => q.med), mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+    const pts = v.map((m, i) => `${Math.round((i / (v.length - 1)) * 200)},${Math.round(40 - ((m - mn) / r) * 34)}`).join(" ");
+    const last = pts.split(" ").pop().split(",");
+    spark = `<svg viewBox="-6 -4 212 50" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="#257de0"/></svg>`;
+  }
+  let c2 = "";
+  if (o.chg != null && o.prev) {
+    const flat = Math.abs(o.chg) < 1, up = o.chg > 0, diff = Math.abs(o.med - o.prev);
+    const head = flat ? "Roughly level" : `${up ? "Up" : "Down"} ${pctAbs(o.chg)}`;
+    const line = flat ? `Within 1% of the year before, when the middle price was ${gbp(o.prev)}.`
+      : `${up ? "About " + gbp(diff) + " more" : "About " + gbp(diff) + " less"} than the year before, when the middle price was ${gbp(o.prev)}.`;
+    c2 = `<div class="rp-pe-c"><h3>Are prices rising or falling?</h3><b>${head}</b><div class="rp-pe-tr"><span class="rp-pe-ar ${flat ? "f" : up ? "u" : "d"}" aria-hidden="true">${flat ? "\u2192" : up ? "\u2197" : "\u2198"}</span>${spark}</div>` +
+      `<p>${line}${spark ? " The line shows each full quarter." : ""}</p></div>`;
+  }
+
+  const rows = liveRows.filter((s) => s && s.fs != null && s.spm > 0);
+  let c3;
+  if (rows.length) {
+    const fs = rows.reduce((a, s) => a + s.fs, 0), spm = rows.reduce((a, s) => a + s.spm, 0), moi = fs / spm;
+    const doms = rows.map((s) => s.dom).filter((x) => x != null).sort((a, b) => a - b), dom = doms.length ? doms[Math.floor(doms.length / 2)] : null;
+    const word = moi <= 5 ? "Selling fast" : moi <= 9 ? "Selling steadily" : "Selling slowly";
+    const m = moi < 1.5 ? "about a month" : `about ${Math.round(moi)} months`;
+    const at = Math.min(100, Math.round((Math.min(moi, 12) / 12) * 100));
+    c3 = `<div class="rp-pe-c"><h3>How fast homes are selling</h3><b>${word}</b><div class="rp-pe-gg" role="img" aria-label="${esc(`${m} to sell the homes for sale now, on a scale of 0 to 12 months`)}"><span></span><span></span><span></span><i style="left:${at}%"></i></div><div class="rp-pe-gl"><span>Fast</span><span>Steady</span><span>Slow</span></div>` +
+      `<p>At today's pace, the ${num(fs)} homes for sale would all sell in ${m}.${dom != null ? ` Homes still listed have been on the market for a middle of ${plural(dom, "day", "days")}.` : ""}</p></div>`;
+  } else {
+    c3 = `<div class="rp-pe-c"><h3>How many homes sell</h3><b>About ${num(Math.max(1, Math.round(o.n / 12)))} a month</b><p>${num(o.n)} sales registered in the 12 months to ${month}, so there is plenty of recent evidence to price from.</p></div>`;
+  }
+  return `<section class="rp-pe" aria-label="In plain English"><p class="rp-pe-k">In plain English</p><div class="rp-pe-g">${c1}${c2}${c3}</div></section>`;
+}
 
 function tiles(o, month) {
   return `<div class="rp-st"><div><b>${gbp(o.med)}</b><span>middle price of homes sold in the 12 months to ${month}</span></div>` +
@@ -788,7 +856,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     crumbs, h1, px: { key: pxKey(t.slug), kind: "rep", kick: "House price report" },
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
     meta: metaLine(t.built, t.latest),
-    top: tiles(t, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
+    top: plainBox(t, name, index.towns, "towns and counties", core.map((d) => (opt.live || {})[d.d]), month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
       mapBox(opt.mapKey, `${name}, UK`, name),
     next: nextTown ? { area: [townUrl(nextTown.slug), "Nearby", `${nextTown.name} house prices`, nextTown.slug] } : undefined,
     body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
@@ -887,7 +955,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
     crumbs, h1, px: { key: pxKey(d.town, D), kind: "rep", kick: "House price report" },
     lede: `Homes in ${D} (${esc(withTown)}) sold for a middle price of ${gbp(d.med)} in the 12 months to ${month}${d.chg == null ? "" : ", " + pctWords(d.chg) + " the year before"}.${cmp}`,
     meta: metaLine(d.built, d.latest),
-    top: tiles(d, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide#${D}">See every sale in ${D}</a></div>` +
+    top: plainBox(d, D, index.districts, "postcodes", [live], month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide#${D}">See every sale in ${D}</a></div>` +
       (few ? `<p class="rp-note">Only ${num(d.n)} homes sold in ${D} in the year, so the figures here move with the mix of homes sold as well as with prices.</p>` : "") +
       mapBox(opt.mapKey, `${D}, ${inTown ? d.town_name + ", " : ""}UK`, D),
     next: { area: [townUrl(d.town), inTown ? "The whole area" : "Nearby", `${d.town_name} house prices`, d.town] },
