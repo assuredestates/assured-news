@@ -31,7 +31,8 @@ for (const [p, rules] of byPage) {
     while ((i = s.indexOf(r.before, i + 1)) > -1) spans.push([i, i + r.before.length, r.before.slice(0, 40)]);
     if (r.after.includes(r.before) && r.after.indexOf(r.before) !== 0) { console.log("AFTER HOLDS BEFORE", r.where); bad++; }
     // New words must be safe inside the page data and the scripts that rebuild /sell and /fees.
-    if (r.after.includes('"') || r.after.includes("\\")) { console.log("QUOTE IN AFTER", r.where); bad++; }
+    // (A rule whose before already holds HTML attributes in quotes is plain markup, so quotes are fine there.)
+    if ((r.after.includes('"') && !r.before.includes('"')) || r.after.includes("\\")) { console.log("QUOTE IN AFTER", r.where); bad++; }
     if ((p === "/sell" || p === "/fees") && r.after.includes("'")) { console.log("APOSTROPHE IN AFTER", r.where); bad++; }
   }
   spans.sort((a, b) => a[0] - b[0]);

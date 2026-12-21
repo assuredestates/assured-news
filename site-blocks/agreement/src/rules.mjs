@@ -47,7 +47,7 @@ export const RULES = [
     after: "We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket, and our own website.", n: 2 },
   { pages: ["/faq"], group: "commercial", where: "FAQ, what do you charge for commercial property",
     before: "Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion.",
-    after: "Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion. We advertise commercial property on CoStar and NovaLoca.", n: 2 },
+    after: "Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion. Our commercial agreement is sole agency for 26 weeks, with a four-week notice period after that. We advertise commercial property on CoStar and NovaLoca.", n: 2 },
   { pages: ["/faq"], group: "agreement", where: "FAQ, search description", show: false,
     before: "no sale no fee, no tie-in, valuations,", after: "no sale no fee, our 12-week agreement, valuations,", n: 2 },
 
@@ -123,7 +123,7 @@ export const RULES = [
     before: "with every fee published, no sale no fee, no tie-in. First auction",
     after: "with every fee published and no sale, no fee. First auction", n: null },
   { pages: ["/"], group: "agreement", where: "Homepage, page data", show: false,
-    before: "for 1% + VAT, no sale no fee and no tie-in. First auction", after: "for 1% + VAT, no sale no fee. First auction", n: 1 },
+    before: "Sell on the open market for 1% + VAT, no sale no fee and no tie-in. First auction", after: "Every fee published before you sign, no sale no fee. First auction", n: 1 },
 
   // ---------- /about, /auctions, /register, /calculators, /glossary ----------
   { pages: ["/about"], group: "agreement", where: "About, what went wrong with other agents",
@@ -150,13 +150,13 @@ export const RULES = [
   // ---------- /terms-of-business ----------
   { pages: ["/terms-of-business"], group: "terms", where: "Terms of business, agreement length",
     before: "<b>No tie-in period.</b> You can end our instruction at any time by telling us in writing.",
-    after: "<b>Sole agency for 12 weeks.</b> We are the only agent selling your property during the agreement. After the 12 weeks, you or we can end it with two weeks' written notice.", n: 1 },
+    after: "<b>Sole agency for 12 weeks.</b> We are the only agent selling your property during the agreement. After the 12 weeks, you or we can end it with two weeks' written notice. For commercial property, sole agency runs for 26 weeks, with a four-week notice period after that.", n: 1 },
   { pages: ["/terms-of-business"], group: "terms", where: "Terms of business, when the fee is payable",
     before: "<b>Buyers you introduced before ending the instruction:</b> if you later sell to a buyer we introduced, our fee is still payable.",
     after: "<b>When our fee is payable:</b> if contracts are exchanged with a buyer we introduced, or negotiated with, during the agreement, or with a buyer another agent introduced during the agreement.", n: 1 },
   { pages: ["/terms-of-business"], group: "terms", where: "Terms of business, extra charges",
     before: "<b>No extra charges.</b> No admin, marketing, photography or withdrawal fees.",
-    after: "<b>Withdrawal fee:</b> £300 + VAT (£360) if you take your property off the market during the 12 weeks. There are no admin, marketing or photography fees.", n: 1 },
+    after: "<b>Withdrawal fee:</b> £300 + VAT (£360) if you take your home off the market during the 12 weeks. There are no admin, marketing or photography fees.", n: 1 },
   { pages: ["/terms-of-business"], group: "terms", where: "Terms of business, date",
     before: "Last updated 1 December 2026.", after: "Last updated 21 December 2026.", n: 1 },
   { pages: ["/terms-of-business"], group: "terms", where: "Terms of business, search description", show: false,
@@ -189,6 +189,16 @@ export const RULES = [
 
   // ---------- /commercial ----------
   { pages: ["/commercial"], group: "commercial", where: "Commercial, open market box",
-    before: "Marketed to occupiers, investors and developers", after: "Advertised on CoStar and NovaLoca to occupiers, investors and developers", n: 1 },
+    before: "Marketed to occupiers, investors and developers", after: "Advertised on CoStar and NovaLoca to occupiers, investors and developers</li><li>A 26-week sole agency agreement, then a four-week notice period", n: 1 },
+
+  // ---------- commercial agreement (thanby 21 Dec 2026 12:32 UTC: 26 weeks, then four weeks' notice) ----------
+  { pages: ["/commercial", "/how-we-market-commercial"], group: "commercial", where: "Commercial pages, hero facts",
+    before: "<li>12-week agreement</li></ul></div></section>');", after: "<li>26-week agreement</li></ul></div></section>');", n: 1 },
+  { pages: ["/how-we-market-commercial"], group: "commercial", where: "How we market commercial property, new question",
+    before: 'Our commercial fee is on the <a href="/faq">questions page</a>.</p></div><div class="mk-q"><h3>Where will my property be advertised?</h3>',
+    after: 'Our commercial fee is on the <a href="/faq">questions page</a>.</p></div><div class="mk-q"><h3>How long do I sign up for?</h3><p>Our commercial agreement is sole agency for 26 weeks, with a four-week notice period after that.</p></div><div class="mk-q"><h3>Where will my property be advertised?</h3>', n: 1 },
+  { pages: ["/fees"], group: "commercial", where: "Fees, commercial property box",
+    before: "<li>No sale, no fee. Nothing to pay upfront</li><li>Photography, marketing and portal listings included, with no extra charges</li>",
+    after: "<li>No sale, no fee. Nothing to pay upfront</li><li>A 26-week sole agency agreement, then a four-week notice period</li><li>Photography and marketing included, with no extra charges. Advertised on CoStar and NovaLoca</li>", n: 1 },
 ];
 
