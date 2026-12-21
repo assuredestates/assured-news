@@ -12,6 +12,9 @@
 //      Olton and Hall Green moved to towns across the area we cover.
 //   6. Homepage "What a Friday update looks like" (asked: "show it like an email message"): the small grey note is
 //      swapped for an example email (src/friday/ in the repository). The Restyle block still writes the old note.
+//   7. Town pages (/estate-agents-<place>): a script (src/town/ in the repository, served at EN_TOWN_PATH) adds
+//      "At a glance" tiles under "Living in <place>" and folds the local data sections that /ae-data/site.js adds
+//      (owned by the data service) into tap-to-open rows in a buyer's order, each with a one-line takeaway.
 // The build can make a Friday-box-only version (EN_PORTALS false, only that swap and its CSS); a full build replaces it.
 // OFF SWITCH: set EN_ON to false. Undo: delete the block and put `export default ` back where this block's
 // `const EN_INNER = ` sits.
@@ -19,6 +22,8 @@ const EN_ON = true;
 const EN_PORTALS = __PORTALS__;
 const EN_CSS = __CSS__;
 const EN_CSS_PATH = __CSSPATH__;
+const EN_TOWN_JS = __TOWNJS__;
+const EN_TOWN_PATH = __TOWNPATH__;
 // Full build: one cached stylesheet for every page. Friday-only build: the few rules sit in the homepage itself,
 // so the page and its styles can never come from two different versions.
 const EN_LINK = EN_PORTALS ? '<link rel="stylesheet" href="' + EN_CSS_PATH + '" id="en-css">' : '<style id="en-css">' + EN_CSS + '</style>';
@@ -48,6 +53,11 @@ function enPage(h, path) {
     if (a !== r[0]) h = enSwap(h, a, enTpl(r[1]));
   }
   if (EN_PORTALS) h = enPortals(h);
+  // Town pages: the glance tiles and folds script, after the data service's own script (both deferred, so in order).
+  if (EN_PORTALS && EN_TOWN_JS && /^\/estate-agents-[a-z0-9-]+$/.test(path) && h.indexOf('<h2 id="living"') >= 0) {
+    const b = h.lastIndexOf("</body>");
+    if (b >= 0) h = h.slice(0, b) + '<script src="' + EN_TOWN_PATH + '" defer></script>' + h.slice(b);
+  }
   // Bundler pages (/sell, /fees, ...) rebuild the page from a JSON template: the link goes in there too.
   const t = h.indexOf("<\\u002Fhead>");
   if (t >= 0) h = h.slice(0, t) + enTpl(EN_LINK) + h.slice(t);
@@ -57,6 +67,7 @@ function enPage(h, path) {
 async function enFetch(request, env, ctx, inner) {
   if (!EN_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
   const url = new URL(request.url);
+  if (EN_TOWN_JS && url.pathname === EN_TOWN_PATH) return new Response(EN_TOWN_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=31536000, immutable" } });
   if (url.pathname === EN_CSS_PATH) return new Response(EN_CSS, { headers: { "content-type": "text/css; charset=utf-8", "cache-control": "public, max-age=31536000, immutable" } });
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
   // Friday-box-only build: every other page passes straight through, unread.
