@@ -346,3 +346,5 @@ html.rs .hx-hdr a[data-tip]:hover::before{opacity:1!important}
 html.rs .hx-hdr a[data-tip]::after{top:calc(100% + 18px)!important}
 }
 @media (hover:hover) and (min-width:701px){html.rs .hx-hdr a.hx-acct[data-tip]::before,html.rs .hx-hdr a.hx-acct[data-tip]:hover::before{display:none!important}}
+/* footer: let long links wrap so the columns fit (21 Dec 2026, commercial marketing link) */
+html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}html.rs footer#ae-foot .aef-cols>.aef-col:first-child{max-width:240px}
