@@ -123,6 +123,8 @@ function rsPortals(h) {
   const i = h.indexOf('<footer id="ae-foot"');
   if (i < 0 || h.indexOf('class="pt-band-portals"') >= 0) return h;
   h = h.slice(0, i) + RS_PORTALS + h.slice(i);
+  // footer: Local area facts (assured-data /local-data pages, 21 Dec 2026)
+  if (h.indexOf('<a href="/local-data">') < 0) h = h.replace('<li><a href="/price-guide">Price guide</a></li>', '<li><a href="/price-guide">Price guide</a></li><li><a href="/local-data">Local area facts</a></li>');
   // footer: Book a valuation (assured-data bookings page, 21 Dec 2026)
   if (h.indexOf('<a href="/book-a-valuation">') < 0) h = h.replace('<li><a href="/sell">Sell your home</a></li>', '<li><a href="/sell">Sell your home</a></li><li><a href="/book-a-valuation">Book a valuation</a></li>');
   // footer Estate agency column: How we market (how-we-market thread, 21 Dec 2026)
