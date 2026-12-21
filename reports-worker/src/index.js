@@ -24,7 +24,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
@@ -223,7 +223,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
-    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) ||
+    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) ||
       agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
@@ -279,6 +279,16 @@ export default {
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
         return respond(env, req, sellFastPage(t, index, base, { live }));
+      }
+      const cl = /^\/(cash-house-buyers|list-my-house)-([a-z0-9-]+)$/.exec(p);
+      if (cl) {
+        const set = cl[1] === "cash-house-buyers" ? CASH_TOWNS : LIST_TOWNS;
+        const town = set.has(cl[2]) && index.towns.find((t) => t.slug === cl[2]);
+        if (!town) return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
+        const t = await data(env, `town/${town.slug}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
+        return respond(env, req, (cl[1] === "cash-house-buyers" ? cashPage : listPage)(t, index, base, { live }));
       }
       const ef = /^\/estate-agent-fees-([a-z0-9-]+)$/.exec(p);
       if (ef) {
