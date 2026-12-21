@@ -476,6 +476,22 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Air quality on area pages (yearly fine particles, PM2.5) ----------
+  function doAir() {
+    var holder = areaSlot("air-quality");
+    if (!holder) return;
+    getJson("/ae-data/air?p=" + encodeURIComponent(PATH)).then(function (a) {
+      if (!a || a.none || !(a.v > 0)) { holder.remove(); return; }
+      var d = a.v - a.england, cmp = Math.abs(d) < 0.25 ? "about the same as" : d < 0 ? "lower than" : "higher than";
+      var top = Math.max(a.v, a.england, a.who) * 1.15;
+      function pc(x) { return Math.round(x / top * 100); }
+      var h = "<p>Fine-particle pollution (PM2.5), the kind most linked to health, averaged <b>" + a.v.toFixed(1) + " \xB5g/m\xB3</b> across " + esc(a.council) + " in " + esc(a.year) + ", " + cmp + " England as a whole (" + a.england.toFixed(1) + "). The World Health Organization's guideline is " + a.who + ".</p>";
+      h += bars([[a.council, pc(a.v), "#2f4558", a.v.toFixed(1)], ["England", pc(a.england), "#8a96a3", a.england.toFixed(1)], ["WHO guideline", pc(a.who), "#c9d1d9", String(a.who)]], "Yearly average fine-particle pollution, micrograms per cubic metre");
+      h += '<p class="ae-src">Yearly average for the whole council area, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+      fillSlot(holder, "air-quality", "Air quality in " + esc(a.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
@@ -772,6 +788,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("air")) doAir();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
@@ -1176,6 +1193,28 @@ async function schoolsFor(env, place, fetchImpl) {
   const rank = (s) => s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7;
   const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1)).slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
   return { name: place.name, n: all.length, counts, schools: list };
+}
+var WHO_PM25 = 5;
+async function councilFor(env, place, fetchImpl) {
+  const key = "aq:la:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 365)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return null;
+  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
+  const hit = j && j.result && j.result[0];
+  const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
+  if (la) await kvPut(env, key, la, 365);
+  return la;
+}
+async function airFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, air] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
+  if (!la || !air || !air.la || !air.england) return { none: true };
+  let v = air.la[la.code];
+  if (!v && la.name) v = Object.values(air.la).find((x) => x.n === la.name);
+  if (!v || !isFinite(v.v)) return { none: true };
+  return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
 }
 function floodSum(pcsMap, pcs) {
   const sum = [0, 0, 0, 0];
@@ -2009,7 +2048,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2077,10 +2116,10 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : await schoolsFor(env, place);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
   if (path === "/ae-data/flood/street") {

@@ -6,6 +6,7 @@
 //   flood    Homes in areas at risk of flooding from rivers and the sea for a street's postcodes, from our monthly copy
 //            of the Environment Agency's "postcodes in areas at risk" file (site-data/area/flood), plus any flood
 //            alerts or warnings in force nearby right now (Environment Agency real-time flood-monitoring API).
+//   air      Yearly fine-particle pollution (PM2.5) for the place's council (DEFRA modelling via OHID Fingertips).
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 import { dataJson } from "./sitedata.js";
 
@@ -121,6 +122,35 @@ export async function schoolsFor(env, place, fetchImpl) {
   const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1))
     .slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
   return { name: place.name, n: all.length, counts, schools: list };
+}
+
+// ---------- Air quality ----------
+// Yearly fine-particle pollution (PM2.5) for the council the place's centre is in, from our monthly copy of DEFRA's
+// modelled figures as published per council by OHID Fingertips (site-data/area/air.json). The council comes from
+// postcodes.io (nearest postcode to the centre); kept a year.
+export const WHO_PM25 = 5; // World Health Organization guideline, yearly average, micrograms per cubic metre (2021)
+
+export async function councilFor(env, place, fetchImpl) {
+  const key = "aq:la:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 365)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return null;
+  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
+  const hit = j && j.result && j.result[0];
+  const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
+  if (la) await kvPut(env, key, la, 365);
+  return la;
+}
+
+export async function airFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, air] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
+  if (!la || !air || !air.la || !air.england) return { none: true };
+  let v = air.la[la.code];
+  if (!v && la.name) v = Object.values(air.la).find((x) => x.n === la.name);
+  if (!v || !isFinite(v.v)) return { none: true };
+  return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
 }
 
 // ---------- Flood ----------

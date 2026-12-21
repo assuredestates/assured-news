@@ -475,6 +475,22 @@
     });
   }
 
+  // ---------- Air quality on area pages (yearly fine particles, PM2.5) ----------
+  function doAir() {
+    var holder = areaSlot("air-quality");
+    if (!holder) return;
+    getJson("/ae-data/air?p=" + encodeURIComponent(PATH)).then(function (a) {
+      if (!a || a.none || !(a.v > 0)) { holder.remove(); return; }
+      var d = a.v - a.england, cmp = Math.abs(d) < 0.25 ? "about the same as" : d < 0 ? "lower than" : "higher than";
+      var top = Math.max(a.v, a.england, a.who) * 1.15;
+      function pc(x) { return Math.round(x / top * 100); }
+      var h = "<p>Fine-particle pollution (PM2.5), the kind most linked to health, averaged <b>" + a.v.toFixed(1) + " µg/m³</b> across " + esc(a.council) + " in " + esc(a.year) + ", " + cmp + " England as a whole (" + a.england.toFixed(1) + "). The World Health Organization's guideline is " + a.who + ".</p>";
+      h += bars([[a.council, pc(a.v), "#2f4558", a.v.toFixed(1)], ["England", pc(a.england), "#8a96a3", a.england.toFixed(1)], ["WHO guideline", pc(a.who), "#c9d1d9", String(a.who)]], "Yearly average fine-particle pollution, micrograms per cubic metre");
+      h += '<p class="ae-src">Yearly average for the whole council area, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+      fillSlot(holder, "air-quality", "Air quality in " + esc(a.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
@@ -771,6 +787,7 @@
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("air")) doAir();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
