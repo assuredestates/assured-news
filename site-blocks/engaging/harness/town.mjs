@@ -21,7 +21,7 @@ if (mode === "after") {
     const res = await route.fetch();
     const ct = res.headers()["content-type"] || "";
     if (!ct.includes("text/html")) return route.fulfill({ response: res });
-    const body = enPage((await res.text()).replace(/<link rel="stylesheet" href="\/_en\/[^"]+" id="en-css">/, ""), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
+    const body = enPage((await res.text()).replace(/<link rel="stylesheet" href="\/_en\/[^"]+" id="en-css">/, "").replace(/<script src="\/_en\/town\.[a-z0-9]+\.js" defer><\/script>/, ""), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
     return route.fulfill({ response: res, body, headers: { ...res.headers(), "content-length": String(Buffer.byteLength(body)) } });
   });
 }
@@ -44,9 +44,11 @@ for (const path of paths) {
       const h2s = [...document.querySelectorAll("h2")].map((h) => [h.textContent.trim().slice(0, 30), top(h)]);
       const living = top(document.getElementById("living")); let nextH = null;
       for (const [t, y] of h2s) if (y > living && /^Local prices/.test(t)) { nextH = y; break; }
-      return { H: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth, glance: g && !g.hidden, n: g && g.getAttribute("data-n"), tiles, folds, loose, living, nextH, gTop: top(g) };
+      const fig = document.querySelector("figure.en-lm img");
+      return { fig: fig ? [fig.complete, fig.naturalWidth, Math.round(fig.getBoundingClientRect().width), Math.round(fig.getBoundingClientRect().height), top(fig)] : null, H: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth, glance: g && !g.hidden, n: g && g.getAttribute("data-n"), tiles, folds, loose, living, nextH, gTop: top(g) };
     });
     console.log(name, "height", info.H, info.sw ? "SIDEWAYS " + info.sw : "no sideways", "errors", errs.length, "| living", info.living, "-> next", info.nextH, "=", info.nextH - info.living, "px");
+    console.log("  photo", JSON.stringify(info.fig));
     console.log("  glance", info.glance, info.n, "\n   - " + info.tiles.join("\n   - "));
     console.log("  folds\n   - " + info.folds.join("\n   - "));
     if (info.loose.length) console.log("  NOT FOLDED", info.loose);

@@ -34,6 +34,8 @@ html body .en-fold .ae-bar em[style*="#257de0"]{background:#2F4558!important}
 html body .en-fold .ae-bar em[style*="#00b894"]{background:#5b7083!important}
 html body .en-fold .ae-bar em[style*="#2f8f9d"]{background:#8a96a3!important}
 html body .en-fold .ae-bar em[style*="#f2a600"]{background:#b7a27a!important}
+html body figure.en-lm{margin:22px 0 6px!important;padding:0!important}
+html body figure.en-lm img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#eef1f4}
 @media (max-width:900px){
  html body .en-glance-g,html body .en-glance[data-n] .en-glance-g{grid-template-columns:repeat(2,minmax(0,1fr))}
  html body a.en-tile{padding:14px 13px 13px!important}

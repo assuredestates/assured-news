@@ -110,6 +110,37 @@
     return { k: h.id, l: "Average price", b: "£" + all[1], s: s };
   }
 
+  // ---------- A real photo of a place the "Out and about" text names (Unsplash, free licence, no credit shown) ----------
+  // Asked 21 Dec 2026: "if you can find pictures for them then use it". Only towns with a real photo of the place;
+  // the rest keep the photo at the top of the page. f = focal point down the picture for the 3:2 crop.
+  var PHOTOS = {
+    lichfield: { id: "photo-1670483111853-97511f96ab2f", f: 0.24, alt: "The three spires of Lichfield Cathedral from Dam Street" },
+    coventry: { id: "photo-1597585444106-9f9b034b9b53", f: 0.36, alt: "Church spire and the Coventry Cross in Coventry city centre" },
+    "leamington-spa": { id: "photo-1729710306763-02aec7a16f30", f: 0.33, alt: "Clock tower in a park in Leamington Spa" },
+    birmingham: { id: "photo-1599424163923-f8dc273e0891", f: 0.5, alt: "The canal at Brindleyplace in Birmingham" },
+    dudley: { id: "photo-1659386509911-4956f1b19a3c", f: 0.5, alt: "The old streets of the Black Country Living Museum in Dudley" },
+    warwickshire: { id: "photo-1677747643642-b0cb093e732a", f: 0.5, alt: "Warwick Castle above the River Avon" },
+    staffordshire: { id: "photo-1705770669288-366b2e8d6085", f: 0.5, alt: "Gritstone crags in the Staffordshire Moorlands" },
+    wolverhampton: { id: "photo-1706608936535-d8e9a6be1c73", f: 0.5, alt: "A tram at Wolverhampton station" }
+  };
+  (function () {
+    var ph = PHOTOS[PATH.replace("/estate-agents-", "")];
+    if (!ph) return;
+    function src(w) { return "https://images.unsplash.com/" + ph.id + "?w=" + w + "&h=" + Math.round(w * 2 / 3) + "&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=" + ph.f + "&q=72&auto=format"; }
+    var fig = D.createElement("figure");
+    fig.className = "en-lm";
+    fig.innerHTML = '<img src="' + src(960) + '" srcset="' + [640, 960, 1360].map(function (w) { return src(w) + " " + w + "w"; }).join(", ") +
+      '" sizes="(max-width: 900px) 100vw, 680px" width="960" height="640" loading="lazy" decoding="async" alt="' + esc(ph.alt) + '">';
+    // After the "Out and about" paragraph (it names the place), else after the last paragraph of "Living in".
+    var el = living.nextElementSibling, at = null, last = null;
+    while (el && el.tagName !== "H2" && !(el.classList && el.classList.contains("ae-d"))) {
+      if (el.tagName === "P") { last = el; if (/^Out and about/.test(el.textContent.trim())) at = el; }
+      el = el.nextElementSibling;
+    }
+    at = at || last;
+    if (at) at.parentNode.insertBefore(fig, at.nextSibling);
+  })();
+
   // ---------- Glance strip ----------
   var strip = D.createElement("div");
   strip.className = "en-glance";
