@@ -95,6 +95,7 @@
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
       ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
+      ".ae-mct{margin:28px 0 8px}.ae-mct p.ae-mct-c:not(#ae-x){font-size:13px;line-height:1.4;color:#5b6570;margin:8px 0 0}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
@@ -509,6 +510,26 @@
     });
   }
 
+  // ---------- Lender mortgage rates table (Mortgage Compare's free embed, CC BY 4.0) ----------
+  // Thanby's choice (21 Dec 2026): their table under the mortgage calculator on /calculators. It draws in its own
+  // shadow root, sets no cookies (per Mortgage Compare) and carries its own representative example and warning;
+  // their credit line must stay visible. The calculator's own card is too narrow on phones, so it sits just after it.
+  function doMortgageTable() {
+    if (PATH !== "/calculators" || D.getElementById("ae-mct")) return;
+    var inp = D.getElementById("mg-r"), sec = inp && inp.closest("section");
+    if (!sec || !sec.parentNode) return;
+    var w = D.createElement("div");
+    w.id = "ae-mct";
+    w.className = "ae-mct";
+    w.innerHTML = '<div data-mc-rates="residential,buy-to-let" data-purpose="first-time-buyer" data-term="5-year-fixed" data-ltv="75" data-rows="5" data-theme="light"></div>' +
+      '<p class="ae-mct-c">Rates data: <a href="https://mortgage-compare.uk/best-mortgage-rates" target="_blank" rel="sponsored noopener">Mortgage Compare</a></p>';
+    sec.parentNode.insertBefore(w, sec.nextSibling);
+    var s = D.createElement("script");
+    s.src = "https://mortgage-compare.uk/embed/rates.js";
+    s.async = true;
+    D.head.appendChild(s);
+  }
+
   // ---------- Electric car charging (Open Charge Map) ----------
   function doEv() {
     var holder = areaSlot("ev-charging");
@@ -824,6 +845,7 @@
       if (on("schools")) doSchools();
       if (on("air")) doAir();
       if (on("ev")) doEv();
+      if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
