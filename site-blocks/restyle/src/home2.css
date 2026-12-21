@@ -43,3 +43,6 @@ html.rs .hx-home .hx-door.hx-door-auc{background:#DCE6EE;color:#1E2328!important
 @media (max-width:700px){.hx-ours-grid>.hx-rv,.hx-areas-grid>.hx-rv,.egh-row>.hx-rv{opacity:1!important;transform:none!important}}
 /* solid header fully opaque so content never shows through (thanby 21 Dec 2026) */
 html.rs .hx-hdr.hx-solid{background:#fff}
+/* link to /how-we-market under the residential button (thanby 21 Dec 2026) */
+html.rs .hx-svc .hx-svc-more{display:block;width:max-content;margin-top:16px;color:#2F4558;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+html.rs .hx-svc .hx-svc-more:hover{color:#1E2328}

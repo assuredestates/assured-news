@@ -121,6 +121,9 @@ function rsPortals(h) {
   if (!RS_PG) return h;
   const i = h.indexOf('<footer id="ae-foot"');
   if (i < 0 || h.indexOf('class="pt-band-portals"') >= 0) return h;
-  return h.slice(0, i) + RS_PORTALS + h.slice(i);
+  h = h.slice(0, i) + RS_PORTALS + h.slice(i);
+  // footer Estate agency column: How we market (how-we-market thread, 21 Dec 2026)
+  if (h.indexOf('<a href="/how-we-market">') < 0) h = h.replace('<li><a href="/estate-agency">How it works</a></li>', '<li><a href="/estate-agency">How it works</a></li><li><a href="/how-we-market">How we market your home</a></li>');
+  return h;
 }
 
