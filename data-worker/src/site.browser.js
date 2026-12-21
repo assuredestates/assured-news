@@ -62,6 +62,12 @@
       "html body a.ae-book-btn:hover{background:#22364a;color:#fff}",
       "html body .ae-book-alt{font-size:14px;line-height:1.5;margin:12px 0 0;text-align:center;color:#4a545e}",
       "html body .ae-book-alt a{color:#2f4558;text-decoration:underline;font-weight:600}",
+      "html body .ae-rev{font-size:14px;line-height:1.5;margin:10px 0 0;text-align:center;color:#4a545e;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}",
+      "html body .ae-rev a{color:#2f4558;text-decoration:underline}",
+      "html body .ae-stars{position:relative;display:inline-block;font-size:17px;line-height:1;letter-spacing:2px;color:#d3d7dc}",
+      "html body .ae-stars::before{content:'\\2605\\2605\\2605\\2605\\2605'}",
+      "html body .ae-stars>span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#e2a925}",
+      "html body .ae-stars>span::before{content:'\\2605\\2605\\2605\\2605\\2605'}",
       "@media (max-width:640px){html body .ae-book{display:block;padding:16px}html body a.ae-book-btn{display:block;text-align:center;margin-top:14px}}",
       "@media (max-width:640px){html body .ae-nr{padding:16px 16px 14px;margin:24px 0 30px}html body .ae-nr-g{grid-template-columns:1fr;gap:10px}html body .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}html body .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}html body .ae-nr-t span,html body .ae-nr-t small{grid-column:2;margin:0}}",
       ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
@@ -75,7 +81,8 @@
       ".ae-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;border:0;padding:10px 14px}",
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
-      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
+      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}html body .ae-tb.rs-x td.ae-of{display:block;margin-top:3px}.ae-tb td.ae-of:not(:empty)::before{content:\"Ofsted: \";color:#4a545e}}",
+      ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45}.ae-tb td.ae-of a{color:#2f4558}",
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
@@ -93,6 +100,12 @@
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-crs table.ae-cr{width:100%;max-width:720px;border-collapse:collapse;margin:12px 0 4px;font-size:15px}.ae-crs table.ae-cr caption{text-align:left;font-size:14px;color:#5b6570;padding:0 0 6px}.ae-crs table.ae-cr th,.ae-crs table.ae-cr td{padding:9px 10px;border-bottom:1px solid #e3e8ed;text-align:right;white-space:nowrap}.ae-crs table.ae-cr th:first-child{text-align:left;white-space:normal}.ae-crs table.ae-cr thead th{font-weight:600}",
+      ".ae-crs{padding-bottom:8px}.ae-crs .ae-src{max-width:720px}.ae-crs p.ae-crcap:not(#ae-x){font-size:14px;font-weight:600;color:#5b6570;margin:14px 0 0}",
+      ".ae-crs table.ae-cr thead th{background:#f3f5f7;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#3d4a57;border-bottom:1px solid #d5dce3}.ae-crs table.ae-cr tbody th{font-weight:600}.ae-crs table.ae-cr td{font-variant-numeric:tabular-nums}",
+      // Some pages give every table display:block and wide minimum cells; this one is small enough to fit as it is.
+      ".ae-crs table.ae-cr.rs-x{display:table!important;overflow:visible!important}.ae-crs table.ae-cr.rs-x th,.ae-crs table.ae-cr.rs-x td{min-width:0!important}",
+      "@media (max-width:560px){.ae-crs table.ae-cr.rs-x th,.ae-crs table.ae-cr.rs-x td{padding:9px 6px!important;font-size:14.5px!important}.ae-crs table.ae-cr.rs-x thead th{font-size:11px!important;letter-spacing:.03em!important}}",
       ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
@@ -408,6 +421,35 @@
     if (s.rel) extra.push(s.rel);
     return k + (extra.length ? " (" + extra.join(", ") + ")" : "");
   }
+  // Ofsted: report cards (from November 2025) grade each area; older inspections gave one overall grade.
+  var RC_ORDER = ["Exceptional", "Strong standard", "Expected standard", "Needs attention", "Urgent improvement"];
+  var RC_SHORT = { "Exceptional": "Exceptional", "Strong standard": "Strong", "Expected standard": "Expected", "Needs attention": "Needs attention", "Urgent improvement": "Urgent improvement" };
+  function monYr(iso) { var p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1].slice(0, 3) + " " + p[0] : ""; }
+  function ugNote(uo) {
+    if (/concern|not as strong/i.test(uo)) return "concerns at a later check";
+    if (/improv/i.test(uo)) return "improving at a later check";
+    return "confirmed at a later check";
+  }
+  function ofstedCell(s) {
+    var o = s.o;
+    if (!o) return s.t === "Independent" ? "" : "Not inspected yet";
+    var txt = "", last = "";
+    if (o.rc && (!o.od || o.rc >= o.od)) {
+      var n = {};
+      Object.keys(o.g || {}).forEach(function (k) { n[o.g[k]] = (n[o.g[k]] || 0) + 1; });
+      txt = "Report card " + monYr(o.rc) + ": " + RC_ORDER.filter(function (g) { return n[g]; }).map(function (g) { return n[g] + " " + RC_SHORT[g]; }).join(", ");
+      if (o.sg === "Not met") txt += "; safeguarding not met";
+      last = o.rc;
+    } else if (o.oe) {
+      txt = o.oe + " (" + o.od.slice(0, 4) + ")"; last = o.od;
+    } else if (o.od) {
+      txt = "Inspected " + monYr(o.od) + (o.qe ? ": quality of education " + o.qe : ""); last = o.od;
+    }
+    if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + o.uo.replace(/ - S5 Next$/, "");
+    if (!txt) return s.t === "Independent" ? "" : "Not inspected yet";
+    return o.l ? '<a href="' + esc(o.l) + '" target="_blank" rel="noopener">' + esc(txt) + "</a>" : esc(txt);
+  }
+
   function doSchools() {
     var holder = areaSlot("schools");
     if (!holder) return;
@@ -420,15 +462,15 @@
       if (c.Special) parts.push(c.Special + " special");
       var h = "<p>There are <b>" + r.n + " schools</b> in " + esc(r.name) + (parts.length ? ": " + parts.join(", ") : "") + ".</p>";
       function row(s) {
-        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + "</td></tr>";
+        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
       }
-      var head = '<table class="ae-tb rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th></tr></thead><tbody>';
+      var head = '<table class="ae-tb rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
       var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
       h += head + first.map(row).join("") + "</tbody></table>";
       if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
       if (r.n > r.schools.length) h += '<p class="ae-src">These are the ' + r.schools.length + ' largest. <a href="https://get-information-schools.service.gov.uk/" target="_blank" rel="noopener">Find every school on GOV.UK</a>.</p>';
-      h += '<p class="ae-src">Living near a school does not guarantee a place: check admissions with the council. Each school\'s page on GOV.UK links to its latest Ofsted report.</p>';
-      h += '<p class="ae-src">Source: Department for Education, Get Information about Schools, Open Government Licence. Updated monthly.</p>';
+      h += '<p class="ae-src">Ofsted: since November 2025 each inspection gives a report card with a grade for each area (Exceptional, Strong, Expected, Needs attention or Urgent improvement), shown here as how many areas got each grade. Older inspections gave one overall grade. Independent schools are inspected separately and are not shown. Living near a school does not guarantee a place: check admissions with the council.</p>';
+      h += '<p class="ae-src">Sources: Department for Education, Get Information about Schools; Ofsted school inspection results. Open Government Licence. Updated monthly.</p>';
       fillSlot(holder, "schools", "Schools in " + esc(r.name), h);
     });
   }
@@ -604,6 +646,42 @@
     }
   }
 
+  // ---------- Google review score (only once there are enough reviews) ----------
+  var revAsked = false, rev = null;
+  function revLine(id) {
+    var p = D.createElement("p");
+    p.id = id;
+    p.className = "ae-rev";
+    var w = Math.round(rev.rating / 5 * 1000) / 10;
+    var stars = '<span class="ae-stars" aria-hidden="true"><span style="width:' + w + '%"></span></span>';
+    var txt = "<b>" + esc(rev.rating.toFixed(1)) + "</b> from " + n0(rev.count) + " Google reviews";
+    p.innerHTML = stars + (rev.url ? '<a href="' + esc(rev.url) + '" target="_blank" rel="noopener">' + txt + "</a>" : txt);
+    p.setAttribute("aria-label", "Rated " + rev.rating.toFixed(1) + " out of 5 from " + rev.count + " Google reviews");
+    return p;
+  }
+  function placeReviews() {
+    if (!rev) return;
+    var f = /^\/sell$/.test(PATH) ? D.getElementById("form") : null, btn = f && f.querySelector("button");
+    if (btn && !D.getElementById("ae-rev-sell")) {
+      var after = D.getElementById("ae-book-sell") || btn;
+      after.insertAdjacentElement("afterend", revLine("ae-rev-sell"));
+    }
+    var cw = D.querySelector(".gf-card .gf-cw");
+    if (cw && !D.getElementById("ae-rev-gf")) cw.parentNode.insertBefore(revLine("ae-rev-gf"), cw.nextSibling);
+  }
+  function doReviews() {
+    if (rev) return placeReviews();
+    if (revAsked) return;
+    if (!/^\/sell$/.test(PATH) && !D.querySelector(".gf-card .gf-cw")) return;
+    revAsked = true;
+    getJson("/ae-data/reviews").then(function (r) {
+      if (!r || r.none || !(r.rating >= 1) || !(r.count > 0)) return;
+      rev = r;
+      css();
+      placeReviews();
+    });
+  }
+
   // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
   function pounds(v) { return "£" + n0(v); }
   function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
@@ -651,6 +729,35 @@
     });
   }
 
+  // ---------- Commercial asking rents across our area (/commercial and /auctions/commercial) ----------
+  function doComRents() {
+    if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCrDone) return;
+    var after = PATH === "/commercial" ? D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    if (!after) return;
+    W.__aeCrDone = 1;
+    getJson("/ae-data/comrents").then(function (v) {
+      if (!v || v.none || v.pending || !v.rows || v.rows.length < 4) return;
+      css();
+      var cell = function (x) { return x ? "£" + (x >= 10 ? n0(x) : x.toFixed(2).replace(/\.00$/, "")) : "<span aria-label=\"not enough adverts\">–</span>"; };
+      var t = '<p class="ae-crcap">Average asking rent per square foot a year</p><table class="ae-cr rs-x"><thead><tr><th scope="col">Town centre</th><th scope="col">Offices</th><th scope="col">Shops</th><th scope="col">Industrial</th></tr></thead><tbody>' +
+        v.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.town) + "</th><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>"; }).join("") + "</tbody></table>";
+      var h = '<h2 id="commercial-rents">Commercial rents across our area</h2><p>What landlords are asking for offices, shops and industrial units near each town centre. Rents for a single unit depend on its size, condition and lease terms, so ask us for a figure on yours.</p>' + t +
+        '<p class="ae-src">Averages of current asking rents in adverts, ' + esc(monthYear(v.month + "-01")) + '. A dash means there were too few adverts. Source: PropertyData.</p>';
+      var box;
+      if (PATH === "/commercial") {
+        box = D.createElement("section");
+        box.className = "ae-d ae-crs";
+        box.innerHTML = '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
+      } else {
+        box = D.createElement("div");
+        box.className = "au-card ae-d ae-crs";
+        box.innerHTML = h;
+      }
+      after.parentNode.insertBefore(box, after.nextSibling);
+      track("Commercial rents shown");
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -668,6 +775,8 @@
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
+      if (on("comrents")) doComRents();
+      if (on("reviews")) doReviews();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }

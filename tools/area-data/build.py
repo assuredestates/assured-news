@@ -7,9 +7,11 @@
       (Environment Agency "Risk of Flooding from Rivers and Sea: postcodes in areas at risk", Open Government Licence)
   site-data/area/stations.json            train stations and tram stops in and around the counties we cover
       (NaPTAN, Department for Transport, Open Government Licence)
+  Ofsted results are added to the schools files ("o" per school, by URN)
+      (Ofsted monthly management information, latest inspections of state-funded schools, Open Government Licence)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted]
 """
 import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
 
@@ -269,6 +271,99 @@ def stations():
     return True
 
 
+# ---------- Ofsted (latest inspection of each state-funded school) ----------
+OFSTED_PAGE = "https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes"
+
+
+def ofsted_csv():
+    html = get(OFSTED_PAGE, timeout=60).decode("utf-8", errors="replace")
+    links = re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+latest_inspections[^"]+\.csv)"', html)
+    if not links: print("NO OFSTED CSV LINK"); return None, ""
+    print("ofsted file", links[0])
+    raw = get(links[0], timeout=300)
+    for enc in ("utf-8-sig", "cp1252"):
+        try: return raw.decode(enc), links[0]
+        except UnicodeDecodeError: pass
+    return raw.decode("cp1252", errors="replace"), links[0]
+
+
+OF_RC = [("Inclusion", "in"), ("Curriculum and teaching", "ct"), ("Achievement", "ac"), ("Attendance and behaviour", "ab"),
+         ("Personal development and wellbeing", "pd"), ("Early years (where applicable)", "ey"),
+         ("Post-16 provision (where applicable)", "p16"), ("Leadership and governance", "lg")]
+OEIF_WORD = {"1": "Outstanding", "2": "Good", "3": "Requires improvement", "4": "Inadequate"}
+BLANK = ("", "NULL", "Not applicable", "N/A", "Not judged", "-")
+
+
+def dmy(x):
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", (x or "").strip())
+    return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else ""
+
+
+def ofsted(dset):
+    """Adds each school's latest Ofsted result ("o") to the schools files, by URN. Report cards (from November 2025)
+    give a grade for each area; older graded inspections give one overall grade (or, from September 2024, none)."""
+    text, src = ofsted_csv()
+    if not text: return False
+    rd = csv.DictReader(io.StringIO(text))
+    cols = set(rd.fieldnames or [])
+    need = {"URN", "Inspection start date", "Latest OEIF overall effectiveness",
+            "Inspection start date of latest OEIF graded inspection"} | {c for c, _ in OF_RC}
+    if need - cols:
+        print("OFSTED COLUMNS MISSING:", sorted(need - cols)); return False
+    seen_grades, seen_sg, seen_ug = {}, {}, {}
+    by = {}
+    for r in rd:
+        try: urn = int(r["URN"])
+        except (TypeError, ValueError): continue
+        v = lambda c: (r.get(c) or "").strip()
+        o = {}
+        rc = dmy(v("Inspection start date"))
+        g = {k: v(c) for c, k in OF_RC if v(c) not in BLANK}
+        if rc and g:
+            o["rc"] = rc
+            o["g"] = g
+            for x in g.values(): seen_grades[x] = seen_grades.get(x, 0) + 1
+            sg = v("Safeguarding standards")
+            if sg not in BLANK: o["sg"] = sg; seen_sg[sg] = seen_sg.get(sg, 0) + 1
+            if v("Does the latest full inspection relate to the URN of the current school?") == "No": o["rcp"] = 1
+        od = dmy(v("Inspection start date of latest OEIF graded inspection"))
+        if od:
+            o["od"] = od
+            oe = OEIF_WORD.get(v("Latest OEIF overall effectiveness"))
+            if oe: o["oe"] = oe
+            qe = OEIF_WORD.get(v("Latest OEIF quality of education"))
+            if qe and not oe: o["qe"] = qe
+            if v("Does the latest OEIF graded inspection relate to the URN of the current school?") == "No": o["odp"] = 1
+        ud = dmy(v("Date of latest ungraded inspection"))
+        uo = v("Ungraded inspection overall outcome")
+        if ud and uo not in BLANK and (not od or ud > od) and (not rc or ud > rc):
+            o["ud"] = ud; o["uo"] = uo; seen_ug[uo] = seen_ug.get(uo, 0) + 1
+        cc = v("Most recent category of concern")
+        if cc not in BLANK: o["cc"] = cc
+        link = v("Web Link (opens in new window)")
+        if re.match(r"https?://(www\.)?(ofsted|reports\.ofsted)\.gov\.uk/", link): o["l"] = "https://" + link.split("://", 1)[1]
+        if o: by[urn] = o
+    print("ofsted schools with a result:", len(by))
+    print("OFSTED report card grades seen:", seen_grades)
+    print("OFSTED safeguarding seen:", seen_sg)
+    print("OFSTED ungraded outcomes seen:", sorted(seen_ug.items(), key=lambda x: -x[1])[:12])
+    if len(by) < 10000:
+        print("TOO FEW OFSTED RESULTS, not written"); return False
+    merged = files = 0
+    for d in dset:
+        f = os.path.join(OUT, "schools", d + ".json")
+        if not os.path.exists(f): continue
+        obj = json.load(open(f))
+        for sc in obj.get("schools", []):
+            sc.pop("o", None)
+            if sc.get("u") in by: sc["o"] = by[sc["u"]]; merged += 1
+        obj["ofsted"] = src.rsplit("/", 1)[-1]
+        write("schools", d, obj)
+        files += 1
+    print("ofsted merged into", merged, "schools in", files, "district files")
+    return merged > 0
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -276,5 +371,6 @@ if __name__ == "__main__":
     ok1 = schools(ds) if not only or "schools" in only else False
     ok2 = flood(ds) if not only or "flood" in only else False
     ok3 = stations() if not only or "stations" in only else False
-    if not (ok1 or ok2 or ok3):
+    ok4 = ofsted(ds) if not only or "ofsted" in only else False
+    if not (ok1 or ok2 or ok3 or ok4):
         sys.exit(1)
