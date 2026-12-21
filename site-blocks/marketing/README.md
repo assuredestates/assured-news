@@ -1,17 +1,23 @@
-# How we market (`/how-we-market` and `/how-we-market-commercial`)
+# How we market (`/how-we-market`, `/how-we-market-commercial`, `/how-we-market-auction`)
 
-Two new pages for the main site Worker (`site-contact-details`): "How we market your home" and "How we market
-your commercial property". Each is a picture page in the same format as `/commercial`: photo top, three figures,
-four photo rows, "also included" tiles, five steps, the enquiry form, questions and "read next" tiles.
+Three pages for the main site Worker (`site-contact-details`): "How we market your home", "How we market
+your commercial property" and "How we market your property at auction". Each is a picture page in the same format
+as `/commercial`: photo top, three figures, four photo rows, "also included" tiles, five steps, questions and
+"read next" tiles. The homes and commercial pages also carry the enquiry form.
 
 - Homes: photography, floor plan, the portals we use, drone footage as an optional extra, the Friday update and
   recently sold.
 - Commercial: photography, the details a commercial buyer asks for, the commercial portals we use, drone footage as
   an optional extra, and open market or auction. No sold strip (the strip shows homes). Its form has the wording the
   `/commercial` page gives the same form.
+- Auction (homes and commercial lots on one page): photographs, the legal pack, the online catalogue, viewings, the
+  Monday seller report, legal pack history and published results, then a dark band with the appraisal, call and
+  WhatsApp buttons. No form (the appraisal page has its own) and no sold strip. It names no portals, no drone footage,
+  no professional photographer, no floor plan, no agreement length and no fee figure: none is confirmed for auction
+  lots. Its facts come from `/auctions`, `/auctions/appraisal`, `/auctions/commercial`, `/fees` and the buying guide.
 
-Every statement is one the site already makes (`/our-promise`, `/faq`, `/instruct`, `/auctions`, `/commercial`)
-or one the owner has confirmed. Neither page names a percentage fee, so a fee change does not touch them.
+Every statement is one the site already makes (`/our-promise`, `/faq`, `/instruct`, `/auctions`, `/commercial`,
+`/fees`) or one the owner has confirmed. No page names a percentage fee, so a fee change does not touch them.
 
 Wording the owner set on 21 December 2026:
 
@@ -26,13 +32,13 @@ Wording the owner set on 21 December 2026:
 
 ## What the block does
 
-- Answers `GET` and `HEAD` for the two addresses. Each page is built by borrowing the `/glossary` frame from the
+- Answers `GET` and `HEAD` for the three addresses. Each page is built by borrowing the `/glossary` frame from the
   Worker underneath (header, footer, styles) and swapping `<main>`, title, description, canonical and data.
 - Adds one in-text link to the homes page on `/instruct`, `/estate-agency`, `/faq` and `/our-promise`, and one to
-  the commercial page on `/commercial`. A link is added only when its anchor sentence is found exactly once, in the
+  the commercial page on `/commercial`, and one to the auction page on `/auctions`. A link is added only when its anchor sentence is found exactly once, in the
   middle of the page, and the middle does not link there already. A wording change drops the link and nothing else.
   Links in the header and footer do not count (the menu links to the pages on every page).
-- Adds the two addresses to `/sitemap.xml`.
+- Adds the three addresses to `/sitemap.xml`.
 - Touches no other page. It does not change the header or the footer.
 
 It uses three things from the blocks underneath, and checks each before use:
@@ -44,8 +50,8 @@ sitemap lines go.
 
 ## Wiring into the Worker
 
-The block wraps the Fixes block. The Agreement block (12-week wording, `site-blocks/agreement`) wraps this one and
-holds the script's only `export default`.
+The block wraps the Fixes block. The Agreement block (12-week wording, `site-blocks/agreement`) wraps this one, and
+since 21 December 12:24 UTC a "Polish v2" block wraps that and holds the script's only `export default`.
 
 1. The last code line of the Fixes block is
 
@@ -71,8 +77,8 @@ node build.mjs                                            # dist/marketing-block
 MK_AG=../agreement/dist/agreement-block.js node build.mjs # the same, with the Agreement block wrapped round the test Worker
 NODE_USE_ENV_PROXY=1 node harness/snap.mjs /tmp/mk-snap ../agreement/src/rules.mjs   # save the live pages, one a second
 MK_SNAP=/tmp/mk-snap NODE_USE_ENV_PROXY=1 node harness/serve.mjs 8799 &
-MK_SNAP=/tmp/mk-snap node harness/check.cjs 8799          # checks of both pages at 1440, 390 and 320
-node harness/shots.cjs /tmp/mk-shots 8799 /how-we-market-commercial   # full-page pictures at the three sizes
+MK_SNAP=/tmp/mk-snap node harness/check.cjs 8799          # checks of the three pages at 1440, 390 and 320
+node harness/shots.cjs /tmp/mk-shots 8799 /how-we-market-auction   # full-page pictures at the three sizes
 ```
 
 The tests run against saved copies of live pages, so they stay off the live site. The test Worker stands in
@@ -88,3 +94,5 @@ Hot-linked from Unsplash (free licence, no credits shown), none used elsewhere o
 Homes: camera on a tripod (top), living room, floor plan drawing, phone and laptop, drone.
 Commercial: empty office floor (top), bright empty office, paperwork at a table, laptop in an office, industrial
 units from above.
+Auction: gavel on its block (top), phone photographing a kitchen, stack of document folders, man with phone and
+laptop, hand holding house keys.

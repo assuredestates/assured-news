@@ -285,11 +285,12 @@ const snap = (name) => (SNAP && SNAP_FS.existsSync(SNAP + "/" + name) ? SNAP_FS.
 // The live site may already carry an earlier build of this block. For a local test its pieces are taken out again.
 function unmark(html) {
   return html.replace(/<style id="mk-css">[\s\S]*?<\/style>/, "").split(' <a href="/how-we-market">How we market your home</a>.').join("")
-    .replace('<p><a href="/how-we-market">See how we market your home</a>, step by step.</p>', "").replace(' See <a href="/how-we-market-commercial">how we market commercial property</a>.', "");
+    .replace('<p><a href="/how-we-market">See how we market your home</a>, step by step.</p>', "").replace(' See <a href="/how-we-market-commercial">how we market commercial property</a>.', "")
+    .replace(' See <a href="/how-we-market-auction">how we market your property at auction</a>.', "");
 }
 const MK_INNER = { async fetch(request) {
   const u = new URL(request.url), key = (u.pathname + u.search).slice(1).replace(/[\/?=&]/g, "_") || "home";
-  if (u.pathname === "/how-we-market" || u.pathname === "/how-we-market-commercial") return new Response("not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
+  if (u.pathname.startsWith("/how-we-market")) return new Response("not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
   const saved = snap(key + ".html");
   if (saved !== null) return new Response(unmark(saved), { status: 200, headers: { "content-type": (key.endsWith(".xml") ? "application/xml" : "text/html") + "; charset=utf-8" } });
   const r = await fetch(LIVE + u.pathname + u.search, { redirect: "manual", headers: { accept: request.headers.get("accept") || "*/*" } });
@@ -312,31 +313,35 @@ function pxSold(key, cls) {
 const LB_SITEKEY = "test";
 
 // ---------- How we market (21 December 2026) ----------
-// Two new pages: /how-we-market (what a seller gets when we market their home) and /how-we-market-commercial (the
-// same for commercial property). The block wraps the finished Worker (the Fixes block and everything inside it), so
-// nothing in the older blocks is edited.
-//   the two pages     the frame of an ordinary page (/glossary, as the Commercial page does) with a new middle.
-//   /sitemap.xml      gains the two addresses.
-//   five pages        gain one link each to one of the new pages (MK_LINKS), put in only where the wording it
+// Three new pages: /how-we-market (what a seller gets when we market their home), /how-we-market-commercial (the
+// same for commercial property) and /how-we-market-auction (homes and commercial lots at our auctions). The block
+// wraps the Fixes block and everything inside it, so nothing in the older blocks is edited.
+//   the three pages   the frame of an ordinary page (/glossary, as the Commercial page does) with a new middle.
+//   /sitemap.xml      gains the three addresses.
+//   six pages         gain one link each to one of the new pages (MK_LINKS), put in only where the wording it
 //                     follows is found exactly once and the middle of the page does not link there already. If that
 //                     wording changes, the link is simply left out. Links in the header and footer do not count.
 // The pages are built from the shared picture-page parts (classes px-, styles PX_STYLE, sold strip pxSold) and the
 // site's enquiry form (gfBand). Each is checked before use: without the styles the pages are not answered at all,
 // without the sold strip or the form they are shown without them.
-// Every statement is one the site already makes (/our-promise, /faq, /instruct, /auctions, /commercial) or one the
+// Every statement is one the site already makes (/our-promise, /faq, /instruct, /auctions, /commercial, /fees, the
+// auction pages and the auction buying guide) or one the
 // owner has confirmed on 21 December 2026: the portals we use (named, but not promised per property or tied to the
 // fee, at the owner's request), professional photographs included, a floor plan for homes, drone footage at extra
 // cost and priced on request, viewings accompanied by us or shown by the seller, and the 12-week agreement for
-// homes with its withdrawal fee. The commercial page gives no agreement length: none has been decided.
-// Neither page names a percentage fee, so a fee change does not touch them.
+// homes with its withdrawal fee. The commercial page gives no agreement length: none has been decided. The auction
+// page names no portals and no drone footage for auction lots: neither has been confirmed for them.
+// No page names a percentage fee, so a fee change does not touch them.
 // OFF SWITCH: set MK_ON to false. The pages are no longer answered and the links and sitemap lines go.
 const MK_ON = true;
 const MK_SITE = "https://assuredestates.co.uk", MK_DATE = "2026-12-21";
-const MK_PATH = "/how-we-market", MK_COM = "/how-we-market-commercial";
+const MK_PATH = "/how-we-market", MK_COM = "/how-we-market-commercial", MK_AUC = "/how-we-market-auction";
 const MK_TITLE = "How we market your home | Assured Estates";
 const MK_DESC = "Professional photographs, a measured floor plan, viewings and an update every Friday. We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket.";
 const MK_CTITLE = "How we market your commercial property | Assured Estates";
 const MK_CDESC = "Professional photographs, details written for commercial buyers and an update every Friday. We use the commercial property portals, including CoStar and NovaLoca.";
+const MK_ATITLE = "How we market your property at auction | Assured Estates";
+const MK_ADESC = "Photographs, a legal pack, your own page in our online catalogue and viewings for buyers. Homes and commercial property, with our first auction in late June 2027.";
 const mkBytes = (s) => new TextEncoder().encode(s);
 // First place pat starts in b at or after from and before to, or -1.
 function mkFind(b, pat, from, to) {
@@ -367,7 +372,7 @@ function mkSplice(b, edits) {
   out.set(b.subarray(from), to);
   return out;
 }
-const MK_STYLE = mkBytes('<style id="mk-css">' + ".mk-page .px-stats{margin:0}.mk-page .px-band.mk-first{padding-bottom:0}.mk-page .px-band.mk-flow{padding-top:0}.mk-rows{display:grid;gap:72px}.mk-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}.mk-row:nth-child(even) .mk-pic{order:2}.mk-pic{position:relative;margin:0;overflow:hidden;background:#E9EDF0}.mk-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.mk-tag{position:absolute;left:0;top:0;background:#1E2328;color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px}.mk-txt>small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2F4558;margin:0 0 10px}.mk-txt h2{font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.15;margin:0 0 16px;color:#1E2328}.mk-txt p{font-size:16.5px;line-height:1.65;color:#3C454D;margin:0 0 14px;max-width:34em}.mk-txt p a,.mk-q p a{color:#2F4558;text-decoration:underline;text-underline-offset:3px}.mk-ticks{list-style:none;margin:20px 0 0;padding:0;max-width:34em}.mk-ticks li{position:relative;margin:0;padding:11px 0 11px 30px;border-top:1px solid #DDE2E7;font-size:15.5px;line-height:1.5;color:#1E2328}.mk-ticks li:last-child{border-bottom:1px solid #DDE2E7}.mk-ticks li:before{content:\"\";position:absolute;left:2px;top:17px;width:11px;height:6px;border-left:2px solid #2F4558;border-bottom:2px solid #2F4558;transform:rotate(-45deg)}.mk-portals{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.mk-portals li{margin:0;border:1px solid #C9D1D8;background:#fff;padding:9px 14px;font-size:14.5px;font-weight:600;color:#1E2328}.mk-note{margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#56606A;max-width:52em}.mk-faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:72px;align-items:start}.mk-ask{position:sticky;top:112px}.mk-ask h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 12px;color:#1E2328}.mk-ask>p{margin:0;color:#56606A;font-size:16px;line-height:1.6}.mk-ask>p.gf-cw{margin-top:20px;max-width:340px}.mk-q{border-top:1px solid #DDE2E7;padding:22px 0}.mk-q:last-child{border-bottom:1px solid #DDE2E7}.mk-q h3{font-family:Inter,system-ui,sans-serif!important;font-size:18px;line-height:1.4;font-weight:600;margin:0 0 8px;color:#1E2328}.mk-q p{margin:0;font-size:16px;line-height:1.65;color:#3C454D}@media (max-width:900px){.mk-rows{gap:44px}.mk-row{grid-template-columns:1fr;gap:20px}.mk-row:nth-child(even) .mk-pic{order:0}.mk-pic img{aspect-ratio:16/10}.mk-txt p{font-size:16px}.mk-faqs{grid-template-columns:1fr;gap:26px}.mk-ask{position:static}.mk-q{padding:18px 0}.mk-q h3{font-size:17px}}" + "</style>");
+const MK_STYLE = mkBytes('<style id="mk-css">' + ".mk-page .px-stats{margin:0}.mk-page .px-band.mk-first{padding-bottom:0}.mk-page .px-band.mk-flow{padding-top:0}.mk-rows{display:grid;gap:72px}.mk-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}.mk-row:nth-child(even) .mk-pic{order:2}.mk-pic{position:relative;margin:0;overflow:hidden;background:#E9EDF0}.mk-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.mk-tag{position:absolute;left:0;top:0;background:#1E2328;color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px}.mk-txt>small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2F4558;margin:0 0 10px}.mk-txt h2{font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.15;margin:0 0 16px;color:#1E2328}.mk-txt p{font-size:16.5px;line-height:1.65;color:#3C454D;margin:0 0 14px;max-width:34em}.mk-txt p a,.mk-q p a{color:#2F4558;text-decoration:underline;text-underline-offset:3px}.mk-ticks{list-style:none;margin:20px 0 0;padding:0;max-width:34em}.mk-ticks li{position:relative;margin:0;padding:11px 0 11px 30px;border-top:1px solid #DDE2E7;font-size:15.5px;line-height:1.5;color:#1E2328}.mk-ticks li:last-child{border-bottom:1px solid #DDE2E7}.mk-ticks li:before{content:\"\";position:absolute;left:2px;top:17px;width:11px;height:6px;border-left:2px solid #2F4558;border-bottom:2px solid #2F4558;transform:rotate(-45deg)}.mk-portals{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.mk-portals li{margin:0;border:1px solid #C9D1D8;background:#fff;padding:9px 14px;font-size:14.5px;font-weight:600;color:#1E2328}.mk-note{margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#56606A;max-width:52em}.mk-faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:72px;align-items:start}.mk-ask{position:sticky;top:112px}.mk-ask h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 12px;color:#1E2328}.mk-ask>p{margin:0;color:#56606A;font-size:16px;line-height:1.6}.mk-ask>p.gf-cw{margin-top:20px;max-width:340px}.mk-q{border-top:1px solid #DDE2E7;padding:22px 0}.mk-q:last-child{border-bottom:1px solid #DDE2E7}.mk-q h3{font-family:Inter,system-ui,sans-serif!important;font-size:18px;line-height:1.4;font-weight:600;margin:0 0 8px;color:#1E2328}.mk-q p{margin:0;font-size:16px;line-height:1.65;color:#3C454D}@media (max-width:900px){.mk-rows{gap:44px}.mk-row{grid-template-columns:1fr;gap:20px}.mk-row:nth-child(even) .mk-pic{order:0}.mk-pic img{aspect-ratio:16/10}.mk-txt p{font-size:16px}.mk-faqs{grid-template-columns:1fr;gap:26px}.mk-ask{position:static}.mk-q{padding:18px 0}.mk-q h3{font-size:17px}}.mk-cta{background:#1E2328;color:#fff}.mk-cta-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}.mk-cta h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 12px;color:#fff}.mk-cta p{margin:0;font-size:16.5px;line-height:1.65;color:#D5DBE0;max-width:36em}.mk-cta-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.mk-cta .px-btn.mk-wa{background:#25D366;border-color:#25D366;color:#fff}.mk-cta .px-btn.mk-wa:hover{background:#1FB959;border-color:#1FB959;color:#fff}@media (max-width:1200px){.mk-cta-in{grid-template-columns:1fr;gap:24px}.mk-cta-btns{justify-content:flex-start}.mk-cta-btns .px-btn{flex:1 1 220px;text-align:center}}" + "</style>");
 // Photos (Unsplash, free licence; no credit shown, as on the rest of the site). None is used on another page.
 const MK_PHOTO = {
   cam: ["1780147333181-ae465cee9d33", "A camera on a tripod set up to photograph a bright living room", "70% 45%"],
@@ -380,6 +385,11 @@ const MK_PHOTO = {
   cFacts: ["1775163024488-e88e4a71179f", "Two people going through paperwork at a table", "50% 50%"],
   cWeb: ["1713947503717-b5b1deec8a0d", "A man checking paperwork at a laptop in an office", "60% 40%"],
   cAir: ["1758304481643-6fdd6864b895", "Industrial units with flat roofs seen from above", "50% 50%"],
+  aTop: ["1769029265788-d7921a103403", "A wooden auction gavel resting on its block", "50% 50%"],
+  aPhoto: ["1734417511653-252ab0709e32", "A phone taking a photograph of a bright kitchen", "50% 50%"],
+  aPack: ["1468779036391-52341f60b55d", "A stack of thick document folders", "70% 50%"],
+  aWeb: ["1536300099515-6c61b290b654", "A man looking at his phone beside a laptop by a window", "60% 40%"],
+  aKeys: ["1741156386380-0236c72eb6f9", "A hand holding a set of house keys in a hallway", "40% 50%"],
 };
 const mkU = (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&amp;q=72&amp;auto=format&amp;fit=crop";
 function mkImg(k, top) {
@@ -406,17 +416,27 @@ const MK_FAQ = [
   ["How much is drone footage?", "Drone footage is an optional extra and costs more. Ask us and we will give you a price before anything is booked.", ""],
   ["What if my home is not getting viewings?", "Your Friday update shows the week's viewings and enquiries, so you can see how the listing is doing. If we think something should change, such as the asking price, we show you the evidence first and you decide.", ""],
   ["How long do I sign up for?", "Our sole agency agreement runs for 12 weeks, with a two-week notice period after that. Sole agency means we are the only agent selling your home during the agreement. If you take your home off the market during the 12 weeks, there is a withdrawal fee of \u00a3300 + VAT (\u00a3360). If your home does not sell, you pay us nothing.", ""],
-  ["What if I sell at auction instead?", "Photographs, marketing and the legal pack are included in the auction fee, with no entry fee to pay up front. Every lot has its own page, and the catalogue is published four to six weeks before the auction. Our first auction is in late June 2027.", ' See <a href="/auctions">how our auctions work</a>.'],
+  ["What if I sell at auction instead?", "Photographs, marketing and the legal pack are included in the auction fee, with no entry fee to pay up front. Every lot has its own page, and the catalogue is published four to six weeks before the auction. Our first auction is in late June 2027.", ' See <a href="/how-we-market-auction">how we market property at auction</a>.'],
 ];
 const MK_CFAQ = [
   ["Do I pay anything up front?", "No. There is nothing to pay when you instruct us. The photographs and the marketing are included in our fee, which is paid on completion, and every cost is set out before you sign.", ' Our commercial fee is on the <a href="/faq">questions page</a>.'],
   ["Where will my property be advertised?", "We use the commercial property portals, including CoStar and NovaLoca, alongside our own website.", ""],
   ["What kinds of commercial property do you sell?", "Shops and retail units, offices, mixed-use buildings, land and development sites, hospitality and going concerns, and tenanted investments, across Staffordshire and the Midlands. We sell commercial property. We do not let it.", ' See <a href="/commercial">what we sell</a>.'],
   ["My property is let. Can you still sell it?", "Yes. A tenanted property is sold on its income, with the leases set out for buyers.", ' Our guide to <a href="/guides/buying-commercial-property-use-classes-and-leases">use classes and leases</a> explains what buyers look at.'],
-  ["Should I sell on the open market or at auction?", "We look at the property first, then recommend one route in writing, and you choose. The open market suits let investments and property with a clear market price. Auction suits vacant units, land, short leases and property that needs work. Our first auction is in late June 2027.", ' See <a href="/auctions">how our auctions work</a>.'],
+  ["Should I sell on the open market or at auction?", "We look at the property first, then recommend one route in writing, and you choose. The open market suits let investments and property with a clear market price. Auction suits vacant units, land, short leases and property that needs work. Our first auction is in late June 2027.", ' See <a href="/how-we-market-auction">how we market property at auction</a>.'],
   ["Can I see the listing before it goes live?", "Yes. You see the photographs and the details, and nothing is advertised until you have approved it.", ""],
   ["Do I have to show buyers round?", "No, it is your choice. We can accompany viewings for you, or you can show buyers round yourself if you prefer.", ""],
   ["How much is drone footage?", "Drone footage is an optional extra and costs more. Ask us and we will give you a price before anything is booked.", ""],
+];
+const MK_AFAQ = [
+  ["Do I pay anything up front?", "No. There is no entry fee. Photographs, marketing and the legal pack are included in our fee, which is paid from the sale money on completion, and if the lot does not sell you do not pay us.", ' Every figure is on our <a href="/fees">fees page</a>.'],
+  ["Do you sell commercial property at auction?", "Yes. Alongside houses and flats, we sell shops, offices, industrial units, mixed-use buildings, land and garages at auction, across Staffordshire and the Midlands.", ' See our <a href="/auctions/commercial">commercial lots</a>.'],
+  ["When is your first auction?", "Our first auction is in late June 2027, with online bidding. We are taking entries now, and the catalogue is published four to six weeks before auction day.", ""],
+  ["What does the legal pack cost me?", "Nothing up front. The legal pack is prepared with no upfront cost to you, and buyers download it free. If you withdraw the lot after the catalogue is published, we pass on the solicitor's legal pack invoice, and we tell you the figure before you sign anything.", ""],
+  ["How do buyers view my property?", "Viewings are arranged for every lot, and the times are on its lot page. Buyers book a viewing by calling us or messaging us on WhatsApp.", ""],
+  ["What happens on auction day?", "Bidding is online. If it passes your reserve, the highest bidder wins and contracts are exchanged there and then, so the sale is binding for both sides. The buyer pays a deposit at exchange and completes on the date in the legal pack, usually 28 days later.", ""],
+  ["Who can bid on my property?", "Anyone who registers and passes our identity and anti-money laundering checks, from anywhere in England and Wales. Bidders can read the legal pack and see every cost before they bid.", ' Our <a href="/auctions/buying-guide">buying guide</a> takes them through every step.'],
+  ["Should my property go to auction or the open market?", "Our free appraisal values it for both and tells you which route suits it. If we think it would do better on the open market, we will say so.", ' See <a href="/how-we-market">how we market homes on the open market</a>.'],
 ];
 function mkData(pg) {
   const org = { "@type": "Organization", name: "Assured Estates", url: MK_SITE + "/" };
@@ -576,10 +596,81 @@ function mkComHtml() {
       [MK_PATH, "Selling a home?", "How we market houses and flats."]], [ask, "Ready to talk?", "Ask for a free written appraisal. There is no obligation."]) +
     "</main>";
 }
-// The two pages. bytes is the page's middle, made once.
+// The middle of the auction page, for homes and commercial lots. It has no sold strip (no auction has been held yet)
+// and no enquiry form: the free auction appraisal has its own form on /auctions/appraisal, which the page links to.
+function mkAucHtml() {
+  const ask = "/auctions/appraisal";
+  return '<main class="mk-page mk-auc">' +
+    mkHero("aTop", '<a href="/auctions">Auctions</a><span>/</span>How we market your property at auction', "Auctions &middot; marketing", "How we market your property at auction",
+      "Homes and commercial property, photographed and given their own page in our online catalogue with the legal pack, then shown to buyers who have registered and passed our checks. Our first auction is in late June 2027, and we are taking entries now.",
+      mkBtn("px-w", "Book a free auction appraisal", ask) + mkBtn("px-o", "See what is included", "#mk-inc"), ["Free auction appraisal", "No entry fee", "Nothing to pay if it does not sell"]) +
+
+    '<section id="mk-inc">' + mkStats([
+      ["1 working day", "How soon you get your free appraisal: a guide price, a suggested reserve, the costs and the timetable."],
+      ["4 to 6 weeks", "How long before auction day the catalogue is published, with viewings and the legal pack for every lot."],
+      ["Every Monday", "A report on your lot: page views, saves, legal pack downloads, approved bidders and bids."]]) +
+    '<div class="px-band"><div class="mk-rows">' +
+    mkRow("aPhoto", "", "Photography", "Photographs for your lot page",
+      "<p>Buyers decide from the photographs whether a lot is worth a viewing and a look at the legal pack. Every lot is photographed for its own page in our catalogue.</p>" +
+      mkTicks(["Included in the fee", "No entry fee to pay up front"])) +
+    mkRow("aPack", "", "Legal pack", "The legal pack, ready for buyers",
+      "<p>Serious bidders read the legal pack before they bid, and so do their solicitors. It is prepared with no upfront cost to you, and buyers download it free from your lot page.</p>" +
+      "<p>If the pack changes, everyone who saved your lot or downloaded the pack is emailed, and the change is shown in the lot&rsquo;s legal pack history.</p>" +
+      mkTicks(["Prepared with no upfront cost", "Free for buyers to download"])) +
+    mkRow("aWeb", "", "Online catalogue", "Your lot&rsquo;s own page in our catalogue",
+      "<p>Every lot has its own page: photographs, guide price, legal pack, viewing times and every cost a buyer will pay, with our buyer fee printed beside the guide price.</p>" +
+      "<p>Buyers can save your lot, download the catalogue as a PDF and bid online from anywhere in England and Wales.</p>" +
+      mkTicks(["Published four to six weeks before auction day", "Homes and commercial lots in their own sections"])) +
+    mkRow("aKeys", "", "Viewings", "Viewings for buyers",
+      "<p>Viewings are arranged for every lot, so bidders know what they are buying. The times are on the lot page, and buyers book by calling us or messaging us on WhatsApp.</p>" +
+      mkTicks(["Viewing times on your lot page", "Buyers book by phone or WhatsApp"])) +
+    "</div></div></section>" +
+
+    '<section class="px-grey"><div class="px-band">' + mkHead("Also included", "What every auction seller gets from us, from the appraisal to auction day.") + '<ul class="px-tiles">' +
+    [[MK_I.user, "Bidders checked first", "Everyone who bids registers first and passes identity and anti-money laundering checks."],
+      [MK_I.globe, "Online bidding", "Buyers bid online from anywhere in England and Wales, not only the people who can get to a saleroom."],
+      [MK_I.chat, "Buyers told about new lots", "People who have asked to hear about our auctions are told when the catalogue is published."],
+      [MK_I.people, "Interest you can see", "Your lot page shows how many approved bidders are in the sale and how many people have saved the lot, once there are three or more."],
+      [MK_I.tag, "Every cost shown to buyers", "Our buyer fee is printed beside the guide price, so bidders know the full cost before they bid."],
+      [MK_I.tick, "Exchange on the day", "If bidding passes your reserve, contracts are exchanged when the lot sells, so the sale is binding for both sides."]].map(mkTile).join("") +
+    "</ul></div></section>" +
+
+    '<section><div class="px-band">' + mkHead("Homes and commercial property", "Homes and commercial lots are listed in their own sections of our catalogue.") + '<ul class="px-tiles">' +
+    [["/auctions/residential", "Residential lots", "Houses and flats, probate and empty property, and tenanted homes."],
+      ["/auctions/commercial", "Commercial lots", "Shops, offices, industrial units, mixed use, land and garages."],
+      ["/lot-14-32-lode-lane-solihull", "See an example lot", "How a lot page looks: photographs, guide price, buyer fee, viewing times and legal pack."]].map(mkLink).join("") +
+    "</ul></div></section>" +
+
+    '<section><div class="px-band mk-flow">' + mkHead("From your appraisal to completion", "") + '<ol class="px-steps">' +
+    [[MK_I.page, "A free appraisal", "A guide price, a suggested reserve, the costs and the timetable, within one working day."],
+      [MK_I.camera, "We prepare the lot", "Photographs and the legal pack, with no entry fee."],
+      [MK_I.globe, "The catalogue is published", "Four to six weeks before auction day, with viewings and the legal pack for every lot."],
+      [MK_I.gavel, "Auction day", "Bidding is online. If it passes your reserve, the highest bidder wins and contracts are exchanged."],
+      [MK_I.cal, "Completion", "The buyer completes on the date in the legal pack, usually 28 days after the auction."]].map(mkTile).join("") +
+    "</ol></div></section>" +
+
+    '<section class="px-grey"><div class="px-band">' + mkHead("You always know how it is going", "") + '<ul class="px-tiles px-inv">' +
+    [[MK_I.cal, "A report every Monday", "Page views, saves, legal pack downloads, approved bidders and bids, and what is new since last week."],
+      [MK_I.page, "Legal pack history", "Any change to the legal pack is shown on your lot page, and the buyers who saved the lot are told."],
+      [MK_I.chart, "Every result published", "We publish every result after the auction. For a lot that does not sell, no figures are shown."]].map(mkTile).join("") +
+    "</ul></div></section>" +
+
+    '<section class="mk-cta"><div class="px-band"><div class="mk-cta-in"><div><h2>Thinking of selling at auction?</h2><p>Book a free auction appraisal. We tell you what we think your property could achieve, and whether auction is the right way to sell it. There is no obligation.</p></div>' +
+    '<div class="mk-cta-btns">' + mkBtn("px-w", "Book a free auction appraisal", ask) + '<a class="px-btn px-o" href="tel:+441218150208">Call 0121 815 0208</a><a class="px-btn mk-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div></div></section>' +
+
+    mkAsk("Questions auction sellers ask", MK_AFAQ) +
+    mkNext([["/auctions", "Our auctions", "How our online auctions work, with our first sale in late June 2027."],
+      ["/auctions/buying-guide", "The auction buying guide", "Every step and every cost, for the people who will bid on your lot."],
+      ["/fees", "Our fees", "Every figure, with worked examples."],
+      [MK_PATH, "Selling a home on the open market?", "How we market homes."],
+      [MK_COM, "Selling commercial property on the open market?", "How we market commercial property."]], [ask, "Ready to talk?", "Book a free auction appraisal. There is no obligation."]) +
+    "</main>";
+}
+// The three pages. bytes is the page's middle, made once.
 const MK_PAGES = {};
 MK_PAGES[MK_PATH] = { path: MK_PATH, url: MK_SITE + MK_PATH, name: "How we market your home", title: MK_TITLE, desc: MK_DESC, crumbs: [], faq: MK_FAQ, html: mkHomeHtml, bytes: null };
 MK_PAGES[MK_COM] = { path: MK_COM, url: MK_SITE + MK_COM, name: "How we market your commercial property", title: MK_CTITLE, desc: MK_CDESC, crumbs: [["Commercial", "/commercial"]], faq: MK_CFAQ, html: mkComHtml, bytes: null };
+MK_PAGES[MK_AUC] = { path: MK_AUC, url: MK_SITE + MK_AUC, name: "How we market your property at auction", title: MK_ATITLE, desc: MK_ADESC, crumbs: [["Auctions", "/auctions"]], faq: MK_AFAQ, html: mkAucHtml, bytes: null };
 const mkMain = (pg) => pg.bytes || (pg.bytes = mkBytes(pg.html()));
 const MK_P = { head: mkBytes("</head>"), main: mkBytes("<main"), mainEnd: mkBytes("</main>"), title: mkBytes("<title>"), titleEnd: mkBytes("</title>"), desc: mkBytes('<meta name="description" content="'),
   canon: mkBytes('<link rel="canonical" href="'), ogt: mkBytes('<meta property="og:title" content="'), ogd: mkBytes('<meta property="og:description" content="'), ogu: mkBytes('<meta property="og:url" content="'),
@@ -621,7 +712,7 @@ async function mkServe(request, env, ctx, inner, pg) {
   oh.set("content-type", "text/html; charset=utf-8"); oh.set("cache-control", "public, max-age=300");
   return new Response(request.method === "HEAD" ? null : out, { status: 200, headers: oh });
 }
-// One link to a new page on each of five pages that already talk about marketing: [wording it follows, what is added, the page it links to].
+// One link to a new page on each of six pages that already talk about marketing: [wording it follows, what is added, the page it links to].
 // The wording is as this block sees it, before the Agreement block outside it swaps some of these sentences.
 const MK_A = '<a href="' + MK_PATH + '">';
 const MK_LINKS = {
@@ -630,6 +721,7 @@ const MK_LINKS = {
   "/faq": ["<p>On Rightmove, Zoopla, PrimeLocation and OnTheMarket, and on our own website. All of these are included in the fee.", " " + MK_A + "How we market your home</a>.", MK_PATH],
   "/our-promise": ["You see the listing and approve it before it goes live.", " " + MK_A + "How we market your home</a>.", MK_PATH],
   "/commercial": ["We look at the property first, then recommend one route in writing. You choose.", ' See <a href="' + MK_COM + '">how we market commercial property</a>.', MK_COM],
+  "/auctions": ["Photos, marketing and the legal pack are included in our fee, with no entry fee to pay up front.", ' See <a href="' + MK_AUC + '">how we market your property at auction</a>.', MK_AUC],
 };
 const MK_LINKB = {};
 for (const k in MK_LINKS) MK_LINKB[k] = [mkBytes(MK_LINKS[k][0]), mkBytes(MK_LINKS[k][1]), mkBytes('href="' + MK_LINKS[k][2] + '"')];
@@ -675,7 +767,87 @@ async function mkFetch(request, env, ctx, inner) {
     } catch (e) { return buf ? new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers }) : inner.fetch(request, env, ctx); }
   } catch (e) { return res; }
 }
-export default Object.assign({}, MK_INNER, { fetch(request, env, ctx) { return mkFetch(request, env, ctx, MK_INNER); } });
+const AG_INNER = Object.assign({}, MK_INNER, { fetch(request, env, ctx) { return mkFetch(request, env, ctx, MK_INNER); } });
 // ---------- end of How we market ----------
 
-export { mkPage, mkMain, mkLinked, mkSitemap, mkFind, mkSplice, MK_PAGES, MK_FAQ, MK_CFAQ, MK_LINKS, MK_PHOTO };
+// ---------- Agreement wording (21 December 2026) ----------
+// The owner changed the seller agreement on 21 December 2026: a 12-week sole agency agreement with a two-week
+// notice period, a withdrawal fee during the 12 weeks, "we use" the property portals (not "included in the fee"),
+// and viewings accompanied by us or shown by the seller. This block swaps the old sentences for the new ones on the
+// pages that carry them. It wraps the finished Worker (How we market and everything inside it), so it sees each
+// page last, after the other blocks have added their links. Nothing inside the older blocks is edited.
+// Each swap is an exact sentence. If a sentence is not on the page (someone reworded it), nothing happens there.
+// The full list with "before" and "after" for each page is in site-blocks/agreement/src/rules.mjs in the
+// assured-news repository; the tests check every sentence is found the expected number of times.
+// OFF SWITCH: set AG_ON to false. Nothing else needs undoing.
+const AG_ON = true;
+const AG_RULES = [[["/our-promise"],"<b>No tie-in</b><span>You can change agent, move to auction or withdraw at any time. There is no notice period and no charge for leaving.</span>","<b>A clear 12-week agreement</b><span>Our sole agency agreement runs for 12 weeks, with a two-week notice period after that. We explain it before you sign. If you take your home off the market during the 12 weeks, the withdrawal fee is £300 + VAT. You can move your sale to our auction at any time without a fee.</span>"],[["/our-promise"],"<span>We accompany every viewing. Within one working day you hear what the buyer thought, good or bad.","<span>We can accompany viewings for you, or you can show buyers round yourself. Either way, within one working day you hear what the buyer thought, good or bad."],[["/our-promise"]," And because there is no tie-in, you are free to leave at any point.",""],[["/our-promise"],"Valuations pitched to win the instruction, long contracts, fees that appeared late","Valuations pitched to win the instruction, contracts that were hard to follow, fees that appeared late"],[["/our-promise"],"no sale no fee, no tie-in, viewing feedback","no sale no fee, a clear 12-week agreement, viewing feedback"],[["/faq"],"Is there a tie-in?","How long is the agreement?"],[["/faq"],"No. You can change agent, move to auction or take your home off the market at any time, and there is no charge for doing so.","Our sole agency agreement runs for 12 weeks, with a two-week notice period after that. Sole agency means we are the only agent selling your home during the agreement. If you sign at home, online or by post, you also have 14 days to cancel. If you take your home off the market during the 12 weeks, there is a withdrawal fee of £300 + VAT (£360). If your home does not sell, you pay us nothing."],[["/faq"],"a floor plan, listings on Rightmove, Zoopla, PrimeLocation and OnTheMarket, accompanied viewings, handling offers,","a floor plan, advertising your home online, viewings, handling offers,"],[["/faq"],"We do. Viewings are accompanied, so you do not need to be there unless you would like to be.","You choose. We can accompany viewings for you, so you do not need to be there, or you can show buyers round yourself."],[["/faq"],"On Rightmove, Zoopla, PrimeLocation and OnTheMarket, and on our own website. All of these are included in the fee.","We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket, and our own website."],[["/faq"],"Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion.","Commercial sales are 2% + VAT of the sale price, with a minimum of £5,000 + VAT, paid on completion. We advertise commercial property on CoStar and NovaLoca."],[["/faq"],"no sale no fee, no tie-in, valuations,","no sale no fee, our 12-week agreement, valuations,"],[["/estate-agency"],"One published fee, no sale no fee, no tie-in period, and one named person","One published fee, no sale no fee, a clear 12-week agreement, and one named person"],[["/estate-agency"],"We list your home online and accompany viewings, so you don't have to show people round yourself.","We list your home online. We can accompany viewings for you, or you can show buyers round yourself."],[["/estate-agency"],"<b>No sale, no fee, no tie-in</b><span>If we don't sell your home, you don't pay us, and you're not locked in.</span>","<b>No sale, no fee</b><span>If we don't sell your home, you don't pay us. Our agreement runs for 12 weeks, with a two-week notice period.</span>"],[["/estate-agency"],"<td>Accompanied viewings</td>","<td>Viewings, accompanied if you wish</td>"],[["/estate-agency"],"<td>No tie-in period</td>","<td>No fee if your home does not sell</td>"],[["/estate-agency"],"<td>No admin or withdrawal fee</td>","<td>No admin fee</td>"],[["/estate-agency"],"No sale, no fee. No tie-in. No buyer fee","No sale, no fee. 12-week agreement. No buyer fee"],[["/estate-agency"],"with every fee published, no sale no fee and no tie-in. Free written","with every fee published and no sale, no fee. Free written"],[["/estate-agency"],"for 1% + VAT, no sale no fee and no tie-in. Free written","for 1% + VAT, no sale no fee. Free written"],[["/instruct"],"a floor plan and your listings on Rightmove, Zoopla, PrimeLocation and OnTheMarket, with one named person","a floor plan and your home advertised on the major property portals, with one named person"],[["/instruct"],"<p>Everything in this list is included in the fee.</p>","<p>Here is what we do to find your buyer.</p>"],[["/instruct"],"<b>Rightmove, Zoopla, PrimeLocation and OnTheMarket.</b> Your home is listed on all four property portals, so buyers searching any of them can find it.","<b>The major property portals.</b> We use portals including Rightmove, Zoopla, PrimeLocation and OnTheMarket to put your home in front of buyers."],[["/instruct"],"<b>Accompanied viewings.</b> We show buyers round and tell you what they said.","<b>Viewings.</b> We can accompany viewings for you, or you can show buyers round yourself. Either way, we tell you what they said."],[["/instruct","/landlords-and-investors"],"There is nothing to pay up front, no fee if it does not sell and no tie-in.","There is nothing to pay up front and no fee if it does not sell. Our agreement runs for 12 weeks, with a two-week notice period, and there is a withdrawal fee of £300 + VAT if you take your home off the market within the 12 weeks."],[["/instruct"],"no sale no fee, nothing to pay up front and no tie-in.","no sale no fee and nothing to pay up front."],[["/fees"],"No sale, no fee. No tie-in period.","No sale, no fee. 12-week agreement, with a £300 + VAT withdrawal fee within it."],[["/fees"],"Are there other charges for the legal pack, marketing, withdrawing or a tie-in?","Are there other charges for the legal pack, marketing or withdrawing?"],[["/fees"],"No. Legal packs are free to download, marketing and photography are included on both routes, there is no fee if the property doesn't sell, and open-market instructions have no tie-in period. The one exception is withdrawing an auction lot after the catalogue is published. Then we pass on","Legal packs are free to download, marketing and photography are included on both routes, and there is no fee if the property does not sell. There are two exceptions. If you take your home off the open market during our 12-week agreement, the withdrawal fee is £300 + VAT (£360). If you withdraw an auction lot after the catalogue is published, we pass on"],[["/sell"],"Nothing upfront, no tie-in, and the fee comes out of the proceeds on completion.","Nothing upfront, and the fee comes out of the proceeds on completion."],[["/sell"],"sign a plain instruction with no tie-in period.","sign a plain 12-week agreement."],[["/sell"],"an online listing and accompanied viewings. You hear","an online listing and viewings, accompanied by us or shown by you. You hear"],[["/sell"],"Open-market instructions have no tie-in, so you can move to auction, change agent or withdraw at any time without a fee.","Our open-market agreement runs for 12 weeks, with a two-week notice period, and you can move to our auction at any time without a fee."],[["/sell"],"portal listing and accompanied viewings are included. No sale, no fee, and no tie-in period.","online marketing and viewings are included. No sale, no fee, on a 12-week agreement."],[["/sell","/"],"with every fee published, no sale no fee, no tie-in. First auction","with every fee published and no sale, no fee. First auction"],[["/"],"for 1% + VAT, no sale no fee and no tie-in. First auction","for 1% + VAT, no sale no fee. First auction"],[["/about"],"<b>Contracts that are hard to walk away from</b><span>Long sole-agency tie-ins, notice periods, and small print that can leave you owing a fee to an agent you've already left.</span>","<b>Contracts with surprises in the small print</b><span>Terms nobody explained at the start, and clauses that can leave you owing a fee to an agent you've already left.</span>"],[["/about"]," is 1% + VAT, no sale no fee, and no tie-in period. Auction is"," is 1% + VAT, no sale no fee, on a 12-week agreement explained before you sign. Auction is"],[["/about","/auctions"],"1% + VAT. No sale, no fee. No tie-in.","1% + VAT. No sale, no fee. 12-week agreement."],[["/about"],"Published fees, written valuations and no tie-in.","Published fees and written valuations."],[["/about"],"Published fees, written valuations, no tie-in, one named person.","Published fees, written valuations, one named person."],[["/register"],"1% + VAT on the open market. No sale, no fee. No tie-in.","1% + VAT on the open market. No sale, no fee. 12-week agreement."],[["/calculators"],"a buyer can pull out until exchange, but there's no tie-in with us. We value","a buyer can pull out until exchange. We value"],[["/glossary"],"A minimum time you must stay with an agent before you can leave. We do not have one.","A minimum time you must stay with an agent before you can leave. Ours is 12 weeks, with a two-week notice period after that."],[["/terms-of-business"],"<b>No tie-in period.</b> You can end our instruction at any time by telling us in writing.","<b>Sole agency for 12 weeks.</b> We are the only agent selling your property during the agreement. After the 12 weeks, you or we can end it with two weeks' written notice."],[["/terms-of-business"],"<b>Buyers you introduced before ending the instruction:</b> if you later sell to a buyer we introduced, our fee is still payable.","<b>When our fee is payable:</b> if contracts are exchanged with a buyer we introduced, or negotiated with, during the agreement, or with a buyer another agent introduced during the agreement."],[["/terms-of-business"],"<b>No extra charges.</b> No admin, marketing, photography or withdrawal fees.","<b>Withdrawal fee:</b> £300 + VAT (£360) if you take your property off the market during the 12 weeks. There are no admin, marketing or photography fees."],[["/terms-of-business"],"Last updated 1 December 2026.","Last updated 21 December 2026."],[["/terms-of-business"],"estate agency at 1% + VAT with no tie-in, auction","estate agency at 1% + VAT on a 12-week sole agency agreement, auction"],[["/estate-agents-birmingham","/estate-agents-burton-upon-trent","/estate-agents-cannock","/estate-agents-coventry","/estate-agents-dudley","/estate-agents-leamington-spa","/estate-agents-lichfield","/estate-agents-newcastle-under-lyme","/estate-agents-nuneaton","/estate-agents-rugby","/estate-agents-solihull","/estate-agents-stafford","/estate-agents-staffordshire","/estate-agents-stoke-on-trent","/estate-agents-sutton-coldfield","/estate-agents-tamworth","/estate-agents-walsall","/estate-agents-warwickshire","/estate-agents-west-bromwich","/estate-agents-wolverhampton"],"<b>No sale, no fee, no tie-in.</b>","<b>No sale, no fee.</b>"],[["/estate-agents-birmingham","/estate-agents-burton-upon-trent","/estate-agents-cannock","/estate-agents-coventry","/estate-agents-dudley","/estate-agents-leamington-spa","/estate-agents-lichfield","/estate-agents-newcastle-under-lyme","/estate-agents-nuneaton","/estate-agents-rugby","/estate-agents-solihull","/estate-agents-stafford","/estate-agents-staffordshire","/estate-agents-stoke-on-trent","/estate-agents-sutton-coldfield","/estate-agents-tamworth","/estate-agents-walsall","/estate-agents-warwickshire","/estate-agents-west-bromwich","/estate-agents-wolverhampton"],"with every fee published, no sale no fee, no tie-in. Free valuation","with every fee published and no sale, no fee. Free valuation"],[["/estate-agents-birmingham","/estate-agents-burton-upon-trent","/estate-agents-cannock","/estate-agents-coventry","/estate-agents-dudley","/estate-agents-leamington-spa","/estate-agents-lichfield","/estate-agents-newcastle-under-lyme","/estate-agents-nuneaton","/estate-agents-rugby","/estate-agents-solihull","/estate-agents-stafford","/estate-agents-staffordshire","/estate-agents-stoke-on-trent","/estate-agents-sutton-coldfield","/estate-agents-tamworth","/estate-agents-walsall","/estate-agents-warwickshire","/estate-agents-west-bromwich","/estate-agents-wolverhampton"],"with every fee published, no sale no fee and no tie-in, with a free written valuation","with every fee published and no sale, no fee, with a free written valuation"],[["/estate-agents-birmingham","/estate-agents-burton-upon-trent","/estate-agents-cannock","/estate-agents-coventry","/estate-agents-dudley","/estate-agents-leamington-spa","/estate-agents-lichfield","/estate-agents-newcastle-under-lyme","/estate-agents-nuneaton","/estate-agents-rugby","/estate-agents-solihull","/estate-agents-stafford","/estate-agents-staffordshire","/estate-agents-stoke-on-trent","/estate-agents-sutton-coldfield","/estate-agents-tamworth","/estate-agents-walsall","/estate-agents-warwickshire","/estate-agents-west-bromwich","/estate-agents-wolverhampton"],"for 1% + VAT, no sale no fee and no tie-in, with a free written valuation","for 1% + VAT, no sale no fee, with a free written valuation"],[["/guides/choosing-an-estate-agent"],"Watch for 12-week tie-ins.","Ours is 12 weeks, with a two-week notice period."],[["/guides/choosing-an-estate-agent"],"Ours includes listings on Rightmove, Zoopla, PrimeLocation and OnTheMarket.","We use the major portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket."],[["/guides/estate-agent-fees-solihull-compared"],"<td>Photography, floor plan, EPC and online marketing included</td>","<td>12-week agreement; photography, floor plan, EPC and online marketing included</td>"],[["/guides/selling-a-house-in-stoke-on-trent"],"No sale, no fee, no tie-in, and no fee for your buyer","No sale, no fee, and no fee for your buyer"],[["/commercial"],"Marketed to occupiers, investors and developers","Advertised on CoStar and NovaLoca to occupiers, investors and developers"]];
+const agBytes = (s) => new TextEncoder().encode(s);
+let AG_PAGES = null;
+// path -> [[before bytes, after bytes], ...], built once per Worker instance.
+function agPages() {
+  if (AG_PAGES) return AG_PAGES;
+  const m = {};
+  for (const r of AG_RULES) {
+    const pair = [agBytes(r[1]), agBytes(r[2])];
+    for (const p of r[0]) (m[p] = m[p] || []).push(pair);
+  }
+  AG_PAGES = m;
+  return m;
+}
+// First place pat starts in b at or after from, or -1.
+function agFind(b, pat, from) {
+  const n = pat.length, c = pat[0], end = b.length - n;
+  let i = b.indexOf(c, from);
+  while (i !== -1 && i <= end) {
+    let k = 1;
+    while (k !== n && b[i + k] === pat[k]) k++;
+    if (k === n) return i;
+    i = b.indexOf(c, i + 1);
+  }
+  return -1;
+}
+// The page with every swap made, or null when none of its sentences is on it.
+function agPage(b, pairs) {
+  const edits = [];
+  for (const [from, to] of pairs) {
+    let i = agFind(b, from, 0);
+    while (i !== -1) { edits.push([i, from.length, to]); i = agFind(b, from, i + from.length); }
+  }
+  if (!edits.length) return null;
+  edits.sort((x, y) => x[0] - y[0]);
+  for (let k = 1; k < edits.length; k++) if (edits[k][0] < edits[k - 1][0] + edits[k - 1][1]) return null;
+  let size = b.length;
+  for (const e of edits) size += e[2].length - e[1];
+  const out = new Uint8Array(size);
+  let at = 0, to = 0;
+  for (const e of edits) {
+    out.set(b.subarray(at, e[0]), to); to += e[0] - at;
+    out.set(e[2], to); to += e[2].length; at = e[0] + e[1];
+  }
+  out.set(b.subarray(at), to);
+  return out;
+}
+async function agFetch(request, env, ctx, inner) {
+  if (!AG_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
+  let p = "/";
+  try { p = new URL(request.url).pathname; if (p.length > 1) p = p.replace(/\/+$/, ""); } catch (e) { return inner.fetch(request, env, ctx); }
+  const pairs = agPages()[p];
+  if (!pairs) return inner.fetch(request, env, ctx);
+  const res = await inner.fetch(request, env, ctx);
+  try {
+    if (!res || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;
+    let buf = null;
+    try {
+      buf = new Uint8Array(await res.arrayBuffer());
+      const out = agPage(buf, pairs);
+      if (!out) return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
+      const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+      return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
+    } catch (e) { return buf ? new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers }) : inner.fetch(request, env, ctx); }
+  } catch (e) { return res; }
+}
+export default Object.assign({}, AG_INNER, { fetch(request, env, ctx) { return agFetch(request, env, ctx, AG_INNER); } });
+// ---------- end of Agreement wording ----------
+
+export { mkPage, mkMain, mkLinked, mkSitemap, mkFind, mkSplice, MK_PAGES, MK_FAQ, MK_CFAQ, MK_AFAQ, MK_LINKS, MK_PHOTO };

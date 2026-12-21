@@ -10,7 +10,7 @@ if (!out) { console.error("usage: node harness/snap.mjs <folder> [rules.mjs]"); 
 fs.mkdirSync(out + "/live", { recursive: true });
 const LIVE = "https://assuredestates.co.uk";
 const rules = rulesFile ? (await import(new URL(rulesFile, "file://" + process.cwd() + "/"))).RULES : [];
-const pages = ["/glossary", "/commercial", "/estate-agency", "/instruct", "/faq", "/our-promise", "/sitemap.xml"];
+const pages = ["/glossary", "/commercial", "/auctions", "/estate-agency", "/instruct", "/faq", "/our-promise", "/sitemap.xml"];
 for (const p of pages) {
   const r = await fetch(LIVE + p, { headers: { accept: "text/html,application/xml" } });
   if (r.status !== 200) throw new Error(p + " answered " + r.status);
