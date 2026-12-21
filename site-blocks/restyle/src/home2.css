@@ -30,3 +30,10 @@ html.rs .hx-home .hx-tricky{padding-bottom:130px}
   html.rs .hx-home :is(.hx-ours-img,.hx-areas-grid figure,.hx-svc figure){overflow:hidden}
   html.rs .hx-home :is(.hx-ours-img,.hx-areas-grid figure,.hx-svc figure) img{transition:transform .6s ease}
 }
+/* question band: call and WhatsApp buttons (thanby 21 Dec 2026) */
+.hx-wa-band .hx-btn{gap:10px;min-width:260px;justify-content:center}
+.hx-home .hx-btn.hx-btn-call{background:var(--ink);border-color:var(--ink);color:#fff!important}
+.hx-home .hx-btn.hx-btn-call:hover{background:#2F4558;border-color:#2F4558}
+.hx-wa-ic{width:22px;height:22px;flex:none}
+@media (max-width:700px){.hx-wa-band .hx-btn{justify-content:center;margin-top:14px}.hx-wa-band .hx-btn:first-child{margin-top:28px}}
+.hx-wa-band .hx-btn svg.hx-wa-ic{width:22px;height:22px}

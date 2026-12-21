@@ -73,7 +73,8 @@ const RS_WORDS = [
   [/Staffordshire or the West Midlands/g, "Staffordshire or the Midlands"],
   [/Staffordshire, (?:the )?West Midlands and Warwickshire/g, "Staffordshire and the Midlands"],
   [/Staffordshire and the West Midlands/g, "Staffordshire and the Midlands"],
-  [/Staffordshire &amp; West Midlands/g, "Staffordshire and the Midlands"],
+  [/Staffordshire (&amp;|&|\\u0026) (?:the )?West Midlands/g, "Staffordshire $1 the Midlands"],
+  [/We have sold prices for Staffordshire and the Midlands\. /g, "We have sold prices for Staffordshire and the Midlands. "],
   [/\b(tell you) honestly\b/g, "$1"],
   [/\b([Aa])n honest recommendation\b/g, "$1 clear recommendation"],
   [/\b([Oo]ur) honest (recommendation|view)\b/g, "$1 $2"],
@@ -96,7 +97,7 @@ const RS_WORDS = [
   [/\bA real person, the same day\b/g, "A reply the same day"],
 ];
 function rsWords(h) {
-  if (!RS_PG || !/honest|real person/.test(h)) return h;
+  if (!RS_PG || !/honest|real person|West Midlands|We reply/.test(h)) return h;
   for (const [re, to] of RS_WORDS) h = h.replace(re, to);
   return h;
 }
