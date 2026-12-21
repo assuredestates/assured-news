@@ -98,7 +98,7 @@ const GS_PICK = {
 // Answer-box paragraphs: one question and a short answer near the top of the page.
 const GS_ANS = {
   "/property-auction-staffordshire": ["How does selling a house at auction work?", "You get a free appraisal, agree a guide and reserve price, and sign the auction agreement. Your solicitor prepares the legal pack, the lot is marketed for about four weeks, and buyers bid online. When the reserve is met, the highest bidder exchanges contracts at once and usually completes within 28 days."],
-  "/guides/auction-seller-fees-compared": ["How much does it cost to sell a house at auction?", "Sellers usually pay a commission on the sale price, sometimes an entry fee, and their solicitor's cost for the legal pack. Our commission is 1.5% + VAT of the sale price, with a minimum of £2,000 + VAT. Check every fee in the auction agreement before you sign, including any charge if the property does not sell."],
+  "/guides/auction-seller-fees-compared": ["How much does it cost to sell a house at auction?", "Auction houses usually charge sellers a commission on the sale price, and some add an entry fee or charge for the legal pack. With us there is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Our fee is 1.5% + VAT of the sale price, with a minimum of £2,000 + VAT, and it is only due when the property sells. Your solicitor charges separately for handling the sale."],
   "/guides/guide-price-vs-reserve-price": ["What is the difference between a guide price and a reserve price?", "The guide price is the auctioneer's published estimate, there to attract bidders. The reserve is the confidential minimum the seller will accept, and it cannot be set above the guide price, or above the top of a guide range. If bidding does not reach the reserve, the lot is not sold."],
   "/property-auction-stoke-on-trent": ["How long does an auction sale take?", "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, then exchange of contracts when the hammer falls, and completion normally 28 days later. A traditional sale with a mortgage buyer often takes three to six months."],
   "/guides/selling-before-probate-is-granted": ["Can I sell a house before probate is granted?", "You can market it and agree a sale, but you cannot exchange contracts or complete until the grant of probate is issued, because only the executors named in the grant can sign. Many executors start marketing while they wait, so the sale can move as soon as the grant arrives."],
@@ -117,8 +117,19 @@ const GS_H1 = { "/estate-agents-staffordshire": ["Estate agents in Staffordshire
 
 const GS_CSS = '<style id="gs-css">.gs-ans{margin:0 0 26px;padding:18px 20px;background:#F3F5F7;border-left:3px solid #2F4558;border-radius:6px}.gs-ans h2{margin:0 0 8px!important;font-size:20px!important;line-height:1.3}.gs-ans p{margin:0;font-size:16px;line-height:1.6}.gs-pick{margin:0 0 22px;padding:12px 16px;border:1px solid #D5DCE3;border-radius:6px;font-size:15px;line-height:1.55;background:#fff}.gs-pick a{font-weight:600}.gs-wrap{max-width:860px;margin:28px auto 0;padding:0 20px}</style>';
 
+// Every auction guide points up to the pillar page /sell-at-auction (SEO plan, topic cluster).
+const GS_HUB = ["guide-price-vs-reserve-price", "what-is-in-an-auction-legal-pack", "traditional-vs-modern-method-auction", "pre-auction-offers-and-unsold-lots",
+  "auction-seller-fees-compared", "tenants-in-situ-or-vacant-possession", "tips-for-a-successful-auction-sale", "what-happens-on-auction-day", "is-auction-right-for-my-property",
+  "selling-at-auction-solihull", "property-auctions-stoke-on-trent"].map((g) => "/guides/" + g);
+const GS_HUB_LINE = 'Part of our guide to <a href="/sell-at-auction">selling a property at auction</a>: how it works, what it costs and which homes suit it.';
+// Small wording fixes inside a page: [old, new], applied once.
+const GS_REPL = {
+  "/guides/auction-seller-fees-compared": [["What it costs to sell at auction with Assured Estates against a typical West Midlands auction house.",
+    "What it costs to sell at auction with us, fee by fee, against a typical Midlands auction house, with a worked example."]],
+};
 function gsBox(p) {
   let out = "";
+  if (GS_HUB.includes(p)) out += '<p class="gs-pick">' + GS_HUB_LINE + "</p>";
   if (GS_PICK[p]) out += GS_PICK[p].map((t) => '<p class="gs-pick">' + t + "</p>").join("");
   if (GS_ANS[p]) out += '<section class="gs-ans"><h2>' + grEsc(GS_ANS[p][0]) + "</h2><p>" + grEsc(GS_ANS[p][1]) + "</p></section>";
   return out;
@@ -140,9 +151,13 @@ function gsAfter(h, path) {
     const e = grEsc(GS_DESCS[p]);
     h = h.replace(/(<meta name="description" content=")[^"]*(")/, "$1" + e + "$2").replace(/(<meta property="og:description" content=")[^"]*(")/, "$1" + e + "$2");
   }
+  for (const [o, n] of GS_REPL[p] || []) h = h.split(o).join(n);
   if (GS_H1[p]) h = h.replace("<h1>" + GS_H1[p][0] + "</h1>", "<h1>" + GS_H1[p][1] + "</h1>");
   const box = gsBox(p);
   if (!box) return h;
+  // run twice (another block calls this again on some pages): take out what an earlier run added first
+  h = h.replace(/<div class="gs-wrap">[\s\S]*?<\/section><\/div>|<div class="gs-wrap">(?:<p class="gs-pick">[\s\S]*?<\/p>)+<\/div>/g, "")
+    .replace(/<p class="gs-pick">[\s\S]*?<\/p>/g, "").replace(/<section class="gs-ans">[\s\S]*?<\/section>/g, "");
   let i = h.indexOf('<div class="prose">');
   if (i >= 0) {
     i += '<div class="prose">'.length;
