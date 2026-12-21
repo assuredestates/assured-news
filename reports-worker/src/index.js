@@ -202,7 +202,10 @@ export default {
         const town = index.towns.find((t) => t.slug === ef[1]);
         // Solihull keeps its hand-written guide (/guides/estate-agent-fees-solihull-compared).
         if (!town || town.slug === "solihull") return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
-        return respond(env, req, feesPage(await data(env, `town/${town.slug}.json`), index, base));
+        const t = await data(env, `town/${town.slug}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
+        return respond(env, req, feesPage(t, index, base, { live }));
       }
       const v = /^\/house-valuation-([a-z0-9-]+)$/.exec(p);
       if (v) {

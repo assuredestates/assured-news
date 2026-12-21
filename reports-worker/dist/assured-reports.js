@@ -1085,8 +1085,49 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
     types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")
   ) : "";
+  const hasReport = new Set(index.districts.map((d) => d.d));
+  const areas = t.dists.filter((d) => d.core && d.n >= 10).sort(dSort);
+  const hi = (p) => round10(vat(p * 0.015));
+  let byArea = "";
+  if (areas.length > 1) {
+    const sorted = areas.slice().sort((a, b) => a.med - b.med), lo = sorted[0], top = sorted[sorted.length - 1];
+    byArea = `<h2 id="by-area">Fees in each part of ${esc(name)}</h2>
+<p>Prices vary a lot across ${esc(name)}, so the fee does too. In ${esc(lo.name)} (${lo.d}) the middle home sold for ${gbp(lo.med)}, so our fee would be ${gbp(round10(ours(lo.med)))}. In ${esc(top.name)} (${top.d}) it sold for ${gbp(top.med)}, where our fee would be ${gbp(round10(ours(top.med)))} against ${gbp(hi(top.med))} at 1.5% + VAT.</p>` + table(
+      `Estate agent fees by postcode ${inName}`,
+      th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("At 1.5% + VAT", "rp-n"),
+      areas.map((d) => `<tr><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${gbp(d.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(d.med)))}</td><td class="rp-n">${gbp(hi(d.med))}</td></tr>`).join("")
+    );
+  }
+  const rec = (t.recent || []).slice(0, 8);
+  let recent = "";
+  if (rec.length >= 3) {
+    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - vat(sum * 0.01));
+    const dt = (ymd) => `${ymd % 100} ${MONTHS[Math.floor(ymd / 100) % 100 - 1].slice(0, 3)}`;
+    recent = `<h2 id="recent">Recent sales ${esc(inName)} and the fee on each</h2>
+<p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1% + VAT comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales at 1.5% + VAT.</p>` + table(
+      `Recent sales ${inName} with the estate agent fee`,
+      th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee incl. VAT", "rp-n"),
+      rec.map((r) => `<tr><td>${dt(r.date)}</td><td class="rp-s">${esc(r.street)}, ${r.d}</td><td class="rp-h">${TYPE[r.t] || ""}</td><td class="rp-n">${gbp(r.price)}</td><td class="rp-n rp-p">${gbp(round10(ours(r.price)))}</td></tr>`).join("")
+    );
+  }
+  const tops = (t.top || []).slice(0, 5), lows = (t.low || []).slice(0, 5);
+  let ends = "";
+  if (tops.length >= 3 && lows.length >= 3) {
+    const row = (x) => `<tr><td class="rp-s">${esc(x.s)}, ${x.d}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`;
+    const hd = th("Street") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n");
+    ends = `<h2 id="streets">Streets at each end of the ${esc(name)} market</h2>
+<p>On ${esc(tops[0].s)} the middle sale was ${gbp(tops[0].med)}, a fee of ${gbp(round10(ours(tops[0].med)))}. On ${esc(lows[0].s)} it was ${gbp(lows[0].med)}, a fee of ${gbp(round10(ours(lows[0].med)))}. Whatever the price, the rate stays 1% + VAT.</p><h3>Highest-priced streets</h3>` + table(`Highest-priced streets ${inName} and our fee`, hd, tops.map(row).join("")) + `<h3>Lowest-priced streets</h3>` + table(`Lowest-priced streets ${inName} and our fee`, hd, lows.map(row).join(""));
+  }
+  const live = opt.live || {}, lrows = areas.filter((d) => live[d.d] && live[d.d].dom != null);
+  let mkt = "";
+  if (t.prev) {
+    const up = t.chg >= 0, doms = lrows.map((d) => live[d.d].dom).sort((a, b) => a - b), midDom = doms.length ? doms[Math.floor((doms.length - 1) / 2)] : null;
+    const fs = lrows.reduce((a, d) => a + (live[d.d].fs || 0), 0);
+    mkt = `<h2 id="market">The ${esc(name)} market and your fee</h2>
+<p>The middle sold price ${esc(inName)} ${up ? "rose" : "fell"} ${Math.abs(t.chg)}% over the year, from ${gbp(t.prev)} to ${gbp(M)}, across ${num(t.n)} sales. A percentage fee moves with the price, so our fee on a middle home went from ${gbp(round10(ours(t.prev)))} to ${gbp(round10(ours(M)))}.${midDom != null ? ` ${fs ? `About ${num(fs)} homes are for sale now, and they` : "Homes for sale now"} have been listed for a middle time of ${plural(midDom, "day", "days")}.` : ""} See the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> for every postcode and street.</p>`;
+  }
   const incl = `<h2 id="included">What is in our 1% + VAT</h2><ul class="rp-pts">
-<li><b>A free written valuation within 72 hours,</b> from sold prices on your road.</li>
+<li><b>A free written valuation within 72 hours,</b> from sold prices on your road, drawn from ${num(t.n)} ${esc(name)} sales in the last year.</li>
 <li><b>Professional photos, a floor plan and the EPC.</b></li>
 <li><b>Online marketing.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket.</li>
 <li><b>Viewings,</b> accompanied by us or shown by you, offer checks and chasing the sale through to completion.</li>
@@ -1094,10 +1135,10 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>Our agreement runs for 12 weeks, then two weeks' notice. If you take your home off the market during those 12 weeks, there is a withdrawal fee of \xA3300 + VAT. <a href="/fees">Every fee is published on our fees page.</a></p>`;
   const faq = [
     [`How much are estate agent fees ${inName}?`, `Most high-street agents charge 1% to 1.5% + VAT. On a ${gbp(M)} home, ${name}'s middle sold price, that is ${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))} including VAT. Our fee is 1% + VAT, ${gbp(round10(ours(M)))} on the same home.`],
-    [`Do I pay anything if my house does not sell?`, `Not to us. Our fee is due only when the sale completes. If you withdraw during the 12-week agreement there is a withdrawal fee of \xA3300 + VAT.`],
-    [`Is VAT added to estate agent fees?`, `Yes. Agents usually quote a percentage plus VAT at 20%, so 1% + VAT is 1.2% of the sale price.`],
-    [`Is an online estate agent cheaper?`, `Often at first sight. Many online agents charge \xA3900 to \xA31,500 upfront, which you pay whether or not the home sells, and viewings can cost extra.`],
-    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is 1.5% + VAT, minimum \xA32,000 + VAT, with no entry fee. The legal pack, marketing, photos, floor plan and EPC are included.`]
+    [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \xA3300 + VAT.`],
+    [`Is VAT added to estate agent fees ${inName}?`, `Yes. Agents quote a percentage plus VAT at 20%. On a ${gbp(M)} sale, 1% is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 2e-3))}, so 1% + VAT is ${gbp(round10(ours(M)))}.`],
+    [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \xA31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1% + VAT. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
+    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is 1.5% + VAT, minimum \xA32,000 + VAT, with no entry fee: ${gbp(round10(auc(M)))} on a ${gbp(M)} home. The legal pack, marketing, photos, floor plan and EPC are included.`]
   ];
   const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="${fastUrl(t.slug)}">Sell my house fast ${esc(inName)}</a><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a><a href="/calculators">Cost of selling calculator</a>` + t.near.map((n) => `<a href="${feesUrl(n.slug)}">Estate agent fees in ${esc(n.name)}</a>`).join("") + `</div>`;
   const h1 = `Estate agent fees ${inName}`;
@@ -1112,8 +1153,8 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     lede: `Our fee is 1% + VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))} including VAT. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
     top: `<div class="rp-cta"><a class="btn" href="${valUrl(t.slug)}">Get a free valuation</a><a class="btn rp-ghost" href="/fees">See all our fees</a></div>`,
-    body: cmp + byType + incl + faqHtml(faq) + near + sourceNote(t.built),
-    toc: [["compare", "Costs compared"], ...byType ? [["by-type", "Our fee by type of home"]] : [], ["included", "What is included"], ["faq", "Questions people ask"]],
+    body: cmp + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
+    toc: [["compare", "Costs compared"], ...byType ? [["by-type", "Our fee by type of home"]] : [], ...byArea ? [["by-area", "Fees by postcode"]] : [], ...recent ? [["recent", "Recent sales"]] : [], ["included", "What is included"], ["faq", "Questions people ask"]],
     cta: [`Selling ${inName}?`, "Start with a free valuation and a fee you know in advance."]
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
@@ -2267,9 +2308,12 @@ var index_default = {
       }
       const ef = /^\/estate-agent-fees-([a-z0-9-]+)$/.exec(p);
       if (ef) {
-        const town = index.towns.find((t) => t.slug === ef[1]);
+        const town = index.towns.find((t2) => t2.slug === ef[1]);
         if (!town || town.slug === "solihull") return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
-        return respond(env, req, feesPage(await data(env, `town/${town.slug}.json`), index, base));
+        const t = await data(env, `town/${town.slug}.json`);
+        const has = new Set(index.districts.map((d) => d.d));
+        const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
+        return respond(env, req, feesPage(t, index, base, { live }));
       }
       const v = /^\/house-valuation-([a-z0-9-]+)$/.exec(p);
       if (v) {
