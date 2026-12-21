@@ -269,6 +269,35 @@ def stations():
     return True
 
 
+# ---------- Ofsted (latest inspection of each state-funded school) ----------
+OFSTED_PAGE = "https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes"
+
+
+def ofsted_csv():
+    html = get(OFSTED_PAGE, timeout=60).decode("utf-8", errors="replace")
+    links = re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+latest_inspections[^"]+\.csv)"', html)
+    if not links: print("NO OFSTED CSV LINK"); return None, ""
+    print("ofsted file", links[0])
+    raw = get(links[0], timeout=300)
+    for enc in ("utf-8-sig", "cp1252"):
+        try: return raw.decode(enc), links[0]
+        except UnicodeDecodeError: pass
+    return raw.decode("cp1252", errors="replace"), links[0]
+
+
+def ofsted(dset):
+    text, src = ofsted_csv()
+    if not text: return False
+    rd = csv.DictReader(io.StringIO(text))
+    cols = rd.fieldnames or []
+    print("OFSTED columns:", cols)
+    rows = list(rd)
+    print("ofsted rows:", len(rows))
+    for r in rows[:2]: print("OFSTED sample:", {k: v for k, v in r.items() if v})
+    # Grades are mapped once the column names are known (first run only prints them).
+    return False
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -276,5 +305,6 @@ if __name__ == "__main__":
     ok1 = schools(ds) if not only or "schools" in only else False
     ok2 = flood(ds) if not only or "flood" in only else False
     ok3 = stations() if not only or "stations" in only else False
-    if not (ok1 or ok2 or ok3):
+    ok4 = ofsted(ds) if "ofsted" in only else False
+    if not (ok1 or ok2 or ok3 or ok4):
         sys.exit(1)
