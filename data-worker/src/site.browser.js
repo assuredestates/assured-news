@@ -54,11 +54,11 @@
       ".ae-tile b small{font-size:15px;font-weight:600}",
       "@media (max-width:700px){.ae-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}",
       ".ae-bars{margin:14px 0 6px;display:grid;gap:9px;max-width:680px}",
-      ".ae-tb{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 4px}",
-      ".ae-tb th{text-align:left;font-weight:600;background:#f3f5f7;border-bottom:1px solid #c9d2db;padding:8px 10px}",
-      ".ae-tb td{border-bottom:1px solid #e3e8ed;padding:8px 10px;vertical-align:top}",
+      ".ae-tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;font-size:14.5px;margin:12px 0 4px;background:#fff}",
+      ".ae-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;border:0;padding:10px 14px}",
+      ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
-      "@media (max-width:560px){.ae-tb thead{display:none}.ae-tb tr{display:block;padding:8px 0;border-bottom:1px solid #e3e8ed}.ae-tb td{display:inline;border:0;padding:0 8px 0 0}.ae-tb td:first-child{display:block;font-weight:600;margin-bottom:2px}.ae-tb td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
+      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -293,10 +293,16 @@
   function areaSlot(id) {
     var isReport = /^\/house-prices\/[a-z0-9]+$/i.test(PATH), isPlace = /^\/estate-agents-[a-z0-9-]+$/i.test(PATH);
     if ((!isReport && !isPlace) || W.__aeSlots[id]) return null;
-    var local = D.getElementById("local"), living = D.getElementById("living");
-    if (!local && !living) return null;
+    // Report and neighbourhood pages that already carry their own section on this (the "Schools, crime and flood
+    // risk" fold on Stoke pages) are left alone, so nothing shows twice.
+    var own = D.getElementById(id);
+    if (own && !own.closest(".ae-d")) { W.__aeSlots[id] = 1; return null; }
+    var local = D.getElementById("local"), living = D.getElementById("living"), selling = D.getElementById("selling");
+    if (!local && !living && !selling) return null;
     W.__aeSlots[id] = 1;
     var det = local ? local.closest("details") : null;
+    var sellFold = !local && !living && selling ? selling.closest("details") || selling : null;
+    if (sellFold && sellFold.tagName === "DETAILS") det = sellFold;
     var holder = D.createElement(det ? "details" : "section");
     if (det) { holder.className = det.className; holder.open = det.open; }
     holder.classList.add("ae-d");
@@ -304,6 +310,7 @@
     var last = W.__aeSlotLast && W.__aeSlotLast.isConnected ? W.__aeSlotLast : null;
     if (last) last.parentNode.insertBefore(holder, last.nextSibling);
     else if (local) { var after = det || local; after.parentNode.insertBefore(holder, after.nextSibling); }
+    else if (sellFold) sellFold.parentNode.insertBefore(holder, sellFold);
     else {
       var nxt = living.nextElementSibling;
       while (nxt && !/^H2$/.test(nxt.tagName)) nxt = nxt.nextElementSibling;
@@ -378,10 +385,11 @@
       function row(s) {
         return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + "</td></tr>";
       }
-      var head = '<table class="ae-tb"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th></tr></thead><tbody>';
+      var head = '<table class="ae-tb rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th></tr></thead><tbody>';
       var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
       h += head + first.map(row).join("") + "</tbody></table>";
-      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more" + (r.n > r.schools.length ? " (of " + (r.n - 8) + ")" : "") + "</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      if (r.n > r.schools.length) h += '<p class="ae-src">These are the ' + r.schools.length + ' largest. <a href="https://get-information-schools.service.gov.uk/" target="_blank" rel="noopener">Find every school on GOV.UK</a>.</p>';
       h += '<p class="ae-src">Living near a school does not guarantee a place: check admissions with the council. Each school\'s page on GOV.UK links to its latest Ofsted report.</p>';
       h += '<p class="ae-src">Source: Department for Education, Get Information about Schools, Open Government Licence. Updated monthly.</p>';
       fillSlot(holder, "schools", "Schools in " + esc(r.name), h);
