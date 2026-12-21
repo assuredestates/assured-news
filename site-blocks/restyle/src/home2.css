@@ -1,0 +1,32 @@
+/* homepage small improvements (21 Dec 2026): news cards with photos and room, subtle motion */
+html.rs .hx-home .egh-news{padding:110px var(--pad) 120px!important}
+html.rs .hx-home .egh-news h2{font-size:clamp(30px,3.2vw,44px)!important;margin:0 0 14px!important}
+html.rs .hx-home .egh-news>p{margin:0 0 44px!important;font-size:17px;color:var(--mute)!important;max-width:560px}
+html.rs .hx-home .egh-row{gap:34px!important}
+html.rs .hx-home .egh-row a{padding:0 0 26px!important;border:1px solid var(--line)!important;overflow:hidden}
+html.rs .hx-home .egh-row a>*{margin-left:26px!important;margin-right:26px!important}
+html.rs .hx-home .egh-row a img.hx-nph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin:0 0 24px!important;transition:transform .6s ease}
+html.rs .hx-home .egh-row a b{font:400 22px/1.25 var(--serif)!important;margin:12px 26px 12px!important}
+html.rs .hx-home .egh-row a small{padding-top:18px!important}
+html.rs .hx-home .egh-all{margin-top:40px!important}
+html.rs .hx-home .hx-tricky{padding-bottom:130px}
+@media (max-width:700px){
+  html.rs .hx-home .egh-news{padding:64px var(--pad) 72px!important}
+  html.rs .hx-home .egh-news>p{margin-bottom:28px!important}
+  html.rs .hx-home .egh-row{gap:20px!important}
+  html.rs .hx-home .egh-row a>*{margin-left:18px!important;margin-right:18px!important}
+  html.rs .hx-home .egh-row a b{margin:10px 18px!important;font-size:20px!important}
+  html.rs .hx-home .hx-tricky{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.rs .hx-home .hx-hero-bg{animation:hxZoom 18s ease-out both}
+  @keyframes hxZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  html.rs .hx-home .hx-rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.rs .hx-home .hx-rv.hx-in-v{opacity:1;transform:none}
+  html.rs .hx-home .hx-rv2{transition-delay:.12s}html.rs .hx-home .hx-rv3{transition-delay:.24s}
+  html.rs .hx-home :is(.hx-ours-card,.hx-areas-grid>a,.egh-row>a,.hx-svc){transition:transform .35s ease,box-shadow .35s ease}
+  html.rs .hx-home :is(.hx-ours-card,.egh-row>a):hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,35,40,.12)}
+  html.rs .hx-home :is(.hx-ours-card,.hx-areas-grid>a,.egh-row>a,.hx-svc):hover img{transform:scale(1.04)}
+  html.rs .hx-home :is(.hx-ours-img,.hx-areas-grid figure,.hx-svc figure){overflow:hidden}
+  html.rs .hx-home :is(.hx-ours-img,.hx-areas-grid figure,.hx-svc figure) img{transition:transform .6s ease}
+}

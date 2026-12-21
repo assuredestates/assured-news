@@ -17,7 +17,7 @@ function lift(c) {
   }
   return out;
 }
-const css = lift(min(rd("base.css") + "\n" + rd("extra.css") + "\n" + rd("pages.css")));
+const css = lift(min(rd("base.css") + "\n" + rd("extra.css") + "\n" + rd("pages.css") + "\n" + rd("home2.css")));
 const js = rd("client.js").replace(/\n\s*/g, "\n").trim();
 const block = rd("block.js").replace("//__PAGES__", () => rd("pages.js").trim()).replace(/__MEDIA_SHA__/g, sha).replace("__CSS__", () => JSON.stringify(css)).replace("__ICONS__", () => rd("icons.json").trim()).replace("__SEARCH__", () => rd("search.json").trim()).replace("__HDR__", () => JSON.stringify(rd("header.html").replace(/>\s+</g, "><").trim()))
   .replace("__HOME__", () => JSON.stringify(rd("home.html").replace(/\n\s*/g, "\n").trim())).replace("__JS__", () => JSON.stringify(js)).replace("__SOLD__", () => JSON.stringify(JSON.parse(rd("sold.json"))));
