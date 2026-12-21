@@ -80,6 +80,7 @@ var CSS = `<style id="rp-css">
 .rp-faq summary{font-weight:700;font-size:17px;cursor:pointer}
 .rp-body .rp-faq p{margin:10px 0 0}
 .rp-ch{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px}
+.rp-more{font-size:14px;line-height:1.7;color:#5B6B7A;margin:4px 0 16px}.rp-more summary{cursor:pointer;font-weight:600;color:#2F4558}.rp-more p{margin:8px 0 0}.rp-more a{color:#2F4558}
 .rp-ch a{border:1.5px solid var(--blue,#12213F);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;line-height:1.3;color:var(--blue,#12213F);text-decoration:none;background:#fff}
 .rp-ch a:hover{background:var(--blue,#12213F);color:#fff}
 .rp-ch a small{font-weight:500;font-size:14px}
@@ -716,9 +717,10 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     `${cheap.d} (${cheap.name}) has the lowest middle price of ${where}'s postcodes, at ${gbp(cheap.med)}.` + (t.low && t.low.length ? ` The most affordable street with at least five sales is ${t.low[0].s} (${t.low[0].d}), at ${gbp(t.low[0].med)}.` : "")
   ]);
   faq.push(["How up to date are these figures?", `They include every sale registered with HM Land Registry up to ${month} and are rebuilt each month. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added.`]);
-  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="/market-reports">All market reports</a></div>`;
+  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="/market-reports">All market reports</a></div>`;
   const h1 = `${name} house prices: sold price report`;
-  const title = `${name} house prices: sold prices to ${month}`;
+  const title0 = `${name} house prices: sold prices to ${month}`;
+  const title = title0.length <= 60 ? title0 : `${name} house prices and sold prices`;
   const descLead = `Homes in ${name} sold for a middle price of ${gbp(t.med)} in the year to ${month}${t.chg ? ", " + (t.chg > 0 ? "up " : "down ") + pctAbs(t.chg) : ""}.`;
   const descFull = descLead + " Sold prices by postcode, type of home and street, from HM Land Registry.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Sold prices by postcode, home type and street.", 158);
@@ -804,7 +806,9 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   faq.push(["How up to date are these figures?", `They include every sale registered with HM Land Registry up to ${month} and are rebuilt each month. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added.`]);
   const near = `<h2 id="nearby">Nearby postcode reports</h2><div class="rp-ch">` + (d.near || []).map((n) => `<a href="${distUrl(n.d)}">${n.d} <small>${esc(n.name)}</small></a>`).join("") + `<a href="${townUrl(d.town)}">${esc(d.town_name)} house prices</a><a href="/market-reports">All market reports</a></div>`;
   const h1 = `${D} house prices: ${d.name}`;
-  const title = `${D} house prices: ${withTown}` + (`${D} house prices: ${withTown}`.length <= 40 ? " | Sold prices by street" : "");
+  let title = `${D} house prices: ${withTown}`;
+  while (title.length > 60 && title.lastIndexOf(", ") > D.length) title = title.slice(0, title.lastIndexOf(", "));
+  if ((title + " | Sold prices by street").length <= 60) title += " | Sold prices by street";
   const desc = clip(`Homes in ${D} (${d.name}) sold for a middle price of ${gbp(d.med)} in the year to ${month}${d.chg ? ", " + (d.chg > 0 ? "up " : "down ") + pctAbs(d.chg) : ""}. Sold prices ${streets.length >= 10 ? `for ${streets.length} streets` : "street by street"}, from HM Land Registry.`, 158);
   const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [d.town_name, townUrl(d.town)], [D, path]];
   const byD = Object.fromEntries(index.districts.map((x) => [x.d, x])), nearD = (d.near || []).map((x) => x.d);
@@ -877,7 +881,11 @@ function streetPage(sd, slug, index, base = "https://assuredestates.co.uk", opt 
     [`What kind of homes are on ${S}?`, types.length === 1 ? `Every home sold there in the last two years was ${TYPE_A[topType.t]}.` : `Going by the last two years of sales, mostly ${TYPE_PL[topType.t].toLowerCase()}: ${num(topType.n)} of ${num(s.n)} sales.` + (s.new ? " Most of those sales were brand-new homes." : "")],
     [`What is my home on ${S} worth?`, `Sold prices on your own street are the best guide, but size, condition and plot change the figure from one home to the next. We send a free written valuation within one working day.`]
   ];
-  const near = `<h2 id="nearby">Other streets in ${D}</h2><div class="rp-ch">` + (s.near || []).map((n) => `<a href="${streetUrl(D.toLowerCase() + "/" + n.u)}">${esc(n.s)} <small>${gbp(n.med)}</small></a>`).join("") + `<a href="${distUrl(D)}">All ${D} streets</a><a href="${townUrl(sd.town)}">${esc(sd.town_name)} house prices</a></div>`;
+  const near = `<h2 id="nearby">Other streets in ${D}</h2><div class="rp-ch">` + (s.near || []).map((n) => `<a href="${streetUrl(D.toLowerCase() + "/" + n.u)}">${esc(n.s)} <small>${gbp(n.med)}</small></a>`).join("") + `<a href="${distUrl(D)}">All ${D} streets</a><a href="${townUrl(sd.town)}">${esc(sd.town_name)} house prices</a></div>` + (() => {
+    const shown = /* @__PURE__ */ new Set([slug, ...(s.near || []).map((n) => n.u)]);
+    const more = Object.keys(sd.streets).filter((u) => !shown.has(u)).sort((a, b) => sd.streets[a].s.localeCompare(sd.streets[b].s));
+    return more.length ? `<details class="rp-more"><summary>Every other street in ${D} (${more.length})</summary><p>` + more.map((u) => `<a href="${streetUrl(D.toLowerCase() + "/" + u)}">${esc(sd.streets[u].s)}</a>`).join(", ") + `</p></details>` : "";
+  })();
   const h1 = `${S}, ${D}: sold house prices`;
   const long = `${S}, ${inTown ? sd.town_name + " " : ""}${D}: sold house prices`;
   const title = long.length <= 60 ? long : h1;
@@ -974,7 +982,8 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
   if (core.length >= 2) faq.push([`Which ${name} postcode has the highest house prices?`, `${dear.d} (${dear.name}) has the highest middle sold price, at ${gbp(dear.med)}. ${cheap.d} (${cheap.name}) has the lowest, at ${gbp(cheap.med)}.`]);
   const near = `<h2 id="nearby">Valuations in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${valUrl(n.slug)}">House valuation in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
   const h1 = `House valuation in ${name}`;
-  const title = `House valuation in ${name}: free, from local sold prices`;
+  const title0 = `House valuation in ${name}: free, from local sold prices`;
+  const title = title0.length <= 60 ? title0 : `Free house valuation in ${name}`;
   const descLead = `What is your home ${inName} worth? Homes here sold for a middle price of ${gbp(t.med)} in the year to ${month}.`;
   const descFull = descLead + " Free instant estimate, written valuation or visit.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, three ways.", 158);
@@ -1048,7 +1057,8 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
   ];
   const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
   const h1 = `Sell your house fast in ${name}`;
-  const title = `Sell my house fast in ${name}: your options compared`;
+  const title0 = `Sell my house fast in ${name}: your options compared`;
+  const title = title0.length <= 60 ? title0 : `Sell my house fast in ${name}`;
   const desc = clip(`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ` + (midDom != null ? `Homes here have been for sale a middle time of ${midDom} days.` : `Homes here sold for a middle price of ${gbp(t.med)}.`), 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [];
@@ -1136,7 +1146,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
     [`Are you an independent estate agent?`, "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you charge anything upfront?", "No. We work on a no sale, no fee basis, and every fee is published before you sign anything."]
   );
-  const near = `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc(n.name)}</a>`).join("") + `<a href="/estate-agents-${p.agents}">Estate agents in ${esc(par.name)}</a><a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a></div>`;
+  const near = `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc(n.name)}</a>`).join("") + `<a href="/estate-agents-${p.agents}">Estate agents in ${esc(par.name)}</a><a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a><a href="${fastUrl(par.slug)}">Sell my house fast in ${esc(par.name)}</a></div>`;
   const h1 = `Estate agents in ${p.full}`;
   const title = [h1 + ": clear fees, no sale no fee", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp(p.med)} in the year to ${month}.`;
@@ -1293,19 +1303,20 @@ function notFoundPage() {
   return { path: "", title: "Report not found", desc: "", h1: "We do not have a report for that place yet", main, noindex: true, status: 404 };
 }
 function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}) {
+  const added = index.added || {}, at = (k) => added[k] && added[k] > index.built ? added[k] : index.built;
   const urls = [
-    "/market-reports",
-    ...index.towns.map((t) => townUrl(t.slug)),
-    ...index.districts.map((d) => distUrl(d.d)),
-    ...index.towns.map((t) => valUrl(t.slug)),
-    ...index.towns.map((t) => fastUrl(t.slug)),
-    ...(index.places || []).map((x) => placeUrl(x.slug)),
-    "/probate-valuation",
-    ...Object.keys(streets).flatMap((d) => streets[d].map((u) => streetUrl(d.toLowerCase() + "/" + u)))
+    ["/market-reports", index.built],
+    ...index.towns.map((t) => [townUrl(t.slug), at("t:" + t.slug)]),
+    ...index.districts.map((d) => [distUrl(d.d), at("d:" + d.d)]),
+    ...index.towns.map((t) => [valUrl(t.slug), at("t:" + t.slug)]),
+    ...index.towns.map((t) => [fastUrl(t.slug), at("t:" + t.slug)]),
+    ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]),
+    ["/probate-valuation", index.built],
+    ...Object.keys(streets).flatMap((d) => streets[d].map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-` + urls.map((u) => `<url><loc>${base}${u}</loc><lastmod>${index.built}</lastmod></url>`).join("\n") + `
+` + urls.map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `
 </urlset>
 `;
 }
