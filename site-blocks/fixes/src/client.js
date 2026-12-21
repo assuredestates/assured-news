@@ -412,7 +412,7 @@
     });
     if(CVNB)cvNoBox(root);
   }
-  var CV_NB=false,CVNB=CV_NB||W.__cvnb===1||/[?&]try=3(&|$)/.test(location.search);
+  var CV_NB=true,CVNB=CV_NB||W.__cvnb===1||/[?&]try=3(&|$)/.test(location.search);
   function cvNoBox(root){
     var f=root.querySelector('.cx-f,.gc-f');if(!f||root.classList.contains('cs-nb'))return;root.classList.add('cs-nb');
     var lead=root.querySelector('.gc-p');if(lead&&/as you type/.test(lead.textContent))lead.textContent=lead.textContent.replace(/^Enter\b/,'Set').replace(/Put in\b/,'Set').replace('as you type','as you move the sliders');
