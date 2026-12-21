@@ -36,21 +36,21 @@ function gcPick(path, idx) {
   if ((m = /^\/estate-agents-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
     const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
     return { k: "sell", pos: "top", h: "What could you walk away with in " + n + "?", price: t && t.med,
-      p: "Put in the price you hope for and the costs of selling." + (t && t.med ? " The sale price starts at the middle price of homes sold in " + n + " in the last 12 months." : ""), more: more("sell") };
+      p: "Slide to the price you hope for and tap your fee." + (t && t.med ? " The sale price starts at the middle price of homes sold in " + n + " in the last 12 months." : ""), more: more("sell") };
   }
   if ((m = /^\/property-auction-([a-z-]+)$/.exec(path)) && GR_TOWNS[m[1]]) {
     const t = grTown(idx, m[1]), n = GR_TOWNS[m[1]];
     return { k: "route", pos: "top", h: "Auction or estate agency in " + n + ": which leaves you more?", price: t && t.med,
-      p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
+      p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
   }
-  if (path === "/estate-agency") return { k: "sell", pos: "top", h: "What could you walk away with?", p: "Put in the price you hope for and the costs of selling.", more: more("sell") };
-  if (path === "/auctions") return { k: "route", pos: "top", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
-  if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell.", more: more("route") };
+  if (path === "/estate-agency") return { k: "sell", pos: "top", h: "What could you walk away with?", p: "Slide to the price you hope for and tap your fee.", more: more("sell") };
+  if (path === "/auctions") return { k: "route", pos: "top", h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
+  if (path === "/landlords-and-investors") return { k: "route", pos: "end", h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go.", more: more("route") };
   if (path === "/buy") return { k: "sdlt", pos: "top", h: "How much stamp duty will you pay?", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf", more: more("sdlt") };
   if ((m = /^\/guides\/([a-z0-9-]+)$/.exec(path))) {
     for (const k of Object.keys(GC_GUIDES)) if (GC_GUIDES[k].includes(m[1])) {
-      const o = { sell: { h: "Work out what you would walk away with", p: "Put in the price you hope for and the costs of selling." },
-        route: { h: "Auction or estate agency: which leaves you more?", p: "Enter the price you expect each way, and what the property costs you each month while it waits to sell." },
+      const o = { sell: { h: "Work out what you would walk away with", p: "Slide to the price you hope for and tap your fee." },
+        route: { h: "Auction or estate agency: which leaves you more?", p: "Slide to your price and tap what fits. The answer changes as you go." },
         sdlt: { h: "Work out your stamp duty", p: "Stamp Duty Land Tax on a home in England.", href: "/buy#gf" },
         abuy: { h: "Work out the full cost of buying at auction", p: "What you pay on auction day and in total if you win a lot.", href: "/auctions#gf" },
         yield: { h: "Work out the rental yield", p: "The yield before mortgage costs and income tax.", href: "/buy#gf" } }[k];

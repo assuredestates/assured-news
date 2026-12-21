@@ -20,11 +20,40 @@ async function run(name, opts, path, fn) {
   } catch (e) { fail++; console.log("  FAIL threw: " + e.message.split("\n")[0]); }
   await s.browser.close();
 }
-const type = async (page, sel, v) => { await page.locator(sel).first().fill(v); await page.locator(sel).first().dispatchEvent("input"); };
+const type = async (page, sel, v) => { await page.evaluate((q) => { const el = document.querySelector(q); const d = el && el.closest("details"); if (d) d.open = true; }, sel); await page.locator(sel).first().fill(v); await page.locator(sel).first().dispatchEvent("input"); };
 async function fillSeller(page) {
   await page.fill('#gf-form [name=name]', "Test Person"); await page.fill('#gf-form [name=phone]', "07700 900123");
   await page.fill('#gf-form [name=postcode]', "st4 5ab"); await page.fill('#gf-form [name=email]', "test@example.com"); await page.fill('#gf-form [name=address]', "1 Test Street");
 }
+
+await run("calculators work by tapping and sliding", {}, "/estate-agents-stoke-on-trent", async (page) => {
+  ok("exact-figure boxes start folded away", (await page.locator("details.gc-fine[open]").count()) === 0);
+  ok("an answer shows with nothing typed", (await text(page, "#gc-out")) === "£161,820", await text(page, "#gc-out"));
+  ok("1% chip starts pressed", (await page.locator('#gc button[data-gc-for=fa][data-v="1"]').getAttribute("aria-pressed")) === "true");
+  await page.locator('#gc button[data-gc-for=fa][data-v="1.5"]').click();
+  ok("tapping 1.5% changes the answer (£160,830)", (await text(page, "#gc-out")) === "£160,830", await text(page, "#gc-out"));
+  ok("and presses that chip only", (await page.locator('#gc button[data-gc-for=fa][aria-pressed=true]').count()) === 1);
+  await page.locator('#gc input[type=range][data-gc-for=p]').fill("300000"); await page.locator('#gc input[type=range][data-gc-for=p]').dispatchEvent("input");
+  ok("sliding the price moves the big figure", (await page.inputValue("#gc-p")) === "300,000", await page.inputValue("#gc-p"));
+  ok("sliding the price changes the answer (£293,400)", (await text(page, "#gc-out")) === "£293,400", await text(page, "#gc-out"));
+  await page.locator('#gc input[type=range][data-gc-for=m]').fill("100000"); await page.locator('#gc input[type=range][data-gc-for=m]').dispatchEvent("input");
+  ok("mortgage slider counts (£193,400)", (await text(page, "#gc-out")) === "£193,400", await text(page, "#gc-out"));
+  ok("colour bar drawn", (await page.evaluate(() => parseFloat(document.getElementById("gc-b1").style.width))) > 50);
+});
+await run("auction calculator by tapping", { phone: true }, "/auctions", async (page) => {
+  await page.locator('#gc button[data-gc-for=pa][data-v="x0.9"]').click();
+  ok("10% lower at auction sets £180,000", (await page.evaluate(() => document.getElementById("gc-pa").value)) === "180,000");
+  await page.locator('#gc input[type=range][data-gc-for=pm]').fill("300000"); await page.locator('#gc input[type=range][data-gc-for=pm]').dispatchEvent("input");
+  ok("auction price follows the slider at 10% lower", (await page.evaluate(() => document.getElementById("gc-pa").value)) === "270,000");
+  await page.locator('#gc button[data-gc-for=h][data-v="500"]').click();
+  ok("monthly cost chip counts", /^£/.test(await text(page, "#gc-om")) && (await text(page, "#gc-om")) === "£293,900", await text(page, "#gc-om"));
+});
+await run("stamp duty by tapping", { phone: true }, "/buy", async (page) => {
+  await page.locator('#gc button[data-gc-for=t][data-v="ftb"]').click();
+  ok("first-time buyer tap is £0 at £250,000", (await text(page, "#gc-out")) === "£0", await text(page, "#gc-out"));
+  await page.locator('#gc button[data-gc-for=nr][data-v="1"]').click();
+  ok("non-resident tap adds 2% (£5,000)", (await text(page, "#gc-out")) === "£5,000", await text(page, "#gc-out"));
+});
 
 await run("town page", {}, "/estate-agents-stoke-on-trent", async (page, s) => {
   ok("seller form in the side column", (await page.locator("aside.side #gf-form[data-v=seller]").count()) === 1);
@@ -84,7 +113,7 @@ await run("route calculator", {}, "/calculators/auction-or-estate-agent", async 
 await run("buy page", {}, "/buy", async (page, s) => {
   ok("buyer form present once", (await page.locator("#gf-form[data-v=buyer]").count()) === 1);
   ok("stamp duty: £250,000 moving home is £2,500", (await text(page, "#gc-out")) === "£2,500", await text(page, "#gc-out"));
-  await page.selectOption("#gc-t", "ftb"); ok("first-time buyer is £0", (await text(page, "#gc-out")) === "£0", await text(page, "#gc-out"));
+  await page.evaluate(() => { const d = document.querySelector("#gc-t").closest("details"); if (d) d.open = true; }); await page.selectOption("#gc-t", "ftb"); ok("first-time buyer is £0", (await text(page, "#gc-out")) === "£0", await text(page, "#gc-out"));
   await page.selectOption("#gc-t", "add"); ok("extra property is £15,000", (await text(page, "#gc-out")) === "£15,000", await text(page, "#gc-out"));
   await page.selectOption("#gc-t", "ftb"); await type(page, "#gc-p", "425000");
   ok("first-time buyer at £425,000 is £6,250", (await text(page, "#gc-out")) === "£6,250", await text(page, "#gc-out"));
