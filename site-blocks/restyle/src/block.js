@@ -378,7 +378,7 @@ async function rsHtml(html, path, mapped) {
     }
   }
   h = rsFees(h, p);
-  h = rsWords(rsTop(rsNews(rsHub(h, p), p), p));
+  h = rsPortals(rsWords(rsTop(rsNews(rsHub(h, p), p), p)));
   if (home) {
     h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the Midlands</title>");
     h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the Midlands. Every fee published, no sale no fee."');
