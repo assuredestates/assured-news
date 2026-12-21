@@ -477,7 +477,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var box = D.createElement("div");
       box.id = id;
       box.className = "ae-book";
-      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within one working day of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
+      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within 72 hours of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
       css();
       return box;
     }
@@ -543,7 +543,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
 var BOOK_PATH = "/book-a-valuation";
 var FRAME_PATH = "/glossary";
 var TITLE = "Book a Free Valuation Visit | Assured Estates";
-var DESC = "Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written valuation within one working day, for estate agency and auction.";
+var DESC = "Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written valuation within 72 hours, for estate agency and auction.";
 function bookEmbed(env) {
   const u = String(env.BOOK_EMBED || "").trim();
   if (!/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_\-]+/.test(u)) return "";
@@ -556,7 +556,7 @@ function bookingMain(embed, shortUrl) {
   const open = shortUrl || embed.replace(/[?&]gv=true/, "");
   return `<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs"><a href="/">Home</a><span>/</span>Book a valuation</div> <div class="layout"><article class="ae-bk">
 <h1>Book a free valuation visit</h1>
-<p class="lede">Pick a time that suits you, Monday to Saturday between 8am and 6pm, at least five days ahead. We come to your home, then send a written valuation within one working day of the visit, for both estate agency and auction, with our recommendation.</p>
+<p class="lede">Pick a time that suits you, Monday to Saturday between 8am and 6pm, at least five days ahead. We come to your home, then send a written valuation within 72 hours of the visit, for both estate agency and auction, with our recommendation.</p>
 <p class="ae-bk-soon">Need us sooner? Call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
 <div class="meta"><span><b>Free, no obligation</b></span><span>About an hour</span><span>Staffordshire and the Midlands</span></div>
 <div class="ae-bk-frame"><iframe src="${esc(embed)}" title="Choose a time for your valuation visit" loading="lazy"></iframe></div>
@@ -565,7 +565,7 @@ function bookingMain(embed, shortUrl) {
 <ol class="ae-bk-steps">
 <li><b>We call you to confirm your booking</b><span>You also get an email straight away with the date, the time and how to change it if you need to.</span></li>
 <li><b>We visit your home</b><span>We look round, ask what you want from the sale and talk you through selling on the open market or at auction.</span></li>
-<li><b>Your written valuation within one working day</b><span>For both routes, with our recommendation. There is no obligation to go ahead.</span></li>
+<li><b>Your written valuation within 72 hours</b><span>For both routes, with our recommendation. There is no obligation to go ahead.</span></li>
 </ol>
 <p>Prefer not to book online? <a href="/sell#form">Use the valuation form</a> and we will arrange a time with you, or get an <a href="/instant-valuation">instant online estimate</a> first.</p>
 <p class="ae-bk-small">Bookings are made through Google Calendar. We use your details only to arrange and carry out your valuation. <a href="/privacy">Privacy notice</a>.</p>

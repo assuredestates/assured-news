@@ -476,7 +476,7 @@
       var box = D.createElement("div");
       box.id = id;
       box.className = "ae-book";
-      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within one working day of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
+      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within 72 hours of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
       css();
       return box;
     }
