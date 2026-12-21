@@ -238,7 +238,13 @@ const GF_BOX_RE = {
   auction: /<div class="box"><h3>Hear about our first auction<\/h3>[\s\S]*?<\/div>/,
 };
 function gfAfter(h, path) {
-  if (h.includes('id="gf-form"') || h.includes('id=\\"gf-form\\"')) return h;
+  if (h.includes('id=\\"gf-form\\"')) return h;
+  if (h.includes('id="gf-form"')) {
+    // Another block already placed the form markup (e.g. the How we market pages): make sure it has its script and styles,
+    // or submitting would just reload the page with the details in the address.
+    if (h.includes("__aeGfGo = go")) return h;
+    return grBody(grHead(h, GF_CSS, "gf-css"), grFn(GF_SCRIPT, typeof LB_SITEKEY === "string" ? LB_SITEKEY : ""));
+  }
   const FOOT = '<footer id="ae-foot"', TFOOT = '<footer id=\\"ae-foot\\"';
   if (grCount(h, FOOT) !== 1) return h;
   const a = h.indexOf('<aside class="side">'), z = a < 0 ? -1 : h.indexOf("</aside>", a);
@@ -1784,7 +1790,7 @@ async function grAfter(html, path) {
     try { idx = await grIndex(); } catch (e) {}
     try { h = gqAfter(h, p); } catch (e) {}
     try { h = await gcAfter(h, p, idx); } catch (e) {}
-    try { h = guAfter(h, p); } catch (e) {}
+    try { h = gfAfter(h, p); } catch (e) {}
     try { h = gxAfter(h, p); } catch (e) {}
     try { h = await giAfter(h, p); } catch (e) {}
     try { h = glAfter(h, p, idx); } catch (e) {}
