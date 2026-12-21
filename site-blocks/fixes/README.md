@@ -115,7 +115,7 @@ Approved by the owner's card on 21 December 2026 at 00:01 UTC ("All five").
   short plain list becomes a numbered stage with tiles. The hub and the seven section lists are not touched.
 - `/fees` and `/sell` build themselves in the browser, so their new parts are made there (`pxFees`, `pxFeesMore`,
   `pxSell`): the server only adds the picture styles and a `template#px-strip` holding the sold strip. Other scripts
-  add parts to `/fees` after it is built, so `pxFeesMore` runs again whenever the page changes and each step does
+  add parts to `/fees` after it is built (and turn its questions into a tap-to-open list themselves, so those are left alone), so `pxFeesMore` runs again whenever the page changes and each step does
   nothing once done. Old parts are hidden with `pxOff` (inline `display:none !important`), because `hidden` loses to
   the page's inline styles.
 - `PX_STOP` (an empty hidden element with the class `ae-hero-img`) tells `/ae-media.js` not to add a second top photo.

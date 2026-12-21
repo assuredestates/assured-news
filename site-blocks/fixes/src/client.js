@@ -282,7 +282,8 @@
     var cmp=[].filter.call(page.querySelectorAll('h2'),function(h){return /How that compares/.test(h.textContent);})[0];
     if(cmp){var box=cmp.parentElement,f=pxFold('How that compares with other agents and auction houses'),kids=[].filter.call(box.children,function(c){return c!==cmp;});box.replaceChild(f,cmp);kids.forEach(function(c){f.lastChild.appendChild(c);});}
     var q=pxSecs(page).filter(function(s){return pxHas(s,/Fee questions/);})[0];
-    if(q){[].forEach.call(q.querySelectorAll('h3'),function(h){if(h.closest('details'))return;var w=h.parentElement;if(!w||w===q||w.querySelector('h2'))return;var d=pxFold(h.textContent,1,!q.querySelector('details'));w.removeChild(h);while(w.firstChild)d.lastChild.appendChild(w.firstChild);w.parentNode.replaceChild(d,w);});
+    // The questions are left to the page, which turns them into its own tap-to-open list.
+    if(q){
       if(PXSTRIP&&!page.querySelector('.px-sold')){var s=pxEl(PXSTRIP);if(s){s.classList.add('px-b');q.parentNode.insertBefore(s,q);}}}
   }
   function pxSell(page){
