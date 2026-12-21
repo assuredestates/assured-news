@@ -1,0 +1,210 @@
+{
+  "id": "2026-12-20",
+  "week_ending": "2026-12-20",
+  "publish_at": "2026-12-22T07:00:00+00:00",
+  "title": "Interest rates held at 4% as sellers cut asking prices",
+  "summary": "The Bank of England kept interest rates at 4% by a single vote, and inflation held at 3.6%. Asking prices for newly listed homes fell 2.9% in December, although official figures show sold prices in the West Midlands up 1.2% on a year ago. A new landlord register has opened in our region first.",
+  "stories": [
+    {
+      "slug": "interest-rates",
+      "category": "Interest rates",
+      "headline": "Bank of England holds interest rates at 4% by a single vote",
+      "paras": [
+        "The Bank of England kept Bank Rate at 4% on Thursday 17 December. It was close: the committee voted 5 to 4, and the four in the minority wanted a rise to 4.25%.",
+        "Inflation helped the case for holding. Figures out the day before showed prices rising 3.6% in the year to November, the same as in October and a touch below the 3.7% many forecasters expected. The Bank now thinks inflation will peak at around 4% in the middle of 2027, rather than the 5% or so it expected in November.",
+        "It also said a further rise as soon as February is possible. The next decision is on Thursday 4 February."
+      ],
+      "for_you": "A hold means no change for buyers on tracker or variable rates, and it takes some pressure off fixed rates. Buyers' budgets look steadier going into the new year than they did a month ago, though a rise in February has not been ruled out.",
+      "sources": [
+        {
+          "name": "Bank of England, Monetary Policy Summary, December 2026",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+          "date": "2026-12-17"
+        },
+        {
+          "name": "Moneyfactscompare (ONS inflation figures, November 2026)",
+          "url": "https://moneyfactscompare.co.uk/news/money/uk-inflation-november-2026/",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "slug": "house-prices",
+      "category": "House prices",
+      "headline": "Asking prices see their biggest monthly fall since 2012, but sold prices hold up",
+      "paras": [
+        "Rightmove says the average asking price of homes newly put up for sale fell 2.9% in December, or £10,479, to £353,791. Asking prices usually dip before Christmas, but this is the largest monthly fall since 2012, and it leaves them 1.2% lower than at the end of 2025.",
+        "Sellers have plenty of competition. There are 7% more homes for sale than a year ago and 10% fewer sales being agreed. Rightmove expects asking prices to fall a further 1% by the end of 2027, with London down 2% and Scotland up 2%.",
+        "Sold prices tell a calmer story. The official index, which is based on completed sales, puts the average UK home at £273,000 in October, 1.1% higher than a year earlier. The West Midlands average is £251,745, up 1.2% on the year. Locally, prices rose 4.9% in Walsall, 3.9% in Coventry, 2.8% in Wolverhampton, 1.5% in Warwickshire, 1.0% in Stoke-on-Trent and 0.8% in Staffordshire. Solihull was almost flat, up 0.2%, and Birmingham slipped 0.7%."
+      ],
+      "for_you": "New sellers are pricing lower to catch buyers' attention, so a price that looked right in the autumn can now look high next to the home down the road. Sold prices in our region are still edging up, so an asking price based on what similar homes nearby have actually sold for is the one buyers respond to.",
+      "sources": [
+        {
+          "name": "ITV News (Rightmove House Price Index, December 2026)",
+          "url": "https://www.itv.com/news/2026-12-13/christmas-bargains-for-home-buyers-as-average-asking-price-slides-by-10000",
+          "date": "2026-12-14"
+        },
+        {
+          "name": "The Negotiator (Rightmove figures)",
+          "url": "https://thenegotiator.co.uk/news/uk-housing-market-news/asking-prices-hit-by-largest-drop-since-2012-rightmove/",
+          "date": "2026-12-14"
+        },
+        {
+          "name": "HM Land Registry, UK House Price Index summary, October 2026",
+          "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-summary-october-2026",
+          "date": "2026-12-16"
+        },
+        {
+          "name": "HM Land Registry, UK House Price Index England, October 2026",
+          "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "slug": "mortgage-rates",
+      "category": "Mortgages",
+      "headline": "Lenders keep trimming mortgage rates",
+      "paras": [
+        "Several big lenders cut fixed rates again this week. From 15 December, Barclays lowered its two-year fix for buyers with a 10% deposit from 5.46% to 5.21% (with an £899 fee), and its fee-free five-year fix for buyers with a 20% deposit from 5.52% to 5.24%.",
+        "Santander made a mix of changes on the same day. It cut some deals for buyers with smaller deposits, including its fee-free two-year fix for home movers with a 10% deposit, down 0.13 percentage points to 5.44%, but nudged up some rates for buyers with a 40% deposit.",
+        "NatWest lowered rates for existing customers borrowing more by up to 0.15 percentage points, and a specialist buy-to-let lender reduced up to 40 of its rates by as much as 0.2 percentage points. Rightmove puts the average two-year fixed rate at 5.45%, down from 5.51% a month ago."
+      ],
+      "for_you": "Rates for buyers with small deposits are coming down, which helps first-time buyers, and they sit at the bottom of most chains. When an offer comes in, it is worth asking whether the buyer already has a mortgage agreed in principle.",
+      "sources": [
+        {
+          "name": "Mortgage Solutions lender round-up (14 December)",
+          "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/14/santander-makes-mix-of-rate-cuts-and-increases-barclays-slashes-rates-round-up/",
+          "date": "2026-12-14"
+        },
+        {
+          "name": "Mortgage Solutions lender round-up (17 December)",
+          "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/17/accord-and-natwest-cut-mortgage-rates-round-up/",
+          "date": "2026-12-17"
+        },
+        {
+          "name": "Mortgage Solutions (buy-to-let rate cuts)",
+          "url": "https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/18/foundation-cuts-btl-rates/",
+          "date": "2026-12-18"
+        },
+        {
+          "name": "Property Investor Today (Rightmove mortgage tracker)",
+          "url": "https://www.propertyinvestortoday.co.uk/breaking-news/2026/12/asking-prices-to-drop-1-next-year/",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "landlord-register",
+      "category": "Landlords",
+      "headline": "New landlord register opens, and the West Midlands goes first",
+      "paras": [
+        "The government's new register of private landlords in England opened on 15 December, starting in the West Midlands. That region includes Staffordshire, Stoke-on-Trent, Birmingham, the Black Country, Coventry, Solihull and Warwickshire. Landlords with rented homes here have until 14 March 2027 to register themselves and each property. It goes by where the property is, not where the landlord lives.",
+        "Registration costs £65 for each property and has to be renewed every year. Landlords are asked for details of the property and the tenancy and, where they apply, the gas safety record, electrical safety documents and energy performance certificate. Those who miss the deadline risk a fine.",
+        "The register is part of the Renters' Rights Act. Other regions follow one at a time, with the last deadline in November 2027."
+      ],
+      "for_you": "If you let a home in our area, this is one more job and one more yearly cost, with a deadline less than three months away. If it tips you towards selling, the certificates you gather for the register are the same ones a buyer's solicitor will ask to see.",
+      "sources": [
+        {
+          "name": "GOV.UK Housing Hub: Landlords, renting is changing",
+          "url": "https://housinghub.campaign.gov.uk/renting-is-changing/",
+          "date": "2026-12-17"
+        },
+        {
+          "name": "The Landlords Guild (register timetable and fee)",
+          "url": "https://england.landlordsguild.com/article/landlord-register-rollout-starts-in-december",
+          "date": "2026-12-15"
+        },
+        {
+          "name": "Kamma (which council areas are in the West Midlands region)",
+          "url": "https://www.kammadata.com/prs-database/west-midlands/",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "new-homes",
+      "category": "New homes",
+      "headline": "Housebuilding starts jump, and £60 billion is promised for council homes",
+      "paras": [
+        "Builders started an estimated 150,330 new homes in England in the year to the end of September, 26% more than the year before, according to government figures published on 17 December. The number of homes finished rose 3% to 146,150.",
+        "In the West Midlands, starts rose 24% to 13,330, but completions fell 10% to 11,230, the largest fall of any region. The statisticians urge some caution on the starts figures: builders may have begun work early to get ahead of a building safety levy that came in on 1 October.",
+        "On the same day the Prime Minister announced a £60 billion fund for council and other affordable homes over the next ten years, starting in April 2028. It brings together an existing £40 billion programme with extra money for council housing."
+      ],
+      "for_you": "More sites being started means more brand new homes competing for buyers in a year or two. For now, fewer new homes were finished in our region than a year ago, which leaves more buyers looking at existing homes like yours.",
+      "sources": [
+        {
+          "name": "Ministry of Housing, Communities and Local Government, Housing supply: indicators of new supply, July to September 2026",
+          "url": "https://www.gov.uk/government/statistics/housing-supply-indicators-of-new-supply-england-july-to-september-2026/housing-supply-indicators-of-new-supply-england-july-to-september-2026",
+          "date": "2026-12-17"
+        },
+        {
+          "name": "GOV.UK, Prime Minister's Office announcement",
+          "url": "https://www.gov.uk/government/news/pm-announces-60bn-fund-for-biggest-council-house-building-revolution-in-40-years-17-december-2026",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "stoke-local-plan",
+      "category": "Stoke-on-Trent",
+      "headline": "Stoke-on-Trent's plan for at least 19,040 homes heads to the government",
+      "paras": [
+        "Stoke-on-Trent councillors voted on 17 December to send the city's Local Plan for independent examination. The plan covers 2020 to 2040 and sets out where at least 19,040 new homes should go, using previously developed land first.",
+        "Councillors rejected a proposal to wait until a regional mayor is elected in May 2028. Those in favour of waiting wanted more time to look at roads and other infrastructure, while council leaders said a delay would leave the city more open to unplanned development.",
+        "The council aims to submit the plan by the end of December. An independent inspector will then test whether it is sound before it can be adopted."
+      ],
+      "for_you": "A Local Plan decides where homes can be built for years to come. If you own land or a property with development potential in the city, or live beside a proposed site, the plan's maps are worth a look, because being included can change what a site is worth.",
+      "sources": [
+        {
+          "name": "Planning Geek (full council vote)",
+          "url": "https://www.planninggeek.co.uk/2026/stoke-local-plan/",
+          "date": "2026-12-19"
+        },
+        {
+          "name": "Stoke-on-Trent City Council",
+          "url": "https://www.stoke.gov.uk/news/article/2211/blueprint_for_city_growth_and_regeneration_set_to_be_submitted_to_government",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "auctions",
+      "category": "Auctions",
+      "headline": "More lots go to auction, and buyers get choosier",
+      "paras": [
+        "Auction houses offered 3,048 residential lots in November, 15.7% more than a year earlier, and sold 1,936 of them, up 8.8%. The figures come from the Essential Information Group, which tracks auction results nationally. Residential sales raised £371.3m, up 3.5%.",
+        "With more lots to choose from, a smaller share found a buyer: 63.5%, against 67.6% a year ago. The West Midlands is holding up better than the country as a whole. Over the three months to November, 70.9% of lots offered in the region sold, compared with 65.5% nationally."
+      ],
+      "for_you": "Auction buyers are active but selective, so a realistic guide price and a complete legal pack matter more than ever. Our first online auction is in late June 2027, and you can book a free auction appraisal now.",
+      "sources": [
+        {
+          "name": "Essential Information Group, auction newsletter, December 2026",
+          "url": "https://www.eigpropertyauctions.co.uk/news/newsletter/2026/december"
+        },
+        {
+          "name": "The Negotiator (auction figures for November 2026)",
+          "url": "https://thenegotiator.co.uk/news/residential-auction-sales-rise-8-8-year-on-year/",
+          "date": "2026-12-17"
+        }
+      ]
+    }
+  ],
+  "coming_up": [
+    {
+      "date": "2027-01-20",
+      "text": "Inflation figures for December and official house price figures for November"
+    },
+    {
+      "date": "2027-02-04",
+      "text": "Bank of England interest rate decision"
+    },
+    {
+      "date": "2027-03-14",
+      "text": "Deadline for landlords to register rented homes in the West Midlands"
+    },
+    {
+      "text": "Your First Home scheme: pre-registration expected to open by the end of December"
+    }
+  ]
+}
