@@ -689,10 +689,10 @@ function localDataLinks(t, name) {
   let links;
   if (LD_TOWNS.has(t.slug)) {
     links = [a(`/local-data/schools#${t.slug}`, `Schools in ${esc(name)}`), a(`/local-data/stations#${t.slug}`, `Train and tram stations`),
-      a(`/local-data/crime#${t.slug}`, `Crime in ${esc(name)}`), a("/local-data/air-quality", "Air quality"),
+      a(`/local-data/crime#${t.slug}`, `Crime in ${esc(name)}`), a("/local-data/council-tax", "Council tax bands"), a("/local-data/air-quality", "Air quality"),
       a("/local-data/mortgage-rates", "Mortgage rates today"), a("/local-data/commercial-rents", "Commercial rents")];
   } else if (LD_COUNTIES.has(t.slug)) {
-    links = [a(`/local-data/air-quality#${t.slug}`, `Air quality in ${esc(name)}`), a("/local-data/schools", "Schools by town"),
+    links = [a(`/local-data/council-tax#${t.slug}`, `Council tax in ${esc(name)}`), a(`/local-data/air-quality#${t.slug}`, `Air quality in ${esc(name)}`), a("/local-data/schools", "Schools by town"),
       a("/local-data/stations", "Stations by town"), a("/local-data/crime", "Crime by town"), a("/local-data/mortgage-rates", "Mortgage rates today")];
   } else return "";
   return `<h2 id="more-data">More local data</h2><div class="rp-ch">${links.join("")}<a href="/local-data">All local data</a></div>`;
