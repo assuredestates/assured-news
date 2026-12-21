@@ -360,6 +360,7 @@
     bar.setAttribute('aria-label',name+': '+say.join(', '));
   }
   function cvDraw(ul,rule){
+    if(ul.parentNode&&ul.parentNode.querySelector('.gc-bar'))return;
     var box=cvBox(ul,'',rule.cap,'<div class="cb-bar" role="img"></div>'),rows=rule.pick(cvRows(ul)),whole=0,parts=[];
     [].forEach.call(ul.querySelectorAll('.cb-dot'),function(d){d.parentNode.removeChild(d);});
     rows.forEach(function(x,i){if(x.v==null)return;whole+=x.v;parts.push([x.label,x.v,i]);
