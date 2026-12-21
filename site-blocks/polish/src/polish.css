@@ -61,3 +61,7 @@ html.rs .hx-home .hx-rv2:not(#po2n1),html.rs .hx-home .hx-rv3:not(#po2n1){transi
    footer line so the round chat button does not sit on it at the end of the page. */
 @media (max-width:999px){html.rs footer#ae-foot .aef-cols>.aef-col:first-child:not(#po2n1):not(#po2n2){max-width:none}}
 @media (max-width:699px){html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#po2n1){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+/* Homepage "See all our fees": no extra left margin (the text already has a space), so when it wraps onto its own
+   line on phones it lines up with the sentence above; a thin underline so it reads as a link. */
+html.rs .hx-home .hx-steps-fee a:last-child:not(#po2n1){margin-left:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:699px){html.rs .hx-home .hx-steps-fee a:last-child:not(#po2n1){display:table;margin-top:10px}}
