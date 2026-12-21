@@ -154,3 +154,29 @@ function swap(f,l){
     b.click();
   }).catch(function(){});
 })();
+/* News dropdown: fill the latest three editions from /news (21 Dec 2026) */
+(function(){
+  var p=document.querySelector('.nv-news .nv-p');if(!p||!window.fetch||!window.DOMParser)return;
+  var done=false;
+  function fill(){
+    if(done)return;done=true;
+    fetch('/news',{credentials:'omit'}).then(function(r){return r.ok?r.text():'';}).then(function(h){
+      if(!h)return;var d=new DOMParser().parseFromString(h,'text/html'),seen={},out=[];
+      [].forEach.call(d.querySelectorAll('a[href]'),function(a){
+        var m=(a.getAttribute('href')||'').match(/^\/news\/(\d{4})-(\d\d)-(\d\d)\/?$/);if(!m||seen[m[0]])return;
+        var t=(a.querySelector('h2,h3,strong')||a).textContent.replace(/\s+/g,' ').replace(/^\s*Week ending \d{1,2} [A-Za-z]+ \d{4}\s*/,'').trim();if(t.length<12||t.length>140)return;
+        seen[m[0]]=1;out.push({h:'/news/'+m[1]+'-'+m[2]+'-'+m[3],t:t,d:new Date(+m[1],+m[2]-1,+m[3])});
+      });
+      if(out.length<2)return;
+      var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var ls=p.querySelectorAll('.nv-ed');
+      out.slice(0,ls.length).forEach(function(e,i){
+        var l=ls[i],k='Week ending '+e.d.getDate()+' '+M[e.d.getMonth()];
+        l.setAttribute('href',e.h);l.dataset.k=k;l.dataset.t=e.t;
+        l.querySelector('small').textContent=k;l.querySelector('strong').textContent=e.t;
+        if(i===0){var f=p.querySelector('.nv-f');f.setAttribute('href',e.h);f.querySelector('small').textContent=k;f.querySelector('strong').textContent=e.t;f.dataset.cur='';}
+      });
+    }).catch(function(){});
+  }
+  var it=p.parentNode;it.addEventListener('mouseenter',fill);it.addEventListener('focusin',fill);
+})();
