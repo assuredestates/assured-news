@@ -194,7 +194,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         else { inp.value = h.s.split(",").slice(0, -2).join(",").trim() || h.s; }
       });
     }
-    inp.addEventListener("input", function () { inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); timer = setTimeout(look, 220); });
+    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); timer = setTimeout(look, 220); });
     inp.addEventListener("focus", function () { if (!inp.value.trim()) { clearTimeout(timer); timer = setTimeout(look, 150); } });
     inp.addEventListener("keydown", function (e) {
       if (list.hidden) return;
