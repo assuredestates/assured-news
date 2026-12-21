@@ -12,9 +12,10 @@ export function esc(s) {
 export function fillFrame(frame, { path, title, desc, crumbs, main, ld }) {
   const a = frame.indexOf("<main"), b = frame.indexOf("</main>");
   if (a < 0 || b < a || frame.indexOf("<main", a + 5) !== -1) return null;
-  let html = frame.slice(0, a) + main + frame.slice(b + 7);
+  // Only the part before <main> (head and header) needs changing, so the page body is not searched.
+  let head = frame.slice(0, a);
   const url = SITE_URL + path;
-  html = html
+  head = head
     .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc) + '">')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
@@ -28,9 +29,12 @@ export function fillFrame(frame, { path, title, desc, crumbs, main, ld }) {
     .concat((crumbs || []).map(([name, p], i) => ({ "@type": "ListItem", position: i + 2, name, item: SITE_URL + p })));
   const blocks = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items }].concat(ld || []);
   const tags = blocks.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, "\\u003c") + "</script>").join("");
+  const LD = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
   let first = true;
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => (first ? ((first = false), tags) : ""));
-  if (first) html = html.replace("</head>", tags + "</head>");
+  head = head.replace(LD, () => (first ? ((first = false), tags) : ""));
+  let tail = frame.slice(b + 7).replace(LD, () => (first ? ((first = false), tags) : ""));
+  if (first) head = head.replace("</head>", tags + "</head>");
+  const html = head + main + tail;
   return html;
 }
 
