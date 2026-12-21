@@ -216,3 +216,47 @@ html.rs :is(a.hx-btn,button.hx-btn,a.btn,a.px-btn,a.gc-go,a.gf-btn,a.gf-call,a.a
 @media (max-width:380px){html.rs .hx-name .hx-wm{height:26px}html.rs .hx-tools{gap:8px}html.rs .hx-srch{width:32px;height:32px;margin-right:0}html.rs .hx-srch svg{width:20px;height:20px}html.rs .hx-wa,html.rs .hx-acct{width:32px;height:32px}html.rs .hx-wa svg{width:18px;height:18px}html.rs .hx-acct svg{width:17px;height:17px}html.rs .hx-burger{width:38px;height:38px}}
 /* tablet: no separate calculators button in the header; Calculators stays in the menu (thanby 21 Dec 2026) */
 html.rs .hx-hdr .hx-calcb{display:none!important}
+/* computer header: five headings with interactive dropdowns (thanby card "Yes, build it" 21 Dec 2026) */
+@media (min-width:1261px){
+html.rs .hx-hdr .hx-menu,html.rs .hx-hdr .hx-div{display:none!important}
+.hx-words.nv{display:flex;gap:4px;align-items:center;position:relative}
+.nv>.nv-i{position:static}
+.nv .nv-h{display:inline-flex;align-items:center;gap:7px;padding:12px 14px;font:500 16px/1 var(--sans);color:inherit!important;text-decoration:none!important;position:relative}
+.nv .nv-h i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.8;transition:transform .25s}
+.nv .nv-h::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:#9FB4C6;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nv-i.on .nv-h::after{transform:scaleX(1)}
+.nv-i.on .nv-h i{transform:translateY(1px) rotate(225deg)}
+.nv-p{position:absolute;top:calc(100% + 14px);left:0;width:760px;background:#fff;color:#1E2328;box-shadow:0 24px 60px rgba(18,21,25,.28);display:none;grid-template-columns:1fr 250px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.nv-p.two{width:900px}
+.nv-i.on .nv-p{display:grid;opacity:1;transform:none}
+.nv-ls{padding:18px;display:grid;gap:2px;align-content:start}
+.nv-p.two .nv-ls{grid-template-columns:1fr 1fr}
+.nv-l{display:flex;gap:14px;align-items:flex-start;padding:12px;text-decoration:none!important;color:#1E2328!important;transition:background .2s}
+.nv-l:hover,.nv-l.hv{background:#F1F4F7}
+.nv-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;background:#E8EEF3;color:#2F4558;transition:background .2s,color .2s}
+.nv-l:hover .nv-ic,.nv-l.hv .nv-ic{background:#2F4558;color:#fff}
+.nv-ic svg{width:21px;height:21px}
+.nv-l strong{display:block;font:600 15px/1.25 var(--sans)}
+.nv-l em{display:block;font:400 13px/1.4 var(--sans);font-style:normal;color:#5B636B;margin-top:3px}
+.nv-f{position:relative;display:block;overflow:hidden;text-decoration:none!important;color:#fff!important;min-height:300px}
+.nv-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nv-f:hover img{transform:scale(1.05)}
+.nv-f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,25,0) 30%,rgba(18,21,25,.85))}
+.nv-f span{position:absolute;left:20px;right:20px;bottom:20px;z-index:1}
+.nv-f small{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#C9D6E1;margin-bottom:8px}
+.nv-f strong{display:block;font:400 22px/1.2 var(--serif,Georgia,serif)}
+.nv-f b{display:inline-block;margin-top:14px;font:600 14px/1 var(--sans);border-bottom:1px solid currentColor;padding-bottom:4px}
+}
+@media (min-width:1261px){
+.nv-f img.nv-old{opacity:0;transition:opacity .35s}
+.nv-f img{transition:transform .6s,opacity .35s}
+.nv-f span{transition:opacity .25s,transform .25s}
+.nv-f.sw span{opacity:0;transform:translateY(6px)}
+.nv-l{position:relative}
+.nv-l::after{content:"→";position:absolute;right:12px;top:50%;transform:translate(-6px,-50%);opacity:0;color:#2F4558;transition:opacity .2s,transform .2s;font:500 16px/1 var(--sans)}
+.nv-l:hover::after,.nv-l.hv::after{opacity:1;transform:translate(0,-50%)}
+.nv-p.two .nv-l::after{display:none}
+}
+@media (min-width:1261px){html.rs .nv a.nv-l,html.rs .nv a.nv-f,html.rs .nv a.nv-h{border-bottom:0!important;box-shadow:none!important;background-image:none!important}html.rs .nv-i.on a.nv-h{text-decoration:none!important}}
+@media (min-width:1261px){html.rs .nv .nv-f{min-height:320px!important;display:block!important}html.rs .nv .nv-f strong,html.rs .nv .nv-f b{color:#fff!important}html.rs .nv .nv-f small{color:#C9D6E1!important}}
+@media (min-width:1261px) and (hover:hover){.nv-i:hover .nv-p,.nv-i:focus-within .nv-p{display:grid;opacity:1;transform:none}}
