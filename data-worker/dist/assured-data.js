@@ -48,6 +48,23 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
       ".ae-rate b{white-space:nowrap}",
       ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      "html body .ae-nr{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}",
+      "html body .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a545e;margin:0 0 14px}",
+      "html body .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      "html body .ae-nr-t{background:#fff;border:1px solid #e1e6eb;border-radius:10px;padding:14px 16px 13px}",
+      "html body .ae-nr-t b{display:block;font-size:30px;line-height:1.1;font-weight:600;color:#1e2328;margin:0 0 8px}",
+      "html body .ae-nr-t span{display:block;font-size:15px;line-height:1.4;color:#1e2328}",
+      "html body .ae-nr-t small{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px}",
+      "html body .ae-nr-f{font-size:13px;line-height:1.55;color:#5b6570;margin:16px 0 0}",
+      "html body .ae-book{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:22px 0 26px;padding:18px 20px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa}",
+      "html body .ae-book-tx b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:#1e2328;margin:0 0 4px}",
+      "html body .ae-book-tx span{display:block;font-size:14.5px;line-height:1.5;color:#4a545e}",
+      "html body a.ae-book-btn{flex:none;display:inline-block;background:#2f4558;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:14px 20px;border-radius:8px;white-space:nowrap}",
+      "html body a.ae-book-btn:hover{background:#22364a;color:#fff}",
+      "html body .ae-book-alt{font-size:14px;line-height:1.5;margin:12px 0 0;text-align:center;color:#4a545e}",
+      "html body .ae-book-alt a{color:#2f4558;text-decoration:underline;font-weight:600}",
+      "@media (max-width:640px){html body .ae-book{display:block;padding:16px}html body a.ae-book-btn{display:block;text-align:center;margin-top:14px}}",
+      "@media (max-width:640px){html body .ae-nr{padding:16px 16px 14px;margin:24px 0 30px}html body .ae-nr-g{grid-template-columns:1fr;gap:10px}html body .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}html body .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}html body .ae-nr-t span,html body .ae-nr-t small{grid-column:2;margin:0}}",
       ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
       ".ae-tile{border:1px solid #c9d2db;padding:12px 12px 10px;background:#fff}",
       ".ae-tile b{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}",
@@ -60,6 +77,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\\"Ages \\"}.ae-tb td:nth-child(4):not(:empty)::before{content:\\"\\\\00b7  Pupils \\"}}",
+      ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
+      ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
+      ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      // Area pages number their own lists with ::before counters; these lists stay plain.
+      "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -72,6 +94,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
       ".ae-ac{position:absolute;left:0;right:0;z-index:60;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9aa6b2;box-shadow:0 8px 24px rgba(30,35,40,.16);max-height:300px;overflow:auto;text-align:left}",
@@ -124,15 +147,29 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     if (/^\\/news(\\/\\d{4}-\\d{2}-\\d{2})?$/.test(PATH) && !D.getElementById("ae-news-rate")) {
       var main = D.querySelector("main") || D.body, h1 = main.querySelector("h1");
       if (!h1 || !/interest rate|base rate|bank rate|bank of england|mortgage rate/i.test(main.textContent || "")) return;
-      var p = D.createElement("p");
-      p.id = "ae-news-rate";
-      p.className = "ae-rate";
+      var box = D.createElement("div");
+      box.id = "ae-news-rate";
+      box.className = "ae-nr";
+      box.hidden = true;
       main.setAttribute("data-ae-news", "1");
-      h1.parentNode.insertBefore(p, h1.nextSibling);
+      // After the intro paragraph under the heading, so the heading and intro read together.
+      var at = h1, n = h1.nextElementSibling, k = 0;
+      while (n && k < 3 && n.tagName !== "P") { n = n.nextElementSibling; k++; }
+      if (n && n.tagName === "P") at = n;
+      at.parentNode.insertBefore(box, at.nextSibling);
       rates().then(function (r) {
-        var line = rateLine(r, true);
-        if (!line) { p.remove(); return; }
-        p.innerHTML = "<b>Today</b>: " + line + "<small>Updated automatically from the Bank of England. Figures in older editions are as they were that week.</small>";
+        if (!r || !r.bank || !isFinite(r.bank.rate)) { box.remove(); return; }
+        var tiles = [[pct(r.bank.rate), "Bank of England base rate", r.bank.since ? "Since " + longDate(r.bank.since) : ""]];
+        if (r.fix2 && r.fix5) {
+          var when = monthYear(r.fix5.month + "-01") + ", 75% loan to value";
+          tiles.push([pct(r.fix2.rate), "Typical 2-year fixed mortgage", when]);
+          tiles.push([pct(r.fix5.rate), "Typical 5-year fixed mortgage", when]);
+        }
+        box.innerHTML = '<div class="ae-nr-k">Rates today</div><div class="ae-nr-g">' + tiles.map(function (t) {
+          return '<div class="ae-nr-t"><b>' + t[0] + "</b><span>" + t[1] + "</span>" + (t[2] ? "<small>" + t[2] + "</small>" : "") + "</div>";
+        }).join("") + '</div><div class="ae-nr-f">' + (r.bank.next ? "Next Bank of England decision: " + longDate(r.bank.next) + ". " : "") +
+          "Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div>";
+        box.hidden = false;
       });
     }
   }
@@ -225,7 +262,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   // ---------- Energy rating of the visitor's own home (instant valuation) ----------
   function doHomeEpc() {
     var res = D.getElementById("iv-3");
-    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home") || res.getAttribute("data-ae-epc")) return;
+    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home:not(.ae-ctax)") || res.getAttribute("data-ae-epc")) return;
     res.setAttribute("data-ae-epc", "1");
     var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
     var a = addrEl ? addrEl.value : "", u = addrEl ? addrEl.getAttribute("data-ae-uprn") || "" : "";
@@ -435,6 +472,186 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  function streetSection(flag) {
+    var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W[flag]) return null;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return null;
+    W[flag] = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    return { sec: sec, d: m[1], s: m[2] };
+  }
+  function caName(n) { n = String(n || "").trim(); return /conservation area/i.test(n) ? n : n + " Conservation Area"; }
+
+  // ---------- Planning: conservation areas, Article 4, protected trees, listed buildings (planning.data.gov.uk) ----------
+  function doStreetPlanning() {
+    var t = streetSection("__aePlanDone");
+    if (!t) return;
+    getJson("/ae-data/planning/street?d=" + t.d + "&s=" + t.s).then(function (p) {
+      if (!p || p.none || p.pending || !p.name) { t.sec.remove(); return; }
+      css();
+      var nm = esc(p.name), ins = (p.ca || []).filter(function (c) { return c.in; }), near = (p.ca || []).filter(function (c) { return !c.in; });
+      var h = '<h2 id="planning">Planning and listed buildings on ' + nm + "</h2>";
+      if (ins.length) {
+        h += "<p>" + (p.pcs > 1 ? "Part of " + nm + " is" : nm + " is") + " in the <b>" + ins.map(function (c) { return esc(caName(c.n)); }).join("</b> and the <b>") + "</b>. " +
+          "In a conservation area, most changes to the outside of a home, and work on trees, need the council's permission first.</p>";
+      } else if (near.length) {
+        h += "<p>" + nm + " is not in a conservation area, but the " + esc(caName(near[0].n)) + " is close by.</p>";
+      } else {
+        h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
+      }
+      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
+        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
+      var lb = p.lb || { n: 0 };
+      if (lb.n) {
+        var rank = function (k) { var i = ["I", "II*", "II"].indexOf(k); return i < 0 ? 9 : i; };
+        var g = Object.keys(lb.g || {}).sort(function (x, y) { return rank(x) - rank(y); }).map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
+        h += "<p><b>" + lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + "</b> within 100 metres (" + g + ")" +
+          (lb.names && lb.names.length ? ", including " + lb.names.map(function (x) { return esc(x[0]) + " (Grade " + esc(x[1]) + ")"; }).join(", ") : "") + ". " +
+          "A listed building needs listed building consent for most changes, inside and out.</p>";
+      } else {
+        h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
+      }
+      h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Trains and trams (NaPTAN) ----------
+  function stationList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  var ST_SRC = '<p class="ae-src">Distances are in a straight line from the middle of the area, so the walk or drive is a little longer. Source: NaPTAN (Department for Transport), Open Government Licence.</p>';
+  function doStreetTransport() {
+    var t = streetSection("__aeTransDone");
+    if (!t) return;
+    getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
+      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
+      t.sec.hidden = false;
+    });
+  }
+  function doTransport() {
+    var holder = areaSlot("transport");
+    if (!holder) return;
+    getJson("/ae-data/transport?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { holder.remove(); return; }
+      var h = "";
+      if (v.rail.length) h += "<p>Train stations within " + (v.rail.length > 1 ? "a few miles" : "reach") + " of the middle of " + esc(v.name) + ":</p>" + stationList(v.rail, "Train stations");
+      if (v.tram.length) h += "<p>Tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Tram stops");
+      fillSlot(holder, "transport", "Train stations near " + esc(v.name), h + ST_SRC);
+    });
+  }
+
+  // ---------- Valuation visit booking (Google Calendar booking page, plain variable BOOK_URL) ----------
+  function doBooking() {
+    var url = W.__aeBook || "";
+    if (!url) return;
+    if (PATH === "/book-a-valuation") return;
+    var ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+    function link(cls, text) { return '<a class="' + cls + '" href="' + esc(url) + '"' + ext + ">" + text + "</a>"; }
+    function card(id) {
+      var box = D.createElement("div");
+      box.id = id;
+      box.className = "ae-book";
+      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within 72 hours of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
+      css();
+      return box;
+    }
+    // Instant valuation: under "Get a figure you can rely on", and under the estimate once it is ready.
+    var iv3 = D.getElementById("iv3");
+    if (iv3 && !D.getElementById("ae-book-iv3")) {
+      var nx = iv3.nextElementSibling;
+      (nx && nx.tagName === "P" ? nx : iv3).insertAdjacentElement("afterend", card("ae-book-iv3"));
+    }
+    var res = D.getElementById("iv-3");
+    if (res && !D.getElementById("ae-book-res")) {
+      var small = res.querySelector(".iv-small");
+      var c = card("ae-book-res");
+      if (small) small.parentNode.insertBefore(c, small); else res.appendChild(c);
+    }
+    // The valuation form on /sell, and the "Free valuation" side card on guide and report pages.
+    var f = /^\\/sell$/.test(PATH) ? D.getElementById("form") : null;
+    if (f && !D.getElementById("ae-book-sell")) {
+      var btn = f.querySelector("button");
+      if (btn) {
+        var p1 = D.createElement("p");
+        p1.id = "ae-book-sell";
+        p1.className = "ae-book-alt";
+        p1.innerHTML = "Prefer to pick a time now? " + link("", "Choose a valuation visit slot");
+        btn.insertAdjacentElement("afterend", p1);
+      }
+    }
+    var cw = D.querySelector(".gf-card .gf-cw");
+    if (cw && !D.getElementById("ae-book-gf")) {
+      var p2 = D.createElement("p");
+      p2.id = "ae-book-gf";
+      p2.className = "ae-book-alt";
+      p2.innerHTML = link("", "Or choose a visit time online");
+      cw.parentNode.insertBefore(p2, cw);
+    }
+  }
+
+  // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
+  function pounds(v) { return "\xA3" + n0(v); }
+  function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
+  function doHomeCtax() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-ctax")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
+    if (!pc) return;
+    res.setAttribute("data-ae-ctax", "1");
+    getJson("/ae-data/ctax/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(addrEl ? addrEl.value : "")).then(function (c) {
+      if (!c || c.none) return;
+      var keys = Object.keys(c.bands || {}), band = c.band || (keys.length === 1 ? keys[0] : "");
+      if (!band) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home ae-ctax";
+      var h = '<div class="ae-badge ae-ctb" aria-hidden="true">' + esc(band) + "</div><div>";
+      h += "<h3>" + (c.band ? "Your home's council tax band: " : "Council tax band for homes at this postcode: ") + esc(band) + "</h3>";
+      if (c.charges && c.charges[band]) h += "<p>About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.</p>";
+      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults. Source: PropertyData.</p>';
+      box.innerHTML = h + "</div>";
+      var epc = res.querySelector(".ae-home:not(.ae-ctax)"), after = epc || res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+      track("Council tax shown");
+    });
+  }
+  function doStreetCtax() {
+    var t = streetSection("__aeCtaxDone");
+    if (!t) return;
+    getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
+      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      css();
+      var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
+      var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
+      h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
+        "Most of the " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>.") +
+        (c.council ? " The council is " + esc(c.council) + "." : "") + "</p>";
+      h += '<ul class="ae-st" aria-label="Council tax bands">' + order.map(function (b) {
+        return "<li><span>Band " + esc(b) + ": " + c.bands[b] + (c.bands[b] === 1 ? " home" : " homes") + "</span><b>" + (c.charges && c.charges[b] ? pounds(c.charges[b]) + " a year" : "") + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -448,6 +665,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("book")) doBooking();
+      if (on("planning")) doStreetPlanning();
+      if (on("transport")) { doStreetTransport(); doTransport(); }
+      if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -457,6 +678,95 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   try { new MutationObserver(soon).observe(D, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); } catch (e) {}
 })();
 `;
+
+// src/booking.js
+var BOOK_PATH = "/book-a-valuation";
+var FRAME_PATH = "/glossary";
+var TITLE = "Book a Free Valuation Visit | Assured Estates";
+var DESC = "Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written valuation within 72 hours, for estate agency and auction.";
+function bookEmbed(env) {
+  const u = String(env.BOOK_EMBED || "").trim();
+  if (!/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_\-]+/.test(u)) return "";
+  return /[?&]gv=true/.test(u) ? u : u + (u.includes("?") ? "&" : "?") + "gv=true";
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+function bookingMain(embed, shortUrl) {
+  const open = shortUrl || embed.replace(/[?&]gv=true/, "");
+  return `<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs"><a href="/">Home</a><span>/</span>Book a valuation</div> <div class="layout"><article class="ae-bk">
+<h1>Book a free valuation visit</h1>
+<p class="lede">Pick a time that suits you, Monday to Saturday between 8am and 6pm, at least five days ahead. We come to your home, then send a written valuation within 72 hours of the visit, for both estate agency and auction, with our recommendation.</p>
+<p class="ae-bk-soon">Need us sooner? Call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+<div class="meta"><span><b>Free, no obligation</b></span><span>About an hour</span><span>Staffordshire and the Midlands</span></div>
+<div class="ae-bk-frame"><iframe src="${esc(embed)}" title="Choose a time for your valuation visit" loading="lazy"></iframe></div>
+<p class="ae-bk-alt">Calendar not showing? <a href="${esc(open)}" target="_blank" rel="noopener">Open the booking page in a new tab</a>, call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+<h2 id="next">What happens next</h2>
+<ol class="ae-bk-steps">
+<li><b>We call you to confirm your booking</b><span>You also get an email straight away with the date, the time and how to change it if you need to.</span></li>
+<li><b>We visit your home</b><span>We look round, ask what you want from the sale and talk you through selling on the open market or at auction.</span></li>
+<li><b>Your written valuation within 72 hours</b><span>For both routes, with our recommendation. There is no obligation to go ahead.</span></li>
+</ol>
+<p>Prefer not to book online? <a href="/sell#form">Use the valuation form</a> and we will arrange a time with you, or get an <a href="/instant-valuation">instant online estimate</a> first.</p>
+<p class="ae-bk-small">Bookings are made through Google Calendar. We use your details only to arrange and carry out your valuation. <a href="/privacy">Privacy notice</a>.</p>
+</article> <aside class="side"> <div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a>, message us on <a href="https://wa.me/441218150208">WhatsApp</a> or email <a href="mailto:enquiries@assuredestates.co.uk">enquiries@assuredestates.co.uk</a>.</p><a class="btn block" href="https://wa.me/441218150208">WhatsApp us</a></div> <div class="box"><h3>Our fees</h3><p>Every fee is published before we meet you.</p><a class="btn block" href="/fees">See our fees</a></div> </aside></div></div>
+<style>
+.ae-bk-frame{margin:26px 0 10px;border:1px solid #D8DDE2;border-radius:12px;overflow:hidden;background:#fff}
+.ae-bk-frame iframe{display:block;width:100%;height:720px;border:0}
+.ae-bk-alt{font-size:15px;color:#56606A;margin:8px 0 30px}
+.ae-bk-small{font-size:14px;color:#56606A}
+.ae-bk-soon{font-size:16px;margin:-4px 0 14px}
+.ae-bk-steps{list-style:none;counter-reset:bks;margin:10px 0 26px;padding:0}
+.ae-bk-steps li{counter-increment:bks;position:relative;padding:14px 0 14px 54px;border-top:1px solid #D8DDE2}
+.ae-bk-steps li:first-child{border-top:0}
+.ae-bk-steps li:before{content:counter(bks);position:absolute;left:0;top:14px;width:38px;height:38px;border-radius:50%;background:#1E2328;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ae-bk-steps b{display:block;font-size:18px;line-height:1.35;margin:0 0 3px}
+.ae-bk-steps span{display:block;font-size:16px;line-height:1.55;color:#3d4650}
+@media (max-width:700px){.ae-bk-frame iframe{height:980px}.ae-bk-steps li{padding-left:50px}}
+</style>
+</main>`;
+}
+function buildBookingPage(frame, embed, shortUrl) {
+  const a = frame.indexOf("<main"), b = frame.indexOf("</main>");
+  if (a < 0 || b < a || frame.indexOf("<main", a + 5) !== -1) return null;
+  let html = frame.slice(0, a) + bookingMain(embed, shortUrl) + frame.slice(b + 7);
+  const url = "https://assuredestates.co.uk" + BOOK_PATH;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(TITLE) + "</title>").replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(DESC) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">').replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(TITLE) + '">').replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(DESC) + '">').replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">').replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(TITLE) + '">').replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(DESC) + '">');
+  const ld = '<script type="application/ld+json">' + JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://assuredestates.co.uk/" },
+      { "@type": "ListItem", position: 2, name: "Book a valuation", item: url }
+    ]
+  }) + "<\/script>";
+  let first = true;
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => first ? (first = false, ld) : "");
+  if (first) html = html.replace("</head>", ld + "</head>");
+  return html;
+}
+async function bookingPage(request, env, ctx, fetchImpl = fetch) {
+  const embed = bookEmbed(env);
+  if (!embed) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request("https://assuredestates.co.uk/ae-data/frame-cache/v2" + FRAME_PATH);
+  let frame = null, fresh = false;
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) frame = await hit.text();
+  }
+  if (!frame) {
+    const req = new Request("https://assuredestates.co.uk" + FRAME_PATH, { headers: { accept: "text/html", "user-agent": "assured-data" } });
+    const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
+    if (!r.ok) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+    frame = await r.text();
+    fresh = true;
+  }
+  const html = buildBookingPage(frame, embed, String(env.BOOK_URL || "").trim().startsWith("https://calendar.app.google/") ? String(env.BOOK_URL).trim() : "");
+  if (!html) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+  if (fresh && cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+}
 
 // src/util.js
 var JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "x-robots-tag": "noindex" };
@@ -799,6 +1109,271 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
   return { name, pcs: postcodes.length, atRisk, h: sum[0], m: sum[1], l: sum[2], vl: sum[3], built: f.built, live };
 }
 
+// src/geo.js
+var PIO2 = "https://api.postcodes.io";
+var UA2 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json", "content-type": "application/json" };
+async function postcodePoints(postcodes, fetchImpl) {
+  const list = [...new Set(postcodes)].slice(0, 40);
+  if (!list.length) return [];
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(PIO2 + "/postcodes", { method: "POST", headers: UA2, body: JSON.stringify({ postcodes: list }) }, 8e3);
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j && j.result || []).map((x) => x && x.result ? { pc: x.result.postcode, lat: x.result.latitude, lng: x.result.longitude } : null).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
+  } catch (e) {
+    return [];
+  }
+}
+async function streetPoints(env, d, slug, postcodes, fetchImpl) {
+  const key = "pts:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 180) && rec.v && rec.v.length) return rec.v;
+  const pts = await postcodePoints(postcodes, fetchImpl);
+  if (pts.length) await kvPut(env, key, pts, 365);
+  return pts;
+}
+function middle(pts) {
+  if (!pts.length) return null;
+  return { lat: pts.reduce((a, p) => a + p.lat, 0) / pts.length, lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length };
+}
+function metres(a, b) {
+  const R = 6371e3, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function miles(m) {
+  return m / 1609.344;
+}
+function boxWkt(pts, pad) {
+  let s = 90, n = -90, w = 180, e = -180;
+  for (const p of pts) {
+    s = Math.min(s, p.lat);
+    n = Math.max(n, p.lat);
+    w = Math.min(w, p.lng);
+    e = Math.max(e, p.lng);
+  }
+  const dLat = pad / 111320, dLng = pad / (111320 * Math.cos((s + n) / 2 * Math.PI / 180));
+  s -= dLat;
+  n += dLat;
+  w -= dLng;
+  e += dLng;
+  const f = (x) => x.toFixed(6);
+  return "POLYGON((" + [[w, s], [e, s], [e, n], [w, n], [w, s]].map((c) => f(c[0]) + " " + f(c[1])).join(",") + "))";
+}
+function wktRings(wkt) {
+  const rings = [];
+  const re = /\(([^()]+)\)/g;
+  let m;
+  while (m = re.exec(String(wkt || ""))) {
+    const ring = m[1].split(",").map((pair) => pair.trim().split(/\s+/).map(Number)).filter((c) => c.length >= 2 && isFinite(c[0]) && isFinite(c[1]));
+    if (ring.length >= 3) rings.push(ring);
+  }
+  return rings;
+}
+function wktPoint(wkt) {
+  const m = /POINT\s*\(\s*([-\d.]+)\s+([-\d.]+)\s*\)/i.exec(String(wkt || ""));
+  return m ? { lng: +m[1], lat: +m[2] } : null;
+}
+function inside(rings, p) {
+  let odd = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > p.lat !== yj > p.lat && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) odd = !odd;
+    }
+  }
+  return odd;
+}
+
+// src/planning.js
+var PDG = "https://www.planning.data.gov.uk/entity.json";
+var PLAN_SETS = ["conservation-area", "article-4-direction-area", "listed-building", "tree-preservation-zone"];
+var UA3 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var NEAR_LB = 100;
+function planningUrl(pts) {
+  return PDG + "?" + PLAN_SETS.map((d) => "dataset=" + d).join("&") + "&geometry=" + encodeURIComponent(boxWkt(pts, 120)) + "&geometry_relation=intersects&limit=300";
+}
+var SMALL = /* @__PURE__ */ new Set(["of", "and", "the", "at", "in", "on", "to"]);
+var titleCase = (s) => String(s || "").toLowerCase().split(/\s+/).filter(Boolean).map((w, i) => i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+function summarise(entities, pts) {
+  const ca = [], a4 = { n: 0, names: [] }, lb = { n: 0, g: {}, names: [] };
+  let tpz = 0;
+  for (const e of entities || []) {
+    const ds = e.dataset;
+    if (e["end-date"]) continue;
+    if (ds === "listed-building") {
+      const p = wktPoint(e.point || e.geometry);
+      if (!p || !pts.some((q) => metres(p, q) <= NEAR_LB)) continue;
+      lb.n++;
+      const g = String(e["listed-building-grade"] || "").toUpperCase().replace(/\s+/g, "") || "?";
+      lb.g[g] = (lb.g[g] || 0) + 1;
+      const nm = String(e.name || "").trim();
+      if (nm && !/\d/.test(nm) && lb.names.length < 4) lb.names.push([titleCase(nm), g]);
+      continue;
+    }
+    const rings = wktRings(e.geometry);
+    if (!rings.length) continue;
+    const isIn = pts.some((q) => inside(rings, q));
+    if (ds === "conservation-area") {
+      if (!ca.some((c) => c.n === e.name)) ca.push({ n: String(e.name || "").trim(), in: isIn });
+    } else if (ds === "article-4-direction-area" && isIn) {
+      const nm = String(e.name || "").trim();
+      a4.n++;
+      if (nm && !a4.names.includes(nm) && a4.names.length < 2) a4.names.push(nm);
+    } else if (ds === "tree-preservation-zone" && isIn) tpz++;
+  }
+  ca.sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0));
+  return { ca: ca.slice(0, 3), a4, tpz, lb };
+}
+async function planningForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const key = "plan:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 30)) return rec.v;
+  const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
+  if (!pts.length) return { none: true };
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA3 }, 12e3);
+    if (r.ok) j = await r.json();
+  } catch (e) {
+  }
+  if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { pending: true };
+  const v = Object.assign({ name, pcs: pts.length, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, summarise(j.entities, pts));
+  await kvPut(env, key, v, 45);
+  return v;
+}
+
+// src/transport.js
+function nearest(list, at, kind, n, maxMiles) {
+  return (list || []).filter((s) => s[3] === kind).map((s) => ({ n: s[0], mi: Math.round(miles(metres(at, { lat: s[1], lng: s[2] })) * 10) / 10 })).filter((s) => s.mi <= maxMiles).sort((a, b) => a.mi - b.mi || a.n.length - b.n.length || (a.n < b.n ? -1 : 1)).filter((s, i, all) => !all.slice(0, i).some((k) => s.n.startsWith(k.n + " ") && Math.abs(s.mi - k.mi) <= 0.3)).slice(0, n);
+}
+function stationsNear(data, at, wide) {
+  const rail = nearest(data.s, at, "r", wide ? 6 : 3, wide ? 4 : 8);
+  const tram = nearest(data.s, at, "t", 2, wide ? 3 : 1.5);
+  if (!rail.length && !tram.length) return null;
+  return { rail, tram, built: data.built };
+}
+async function transportForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const data = await dataJson(env, "area/stations.json", fetchImpl);
+  if (!data || !Array.isArray(data.s)) return { none: true };
+  const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
+  const at = middle(pts);
+  if (!at) return { none: true };
+  const v = stationsNear(data, at, false);
+  return v ? Object.assign({ name }, v) : { none: true };
+}
+async function transportForPlace(env, place, fetchImpl) {
+  const data = await dataJson(env, "area/stations.json", fetchImpl);
+  if (!data || !Array.isArray(data.s)) return { none: true };
+  const at = await centreFor(env, place, fetchImpl);
+  if (!at) return { none: true };
+  const v = stationsNear(data, at, true);
+  return v ? Object.assign({ name: place.name }, v) : { none: true };
+}
+
+// src/ctax.js
+var PD = "https://api.propertydata.co.uk/council-tax";
+var BANDS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+var KEEP = 55;
+function money(s) {
+  const n = parseFloat(String(s == null ? "" : s).replace(/[£,\s]/g, ""));
+  return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
+}
+function parseCtax(j) {
+  if (!j || j.status !== "success") return null;
+  const charges = {};
+  for (const b of BANDS) {
+    const v = money(j.council_tax && j.council_tax["band_" + b.toLowerCase()]);
+    if (v) charges[b] = v;
+  }
+  const homes = (j.properties || []).map((p) => [String(p.address || "").toUpperCase(), String(p.band || "").toUpperCase()]).filter((h) => h[0] && BANDS.includes(h[1]));
+  return { council: String(j.council || ""), year: String(j.year || ""), charges, homes };
+}
+async function spend(env) {
+  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "20" : env.CTAX_DAY, 10) || 0);
+  const key = "ctax:day:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const rec = await kvGet(env, key);
+  const n = rec && typeof rec.v === "number" ? rec.v : 0;
+  if (n >= cap) return false;
+  await kvPut(env, key, n + 1, 3);
+  return true;
+}
+async function postcodeCtax(env, pc, fetchImpl) {
+  pc = cleanPostcode(pc);
+  if (!pc || !env.PROPERTYDATA_KEY) return null;
+  const key = "ctax:pc:" + pc.replace(" ", "");
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, KEEP)) return rec.v;
+  if (!await spend(env)) return null;
+  let v = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(PD + "?postcode=" + encodeURIComponent(pc), { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } }, 9e3);
+    v = parseCtax(await r.json());
+  } catch (e) {
+  }
+  if (v && v.homes.length) await kvPut(env, key, v, KEEP);
+  return v && v.homes.length ? v : null;
+}
+function countBands(homes) {
+  const c = {};
+  for (const h of homes) c[h[1]] = (c[h[1]] || 0) + 1;
+  return c;
+}
+async function ctaxForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const key = "ctax:st:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, KEEP)) return rec.v;
+  if (!env.PROPERTYDATA_KEY) return { none: true };
+  const homes = [];
+  let first = null, asked = 0;
+  for (const pc of postcodes.slice(0, 2)) {
+    const v = await postcodeCtax(env, pc, fetchImpl);
+    asked++;
+    if (!v) continue;
+    first = first || v;
+    const want = String(name || "").toUpperCase();
+    for (const h of v.homes) if (!want || h[0].includes(want)) homes.push(h);
+  }
+  if (!first) return { pending: true };
+  if (!homes.length) {
+    const out2 = { none: true };
+    await kvPut(env, key, out2, 7);
+    return out2;
+  }
+  const bands = countBands(homes);
+  const charges = {};
+  for (const b of Object.keys(bands)) if (first.charges[b]) charges[b] = first.charges[b];
+  const out = { name, council: first.council, year: first.year, n: homes.length, bands, charges, pcs: asked };
+  await kvPut(env, key, out, KEEP);
+  return out;
+}
+var norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+var SHORT = { RD: "ROAD", ST: "STREET", AVE: "AVENUE", AV: "AVENUE", DR: "DRIVE", LN: "LANE", CL: "CLOSE", CRES: "CRESCENT", GDNS: "GARDENS", PL: "PLACE", TER: "TERRACE", GR: "GROVE", CT: "COURT", SQ: "SQUARE" };
+function firstLine(typed) {
+  const parts = String(typed || "").split(",").map(norm).filter(Boolean);
+  let t = parts[0] || "";
+  if (parts[1] && (/^\d+[A-Z]?$/.test(t) || /^(FLAT|APARTMENT|UNIT)\s+\S+$/.test(t))) t += " " + parts[1];
+  const w = t.split(" ");
+  if (w.length > 2 && SHORT[w[w.length - 1]]) w[w.length - 1] = SHORT[w[w.length - 1]];
+  return w.join(" ");
+}
+async function ctaxForHome(env, pcIn, typed, fetchImpl) {
+  const pc = cleanPostcode(pcIn);
+  if (!pc) return { none: true, why: "input" };
+  const v = await postcodeCtax(env, pc, fetchImpl);
+  if (!v) return { none: true, why: "unknown" };
+  const t = firstLine(typed);
+  const hits = t.length >= 4 ? v.homes.filter((h) => {
+    const a = norm(h[0]);
+    return a === t || a.startsWith(t + " ");
+  }) : [];
+  const bands = countBands(v.homes);
+  const out = { council: v.council, year: v.year, charges: v.charges, bands, n: v.homes.length };
+  if (hits.length && new Set(hits.map((h) => h[1])).size === 1) out.band = hits[0][1];
+  return out;
+}
+
 // src/rates.js
 var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
 var MPC_DATES = [
@@ -849,7 +1424,7 @@ function parseBoeCsv(text) {
   for (const c of Object.keys(out)) out[c].sort((a, b) => a[0] < b[0] ? -1 : 1);
   return out;
 }
-function summarise(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
+function summarise2(series, today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) {
   if (!series) return null;
   const br = series.IUDBEDR || [];
   if (!br.length) return null;
@@ -877,7 +1452,7 @@ async function getRates(env, ctx, fetchImpl = fetch) {
         headers: { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" }
       }, 1e4);
       if (!r.ok) return null;
-      const s = summarise(parseBoeCsv(await r.text()));
+      const s = summarise2(parseBoeCsv(await r.text()));
       if (!s) return null;
       await kvPut(env, "rates", s, 60);
       return s;
@@ -942,7 +1517,7 @@ async function resolve(env, id, fetchImpl) {
 
 // src/epc.js
 var EPC_API = "https://api.get-energy-performance-data.communities.gov.uk";
-var BANDS = ["A", "B", "C", "D", "E", "F", "G"];
+var BANDS2 = ["A", "B", "C", "D", "E", "F", "G"];
 async function epcGet(env, path, fetchImpl) {
   if (!env.EPC_TOKEN) return { status: 0, data: null };
   const r = await (fetchImpl || fetchWithTimeout)(EPC_API + path, {
@@ -969,21 +1544,21 @@ async function search(env, params, fetchImpl) {
 var band = (r) => String(r.currentEnergyEfficiencyBand || r.currentEnergyRating || r.current_energy_rating || "").toUpperCase().trim();
 var regDate = (r) => String(r.registrationDate || r.lodgementDate || r.lodgement_date || "").slice(0, 10);
 var lines = (r) => [r.addressLine1, r.addressLine2, r.addressLine3, r.addressLine4].filter(Boolean).join(", ");
-var norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+var norm2 = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function newestPerHome(list) {
   const m = /* @__PURE__ */ new Map();
   for (const r of list) {
-    if (!BANDS.includes(band(r))) continue;
-    const k = r.uprn ? "u" + r.uprn : "a" + norm(lines(r)) + "|" + norm(r.postcode);
+    if (!BANDS2.includes(band(r))) continue;
+    const k = r.uprn ? "u" + r.uprn : "a" + norm2(lines(r)) + "|" + norm2(r.postcode);
     const o = m.get(k);
     if (!o || regDate(r) > regDate(o)) m.set(k, r);
   }
   return [...m.values()];
 }
 function matchesTyped(r, typed) {
-  const t = norm(typed);
+  const t = norm2(typed);
   if (!t) return false;
-  const a = " " + norm([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
+  const a = " " + norm2([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
   const nums = t.match(/\b\d+[A-Z]?\b/g) || [];
   for (const n of nums) if (!a.includes(" " + n + " ")) return false;
   const words = t.replace(/\b\d+[A-Z]?\b/g, " ").split(" ").filter((w) => w.length > 2 && !/^(FLAT|APARTMENT|UNIT|THE|ROAD|STREET|LANE|AVENUE|CLOSE|DRIVE)$/.test(w));
@@ -1002,7 +1577,7 @@ function extras(cert) {
     if (!o || typeof o !== "object" || depth > 6) return;
     for (const [k, v] of Object.entries(o)) {
       const kl = k.toLowerCase().replace(/[^a-z]/g, "");
-      if (!out.potential && /potentialenergy(efficiency)?(band|rating)$|^energyratingpotential$|^potentialenergyrating$/.test(kl) && typeof v === "string" && BANDS.includes(v.toUpperCase().trim())) out.potential = v.toUpperCase().trim();
+      if (!out.potential && /potentialenergy(efficiency)?(band|rating)$|^energyratingpotential$|^potentialenergyrating$/.test(kl) && typeof v === "string" && BANDS2.includes(v.toUpperCase().trim())) out.potential = v.toUpperCase().trim();
       else if (!out.area && /^totalfloorarea$/.test(kl) && isFinite(parseFloat(v)) && parseFloat(v) > 10) out.area = Math.round(parseFloat(v));
       else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
       else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
@@ -1045,17 +1620,17 @@ async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, 45)) return rec.v;
   if (!env.EPC_TOKEN) return null;
-  const want = norm(streetName);
+  const want = norm2(streetName);
   let all = [], ok = false;
   for (const pc of postcodes.slice(0, 8)) {
     const r = await search(env, { postcode: pc }, fetchImpl);
     if (r.status === 200 || r.status === 404) ok = true;
-    all = all.concat(r.list.filter((x) => (" " + norm(lines(x)) + " ").includes(" " + want + " ")));
+    all = all.concat(r.list.filter((x) => (" " + norm2(lines(x)) + " ").includes(" " + want + " ")));
   }
   if (!ok) return rec ? rec.v : null;
   const homes = newestPerHome(all);
   const counts = {};
-  for (const b of BANDS) counts[b] = 0;
+  for (const b of BANDS2) counts[b] = 0;
   let first = "", last = "";
   for (const h of homes) {
     counts[band(h)]++;
@@ -1155,7 +1730,12 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax"];
+function bookUrl(env) {
+  if (bookEmbed(env)) return BOOK_PATH;
+  const u = String(env.BOOK_URL || "").trim();
+  return /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(u) ? u : "";
+}
 function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
 }
@@ -1164,12 +1744,17 @@ async function handle(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, "");
   const q = (k) => (url.searchParams.get(k) || "").slice(0, 200);
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
+  if (path === BOOK_PATH) {
+    if (!partsOn(env).includes("book")) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+    return bookingPage(request, env, ctx);
+  }
+  if (path.startsWith(BOOK_PATH)) return Response.redirect("https://assuredestates.co.uk" + BOOK_PATH, 301);
   if (path === "/ae-data/site.js") {
-    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";\n" + site_js_gen_default;
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + site_js_gen_default;
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, kv: !!env.AD });
   }
   if (path === "/ae-data/rates.json") {
     const r = await getRates(env, ctx);
@@ -1221,6 +1806,33 @@ async function handle(request, env, ctx) {
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
   }
+  if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/planning/street" ? await planningForStreet(env, d, s, info.name, info.postcodes) : await transportForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+  if (path === "/ae-data/ctax/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await ctaxForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+  if (path === "/ae-data/ctax/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!await allowance(request, "ctax", 10)) return json({ none: true, why: "limit" }, 429);
+    return json(await ctaxForHome(env, q("pc"), q("a")));
+  }
+  if (path === "/ae-data/transport") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await transportForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
+  }
   return json({ error: "notfound" }, 404);
 }
 var index_default = {
@@ -1234,6 +1846,7 @@ var index_default = {
 };
 export {
   PARTS,
+  bookUrl,
   index_default as default,
   partsOn
 };

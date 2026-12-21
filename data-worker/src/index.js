@@ -11,22 +11,40 @@
 //   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
 //   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
+//   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
+//   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street
+//   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
+//   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day)
+//   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
+//   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //
-// Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY. KV binding AD keeps totals.
+// Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY, PROPERTYDATA_KEY. KV binding AD keeps totals.
 // OFF SWITCH: the plain variable AD_ON lists the parts the public sees, e.g. "rates,address,epc,street,broadband".
 // Empty = nothing is drawn on any page (the script still loads but does nothing). Adding ?ae-try=1 to a page address
 // draws every part for that visit only, for checking before a part is switched on.
 import SITE_JS from "./site-js.gen.js";
+import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
+import { planningForStreet } from "./planning.js";
+import { transportForStreet, transportForPlace } from "./transport.js";
+import { ctaxForStreet, ctaxForHome } from "./ctax.js";
 import { getRates } from "./rates.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax"];
+
+// Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
+// (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
+export function bookUrl(env) {
+  if (bookEmbed(env)) return BOOK_PATH;
+  const u = String(env.BOOK_URL || "").trim();
+  return /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(u) ? u : "";
+}
 
 export function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
@@ -38,13 +56,19 @@ async function handle(request, env, ctx) {
   const q = (k) => (url.searchParams.get(k) || "").slice(0, 200);
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
 
+  if (path === BOOK_PATH) {
+    if (!partsOn(env).includes("book")) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+    return bookingPage(request, env, ctx);
+  }
+  if (path.startsWith(BOOK_PATH)) return Response.redirect("https://assuredestates.co.uk" + BOOK_PATH, 301);
+
   if (path === "/ae-data/site.js") {
-    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";\n" + SITE_JS;
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + SITE_JS;
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
 
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, kv: !!env.AD });
   }
 
   if (path === "/ae-data/rates.json") {
@@ -103,6 +127,39 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
+  }
+
+  if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/planning/street"
+      ? await planningForStreet(env, d, s, info.name, info.postcodes)
+      : await transportForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/ctax/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await ctaxForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/ctax/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "ctax", 10))) return json({ none: true, why: "limit" }, 429);
+    return json(await ctaxForHome(env, q("pc"), q("a")));
+  }
+
+  if (path === "/ae-data/transport") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await transportForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
   }
 
   return json({ error: "notfound" }, 404);
