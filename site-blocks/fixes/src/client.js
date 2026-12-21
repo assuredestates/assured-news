@@ -423,6 +423,37 @@
       else done('Could not copy');
     });
   }
+  var CV_US=false,CVUS=path==='/'&&(CV_US||/[?&]try=2(&|$)/.test(location.search));
+  function cvUs(){
+    if(!CVUS||!D.getElementById('px-css'))return;
+    var sec=D.querySelector('.hx-calc section.gc');if(!sec||sec.getAttribute('data-us'))return;sec.setAttribute('data-us','1');
+    var F={ag:0.01,au:0.015,min:2000,vat:0.2},old=sec.querySelector('.gc-body'),pill=sec.querySelector('.gc-pill'),h=sec.querySelector('.gc-h'),lead=sec.querySelector('.gc-p');
+    if(!old)return;old.hidden=true;old.style.display='none';
+    if(pill)pill.textContent='Selling with Assured Estates';
+    if(h)h.textContent='Two ways to sell with us. See what you would keep.';
+    if(lead)lead.textContent='Slide to your price. We work out both of our routes with our own published fees, side by side.';
+    function sl(id,lab,min,max,step,v){return '<label class="us-l"><span>'+lab+'</span><b id="'+id+'v"></b><input type="range" class="cs" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>';}
+    function card(k,name,fee,pts,href,go){return '<article class="us-r" id="us-'+k+'"><p class="us-k">'+name+'</p><p class="us-fee">'+fee+'</p><p class="us-keep">You would keep about<b id="us-'+k+'k"></b></p><div class="us-bar" id="us-'+k+'b"><i style="background:#257de0"></i><i style="background:#f47230"></i></div><ul class="us-key"><li><span class="cb-dot" style="background:#257de0"></span>Our fee incl. VAT<b id="us-'+k+'f"></b></li><li><span class="cb-dot" style="background:#f47230"></span>Solicitor (estimate)<b id="us-'+k+'l"></b></li></ul><ul class="us-pts">'+pts.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul><a class="us-link" href="'+href+'">'+go+'</a></article>';}
+    var box=pxEl('<div class="us"><div class="us-in">'+sl('us-p','Your home might sell for',50000,1000000,5000,250000)+sl('us-m','Mortgage to pay off',0,500000,1000,0)+sl('us-s','Solicitor (estimate)',0,5000,50,1200)+'</div><div class="us-routes">'+
+      card('ag','Estate agency','Our fee: 1% + VAT',['Advertised on the open market','No tie-in with us','Nothing to pay upfront'],'/estate-agency','How we sell homes')+
+      card('au','Auction','Our fee: 1.5% + VAT, minimum £2,000 + VAT',['The sale is binding when the hammer falls','Completion is normally 28 days later','Our first auction is in late June 2027'],'/auctions','How our auctions work')+
+      '</div><p class="us-msg" id="us-msg" aria-live="polite"></p><p class="us-note">Auction prices can differ from open-market prices. We value for both routes at the same visit and tell you which we would choose.</p><div class="us-cta"><a class="us-go" href="/sell#form">Get my free valuation</a><a class="us-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div>');
+    old.parentNode.insertBefore(box,old);
+    function g(id){return D.getElementById(id);}
+    function calc(){
+      var p=Number(g('us-p').value),m=Number(g('us-m').value),l=Number(g('us-s').value);
+      var fa=p*F.ag*(1+F.vat),fu=Math.max(p*F.au,F.min)*(1+F.vat),ka=p-fa-l-m,ku=p-fu-l-m,mx=Math.max(fa,fu)+l||1;
+      g('us-pv').textContent=cvGbp(p);g('us-mv').textContent=cvGbp(m);g('us-sv').textContent=cvGbp(l);
+      [['ag',fa,ka],['au',fu,ku]].forEach(function(r){
+        g('us-'+r[0]+'k').textContent=cvGbp(r[2]);g('us-'+r[0]+'f').textContent=cvGbp(r[1]);g('us-'+r[0]+'l').textContent=cvGbp(l);
+        var b=g('us-'+r[0]+'b'),seg=b.children;b.style.width=Math.max(4,(r[1]+l)/mx*100)+'%';seg[0].style.flexGrow=r[1]||0.0001;seg[1].style.flexGrow=l||0.0001;seg[1].style.display=l?'':'none';
+        seg[0].setAttribute('data-tip','Our fee incl. VAT '+cvGbp(r[1]));seg[1].setAttribute('data-tip','Solicitor '+cvGbp(l));
+      });
+      g('us-msg').textContent='At the same sale price, our estate agency route leaves you about '+cvGbp(ka-ku)+' more. Auction gives you a fixed date and a sale that is binding on the day.';
+      [].forEach.call(box.querySelectorAll('input.cs'),function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');});
+    }
+    box.addEventListener('input',calc);calc();
+  }
   function calcViz(){
     if(!CVON||!D.getElementById('px-css'))return;
     var more=CV_MORE||CVTRY,KEY={'stamp-duty':'sd','selling-costs':'sc','auction-or-agency':'av','auction-buying-costs':'ab','rental-yield':'ry','mortgage':'mg',stamp:'sd',sdlt:'sd',sell:'sc',selling:'sc',cost:'sc',versus:'av',vs:'av',compare:'av',buying:'ab',auction:'ab',yield:'ry'};
@@ -442,7 +473,7 @@
   ready(function(){
     calcs();links();viewer();
     try{pxArticle();pxBundled();}catch(x){}
-    try{calcViz();}catch(x){}
+    try{calcViz();cvUs();}catch(x){}
     // 2. The price guide also accepts a postcode in its address (the homepage box without scripts, or an old link).
     if(path==='/price-guide'){
       var m=/[?&]pc=([^&#]*)/.exec(location.search),v='';
@@ -452,5 +483,5 @@
       if(m){try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(x){}}
     }
   });
-  W.addEventListener('load',function(){setTimeout(function(){links();calcs();try{calcViz();}catch(x){}},1200);});
+  W.addEventListener('load',function(){setTimeout(function(){links();calcs();try{calcViz();cvUs();}catch(x){}},1200);});
 })();
