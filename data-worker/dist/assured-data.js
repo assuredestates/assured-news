@@ -979,7 +979,7 @@ function cgTable(cols, rows, eng, c, cp) {
 }
 function censusMain(c) {
   const towns = Object.entries(c.towns || {}).map(([slug, v]) => ({ slug, v })).sort((a, b) => a.v.bua < b.v.bua ? -1 : 1);
-  const name = (t) => t.v.bua.replace(/^Royal /, "").replace(/ \(Dudley\)$/, "");
+  const name = (t) => t.v.name || t.v.bua;
   towns.sort((a, b) => name(a) < name(b) ? -1 : 1);
   const e = c.eng;
   const old = towns.slice().sort((a, b) => b.v.med - a.v.med), deg = towns.slice().sort((a, b) => b.v.deg - a.v.deg);

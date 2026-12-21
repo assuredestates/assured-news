@@ -178,7 +178,8 @@ def bua_part(ts):
     out = {}
     for code, (t, people, bua) in chosen.items():
         p = profile(*(tabs[k].get(code) for k in ("age", "homes", "ten", "qual", "emp")))
-        p.update({"bua": bua, "code": code, "pop": people, "med": medians.get(code)})
+        # "Dudley (Dudley)": ONS adds the council in brackets where a name is used twice.
+        p.update({"name": t["name"], "bua": re.sub(r"\s*\([^)]*\)$", "", bua), "code": code, "pop": people, "med": medians.get(code)})
         out[t["slug"]] = p
     e = profile(*(eng[k] for k in ("age", "homes", "ten", "qual", "emp")))
     e["med"] = ENGLAND_MEDIAN_AGE
