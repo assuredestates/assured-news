@@ -101,3 +101,12 @@ main.hb .closer h2{font-family:var(--serif)!important;font-weight:400!important}
 .hb-abg span{color:#56606A;font-size:15px}
 .hb-abg .hb-k{margin:0}
 .hb-abg-pdf{color:#2F4558;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* buying guide strip: square, joined to the tiles above (thanby 21 Dec 2026 "this looks spaced oddly") */
+html.rs .hb-abg{margin-top:0;border:1px solid var(--line,#DADDE1);border-top:0;border-radius:0;background:#fff;padding:32px 36px;gap:32px}
+html.rs .hb-abg b{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:25px;line-height:1.15;margin:6px 0 4px}
+html.rs .hb-abg-act{display:flex;align-items:center;gap:24px;flex:0 0 auto}
+html.rs .hb-abg-act .hx-btn{margin:0}
+@media (max-width:700px){html.rs .hb-abg{padding:22px 16px;gap:18px}html.rs .hb-abg b{font-size:24px}html.rs .hb-abg-act{flex-wrap:wrap;gap:16px}}
+html.rs .hb-abg>div.hb-abg-act{flex:0 0 auto;flex-direction:row;align-items:center;gap:24px}
+html.rs .hb-abg>div>b{font:400 25px/1.15 var(--serif)!important;letter-spacing:-.01em}
+html.rs .hb-abg a.hb-abg-pdf{border-bottom:0!important;box-shadow:none!important;background-image:none!important}

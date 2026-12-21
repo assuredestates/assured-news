@@ -338,3 +338,11 @@ html.rs .hx-hdr [data-tip]:hover::after,html.rs .hx-hdr [data-tip]:focus-visible
 html.rs .hx-hdr [data-tip]:hover::before,html.rs .hx-hdr [data-tip]:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg)}
 }
 @media (hover:hover) and (min-width:701px){html.rs .hx-hdr a.hx-wa[data-tip]::before{content:""!important;display:block!important}}
+html.rs .nv .nv-more a{border-bottom:0!important;box-shadow:none!important;background-image:none!important;padding-bottom:0!important}
+/* hover label arrows: no logo from the site's WhatsApp link rules, a little more gap (thanby 21 Dec) */
+@media (hover:hover) and (min-width:701px){
+html.rs .hx-hdr a[data-tip]::before{background:#1E2328!important;background-image:none!important;-webkit-mask:none!important;mask:none!important;width:10px!important;height:10px!important;margin:0!important;border:0!important;top:calc(100% + 13px)!important;content:""!important;display:block!important;opacity:0;position:absolute!important}
+html.rs .hx-hdr a[data-tip]:hover::before{opacity:1!important}
+html.rs .hx-hdr a[data-tip]::after{top:calc(100% + 18px)!important}
+}
+@media (hover:hover) and (min-width:701px){html.rs .hx-hdr a.hx-acct[data-tip]::before,html.rs .hx-hdr a.hx-acct[data-tip]:hover::before{display:none!important}}

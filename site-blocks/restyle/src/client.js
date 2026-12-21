@@ -122,7 +122,7 @@ var nav=document.querySelector('.hx-words.nv');if(!nav)return;
 var t=null;
 function open(i){[].forEach.call(nav.children,function(c){c.classList.toggle('on',c===i);});}
 [].forEach.call(nav.children,function(it){
-  it.addEventListener('mouseenter',function(){clearTimeout(t);open(it);});
+  it.addEventListener('mouseenter',function(){clearTimeout(t);if(!it.classList.contains('on')){var l0=it.querySelector('.nv-l');if(l0)swap(it.querySelector('.nv-f'),l0);}open(it);});
   it.addEventListener('mouseleave',function(){t=setTimeout(function(){it.classList.remove('on');},180);});
   it.querySelector('.nv-h').addEventListener('focus',function(){open(it);});
   var f=it.querySelector('.nv-f');

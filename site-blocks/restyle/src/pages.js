@@ -24,7 +24,7 @@ const RS_HUB_TOOLS = [
   ["/faq", "Answers", "Questions we are asked", "Fees, timescales, viewings and auctions in plain English."],
   ["/glossary", "Answers", "Property jargon explained", "From completion to vacant possession, in one line each."],
 ];
-const RS_HUB_ABG = '<div class="hb-abg"><div><p class="hb-k">Buying at auction</p><b>Our auction buying guide</b><span>Everything to check before you bid, from the legal pack to completion.</span></div><a class="hx-btn" href="/auctions/buying-guide"><span>Read the guide</span></a><a class="hb-abg-pdf" href="/auctions/buying-guide.pdf">Download the PDF</a></div>';
+const RS_HUB_ABG = '<div class="hb-abg"><div><p class="hb-k">Buying at auction</p><b>Our auction buying guide</b><span>Everything to check before you bid, from the legal pack to completion.</span></div><div class="hb-abg-act"><a class="hx-btn" href="/auctions/buying-guide"><span>Read the guide</span></a><a class="hb-abg-pdf" href="/auctions/buying-guide.pdf">Download the PDF</a></div></div>';
 function rsHub(h, p) {
   if (!RS_PG || p !== "/guides") return h;
   const m = /<section class="hero3">[\s\S]*?<\/section>/.exec(h);
