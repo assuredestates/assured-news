@@ -11,6 +11,7 @@
 //   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
 //   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
 //   /ae-data/air?p=<page>            yearly fine-particle pollution for the place's council (DEFRA via Fingertips)
+//   /ae-data/connect?p=<page>        broadband and mobile signal for the place's council (Ofcom Connected Nations)
 //   /ae-data/ev?p=<page>             public electric car charging within 2 miles of the place (Open Charge Map)
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
@@ -35,7 +36,7 @@ import { topicRoute, primaryHtml, TOPIC_ROOT } from "./topics.js";
 import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
-import { crimeFor, schoolsFor, floodForStreet, airFor } from "./area.js";
+import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor } from "./area.js";
 import { planningForStreet } from "./planning.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome } from "./ctax.js";
@@ -49,7 +50,7 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -150,10 +151,11 @@ async function handle(request, env, ctx) {
     return json(t, 200, t.pending ? 0 : 21600);
   }
 
-  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place)
+      : path === "/ae-data/connect" ? await connectFor(env, place)
       : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }

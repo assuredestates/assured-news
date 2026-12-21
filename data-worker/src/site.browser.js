@@ -510,6 +510,28 @@
     });
   }
 
+  // ---------- Broadband and mobile signal on area pages (Ofcom Connected Nations, whole council area) ----------
+  function pcs(v) { return v >= 99.5 && v < 100 ? "over 99%" : Math.round(v) + "%"; }
+  function pcb(v) { return v >= 99.5 && v < 100 ? "99%+" : Math.round(v) + "%"; }
+  function doConnect() {
+    var holder = areaSlot("broadband-and-mobile");
+    if (!holder) return;
+    getJson("/ae-data/connect?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.v) { holder.remove(); return; }
+      var v = c.v, e = c.england, when = c.date ? monthYear(c.date + "-01") : "";
+      var h = "<p>Across " + esc(c.council) + ", <b>" + pcs(v.ff) + " of homes can get full fibre</b> and " + pcs(v.gig) + " can get gigabit-capable broadband, against " + pcs(e.ff) + " and " + pcs(e.gig) + " across England. "
+        + (v.sf >= 99.5 ? "Almost every home" : pcs(v.sf) + " of homes") + " can get superfast broadband of 30 Mbps or more.</p>";
+      h += bars([["Full fibre", v.ff, "#257de0", pcb(v.ff)], ["Gigabit-capable", v.gig, "#00b894", pcb(v.gig)], ["100 Mbps or more", v.u100, "#2f8f9d", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#f2a600", pcb(v.sf)]],
+        "Homes that can get each: full fibre " + pcs(v.ff) + ", gigabit " + pcs(v.gig) + ", 100 Mbps " + pcs(v.u100) + ", superfast " + pcs(v.sf));
+      h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each. England: full fibre ' + pcs(e.ff) + ", gigabit " + pcs(e.gig) + ", 100 Mbps " + pcs(e.u100) + ", superfast " + pcs(e.sf) + ".</p>";
+      h += "<p><b>Mobile signal:</b> " + pcs(v.g4all) + " of homes and businesses get 4G indoors from all four networks (England " + pcs(e.g4all) + "), and " + pcs(v.g4any) + " get it from at least one. At least one network offers 5G outdoors at " + pcs(v.g5any) + " of them.</p>";
+      h += bars([["4G indoors, all four networks", v.g4all, "#5b7083", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#8a96a3", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#2f4558", pcb(v.g5any)]],
+        "Mobile signal: 4G indoors from all four networks " + pcs(v.g4all) + ", from at least one " + pcs(v.g4any) + ", 5G outdoors " + pcs(v.g5any));
+      h += '<p class="ae-src">Figures are for the whole council area' + (when ? ", at " + esc(when) : "") + ', so a single street can be better or worse. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband and mobile checker</a>. Source: Ofcom Connected Nations, Open Government Licence. See <a href="/local-data/broadband-and-mobile">every council area we cover</a>.</p>';
+      fillSlot(holder, "broadband-and-mobile", "Broadband and mobile signal in " + esc(c.name), h);
+    });
+  }
+
   // ---------- Lender mortgage rates table (Mortgage Compare's free embed, CC BY 4.0) ----------
   // Thanby's choice (21 Dec 2026): their table under the mortgage calculator on /calculators. It draws in its own
   // shadow root, sets no cookies (per Mortgage Compare) and carries its own representative example and warning;
@@ -542,7 +564,9 @@
       h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
         return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
       }).join("") + "</ul>";
-      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      var others = (v.src || []).filter(function (p) { return p.n && !/open charge map/i.test(p.n); });
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0)' +
+        (others.length ? ", with data from " + others.map(function (p) { return (p.u ? '<a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
       fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
     });
   }
@@ -844,6 +868,7 @@
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
       if (on("air")) doAir();
+      if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
