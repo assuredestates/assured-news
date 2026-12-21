@@ -9,8 +9,16 @@ test("site.js carries the switched-on parts", async () => {
   const r = await worker.fetch(req("/ae-data/site.js"), { AD_ON: "rates, epc,nonsense" }, {});
   const t = await r.text();
   assert.match(r.headers.get("content-type"), /javascript/);
-  assert.ok(t.startsWith('window.__aeDataOn=["rates","epc"];'));
+  assert.ok(t.startsWith('window.__aeDataOn=["rates","epc"];window.__aeBook="";'));
   assert.ok(t.includes("__aeData"));
+});
+
+test("site.js only passes on a Google booking page link", async () => {
+  const get = async (env) => (await (await worker.fetch(req("/ae-data/site.js"), env, {})).text()).split("\n")[0];
+  assert.ok((await get({ AD_ON: "book", BOOK_URL: " https://calendar.app.google/AbC123 " })).includes('window.__aeBook="https://calendar.app.google/AbC123";'));
+  assert.ok((await get({ AD_ON: "book", BOOK_URL: "https://calendar.google.com/calendar/appointments/schedules/x" })).includes("calendar.google.com"));
+  assert.ok((await get({ AD_ON: "book", BOOK_URL: "https://evil.example/calendar.app.google/" })).includes('window.__aeBook="";'));
+  assert.ok((await get({ AD_ON: "book" })).includes('window.__aeBook="";'));
 });
 
 test("health says true/false only", async () => {

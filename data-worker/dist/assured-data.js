@@ -56,6 +56,14 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       "html body .ae-nr-t span{display:block;font-size:15px;line-height:1.4;color:#1e2328}",
       "html body .ae-nr-t small{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px}",
       "html body .ae-nr-f{font-size:13px;line-height:1.55;color:#5b6570;margin:16px 0 0}",
+      "html body .ae-book{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:22px 0 26px;padding:18px 20px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa}",
+      "html body .ae-book-tx b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:#1e2328;margin:0 0 4px}",
+      "html body .ae-book-tx span{display:block;font-size:14.5px;line-height:1.5;color:#4a545e}",
+      "html body a.ae-book-btn{flex:none;display:inline-block;background:#2f4558;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:14px 20px;border-radius:8px;white-space:nowrap}",
+      "html body a.ae-book-btn:hover{background:#22364a;color:#fff}",
+      "html body .ae-book-alt{font-size:14px;line-height:1.5;margin:12px 0 0;text-align:center;color:#4a545e}",
+      "html body .ae-book-alt a{color:#2f4558;text-decoration:underline;font-weight:600}",
+      "@media (max-width:640px){html body .ae-book{display:block;padding:16px}html body a.ae-book-btn{display:block;text-align:center;margin-top:14px}}",
       "@media (max-width:640px){html body .ae-nr{padding:16px 16px 14px;margin:24px 0 30px}html body .ae-nr-g{grid-template-columns:1fr;gap:10px}html body .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}html body .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}html body .ae-nr-t span,html body .ae-nr-t small{grid-column:2;margin:0}}",
       ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
       ".ae-tile{border:1px solid #c9d2db;padding:12px 12px 10px;background:#fff}",
@@ -458,6 +466,53 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Valuation visit booking (Google Calendar booking page, plain variable BOOK_URL) ----------
+  function doBooking() {
+    var url = W.__aeBook || "";
+    if (!url) return;
+    function link(cls, text) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + text + "</a>"; }
+    function card(id) {
+      var box = D.createElement("div");
+      box.id = id;
+      box.className = "ae-book";
+      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. You get a confirmation email straight away, and we send the written valuation within one working day of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
+      css();
+      return box;
+    }
+    // Instant valuation: under "Get a figure you can rely on", and under the estimate once it is ready.
+    var iv3 = D.getElementById("iv3");
+    if (iv3 && !D.getElementById("ae-book-iv3")) {
+      var nx = iv3.nextElementSibling;
+      (nx && nx.tagName === "P" ? nx : iv3).insertAdjacentElement("afterend", card("ae-book-iv3"));
+    }
+    var res = D.getElementById("iv-3");
+    if (res && !D.getElementById("ae-book-res")) {
+      var small = res.querySelector(".iv-small");
+      var c = card("ae-book-res");
+      if (small) small.parentNode.insertBefore(c, small); else res.appendChild(c);
+    }
+    // The valuation form on /sell, and the "Free valuation" side card on guide and report pages.
+    var f = /^\\/sell$/.test(PATH) ? D.getElementById("form") : null;
+    if (f && !D.getElementById("ae-book-sell")) {
+      var btn = f.querySelector("button");
+      if (btn) {
+        var p1 = D.createElement("p");
+        p1.id = "ae-book-sell";
+        p1.className = "ae-book-alt";
+        p1.innerHTML = "Prefer to pick a time now? " + link("", "Choose a valuation visit slot");
+        btn.insertAdjacentElement("afterend", p1);
+      }
+    }
+    var cw = D.querySelector(".gf-card .gf-cw");
+    if (cw && !D.getElementById("ae-book-gf")) {
+      var p2 = D.createElement("p");
+      p2.id = "ae-book-gf";
+      p2.className = "ae-book-alt";
+      p2.innerHTML = link("", "Or choose a visit time online");
+      cw.parentNode.insertBefore(p2, cw);
+    }
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -471,6 +526,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("book")) doBooking();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -1178,7 +1234,11 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book"];
+function bookUrl(env) {
+  const u = String(env.BOOK_URL || "").trim();
+  return /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(u) ? u : "";
+}
 function partsOn(env) {
   return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
 }
@@ -1188,7 +1248,7 @@ async function handle(request, env, ctx) {
   const q = (k) => (url.searchParams.get(k) || "").slice(0, 200);
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
   if (path === "/ae-data/site.js") {
-    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";\n" + site_js_gen_default;
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + site_js_gen_default;
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (path === "/ae-data/health") {
@@ -1257,6 +1317,7 @@ var index_default = {
 };
 export {
   PARTS,
+  bookUrl,
   index_default as default,
   partsOn
 };
