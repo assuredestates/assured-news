@@ -262,7 +262,7 @@ const goBar = (index, key) => (!index || !index.districts ? "" : `<form class="r
 
 // Long sections fold away behind their heading, so the figures and charts come first. The first two sections of a page
 // and the ones people come for (prices, streets, the comparison, questions) stay open. Folded text is still in the page.
-const OPEN_IDS = new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "prices", "towns"]);
+const OPEN_IDS = new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "more-data", "prices", "towns"]);
 export function foldBody(body) {
   let n = 0;
   return body.split(/(?=<h2 id=")/).map((part) => {
@@ -678,6 +678,26 @@ ${aside(o.toc)}
 const metaLine = (built, latest) => [`<b>Updated:</b> ${builtMonth(built)}`, `Sales to ${monthOf(latest)}`, "Source: HM Land Registry"];
 
 // ---------- town and county report ----------
+// Links to the local data topic pages (served by the assured-data Worker). Each topic page has a section per town,
+// with the town's slug as its anchor; air quality is by county.
+const LD_TOWNS = new Set(["birmingham", "bromsgrove", "burton-upon-trent", "cannock", "coventry", "dudley", "kidderminster", "leamington-spa", "lichfield",
+  "newcastle-under-lyme", "nuneaton", "redditch", "rugby", "shrewsbury", "solihull", "stafford", "stoke-on-trent", "sutton-coldfield", "tamworth", "telford",
+  "walsall", "west-bromwich", "wolverhampton", "worcester"]);
+const LD_COUNTIES = new Set(["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire"]);
+function localDataLinks(t, name) {
+  const a = (href, label) => `<a href="${href}">${label}</a>`;
+  let links;
+  if (LD_TOWNS.has(t.slug)) {
+    links = [a(`/local-data/schools#${t.slug}`, `Schools in ${esc(name)}`), a(`/local-data/stations#${t.slug}`, `Train and tram stations`),
+      a(`/local-data/crime#${t.slug}`, `Crime in ${esc(name)}`), a("/local-data/air-quality", "Air quality"),
+      a("/local-data/mortgage-rates", "Mortgage rates today"), a("/local-data/commercial-rents", "Commercial rents")];
+  } else if (LD_COUNTIES.has(t.slug)) {
+    links = [a(`/local-data/air-quality#${t.slug}`, `Air quality in ${esc(name)}`), a("/local-data/schools", "Schools by town"),
+      a("/local-data/stations", "Stations by town"), a("/local-data/crime", "Crime by town"), a("/local-data/mortgage-rates", "Mortgage rates today")];
+  } else return "";
+  return `<h2 id="more-data">More local data</h2><div class="rp-ch">${links.join("")}<a href="/local-data">All local data</a></div>`;
+}
+
 export function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = townUrl(t.slug);
   const names = Object.fromEntries(index.districts.map((d) => [d.d, d.name]));
@@ -754,6 +774,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     ["Towns and counties", others.map((x) => ({ l: x.name, m: x.med, c: x.chg, n: x.n, u: townUrl(x.slug), sel: x.slug === nearSlug }))],
     [`${name} postcodes`, core.filter((d) => hasReport.has(d.d)).map((d) => ({ l: d.d, t: `${d.d} ${d.name}`, m: d.med, c: d.chg, n: d.n, u: distUrl(d.d) }))]], month);
   const nextTown = others.find((x) => x.slug === nearSlug);
+  const ldSec = localDataLinks(t, name);
   const toc = [["types", "Prices by type of home"], ["postcodes", "Prices by postcode"], ["trend", "How prices have moved"]];
   if (cmpSec) toc.push(["compare", "Compare with another area"]);
   if (nowSec) toc.push(["now", "The market right now"]);
@@ -772,7 +793,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") +
-      faqHtml(faq) + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
+      faqHtml(faq) + ldSec + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
     toc, cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };

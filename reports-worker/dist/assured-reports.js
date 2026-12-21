@@ -248,7 +248,7 @@ function compareSec(self, groups, month) {
 }
 var GO_EX = { wo: "WR1 2EY", sh: "SY2 6ND" };
 var goBar = (index, key) => !index || !index.districts ? "" : `<form class="rp-go" data-rp-go="${index.districts.map((d) => d.d).join(" ")}" role="search" action="/market-reports" method="get"><label for="rp-go-i">See sold prices for your postcode</label><div><input id="rp-go-i" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="For example ${GO_EX[key] || "ST4 5EY"}"><button type="submit">See sold prices</button></div><p class="rp-go-m" role="status" hidden></p></form>`;
-var OPEN_IDS = /* @__PURE__ */ new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "prices", "towns"]);
+var OPEN_IDS = /* @__PURE__ */ new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "more-data", "prices", "towns"]);
 function foldBody(body) {
   let n = 0;
   return body.split(/(?=<h2 id=")/).map((part) => {
@@ -657,6 +657,56 @@ ${aside(o.toc)}
 </div></div>${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1], o.cta[2], o.cta[3])}${JS}`;
 }
 var metaLine = (built, latest) => [`<b>Updated:</b> ${builtMonth(built)}`, `Sales to ${monthOf(latest)}`, "Source: HM Land Registry"];
+var LD_TOWNS = /* @__PURE__ */ new Set([
+  "birmingham",
+  "bromsgrove",
+  "burton-upon-trent",
+  "cannock",
+  "coventry",
+  "dudley",
+  "kidderminster",
+  "leamington-spa",
+  "lichfield",
+  "newcastle-under-lyme",
+  "nuneaton",
+  "redditch",
+  "rugby",
+  "shrewsbury",
+  "solihull",
+  "stafford",
+  "stoke-on-trent",
+  "sutton-coldfield",
+  "tamworth",
+  "telford",
+  "walsall",
+  "west-bromwich",
+  "wolverhampton",
+  "worcester"
+]);
+var LD_COUNTIES = /* @__PURE__ */ new Set(["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire"]);
+function localDataLinks(t, name) {
+  const a = (href, label) => `<a href="${href}">${label}</a>`;
+  let links;
+  if (LD_TOWNS.has(t.slug)) {
+    links = [
+      a(`/local-data/schools#${t.slug}`, `Schools in ${esc(name)}`),
+      a(`/local-data/stations#${t.slug}`, `Train and tram stations`),
+      a(`/local-data/crime#${t.slug}`, `Crime in ${esc(name)}`),
+      a("/local-data/air-quality", "Air quality"),
+      a("/local-data/mortgage-rates", "Mortgage rates today"),
+      a("/local-data/commercial-rents", "Commercial rents")
+    ];
+  } else if (LD_COUNTIES.has(t.slug)) {
+    links = [
+      a(`/local-data/air-quality#${t.slug}`, `Air quality in ${esc(name)}`),
+      a("/local-data/schools", "Schools by town"),
+      a("/local-data/stations", "Stations by town"),
+      a("/local-data/crime", "Crime by town"),
+      a("/local-data/mortgage-rates", "Mortgage rates today")
+    ];
+  } else return "";
+  return `<h2 id="more-data">More local data</h2><div class="rp-ch">${links.join("")}<a href="/local-data">All local data</a></div>`;
+}
 function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = townUrl(t.slug);
   const names = Object.fromEntries(index.districts.map((d) => [d.d, d.name]));
@@ -734,6 +784,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     [`${name} postcodes`, core.filter((d) => hasReport.has(d.d)).map((d) => ({ l: d.d, t: `${d.d} ${d.name}`, m: d.med, c: d.chg, n: d.n, u: distUrl(d.d) }))]
   ], month);
   const nextTown = others.find((x) => x.slug === nearSlug);
+  const ldSec = localDataLinks(t, name);
   const toc = [["types", "Prices by type of home"], ["postcodes", "Prices by postcode"], ["trend", "How prices have moved"]];
   if (cmpSec) toc.push(["compare", "Compare with another area"]);
   if (nowSec) toc.push(["now", "The market right now"]);
@@ -750,7 +801,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     meta: metaLine(t.built, t.latest),
     top: tiles(t, month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` + mapBox(opt.mapKey, `${name}, UK`, name),
     next: nextTown ? { area: [townUrl(nextTown.slug), "Nearby", `${nextTown.name} house prices`, nextTown.slug] } : void 0,
-    body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") + faqHtml(faq) + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
+    body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) + `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` + selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") + faqHtml(faq) + ldSec + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
     toc,
     cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."]
   });
