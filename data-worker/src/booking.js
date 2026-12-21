@@ -23,7 +23,8 @@ export function bookingMain(embed, shortUrl) {
   const open = shortUrl || embed.replace(/[?&]gv=true/, "");
   return `<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs"><a href="/">Home</a><span>/</span>Book a valuation</div> <div class="layout"><article class="ae-bk">
 <h1>Book a free valuation visit</h1>
-<p class="lede">Pick a time that suits you, Monday to Saturday between 8am and 6pm. We come to your home, then send a written valuation within one working day of the visit, for both estate agency and auction, with our recommendation.</p>
+<p class="lede">Pick a time that suits you, Monday to Saturday between 8am and 6pm, at least five days ahead. We come to your home, then send a written valuation within one working day of the visit, for both estate agency and auction, with our recommendation.</p>
+<p class="ae-bk-soon">Need us sooner? Call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
 <div class="meta"><span><b>Free, no obligation</b></span><span>About an hour</span><span>Staffordshire and the Midlands</span></div>
 <div class="ae-bk-frame"><iframe src="${esc(embed)}" title="Choose a time for your valuation visit" loading="lazy"></iframe></div>
 <p class="ae-bk-alt">Calendar not showing? <a href="${esc(open)}" target="_blank" rel="noopener">Open the booking page in a new tab</a>, call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
@@ -41,6 +42,7 @@ export function bookingMain(embed, shortUrl) {
 .ae-bk-frame iframe{display:block;width:100%;height:760px;border:0}
 .ae-bk-alt{font-size:15px;color:#56606A;margin:8px 0 30px}
 .ae-bk-small{font-size:14px;color:#56606A}
+.ae-bk-soon{font-size:16px;margin:-4px 0 14px}
 .ae-bk-steps{list-style:none;counter-reset:bks;margin:10px 0 26px;padding:0}
 .ae-bk-steps li{counter-increment:bks;position:relative;padding:14px 0 14px 54px;border-top:1px solid #D8DDE2}
 .ae-bk-steps li:first-child{border-top:0}
