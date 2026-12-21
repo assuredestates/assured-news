@@ -23,8 +23,12 @@ const meEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "
 const meTick = (src, extra) => '<label class="me-tick" style="display:flex!important;flex-direction:row!important;gap:10px!important;align-items:flex-start!important;font-weight:400!important;font-size:14.5px!important;line-height:1.45!important;color:#1E2328!important;margin:4px 0 6px!important;cursor:pointer;text-align:left' + (extra || "") + '"><input type="checkbox" data-me value="monthly-' + src + '" style="width:18px!important;height:18px!important;min-height:0!important;margin:2px 0 0!important;padding:0!important;flex:none!important;accent-color:#2F4558;box-shadow:none!important"><span>' + meEsc(ME_WORDS) + "</span></label>";
 // The same text as it sits inside the JSON copy that bundler pages rebuild themselves from.
 const meJson = (html) => JSON.stringify(html).slice(1, -1).replace(/<\//g, "<\\u002F");
+// Bundler pages rebuild the page from that copy and set each inline style through the style object, which drops
+// any declaration marked !important (seen live 21 Dec 2026: the box lost its layout on /sell and the probate page).
+// Their copy of the box carries plain declarations instead, which still win over the form's own rules.
+const meTickB = (src, extra) => meTick(src, extra).replace(/!important/g, "");
 // Remembers the last tick box state on submit, and adds it to that form's post to /register/submit.
-const ME_SHIM = '<script id="me-shim">(function(){if(window.__meOn)return;window.__meOn=1;var last=null;document.addEventListener("submit",function(e){var b=e.target&&e.target.querySelector&&e.target.querySelector("input[data-me]");if(b)last={on:b.checked,v:b.value,t:Date.now()};},true);var F=window.fetch;if(!F)return;window.fetch=function(u,o){try{if(last&&last.on&&Date.now()-last.t<180000&&String(u).indexOf("/register/submit")===0&&o&&o.body&&typeof FormData!=="undefined"&&o.body instanceof FormData&&!o.body.has("marketing"))o.body.append("marketing",last.v);}catch(x){}return F.apply(this,arguments);};})();</script>';
+const ME_SHIM = '<script id="me-shim">(function(){if(window.__meOn)return;window.__meOn=1;var last=null;function rec(f){var b=f&&f.querySelector&&f.querySelector("input[data-me]");last=b?{on:b.checked,v:b.value,t:Date.now()}:null;}document.addEventListener("submit",function(e){rec(e.target);},true);document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("button,input[type=submit]");if(t)rec(t.form||t.closest("form"));},true);var F=window.fetch;if(!F)return;window.fetch=function(u,o){try{if(last&&last.on&&Date.now()-last.t<180000&&o&&o.body){var s=String(u);if(s.indexOf("/register/submit")===0&&typeof FormData!=="undefined"&&o.body instanceof FormData){if(!o.body.has("marketing"))o.body.append("marketing",last.v);last=null;}else if(s.indexOf("/instant-valuation/email")===0&&typeof o.body==="string"&&last.v==="monthly-instant"){var j=JSON.parse(o.body);if(j&&typeof j==="object"&&!("me" in j)){j.me=last.v;o.body=JSON.stringify(j);}last=null;}}}catch(x){}return F.apply(this,arguments);};})();</script>';
 
 const ME_B64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 async function meSign(env, text) {
@@ -73,6 +77,24 @@ async function meSubmit(request, env, ctx, inner) {
   return res;
 }
 
+// 2b. Step 2 of the instant valuation posts JSON to /instant-valuation/email; the script above adds "me" to it when
+// the monthly box was ticked. The original request goes through untouched (its handler reads only its own fields).
+async function meIv(request, env, ctx, inner) {
+  let body = null;
+  try { body = JSON.parse(await request.clone().text()); } catch (e) { body = null; }
+  const res = await inner.fetch(request, env, ctx);
+  try {
+    if (!body || body.me !== "monthly-instant" || !res.ok) return res;
+    const j = await res.clone().json().catch(() => null);
+    const email = String(body.email || "").trim();
+    if (!j || !j.ok || !ME_EMAIL.test(email) || email.length > 120) return res;
+    const item = { e: email, first: "", pc: String(body.postcode || "").slice(0, 10), areas: "", src: "instant", w: "monthly-v1" };
+    const job = meSeal(env, item).then((b) => meReports(env, "/house-prices/ml/add", b)).catch(() => null);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
+  } catch (e) {}
+  return res;
+}
+
 // 3. The sign-up box on the house price pages.
 async function meSignup(request, env) {
   try {
@@ -111,12 +133,12 @@ function meHtml(html, path) {
   // the enquiry form on (almost) every page, and its copy inside bundler pages
   const gfA = '<div class="gf-ts"></div>', gfB = meJson(gfA);
   swap(gfA, meTick("enquiry") + gfA);
-  swap(gfB, meJson(meTick("enquiry")) + gfB);
+  swap(gfB, meJson(meTickB("enquiry")) + gfB);
   // /sell and the probate auction page (bundler pages: the form is in both copies)
   if (path === "/sell" || path === "/probate-property-auction") {
     const src = path === "/sell" ? "sell" : "probate";
-    out = out.replace(/<button style="width:100%;margin-top:1[46]px;background:#2F4558;[^"<>]*">Request my free valuation<\/button>/g, (b) => { n++; return meTick(src, ";margin-top:14px!important") + b; });
-    out = out.replace(/<button style=\\"width:100%;margin-top:1[46]px;background:#2F4558;[^"<>\\]*\\">Request my free valuation<\\u002Fbutton>/g, (b) => { n++; return meJson(meTick(src, ";margin-top:14px!important")) + b; });
+    out = out.replace(/<button style="width:100%;margin-top:1[46]px;background:#2F4558;[^"<>]*">Request my free valuation<\/button>/g, (b) => { n++; return meTickB(src, ";margin-top:14px") + b; });
+    out = out.replace(/<button style=\\"width:100%;margin-top:1[46]px;background:#2F4558;[^"<>\\]*\\">Request my free valuation<\\u002Fbutton>/g, (b) => { n++; return meJson(meTickB(src, ";margin-top:14px")) + b; });
   }
   // step 2 of the instant valuation, under the one-week follow-up box
   if (path === "/instant-valuation") swap('<input class="lb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="lb-ts" id="iv-ts"></div>', meTick("instant", ";font-size:15px!important;margin:0 0 16px!important") + '<input class="lb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="lb-ts" id="iv-ts"></div>');
@@ -133,6 +155,7 @@ async function meFetch(request, env, ctx, inner) {
     if (path === "/register/monthly") return meSignup(request, env);
     if (path === "/__ml/send") return meRelay(request, env);
     if (path === "/register/submit") return meSubmit(request, env, ctx, inner);
+    if (path === "/instant-valuation/email") return meIv(request, env, ctx, inner);
     return inner.fetch(request, env, ctx);
   }
   if (request.method !== "GET") return inner.fetch(request, env, ctx);
