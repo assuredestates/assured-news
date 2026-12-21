@@ -437,7 +437,7 @@
     var box=pxEl('<div class="us"><div class="us-in">'+sl('us-p','Your home might sell for',50000,1000000,5000,250000)+sl('us-m','Mortgage to pay off',0,500000,1000,0)+sl('us-s','Solicitor (estimate)',0,5000,50,1200)+'</div><div class="us-routes">'+
       card('ag','Estate agency','Our fee: 1% + VAT',['Advertised on the open market','No tie-in with us','Nothing to pay upfront'],'/estate-agency','How we sell homes')+
       card('au','Auction','Our fee: 1.5% + VAT, minimum £2,000 + VAT',['The sale is binding when the hammer falls','Completion is normally 28 days later','Our first auction is in late June 2027'],'/auctions','How our auctions work')+
-      '</div><p class="us-msg" id="us-msg" aria-live="polite"></p><p class="us-note">Auction prices can differ from open-market prices. We value for both routes at the same visit and tell you which we would choose.</p><div class="us-cta"><a class="us-go" href="/sell#form">Get my free valuation</a><a class="us-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div>');
+      '</div><p class="us-msg" id="us-msg" aria-live="polite"></p><p class="us-note">Auction prices can differ from open-market prices. We value for both routes at the same visit and tell you which we would choose.</p><div class="us-cta"><a class="us-go" href="/sell#form">Get my free valuation</a><a class="us-wa us-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div>');
     old.parentNode.insertBefore(box,old);
     function g(id){return D.getElementById(id);}
     function calc(){
