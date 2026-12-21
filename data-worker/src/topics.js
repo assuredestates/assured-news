@@ -210,6 +210,31 @@ function airMain(air) {
   return h;
 }
 
+// ---------- Council tax ----------
+const gbp = (v) => "£" + n0(Math.round(v));
+function ctaxMain(c) {
+  const rows = [];
+  for (const [county, names] of AIR_COUNCILS) for (const n of names) if (c.la[n]) rows.push({ county, n, b: c.la[n].b, prev: c.la[n].prev });
+  const byD = rows.slice().sort((a, b) => a.b[3] - b.b[3]);
+  const lo = byD[0], hi = byD[byD.length - 1];
+  const chg = (d, p) => { if (!p) return ""; const x = Math.round((d / p - 1) * 1000) / 10; return x === 0 ? "no change" : (x > 0 ? "up " : "down ") + Math.abs(x).toFixed(1) + "%"; };
+  const e = c.england || {};
+  let h = '<p class="lede">Council tax for ' + esc(c.year) + " in every council area we cover, for each band from A to H. These are the average yearly bills for each area, with the county, police, fire and parish charges included.</p>";
+  h += "<p>Lowest Band D: <b>" + esc(lo.n) + "</b> (" + gbp(lo.b[3]) + "). Highest: <b>" + esc(hi.n) + "</b> (" + gbp(hi.b[3]) + ")." + (e.d ? " The average Band D across England is " + gbp(e.d) + (e.prev ? ", " + chg(e.d, e.prev) + " on last year" : "") + "." : "") + "</p>";
+  h += jump(AIR_COUNCILS.map(([county]) => ({ slug: county.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: county })));
+  for (const [county] of AIR_COUNCILS) {
+    const rs = rows.filter((x) => x.county === county);
+    if (!rs.length) continue;
+    h += '<section class="tp-town" id="' + esc(county.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '"><h2>' + esc(county) + '</h2><div class="tp-scroll"><table class="tp-tb tp-ct rs-x"><thead><tr><th>Council</th>' + "ABCDEFGH".split("").map((l) => "<th>Band " + l + "</th>").join("") + "</tr></thead><tbody>";
+    h += rs.map((x) => "<tr><td>" + esc(x.n) + (x.prev ? "<small>Band D " + chg(x.b[3], x.prev) + "</small>" : "") + "</td>" + x.b.map((v, i) => '<td data-l="' + "ABCDEFGH"[i] + '"' + (i === 3 ? ' class="tp-d"' : "") + ">" + gbp(v) + "</td>").join("") + "</tr>").join("");
+    h += "</tbody></table></div></section>";
+  }
+  h += '<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to £40,000) to H (over £320,000). You can check any home\'s band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows the bands for the homes on that street. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  h += "<p>A home's actual bill can differ a little, because parish charges vary within a council area, and discounts such as the 25% single person discount bring it down.</p></div>";
+  h += '<p class="tp-src">Average area council tax by band, including parish precepts. Source: Ministry of Housing, Communities and Local Government, <a href="' + esc(c.src) + '">Council Tax levels set by local authorities in England ' + esc(c.year) + "</a>, Table 9; changes compare with the year before. Open Government Licence.</p>";
+  return h;
+}
+
 // ---------- Mortgage rates ----------
 function mortgageMain(r, boe) {
   let h = '<p class="lede">The Bank of England base rate and typical mortgage rates across all lenders, updated automatically from the Bank of England. A quick way to see where rates are before you speak to a lender or a mortgage adviser.</p>';
@@ -272,6 +297,9 @@ export const TOPICS = [
   { slug: "crime", name: "Crime by town", blurb: "Crimes recorded near each town centre, against a year earlier, and the most common types.",
     title: "Crime by Town in Staffordshire and the Midlands | Assured Estates", h1: "Crime by town",
     desc: "Crimes recorded by police within a mile of 24 town centres in Staffordshire and the Midlands, compared with a year earlier. Updated monthly." },
+  { slug: "council-tax", name: "Council tax by council", blurb: "This year's council tax for every band, A to H, in each council area we cover.",
+    title: "Council Tax Bands and Charges in Staffordshire and the Midlands | Assured Estates", h1: "Council tax by council area",
+    desc: "This year's council tax for every band, A to H, in 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
   { slug: "air-quality", name: "Air quality", blurb: "Fine-particle pollution for every council area we cover, against England.",
     title: "Air Quality by Council in Staffordshire and the Midlands | Assured Estates", h1: "Air quality by council area",
     desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire." },
@@ -331,6 +359,10 @@ const STYLE = `<style>
 .tp-card:hover{border-color:#1E2328;transform:translateY(-2px)}
 .tp-card b{display:block;font-size:18px;margin-bottom:6px}.tp-card span{display:block;font-size:15px;line-height:1.5;color:#3d4650}.tp-card em{display:block;font-style:normal;font-weight:600;margin-top:10px;font-size:14px}
 .tp-side li{margin:6px 0}
+.tp-ct th,.tp-ct td{padding:9px 8px;white-space:nowrap;text-align:right}.tp-ct th{letter-spacing:.02em}.tp-ct td:first-child,.tp-ct th:first-child{padding-left:12px}.tp-ct th:first-child,.tp-ct td:first-child{text-align:left;white-space:normal}
+.tp-ct td:first-child small{display:block;font-size:12.5px;margin-top:2px}.tp-ct .tp-d{background:#f3f5f7;font-weight:600}
+@media (max-width:1100px){.tp-ct,.tp-ct tbody{display:block}.tp-ct thead{display:none}.tp-ct tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid #e3e8ed}.tp-ct tr:first-child{border-top:0}
+.tp-ct td{border:0;padding:0!important;min-width:0!important;text-align:left;font-size:14px}.tp-ct td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}.tp-ct td:first-child small{font-weight:400}.tp-ct td[data-l]:before{content:"Band " attr(data-l);display:block;font-size:12px;color:#5b6570;font-weight:400}.tp-ct .tp-d{background:none}}
 @media (max-width:700px){.tp-hero{flex-direction:column;align-items:flex-start;gap:10px}.tp-bar{grid-template-columns:110px 1fr auto;font-size:13.5px}
 .tp-sch,.tp-sch tbody{display:block}.tp-sch thead{display:none}.tp-sch tr{display:block;padding:10px 14px;border-top:1px solid #e3e8ed}.tp-sch tr:first-child{border-top:0}
 .tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
@@ -364,14 +396,15 @@ export async function topicPage(env, ctx, path, fetchImpl) {
   if (slug && !topic) return null;
   let body = "", crumbs, title, desc, h1;
   if (!slug) {
-    const [sch, towns, rates] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx)]);
+    const [sch, towns, rates, ct] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx), dataJson(env, "topics/ctax.json", fetchImpl)]);
     const facts = {};
     if (sch) { let n = 0; for (const t of sch.towns) n += t.count.secondary + t.count.primary; facts.schools = n0(n) + " schools in " + sch.towns.length + " towns"; }
     if (towns) facts.stations = towns.towns.length + " towns";
     if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
+    if (ct && ct.la) facts["council-tax"] = Object.keys(ct.la).length + " council areas, " + ct.year;
     facts["air-quality"] = AIR_COUNCILS.reduce((n, c) => n + c[1].length, 0) + " council areas";
     title = "Local Area Facts for Staffordshire and the Midlands | Assured Estates";
-    desc = "Schools and Ofsted results, stations, crime, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
+    desc = "Schools and Ofsted results, stations, crime, council tax, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
     body = hubMain(facts);
@@ -381,6 +414,7 @@ export async function topicPage(env, ctx, path, fetchImpl) {
     if (slug === "schools") { const d = await dataJson(env, "topics/schools.json", fetchImpl); if (!d) return { status: 503 }; body = schoolsMain(d); }
     else if (slug === "stations") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = stationsMain(d); }
     else if (slug === "crime") { const d = await dataJson(env, "topics/towns.json", fetchImpl); if (!d) return { status: 503 }; body = crimeMain(d); }
+    else if (slug === "council-tax") { const d = await dataJson(env, "topics/ctax.json", fetchImpl); if (!d || !d.la) return { status: 503 }; body = ctaxMain(d); }
     else if (slug === "air-quality") { const d = await dataJson(env, "area/air.json", fetchImpl); if (!d || !d.england) return { status: 503 }; body = airMain(d); }
     else if (slug === "mortgage-rates") { const [r, boe] = await Promise.all([getRates(env, ctx), dataJson(env, "rates/boe.json", fetchImpl)]); if (!r) return { status: 503 }; body = mortgageMain(r, boe); }
     else if (slug === "commercial-rents") { body = comRentsMain(await commercialRents(env, fetchImpl)); }
@@ -395,7 +429,7 @@ export function sitemapXml(built) {
 }
 
 // For previews and tests.
-export const _mains = { schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
+export const _mains = { ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
 
 // The request handler for /local-data and everything under it.
 export async function topicRoute(request, env, ctx, path, fetchImpl) {
