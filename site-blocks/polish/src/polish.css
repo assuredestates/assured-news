@@ -90,3 +90,5 @@ html.rs .hx-home .hx-calc #gc.gc:not(#po2n1) .gc-p{margin-bottom:30px;line-heigh
 html.rs .hx-home .hx-calc .us .us-r:not(#po2n1){padding:30px 30px 28px}
 html.rs .hx-home .hx-calc #gc.gc:not(#po2n1){padding-top:54px;padding-bottom:50px}
 }
+/* Hero on short computer windows (700px tall or less): clear space between the valuation link and the three boxes */
+@media (min-width:700px) and (max-height:700px){html.rs .hx-home .hx-hero-in:not(#po2n1):not(#po2n2){padding-bottom:196px}html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){margin-top:18px}}
