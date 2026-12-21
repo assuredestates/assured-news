@@ -110,3 +110,7 @@ html.rs .hb-abg-act .hx-btn{margin:0}
 html.rs .hb-abg>div.hb-abg-act{flex:0 0 auto;flex-direction:row;align-items:center;gap:24px}
 html.rs .hb-abg>div>b{font:400 25px/1.15 var(--serif)!important;letter-spacing:-.01em}
 html.rs .hb-abg a.hb-abg-pdf{border-bottom:0!important;box-shadow:none!important;background-image:none!important}
+html.rs .pt-otm{width:auto}
+/* footer links never run into the next column (thanby 21 Dec 13:06, Safari) */
+html.rs footer#ae-foot .aef-cols>*{min-width:0}
+html.rs footer#ae-foot .aef-cols a{white-space:normal!important;overflow-wrap:anywhere}
