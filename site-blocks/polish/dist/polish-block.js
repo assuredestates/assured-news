@@ -83,14 +83,27 @@ function po2Tpl(s) {
   t = po2Once(t, '<button class=\\"hx-menu\\" type=\\"button\\" aria-expanded=\\"false\\"', '<button class=\\"hx-menu\\" type=\\"button\\" aria-label=\\"Menu\\" aria-expanded=\\"false\\"');
   return s.slice(0, ti) + t + s.slice(te);
 }
+// Chat loader: wait for a still moment instead of loading the 1.6 MB widget on the first scroll.
+const PO2_CHAT_EV = 'ev=["pointerdown","touchstart","keydown","scroll","wheel"]';
+const PO2_CHAT_T = 'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});setTimeout(go,6000)';
+const PO2_CHAT_T2 = 'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});(function(){var t,f=function(){clearTimeout(t);t=setTimeout(function(){removeEventListener("scroll",f,true);(window.requestIdleCallback||setTimeout)(go,{timeout:3000})},1500)};addEventListener("scroll",f,{capture:true,passive:true});setTimeout(f,3000)})()';
+function po2Chat(s) {
+  const ci = s.indexOf(PO2_CHAT_EV);
+  if (ci === -1) return s;
+  const ce = s.indexOf("</script>", ci);
+  if (ce === -1) return s;
+  const seg = s.slice(ci, ce);
+  if (seg.split(PO2_CHAT_T).length !== 2) return s;
+  return s.slice(0, ci) + seg.split(PO2_CHAT_EV).join('ev=["pointerdown","keydown"]').split(PO2_CHAT_T).join(PO2_CHAT_T2) + s.slice(ce);
+}
 function po2Page(s, path) {
   if (!/<html[^>]*class="rs[ "]/.test(s.slice(0, 400)) || s.indexOf('id="po2-css"') !== -1) return s;
   if (path === "/") s = po2Home(s);
   // Chat widget: its script is 1.6 MB, and loading it on the first scroll made the page stutter just as people
   // started scrolling. It now loads once the page has been still for a moment, or on the first click or key press.
-  s = po2Once(s, 'ev=["pointerdown","touchstart","keydown","scroll","wheel"]', 'ev=["pointerdown","keydown"]');
-  s = po2Once(s, 'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});setTimeout(go,6000)',
-    'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});(function(){var t,f=function(){clearTimeout(t);t=setTimeout(function(){removeEventListener("scroll",f,true);(window.requestIdleCallback||setTimeout)(go,{timeout:3000})},1500)};addEventListener("scroll",f,{capture:true,passive:true});setTimeout(f,3000)})()');
+  // Only inside the loader's own <script> (found by its event list, which has raw quotes and so can never be inside a
+  // bundler page's JSON template), so the swap never touches the template on /sell, /fees and similar pages.
+  s = po2Chat(s);
   if (path === "/sell") s = po2Sell(s);
   s = po2Tpl(s);
   s = po2Once(s, '<button class="hx-menu" type="button" aria-expanded="false"', '<button class="hx-menu" type="button" aria-label="Menu" aria-expanded="false"');
