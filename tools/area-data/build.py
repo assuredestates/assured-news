@@ -415,6 +415,12 @@ SMALL = {"and", "of", "the", "at", "on", "in", "for", "by", "&"}
 KEEP_UPPER = {"NHS", "GP", "UK", "PMS", "GMS", "APMS", "LLP", "MDS", "BDS", "II", "III", "ABC", "DR", "ST"}
 
 
+def gp_name(n):
+    """Some practices are listed by place alone ("ALREWAS"): say what they are."""
+    t = tidy_name(n)
+    return t + " GP practice" if re.fullmatch(r"[A-Za-z'-]+", t) else t
+
+
 def tidy_name(n):
     words = re.sub(r"\s+", " ", (n or "").strip()).split(" ")
     out = []
@@ -511,7 +517,7 @@ def nhs():
             key = (re.sub(r"[^a-z0-9]", "", name.lower()), pc)
             if key in seen: continue
             seen.add(key)
-            nice, generic = (tidy_name(name), False) if is_gp else dental_name(name, r[4] if len(r) > 4 else "")
+            nice, generic = (gp_name(name), False) if is_gp else dental_name(name, r[4] if len(r) > 4 else "")
             keep.append((nice, pc, generic))
         if not is_gp:
             # A contract filed under an address often sits beside the named practice at the same postcode.
