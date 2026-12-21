@@ -138,7 +138,7 @@ function swap(f,l){
   n.src='https://images.unsplash.com/photo-'+l.dataset.img+'?auto=format&fit=crop&w=640&h=760&q=70';
   n.style.opacity='0';f.insertBefore(n,old.nextSibling);
   f.classList.add('sw');
-  setTimeout(function(){f.querySelector('small').textContent=l.dataset.k;f.querySelector('strong').textContent=l.dataset.t;f.href=l.getAttribute('href');f.classList.remove('sw');},180);
+  setTimeout(function(){f.querySelector('small').textContent=l.dataset.k;f.querySelector('strong').textContent=l.dataset.t;if(l.dataset.b)f.querySelector('b').textContent=l.dataset.b+' \u2192';f.href=l.getAttribute('href');f.classList.remove('sw');},180);
   n.onload=function(){requestAnimationFrame(function(){n.style.opacity='1';setTimeout(function(){old.remove();},380);});};
 }
 })();

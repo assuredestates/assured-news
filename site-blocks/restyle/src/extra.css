@@ -260,3 +260,15 @@ html.rs .hx-hdr .hx-menu,html.rs .hx-hdr .hx-div{display:none!important}
 @media (min-width:1261px){html.rs .nv a.nv-l,html.rs .nv a.nv-f,html.rs .nv a.nv-h{border-bottom:0!important;box-shadow:none!important;background-image:none!important}html.rs .nv-i.on a.nv-h{text-decoration:none!important}}
 @media (min-width:1261px){html.rs .nv .nv-f{min-height:320px!important;display:block!important}html.rs .nv .nv-f strong,html.rs .nv .nv-f b{color:#fff!important}html.rs .nv .nv-f small{color:#C9D6E1!important}}
 @media (min-width:1261px) and (hover:hover){.nv-i:hover .nv-p,.nv-i:focus-within .nv-p{display:grid;opacity:1;transform:none}}
+/* dropdown fixes (thanby screenshot 10:44 21 Dec 2026): site WhatsApp link rules must not reach the dropdown */
+@media (min-width:1261px){
+html.rs .nv a.nv-l:not(#n1):not(#n2):not(#n3):not(#n4){color:#1E2328!important;font-weight:inherit!important;white-space:normal!important;text-decoration:none!important}
+html.rs .nv a.nv-f:not(#n1):not(#n2):not(#n3):not(#n4){color:#fff!important;font-weight:inherit!important;white-space:normal!important;text-decoration:none!important}
+html.rs .nv a.nv-l:not(#n1):not(#n2):not(#n3):not(#n4)::before,html.rs .nv a.nv-f:not(#n1):not(#n2):not(#n3):not(#n4)::before{content:none!important;display:none!important}
+html.rs .nv .nv-f strong,html.rs .nv .nv-f b{white-space:normal!important;overflow-wrap:anywhere}
+html.rs .nv .nv-wa .nv-ic{background:#25D366;color:#fff}
+html.rs .nv .nv-wa:hover .nv-ic,html.rs .nv .nv-wa.hv .nv-ic{background:#1DA851;color:#fff}
+.nv-p:not(.two) .nv-ls{align-content:center}
+html.rs .nv .nv-p:not(.two) .nv-f{min-height:260px!important}
+}
+@media (min-width:1261px){.nv-p .nv-ls{align-content:center}}
