@@ -235,6 +235,20 @@ html.rs .rp .rp-sv{border-radius:50%}
 .rp-pe-gg span:nth-child(1){background:#1E8C4A}.rp-pe-gg span:nth-child(2){background:#E3A21A}.rp-pe-gg span:nth-child(3){background:#C9CED6}
 .rp-pe-gg i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue,#12213F);box-shadow:0 0 0 3px #fff}
 .rp-pe-gl{display:grid;grid-template-columns:5fr 4fr 3fr;font-size:12.5px;color:var(--muted,#5B5E66)}
+.rp-nv{margin:4px 0 20px}
+.rp-nv-b{font-size:14.5px;color:#3A3D45;margin:6px 0 0}
+.rp-nv-b div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rp-nv-b strong{font-size:18px;font-weight:800;color:var(--blue,#12213F)}
+.rp-nv-t{display:block;height:12px;border-radius:6px;background:#EEF1F4;margin:6px 0 12px;overflow:hidden}
+.rp-nv-t i{display:block;height:100%;border-radius:6px}
+.rp-pe-c h3{margin-top:0!important}
+.rp-pe-c p{margin-bottom:0!important}
+.rp-nv-r{position:relative;height:10px;border-radius:5px;background:#E3E7EC;margin:14px 0 6px}
+.rp-nv-r span{position:absolute;top:0;bottom:0;border-radius:5px;background:#9CC3EE}
+.rp-nv-r i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue,#12213F);box-shadow:0 0 0 3px #fff}
+.rp-nv-s{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 0}
+.rp-nv-s span{text-align:center;font-size:13px;line-height:1.3;padding:8px 4px;border-radius:8px;background:#EEF1F4;color:#5B5E66}
+.rp-nv-s span.on{background:var(--blue,#12213F);color:#fff;font-weight:700}
 @media(max-width:860px){.rp-pe-g{grid-template-columns:1fr}}
 </style><noscript><style>.rp-tb tr.rp-x{display:table-row}.rp-show,.rp-find{display:none}</style></noscript>`;
 function cmpHtml(a, b) {
@@ -474,7 +488,23 @@ var asAt = (t) => {
 var BEDS = { 1: "1 bedroom", 2: "2 bedrooms", 3: "3 bedrooms", 4: "4 or more bedrooms" };
 var RATING = { S: "a seller's market, where well-priced homes tend to go quickly", E: "a balanced market, where neither buyers nor sellers have the upper hand", B: "a buyer's market, where pricing well from day one matters most" };
 var plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
-function marketNow(s, D, intro) {
+function nowViz(s, D, sold) {
+  const cards = [];
+  if (s.ask != null && sold) {
+    const mx = Math.max(s.ask, sold), w = (v) => Math.max(6, Math.round(v / mx * 100));
+    cards.push(`<div class="rp-pe-c"><h3>Asking prices and sold prices</h3><div class="rp-nv-b" role="img" aria-label="${esc(`Middle asking price ${gbp(s.ask)}, middle sold price ${gbp(sold)}`)}"><div><span>Asking now</span><strong>${gbp(s.ask)}</strong></div><span class="rp-nv-t"><i style="width:${w(s.ask)}%;background:#7B61E8"></i></span><div><span>Sold, last 12 months</span><strong>${gbp(sold)}</strong></div><span class="rp-nv-t"><i style="width:${w(sold)}%;background:#257de0"></i></span></div><p>What sellers are hoping for today, next to what buyers actually paid over the last year.</p></div>`);
+  }
+  if (s.sqf != null && s.sql != null && s.sqh > s.sql) {
+    const lo = Math.max(0, s.sql - (s.sqh - s.sql) * 0.25), hi = s.sqh + (s.sqh - s.sql) * 0.25, at = (v) => Math.round((v - lo) / (hi - lo) * 100);
+    cards.push(`<div class="rp-pe-c"><h3>Price per square foot</h3><b>\xA3${num(s.sqf)}</b><div class="rp-nv-r" role="img" aria-label="${esc(`Average \xA3${num(s.sqf)} per square foot, most sales between \xA3${num(s.sql)} and \xA3${num(s.sqh)}`)}"><span style="left:${at(s.sql)}%;width:${at(s.sqh) - at(s.sql)}%"></span><i style="left:${at(s.sqf)}%"></i></div><div class="rp-pe-ends"><span>\xA3${num(s.sql)}<br>most from</span><span>\xA3${num(s.sqh)}<br>most up to</span></div><p>So a typical 900 sq ft three-bedroom house would be around ${gbp(Math.round(s.sqf * 900 / 1e3) * 1e3)}. Size, condition and street all move it.</p></div>`);
+  }
+  if (RATING[s.dr]) {
+    const k = { B: 0, E: 1, S: 2 }[s.dr], lab = ["Buyer's market", "Balanced", "Seller's market"];
+    cards.push(`<div class="rp-pe-c"><h3>Who has the upper hand</h3><b>${lab[k]}</b><div class="rp-nv-s" role="img" aria-label="${esc(lab[k])}">${lab.map((l, i) => `<span class="${i === k ? "on" : ""}">${l}</span>`).join("")}</div><p>From how quickly homes for sale in ${D} are going under offer: ${RATING[s.dr]}.</p></div>`);
+  }
+  return cards.length >= 2 ? `<div class="rp-pe-g rp-nv">${cards.join("")}</div>` : "";
+}
+function marketNow(s, D, intro, sold) {
   if (!s) return "";
   const t = [];
   if (s.fs != null) t.push(`<div><b>${num(s.fs)}</b><span>${s.fs === 1 ? "home" : "homes"} for sale now${s.so ? `, plus ${num(s.so)} under offer` : ""}</span></div>`);
@@ -487,7 +517,7 @@ function marketNow(s, D, intro) {
   let h = `<h2 id="now">The ${D} market right now</h2>
 <p><span class="rp-asof">As at ${asAt(s.t)}</span></p>
 <p>${intro || `What is on the market in ${D} today, next to the sold prices in the rest of this report.`}</p>
-<div class="rp-st rp-six">${t.join("")}</div>`;
+<div class="rp-st rp-six">${t.join("")}</div>` + nowViz(s, D, sold);
   if (s.spm != null && s.spm > 0 && s.moi != null && s.fs != null) {
     const m = s.moi < 1.5 ? "about a month" : `about ${Math.round(s.moi)} months`;
     h += `<p>Around ${plural(Math.round(s.spm), "home", "homes")} a month ${Math.round(s.spm) === 1 ? "sells" : "sell"} in ${D}. At that pace the homes for sale now would take ${m} to sell${RATING[s.dr] ? `, which points to ${RATING[s.dr]}` : ""}.</p>`;
@@ -912,7 +942,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
     `Which is the most expensive street in ${D}?`,
     `Of streets with at least three sales in the last two years, ${ranked[0].s} had the highest middle price, at ${gbp(ranked[0].med)}.` + (ranked[0].new ? " Most of those sales were brand-new homes." : "")
   ]);
-  const live = (opt.live || {})[D], nowSec = marketNow(live, D);
+  const live = (opt.live || {})[D], nowSec = marketNow(live, D, void 0, d.med);
   if (nowSec) faq.push(...marketFaq(live, D));
   const local2 = localSection({ D, label: D, loc: (opt.loc || {})[D] });
   if (local2) faq.push(...local2.faq);
@@ -1469,7 +1499,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
     if (rep.length) streets += `<p>${rep.map((d) => `The <a href="${distUrl(d)}">${d} house price report</a> lists every street${p.whole ? "" : ` in ${d}`}, in A to Z order.`).join(" ")} To see each sale on your own street, use the <a href="/price-guide">price guide</a>.</p>`;
   }
   const live = (opt.live || {})[D];
-  const nowSec = marketNow(live, D, p.whole ? `What is on the market today in ${D}, the postcode district for ${esc(name)}.` : `These live figures are for the whole of ${D}, which is wider than ${esc(name)}. The sold prices above are for ${esc(name)} alone.`);
+  const nowSec = marketNow(live, D, p.whole ? `What is on the market today in ${D}, the postcode district for ${esc(name)}.` : `These live figures are for the whole of ${D}, which is wider than ${esc(name)}. The sold prices above are for ${esc(name)} alone.`, p.whole ? p.med : void 0);
   const worth = `<h2 id="worth">What is your home in ${esc(name)} worth?</h2>
 <p>There are three free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">written valuation</a> comes from one of us within 72 hours. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself.</p>
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? par.county ? "across" : "in" : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
