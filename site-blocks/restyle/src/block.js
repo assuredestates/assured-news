@@ -342,7 +342,7 @@ function rsAucPage(h) {
   if (!RS_AUP || h.indexOf('<div class="ae-hero">') < 0 || h.indexOf("aup-hero") >= 0) return h;
   const a = h.indexOf('<div class="ae-hero">'), b = h.indexOf('<div class="grid ae-acts">', a);
   if (b < 0 || b - a > 3000) return h;
-  const bar = '<div class="aup-bar"><b>Auctions</b><a class="on" href="/auctions">Overview</a><a href="/auctions/lots">All lots</a><a href="/auctions/residential">Residential</a><a href="/auctions/commercial">Commercial</a><a href="/auctions/results">Results</a><span class="sp"></span><a href="/account/login">Log in</a></div>';
+  const bar = '<div class="aup-bar"><b>Auctions</b><a class="on" href="/auctions">Overview</a><a href="/auctions/lots">All lots</a><a href="/auctions/residential">Residential</a><a href="/auctions/commercial">Commercial</a><a href="/auctions/buying-guide">Buying guide</a><a href="/auctions/results">Results</a><span class="sp"></span><a href="/account/login">Log in</a></div>';
   const top = '<div class="aup-hero"><span class="aup-pill">Entries now open</span><h1>First auction: ' + RS_AUC_WHEN + '</h1>' +
     '<p class="aup-lede">Online property auctions for Staffordshire and the Midlands. Enter a property now, or register to bid and be first to see the catalogue.</p>' +
     '<div class="aup-btns"><a class="p" href="/auctions/appraisal">Enter a property</a><a class="s" href="/account/create?for=auctions">Register to bid</a><a class="g" href="/auctions/lots">View the catalogue</a></div>' +
@@ -351,6 +351,8 @@ function rsAucPage(h) {
     '<div><small>Late June 2027</small><b>Auction day</b><span>Online bidding. Exact date to be announced</span></div></div></div>';
   h = h.slice(0, a) + bar + '<div class="ae-hero">\n' + top + "\n" + h.slice(b);
   h = h.replace('<p class="aua-now">Now is the time to act.</p>', "");
+  // auction buying guide (21 Dec 2026): lead the "Get ready" list with it
+  h = h.replace('<h2 id="a3">Get ready before the first auction</h2>', (m) => m + '<p>Start with <a href="/auctions/buying-guide">our auction buying guide</a>, or <a href="/auctions/buying-guide.pdf">download it as a PDF</a>.</p>');
   // "We offer": five points
   h = h.replace(/(<ul class="aua-list">)([\s\S]*?)(<\/ul>)/, (m, o, body, c) => {
     const li = body.match(/<li>[\s\S]*?<\/li>/g) || [];
@@ -459,7 +461,7 @@ async function rsFetch(request, env, ctx, inner) {
     const text = await res.text();
     let out;
     if (isMap) {
-      const add = ["/sold", "/properties", "/properties/commercial", "/auctions/lots", "/auctions/residential", "/auctions/commercial", "/auctions/results", "/auctions/appraisal"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
+      const add = ["/sold", "/auctions/buying-guide", "/properties", "/properties/commercial", "/auctions/lots", "/auctions/residential", "/auctions/commercial", "/auctions/results", "/auctions/appraisal"].concat(RS_SOLD.map((h) => "/sold/" + h.slug)).filter((u) => !text.includes(u + "</loc>")).map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
       out = add && text.includes("</urlset>") ? text.replace("</urlset>", add + "</urlset>") : text;
     } else { out = isCss ? rsColours(text) : rsIco(rsAuc(await rsHtml(text, url.pathname))); if (isHtml && p === "/auctions" && res.status === 200) out = rsAucPage(out); }
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("content-encoding");

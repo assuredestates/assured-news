@@ -94,3 +94,10 @@ main.hb .closer h2{font-family:var(--serif)!important;font-weight:400!important}
 @media (max-width:1240px){.pt-band-portals .pt-in{justify-content:center;text-align:center}.pt-band-portals p{width:100%}.pt-band-portals .pt-logos{justify-content:center;gap:30px 44px}}
 @media (max-width:860px){.pt-band-portals .pt-logos{gap:26px 34px}.pt-cs{height:26px}.pt-nl{height:26px}}
 .pt-otm{height:30px}@media (max-width:860px){.pt-otm{height:26px}}
+/* guides hub: auction buying guide strip (21 Dec 2026) */
+.hb-abg{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px;padding:24px 28px;border:1px solid #DADDE1;border-radius:14px;background:#F3F5F7}
+.hb-abg>div{flex:1 1 320px;display:flex;flex-direction:column;gap:4px}
+.hb-abg b{font-size:19px;color:#1E2328}
+.hb-abg span{color:#56606A;font-size:15px}
+.hb-abg .hb-k{margin:0}
+.hb-abg-pdf{color:#2F4558;font-weight:600;text-decoration:underline;text-underline-offset:4px}

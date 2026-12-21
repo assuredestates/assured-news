@@ -24,6 +24,7 @@ const RS_HUB_TOOLS = [
   ["/faq", "Answers", "Questions we are asked", "Fees, timescales, viewings and auctions in plain English."],
   ["/glossary", "Answers", "Property jargon explained", "From completion to vacant possession, in one line each."],
 ];
+const RS_HUB_ABG = '<div class="hb-abg"><div><p class="hb-k">Buying at auction</p><b>Our auction buying guide</b><span>Everything to check before you bid, from the legal pack to completion.</span></div><a class="hx-btn" href="/auctions/buying-guide"><span>Read the guide</span></a><a class="hb-abg-pdf" href="/auctions/buying-guide.pdf">Download the PDF</a></div>';
 function rsHub(h, p) {
   if (!RS_PG || p !== "/guides") return h;
   const m = /<section class="hero3">[\s\S]*?<\/section>/.exec(h);
@@ -38,7 +39,7 @@ function rsHub(h, p) {
     '<p class="hb-sub">' + (n ? n + " plain-English guides" : "Plain-English guides") + ", calculators, sold prices for your street and the week's property news. All free, and written by our own team.</p>" +
     (q ? q[0] : "") + (pop ? pop[0] : "") + "</div></section>" +
     '<section class="hb-tools"><div class="wrap"><div class="hb-tools-head"><p class="hb-k">Tools and data</p><h2>Work it out for yourself</h2></div><div class="hb-grid">' +
-    RS_HUB_TOOLS.map((t) => '<a class="hb-tool" href="' + t[0] + '"><small>' + t[1] + "</small><b>" + t[2] + "</b><span>" + t[3] + "</span>" + arrow + "</a>").join("") + "</div></div></section>";
+    RS_HUB_TOOLS.map((t) => '<a class="hb-tool" href="' + t[0] + '"><small>' + t[1] + "</small><b>" + t[2] + "</b><span>" + t[3] + "</span>" + arrow + "</a>").join("") + "</div>" + RS_HUB_ABG + "</div></section>";
   h = h.replace(old, () => hero).replace("<main>", '<main class="hb">');
   // photos on the four "where are you starting from" cards
   const a = h.indexOf('<div class="who">');
