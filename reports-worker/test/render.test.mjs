@@ -266,3 +266,29 @@ test("report, valuation and neighbourhood pages open with the photo top and take
 test("wording the owner ruled out is on no page: 'honest', 'real person', 'launching soon'", () => {
   for (const p of pages) assert.ok(!/\bhonest(ly|y)?\b|real person|launching soon|\bwe reply\b/i.test(p.main + " " + p.title + " " + p.desc), p.path);
 });
+
+test("pages open with a postcode box, fold long sections, and end with three cards", async () => {
+  const { foldBody, cmpHtml } = await import("../src/render.js");
+  const d = districtPage(read("district/ST4.json"), index), t = townPage(read("town/stoke-on-trent.json"), index);
+  for (const p of [d, t, hubPage(index), probatePage(index), valuationPage(read("town/stoke-on-trent.json"), index)]) {
+    assert.equal((p.main.match(/<form class="rp-go"/g) || []).length, 1, p.path + ": one postcode box");
+    assert.ok(p.main.includes(' ST4 ') && !/<form class="rp-go"[^>]*name=/.test(p.main), p.path + ": the box knows the postcodes and sends nothing in the address");
+    assert.equal((p.main.match(/<nav class="wrap rp-next"/g) || []).length, 1, p.path + ": one row of cards");
+    assert.equal((p.main.match(/class="rp-next-g">[\s\S]*?<\/nav>/)[0].match(/<a href="\//g) || []).length, 3, p.path + ": three cards");
+    assert.equal((p.main.match(/<details class="rp-fold">/g) || []).length, (p.main.match(/<\/details>/g) || []).length - (p.main.match(/<details class="rp-faq"/g) || []).length, p.path + ": every fold closes");
+  }
+  // The first two sections and the ones people come for stay open; the rest fold, with the heading kept as it was.
+  const f = foldBody('<h2 id="a">A</h2><p>1</p><h2 id="b">B</h2><p>2</p><h2 id="now">N</h2><p>3</p><h2 id="faq">Q</h2><p>4</p><h2 id="selling">S</h2><p>5</p>');
+  assert.equal(f, '<h2 id="a">A</h2><p>1</p><h2 id="b">B</h2><p>2</p><details class="rp-fold"><summary><h2 id="now">N</h2></summary><p>3</p></details><h2 id="faq">Q</h2><p>4</p><details class="rp-fold"><summary><h2 id="selling">S</h2></summary><p>5</p></details>');
+  assert.ok(!/<details class="rp-fold"><summary><h2 id="(types|trend|compare|streets|faq|nearby|postcodes)"/.test(d.main + t.main));
+  // Compare two areas: on town and postcode reports only, first pair drawn in the page, each option carries its figures.
+  for (const p of [d, t]) {
+    assert.equal((p.main.match(/<h2 id="compare">/g) || []).length, 1, p.path);
+    assert.ok(/<option value="\/house-prices\/[a-z0-9-]+" data-l="[^"]+" data-m="\d+" data-c="[-0-9.]*" data-n="\d+" selected>/.test(p.main), p.path + ": a first pick");
+    assert.ok(p.main.includes('class="rp-cmp-say"') && p.main.includes("var cmpHtml=function cmpHtml("), p.path);
+  }
+  assert.ok(d.main.includes('selected>Stoke-on-Trent</option>'));
+  const out = cmpHtml({ l: "A<", m: 200000, c: 2, n: 1234 }, { l: "B", m: 160000, c: "", n: 50, u: "/house-prices/b" });
+  assert.ok(out.includes("\u00a340,000 (25%) higher than in <b>B</b>") && out.includes("A&lt;") && out.includes("Up 2.0%") && out.includes("1,234") && out.includes('href="/house-prices/b"'));
+  assert.ok(cmpHtml({ l: "A", m: 100000, c: -1, n: 5 }, { l: "B", m: 101000, c: 0, n: 5 }).includes("about the same middle price"));
+});
