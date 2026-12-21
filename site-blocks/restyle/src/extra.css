@@ -272,3 +272,14 @@ html.rs .nv .nv-wa:hover .nv-ic,html.rs .nv .nv-wa.hv .nv-ic{background:#1DA851;
 html.rs .nv .nv-p:not(.two) .nv-f{min-height:260px!important}
 }
 @media (min-width:1261px){.nv-p .nv-ls{align-content:center}}
+/* auctions dropdown with "Sell at auction if..." scenarios (thanby 21 Dec 2026) */
+.nv-p.three{width:1040px;grid-template-columns:1fr 1fr 240px;left:-50px}
+.nv-p.three .nv-sc{border-left:1px solid #E4E7EA;align-content:start!important;gap:0}
+.nv-p.three .nv-sh{margin:2px 10px 8px;font:600 11px/1.2 var(--sans,Inter,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
+html.rs .nv .nv-p.three .nv-s{padding:7px 10px!important;min-height:0!important}
+html.rs .nv .nv-p.three .nv-s strong{font-size:14px!important}
+html.rs .nv .nv-p.three .nv-s em{font-size:12.5px!important}
+.nv-p.three .nv-s::after{display:none}
+html.rs .nv .nv-p.three .nv-ls:first-child{align-content:start!important;padding-top:26px}
+/* /auctions: centre "How our auctions will work" under the appraisal button (thanby 21 Dec 2026) */
+@media (min-width:861px){html.rs .aua-cta{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;align-self:center;width:max-content}}
