@@ -277,7 +277,7 @@ function rsAuc(h) {
   return h
     .replace(/Warwickshire\. Launching soon\./g, "Warwickshire. First auction: " + W + ".")
     .replace(/>Soon</g, ">June 2027<")
-    .replace(/Property Auctions in the West Midlands: Launching Soon/g, "Property Auctions in the West Midlands: First Auction June 2027")
+    .replace(/Property Auctions in the West Midlands: Launching Soon/g, RS_AUC_TITLE).split("Property Auctions in the West Midlands: First Auction June 2027").join(RS_AUC_TITLE)
     .replace(/, and no dates are fixed yet\. Book a free valuation now and we will tell you as soon as the first date is set\./g, ". Book a free valuation now to enter your property.")
     .replace(/(Auction house &middot; |Auction house · )launching soon/g, "$1first sale June 2027")
     .replace(/(At auction|Auction) \(launching soon\)/g, "$1 (first sale June 2027)")
