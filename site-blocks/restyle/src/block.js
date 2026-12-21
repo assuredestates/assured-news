@@ -358,6 +358,8 @@ function rsAucPage(h) {
 }
 // ---- end /auctions overview page ----
 
+//__PAGES__
+
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
   if (html.indexOf('id="rs-css"') >= 0) return html;
@@ -376,6 +378,7 @@ async function rsHtml(html, path, mapped) {
     }
   }
   h = rsFees(h, p);
+  h = rsWords(rsNews(rsHub(h, p), p));
   if (home) {
     h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the West Midlands</title>");
     h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the West Midlands. Every fee published, no sale no fee."');
