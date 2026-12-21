@@ -14,6 +14,7 @@ import collections, datetime, json, os, re, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOLD = os.path.join(HERE, "..", "..", "site-data", "sold")
 OUT = os.path.join(HERE, "..", "..", "site-data", "reports")
+STREET_MIN = 10  # street pages with fewer sales in two years are kept out of Google
 sys.path.insert(0, HERE)
 from build import CORE, LISTED  # the districts behind each town page  # noqa: E402
 
@@ -220,6 +221,7 @@ def main():
     os.makedirs(os.path.join(OUT, "street"), exist_ok=True)
     for f in os.listdir(os.path.join(OUT, "street")): os.remove(os.path.join(OUT, "street", f))
     street_index = {}
+    street_thin = {}
     for d in kept:
         k, out = kept[d], {}
         for sl, (name, rows) in sorted(by_street[d].items()):
@@ -240,7 +242,11 @@ def main():
         json.dump({"d": d, "name": k["name"], "town": k["town"], "town_name": k["town_name"], "core": k["core"], "med": k["med"], "n": k["n"],
                    "latest": latest, "built": built, "streets": out}, open(os.path.join(OUT, "street", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         street_index[d] = sorted(out)
+        thin = sorted(sl for sl, o in out.items() if o["n"] < STREET_MIN)
+        if thin: street_thin[d] = thin
     json.dump(street_index, open(os.path.join(OUT, "street", "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    # Street pages kept out of Google (noindex, not in the sitemap); the Worker uses the same cut-off, STREET_MIN in render.js.
+    json.dump(street_thin, open(os.path.join(OUT, "street", "thin.json"), "w"), separators=(",", ":"), ensure_ascii=False)
     index["street_pages"] = sum(len(v) for v in street_index.values())
 
     # town and county reports
