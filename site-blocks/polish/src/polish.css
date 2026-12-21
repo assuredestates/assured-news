@@ -70,7 +70,7 @@ html.rs .hx-home .hx-doors>.hx-door:not(#po2n1){opacity:var(--po2f,1);translate:
 html.rs .hx-home .hx-doors>.hx-door.po2-gone:not(#po2n1){pointer-events:none}
 html.rs .hx-home .hx-doors>.hx-door:focus-visible:not(#po2n1){opacity:1;translate:none}
 
-/* Homepage calculator: more breathing room (thanby 21 Dec: "looks too tight") */
+/* Homepage calculator: more breathing room between lines, rows and boxes */
 html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-k{margin-bottom:8px}
 html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-fee{margin-bottom:20px}
 html.rs .hx-home .hx-calc .us .us-r:not(#po2n1) .us-keep{margin-bottom:16px}
