@@ -572,7 +572,7 @@ function bookingMain(embed, shortUrl) {
 </article> <aside class="side"> <div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a>, message us on <a href="https://wa.me/441218150208">WhatsApp</a> or email <a href="mailto:enquiries@assuredestates.co.uk">enquiries@assuredestates.co.uk</a>.</p><a class="btn block" href="https://wa.me/441218150208">WhatsApp us</a></div> <div class="box"><h3>Our fees</h3><p>Every fee is published before we meet you.</p><a class="btn block" href="/fees">See our fees</a></div> </aside></div></div>
 <style>
 .ae-bk-frame{margin:26px 0 10px;border:1px solid #D8DDE2;border-radius:12px;overflow:hidden;background:#fff}
-.ae-bk-frame iframe{display:block;width:100%;height:760px;border:0}
+.ae-bk-frame iframe{display:block;width:100%;height:720px;border:0}
 .ae-bk-alt{font-size:15px;color:#56606A;margin:8px 0 30px}
 .ae-bk-small{font-size:14px;color:#56606A}
 .ae-bk-soon{font-size:16px;margin:-4px 0 14px}
