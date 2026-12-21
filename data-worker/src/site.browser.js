@@ -93,6 +93,7 @@
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
       ".ae-ac{position:absolute;left:0;right:0;z-index:60;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9aa6b2;box-shadow:0 8px 24px rgba(30,35,40,.16);max-height:300px;overflow:auto;text-align:left}",
@@ -260,7 +261,7 @@
   // ---------- Energy rating of the visitor's own home (instant valuation) ----------
   function doHomeEpc() {
     var res = D.getElementById("iv-3");
-    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home") || res.getAttribute("data-ae-epc")) return;
+    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home:not(.ae-ctax)") || res.getAttribute("data-ae-epc")) return;
     res.setAttribute("data-ae-epc", "1");
     var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
     var a = addrEl ? addrEl.value : "", u = addrEl ? addrEl.getAttribute("data-ae-uprn") || "" : "";
@@ -603,6 +604,53 @@
     }
   }
 
+  // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
+  function pounds(v) { return "£" + n0(v); }
+  function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
+  function doHomeCtax() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-ctax")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
+    if (!pc) return;
+    res.setAttribute("data-ae-ctax", "1");
+    getJson("/ae-data/ctax/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(addrEl ? addrEl.value : "")).then(function (c) {
+      if (!c || c.none) return;
+      var keys = Object.keys(c.bands || {}), band = c.band || (keys.length === 1 ? keys[0] : "");
+      if (!band) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home ae-ctax";
+      var h = '<div class="ae-badge ae-ctb" aria-hidden="true">' + esc(band) + "</div><div>";
+      h += "<h3>" + (c.band ? "Your home's council tax band: " : "Council tax band for homes at this postcode: ") + esc(band) + "</h3>";
+      if (c.charges && c.charges[band]) h += "<p>About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.</p>";
+      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults. Source: PropertyData.</p>';
+      box.innerHTML = h + "</div>";
+      var epc = res.querySelector(".ae-home:not(.ae-ctax)"), after = epc || res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+      track("Council tax shown");
+    });
+  }
+  function doStreetCtax() {
+    var t = streetSection("__aeCtaxDone");
+    if (!t) return;
+    getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
+      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      css();
+      var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
+      var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
+      h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
+        "Most of the " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>.") +
+        (c.council ? " The council is " + esc(c.council) + "." : "") + "</p>";
+      h += '<ul class="ae-st" aria-label="Council tax bands">' + order.map(function (b) {
+        return "<li><span>Band " + esc(b) + ": " + c.bands[b] + (c.bands[b] === 1 ? " home" : " homes") + "</span><b>" + (c.charges && c.charges[b] ? pounds(c.charges[b]) + " a year" : "") + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -619,6 +667,7 @@
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
+      if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }

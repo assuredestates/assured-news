@@ -94,6 +94,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
       ".ae-ac{position:absolute;left:0;right:0;z-index:60;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9aa6b2;box-shadow:0 8px 24px rgba(30,35,40,.16);max-height:300px;overflow:auto;text-align:left}",
@@ -261,7 +262,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   // ---------- Energy rating of the visitor's own home (instant valuation) ----------
   function doHomeEpc() {
     var res = D.getElementById("iv-3");
-    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home") || res.getAttribute("data-ae-epc")) return;
+    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home:not(.ae-ctax)") || res.getAttribute("data-ae-epc")) return;
     res.setAttribute("data-ae-epc", "1");
     var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
     var a = addrEl ? addrEl.value : "", u = addrEl ? addrEl.getAttribute("data-ae-uprn") || "" : "";
@@ -604,6 +605,53 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     }
   }
 
+  // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
+  function pounds(v) { return "\xA3" + n0(v); }
+  function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
+  function doHomeCtax() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-ctax")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
+    if (!pc) return;
+    res.setAttribute("data-ae-ctax", "1");
+    getJson("/ae-data/ctax/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(addrEl ? addrEl.value : "")).then(function (c) {
+      if (!c || c.none) return;
+      var keys = Object.keys(c.bands || {}), band = c.band || (keys.length === 1 ? keys[0] : "");
+      if (!band) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home ae-ctax";
+      var h = '<div class="ae-badge ae-ctb" aria-hidden="true">' + esc(band) + "</div><div>";
+      h += "<h3>" + (c.band ? "Your home's council tax band: " : "Council tax band for homes at this postcode: ") + esc(band) + "</h3>";
+      if (c.charges && c.charges[band]) h += "<p>About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.</p>";
+      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults. Source: PropertyData.</p>';
+      box.innerHTML = h + "</div>";
+      var epc = res.querySelector(".ae-home:not(.ae-ctax)"), after = epc || res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+      track("Council tax shown");
+    });
+  }
+  function doStreetCtax() {
+    var t = streetSection("__aeCtaxDone");
+    if (!t) return;
+    getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
+      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      css();
+      var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
+      var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
+      h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
+        "Most of the " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>.") +
+        (c.council ? " The council is " + esc(c.council) + "." : "") + "</p>";
+      h += '<ul class="ae-st" aria-label="Council tax bands">' + order.map(function (b) {
+        return "<li><span>Band " + esc(b) + ": " + c.bands[b] + (c.bands[b] === 1 ? " home" : " homes") + "</span><b>" + (c.charges && c.charges[b] ? pounds(c.charges[b]) + " a year" : "") + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -620,6 +668,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
+      if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -1223,6 +1272,108 @@ async function transportForPlace(env, place, fetchImpl) {
   return v ? Object.assign({ name: place.name }, v) : { none: true };
 }
 
+// src/ctax.js
+var PD = "https://api.propertydata.co.uk/council-tax";
+var BANDS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+var KEEP = 55;
+function money(s) {
+  const n = parseFloat(String(s == null ? "" : s).replace(/[£,\s]/g, ""));
+  return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
+}
+function parseCtax(j) {
+  if (!j || j.status !== "success") return null;
+  const charges = {};
+  for (const b of BANDS) {
+    const v = money(j.council_tax && j.council_tax["band_" + b.toLowerCase()]);
+    if (v) charges[b] = v;
+  }
+  const homes = (j.properties || []).map((p) => [String(p.address || "").toUpperCase(), String(p.band || "").toUpperCase()]).filter((h) => h[0] && BANDS.includes(h[1]));
+  return { council: String(j.council || ""), year: String(j.year || ""), charges, homes };
+}
+async function spend(env) {
+  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "20" : env.CTAX_DAY, 10) || 0);
+  const key = "ctax:day:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const rec = await kvGet(env, key);
+  const n = rec && typeof rec.v === "number" ? rec.v : 0;
+  if (n >= cap) return false;
+  await kvPut(env, key, n + 1, 3);
+  return true;
+}
+async function postcodeCtax(env, pc, fetchImpl) {
+  pc = cleanPostcode(pc);
+  if (!pc || !env.PROPERTYDATA_KEY) return null;
+  const key = "ctax:pc:" + pc.replace(" ", "");
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, KEEP)) return rec.v;
+  if (!await spend(env)) return null;
+  let v = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(PD + "?postcode=" + encodeURIComponent(pc), { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } }, 9e3);
+    v = parseCtax(await r.json());
+  } catch (e) {
+  }
+  if (v && v.homes.length) await kvPut(env, key, v, KEEP);
+  return v && v.homes.length ? v : null;
+}
+function countBands(homes) {
+  const c = {};
+  for (const h of homes) c[h[1]] = (c[h[1]] || 0) + 1;
+  return c;
+}
+async function ctaxForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const key = "ctax:st:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, KEEP)) return rec.v;
+  if (!env.PROPERTYDATA_KEY) return { none: true };
+  const homes = [];
+  let first = null, asked = 0;
+  for (const pc of postcodes.slice(0, 2)) {
+    const v = await postcodeCtax(env, pc, fetchImpl);
+    asked++;
+    if (!v) continue;
+    first = first || v;
+    const want = String(name || "").toUpperCase();
+    for (const h of v.homes) if (!want || h[0].includes(want)) homes.push(h);
+  }
+  if (!first) return { pending: true };
+  if (!homes.length) {
+    const out2 = { none: true };
+    await kvPut(env, key, out2, 7);
+    return out2;
+  }
+  const bands = countBands(homes);
+  const charges = {};
+  for (const b of Object.keys(bands)) if (first.charges[b]) charges[b] = first.charges[b];
+  const out = { name, council: first.council, year: first.year, n: homes.length, bands, charges, pcs: asked };
+  await kvPut(env, key, out, KEEP);
+  return out;
+}
+var norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+var SHORT = { RD: "ROAD", ST: "STREET", AVE: "AVENUE", AV: "AVENUE", DR: "DRIVE", LN: "LANE", CL: "CLOSE", CRES: "CRESCENT", GDNS: "GARDENS", PL: "PLACE", TER: "TERRACE", GR: "GROVE", CT: "COURT", SQ: "SQUARE" };
+function firstLine(typed) {
+  const parts = String(typed || "").split(",").map(norm).filter(Boolean);
+  let t = parts[0] || "";
+  if (parts[1] && (/^\d+[A-Z]?$/.test(t) || /^(FLAT|APARTMENT|UNIT)\s+\S+$/.test(t))) t += " " + parts[1];
+  const w = t.split(" ");
+  if (w.length > 2 && SHORT[w[w.length - 1]]) w[w.length - 1] = SHORT[w[w.length - 1]];
+  return w.join(" ");
+}
+async function ctaxForHome(env, pcIn, typed, fetchImpl) {
+  const pc = cleanPostcode(pcIn);
+  if (!pc) return { none: true, why: "input" };
+  const v = await postcodeCtax(env, pc, fetchImpl);
+  if (!v) return { none: true, why: "unknown" };
+  const t = firstLine(typed);
+  const hits = t.length >= 4 ? v.homes.filter((h) => {
+    const a = norm(h[0]);
+    return a === t || a.startsWith(t + " ");
+  }) : [];
+  const bands = countBands(v.homes);
+  const out = { council: v.council, year: v.year, charges: v.charges, bands, n: v.homes.length };
+  if (hits.length && new Set(hits.map((h) => h[1])).size === 1) out.band = hits[0][1];
+  return out;
+}
+
 // src/rates.js
 var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
 var MPC_DATES = [
@@ -1366,7 +1517,7 @@ async function resolve(env, id, fetchImpl) {
 
 // src/epc.js
 var EPC_API = "https://api.get-energy-performance-data.communities.gov.uk";
-var BANDS = ["A", "B", "C", "D", "E", "F", "G"];
+var BANDS2 = ["A", "B", "C", "D", "E", "F", "G"];
 async function epcGet(env, path, fetchImpl) {
   if (!env.EPC_TOKEN) return { status: 0, data: null };
   const r = await (fetchImpl || fetchWithTimeout)(EPC_API + path, {
@@ -1393,21 +1544,21 @@ async function search(env, params, fetchImpl) {
 var band = (r) => String(r.currentEnergyEfficiencyBand || r.currentEnergyRating || r.current_energy_rating || "").toUpperCase().trim();
 var regDate = (r) => String(r.registrationDate || r.lodgementDate || r.lodgement_date || "").slice(0, 10);
 var lines = (r) => [r.addressLine1, r.addressLine2, r.addressLine3, r.addressLine4].filter(Boolean).join(", ");
-var norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+var norm2 = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function newestPerHome(list) {
   const m = /* @__PURE__ */ new Map();
   for (const r of list) {
-    if (!BANDS.includes(band(r))) continue;
-    const k = r.uprn ? "u" + r.uprn : "a" + norm(lines(r)) + "|" + norm(r.postcode);
+    if (!BANDS2.includes(band(r))) continue;
+    const k = r.uprn ? "u" + r.uprn : "a" + norm2(lines(r)) + "|" + norm2(r.postcode);
     const o = m.get(k);
     if (!o || regDate(r) > regDate(o)) m.set(k, r);
   }
   return [...m.values()];
 }
 function matchesTyped(r, typed) {
-  const t = norm(typed);
+  const t = norm2(typed);
   if (!t) return false;
-  const a = " " + norm([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
+  const a = " " + norm2([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
   const nums = t.match(/\b\d+[A-Z]?\b/g) || [];
   for (const n of nums) if (!a.includes(" " + n + " ")) return false;
   const words = t.replace(/\b\d+[A-Z]?\b/g, " ").split(" ").filter((w) => w.length > 2 && !/^(FLAT|APARTMENT|UNIT|THE|ROAD|STREET|LANE|AVENUE|CLOSE|DRIVE)$/.test(w));
@@ -1426,7 +1577,7 @@ function extras(cert) {
     if (!o || typeof o !== "object" || depth > 6) return;
     for (const [k, v] of Object.entries(o)) {
       const kl = k.toLowerCase().replace(/[^a-z]/g, "");
-      if (!out.potential && /potentialenergy(efficiency)?(band|rating)$|^energyratingpotential$|^potentialenergyrating$/.test(kl) && typeof v === "string" && BANDS.includes(v.toUpperCase().trim())) out.potential = v.toUpperCase().trim();
+      if (!out.potential && /potentialenergy(efficiency)?(band|rating)$|^energyratingpotential$|^potentialenergyrating$/.test(kl) && typeof v === "string" && BANDS2.includes(v.toUpperCase().trim())) out.potential = v.toUpperCase().trim();
       else if (!out.area && /^totalfloorarea$/.test(kl) && isFinite(parseFloat(v)) && parseFloat(v) > 10) out.area = Math.round(parseFloat(v));
       else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
       else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
@@ -1469,17 +1620,17 @@ async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, 45)) return rec.v;
   if (!env.EPC_TOKEN) return null;
-  const want = norm(streetName);
+  const want = norm2(streetName);
   let all = [], ok = false;
   for (const pc of postcodes.slice(0, 8)) {
     const r = await search(env, { postcode: pc }, fetchImpl);
     if (r.status === 200 || r.status === 404) ok = true;
-    all = all.concat(r.list.filter((x) => (" " + norm(lines(x)) + " ").includes(" " + want + " ")));
+    all = all.concat(r.list.filter((x) => (" " + norm2(lines(x)) + " ").includes(" " + want + " ")));
   }
   if (!ok) return rec ? rec.v : null;
   const homes = newestPerHome(all);
   const counts = {};
-  for (const b of BANDS) counts[b] = 0;
+  for (const b of BANDS2) counts[b] = 0;
   let first = "", last = "";
   for (const h of homes) {
     counts[band(h)]++;
@@ -1579,7 +1730,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -1603,7 +1754,7 @@ async function handle(request, env, ctx) {
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, kv: !!env.AD });
   }
   if (path === "/ae-data/rates.json") {
     const r = await getRates(env, ctx);
@@ -1662,6 +1813,19 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/planning/street" ? await planningForStreet(env, d, s, info.name, info.postcodes) : await transportForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+  if (path === "/ae-data/ctax/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await ctaxForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+  if (path === "/ae-data/ctax/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!await allowance(request, "ctax", 10)) return json({ none: true, why: "limit" }, 429);
+    return json(await ctaxForHome(env, q("pc"), q("a")));
   }
   if (path === "/ae-data/transport") {
     const place = await placeForPath(env, q("p"));
