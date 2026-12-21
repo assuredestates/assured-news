@@ -154,3 +154,4 @@ html.px2-wait .ae-page{opacity:0}
 .px-sellhero h1{color:#fff!important}
 .px-sellhero h1+p{color:rgba(255,255,255,.9)!important}
 .px-sellhero .px-kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0 0 12px}
+.ae-page>section.px-b,.ae-page>section.px-hero{padding-left:0!important;padding-right:0!important}

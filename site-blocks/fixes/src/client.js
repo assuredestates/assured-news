@@ -243,9 +243,9 @@
   function pxBleed(){
     var cw=D.documentElement.clientWidth;
     [].forEach.call(D.querySelectorAll('.ae-page>.px-hero,.ae-page>section.px-b,.ae-page>.px-sellhero'),function(e){
-      e.style.marginLeft=e.style.marginRight='0';e.style.removeProperty('padding-left');e.style.removeProperty('padding-right');
+      e.style.marginLeft=e.style.marginRight='0';
       var r=e.getBoundingClientRect(),l=r.left,rt=cw-r.right;
-      if(e.classList.contains('px-sellhero')){var cs=getComputedStyle(e);e.style.setProperty('padding-left',(parseFloat(cs.paddingLeft)+l)+'px','important');e.style.setProperty('padding-right',(parseFloat(cs.paddingRight)+rt)+'px','important');}
+      if(e.classList.contains('px-sellhero')){if(!e.getAttribute('data-px-pad')){var cs=getComputedStyle(e);e.setAttribute('data-px-pad',parseFloat(cs.paddingLeft)+','+parseFloat(cs.paddingRight));}var pd=e.getAttribute('data-px-pad').split(',');e.style.setProperty('padding-left',(+pd[0]+l)+'px','important');e.style.setProperty('padding-right',(+pd[1]+rt)+'px','important');}
       e.style.marginLeft=-l+'px';e.style.marginRight=-rt+'px';});
   }
   function pxFees(page){
