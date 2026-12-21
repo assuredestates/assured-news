@@ -93,6 +93,8 @@
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-crs table.ae-cr{width:100%;max-width:720px;border-collapse:collapse;margin:12px 0 4px;font-size:15px}.ae-crs table.ae-cr caption{text-align:left;font-size:14px;color:#5b6570;padding:0 0 6px}.ae-crs table.ae-cr th,.ae-crs table.ae-cr td{padding:9px 10px;border-bottom:1px solid #e3e8ed;text-align:right;white-space:nowrap}.ae-crs table.ae-cr th:first-child{text-align:left;white-space:normal}.ae-crs table.ae-cr thead th{font-weight:600}",
+      ".ae-crs{padding-bottom:8px}.ae-crs .ae-src{max-width:720px}",
       ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
@@ -651,6 +653,35 @@
     });
   }
 
+  // ---------- Commercial asking rents across our area (/commercial and /auctions/commercial) ----------
+  function doComRents() {
+    if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCrDone) return;
+    var after = PATH === "/commercial" ? D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    if (!after) return;
+    W.__aeCrDone = 1;
+    getJson("/ae-data/comrents").then(function (v) {
+      if (!v || v.none || v.pending || !v.rows || v.rows.length < 4) return;
+      css();
+      var cell = function (x) { return x ? "£" + (x >= 10 ? n0(x) : x.toFixed(2).replace(/\.00$/, "")) : "<span aria-label=\"not enough adverts\">–</span>"; };
+      var t = '<table class="ae-cr"><caption>Average asking rent per square foot a year</caption><thead><tr><th scope="col">Town centre</th><th scope="col">Offices</th><th scope="col">Shops</th><th scope="col">Industrial</th></tr></thead><tbody>' +
+        v.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.town) + "</th><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>"; }).join("") + "</tbody></table>";
+      var h = '<h2 id="commercial-rents">Commercial rents across our area</h2><p>What landlords are asking for offices, shops and industrial units near each town centre. Rents for a single unit depend on its size, condition and lease terms, so ask us for a figure on yours.</p>' + t +
+        '<p class="ae-src">Averages of current asking rents in adverts, ' + esc(monthYear(v.month + "-01")) + '. A dash means there were too few adverts. Source: PropertyData.</p>';
+      var box;
+      if (PATH === "/commercial") {
+        box = D.createElement("section");
+        box.className = "ae-d ae-crs";
+        box.innerHTML = '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
+      } else {
+        box = D.createElement("div");
+        box.className = "au-card ae-d ae-crs";
+        box.innerHTML = h;
+      }
+      after.parentNode.insertBefore(box, after.nextSibling);
+      track("Commercial rents shown");
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -668,6 +699,7 @@
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
+      if (on("comrents")) doComRents();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }

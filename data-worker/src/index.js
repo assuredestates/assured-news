@@ -16,6 +16,7 @@
 //   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
 //   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day)
 //   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
+//   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //
@@ -30,13 +31,14 @@ import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
 import { planningForStreet } from "./planning.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome } from "./ctax.js";
+import { commercialRents } from "./comrents.js";
 import { getRates } from "./rates.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -153,6 +155,11 @@ async function handle(request, env, ctx) {
     if (!fromOurSite(request)) return json({ none: true }, 403);
     if (!(await allowance(request, "ctax", 10))) return json({ none: true, why: "limit" }, 429);
     return json(await ctaxForHome(env, q("pc"), q("a")));
+  }
+
+  if (path === "/ae-data/comrents") {
+    const v = await commercialRents(env);
+    return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
   }
 
   if (path === "/ae-data/transport") {
