@@ -9,7 +9,7 @@ html.rs :focus-visible{outline:2px solid #2F4558!important;outline-offset:2px!im
 html.rs body :is(a[href*="wa.me/"][class*=btn],a.gf-wa,a.us-wa,a.iv-wabtn,a.lb-wabtn,a.ae-mm-wa):not(.hx-wa):not(#po2n1):not(#po2n2):not(#po2n3):not(#po2n4),
 html.rs body :is(a[href*="wa.me/"][class*=btn],a.gf-wa,a.us-wa,a.iv-wabtn,a.lb-wabtn,a.ae-mm-wa):not(.hx-wa):not(#po2n1):not(#po2n2):not(#po2n3):not(#po2n4) *{color:#0B2416!important}
 /* Homepage hero: the line sits under the headline, then one button. */
-/* The line under the headline keeps the site's own position and size (thanby 21 Dec 12:27: "i liked where this was before"). Under it, a quiet underlined text link with an arrow (thanby 12:56: the dark button looked ugly), like the header's Free valuation link. */
+/* The line under the headline keeps the site's own position and size. Under it, a quiet underlined text link with an arrow, like the header's Free valuation link. */
 html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2){display:flex;width:max-content;align-items:center;gap:12px;margin:26px 0 0 clamp(0px,52vw,56%);padding:0 0 5px;background:none;color:#fff!important;font:500 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;border:0;border-bottom:1px solid rgba(255,255,255,.75);transition:border-color .25s ease,gap .25s ease}
 html.rs .hx-home a.hx-cta svg{width:30px;height:12px;flex:none}
 @media (hover:hover){html.rs .hx-home a.hx-cta:not(#po2n1):not(#po2n2):hover{border-bottom-color:#fff}}
@@ -50,7 +50,7 @@ html.rs .hx-hdr :is(.hx-srch,.hx-wa,.hx-acct,.hx-menu):not(#po2n1){position:rela
 html.rs body .hx-hdr :is(.hx-srch,.hx-wa,.hx-acct,.hx-menu):not(#po2n1):not(#po2n2):not(#po2n3)::after{content:""!important;position:absolute!important;inset:-4px!important;top:-4px!important;left:-4px!important;width:auto!important;height:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;opacity:0!important;transform:none!important;display:block!important;pointer-events:auto!important}
 html.rs body .hx-hdr :is(.hx-srch,.hx-wa,.hx-acct,.hx-menu):not(#po2n1):not(#po2n2):not(#po2n3)::before{display:none!important}
 }
-/* Smoother scrolling (thanby 21 Dec 13:03 "the page seems a bit laggy"): homepage fade-ins are quicker and smaller, with no stagger, and polish.js starts them before a section reaches the screen. */
+/* Smoother scrolling: homepage fade-ins are quicker and smaller, with no stagger, and polish.js starts them before a section reaches the screen. */
 @media (prefers-reduced-motion:no-preference){
 html.rs .hx-home .hx-rv:not(#po2n1){transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
 html.rs .hx-home .hx-rv.hx-in-v:not(#po2n1){transform:none}

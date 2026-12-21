@@ -41,7 +41,7 @@
   setTimeout(set,1500); setTimeout(set,4000);
 })();
 (function(){
-  /* Polish v2, smoother scrolling (thanby 21 Dec 13:03 "the page seems a bit laggy"):
+  /* Polish v2, smoother scrolling:
      1. Fade-ins start a little before a section scrolls onto the screen, so it is already there when you reach it.
      2. The hero video only plays while it is on screen (it is paused again when you scroll back up past it). */
   var D=document, W=window;
@@ -64,7 +64,7 @@
   W.addEventListener('load',go);
 })();
 /* Homepage: the three boxes on the photo fade out slowly as they scroll up towards the header, and fade back in on
-   the way down (thanby 21 Dec 13:59). Scroll-linked, one frame at a time, opacity and a 12px drift only; nothing
+   the way down. Scroll-linked, one frame at a time, opacity and a 12px drift only; nothing
    moves for people who ask for reduced motion. Positions are measured on load and resize, not on every frame. */
 (function () {
   var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;

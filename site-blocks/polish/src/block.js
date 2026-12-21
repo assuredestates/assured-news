@@ -42,7 +42,7 @@ function po2Home(s) {
       s = s.slice(0, at) + '\n<a class="hx-cta" href="/sell#form"><span>Get a free valuation</span>' + PO2_ARROW + '</a>' + s.slice(at);
     }
   }
-  // "What we do" cards: one button per card (thanby 21 Dec 13:22 UTC: take "How we market your home" off the
+  // "What we do" cards: one button per card (asked 21 Dec 13:22 UTC: take "How we market your home" off the
   // Residential card; the page stays in the menus and footer). Only the link inside the cards is removed.
   const vi = s.indexOf('<div class="hx-svc3"');
   const mi = vi === -1 ? -1 : s.indexOf('<a class="hx-svc-more" href="/how-we-market">', vi);
