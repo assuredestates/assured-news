@@ -1849,7 +1849,8 @@ async function data(env, file) {
   const key = "d:" + file, hit = mem3.get(key);
   if (hit && Date.now() - hit.at < DATA_TTL) return hit.v;
   try {
-    const r = await fetch((env.DATA_URL || DATA_DEFAULT).replace(/\/$/, "") + "/" + file, { cf: { cacheTtl: 600, cacheEverything: true } });
+    const b = Math.floor(Date.now() / DATA_TTL);
+    const r = await fetch((env.DATA_URL || DATA_DEFAULT).replace(/\/$/, "") + "/" + file + "?b=" + b, { cf: { cacheTtl: 600, cacheEverything: true } });
     if (!r.ok) throw new Error("data " + file + " " + r.status);
     const v = await r.json();
     mem3.set(key, { at: Date.now(), v });

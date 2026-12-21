@@ -147,7 +147,7 @@ test("worker serves the reports and leaves everything else to the main site", as
   let dataCalls = 0;
   globalThis.fetch = async (u) => {
     dataCalls++;
-    const f = String(u).replace("https://data.test/reports/", "");
+    const f = String(u).replace("https://data.test/reports/", "").replace(/\?.*$/, "");
     return fs.existsSync(path.join(DATA, f)) ? new Response(fs.readFileSync(path.join(DATA, f), "utf8"), { status: 200 }) : new Response("no", { status: 404 });
   };
   try {
@@ -223,7 +223,7 @@ test("a street page shows its own sales and never a house number", () => {
 
 test("worker serves a street page and answers 404 for a street it does not have", async () => {
   globalThis.fetch = async (u) => {
-    const f = String(u).replace("https://data.test/reports/", "");
+    const f = String(u).replace("https://data.test/reports/", "").replace(/\?.*$/, "");
     return fs.existsSync(path.join(DATA, f)) ? new Response(fs.readFileSync(path.join(DATA, f), "utf8"), { status: 200 }) : new Response("no", { status: 404 });
   };
   try {

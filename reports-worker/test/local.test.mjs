@@ -140,7 +140,7 @@ test("the Street View lookup answers only with a key and only for our postcodes,
   const PD = fakeKV();
   const SITE = { fetch: async () => new Response("main site", { status: 200 }) };
   const dataFetch = globalThis.fetch;
-  globalThis.fetch = async (u, i) => (String(u).startsWith("https://data.test/") ? Response.json(read(String(u).slice("https://data.test/".length))) : dataFetch(u, i));
+  globalThis.fetch = async (u, i) => (String(u).startsWith("https://data.test/") ? Response.json(read(String(u).slice("https://data.test/".length).replace(/\?.*$/, ""))) : dataFetch(u, i));
   const env = { PD, SITE, DATA_URL: "https://data.test", GMAPS_KEY: "MAPKEY" };
   const get = (q, e = env) => worker.fetch(new Request("https://assuredestates.co.uk/house-prices/sv" + q), e, { waitUntil() {} });
   let r = await get("?pc=ST66TA");

@@ -40,7 +40,10 @@ async function data(env, file) {
   const key = "d:" + file, hit = mem.get(key);
   if (hit && Date.now() - hit.at < DATA_TTL) return hit.v;
   try {
-    const r = await fetch((env.DATA_URL || DATA_DEFAULT).replace(/\/$/, "") + "/" + file, { cf: { cacheTtl: 600, cacheEverything: true } });
+    // The ?b= part changes every ten minutes, so a copy that Cloudflare's cache or GitHub's own cache got stuck on
+    // (seen 21 Dec 2026: index.json stayed old for over 20 minutes after a merge) can never outlive ten minutes.
+    const b = Math.floor(Date.now() / (DATA_TTL));
+    const r = await fetch((env.DATA_URL || DATA_DEFAULT).replace(/\/$/, "") + "/" + file + "?b=" + b, { cf: { cacheTtl: 600, cacheEverything: true } });
     if (!r.ok) throw new Error("data " + file + " " + r.status);
     const v = await r.json();
     mem.set(key, { at: Date.now(), v });
