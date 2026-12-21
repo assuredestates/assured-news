@@ -9,7 +9,7 @@ IndexNow search engine). Google does not use IndexNow; it reads the sitemaps.
 Modes (env MODE):
   changed  (default) pages whose lastmod is today or yesterday (UTC)
   all      every page in the sitemaps (use once, after setup)
-  list     only the addresses in env URLS (one per line)
+  list     only the addresses in env URLS (spaces, commas or new lines between)
 Env DRY_RUN=1 prints what would be sent without sending.
 
 Nothing is sent unless the key file answers with the key, so the job is safe
@@ -27,7 +27,8 @@ HOST = "assuredestates.co.uk"
 SITE = "https://" + HOST
 KEY = "ee3cf03d0b2e881f21b541983c8301e2"
 KEY_LOCATION = f"{SITE}/{KEY}.txt"
-ENDPOINT = "https://api.indexnow.org/indexnow"
+# env ENDPOINT can point at one engine (e.g. https://www.bing.com/indexnow) to test it
+ENDPOINT = (os.environ.get("ENDPOINT") or "").strip() or "https://api.indexnow.org/indexnow"
 UA = "Mozilla/5.0 (compatible; assured-indexnow/1.0)"
 BATCH = 10000  # IndexNow limit per POST
 
@@ -73,7 +74,7 @@ def main():
         return 0
 
     if mode == "list":
-        urls = [u.strip() for u in (os.environ.get("URLS") or "").splitlines() if u.strip()]
+        urls = [u for u in re.split(r"[\s,]+", os.environ.get("URLS") or "") if u]
     else:
         _, robots = get(f"{SITE}/robots.txt")
         maps = re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots) or [f"{SITE}/sitemap.xml"]
@@ -115,13 +116,16 @@ def main():
             "Content-Type": "application/json; charset=utf-8", "User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                code = r.status
+                code, answer = r.status, r.read(500)
         except urllib.error.HTTPError as e:
-            code = e.code
+            code, answer = e.code, e.read(500)
         meaning = {200: "accepted", 202: "accepted, key check pending", 400: "bad request",
                    403: "key not valid", 422: "addresses or key do not match the site",
                    429: "too many requests"}.get(code, "unexpected")
-        print(f"Sent {len(chunk)} pages: HTTP {code} ({meaning})")
+        print(f"Sent {len(chunk)} pages to {ENDPOINT}: HTTP {code} ({meaning})")
+        text = answer.decode("utf-8", "replace").strip()
+        if text:
+            print("  Answer:", text[:500])
         if code not in (200, 202):
             failed = True
     return 1 if failed else 0
