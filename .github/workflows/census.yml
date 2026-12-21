@@ -1,0 +1,29 @@
+name: Refresh Census town profiles
+on:
+  push:
+    paths:
+      - tools/topics/census.py
+      - .github/workflows/census.yml
+  schedule:
+    - cron: "0 5 15 1 *"   # 15 January each year, in case ONS corrects a Census 2021 table
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python3 tools/topics/census.py --inspect
+      - run: |
+          git config user.name "census bot"
+          git config user.email "census@users.noreply.github.com"
+          git add site-data/area/census.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Census 2021 town profiles refreshed"
+          git pull --rebase
+          git push
