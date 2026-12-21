@@ -1,5 +1,8 @@
 # Founder story (21 December 2026)
 
+LIVE since 21 December 2026 17:39:51 UTC: main Worker version ad4eabd1, built on 0f4d6ef1 (4,012,077 chars,
+checksum 994325799, live script checked identical to the build). Approved by the owner on 21 December 2026.
+
 One block for the main site Worker (`site-contact-details`). The owner asked on 21 December 2026 to "make our
 founder story better" (thread "Improve our founder story"). It rewrites the story part of `/about` only.
 
