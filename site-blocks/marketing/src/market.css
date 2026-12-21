@@ -3,6 +3,7 @@
    picture-page classes (px-), so it follows them when they change. */
 .mk-page .px-stats{margin:0}
 .mk-page .px-band.mk-first{padding-bottom:0}
+.mk-page .px-band.mk-flow{padding-top:0}
 .mk-rows{display:grid;gap:72px}
 .mk-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}
 .mk-row:nth-child(even) .mk-pic{order:2}

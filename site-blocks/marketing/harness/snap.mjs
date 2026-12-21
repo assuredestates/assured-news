@@ -1,17 +1,25 @@
 // Saves the pages the tests need from the live site, one a second, so test runs stay off the live site.
-//   NODE_USE_ENV_PROXY=1 node harness/snap.mjs <folder>
+//   NODE_USE_ENV_PROXY=1 node harness/snap.mjs <folder> [the Agreement block's src/rules.mjs]
 // Then run the tests with MK_SNAP=<folder>. Pages are named as their address with / ? = & turned into _.
+// The live site shows each page after the Agreement block (which is wired outside this block) has swapped some
+// sentences. Given that block's rules, the swaps are undone in the saved copies, so they are the pages as this
+// block sees them, and the live copies are kept in <folder>/live to compare against (harness/check.cjs).
 import fs from "node:fs";
-const out = process.argv[2];
-if (!out) { console.error("usage: node harness/snap.mjs <folder>"); process.exit(1); }
-fs.mkdirSync(out, { recursive: true });
+const out = process.argv[2], rulesFile = process.argv[3];
+if (!out) { console.error("usage: node harness/snap.mjs <folder> [rules.mjs]"); process.exit(1); }
+fs.mkdirSync(out + "/live", { recursive: true });
 const LIVE = "https://assuredestates.co.uk";
+const rules = rulesFile ? (await import(new URL(rulesFile, "file://" + process.cwd() + "/"))).RULES : [];
 const pages = ["/glossary", "/commercial", "/estate-agency", "/instruct", "/faq", "/our-promise", "/sitemap.xml"];
 for (const p of pages) {
   const r = await fetch(LIVE + p, { headers: { accept: "text/html,application/xml" } });
   if (r.status !== 200) throw new Error(p + " answered " + r.status);
-  fs.writeFileSync(out + "/" + p.slice(1).replace(/[\/?=&]/g, "_") + ".html", await r.text());
-  console.log("saved", p);
+  const name = p.slice(1).replace(/[\/?=&]/g, "_") + ".html";
+  let text = await r.text(), undone = 0;
+  fs.writeFileSync(out + "/live/" + name, text);
+  for (const x of rules) if (x.pages.includes(p) && x.after && text.includes(x.after)) { text = text.split(x.after).join(x.before); undone++; }
+  fs.writeFileSync(out + "/" + name, text);
+  console.log("saved", p, undone ? "(" + undone + " Agreement swaps undone)" : "");
   await new Promise((ok) => setTimeout(ok, 1000));
 }
 // The shared picture-page styles and the sold strip, as served today.

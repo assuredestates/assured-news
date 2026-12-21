@@ -22,11 +22,11 @@ const snap = (name) => (SNAP && SNAP_FS.existsSync(SNAP + "/" + name) ? SNAP_FS.
 // The live site may already carry an earlier build of this block. For a local test its pieces are taken out again.
 function unmark(html) {
   return html.replace(/<style id="mk-css">[\s\S]*?<\/style>/, "").split(' <a href="/how-we-market">How we market your home</a>.').join("")
-    .replace('<p><a href="/how-we-market">See how we market your home</a>, step by step.</p>', "");
+    .replace('<p><a href="/how-we-market">See how we market your home</a>, step by step.</p>', "").replace(' See <a href="/how-we-market-commercial">how we market commercial property</a>.', "");
 }
 const MK_INNER = { async fetch(request) {
   const u = new URL(request.url), key = (u.pathname + u.search).slice(1).replace(/[\/?=&]/g, "_") || "home";
-  if (u.pathname === "/how-we-market") return new Response("not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
+  if (u.pathname === "/how-we-market" || u.pathname === "/how-we-market-commercial") return new Response("not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
   const saved = snap(key + ".html");
   if (saved !== null) return new Response(unmark(saved), { status: 200, headers: { "content-type": (key.endsWith(".xml") ? "application/xml" : "text/html") + "; charset=utf-8" } });
   const r = await fetch(LIVE + u.pathname + u.search, { redirect: "manual", headers: { accept: request.headers.get("accept") || "*/*" } });
@@ -48,5 +48,13 @@ function pxSold(key, cls) {
 }
 const LB_SITEKEY = "test";
 `;
-fs.writeFileSync(root + "dist/test-worker.mjs", forms + "\n" + stubs + "\n" + block + "\nexport { mkPage, mkMain, mkLinked, mkSitemap, mkFind, mkSplice, MK_FAQ, MK_LINKS, MK_PHOTO, MK_TITLE, MK_DESC };\n");
+// MK_AG=<path to the Agreement block's dist/agreement-block.js> wraps that block round this one, as on the live
+// site, where it swaps sentences on some of the pages this block adds links to. The tests then show the two still fit.
+let wired = block;
+if (process.env.MK_AG) {
+  const last = "export default Object.assign({}, MK_INNER,";
+  if (block.split(last).length !== 2) throw new Error("the block's last line has changed");
+  wired = block.replace(last, "const AG_INNER = Object.assign({}, MK_INNER,") + "\n" + fs.readFileSync(process.env.MK_AG, "utf8");
+}
+fs.writeFileSync(root + "dist/test-worker.mjs", forms + "\n" + stubs + "\n" + wired + "\nexport { mkPage, mkMain, mkLinked, mkSitemap, mkFind, mkSplice, MK_PAGES, MK_FAQ, MK_CFAQ, MK_LINKS, MK_PHOTO };\n");
 console.log("built", block.length, "chars; css", css.length);
