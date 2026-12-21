@@ -97,6 +97,19 @@ function rsFees(html, p) {
     .replace(/<h1\b[^>]*>[\s\S]*?<\\u002Fh1>/g, (m) => (m.length < 900 ? rsFeeLine(m) : m));
 }
 
+// search engine tidy-ups (indexing thread, thanby "ok" 21 Dec 2026 12:23)
+const RS_AUC_TITLE = "Property Auctions in Staffordshire and the Midlands: First Auction June 2027";
+function rsLd(h, p, home) {
+  if (!RS_FEE_KEEP.test(p)) h = h.replace(/"name":"([^"]{2,120}): sell for 1% \+ VAT"/g, '"name":"$1: clear fees, no sale no fee"');
+  if (home) h = h.replace(/Sell on the open market for 1% \+ VAT, no sale no fee\./g, "Every fee published, no sale no fee.");
+  if (p === "/auctions") h = h.split("Property Auctions in the West Midlands: First Auction June 2027").join(RS_AUC_TITLE).replace(/"name":"Property auctions: first sale late June 2027"/g, '"name":"' + RS_AUC_TITLE + '"');
+  return h;
+}
+function rsRobots(t) {
+  if (t.indexOf("Disallow: /account/api/") >= 0) return t;
+  return t.replace(/(User-agent: \*\r?\n)/, "$1Disallow: /account/api/\nDisallow: /auctions/api/\nDisallow: /price-guide/data\n");
+}
+
 // ---- recently sold nearby (HM Land Registry figures already kept for the price guide) ----
 const RS_TOWNS = [["ST1", "Hanley"], ["ST3", "Longton"], ["ST4", "Stoke"], ["ST6", "Burslem"], ["ST5", "Newcastle"]];
 // more towns: shown first to visitors nearest them (thanby 21 Dec 2026); [district, town, lat, lon]
@@ -404,6 +417,7 @@ async function rsHtml(html, path, mapped) {
     h = h.replace(/<title>[^<]*<\/title>/, "<title>Assured Estates: estate agents and property auctions for Staffordshire and the Midlands</title>");
     h = h.replace(/(<meta name="description" content=")[^"]*"/, '$1Estate agents for homes and commercial property, and a property auction house, across Staffordshire and the Midlands. Every fee published, no sale no fee."');
   }
+  h = rsLd(h, p, home);
   h = rsPlaceMap(h, p);
   // footer: the name without the icon
   if (RS_WM) h = h.replace(/<svg class="aef-mark"[\s\S]*?<\/svg>/, RS_WM).replace(/<svg class=\\"aef-mark\\"[\s\S]*?<\\u002Fsvg>/, () => rsJson(RS_WM));
@@ -440,6 +454,7 @@ async function rsFetch(request, env, ctx, inner) {
   if (request.method === "GET" || request.method === "HEAD") {
     try {
       if (RS_ICON_ON && RS_ICONS[url.pathname]) return rsIcon(url.pathname);
+      if (url.pathname === "/careers" || url.pathname === "/careers/") return Response.redirect(url.origin + "/about", 301);
       if (url.pathname === "/rs-near.json") return new Response(JSON.stringify({ town: rsNearest(request.cf) }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex" } });
       if (url.pathname === "/search-index.json") return new Response(JSON.stringify(RS_SEARCH), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
       if (RS_ICON_ON && url.pathname === "/og-share.jpg") { const og = await rsMedia(request, "/sold-media/site/og-share.jpg", ctx); if (og && og.status === 200) return og; }
@@ -453,6 +468,7 @@ async function rsFetch(request, env, ctx, inner) {
   }
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET" || !res) return res;
+  if (url.pathname === "/robots.txt" && res.status === 200) { try { const t = await res.text(); const hd = new Headers(res.headers); hd.delete("content-length"); return new Response(rsRobots(t), { status: 200, headers: hd }); } catch (e) { return inner.fetch(request, env, ctx); } }
   const type = res.headers.get("content-type") || "";
   const isHtml = type.includes("text/html"), isCss = type.includes("text/css"), isMap = p === "/sitemap.xml" && res.status === 200;
   if (!(isHtml && (res.status === 200 || res.status === 404)) && !(isCss && res.status === 200) && !isMap) return res;
