@@ -7,7 +7,8 @@
 //   IUM2WTL  2-year fixed rate mortgage, 95% loan to value (a 5% deposit)
 //   IUMTLMV  revert-to rate (standard variable rate): what most lenders charge once a fixed rate ends
 // Lender-by-lender "best buy" rates need a paid feed; these are the Bank's averages across lenders.
-// The figures are kept in KV and refreshed at most every 6 hours; if the Bank's site cannot be reached, the last
+// The figures are kept in KV and refreshed at most every 6 hours, from the Bank directly or from the copy GitHub
+// Actions keeps in the repo (site-data/rates/boe.json), whichever is newer; if neither can be reached, the last
 // good figures are used for up to 45 days, after which nothing is shown rather than an old rate.
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 
@@ -78,23 +79,51 @@ export function summarise(series, today = new Date().toISOString().slice(0, 10))
   };
 }
 
-export async function getRates(env, ctx, fetchImpl = fetch) {
+const UA = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" };
+
+// The Bank's own database, asked directly. On 21 Dec 2026 it answered the Worker with an old copy or not at all.
+async function liveRates() {
+  try {
+    const r = await fetchWithTimeout(boeUrl(), { headers: UA }, 10000);
+    if (!r.ok) return null;
+    return summarise(parseBoeCsv(await r.text()));
+  } catch (e) { return null; }
+}
+
+// The copy GitHub Actions keeps in the repo (tools/rates/boe.py, a few times each weekday), fetched fresh each time.
+export function copyUrl(env) {
+  return (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "") + "/rates/boe.json";
+}
+async function copyRates(env) {
+  try {
+    const r = await fetchWithTimeout(copyUrl(env), { headers: { accept: "application/json" }, cf: { cacheTtl: 300 } }, 9000);
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.series ? summarise(j.series) : null;
+  } catch (e) { return null; }
+}
+
+// Newer Bank Rate figures win; on the same day, newer monthly mortgage figures win.
+export function newest(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  if (a.bank.asOf !== b.bank.asOf) return a.bank.asOf > b.bank.asOf ? a : b;
+  const m = (x) => (x.fix5 && x.fix5.month) || "";
+  return m(b) > m(a) ? b : a;
+}
+
+export async function getRates(env, ctx) {
   const rec = await kvGet(env, "rates");
   // Records stored before the 3-year, 95% and variable rates were added are refreshed straight away.
   if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
   const refresh = async () => {
-    try {
-      const r = await fetchWithTimeout(boeUrl(), {
-        headers: { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" },
-      }, 10000);
-      if (!r.ok) return null;
-      const s = summarise(parseBoeCsv(await r.text()));
-      if (!s) return null;
-      // Never swap newer figures for an older copy.
-      if (rec && rec.v && rec.v.bank && rec.v.bank.asOf > s.bank.asOf && "svr" in rec.v) return rec.v;
-      await kvPut(env, "rates", s, 60);
-      return s;
-    } catch (e) { return null; }
+    const [live, copy] = await Promise.all([liveRates(), copyRates(env)]);
+    let s = newest(live, copy);
+    if (!s) return null;
+    // Never swap newer figures for an older copy.
+    if (rec && rec.v && rec.v.bank && "svr" in rec.v && newest(rec.v, s) === rec.v && rec.v.bank.asOf > s.bank.asOf) return rec.v;
+    await kvPut(env, "rates", s, 60);
+    return s;
   };
   // Serve the stored figures straight away and refresh behind the scenes, unless nothing usable is stored.
   if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return (await refresh()) || rec.v;

@@ -1806,23 +1806,46 @@ function summarise2(series, today = (/* @__PURE__ */ new Date()).toISOString().s
     svr: latest("IUMTLMV")
   };
 }
-async function getRates(env, ctx, fetchImpl = fetch) {
+var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" };
+async function liveRates() {
+  try {
+    const r = await fetchWithTimeout(boeUrl(), { headers: UA4 }, 1e4);
+    if (!r.ok) return null;
+    return summarise2(parseBoeCsv(await r.text()));
+  } catch (e) {
+    return null;
+  }
+}
+function copyUrl(env) {
+  return (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "") + "/rates/boe.json";
+}
+async function copyRates(env) {
+  try {
+    const r = await fetchWithTimeout(copyUrl(env), { headers: { accept: "application/json" }, cf: { cacheTtl: 300 } }, 9e3);
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.series ? summarise2(j.series) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function newest(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  if (a.bank.asOf !== b.bank.asOf) return a.bank.asOf > b.bank.asOf ? a : b;
+  const m = (x) => x.fix5 && x.fix5.month || "";
+  return m(b) > m(a) ? b : a;
+}
+async function getRates(env, ctx) {
   const rec = await kvGet(env, "rates");
   if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
   const refresh = async () => {
-    try {
-      const r = await fetchWithTimeout(boeUrl(), {
-        headers: { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "text/csv,text/plain,*/*" }
-      }, 1e4);
-      if (!r.ok) return null;
-      const s = summarise2(parseBoeCsv(await r.text()));
-      if (!s) return null;
-      if (rec && rec.v && rec.v.bank && rec.v.bank.asOf > s.bank.asOf && "svr" in rec.v) return rec.v;
-      await kvPut(env, "rates", s, 60);
-      return s;
-    } catch (e) {
-      return null;
-    }
+    const [live, copy] = await Promise.all([liveRates(), copyRates(env)]);
+    let s = newest(live, copy);
+    if (!s) return null;
+    if (rec && rec.v && rec.v.bank && "svr" in rec.v && newest(rec.v, s) === rec.v && rec.v.bank.asOf > s.bank.asOf) return rec.v;
+    await kvPut(env, "rates", s, 60);
+    return s;
   };
   if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return await refresh() || rec.v;
   if (rec && isFresh(rec, 45)) {
@@ -1836,7 +1859,7 @@ async function getRates(env, ctx, fetchImpl = fetch) {
 // src/ev.js
 var OCM = "https://api.openchargemap.io/v3/poi";
 var EV_RADIUS = 2;
-var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA5 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
 var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
 var RAPID_KW = 50;
@@ -1878,7 +1901,7 @@ async function evFor(env, place, fetchImpl) {
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return { none: true };
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA4 }, 1e4);
+    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA5 }, 1e4);
     if (!r.ok) return rec ? rec.v : { none: true };
     const v = evSummary(await r.json(), c, place.name);
     await kvPut(env, key, v, 30);

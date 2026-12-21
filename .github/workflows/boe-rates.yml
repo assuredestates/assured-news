@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: "20 7,12,16 * * 1-5"   # weekdays, 07:20, 12:20 and 16:20 UTC (decisions are announced at 12:00 UK time)
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-o7reir]
-    paths: [tools/rates/**, .github/workflows/boe-rates.yml]
 permissions:
   contents: write
 jobs:

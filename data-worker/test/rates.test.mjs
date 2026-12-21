@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseBoeCsv, summarise, getRates, boeUrl } from "../src/rates.js";
+import { parseBoeCsv, summarise, getRates, boeUrl, newest, copyUrl } from "../src/rates.js";
 import { kv, res, stubFetch } from "./helpers.mjs";
 
 // The shape of the Bank of England database's CSV (CSVF=TN). Figures made up.
@@ -44,10 +44,12 @@ test("fetches once, then serves from KV; keeps old figures if the Bank cannot be
   const log = stubFetch([["bankofengland.co.uk", () => res(200, CSV, "text/csv")]]);
   const a = await getRates(env);
   assert.equal(a.bank.rate, 4);
-  assert.equal(log.length, 1);
-  assert.match(log[0].url, /SeriesCodes=IUDBEDR,IUMBV34,IUMBV37,IUMBV42,IUM2WTL,IUMTLMV/);
+  const boe = () => log.filter((x) => x.url.includes("bankofengland"));
+  assert.equal(boe().length, 1);
+  assert.match(boe()[0].url, /SeriesCodes=IUDBEDR,IUMBV34,IUMBV37,IUMBV42,IUM2WTL,IUMTLMV/);
+  assert.equal(log.length, 2, "the Bank and the repo copy, once each");
   await getRates(env);
-  assert.equal(log.length, 1, "second call from KV");
+  assert.equal(log.length, 2, "second call from KV");
   // Make the stored copy 7 hours old and the Bank unreachable: the old figures are still served.
   const rec = JSON.parse(env.AD.m.get("rates")); rec.at -= 7 * 3600000; env.AD.m.set("rates", JSON.stringify(rec));
   stubFetch([["bankofengland.co.uk", () => res(403, "no")]]);
@@ -71,7 +73,28 @@ test("a record from before the extra rates is refreshed at once", async () => {
   env.AD.m.set("rates", JSON.stringify({ at: Date.now(), v: old }));
   const log = stubFetch([["bankofengland.co.uk", () => res(200, CSV, "text/csv")]]);
   const r = await getRates(env);
-  assert.equal(log.length, 1);
+  assert.equal(log.filter((x) => x.url.includes("bankofengland")).length, 1);
   assert.equal(r.bank.asOf, "2026-12-18");
   assert.deepEqual(r.svr, { rate: 6.73, month: "2026-11" });
+});
+
+test("uses the repo copy when the Bank gives the Worker an old copy or nothing", async () => {
+  const OLD = CSV.split("\n").slice(0, 5).join("\n"); // Bank Rate figures end 6 Nov, mortgage figures October
+  const series = parseBoeCsv(CSV);
+  const env = { AD: kv(), DATA_URL: "https://data.example/site-data/" };
+  assert.equal(copyUrl(env), "https://data.example/site-data/rates/boe.json");
+  stubFetch([["bankofengland.co.uk", () => res(200, OLD, "text/csv")], ["data.example/site-data/rates/boe.json", () => res(200, { built: "2026-12-21T17:00:00Z", series })]]);
+  const r = await getRates(env);
+  assert.equal(r.bank.asOf, "2026-12-18");
+  assert.equal(r.fix5.month, "2026-11");
+  stubFetch([["bankofengland.co.uk", () => res(403, "no")], ["data.example/site-data/rates/boe.json", () => res(200, { series })]]);
+  assert.equal((await getRates({ AD: kv(), DATA_URL: "https://data.example/site-data" })).svr.rate, 6.73);
+});
+
+test("newest: later Bank Rate day wins, then later mortgage month", () => {
+  const a = { bank: { asOf: "2026-12-18" }, fix5: { month: "2026-10" } }, b = { bank: { asOf: "2026-12-18" }, fix5: { month: "2026-11" } }, c = { bank: { asOf: "2026-12-03" }, fix5: { month: "2026-11" } };
+  assert.equal(newest(a, b), b);
+  assert.equal(newest(c, a), a);
+  assert.equal(newest(null, c), c);
+  assert.equal(newest(null, null), null);
 });
