@@ -1020,7 +1020,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 <p>We are an independent estate agent, owned and run by its founders. We sell homes in ${esc(name)} on the open market, and this is what you can expect from us.</p>
 <ul class="rp-pts">
 <li><b>A free written valuation within one working day.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
-<li><b>Every fee published before you sign anything.</b> No sale, no fee, and no tie-in. <a href="/fees">See our fees</a>.</li>
+<li><b>Every fee published before you sign anything.</b> No sale, no fee. <a href="/fees">See our fees</a>.</li>
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
 <li><b>Call or WhatsApp, whichever suits you.</b> <a href="tel:+441218150208">Call 0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</li>
 </ul>
@@ -1074,7 +1074,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   if (local2) faq.push(...local2.faq);
   faq.push(
     [`Are you an independent estate agent?`, "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
-    ["Do you charge anything upfront?", "No. We work on a no sale, no fee basis with no tie-in, and every fee is published before you sign anything."]
+    ["Do you charge anything upfront?", "No. We work on a no sale, no fee basis, and every fee is published before you sign anything."]
   );
   const near = `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc(n.name)}</a>`).join("") + `<a href="/estate-agents-${p.agents}">Estate agents in ${esc(par.name)}</a><a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a></div>`;
   const h1 = `Estate agents in ${p.full}`;

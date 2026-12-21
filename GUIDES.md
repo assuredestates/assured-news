@@ -31,7 +31,11 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
 - Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.
 - Never name or criticise other estate agents, auctioneers or quick-sale companies; describe them generically.
 - Sales only: no lettings services. Auctions are "launching soon".
-- Fees: homes 1% + VAT, only when you sell, nothing upfront, no tie-in. Commercial 2% + VAT, minimum £5,000 + VAT,
+- Fees: homes 1% + VAT, only when you sell, nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks'
+  notice after it, and a £300 + VAT withdrawal fee if they take the home off the market within the 12 weeks. Never write
+  "no tie-in" or "no withdrawal fee". Portals: "we use the major property portals, including Rightmove, Zoopla,
+  PrimeLocation and OnTheMarket" (never "listed on all four" or "included in the fee"). Viewings: accompanied by us, or
+  the seller shows buyers round. Commercial 2% + VAT, minimum £5,000 + VAT,
   paid on completion. Auctions 1.5% + VAT, minimum £2,000 + VAT (launching soon). Fees always shown "+ VAT".
 - No "best", "number one" or "only" claims. General information, not advice (the page adds the disclaimer).
 - WhatsApp is our strength: buyers and sellers can message us on 0121 815 0208.
