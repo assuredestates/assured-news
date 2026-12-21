@@ -1,0 +1,27 @@
+name: Refresh Bank of England rates
+on:
+  schedule:
+    - cron: "20 7,12,16 * * 1-5"   # weekdays, 07:20, 12:20 and 16:20 UTC (decisions are announced at 12:00 UK time)
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-o7reir]
+    paths: [tools/rates/**, .github/workflows/boe-rates.yml]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/rates/boe.py
+      - run: |
+          git config user.name "rates bot"
+          git config user.email "rates@users.noreply.github.com"
+          git add site-data/rates
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Rates: Bank of England figures refreshed"
+          git pull --rebase
+          git push
