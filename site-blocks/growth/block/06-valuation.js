@@ -164,7 +164,7 @@ function GV_SCRIPT() {
     var b = this.querySelector(".iv-go"); b.disabled = true; b.textContent = "Checking your postcode...";
     fetch("/price-guide/data?postcode=" + encodeURIComponent(pc)).then(function (r) { return r.json(); }).then(function (d) {
       b.disabled = false; b.textContent = "Next";
-      if (d.error === "area") { say("iv-m1", "That postcode is outside the areas we cover (Staffordshire, the West Midlands and Warwickshire). Call us on 0121 815 0208 and we will point you in the right direction."); return; }
+      if (d.error === "area") { say("iv-m1", "That postcode is outside the areas we cover (Staffordshire and the Midlands). Call us on 0121 815 0208 and we will point you in the right direction."); return; }
       if (d.error) { say("iv-m1", d.error === "postcode" ? "Please check the postcode." : "Sorry, the sold prices are not loading just now. Please try again in a minute."); return; }
       st.pc = pc; track("Instant estimate started");
       $("iv-teaser").innerHTML = "We work your estimate out from <b>" + TL[st.type] + " homes sold within a quarter of a mile</b> of " + esc(pc) + ", and nothing further away.";
