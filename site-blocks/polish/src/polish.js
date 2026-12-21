@@ -63,3 +63,39 @@
   if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);
   W.addEventListener('load',go);
 })();
+/* Homepage: the three boxes on the photo fade out slowly as they scroll up towards the header, and fade back in on
+   the way down (thanby 21 Dec 13:59). Scroll-linked, one frame at a time, opacity and a 12px drift only; nothing
+   moves for people who ask for reduced motion. Positions are measured on load and resize, not on every frame. */
+(function () {
+  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if ((mq && mq.matches) || !document.querySelectorAll) return;
+  var doors = [], tops = [], last = [], hdr = 0, vh = 0, busy = false;
+  function docTop(el) { var t = 0; while (el) { t += el.offsetTop || 0; el = el.offsetParent; } return t; }
+  function measure() {
+    doors = Array.prototype.slice.call(document.querySelectorAll('.hx-home .hx-doors > .hx-door'));
+    tops = doors.map(docTop);
+    var h = document.querySelector('.hx-hdr');
+    hdr = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    vh = window.innerHeight || 800;
+  }
+  function frame() {
+    busy = false;
+    var y = window.pageYOffset || 0;
+    for (var i = 0; i < doors.length; i++) {
+      var top = tops[i] - y, end = hdr + 4, start = Math.min(vh * 0.42, tops[i] - 6);
+      var f = start <= end ? 1 : (top - end) / (start - end);
+      f = Math.round((f < 0 ? 0 : f > 1 ? 1 : f) * 100) / 100;
+      if (f !== last[i]) {
+        last[i] = f; doors[i].style.setProperty('--po2f', String(f));
+        if (f < 0.05) doors[i].classList.add('po2-gone'); else doors[i].classList.remove('po2-gone');
+      }
+    }
+  }
+  function soon() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
+  measure();
+  if (!doors.length) return;
+  frame();
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', function () { measure(); soon(); }, { passive: true });
+  addEventListener('load', function () { measure(); soon(); });
+})();
