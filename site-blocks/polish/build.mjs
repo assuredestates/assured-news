@@ -1,0 +1,11 @@
+import fs from 'fs';
+const here = new URL('.', import.meta.url);
+const css = fs.readFileSync(new URL('src/polish.css', here), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').trim();
+const js = fs.readFileSync(new URL('src/polish.js', here), 'utf8').replace(/^\s*\/\*.*\*\/\s*$/mg, '').replace(/\n\s*/g, '\n').trim();
+if (/<\/(style|script)/i.test(css + js)) throw new Error('closing tag inside css/js');
+let src = fs.readFileSync(new URL('src/block.js', here), 'utf8');
+src = src.replace('__CSS__', () => JSON.stringify(css)).replace('__JS__', () => JSON.stringify(js));
+fs.mkdirSync(new URL('dist', here), { recursive: true });
+fs.writeFileSync(new URL('dist/polish-block.js', here), src);
+let a = 0; for (let i = 0; i < src.length; i++) a = (a * 31 + src.charCodeAt(i)) % 1000000007;
+console.log('dist/polish-block.js', src.length, 'chars, checksum', a, '| css', css.length, '| js', js.length);
