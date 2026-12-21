@@ -165,6 +165,7 @@ def main():
     os.makedirs(os.path.join(OUT, "district"), exist_ok=True)
     # "built" is the month shown as "Updated"; it only moves when the sales data itself moves.
     built = datetime.date.today().isoformat()
+    old = {}
     try:
         old = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8"))
         if old.get("latest") == latest and old.get("built"): built = old["built"]
@@ -281,6 +282,16 @@ def main():
         json.dump(o, open(os.path.join(OUT, "place", o["slug"] + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["places"].append({"slug": o["slug"], "name": o["name"], "full": o["full"], "parent": par, "districts": o["districts"], "med": o["med"], "n": o["n"]})
 
+    # "added": the day a page first appeared, for pages newer than the sales data, so the sitemap date of a new page
+    # is not older than the page. Kept from the last run; a page seen for the first time gets today's date.
+    seen = {"t:" + x["slug"] for x in old.get("towns", [])} | {"d:" + x["d"] for x in old.get("districts", [])} | {"p:" + x["slug"] for x in old.get("places", [])}
+    today = datetime.date.today().isoformat()
+    keys = ["t:" + x["slug"] for x in index["towns"]] + ["d:" + x["d"] for x in index["districts"]] + ["p:" + x["slug"] for x in index["places"]]
+    added = {}
+    for k in keys:
+        a = (old.get("added") or {}).get(k) or (None if (k in seen or not old) else today)
+        if a and a > built: added[k] = a
+    if added: index["added"] = added
     json.dump(index, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"), ensure_ascii=False)
     print("reports: towns", len(index["towns"]), "districts", len(index["districts"]), "places", len(index["places"]), "street pages", index["street_pages"], "latest", latest)
 
