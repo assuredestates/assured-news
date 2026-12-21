@@ -376,7 +376,12 @@ function rsAucPage(h) {
 
 async function rsHtml(html, path, mapped) {
   if (typeof html !== "string" || html.indexOf("</head>") < 0 || html.indexOf("<body") < 0) return html;
-  if (html.indexOf('id="rs-css"') >= 0) return html;
+  if (html.indexOf('id="rs-css"') >= 0) {
+    // pages that carry an older copy of these styles (report pages keep a cached frame): swap in the current styles
+    const a = html.indexOf('<style id="rs-css">'), b = a >= 0 ? html.indexOf("</style>", a) : -1;
+    if (a < 0 || b < 0) return html;
+    return html.slice(0, a) + '<style id="rs-css">' + RS_CSS + html.slice(b);
+  }
   const p = rsPath(path);
   let h = html, home = false;
   if (p === "/") {
