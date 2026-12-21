@@ -3,7 +3,7 @@
 //   /house-prices/<town>         town and county reports
 //   /house-prices/<district>     postcode reports
 //   /house-prices/<district>/<street>  street pages (streets with eight or more sales in two years)
-//   /house-valuation-<town>      how to find out what a home there is worth (20 towns and counties)
+//   /house-valuation-<town>      how to find out what a home there is worth (one per town and county report)
 //   /sell-my-house-fast-<town>   the real ways to sell quickly there, with how fast homes are selling now
 //   /estate-agents-<place>       neighbourhood pages (the places in site-data/reports/index.json; the town pages
 //                                with the same kind of address belong to the main site and are passed straight on)

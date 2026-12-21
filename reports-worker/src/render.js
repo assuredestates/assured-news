@@ -217,7 +217,8 @@ function compareSec(self, groups, month) {
 }
 
 // The postcode box at the top of a page: goes to that postcode's report, at its street-by-street list.
-const goBar = (index) => (!index || !index.districts ? "" : `<form class="rp-go" data-rp-go="${index.districts.map((d) => d.d).join(" ")}" role="search" action="/market-reports" method="get"><label for="rp-go-i">See sold prices for your postcode</label><div><input id="rp-go-i" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="For example ST4 5EY"><button type="submit">See sold prices</button></div><p class="rp-go-m" role="status" hidden></p></form>`);
+const GO_EX = { wo: "WR1 2EY", sh: "SY2 6ND" };
+const goBar = (index, key) => (!index || !index.districts ? "" : `<form class="rp-go" data-rp-go="${index.districts.map((d) => d.d).join(" ")}" role="search" action="/market-reports" method="get"><label for="rp-go-i">See sold prices for your postcode</label><div><input id="rp-go-i" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="For example ${GO_EX[key] || "ST4 5EY"}"><button type="submit">See sold prices</button></div><p class="rp-go-m" role="status" hidden></p></form>`);
 
 // Long sections fold away behind their heading, so the figures and charts come first. The first two sections of a page
 // and the ones people come for (prices, streets, the comparison, questions) stay open. Folded text is still in the page.
@@ -234,8 +235,13 @@ export function foldBody(body) {
 }
 
 // Three picture cards at the end of a page, so no page is a dead end. A town card only ever shows that town's own photo.
+// Towns with an estate agency page of their own on the main site. Others (the Worcestershire and Shropshire
+// reports) link to the general estate agency page until the main site has one for them.
+const AGENT_TOWNS = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+export const agentsUrl = (slug) => (AGENT_TOWNS.has(slug) ? "/estate-agents-" + slug : "/estate-agency");
 const CARD_TOWN = { "stoke-on-trent": "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", wolverhampton: "1706608936557-58e29826a511", coventry: "1597585444434-9d80cad08290",
-  solihull: "1697055783300-c9b593501aa7", walsall: "1653478344992-f6766a5c985f", stafford: "1682627251313-647981b6c333", staffordshire: "1629845964841-7e4287c36c71" };
+  solihull: "1697055783300-c9b593501aa7", walsall: "1653478344992-f6766a5c985f", stafford: "1682627251313-647981b6c333", staffordshire: "1629845964841-7e4287c36c71",
+  worcester: "1709830807317-df535f9c7177", worcestershire: "1709830807317-df535f9c7177", shrewsbury: "1790412573638-887f2fb8491e", shropshire: "1790412573638-887f2fb8491e" };
 const cardImg = (id) => { const u = (w) => `https://images.unsplash.com/photo-${id}?w=${w}&amp;q=70&amp;auto=format&amp;fit=crop`;
   return `<img src="${u(640)}" srcset="${u(480)} 480w, ${u(640)} 640w, ${u(960)} 960w" sizes="(max-width:760px) 36vw, 380px" alt="" width="640" height="400" loading="lazy" onerror="this.remove()">`; };
 function nextCards(n = {}) {
@@ -561,11 +567,17 @@ const crumbsHtml = (crumbs) => `<div class="crumbs">` + crumbs.map(([name, href]
 // them over with the frame (a <template id="px-feed"> in the borrowed page), so they are always the site's own and a
 // home that leaves the sold list leaves these pages too. merge() slots them in; with no feed the top has no photo.
 const PX_TOWN = { "stoke-on-trent": "stoke", "newcastle-under-lyme": "stoke", staffordshire: "stoke", stafford: "stoke", cannock: "stoke", lichfield: "stoke", "burton-upon-trent": "stoke", tamworth: "stoke",
-  birmingham: "wm", dudley: "wm", "west-bromwich": "wm", wolverhampton: "wm", walsall: "wm", solihull: "wm", "sutton-coldfield": "wm", coventry: "wm", warwickshire: "mix", "leamington-spa": "mix", nuneaton: "mix", rugby: "mix" };
-export const pxKey = (slug, D) => PX_TOWN[slug] || (D ? (/^(ST|DE)\d/.test(D) ? "stoke" : /^(B|DY|WV|WS)\d/.test(D) ? "wm" : "mix") : "mix");
+  birmingham: "wm", dudley: "wm", "west-bromwich": "wm", wolverhampton: "wm", walsall: "wm", solihull: "wm", "sutton-coldfield": "wm", coventry: "wm", warwickshire: "mix", "leamington-spa": "mix", nuneaton: "mix", rugby: "mix",
+  worcester: "wo", kidderminster: "wo", redditch: "wo", bromsgrove: "wo", worcestershire: "wo", shrewsbury: "sh", telford: "sh", shropshire: "sh" };
+export const pxKey = (slug, D) => PX_TOWN[slug] || (D ? (/^WR\d|^DY1[0-3]$|^B(6[01]|9[6-8])$/.test(D) ? "wo" : /^(SY|TF)\d|^DY14$|^WV1[56]$/.test(D) ? "sh" : /^(ST|DE)\d/.test(D) ? "stoke" : /^(B|DY|WV|WS)\d/.test(D) ? "wm" : "mix") : "mix");
 // Where the sold list has no home nearby (Warwickshire): a photo the site already uses, of homes in Leamington Spa.
 const pxU = (w) => `https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?w=${w}&amp;q=72&amp;auto=format&amp;fit=crop`;
-const PX_STATIC = { mix: `<img src="${pxU(1400)}" srcset="${[640, 960, 1400, 1920].map((w) => pxU(w) + " " + w + "w").join(", ")}" sizes="100vw" alt="A church spire and red-brick houses above the river in Leamington Spa" width="1600" height="700" loading="eager" fetchpriority="high" style="object-position:50% 45%" onerror="this.remove()">` };
+const pxImg = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&amp;q=72&amp;auto=format&amp;fit=crop`;
+const pxStatic = (id, alt, pos) => `<img src="${pxImg(id, 1400)}" srcset="${[640, 960, 1400, 1920].map((w) => pxImg(id, w) + " " + w + "w").join(", ")}" sizes="100vw" alt="${alt}" width="1600" height="700" loading="eager" fetchpriority="high" style="object-position:${pos}" onerror="this.remove()">`;
+const PX_STATIC = {
+  wo: pxStatic("1709830807317-df535f9c7177", "Worcester Cathedral seen across the racecourse", "50% 55%"),
+  sh: pxStatic("1790412573638-887f2fb8491e", "Timber-framed shops on a street in Shrewsbury", "50% 58%"),
+  mix: `<img src="${pxU(1400)}" srcset="${[640, 960, 1400, 1920].map((w) => pxU(w) + " " + w + "w").join(", ")}" sizes="100vw" alt="A church spire and red-brick houses above the river in Leamington Spa" width="1600" height="700" loading="eager" fetchpriority="high" style="object-position:50% 45%" onerror="this.remove()">` };
 function pxTop(o) {
   const cta = /<div class="rp-cta">([\s\S]*?)<\/div>/.exec(o.top || ""), found = cta ? [...cta[1].matchAll(/<a class="btn[^"]*" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]) : [];
   const btns = (found.length ? found.slice(0, 2) : o.px.btns || []).map(([href, text], i) => `<a class="px-btn ${i ? "px-o" : "px-w"}" href="${href}">${text}</a>`).join("");
@@ -586,7 +598,7 @@ function frame(o) {
   // o: crumbs, h1, lede, meta, top (tiles + buttons), body, toc, cta [h, p], px (optional: photo top and sold homes)
   if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}
 <div class="layout"><article>
-${goBar(o.index)}${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
+${goBar(o.index, o.px && o.px.key)}${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
 <div class="rp-body">
 ${foldBody(o.body)}
 </div></article>
@@ -598,7 +610,7 @@ ${crumbsHtml(o.crumbs)}
 <h1>${esc(o.h1)}</h1>
 <p class="lede">${o.lede}</p>
 <div class="meta">${o.meta.map((m) => `<span>${m}</span>`).join("")}</div>
-${goBar(o.index)}${o.top || ""}
+${goBar(o.index, o.px && o.px.key)}${o.top || ""}
 <div class="rp-body">
 ${foldBody(o.body)}
 </div></article>
@@ -654,7 +666,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
 
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
 <p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="/estate-agents-${t.slug}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="/property-auction-${t.slug}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
 
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[`What is the average house price in ${name}?`,
@@ -747,7 +759,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
 
   const selling = `<h2 id="selling">What this means if you are selling in ${D}</h2>
 <p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
-<p>See the three ways to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="/estate-agents-${d.town}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>` +
+<p>See the three ways to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>` +
     (d.places && d.places.length ? `<p>We also have a page for our ${placeLinks(d.places)}.</p>` : "");
 
   const topType = d.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
@@ -849,7 +861,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
 
   const selling = `<h2 id="selling">If you are selling on ${esc(S)}</h2>
 <p>What your neighbours' homes sold for is the best starting point, but two homes on the same street can sell tens of thousands of pounds apart: size, condition, plot and parking all move the figure. We send a free written valuation within one working day, built from these sales and from what is for sale near you now.</p>
-<p><a href="/instant-valuation">Get an instant online estimate</a>, see the ways to get a <a href="${valUrl(sd.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>, or read about <a href="/estate-agents-${sd.town}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>.</p>`;
+<p><a href="/instant-valuation">Get an instant online estimate</a>, see the ways to get a <a href="${valUrl(sd.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>, or read about <a href="${agentsUrl(sd.town)}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>.</p>`;
 
   const faq = [[`What is the average house price on ${S}, ${D}?`,
     `The middle (median) price of the ${num(s.n)} homes sold on ${S} in the two years to ${month} was ${gbp(s.med)}. The lowest sale was ${gbp(s.lo)} and the highest was ${gbp(s.hi)}.`],
@@ -958,7 +970,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 <p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const selling = `<h2 id="selling">If you decide to sell</h2>
-<p>Read how we work as <a href="/estate-agents-${t.slug}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027. In a hurry? See the ways to <a href="${fastUrl(t.slug)}">sell your house fast ${esc(inName)}</a>.</p>` +
+<p>Read how we work as <a href="${agentsUrl(t.slug)}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027. In a hurry? See the ways to <a href="${fastUrl(t.slug)}">sell your house fast ${esc(inName)}</a>.</p>` +
     (t.places && t.places.length ? `<p>Area by area: our ${placeLinks(t.places)}.</p>` : "");
 
   const faq = [[`How much is my house worth ${inName}?`,
@@ -1007,7 +1019,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
 
   const ways = `<div class="rp-ways">
 <div><em>Fastest certain date</em><b>Auction</b><span>The sale is binding when the hammer falls and usually completes 28 days later. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is in late June 2027.</span><a href="/property-auction-${t.slug}">Auctions ${esc(inName)}</a></div>
-<div><em>Best price, sensible pace</em><b>Estate agency, priced right</b><span>Most buyers are found in the first few weeks. A price drawn from what has sold near you, with good photos, gets offers sooner than a hopeful one.</span><a href="/estate-agents-${t.slug}">Estate agents ${esc(inName)}</a></div>
+<div><em>Best price, sensible pace</em><b>Estate agency, priced right</b><span>Most buyers are found in the first few weeks. A price drawn from what has sold near you, with good photos, gets offers sooner than a hopeful one.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 <div><em>Quick, at a cost</em><b>A cash buyer</b><span>Companies that buy homes for cash can move in weeks, but they usually pay well below market value. We do not buy homes ourselves. We put yours in front of cash buyers and investors as well as buyers with a mortgage.</span><a href="/sell#form">Ask us what yours would fetch</a></div>
 </div>`;
 

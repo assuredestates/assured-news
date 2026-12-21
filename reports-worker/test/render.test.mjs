@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -96,7 +96,7 @@ test("a neighbourhood page shows its own figures and says what they cover", () =
   assert.ok(placePage(han, index, undefined, { live: { ST1: live.ST6 } }).main.includes("ST1, the postcode district for Hanley."));
   // the reports link back to the neighbourhood pages
   assert.ok(townPage(town, index).main.includes('href="/estate-agents-tunstall"') && districtPage(st6, index).main.includes('href="/estate-agents-burslem"') && valuationPage(town, index).main.includes('href="/estate-agents-hanley"'));
-  assert.ok(!districtPage(read("district/ST5.json"), index).main.includes("We also have a page for"));
+  assert.ok(!districtPage(read("district/B1.json"), index).main.includes("We also have a page for"));
   const far = placePage(read("place/eccleshall.json"), index);
   assert.ok(far.main.includes("nearby Stafford") && !far.main.includes("the rest of Stafford"), "a place outside its town is never said to be in it");
 });
@@ -291,4 +291,18 @@ test("pages open with a postcode box, fold long sections, and end with three car
   const out = cmpHtml({ l: "A<", m: 200000, c: 2, n: 1234 }, { l: "B", m: 160000, c: "", n: 50, u: "/house-prices/b" });
   assert.ok(out.includes("\u00a340,000 (25%) higher than in <b>B</b>") && out.includes("A&lt;") && out.includes("Up 2.0%") && out.includes("1,234") && out.includes('href="/house-prices/b"'));
   assert.ok(cmpHtml({ l: "A", m: 100000, c: -1, n: 5 }, { l: "B", m: 101000, c: 0, n: 5 }).includes("about the same middle price"));
+});
+
+test("Worcestershire and Shropshire reports use their own photos and never link to a missing agency page", () => {
+  assert.equal(pxKey("worcester"), "wo");
+  assert.equal(pxKey("", "WR11"), "wo");
+  assert.equal(pxKey("", "TF9"), "sh");
+  assert.equal(pxKey("", "DY14"), "sh");
+  assert.equal(pxKey("", "DY1"), "wm");
+  assert.equal(agentsUrl("worcester"), "/estate-agency");
+  assert.equal(agentsUrl("stoke-on-trent"), "/estate-agents-stoke-on-trent");
+  const t = read("town/worcester.json");
+  const p = townPage(t, index);
+  assert.ok(p.main.includes('href="/estate-agency"') && !p.main.includes('href="/estate-agents-worcester"'));
+  assert.ok(!valuationPage(t, index).main.includes('href="/estate-agents-worcester"'));
 });
