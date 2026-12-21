@@ -2,12 +2,16 @@
 // statistics database. No key is needed. Series used:
 //   IUDBEDR  Official Bank Rate (daily)
 //   IUMBV34  2-year fixed rate mortgage, 75% loan to value (monthly, "quoted rates")
-//   IUMBV42  5-year fixed rate mortgage, 75% loan to value (monthly, "quoted rates")
+//   IUMBV37  3-year fixed rate mortgage, 75% loan to value
+//   IUMBV42  5-year fixed rate mortgage, 75% loan to value
+//   IUM2WTL  2-year fixed rate mortgage, 95% loan to value (a 5% deposit)
+//   IUMTLMV  revert-to rate (standard variable rate): what most lenders charge once a fixed rate ends
+// Lender-by-lender "best buy" rates need a paid feed; these are the Bank's averages across lenders.
 // The figures are kept in KV and refreshed at most every 6 hours; if the Bank's site cannot be reached, the last
 // good figures are used for up to 45 days, after which nothing is shown rather than an old rate.
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 
-export const BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
+export const BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV37", "IUMBV42", "IUM2WTL", "IUMTLMV"];
 
 // Monetary Policy Committee announcement dates (Bank of England, published December 2025 for 2027).
 export const MPC_DATES = [
@@ -17,10 +21,15 @@ export const MPC_DATES = [
 
 const MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
 
+const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Dateto is today's date rather than "now": with "now" the address never changes, and the Worker was being
+// served an old copy (figures up to 3 December on 21 December 2026) while browsers got the current one.
 export function boeUrl(now = new Date()) {
   const from = "01/Jan/" + (now.getUTCFullYear() - 3);
+  const to = String(now.getUTCDate()).padStart(2, "0") + "/" + MON3[now.getUTCMonth()] + "/" + now.getUTCFullYear();
   return "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=" + from +
-    "&Dateto=now&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
+    "&Dateto=" + to + "&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
 }
 
 function isoDate(s) {
@@ -63,12 +72,16 @@ export function summarise(series, today = new Date().toISOString().slice(0, 10))
   const prev = (() => { for (let i = br.length - 1; i >= 0; i--) if (br[i][1] !== last[1]) return br[i][1]; return null; })();
   const latest = (code) => { const s = series[code] || []; const x = s[s.length - 1]; return x ? { rate: x[1], month: x[0].slice(0, 7) } : null; };
   const next = MPC_DATES.find((d) => d > today) || "";
-  return { bank: { rate: last[1], since, prev, asOf: last[0], next }, fix2: latest("IUMBV34"), fix5: latest("IUMBV42") };
+  return {
+    bank: { rate: last[1], since, prev, asOf: last[0], next },
+    fix2: latest("IUMBV34"), fix3: latest("IUMBV37"), fix5: latest("IUMBV42"), fix2s: latest("IUM2WTL"), svr: latest("IUMTLMV"),
+  };
 }
 
 export async function getRates(env, ctx, fetchImpl = fetch) {
   const rec = await kvGet(env, "rates");
-  if (isFresh(rec, 0.25)) return rec.v;
+  // Records stored before the 3-year, 95% and variable rates were added are refreshed straight away.
+  if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
   const refresh = async () => {
     try {
       const r = await fetchWithTimeout(boeUrl(), {
@@ -77,11 +90,14 @@ export async function getRates(env, ctx, fetchImpl = fetch) {
       if (!r.ok) return null;
       const s = summarise(parseBoeCsv(await r.text()));
       if (!s) return null;
+      // Never swap newer figures for an older copy.
+      if (rec && rec.v && rec.v.bank && rec.v.bank.asOf > s.bank.asOf && "svr" in rec.v) return rec.v;
       await kvPut(env, "rates", s, 60);
       return s;
     } catch (e) { return null; }
   };
   // Serve the stored figures straight away and refresh behind the scenes, unless nothing usable is stored.
+  if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return (await refresh()) || rec.v;
   if (rec && isFresh(rec, 45)) {
     if (ctx && ctx.waitUntil) ctx.waitUntil(refresh()); else await refresh();
     return rec.v;

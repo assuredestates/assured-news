@@ -47,6 +47,14 @@
       ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
       ".ae-rate b{white-space:nowrap}",
       ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      ".ae-rate p.ae-rate-b:not(#ae-x){margin:0;font-size:14.5px;line-height:1.5}",
+      ".ae-rate div.ae-rate-k:not(#ae-x){font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4a545e;margin:14px 0 8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x){list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li{list-style:none;margin:0;padding:10px 12px;background:#fff;border:1px solid #e1e6eb;border-radius:8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li::before,.ae-rate ul.ae-rate-g:not(#ae-x) li::marker{content:none;display:none}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li b{display:block;font-size:20px;line-height:1.15;font-weight:600;color:#1e2328}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li span{display:block;font-size:13px;line-height:1.35;color:#3d4a57;margin-top:4px}",
+      "@media (max-width:560px){.ae-rate ul.ae-rate-g:not(#ae-x){grid-template-columns:1fr;gap:6px}.ae-rate ul.ae-rate-g:not(#ae-x) li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px}.ae-rate ul.ae-rate-g:not(#ae-x) li b{order:2;font-size:17px}.ae-rate ul.ae-rate-g:not(#ae-x) li span{order:1;margin:0;font-size:14px}}",
       "html body .ae-nr{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}",
       "html body .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a545e;margin:0 0 14px}",
       "html body .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
@@ -86,6 +94,7 @@
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
@@ -122,14 +131,20 @@
   // ---------- Bank of England base rate ----------
   var ratesP = null;
   function rates() { if (!ratesP) ratesP = getJson("/ae-data/rates.json"); return ratesP; }
-  function rateLine(r, forCalc) {
+  function rateLine(r) {
     if (!r || !r.bank || !isFinite(r.bank.rate)) return "";
     var h = "Bank of England base rate: <b>" + pct(r.bank.rate) + "</b>" + (r.bank.since ? " since " + longDate(r.bank.since) : "") + ".";
     if (r.bank.next) h += " Next decision: " + longDate(r.bank.next) + ".";
-    if (forCalc && r.fix2 && r.fix5) {
-      h += "<br>Typical fixed mortgage rates in " + monthYear(r.fix5.month + "-01") + ": <b>" + pct(r.fix2.rate) + "</b> for 2 years, <b>" + pct(r.fix5.rate) + "</b> for 5 years (75% loan to value).";
-    }
     return h;
+  }
+  // The typical rates from one month, as small tiles under the base rate line.
+  function rateTiles(r) {
+    if (!r || !r.fix2 || !r.fix5) return "";
+    var m = r.fix5.month, rows = [[r.fix2, "2-year fixed"], [r.fix3, "3-year fixed"], [r.fix5, "5-year fixed"],
+      [r.fix2s, "2-year fixed, 5% deposit"], [r.svr, "Standard variable rate"]].filter(function (x) { return x[0] && x[0].month === m && isFinite(x[0].rate); });
+    return '<div class="ae-rate-k">Typical mortgage rates, ' + monthYear(m + "-01") + '</div><ul class="ae-rate-g">' + rows.map(function (x) {
+      return "<li><b>" + pct(x[0].rate) + "</b><span>" + x[1] + "</span></li>";
+    }).join("") + "</ul>";
   }
   var CALCS = [["mg-r", ".cx-intro"], ["pm-r", ".au-note"]];
   function doRates() {
@@ -138,11 +153,11 @@
       if (!inp || inp.getAttribute("data-ae-rate")) return;
       inp.setAttribute("data-ae-rate", "1");
       rates().then(function (r) {
-        var line = rateLine(r, true);
+        var line = rateLine(r);
         if (!line) return;
         var box = inp.closest("section") || inp.closest("form") || inp.parentNode;
         var intro = box.querySelector(c[1]);
-        var p = D.createElement("p");
+        var p = D.createElement("div");
         p.className = "ae-rate";
         var started = false;
         if (r.fix5 && String(inp.value).trim() === "5" && !inp.getAttribute("data-ae-touched")) {
@@ -150,7 +165,10 @@
           ["input", "change"].forEach(function (t) { inp.dispatchEvent(new Event(t, { bubbles: true })); });
           started = true;
         }
-        p.innerHTML = line + "<small>Source: Bank of England." + (started ? " The calculator starts at the typical 5-year fixed rate; put in the rate you have been offered." : "") + "</small>";
+        var tiles = rateTiles(r);
+        p.innerHTML = '<p class="ae-rate-b">' + line + "</p>" + tiles + "<small>" +
+          (tiles ? "Averages across lenders. Fixed rates are for a 25% deposit unless shown; the standard variable rate is what most lenders charge once a fixed rate ends. " : "") +
+          "Source: Bank of England, updated automatically." + (started ? " The calculator starts at the typical 5-year fixed rate; put in the rate you have been offered." : "") + "</small>";
         if (intro && intro.parentNode) intro.parentNode.insertBefore(p, intro.nextSibling);
         else box.insertBefore(p, box.firstChild);
       });
@@ -475,6 +493,39 @@
     });
   }
 
+  // ---------- Air quality on area pages (yearly fine particles, PM2.5) ----------
+  function doAir() {
+    var holder = areaSlot("air-quality");
+    if (!holder) return;
+    getJson("/ae-data/air?p=" + encodeURIComponent(PATH)).then(function (a) {
+      if (!a || a.none || !(a.v > 0)) { holder.remove(); return; }
+      var d = a.v - a.england, cmp = Math.abs(d) < 0.25 ? "about the same as" : d < 0 ? "lower than" : "higher than";
+      var top = Math.max(a.v, a.england, a.who) * 1.15;
+      function pc(x) { return Math.round(x / top * 100); }
+      var h = "<p>Fine-particle pollution (PM2.5), the kind most linked to health, averaged <b>" + a.v.toFixed(1) + " µg/m³</b> across " + esc(a.council) + " in " + esc(a.year) + ", " + cmp + " England as a whole (" + a.england.toFixed(1) + "). The World Health Organization's guideline is " + a.who + ".</p>";
+      h += bars([[a.council, pc(a.v), "#2f4558", a.v.toFixed(1)], ["England", pc(a.england), "#8a96a3", a.england.toFixed(1)], ["WHO guideline", pc(a.who), "#c9d1d9", String(a.who)]], "Yearly average fine-particle pollution, micrograms per cubic metre");
+      h += '<p class="ae-src">Yearly average for the whole council area, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+      fillSlot(holder, "air-quality", "Air quality in " + esc(a.name), h);
+    });
+  }
+
+  // ---------- Electric car charging (Open Charge Map) ----------
+  function doEv() {
+    var holder = areaSlot("ev-charging");
+    if (!holder) return;
+    getJson("/ae-data/ev?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !(v.sites > 0) || !v.near || !v.near.length) { holder.remove(); return; }
+      var h = "<p>There " + (v.sites === 1 ? "is <b>1 public charging place</b>" : "are <b>" + n0(v.sites) + " public charging places</b>") +
+        " within " + v.r + " miles of the middle of " + esc(v.name) + ", with " + n0(v.points) + " charge point" + (v.points === 1 ? "" : "s") + " between them" +
+        (v.rapid ? ". " + (v.rapid === 1 ? "One has" : n0(v.rapid) + " have") + " rapid chargers (50 kW or more)." : ".") + "</p>";
+      h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
+        return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
@@ -771,6 +822,8 @@
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("air")) doAir();
+      if (on("ev")) doEv();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }

@@ -48,6 +48,14 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
       ".ae-rate b{white-space:nowrap}",
       ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      ".ae-rate p.ae-rate-b:not(#ae-x){margin:0;font-size:14.5px;line-height:1.5}",
+      ".ae-rate div.ae-rate-k:not(#ae-x){font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4a545e;margin:14px 0 8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x){list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li{list-style:none;margin:0;padding:10px 12px;background:#fff;border:1px solid #e1e6eb;border-radius:8px}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li::before,.ae-rate ul.ae-rate-g:not(#ae-x) li::marker{content:none;display:none}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li b{display:block;font-size:20px;line-height:1.15;font-weight:600;color:#1e2328}",
+      ".ae-rate ul.ae-rate-g:not(#ae-x) li span{display:block;font-size:13px;line-height:1.35;color:#3d4a57;margin-top:4px}",
+      "@media (max-width:560px){.ae-rate ul.ae-rate-g:not(#ae-x){grid-template-columns:1fr;gap:6px}.ae-rate ul.ae-rate-g:not(#ae-x) li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px}.ae-rate ul.ae-rate-g:not(#ae-x) li b{order:2;font-size:17px}.ae-rate ul.ae-rate-g:not(#ae-x) li span{order:1;margin:0;font-size:14px}}",
       "html body .ae-nr{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}",
       "html body .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a545e;margin:0 0 14px}",
       "html body .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
@@ -87,6 +95,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      ".ae-st small.ae-kw{display:block;font-size:13px;color:#5b6570;margin-top:1px}",
       // Area pages number their own lists with ::before counters; these lists stay plain.
       "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
@@ -123,14 +132,20 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   // ---------- Bank of England base rate ----------
   var ratesP = null;
   function rates() { if (!ratesP) ratesP = getJson("/ae-data/rates.json"); return ratesP; }
-  function rateLine(r, forCalc) {
+  function rateLine(r) {
     if (!r || !r.bank || !isFinite(r.bank.rate)) return "";
     var h = "Bank of England base rate: <b>" + pct(r.bank.rate) + "</b>" + (r.bank.since ? " since " + longDate(r.bank.since) : "") + ".";
     if (r.bank.next) h += " Next decision: " + longDate(r.bank.next) + ".";
-    if (forCalc && r.fix2 && r.fix5) {
-      h += "<br>Typical fixed mortgage rates in " + monthYear(r.fix5.month + "-01") + ": <b>" + pct(r.fix2.rate) + "</b> for 2 years, <b>" + pct(r.fix5.rate) + "</b> for 5 years (75% loan to value).";
-    }
     return h;
+  }
+  // The typical rates from one month, as small tiles under the base rate line.
+  function rateTiles(r) {
+    if (!r || !r.fix2 || !r.fix5) return "";
+    var m = r.fix5.month, rows = [[r.fix2, "2-year fixed"], [r.fix3, "3-year fixed"], [r.fix5, "5-year fixed"],
+      [r.fix2s, "2-year fixed, 5% deposit"], [r.svr, "Standard variable rate"]].filter(function (x) { return x[0] && x[0].month === m && isFinite(x[0].rate); });
+    return '<div class="ae-rate-k">Typical mortgage rates, ' + monthYear(m + "-01") + '</div><ul class="ae-rate-g">' + rows.map(function (x) {
+      return "<li><b>" + pct(x[0].rate) + "</b><span>" + x[1] + "</span></li>";
+    }).join("") + "</ul>";
   }
   var CALCS = [["mg-r", ".cx-intro"], ["pm-r", ".au-note"]];
   function doRates() {
@@ -139,11 +154,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (!inp || inp.getAttribute("data-ae-rate")) return;
       inp.setAttribute("data-ae-rate", "1");
       rates().then(function (r) {
-        var line = rateLine(r, true);
+        var line = rateLine(r);
         if (!line) return;
         var box = inp.closest("section") || inp.closest("form") || inp.parentNode;
         var intro = box.querySelector(c[1]);
-        var p = D.createElement("p");
+        var p = D.createElement("div");
         p.className = "ae-rate";
         var started = false;
         if (r.fix5 && String(inp.value).trim() === "5" && !inp.getAttribute("data-ae-touched")) {
@@ -151,7 +166,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
           ["input", "change"].forEach(function (t) { inp.dispatchEvent(new Event(t, { bubbles: true })); });
           started = true;
         }
-        p.innerHTML = line + "<small>Source: Bank of England." + (started ? " The calculator starts at the typical 5-year fixed rate; put in the rate you have been offered." : "") + "</small>";
+        var tiles = rateTiles(r);
+        p.innerHTML = '<p class="ae-rate-b">' + line + "</p>" + tiles + "<small>" +
+          (tiles ? "Averages across lenders. Fixed rates are for a 25% deposit unless shown; the standard variable rate is what most lenders charge once a fixed rate ends. " : "") +
+          "Source: Bank of England, updated automatically." + (started ? " The calculator starts at the typical 5-year fixed rate; put in the rate you have been offered." : "") + "</small>";
         if (intro && intro.parentNode) intro.parentNode.insertBefore(p, intro.nextSibling);
         else box.insertBefore(p, box.firstChild);
       });
@@ -476,6 +494,39 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // ---------- Air quality on area pages (yearly fine particles, PM2.5) ----------
+  function doAir() {
+    var holder = areaSlot("air-quality");
+    if (!holder) return;
+    getJson("/ae-data/air?p=" + encodeURIComponent(PATH)).then(function (a) {
+      if (!a || a.none || !(a.v > 0)) { holder.remove(); return; }
+      var d = a.v - a.england, cmp = Math.abs(d) < 0.25 ? "about the same as" : d < 0 ? "lower than" : "higher than";
+      var top = Math.max(a.v, a.england, a.who) * 1.15;
+      function pc(x) { return Math.round(x / top * 100); }
+      var h = "<p>Fine-particle pollution (PM2.5), the kind most linked to health, averaged <b>" + a.v.toFixed(1) + " \xB5g/m\xB3</b> across " + esc(a.council) + " in " + esc(a.year) + ", " + cmp + " England as a whole (" + a.england.toFixed(1) + "). The World Health Organization's guideline is " + a.who + ".</p>";
+      h += bars([[a.council, pc(a.v), "#2f4558", a.v.toFixed(1)], ["England", pc(a.england), "#8a96a3", a.england.toFixed(1)], ["WHO guideline", pc(a.who), "#c9d1d9", String(a.who)]], "Yearly average fine-particle pollution, micrograms per cubic metre");
+      h += '<p class="ae-src">Yearly average for the whole council area, so busy roads will be higher and parks lower. Source: DEFRA modelled background PM2.5, published by the Office for Health Improvement and Disparities (Fingertips). Open Government Licence.</p>';
+      fillSlot(holder, "air-quality", "Air quality in " + esc(a.name), h);
+    });
+  }
+
+  // ---------- Electric car charging (Open Charge Map) ----------
+  function doEv() {
+    var holder = areaSlot("ev-charging");
+    if (!holder) return;
+    getJson("/ae-data/ev?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !(v.sites > 0) || !v.near || !v.near.length) { holder.remove(); return; }
+      var h = "<p>There " + (v.sites === 1 ? "is <b>1 public charging place</b>" : "are <b>" + n0(v.sites) + " public charging places</b>") +
+        " within " + v.r + " miles of the middle of " + esc(v.name) + ", with " + n0(v.points) + " charge point" + (v.points === 1 ? "" : "s") + " between them" +
+        (v.rapid ? ". " + (v.rapid === 1 ? "One has" : n0(v.rapid) + " have") + " rapid chargers (50 kW or more)." : ".") + "</p>";
+      h += "<p>The nearest:</p>" + '<ul class="ae-st" aria-label="Nearest public charging places">' + v.near.map(function (s) {
+        return "<li><span>" + esc(s.n) + (s.kw ? ' <small class="ae-kw">up to ' + s.kw + " kW</small>" : "") + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0).</p>';
+      fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
+    });
+  }
+
   // ---------- Flood risk on a street page (Environment Agency) ----------
   function doStreetFlood() {
     var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
@@ -772,6 +823,8 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("air")) doAir();
+      if (on("ev")) doEv();
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
       if (on("transport")) { doStreetTransport(); doTransport(); }
@@ -1176,6 +1229,28 @@ async function schoolsFor(env, place, fetchImpl) {
   const rank = (s) => s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7;
   const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1)).slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
   return { name: place.name, n: all.length, counts, schools: list };
+}
+var WHO_PM25 = 5;
+async function councilFor(env, place, fetchImpl) {
+  const key = "aq:la:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 365)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return null;
+  const { j } = await getJson(PIO + "/postcodes?limit=1&radius=2000&lon=" + c.lng + "&lat=" + c.lat, fetchImpl);
+  const hit = j && j.result && j.result[0];
+  const la = hit && hit.codes && hit.codes.admin_district ? { code: hit.codes.admin_district, name: hit.admin_district || "" } : null;
+  if (la) await kvPut(env, key, la, 365);
+  return la;
+}
+async function airFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const [la, air] = await Promise.all([councilFor(env, place, fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
+  if (!la || !air || !air.la || !air.england) return { none: true };
+  let v = air.la[la.code];
+  if (!v && la.name) v = Object.values(air.la).find((x) => x.n === la.name);
+  if (!v || !isFinite(v.v)) return { none: true };
+  return { name: place.name, council: v.n, v: v.v, year: v.y, england: air.england.v, who: WHO_PM25 };
 }
 function floodSum(pcsMap, pcs) {
   const sum = [0, 0, 0, 0];
@@ -1654,7 +1729,7 @@ async function googleReviews(env, fetchImpl) {
 }
 
 // src/rates.js
-var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV42"];
+var BOE_SERIES = ["IUDBEDR", "IUMBV34", "IUMBV37", "IUMBV42", "IUM2WTL", "IUMTLMV"];
 var MPC_DATES = [
   "2026-02-05",
   "2026-03-19",
@@ -1674,9 +1749,11 @@ var MPC_DATES = [
   "2027-12-16"
 ];
 var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+var MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function boeUrl(now = /* @__PURE__ */ new Date()) {
   const from = "01/Jan/" + (now.getUTCFullYear() - 3);
-  return "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=" + from + "&Dateto=now&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
+  const to = String(now.getUTCDate()).padStart(2, "0") + "/" + MON3[now.getUTCMonth()] + "/" + now.getUTCFullYear();
+  return "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=" + from + "&Dateto=" + to + "&SeriesCodes=" + BOE_SERIES.join(",") + "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N";
 }
 function isoDate(s) {
   const m = String(s).trim().match(/^(\d{1,2})[ \-\/]([A-Za-z]{3})[A-Za-z]*[ \-\/](\d{4})$/);
@@ -1720,11 +1797,18 @@ function summarise2(series, today = (/* @__PURE__ */ new Date()).toISOString().s
     return x ? { rate: x[1], month: x[0].slice(0, 7) } : null;
   };
   const next = MPC_DATES.find((d) => d > today) || "";
-  return { bank: { rate: last[1], since, prev, asOf: last[0], next }, fix2: latest("IUMBV34"), fix5: latest("IUMBV42") };
+  return {
+    bank: { rate: last[1], since, prev, asOf: last[0], next },
+    fix2: latest("IUMBV34"),
+    fix3: latest("IUMBV37"),
+    fix5: latest("IUMBV42"),
+    fix2s: latest("IUM2WTL"),
+    svr: latest("IUMTLMV")
+  };
 }
 async function getRates(env, ctx, fetchImpl = fetch) {
   const rec = await kvGet(env, "rates");
-  if (isFresh(rec, 0.25)) return rec.v;
+  if (isFresh(rec, 0.25) && rec.v && "svr" in rec.v) return rec.v;
   const refresh = async () => {
     try {
       const r = await fetchWithTimeout(boeUrl(), {
@@ -1733,18 +1817,75 @@ async function getRates(env, ctx, fetchImpl = fetch) {
       if (!r.ok) return null;
       const s = summarise2(parseBoeCsv(await r.text()));
       if (!s) return null;
+      if (rec && rec.v && rec.v.bank && rec.v.bank.asOf > s.bank.asOf && "svr" in rec.v) return rec.v;
       await kvPut(env, "rates", s, 60);
       return s;
     } catch (e) {
       return null;
     }
   };
+  if (rec && isFresh(rec, 45) && rec.v && !("svr" in rec.v)) return await refresh() || rec.v;
   if (rec && isFresh(rec, 45)) {
     if (ctx && ctx.waitUntil) ctx.waitUntil(refresh());
     else await refresh();
     return rec.v;
   }
   return await refresh();
+}
+
+// src/ev.js
+var OCM = "https://api.openchargemap.io/v3/poi";
+var EV_RADIUS = 2;
+var UA4 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
+var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
+var RAPID_KW = 50;
+function ocmUrl(c, key) {
+  return OCM + "?output=json&countrycode=GB&latitude=" + c.lat.toFixed(5) + "&longitude=" + c.lng.toFixed(5) + "&distance=" + EV_RADIUS + "&distanceunit=Miles&maxresults=100&compact=true&verbose=false&key=" + encodeURIComponent(key);
+}
+function tidy(s) {
+  return String(s || "").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+function evSummary(list, c, name) {
+  const sites = [];
+  for (const p of Array.isArray(list) ? list : []) {
+    const a = p && p.AddressInfo;
+    if (!a || !isFinite(a.Latitude) || !isFinite(a.Longitude)) continue;
+    if (PRIVATE_USE.has(p.UsageTypeID) || NOT_WORKING.has(p.StatusTypeID)) continue;
+    const conns = (p.Connections || []).filter((k) => k && !NOT_WORKING.has(k.StatusTypeID));
+    const kw = conns.reduce((m, k) => Math.max(m, +k.PowerKW || 0), 0);
+    const pts = p.NumberOfPoints > 0 ? p.NumberOfPoints : Math.max(1, conns.reduce((t, k) => t + (k.Quantity > 0 ? k.Quantity : 1), 0));
+    const mi = miles(metres(c, { lat: a.Latitude, lng: a.Longitude }));
+    if (mi > EV_RADIUS + 0.05) continue;
+    sites.push({ n: tidy(a.Title) || tidy(a.AddressLine1) || "Charging point", t: tidy(a.Town), mi: Math.round(mi * 10) / 10, kw: Math.round(kw), pts });
+  }
+  if (!sites.length) return { name, none: true, r: EV_RADIUS };
+  sites.sort((x, y) => x.mi - y.mi);
+  return {
+    name,
+    r: EV_RADIUS,
+    sites: sites.length,
+    points: sites.reduce((t, s) => t + s.pts, 0),
+    rapid: sites.filter((s) => s.kw >= RAPID_KW).length,
+    near: sites.slice(0, 6)
+  };
+}
+async function evFor(env, place, fetchImpl) {
+  if (place.county || !env.OCM_KEY) return { none: true };
+  const key = "ev:" + place.key;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 14)) return rec.v;
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return { none: true };
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA4 }, 1e4);
+    if (!r.ok) return rec ? rec.v : { none: true };
+    const v = evSummary(await r.json(), c, place.name);
+    await kvPut(env, key, v, 30);
+    return v;
+  } catch (e) {
+    return rec ? rec.v : { none: true };
+  }
 }
 
 // src/address.js
@@ -2009,7 +2150,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -2039,7 +2180,7 @@ async function handle(request, env, ctx) {
     return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, ocm: !!env.OCM_KEY, kv: !!env.AD });
   }
   if (path === "/ae-data/rates.json") {
     const r = await getRates(env, ctx);
@@ -2077,10 +2218,10 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : await schoolsFor(env, place);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
   if (path === "/ae-data/flood/street") {

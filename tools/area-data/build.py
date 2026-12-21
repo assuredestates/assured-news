@@ -7,11 +7,13 @@
       (Environment Agency "Risk of Flooding from Rivers and Sea: postcodes in areas at risk", Open Government Licence)
   site-data/area/stations.json            train stations and tram stops in and around the counties we cover
       (NaPTAN, Department for Transport, Open Government Licence)
+  site-data/area/air.json                 yearly fine-particle pollution (PM2.5) per council and for England
+      (DEFRA modelling, published by OHID Fingertips, Open Government Licence)
   Ofsted results are added to the schools files ("o" per school, by URN)
       (Ofsted monthly management information, latest inspections of state-funded schools, Open Government Licence)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air]
 """
 import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
 
@@ -364,6 +366,41 @@ def ofsted(dset):
     return merged > 0
 
 
+# ---------- Air quality (fine particles, PM2.5, yearly average per council) ----------
+# DEFRA's modelled background PM2.5, as published per council by OHID Fingertips (indicator 93861, "Air pollution:
+# fine particulate matter (new method - concentrations of total PM2.5)"), area type 501 = districts and unitary
+# authorities from April 2023. Open Government Licence.
+FT_AIR = "https://fingertips.phe.org.uk/api/all_data/csv/by_indicator_id?indicator_ids=93861&child_area_type_id=501"
+
+
+def air():
+    raw = get(FT_AIR, timeout=300).decode("utf-8-sig", errors="replace")
+    rd = csv.DictReader(io.StringIO(raw))
+    cols = rd.fieldnames or []
+    if INSPECT: print("AIR columns:", cols)
+    best = {}
+    for r in rd:
+        if (r.get("Sex") or "Persons") not in ("Persons", "") or (r.get("Category") or "").strip(): continue
+        code, name = (r.get("Area Code") or "").strip(), (r.get("Area Name") or "").strip()
+        try: v = float(r.get("Value") or "")
+        except ValueError: continue
+        per = (r.get("Time period") or "").strip()
+        srt = r.get("Time period Sortable") or per
+        if code not in best or srt > best[code][0]: best[code] = (srt, per, round(v, 1), name, (r.get("Area Type") or "").strip())
+    eng = best.get("E92000001")
+    las = {c: {"n": b[3], "v": b[2], "y": b[1]} for c, b in best.items() if re.match(r"^E0[6789]", c)}
+    print("air councils:", len(las), "england:", eng)
+    if INSPECT:
+        for c in list(las)[:3]: print("AIR sample:", c, las[c])
+    if len(las) < 250 or not eng:
+        print("TOO FEW AIR VALUES, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "air.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "fingertips-93861", "england": {"v": eng[2], "y": eng[1]}, "la": las},
+                  f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -372,5 +409,6 @@ if __name__ == "__main__":
     ok2 = flood(ds) if not only or "flood" in only else False
     ok3 = stations() if not only or "stations" in only else False
     ok4 = ofsted(ds) if not only or "ofsted" in only else False
-    if not (ok1 or ok2 or ok3 or ok4):
+    ok5 = air() if not only or "air" in only else False
+    if not (ok1 or ok2 or ok3 or ok4 or ok5):
         sys.exit(1)
