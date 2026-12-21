@@ -193,3 +193,17 @@ html.hx-searching,html.hx-searching body{overflow:hidden}
 .hx-askb{position:fixed;z-index:2147483601;transform:translate(6px,-50%);background:#1E2328;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 14px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .hx-askb::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#1E2328;transform:translateY(-50%) rotate(45deg)}
 .hx-askb.on{opacity:1;transform:translate(0,-50%)}
+/* buttons: smooth colour change and slight lift on hover, site-wide (thanby 21 Dec 2026) */
+html.rs :is(a.hx-btn,button.hx-btn,a.btn,a.px-btn,a.gc-go,a.gf-btn,a.gf-call,a.aef-val,a.aef-wabtn,a.aua-btn,a.au-btn,a.aec-b,button.aec-b,a.nw-btn,button.nw-btn,button.ac-btn,button.iv-go,button.cs-share,button.rp-show,a.us-go,a.us-wa,a.hx-door,a.hx-wa),html.rs main button:not([class]),html.rs main input[type=submit]{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease,filter .25s ease}
+@media (hover:hover){
+html.rs :is(a.aef-val,a.btn:not(.ghost),a.gc-go,a.px-btn.px-s,a.aua-btn,a.hx-btn.cs-btn,button.iv-go,a.nw-btn,button.ac-btn,a.au-btn):hover{background-color:#46627B!important;border-color:#46627B!important;color:#fff!important}
+html.rs :is(a.hx-btn.hx-btn-call,a.us-go,a.aec-b1,button.aec-b1):hover{background-color:#2F4558!important;border-color:#2F4558!important;color:#fff!important}
+html.rs :is(a.hx-btn:not(.hx-btn-wa):not(.hx-btn-call):not(.cs-btn),button.hx-btn,a.btn.ghost,a.btn.rp-ghost,a.px-btn.px-w,a.gf-call,button.cs-share,button.rp-show,button.nw-btn,a.aec-b2):hover{background-color:#2F4558!important;border-color:#2F4558!important;color:#fff!important}
+html.rs a.px-btn.px-o:hover{background-color:#fff!important;border-color:#fff!important;color:#1E2328!important}
+html.rs .hx-home a.hx-door:hover{background-color:#2F4558!important;color:#fff!important}
+html.rs :is(a.hx-btn.hx-btn-wa,a.aef-wabtn,a.gf-wa,a.btn[href*="wa.me"],a.aec-btn,a.au-btn.plain,a.us-wa,a.hx-wa):hover{background-color:#1DA851!important;border-color:#1DA851!important;color:#fff!important}
+html.rs main button:not([class]):hover,html.rs main input[type=submit]:hover{filter:brightness(.9)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+html.rs :is(a.hx-btn,button.hx-btn,a.btn,a.px-btn,a.gc-go,a.gf-btn,a.gf-call,a.aef-val,a.aef-wabtn,a.aua-btn,a.au-btn,a.aec-b,button.aec-b,a.nw-btn,button.nw-btn,button.ac-btn,button.iv-go,button.cs-share,button.rp-show,a.us-go,a.us-wa):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,35,40,.18)}
+}
