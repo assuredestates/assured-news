@@ -1,0 +1,46 @@
+/* Town pages: "At a glance" tiles and the folded local data (src/town/town.js) */
+html body .en-glance{margin:18px 0 26px}
+html body .en-glance[hidden],html body .en-tile[hidden]{display:none!important}
+html body .en-glance-h{margin:0 0 10px!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#5b6570!important}
+html body .en-glance-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d9dee3;border:1px solid #d9dee3;border-radius:6px;overflow:hidden}
+html body .en-glance[data-n="3"] .en-glance-g,html body .en-glance[data-n="6"] .en-glance-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .en-glance[data-n="5"] .en-glance-g,html body .en-glance[data-n="7"] .en-glance-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body a.en-tile{display:flex!important;flex-direction:column;gap:4px;padding:16px 16px 15px!important;background:#fff!important;color:#1E2328!important;text-decoration:none!important;transition:background .2s ease;min-width:0}
+html body a.en-tile:hover{background:#f4f6f8!important}
+html body a.en-tile:hover .en-tile-l{color:#1E2328!important}
+html body .en-tile-l{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#5b6570;line-height:1.3}
+html body .en-tile-b{font-size:25px!important;font-weight:600!important;line-height:1.15!important;color:#1E2328!important;letter-spacing:-.01em;margin:2px 0 0}
+html body .en-tile-s{font-size:13px;line-height:1.4;color:#3d4a57}
+html body .en-tile-l:after{content:" \203A";color:#8a96a3;font-weight:500}
+html body .en-folds{margin:26px 0 30px}
+html body .en-folds .en-glance-h{margin-bottom:4px!important}
+html body details.en-fold{margin:0!important;border-top:1px solid #d9dee3;scroll-margin-top:110px}
+html body details.en-fold:last-child{border-bottom:1px solid #d9dee3}
+html body details.en-fold>summary{display:flex;align-items:center;gap:16px;padding:16px 2px!important;cursor:pointer;list-style:none}
+html body details.en-fold>summary::-webkit-details-marker{display:none}
+html body details.en-fold>summary::marker{content:""}
+html body .en-fold-t{flex:1 1 auto;min-width:0;display:block}
+html body details.en-fold>summary h2{margin:0!important;font-size:19px!important;line-height:1.3!important;display:block}
+html body .en-take{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:#3d4a57}
+html body .en-fold-x{flex:0 0 32px;width:32px;height:32px;border:1px solid #c9d1d9;border-radius:50%;position:relative;transition:transform .2s ease,background .2s ease}
+html body .en-fold-x:before,html body .en-fold-x:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:#2F4558;transform:translate(-50%,-50%)}
+html body .en-fold-x:after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s ease}
+html body details.en-fold>summary:hover .en-fold-x{background:#f4f6f8}
+html body details.en-fold[open] .en-fold-x:after{opacity:0}
+html body details.en-fold[open]>summary .en-take{display:none}
+html body .en-fold-b{padding:0 2px 18px}
+html body .en-fold-b>p:first-child{margin-top:0}
+html body .en-fold .ae-bar em[style*="#257de0"]{background:#2F4558!important}
+html body .en-fold .ae-bar em[style*="#00b894"]{background:#5b7083!important}
+html body .en-fold .ae-bar em[style*="#2f8f9d"]{background:#8a96a3!important}
+html body .en-fold .ae-bar em[style*="#f2a600"]{background:#b7a27a!important}
+html body figure.en-lm{margin:22px 0 6px!important;padding:0!important}
+html body figure.en-lm img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#eef1f4}
+@media (max-width:900px){
+ html body .en-glance-g,html body .en-glance[data-n] .en-glance-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body a.en-tile{padding:14px 13px 13px!important}
+ html body .en-tile-b{font-size:22px!important}
+ html body .en-tile-s{font-size:12.5px}
+ html body details.en-fold>summary h2{font-size:17px!important}
+ html body .en-take{font-size:14px}
+}

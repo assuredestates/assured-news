@@ -1,0 +1,372 @@
+[
+ {
+  "why": "auctions: generic three-adjective line",
+  "before": "Selling a property doesn't have to be <span>slow, uncertain or frustrating.</span>",
+  "after": "Contracts exchange when the hammer falls. <span>Completion follows, normally 28 days later.</span>",
+  "paths": [
+   "/auctions"
+  ]
+ },
+ {
+  "why": "auctions: brochure sentence",
+  "before": "As an independent property auction house, we help homeowners, landlords, investors and executors sell residential and commercial properties quickly and efficiently across Staffordshire and the Midlands.",
+  "after": "We sell houses, flats, shops, land and probate property for owners, landlords and executors across Staffordshire and the Midlands.",
+  "paths": [
+   "/auctions"
+  ]
+ },
+ {
+  "why": "auctions: filler bullet",
+  "before": "Transparent fees with no hidden costs",
+  "after": "1.5% + VAT, minimum £2,000 + VAT, and nothing to pay if it does not sell",
+  "paths": [
+   "/auctions"
+  ]
+ },
+ {
+  "why": "auctions: filler bullet",
+  "before": "Regular communication and support throughout the process",
+  "after": "A weekly report while your lot is in the catalogue",
+  "paths": [
+   "/auctions"
+  ]
+ },
+ {
+  "why": "commercial: stock headline",
+  "before": "Sell commercial property with clear advice and no surprises",
+  "after": "Commercial property, sold on the open market or at auction",
+  "paths": [
+   "/commercial"
+  ]
+ },
+ {
+  "why": "commercial: stock line",
+  "before": "Plain-English reading before you decide.",
+  "after": "Use classes, leases, VAT and planning, explained before you decide.",
+  "paths": [
+   "/commercial"
+  ]
+ },
+ {
+  "why": "contact: stock headline",
+  "before": "Selling, buying or bidding? <span>Let's talk.</span>",
+  "after": "Call, WhatsApp <span>or write to us.</span>",
+  "paths": [
+   "/contact"
+  ]
+ },
+ {
+  "why": "contact: stock headline",
+  "before": "Ready when you are. <span>Let's get started.</span>",
+  "after": "Start with a <span>free valuation.</span>",
+  "paths": [
+   "/contact"
+  ]
+ },
+ {
+  "why": "contact: stock heading",
+  "before": "Good to know.",
+  "after": "Before you get in touch",
+  "paths": [
+   "/contact"
+  ]
+ },
+ {
+  "why": "guides hub: stock line",
+  "before": "Two fees. No surprises.",
+  "after": "Two fees, and the same in every guide",
+  "paths": [
+   "/guides/"
+  ]
+ },
+ {
+  "why": "guide card: wrong town",
+  "before": "RICS Levels 1, 2 and 3, and which one a Solihull home needs.",
+  "after": "RICS Levels 1, 2 and 3, and which one your home needs.",
+  "paths": [
+   "/guides/",
+   "/guides/buying",
+   "/guides/choosing-the-right-survey",
+   "/guides/leasehold-flats-extra-checks",
+   "/guides/questions-to-ask-the-estate-agent",
+   "/guides/what-to-check-at-a-viewing"
+  ]
+ },
+ {
+  "why": "guide card: wrong town",
+  "before": "A viewing checklist for Shirley, Solihull and south Birmingham homes.",
+  "after": "A checklist to take round any house or flat.",
+  "paths": [
+   "/guides/",
+   "/guides/auction-buyer-fees-compared",
+   "/guides/buying",
+   "/guides/registering-to-bid",
+   "/guides/viewing-an-auction-property",
+   "/guides/what-to-check-at-a-viewing"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Three siblings inherit a four-bed house in Shirley Heath.",
+  "after": "Three siblings inherit a four-bed house in Stafford.",
+  "paths": [
+   "/guides/inheriting-with-siblings"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "on a terrace in Hall Green.",
+  "after": "on a terrace in Walsall.",
+  "paths": [
+   "/guides/what-happens-on-auction-day"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Say a lot in Olton is guided at",
+  "after": "Say a lot in Lichfield is guided at",
+  "paths": [
+   "/guides/guide-price-vs-reserve-price"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Picture two identical three-bed semis in Olton.",
+  "after": "Picture two identical three-bed semis in Longton.",
+  "paths": [
+   "/guides/is-auction-right-for-my-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "If an empty bungalow in Shirley costs",
+  "after": "If an empty bungalow in Cannock costs",
+  "paths": [
+   "/guides/cost-of-holding-an-empty-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A three-bed semi in Shirley that needs full modernisation",
+  "after": "A three-bed semi in Newcastle-under-Lyme that needs full modernisation",
+  "paths": [
+   "/guides/how-a-property-auction-works-solihull"
+  ]
+ },
+ {
+  "why": "guide card: wrong town",
+  "before": "Who buys unmodernised and unmortgageable homes in Solihull, and how to present one.",
+  "after": "Who buys unmodernised and unmortgageable homes, and how to present one.",
+  "paths": [
+   "/guides/selling-a-property-that-needs-refurbishment"
+  ]
+ },
+ {
+  "why": "guide card: wrong town",
+  "before": "Which Solihull properties sell best at auction, and which do better through the agency.",
+  "after": "Which properties sell best at auction, and which do better through the agency.",
+  "paths": [
+   "/guides/is-auction-right-for-my-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Wall tie failure in 1930s cavity-wall semis across Shirley, Olton and Hall Green, shown by horizontal cracking.",
+  "after": "Wall tie failure in 1930s cavity-wall semis, common across the Midlands, shown by horizontal cracking.",
+  "paths": [
+   "/guides/selling-a-house-with-structural-problems"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Subsidence and heave on the shrinkable clay under parts of south Birmingham and Solihull, often near large trees.",
+  "after": "Subsidence: shrinkable clay near large trees, or old coal workings around Stoke-on-Trent and the Black Country.",
+  "paths": [
+   "/guides/selling-a-house-with-structural-problems"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Multi-agency rarely pays in Shirley.",
+  "after": "Multi-agency rarely pays.",
+  "paths": [
+   "/guides/choosing-an-estate-agent"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Six months of holding costs on a Solihull semi",
+  "after": "Six months of holding costs on a Midlands semi",
+  "paths": [
+   "/guides/cost-of-holding-an-empty-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Many inherited homes in Shirley, Olton and Hall Green are 1930s semis that have not been updated for years.",
+  "after": "Many inherited homes across Stoke-on-Trent and the Black Country are terraces and 1930s semis that have not been updated for years.",
+  "paths": [
+   "/guides/selling-an-inherited-property"
+  ]
+ },
+ {
+  "why": "guide card: wrong town",
+  "before": "Five things to check before buying a flat in Solihull or Birmingham.",
+  "after": "Five things to check before buying a flat.",
+  "paths": [
+   "/guides/leasehold-flats-extra-checks"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "from Assured Estates in Solihull or Birmingham,",
+  "after": "from Assured Estates anywhere in Staffordshire and the Midlands,",
+  "paths": [
+   "/guides/refurbishment-and-development-finance"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Demand for family homes in Shirley and Solihull is strong, so a quick, well-priced sale is realistic.",
+  "after": "Well-priced family homes sell steadily across our area, so a quick sale is realistic.",
+  "paths": [
+   "/guides/selling-an-inherited-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "school catchments around Tudor Grange, Alderbrook and Light Hall, a walk to Shirley or Olton station, or quick access to the M42.",
+  "after": "a school catchment, a walk to the station, or quick access to the M6 or the A500.",
+  "paths": [
+   "/guides/what-to-check-at-a-viewing"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Birmingham and Solihull have a deep pool of investors",
+  "after": "Birmingham and Stoke-on-Trent have a deep pool of investors",
+  "paths": [
+   "/guides/tenants-in-situ-or-vacant-possession"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A well-kept family home in Shirley or Dorridge may still do better",
+  "after": "A well-kept family home in Stafford or Lichfield may still do better",
+  "paths": [
+   "/guides/divorce-options-for-the-family-home"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A renovation in Hall Green:",
+  "after": "A renovation in Burslem:",
+  "paths": [
+   "/guides/funding-options-at-a-glance"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A modernised family home in Shirley may do better",
+  "after": "A modernised family home in Stone may do better",
+  "paths": [
+   "/guides/selling-at-auction-solihull"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A firm used to Solihull and Birmingham council searches will know where the delays sit.",
+  "after": "A firm used to your council's searches will know where the delays sit.",
+  "paths": [
+   "/guides/conveyancing-for-buyers"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A family home in Shirley: residential mortgage",
+  "after": "A family home in Stafford: residential mortgage",
+  "paths": [
+   "/guides/funding-options-at-a-glance"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "A 1930s semi in Shirley or Olton with extensions and an old roof: Level 3.",
+  "after": "A 1930s semi with extensions and an old roof: Level 3.",
+  "paths": [
+   "/guides/choosing-the-right-survey"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "The 1930s semis across Shirley and Olton often carry decades of alterations.",
+  "after": "1930s semis across the Midlands often carry decades of alterations.",
+  "paths": [
+   "/guides/viewing-an-auction-property"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Probate homes in Shirley and Olton are often 1930s houses sold as seen to builders.",
+  "after": "Probate homes are often older houses sold as seen to builders.",
+  "paths": [
+   "/guides/probate-sales-steps-for-executors"
+  ]
+ },
+ {
+  "why": "guide: claims a track record before the first auction",
+  "before": "Popular Solihull lots often sell well above guide.",
+  "after": "Popular lots can sell well above guide.",
+  "paths": [
+   "/guides/guide-price-vs-reserve-price"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "what the works cost in Solihull today.",
+  "after": "what the works cost today.",
+  "paths": [
+   "/guides/should-i-renovate-before-selling"
+  ]
+ },
+ {
+  "why": "guide: claims past lots, and the catalogue is out 4 to 6 weeks before",
+  "before": "Our Solihull and Birmingham lots are listed three to four weeks before each sale.",
+  "after": "Our catalogue is published four to six weeks before each sale.",
+  "paths": [
+   "/guides/how-to-buy-at-auction-step-by-step"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "Much of Solihull borough outside the main towns is green belt, so check the designation and the Solihull Local Plan before setting expectations.",
+  "after": "Much of the land around our towns is green belt, so check the designation and the council's local plan before setting expectations.",
+  "paths": [
+   "/guides/selling-land-without-planning"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "If the property is in Solihull rather than Birmingham, check with Solihull Council.",
+  "after": "Check which council covers the property; the boundary is not always where you expect.",
+  "paths": [
+   "/guides/selling-an-hmo-birmingham"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "including newer blocks around Solihull town centre,",
+  "after": "including newer blocks in town and city centres,",
+  "paths": [
+   "/guides/leasehold-flats-extra-checks"
+  ]
+ },
+ {
+  "why": "guide: wrong town",
+  "before": "before you buy a unit on Stratford Road or in Solihull town centre,",
+  "after": "before you buy a unit,",
+  "paths": [
+   "/guides/buying-commercial-property-use-classes-and-leases"
+  ]
+ }
+]

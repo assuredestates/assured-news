@@ -1,0 +1,67 @@
+/* ---- Homepage "What a Friday update looks like": shown as a real email ---- */
+html body .hx-steps-r{padding:24px 26px 26px!important}
+html body .hx-steps-r .hx-eyebrow{margin:0 0 12px!important}
+html body .en-mail{background:#fff!important;border:1px solid #D5DAE0!important;box-shadow:0 16px 36px -18px rgba(30,35,40,.35),0 2px 6px rgba(30,35,40,.06)!important;font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328;text-align:left}
+html body .en-inbox{background:#fff!important;border:1px solid #D5DAE0!important;box-shadow:0 16px 36px -18px rgba(30,35,40,.35),0 2px 6px rgba(30,35,40,.06)!important;font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328;text-align:left}
+html body .en-mail-bar{display:flex;align-items:center;gap:6px;height:24px;padding:0 12px;background:#ECEFF2;border-bottom:1px solid #D5DAE0}
+html body .en-mail-bar i{width:8px;height:8px;border-radius:50%;background:#C9D0D7;display:block}
+html body .en-mail-bar span{margin-left:auto;font-size:11px;font-weight:600;color:#5B6470;letter-spacing:.02em}
+html body .en-mail-head{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:12px 18px 0}
+html body .en-mail-av{width:32px;height:32px;border-radius:50%;background:#1E2328;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+html body .en-mail-who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+html body .en-mail-who b{font-size:14px;font-weight:600}
+html body .en-mail-who span{font-size:12px;color:#5B6470;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .en-mail-head time{font-size:12px;color:#5B6470;white-space:nowrap}
+html body .en-mail-subj{margin:10px 18px 0!important;padding:0 0 10px!important;border-bottom:1px solid #E6E9ED;font:400 20px/1.25 "Gilda Display",Georgia,serif!important;color:#1E2328!important}
+html body .en-mail-body{padding:12px 18px 16px}
+html body .en-mail-body p{margin:0 0 8px!important;font-size:14px!important;line-height:1.5!important;color:#1E2328!important}
+html body .en-mail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:10px 0 10px!important;padding:0!important;list-style:none!important;border-top:1px solid #E6E9ED;border-bottom:1px solid #E6E9ED}
+html body .en-mail-stats li{padding:8px 6px 8px 0!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:0!important;border:0!important;background:none!important}
+html body .en-mail-stats li::before{content:none!important;display:none!important}
+html body .en-mail-stats li+li{padding-left:12px!important;border-left:1px solid #E6E9ED!important}
+html body .en-mail-stats b{font:400 26px/1 "Gilda Display",Georgia,serif!important;color:#2F4558}
+html body .en-mail-stats span{font-size:12px;color:#5B6470;margin-top:4px;line-height:1.3}
+html body .en-mail-btn{display:inline-block;margin:2px 0 0;background:#1E2328;color:#fff;font-size:13px;font-weight:600;padding:8px 14px}
+/* option B: on a phone */
+html body .en-phone{width:300px;max-width:100%;margin:0 auto;background:#16191D;border-radius:44px;padding:12px;box-shadow:0 24px 50px -20px rgba(30,35,40,.55)}
+html body .en-phone-scr{background:#fff;border-radius:33px;overflow:hidden;padding-bottom:16px;font-family:Inter,Helvetica,Arial,sans-serif;color:#1E2328}
+html body .en-phone-st{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:13px}
+html body .en-phone-st span{width:22px;height:10px;border:1.5px solid #1E2328;border-radius:3px}
+html body .en-phone-nav{padding:6px 16px;font-size:15px;color:#2F4558;font-weight:500}
+html body .en-phone-subj{margin:4px 18px 2px!important;font:600 19px/1.25 Inter,Helvetica,Arial,sans-serif!important;color:#1E2328!important}
+html body .en-phone .en-mail-head{padding:12px 18px 0;grid-template-columns:34px 1fr auto}
+html body .en-phone .en-mail-av{width:34px;height:34px;font-size:11px}
+html body .en-phone .en-mail-who b{font-size:14px;white-space:nowrap}
+html body .en-phone .en-mail-head time{font-size:11.5px}
+html body .en-phone .en-mail-body{padding:14px 18px 0}
+html body .en-phone .en-mail-body p{font-size:14px!important}
+html body .en-phone .en-mail-stats{grid-template-columns:repeat(2,1fr)}
+/* option C: an inbox, one open */
+html body .en-inbox-top{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px;border-bottom:1px solid #D5DAE0;background:#ECEFF2}
+html body .en-inbox-top b{font-size:15px}
+html body .en-inbox-top span{font-size:12.5px;color:#5B6470}
+html body .en-inbox-open{border-left:3px solid #2F4558}
+html body .en-inbox-open .en-mail-body{padding-bottom:6px}
+html body .en-inbox-row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:12px 20px;border-top:1px solid #E6E9ED;opacity:.8}
+html body .en-inbox-row .en-mail-av{width:32px;height:32px;font-size:10.5px;background:#5B6470}
+html body .en-inbox-row div{display:flex;flex-direction:column;min-width:0}
+html body .en-inbox-row b{font-size:14px;font-weight:600}
+html body .en-inbox-row div span{font-size:13px;color:#5B6470;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .en-inbox-row time{font-size:12px;color:#5B6470}
+@media (min-width:901px) and (max-width:1320px){
+ html body .hx-steps-r{padding:20px 20px 22px!important}
+ html body .en-mail-head{padding:10px 14px 0}
+ html body .en-mail-subj{margin:8px 14px 0!important;padding-bottom:8px!important;font-size:18px!important}
+ html body .en-mail-body{padding:10px 14px 14px}
+ html body .en-mail-body p{font-size:13.5px!important}
+}
+@media (max-width:900px){
+ html body .hx-steps-r{padding:20px 16px 22px!important}
+ html body .en-mail-head{padding:12px 14px 0}
+ html body .en-mail-subj{margin:10px 14px 0!important;font-size:18px!important}
+ html body .en-mail-body{padding:12px 14px 14px}
+ html body .en-mail-stats b{font-size:24px!important}
+ html body .en-inbox-top{padding:12px 16px}
+ html body .en-inbox-top span{display:none}
+ html body .en-inbox-row{padding:12px 16px}
+}
