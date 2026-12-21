@@ -26,11 +26,14 @@ TOWN_NAMES = {"birmingham": "Birmingham", "burton-upon-trent": "Burton upon Tren
               "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull",
               "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent",
               "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire",
-              "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton"}
-COUNTIES = ("staffordshire", "warwickshire")
+              "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton",
+              "worcester": "Worcester", "kidderminster": "Kidderminster", "redditch": "Redditch", "bromsgrove": "Bromsgrove",
+              "worcestershire": "Worcestershire", "shrewsbury": "Shrewsbury", "telford": "Telford", "shropshire": "Shropshire"}
+COUNTIES = ("staffordshire", "warwickshire", "worcestershire", "shropshire")
 # Fallback for which town report a district belongs to: first match wins (same order as the price guide on the
 # site). parent() below prefers the town pages' own lists (CORE, LISTED) and only then falls back to this.
-TOWN_OF = [(r"^(B46|B49|B50|B80|B95)$", "warwickshire"), (r"^B9[0-4]$", "solihull"), (r"^B7[2-6]$", "sutton-coldfield"),
+TOWN_OF = [(r"^(B6[01]|B9[6-8]|DY1[0-3])$", "worcestershire"), (r"^WR", "worcestershire"),
+           (r"^(DY14|WV1[56]|SY|TF)", "shropshire"), (r"^(B46|B49|B50|B80|B95)$", "warwickshire"), (r"^B9[0-4]$", "solihull"), (r"^B7[2-6]$", "sutton-coldfield"),
            (r"^B7[7-9]$", "tamworth"), (r"^B(6[2-9]|7[01])$", "west-bromwich"), (r"^B\d{1,2}$", "birmingham"),
            (r"^CV[1-7]$", "coventry"), (r"^CV1[0-2]$", "nuneaton"), (r"^CV2[1-3]$", "rugby"), (r"^CV3[1-4]$", "leamington-spa"),
            (r"^CV", "warwickshire"), (r"^DY4$", "west-bromwich"), (r"^DY", "dudley"), (r"^ST[57]$", "newcastle-under-lyme"),
@@ -46,7 +49,11 @@ NEARBY = {"stoke-on-trent": ["newcastle-under-lyme", "stafford", "staffordshire"
           "dudley": ["west-bromwich", "wolverhampton", "birmingham"], "wolverhampton": ["walsall", "dudley", "cannock"],
           "walsall": ["wolverhampton", "west-bromwich", "cannock"], "coventry": ["nuneaton", "rugby", "solihull"],
           "nuneaton": ["coventry", "rugby", "tamworth"], "rugby": ["coventry", "leamington-spa", "nuneaton"],
-          "leamington-spa": ["coventry", "rugby", "warwickshire"], "warwickshire": ["leamington-spa", "rugby", "nuneaton"]}
+          "leamington-spa": ["coventry", "rugby", "warwickshire"], "warwickshire": ["leamington-spa", "rugby", "nuneaton"],
+          "worcester": ["worcestershire", "bromsgrove", "redditch"], "kidderminster": ["bromsgrove", "worcester", "dudley"],
+          "redditch": ["bromsgrove", "worcester", "solihull"], "bromsgrove": ["redditch", "kidderminster", "birmingham"],
+          "worcestershire": ["worcester", "kidderminster", "redditch"], "shrewsbury": ["telford", "shropshire", "stafford"],
+          "telford": ["shrewsbury", "shropshire", "wolverhampton"], "shropshire": ["shrewsbury", "telford", "kidderminster"]}
 MIN_DISTRICT_SALES = 20   # a postcode needs this many sales in 12 months to get its own report
 TOWN_STREET_MIN = 5       # sales in 24 months for a street to enter a town's ranking
 DISTRICT_STREET_MIN = 3   # sales in 24 months for a street to be listed on a postcode report
