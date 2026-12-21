@@ -78,7 +78,7 @@ async function vwMedia(request, p, ctx) {
   const key = new Request(new URL(request.url).origin + p + "?v=__MEDIA_SHA__");
   let cache = null;
   try { cache = caches.default; const hit = await cache.match(key); if (hit) return request.method === "HEAD" ? new Response(null, { status: 200, headers: hit.headers }) : hit; } catch (e) {}
-  const r = await fetch(VW_MEDIA + m[1] + "-" + m[2] + ".jpg", { cf: { cacheTtl: 86400 * 30, cacheEverything: true } });
+  const r = await fetch(VW_MEDIA + m[1] + "-" + m[2] + ".jpg", { cf: { cacheTtlByStatus: { "200-299": 86400 * 30, "404": 1, "500-599": 0 }, cacheEverything: true } });
   if (!r.ok) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   const out = new Response(r.body, { status: 200, headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=2592000, immutable", "x-content-type-options": "nosniff" } });
   try { if (cache) { const put = cache.put(key, out.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); } } catch (e) {}
