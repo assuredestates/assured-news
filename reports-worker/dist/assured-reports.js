@@ -7,8 +7,8 @@ var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "A
 var num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 var gbp = (n) => "\xA3" + num(n);
 var gbpK = (n) => n >= 999500 ? "\xA3" + (n / 1e6).toFixed(2).replace(/0$/, "") + "m" : "\xA3" + Math.round(n / 1e3) + "k";
-var monthOf = (ymd) => MONTHS[Math.floor(ymd / 100) % 100 - 1] + " " + Math.floor(ymd / 1e4);
-var monthShort = (ymd) => MONTHS[Math.floor(ymd / 100) % 100 - 1].slice(0, 3) + " " + Math.floor(ymd / 1e4);
+var monthOf = (ymd2) => MONTHS[Math.floor(ymd2 / 100) % 100 - 1] + " " + Math.floor(ymd2 / 1e4);
+var monthShort = (ymd2) => MONTHS[Math.floor(ymd2 / 100) % 100 - 1].slice(0, 3) + " " + Math.floor(ymd2 / 1e4);
 var builtMonth = (iso) => MONTHS[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 var pctAbs = (c) => Math.abs(c).toFixed(1) + "%";
 var pctSigned = (c) => c == null ? "\u2013" : c === 0 ? "0.0%" : (c > 0 ? "+" : "\u2212") + pctAbs(c);
@@ -356,14 +356,14 @@ function barChart(caption, rows, hue, what) {
   const max = Math.max(...rows.map((r) => r[1]), 1);
   return `<figure class="rp-viz" role="img" aria-label="${esc(caption + ": " + rows.map((r) => r[0] + " " + r[2]).join(", "))}"><figcaption>${esc(caption)}</figcaption>` + rows.map((r) => `<div class="rp-hb" title="${esc(r[0] + ": " + r[2] + (r[3] ? ", " + r[3] : ""))}"><span>${esc(r[0])}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round(r[1] / max * 100))}%;background:${hue}"></i></span><b>${esc(r[2])}</b></div>`).join("") + `</figure>`;
 }
-function changeChart(dists, name, link) {
+function changeChart(dists, name, link2) {
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
   if (rows.length < 3) return "";
   const show2 = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
   const max = Math.max(...show2.map((d) => Math.abs(d.chg)), 1);
   const sign2 = (c) => (c > 0 ? "+" : c < 0 ? "\u2212" : "") + Math.abs(c).toFixed(1) + "%";
   const label = `Change in the middle sold price in a year by ${name} postcode: ` + show2.map((d) => `${d.d} ${sign2(d.chg)}`).join(", ");
-  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Change in a year by postcode</figcaption><p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` + show2.map((d) => `<div class="rp-dv" title="${d.d} ${esc(d.name)}: ${sign2(d.chg)}, middle price ${gbp(d.med)}">${link(d)}<span class="rp-dt"><i class="${d.chg >= 0 ? "u" : "d"}" style="width:${Math.max(0.6, Math.abs(d.chg) / max * 48).toFixed(1)}%"></i></span><b>${sign2(d.chg)}</b></div>`).join("") + `</figure>`;
+  return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Change in a year by postcode</figcaption><p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` + show2.map((d) => `<div class="rp-dv" title="${d.d} ${esc(d.name)}: ${sign2(d.chg)}, middle price ${gbp(d.med)}">${link2(d)}<span class="rp-dt"><i class="${d.chg >= 0 ? "u" : "d"}" style="width:${Math.max(0.6, Math.abs(d.chg) / max * 48).toFixed(1)}%"></i></span><b>${sign2(d.chg)}</b></div>`).join("") + `</figure>`;
 }
 function typeSection(o, place) {
   const rows = o.types.filter((t) => t.n > 0);
@@ -558,16 +558,16 @@ function localByPostcode(dists, all, place, hasReport) {
 <p>${rows.length === dists.length ? "" : `Figures for ${rows.length} of the ${dists.length} postcodes so far. The rest are added as they are refreshed. `}Tap a postcode for its list of schools, the kinds of crime reported and how to check flood risk.</p>` + table(`Schools and crime in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("Crimes per 1,000 residents a year", "rp-n") + th("Crime rating") + th("Primary schools", "rp-n") + th("Secondary schools", "rp-n"), rows.map(tr).join(""), { id: "rp-local" }) + (split ? `<button type="button" class="rp-show" data-rp-show="rp-local">Show all ${rows.length} postcodes</button>` : "") + `<p class="rp-note">Police-recorded crime and state schools by postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents.</p>`;
 }
 var ctaBand = (h, p, href = "/sell#form", label = "Book a free valuation") => `<div class="wrap"><div class="cta"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="${href}">${esc(label)}</a></div></div>`;
-function ld(base, path, crumbs, faq, page) {
+function ld(base, path, crumbs2, faq, page2) {
   const g = [
-    { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + href })) },
+    { "@type": "BreadcrumbList", itemListElement: crumbs2.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + href })) },
     {
       "@type": "WebPage",
       "@id": base + path,
       url: base + path,
-      name: page.h1,
-      description: page.desc,
-      dateModified: page.built,
+      name: page2.h1,
+      description: page2.desc,
+      dateModified: page2.built,
       inLanguage: "en-GB",
       isPartOf: { "@type": "WebSite", name: "Assured Estates", url: base + "/" }
     }
@@ -575,7 +575,7 @@ function ld(base, path, crumbs, faq, page) {
   if (faq && faq.length) g.push({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   return { "@context": "https://schema.org", "@graph": g };
 }
-var crumbsHtml = (crumbs) => `<div class="crumbs">` + crumbs.map(([name, href], i) => i < crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name)).join("") + `</div>`;
+var crumbsHtml = (crumbs2) => `<div class="crumbs">` + crumbs2.map(([name, href], i) => i < crumbs2.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name)).join("") + `</div>`;
 var PX_TOWN = {
   "stoke-on-trent": "stoke",
   "newcastle-under-lyme": "stoke",
@@ -778,7 +778,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const descLead = `Homes in ${name} sold for a middle price of ${gbp(t.med)} in the year to ${month}${t.chg ? ", " + (t.chg > 0 ? "up " : "down ") + pctAbs(t.chg) : ""}.`;
   const descFull = descLead + " Sold prices by postcode, type of home and street, from HM Land Registry.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Sold prices by postcode, home type and street.", 158);
-  const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [`${name} house prices`, path]];
+  const crumbs2 = [["Home", "/"], ["Market reports", "/market-reports"], [`${name} house prices`, path]];
   const nowSec = marketByPostcode(core.filter((d) => hasReport.has(d.d)), opt.live || {}, name, hasReport);
   const localSec = localByPostcode(core.filter((d) => hasReport.has(d.d)), opt.all || {}, name, hasReport);
   const others = index.towns.filter((x) => x.slug !== t.slug), nearSlug = ((t.near || [])[0] || {}).slug;
@@ -797,7 +797,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     px: { key: pxKey(t.slug), kind: "rep", kick: "House price report" },
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
@@ -808,7 +808,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     toc,
     cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(d.latest), D = d.d, path = distUrl(D);
@@ -865,7 +865,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   while (title.length > 60 && title.lastIndexOf(", ") > D.length) title = title.slice(0, title.lastIndexOf(", "));
   if ((title + " | Sold prices by street").length <= 60) title += " | Sold prices by street";
   const desc = clip(`Homes in ${D} (${d.name}) sold for a middle price of ${gbp(d.med)} in the year to ${month}${d.chg ? ", " + (d.chg > 0 ? "up " : "down ") + pctAbs(d.chg) : ""}. Sold prices ${streets.length >= 10 ? `for ${streets.length} streets` : "street by street"}, from HM Land Registry.`, 158);
-  const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [d.town_name, townUrl(d.town)], [D, path]];
+  const crumbs2 = [["Home", "/"], ["Market reports", "/market-reports"], [d.town_name, townUrl(d.town)], [D, path]];
   const byD = Object.fromEntries(index.districts.map((x) => [x.d, x])), nearD = (d.near || []).map((x) => x.d);
   const asOpt = (x) => x ? { l: x.d, t: `${x.d} ${x.name}`, m: x.med, c: x.chg, n: x.n, u: distUrl(x.d) } : null;
   const cmpSec = compareSec({ l: D, m: d.med, c: d.chg, n: d.n }, [
@@ -882,7 +882,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
   toc.push(["latest", "Latest sales"], ["selling", "If you are selling"], ["faq", "Questions people ask"], ["nearby", "Nearby postcodes"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     px: { key: pxKey(d.town, D), kind: "rep", kick: "House price report" },
     lede: `Homes in ${D} (${esc(withTown)}) sold for a middle price of ${gbp(d.med)} in the 12 months to ${month}${d.chg == null ? "" : ", " + pctWords(d.chg) + " the year before"}.${cmp}`,
@@ -893,7 +893,7 @@ function districtPage(d, index, base = "https://assuredestates.co.uk", opt = {})
     toc,
     cta: [`Selling in ${D}?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: d.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: d.built }) };
+  return { path, title, desc, h1, built: d.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: d.built }) };
 }
 var ymOf = (ym) => MONTHS[ym % 100 - 1] + " " + Math.floor(ym / 100);
 var ymShort = (ym) => MONTHS[ym % 100 - 1].slice(0, 3) + " " + Math.floor(ym / 100);
@@ -901,7 +901,7 @@ function streetPage(sd, slug, index, base = "https://assuredestates.co.uk", opt 
   const s = sd.streets[slug], D = sd.d, path = streetUrl(D.toLowerCase() + "/" + slug), month = monthOf(sd.latest);
   const inTown = sd.core !== false, S = s.s;
   const town = index.towns.find((x) => x.slug === sd.town);
-  const area = inTown && !sd.name.toLowerCase().includes(sd.town_name.toLowerCase().split(" ")[0]) ? `${sd.name}, ${sd.town_name}` : sd.name;
+  const area2 = inTown && !sd.name.toLowerCase().includes(sd.town_name.toLowerCase().split(" ")[0]) ? `${sd.name}, ${sd.town_name}` : sd.name;
   const sales = s.sales, first = sales[sales.length - 1], last = sales[0];
   const diff = sd.med ? Math.round((s.med / sd.med - 1) * 100) : 0;
   const cmp = !sd.med ? "" : Math.abs(diff) < 2 ? `That is in line with ${D} as a whole, where the middle price in the latest 12 months was ${gbp(sd.med)}.` : `That is ${Math.abs(diff)}% ${diff > 0 ? "above" : "below"} ${D} as a whole, where the middle price in the latest 12 months was ${gbp(sd.med)}.`;
@@ -945,23 +945,23 @@ function streetPage(sd, slug, index, base = "https://assuredestates.co.uk", opt 
   const long = `${S}, ${inTown ? sd.town_name + " " : ""}${D}: sold house prices`;
   const title = long.length <= 60 ? long : h1;
   const desc = clip(`${num(s.n)} homes on ${S} in ${D} (${sd.name}) sold in the two years to ${month}, at a middle price of ${gbp(s.med)}. Every sale by month, price and type, from HM Land Registry.`, 158);
-  const crumbs = [["Home", "/"], ["Market reports", "/market-reports"], [sd.town_name, townUrl(sd.town)], [D, distUrl(D)], [S, path]];
+  const crumbs2 = [["Home", "/"], ["Market reports", "/market-reports"], [sd.town_name, townUrl(sd.town)], [D, distUrl(D)], [S, path]];
   const toc = [["sales", "Homes sold"], ["types", "Prices by type of home"]];
   if (yearSec) toc.push(["years", "Year by year"]);
   if (cmpSec) toc.push(["compare", `Compared with ${D}`]);
   toc.push(["selling", "If you are selling"], ["faq", "Questions people ask"], ["nearby", `Other streets in ${D}`]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
-    lede: `Homes on ${esc(S)} in ${D} (${esc(area)}) sold for a middle price of ${gbp(s.med)} in the two years to ${month}, from ${num(s.n)} sales.${s.new ? " Most of them were brand-new homes." : ""}`,
+    lede: `Homes on ${esc(S)} in ${D} (${esc(area2)}) sold for a middle price of ${gbp(s.med)} in the two years to ${month}, from ${num(s.n)} sales.${s.new ? " Most of them were brand-new homes." : ""}`,
     meta: metaLine(sd.built, sd.latest),
     top: `<div class="rp-st"><div><b>${gbp(s.med)}</b><span>middle price of homes sold on ${esc(S)} in the two years to ${month}</span></div><div><b>${num(s.n)}</b><span>sales registered in those two years</span></div><div><b>${gbpK(s.lo)} to ${gbpK(s.hi)}</b><span>lowest and highest sale in those two years</span></div></div><div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="${distUrl(D)}">All ${D} house prices</a></div>` + mapBox(opt.mapKey, `${S}, ${s.pc || D}, UK`, S, s),
     body: salesSec + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
     toc,
     cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: sd.built, main, noindex: Number(s.n) < STREET_MIN, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
+  return { path, title, desc, h1, built: sd.built, main, noindex: Number(s.n) < STREET_MIN, ld: ld(base, path, crumbs2, faq, { h1, desc, built: sd.built }) };
 }
 function investFragment(t, index, live = {}) {
   const hasReport = new Set(index.districts.map((d) => d.d));
@@ -1042,13 +1042,13 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
   const descLead = `What is your home ${inName} worth? Homes here sold for a middle price of ${gbp(t.med)} in the year to ${month}.`;
   const descFull = descLead + " Free instant estimate, written valuation or visit.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, three ways.", 158);
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [["worth", "What homes sell for"], ["moves", "What moves the value"]];
   if (nowSec) toc.push(["now", "The market right now"]);
   toc.push(["which", "Which valuation you need"], ["selling", "If you decide to sell"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     px: { key: pxKey(t.slug), kind: "val", kick: "House valuation", btns: [["/instant-valuation", "Get an instant estimate"], ["/sell#form", "Book a written valuation"]] },
     lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. There are three free ways to find out.`,
@@ -1058,7 +1058,7 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
     toc,
     cta: [`What is your home ${inName} worth?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = feesUrl(t.slug);
@@ -1102,7 +1102,7 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   let recent = "";
   if (rec.length >= 3) {
     const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - vat(sum * 0.01));
-    const dt = (ymd) => `${ymd % 100} ${MONTHS[Math.floor(ymd / 100) % 100 - 1].slice(0, 3)}`;
+    const dt = (ymd2) => `${ymd2 % 100} ${MONTHS[Math.floor(ymd2 / 100) % 100 - 1].slice(0, 3)}`;
     recent = `<h2 id="recent">Recent sales ${esc(inName)} and the fee on each</h2>
 <p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1% + VAT comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales at 1.5% + VAT.</p>` + table(
       `Recent sales ${inName} with the estate agent fee`,
@@ -1145,10 +1145,10 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const title0 = `Estate agent fees ${inName}: costs compared`;
   const title = title0.length <= 60 ? title0 : `Estate agent fees ${inName}`;
   const desc = clip(`What it costs to sell ${inName}: our 1% + VAT against high-street, online and multi-agency fees, worked out on the local middle price of ${gbp(M)}.`, 158);
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: `Our fee is 1% + VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))} including VAT. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
@@ -1157,7 +1157,7 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     toc: [["compare", "Costs compared"], ...byType ? [["by-type", "Our fee by type of home"]] : [], ...byArea ? [["by-area", "Fees by postcode"]] : [], ...recent ? [["recent", "Recent sales"]] : [], ["included", "What is included"], ["faq", "Questions people ask"]],
     cta: [`Selling ${inName}?`, "Start with a free valuation and a fee you know in advance."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = fastUrl(t.slug);
@@ -1214,13 +1214,13 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
   const title0 = `Sell my house fast in ${name}: your options compared`;
   const title = title0.length <= 60 ? title0 : `Sell my house fast in ${name}`;
   const desc = clip(`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ` + (midDom != null ? `Homes here have been for sale a middle time of ${midDom} days.` : `Homes here sold for a middle price of ${gbp(t.med)}.`), 158);
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [];
   if (speed) toc.push(["speed", "How quickly homes are selling"]);
   toc.push(["worth", "What homes sell for"], ["faster", "What makes a sale faster"], ["cash", "Cash house buyers"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: `There are three real ways to sell a house fast ${esc(inName)}: auction, an estate agent who prices it right, or a cash buyer. Each trades speed against price differently, so here is what each one gives you, and how quickly homes are selling here now.`,
     meta: metaLine(t.built, t.latest),
@@ -1229,7 +1229,7 @@ function sellFastPage(t, index, base = "https://assuredestates.co.uk", opt = {})
     toc,
     cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and our recommendation on the fastest route."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 var CASH_TOWNS = /* @__PURE__ */ new Set(["stoke-on-trent"]);
 var LIST_TOWNS = /* @__PURE__ */ new Set(["stoke-on-trent", "staffordshire"]);
@@ -1287,13 +1287,13 @@ function cashPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const h1 = `Cash house buyers ${inName}: what you would get`;
   const title = `Cash House Buyers in ${name}: Offers Compared`;
   const desc = clip(`What a cash house buyer would pay ${inName}, worked out on real sold prices, set against auction and estate agency fees. A middle home here sold for ${gbp(M)}.`, 158);
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [["gap", "What a cash offer would mean"]];
   if (wait) toc.push(["by-area", "Each part of " + name]);
   toc.push(["before", "Before you accept"], ["when", "When it can make sense"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: `Companies that buy houses for cash can complete in weeks. The cost is price. Here is what a cash offer, an auction and an estate agent would leave you with on a typical home ${esc(inName)}, worked out from real sold prices.`,
     meta: metaLine(t.built, t.latest),
@@ -1302,7 +1302,7 @@ function cashPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     toc,
     cta: [`Weighing up a cash offer ${inName}?`, "Get a free written valuation to compare it with, within 72 hours."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = listUrl(t.slug), M = t.med;
@@ -1352,13 +1352,13 @@ function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const h1 = `List your house for sale ${inName}`;
   const title = `List My House for Sale in ${name}`;
   const desc = clip(`How to list your house on Rightmove, Zoopla, OnTheMarket and PrimeLocation ${inName}: the steps, what you need ready${fs ? `, and the ${num(fs)} homes already listed` : ""}.`, 158);
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [["steps", "How your home gets listed"]];
   if (comp) toc.push(["competition", "What you're up against"]);
   toc.push(["prices", "Set the asking price"], ["ready", "What the listing must show"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: `The big property portals take listings from estate agents, so getting your home onto Rightmove and the rest starts with one. Here is how listing with us works, what you need ready, and what your home will be up against ${esc(inName)} right now.`,
     meta: metaLine(t.built, t.latest),
@@ -1366,7 +1366,7 @@ function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     toc,
     cta: [`Ready to list ${inName}?`, "Book a free valuation. Your written figure arrives within 72 hours."]
   });
-  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
+  return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(p.latest), name = p.name, path = placeUrl(p.slug), par = p.parent;
@@ -1443,7 +1443,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp(p.med)} in the year to ${month}.`;
   const descFull = descLead + " Free written valuation within 72 hours, no sale no fee.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, no sale no fee.", 158);
-  const crumbs = [["Home", "/"], ["Areas we cover", "/areas"], [par.name, `/estate-agents-${p.agents}`], [name, path]];
+  const crumbs2 = [["Home", "/"], ["Areas we cover", "/areas"], [par.name, `/estate-agents-${p.agents}`], [name, path]];
   const toc = [["sell", "Selling with us"], ["about", `About ${name}`], ["prices", "House prices"]];
   if (streets) toc.push(["streets", "Where homes sell"]);
   if (nowSec) toc.push(["now", "The market right now"]);
@@ -1451,7 +1451,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   toc.push(["latest", "Latest sales"], ["worth", "What your home is worth"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
     lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within 72 hours, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
@@ -1461,7 +1461,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
     toc,
     cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: p.built }) };
+  return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: p.built }) };
 }
 var PROBATE_CHECKED = "2026-12-20";
 function probatePage(index, base = "https://assuredestates.co.uk") {
@@ -1513,11 +1513,11 @@ function probatePage(index, base = "https://assuredestates.co.uk") {
   const h1 = "Probate valuation of a house or flat";
   const title = "Probate valuation of a house: free and in writing";
   const desc = "A free written probate valuation for executors in Staffordshire and the Midlands: the open market value at the date of death.";
-  const crumbs = [["Home", "/"], ["Sell", "/sell"], ["Probate valuation", path]];
+  const crumbs2 = [["Home", "/"], ["Sell", "/sell"], ["Probate valuation", path]];
   const near = `<h2 id="nearby">More for executors</h2><div class="rp-ch"><a href="/probate-property-auction">Probate property auctions</a><a href="/guides/inheriting-with-siblings">Inheriting with siblings</a><a href="/guides/cost-of-holding-an-empty-property">The cost of an empty property</a><a href="/instant-valuation">Instant online estimate</a></div>`;
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead.",
     meta: [`<b>Updated:</b> ${builtMonth(built)}`, "England and Wales", "Free, no obligation"],
@@ -1526,7 +1526,7 @@ function probatePage(index, base = "https://assuredestates.co.uk") {
     toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling an inherited property"], ["faq", "Questions people ask"]],
     cta: ["Need a probate valuation?", "Free and in writing, with our view on the best way to sell."]
   });
-  return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
+  return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs2, faq, { h1, desc: clip(desc, 158), built }) };
 }
 var AUCTION_NAMES = { "birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry", "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield", "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull", "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent", "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire", "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton" };
 var SELL_AUCTION_CHECKED = "2026-12-21";
@@ -1575,10 +1575,10 @@ function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
   const h1 = "Selling a property at auction";
   const title = "Selling a Property at Auction: How It Works and Costs";
   const desc = "How selling a house at auction works in Staffordshire and the Midlands: guide and reserve prices, the legal pack, our fee and which homes suit auction.";
-  const crumbs = [["Home", "/"], ["Auctions", "/auctions"], ["Selling at auction", path]];
+  const crumbs2 = [["Home", "/"], ["Auctions", "/auctions"], ["Selling at auction", path]];
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: "Auction gives you a fixed date and a buyer who is committed when the bidding ends. This page covers how it works, what it costs and which properties suit it, with links to each of our auction guides.",
     meta: [`<b>Updated:</b> ${builtMonth(built)}`, "Fee 1.5% + VAT, min \xA32,000 + VAT", "First auction late June 2027"],
@@ -1593,7 +1593,7 @@ function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
     ] },
     cta: ["Thinking of selling at auction?", "A free appraisal gives you a guide price for auction and a figure for the open market.", "/auctions/appraisal", "Book a free appraisal"]
   });
-  return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
+  return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs2, faq, { h1, desc: clip(desc, 158), built }) };
 }
 function hubPage(index, base = "https://assuredestates.co.uk") {
   const month = monthOf(index.latest), path = "/market-reports";
@@ -1613,7 +1613,7 @@ function hubPage(index, base = "https://assuredestates.co.uk") {
   const h1 = "House price reports for Staffordshire and the Midlands";
   const title = "House price reports: Staffordshire and the Midlands";
   const desc = clip(`Free house price reports for ${towns.length} towns and counties and ${ds.length} postcodes across Staffordshire and the Midlands, rebuilt monthly from HM Land Registry sold prices.`, 158);
-  const crumbs = [["Home", "/"], ["Market reports", path]];
+  const crumbs2 = [["Home", "/"], ["Market reports", path]];
   const faq = [
     ["Where do the figures come from?", "Every report is built from HM Land Registry's Price Paid Data, the official record of what each home in England and Wales sold for. We count standard sales of houses and flats at full market value."],
     ["How often are the reports updated?", "Once a month, a few days after HM Land Registry publishes its monthly update. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added."],
@@ -1631,7 +1631,7 @@ function hubPage(index, base = "https://assuredestates.co.uk") {
 <p>The reports show what homes have sold for, which is the best starting point for pricing, but they cannot see condition, size or extensions. For a figure for your own home, <a href="/instant-valuation">get an instant online valuation</a> or <a href="/sell#form">ask for a free written valuation</a>.</p>` + faqHtml(faq) + sourceNote(index.built);
   const main = frame({
     index,
-    crumbs,
+    crumbs: crumbs2,
     h1,
     lede: `What homes really sold for across Staffordshire and the Midlands, from HM Land Registry's record of every sale. ${towns.length} town and county reports and ${ds.length} postcode reports, free to read and rebuilt every month.`,
     meta: metaLine(index.built, index.latest),
@@ -1640,7 +1640,7 @@ function hubPage(index, base = "https://assuredestates.co.uk") {
     toc: [["towns", "Town and county reports"], ["postcodes", "Postcode reports"], ["how", "How we build these reports"], ["faq", "Questions people ask"]],
     cta: ["Thinking of selling?", "Start with a free valuation and our recommendation."]
   });
-  return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: index.built }) };
+  return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: index.built }) };
 }
 function stopPage(ok) {
   const h1 = ok ? "You will not get the follow-up email" : "That link did not work";
@@ -1683,30 +1683,30 @@ function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}, 
 </urlset>
 `;
 }
-function merge(shell2, page, base = "https://assuredestates.co.uk") {
+function merge(shell2, page2, base = "https://assuredestates.co.uk") {
   const a = shell2.indexOf("<main"), z = shell2.indexOf("</main>");
   if (a < 0 || z < a) throw new Error("shell has no main");
   let head2 = shell2.slice(0, a), tail = shell2.slice(z + 7);
-  head2 = head2.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(page.title)}</title>`);
+  head2 = head2.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(page2.title)}</title>`);
   head2 = head2.replace(/<meta[^>]+(?:name="description"|property="og:(?:title|description|url|type)"|name="robots")[^>]*>\s*/g, "");
   head2 = head2.replace(/<link[^>]+rel="canonical"[^>]*>\s*/g, "");
   const strip = (h) => h.replace(/<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g, "");
   head2 = strip(head2);
   tail = strip(tail);
-  const canon = base + page.path;
-  const add2 = (page.noindex ? `<meta name="robots" content="noindex">
+  const canon = base + page2.path;
+  const add3 = (page2.noindex ? `<meta name="robots" content="noindex">
 ` : `<link rel="canonical" href="${esc(canon)}">
-<meta name="description" content="${esc(page.desc)}">
-<meta property="og:title" content="${esc(page.title)}">
-<meta property="og:description" content="${esc(page.desc)}">
+<meta name="description" content="${esc(page2.desc)}">
+<meta property="og:title" content="${esc(page2.title)}">
+<meta property="og:description" content="${esc(page2.desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(canon)}">
-`) + (page.ld ? `<script type="application/ld+json">${JSON.stringify(page.ld).replace(/</g, "\\u003c")}<\/script>
+`) + (page2.ld ? `<script type="application/ld+json">${JSON.stringify(page2.ld).replace(/</g, "\\u003c")}<\/script>
 ` : "");
   if (!head2.includes("</head>")) throw new Error("shell has no head");
-  head2 = head2.replace("</head>", () => add2 + "</head>");
+  head2 = head2.replace("</head>", () => add3 + "</head>");
   const card = formCard(shell2.slice(a, z));
-  const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
+  const main = card ? page2.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page2.main;
   tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
   return head2 + `<main>${pxFill(main, pxFeedOf(shell2))}</main>` + tail;
 }
@@ -1894,7 +1894,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
         return "";
       }
     };
-    const json3 = async (r) => {
+    const json4 = async (r) => {
       try {
         return r && r.ok ? await r.json() : null;
       } catch (e) {
@@ -1906,7 +1906,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
       if (!res[0] || !(res[0].ok || res[0].status === 404)) return null;
       s = { ...old, ...rentFields(await text(res[0])) };
     } else {
-      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json3(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json3(res[3]), text(res[4])]);
+      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json4(res[1]), res[2] && res[2].ok ? head(res[2]).catch(() => "") : "", json4(res[3]), text(res[4])]);
       s = summarise({ pricesText, demand, sqfHead, yields, rentsText: res[4] && (res[4].ok || res[4].status === 404) ? rentsText : null }, nowSec);
     }
     if (!usable(s)) {
@@ -2008,7 +2008,7 @@ async function kvJson(env, key) {
   return v;
 }
 var remember = (key, v) => mem2.set(key, { at: Date.now(), v });
-async function allowed(env, cost, tag, nowSec) {
+async function allowed(env, cost, tag2, nowSec) {
   const iso = new Date(nowSec * 1e3).toISOString(), kDay = "use:" + iso.slice(0, 10), kMon = "use:" + iso.slice(0, 7);
   const [gate, usedDay, usedMon] = await Promise.all([env.PD.get("gate"), env.PD.get(kDay), env.PD.get(kMon)]);
   const nDay = parseInt(usedDay, 10) || 0, nMon = parseInt(usedMon, 10) || 0;
@@ -2017,7 +2017,7 @@ async function allowed(env, cost, tag, nowSec) {
     console.log("pd ceiling reached", nDay, nMon);
     return null;
   }
-  await env.PD.put("gate", tag, { expirationTtl: 60 });
+  await env.PD.put("gate", tag2, { expirationTtl: 60 });
   return { kDay, kMon, nDay, nMon };
 }
 async function charge(env, c, res) {
@@ -2271,6 +2271,445 @@ async function run(env, base, send, now = Date.now()) {
   return out;
 }
 
+// src/monthly.js
+var TYPE2 = { D: "Detached", S: "Semi-detached", T: "Terraced", F: "Flats" };
+var TYPE1 = { D: "detached", S: "semi-detached", T: "terraced", F: "flat" };
+var MONTHS2 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var gbp2 = (n) => "\xA3" + Math.round(n).toLocaleString("en-GB");
+var esc2 = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var ymd = (n) => {
+  const s = String(n);
+  return { y: +s.slice(0, 4), m: +s.slice(4, 6), d: +s.slice(6, 8) };
+};
+var monthYear = (n) => {
+  const t = ymd(n);
+  return MONTHS2[t.m - 1] + " " + t.y;
+};
+var shortMonth = (n) => {
+  const t = ymd(n);
+  return MONTHS2[t.m - 1].slice(0, 3) + " " + t.y;
+};
+var change = (c) => c > 0 ? "up " + c.toFixed(1) + "%" : c < 0 ? "down " + Math.abs(c).toFixed(1) + "%" : "no change";
+var Change = (c) => {
+  const s = change(c);
+  return s[0].toUpperCase() + s.slice(1);
+};
+var FEW = 100;
+function tag(href, base, campaign) {
+  if (!href.startsWith(base) && !href.startsWith("/")) return href;
+  const u = href.startsWith("/") ? base + href : href;
+  const [path, hash] = u.split("#");
+  return path + (path.includes("?") ? "&" : "?") + "utm_source=monthly-email&utm_medium=email&utm_campaign=" + campaign + (hash ? "#" + hash : "");
+}
+function monthlyMail({ town, district, sub, news, month, base }) {
+  const campaign = "prices-" + month.toLowerCase().replace(/\s+/g, "-");
+  const L = (href) => esc2(tag(href, base, campaign));
+  const place = town.name, D = district ? district.d : null;
+  const upTo = monthYear(town.latest);
+  const hello = sub.first ? "Hello " + sub.first + "," : "Hello,";
+  const subject = place + " house prices: " + month;
+  const lead = district ? "Homes in " + D + " sold for a middle price of " + gbp2(district.med) + " in the last year, " + change(district.chg) + "." : "Homes in " + place + " sold for a middle price of " + gbp2(town.med) + " in the last year, " + change(town.chg) + ".";
+  const intro = "Here is your monthly house price update for " + (district ? D + " and " + place : place) + ", from the latest HM Land Registry figures. They cover homes sold up to the end of " + upTo + ".";
+  const types = (town.types || []).filter((t) => TYPE2[t.t] && t.n > 0);
+  const top = Math.max(1, ...types.map((t) => t.med));
+  const seen = /* @__PURE__ */ new Set();
+  const recent = ((district || town).recent || []).filter((r) => seen.has(r.street) ? false : seen.add(r.street)).slice(0, 4);
+  const near = district ? (district.near || []).slice(0, 4) : (town.dists || []).filter((x) => x.core).slice(0, 4).map((x) => ({ d: x.d, name: x.name, med: x.med }));
+  const report = base + "/house-prices/" + (D ? D.toLowerCase() : town.slug);
+  const townReport = base + "/house-prices/" + town.slug;
+  const vsTown = district && district.med !== town.med ? "That is " + gbp2(Math.abs(district.med - town.med)) + (district.med > town.med ? " more" : " less") + " than the middle price for " + place + " as a whole." : "";
+  const fewNote = types.some((t) => t.n < FEW) ? "Types with fewer than " + FEW + " sales can swing a long way from one year to the next." : "";
+  const foot = "You are getting this because you ticked the box for monthly house price updates on our website on " + sub.since + ". We send one email a month.";
+  const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+  const data2 = "Middle price means half of homes sold for more and half for less (the median), over the 12 months to the end of " + upTo + ", compared with the 12 months before. Contains HM Land Registry data \xA9 Crown copyright and database right " + ymd(town.latest).y + ", licensed under the Open Government Licence v3.0.";
+  const text = [
+    subject,
+    "",
+    hello,
+    "",
+    intro,
+    "",
+    place + ": middle price " + gbp2(town.med) + ", " + change(town.chg) + " on the year before, " + town.n.toLocaleString("en-GB") + " homes sold."
+  ].concat(district ? [D + " (" + district.name + "): middle price " + gbp2(district.med) + ", " + change(district.chg) + ", " + district.n.toLocaleString("en-GB") + " homes sold. " + vsTown] : []).concat(["", "By type of home in " + place + ":"], types.map((t) => "- " + TYPE2[t.t] + ": " + gbp2(t.med) + ", " + change(t.chg) + " (" + t.n.toLocaleString("en-GB") + " sales)")).concat(recent.length ? ["", "Recent sales in " + (D || place) + ":"].concat(recent.map((r) => "- " + r.street + ", " + r.d + ", " + TYPE1[r.t] + ", " + shortMonth(r.date) + ": " + gbp2(r.price))) : []).concat([
+    "",
+    "Every street in " + (D || place) + ": " + tag(report, base, campaign),
+    "",
+    "What is your home worth? Get an instant online valuation: " + tag(base + "/instant-valuation", base, campaign),
+    "Or book a free valuation visit and we send a written valuation within 72 hours: " + tag(base + "/book-a-valuation", base, campaign),
+    ""
+  ]).concat(news && news.length ? ["New on our website:"].concat(news.map((n) => "- " + n.title + ": " + tag(n.href, base, campaign)), [""]) : []).concat([
+    "Our first property auction is in late June 2027, and we are taking entries now: " + tag(base + "/auctions", base, campaign),
+    "",
+    "Call 0121 815 0208 or WhatsApp us on https://wa.me/441218150208, Monday to Saturday, 8am to 6pm.",
+    "",
+    foot,
+    "Unsubscribe: " + sub.stop,
+    "Change my area: " + sub.change,
+    "",
+    legal,
+    "",
+    data2
+  ]).join("\n");
+  const INK = "#1E2328", STEEL = "#2F4558", PAPER = "#F1F3F5", LINE = "#D8DDE2", MUTED = "#56606A", UP = "#1F6B3A", DOWN = "#9A3412";
+  const font = "font-family:Inter,Arial,Helvetica,sans-serif;";
+  const p = (t, st) => '<p style="margin:0 0 14px;' + font + "font-size:16px;line-height:1.55;color:" + INK + ";" + (st || "") + '">' + t + "</p>";
+  const h2 = (t) => '<h2 style="margin:30px 0 12px;' + font + "font-size:19px;line-height:1.3;color:" + INK + '">' + t + "</h2>";
+  const a = (href, t, st) => '<a href="' + L(href) + '" style="color:' + STEEL + ";text-decoration:underline;" + (st || "") + '">' + esc2(t) + "</a>";
+  const arrow = (c) => '<span style="color:' + (c > 0 ? UP : c < 0 ? DOWN : MUTED) + ';font-weight:700">' + (c > 0 ? "&#9650; " : c < 0 ? "&#9660; " : "") + esc2(Change(c)) + "</span>";
+  const move = (c) => '<span style="color:' + (c > 0 ? UP : c < 0 ? DOWN : MUTED) + '">' + (c > 0 ? "&#9650;&nbsp;" : c < 0 ? "&#9660;&nbsp;" : "") + Math.abs(c).toFixed(1) + "%</span>";
+  const tile = (label, value, note) => '<td valign="top" width="50%" style="padding:16px 16px 14px;background:' + PAPER + ";border:1px solid " + LINE + ";" + font + '"><div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + '">' + label + '</div><div style="font-size:24px;line-height:1.2;font-weight:700;color:' + INK + ';margin:6px 0 2px">' + value + '</div><div style="font-size:13px;line-height:1.4;color:' + MUTED + '">' + note + "</div></td>";
+  const gap = '<td style="width:8px;font-size:0;line-height:0">&nbsp;</td>';
+  const tiles2 = (cells) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:0 0 10px"><tr>' + cells.join(gap) + "</tr></table>";
+  const btn = (href, t, bg, fg, border) => '<a href="' + (href.startsWith("http") ? L(href) : esc2(href)) + '" style="display:inline-block;margin:0 8px 10px 0;padding:13px 20px;background:' + bg + ";color:" + fg + ";border:2px solid " + (border || bg) + ";" + font + 'font-size:16px;font-weight:700;text-decoration:none">' + t + "</a>";
+  const wa = '<a href="https://wa.me/441218150208" style="display:inline-block;margin:0 8px 10px 0;padding:13px 20px;background:#25D366;color:#0B3D1F;border:2px solid #25D366;' + font + 'font-size:16px;font-weight:700;text-decoration:none">WhatsApp us</a>';
+  const photo = town.photo ? '<tr><td style="padding:0"><img src="' + esc2(town.photo.url) + '" width="600" alt="' + esc2(town.photo.alt) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>' : "";
+  const typeRows = types.map((t) => {
+    const w = Math.max(8, Math.round(t.med / top * 100));
+    return '<tr><td style="padding:10px 12px 10px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;color:" + INK + ';white-space:nowrap;width:110px">' + TYPE2[t.t] + '</td><td style="padding:10px 0;border-top:1px solid ' + LINE + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="width:' + w + "%;background:" + STEEL + ';height:12px;font-size:0;line-height:0">&nbsp;</td><td style="font-size:0;line-height:0">&nbsp;</td></tr></table><div style="' + font + "font-size:12.5px;color:" + MUTED + ';margin-top:4px">' + t.n.toLocaleString("en-GB") + ' sales</div></td><td style="padding:10px 0 10px 12px;border-top:1px solid ' + LINE + ";" + font + 'font-size:15px;text-align:right;white-space:nowrap"><b>' + gbp2(t.med) + '</b><br><span style="font-size:13px">' + arrow(t.chg) + "</span></td></tr>";
+  }).join("");
+  const recentRows = recent.map((r) => '<tr><td style="padding:10px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;line-height:1.4;color:" + INK + '">' + esc2(r.street) + ", " + esc2(r.d) + '<br><span style="font-size:13px;color:' + MUTED + '">' + esc2(TYPE1[r.t][0].toUpperCase() + TYPE1[r.t].slice(1)) + ", sold " + shortMonth(r.date) + '</span></td><td style="padding:10px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;font-weight:700;text-align:right;white-space:nowrap;color:" + INK + '">' + gbp2(r.price) + "</td></tr>").join("");
+  const nearList = near.map((n) => '<tr><td style="padding:8px 0;border-top:1px solid ' + LINE + ";" + font + 'font-size:15px">' + a(base + "/house-prices/" + n.d.toLowerCase(), n.d + " " + n.name) + '</td><td style="padding:8px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;text-align:right;white-space:nowrap;color:" + INK + '">' + gbp2(n.med) + "</td></tr>").join("");
+  const html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' + esc2(subject) + '</title></head><body style="margin:0;padding:0;background:' + PAPER + '"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:' + PAPER + '">' + esc2(lead) + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ' + LINE + '"><tr><td style="padding:22px 24px 18px;border-bottom:1px solid ' + LINE + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="' + font + "color:" + INK + ';line-height:1"><a href="' + L(base + "/") + '" style="color:' + INK + ';text-decoration:none"><span style="display:block;font-size:19px;font-weight:700;letter-spacing:.2em">ASSURED</span><span style="display:block;font-size:13px;font-weight:400;letter-spacing:.42em;color:' + STEEL + ';margin-top:4px">ESTATES</span></a></td><td align="right" style="' + font + "font-size:13px;color:" + MUTED + '">House prices<br><b style="color:' + INK + '">' + esc2(month) + "</b></td></tr></table></td></tr>" + photo + '<tr><td style="padding:26px 24px 8px"><h1 style="margin:0 0 14px;' + font + "font-size:27px;line-height:1.2;color:" + INK + '">' + esc2(place) + " house prices: " + esc2(month) + "</h1>" + p(esc2(hello)) + p(esc2(intro)) + tiles2([tile("Middle price", gbp2(town.med), esc2(place) + ", last 12 months"), tile("On a year ago", move(town.chg), (town.chg > 0 ? "Up from " : town.chg < 0 ? "Down from " : "Also ") + gbp2(town.prev) + ", " + town.n.toLocaleString("en-GB") + " homes sold")]) + (district ? h2("Your postcode area: " + esc2(D) + ", " + esc2(district.name)) + tiles2([tile("Middle price", gbp2(district.med), esc2(D) + ", last 12 months"), tile("On a year ago", move(district.chg), (district.chg > 0 ? "Up from " : district.chg < 0 ? "Down from " : "Also ") + gbp2(district.prev) + ", " + district.n.toLocaleString("en-GB") + " homes sold")]) + p(esc2(vsTown) + " " + a(report, "See what every street in " + D + " sold for") + ".", "font-size:15px") : "") + h2("By type of home in " + esc2(place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + typeRows + "</table>" + (fewNote ? p(esc2(fewNote), "font-size:13px;color:" + MUTED) : "") + (recent.length ? h2("Recent sales in " + esc2(D || place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + recentRows + "</table>" : "") + (near.length ? h2("Nearby postcode areas") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + nearList + "</table>" + p(a(townReport, "The full " + place + " house price report"), "font-size:15px;margin-top:10px") : "") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 6px;background:' + INK + '"><tr><td style="padding:24px 22px 16px"><h2 style="margin:0 0 8px;' + font + 'font-size:21px;line-height:1.3;color:#ffffff">What is your home worth now?</h2><p style="margin:0 0 16px;' + font + 'font-size:15px;line-height:1.55;color:#D7DDE3">See an instant figure from the homes sold within a quarter of a mile of yours, or book a free visit and we send a written valuation within 72 hours. No obligation.</p>' + btn(base + "/instant-valuation", "Instant valuation", "#ffffff", INK) + btn(base + "/book-a-valuation", "Book a free visit", INK, "#ffffff", "#ffffff") + "</td></tr></table>" + (news && news.length ? h2("New on our website") + news.map((n) => p("&#8594; " + a(n.href, n.title), "margin:0 0 10px;font-size:15px")).join("") : "") + p("Our first property auction is in late June 2027, and we are taking entries now. " + a(base + "/auctions", "How our auctions work") + ".", "font-size:15px;margin-top:14px") + '<div style="margin:24px 0 8px;padding:18px 0 4px;border-top:1px solid ' + LINE + '">' + p("Questions about your home or the market? Monday to Saturday, 8am to 6pm.", "font-size:15px;margin:0 0 12px") + btn("tel:+441218150208", "Call 0121 815 0208", "#ffffff", INK, INK) + wa + '</div></td></tr><tr><td style="padding:18px 24px 24px;background:' + PAPER + ";border-top:1px solid " + LINE + '">' + p(esc2(foot) + " " + a(sub.stop, "Unsubscribe", "color:" + MUTED) + " &middot; " + a(sub.change, "Change my area", "color:" + MUTED), "font-size:13px;color:" + MUTED) + p(esc2(legal), "font-size:12px;color:" + MUTED) + p(esc2(data2), "font-size:12px;color:" + MUTED + ";margin:0") + "</td></tr></table></td></tr></table></body></html>";
+  return { subject, preheader: lead, text, html };
+}
+
+// src/mlist.js
+var enc2 = new TextEncoder();
+var DAY4 = 86400;
+var ML_PENDING = 3 * DAY4;
+var ML_SENT_KEEP = 45 * DAY4;
+var ML_BATCH = 10;
+var ML_SKEW = 300;
+var hex2 = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+var hashOf2 = async (email) => hex2(await crypto.subtle.digest("SHA-256", enc2.encode("ml:" + String(email).trim().toLowerCase()))).slice(0, 40);
+var WORDING = {
+  "news-v1": "Also email me occasional news, market updates and auction dates (optional)",
+  "news-v2": "Also email me occasional news and market updates (optional)",
+  "account-v1": "Also send me occasional news and auction updates by email. You can stop these at any time.",
+  "monthly-v1": "Email me a monthly update on house prices in my area (optional). One email a month, unsubscribe any time.",
+  "signup-v1": "Get <town> house prices by email each month. One short email a month with the latest sold prices for <town> and your postcode, straight from HM Land Registry. Unsubscribe any time."
+};
+var SOURCES = ["enquiry", "sell", "instant", "probate", "register", "contact", "account", "signup"];
+var EMAIL2 = /^[^@\s<>",;]+@[^@\s<>",;]+\.[a-z]{2,}$/i;
+var DIST = /^[A-Z]{1,2}[0-9][0-9A-Z]?$/;
+var SLUG = /^[a-z0-9-]{2,40}$/;
+function clean2(x) {
+  if (!x || typeof x !== "object") return null;
+  const e = String(x.e || "").trim();
+  if (e.length > 120 || !EMAIL2.test(e)) return null;
+  const first = String(x.first || "").trim().split(/\s+/)[0].replace(/[^A-Za-z\u00C0-\u024F'-]/g, "").slice(0, 30);
+  const pc = String(x.pc || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const dm = /^([A-Z]{1,2}[0-9][0-9A-Z]?)([0-9][A-Z]{2})$/.exec(pc);
+  const d = dm ? dm[1] : DIST.test(String(x.d || "")) ? String(x.d) : "";
+  const t = SLUG.test(String(x.t || "")) ? String(x.t) : "";
+  const src = SOURCES.includes(x.src) ? x.src : null, w = WORDING[x.w] ? x.w : null;
+  if (!src || !w) return null;
+  return { e, first: first ? first[0].toUpperCase() + first.slice(1).toLowerCase() : "", d, t, src, w };
+}
+var json3 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+async function seal2(env, item, now) {
+  const ts = Math.floor(now / 1e3), text = JSON.stringify(item);
+  return JSON.stringify({ ts, item: text, sig: await sign(env, "ml|" + ts + "|" + text) });
+}
+async function unseal2(env, body, now, max = 2e3) {
+  if (!body || typeof body.item !== "string" || body.item.length > max || !Number.isFinite(+body.ts)) return null;
+  if (Math.abs(now / 1e3 - +body.ts) > ML_SKEW) return null;
+  if (!await verify(env, "ml|" + +body.ts + "|" + body.item, body.sig)) return null;
+  try {
+    return JSON.parse(body.item);
+  } catch (e) {
+    return null;
+  }
+}
+var link = async (env, base, what, h) => base + "/house-prices/ml/" + what + "?h=" + h + "&s=" + await sign(env, "ml" + what + "|" + h);
+var linkOk = async (env, what, url) => {
+  const h = String(url.searchParams.get("h") || "");
+  return /^[0-9a-f]{40}$/.test(h) && await verify(env, "ml" + what + "|" + h, url.searchParams.get("s")) ? h : null;
+};
+async function add2(env, req, now = Date.now(), towns = []) {
+  if (!env.PD || !env.PROPERTYDATA_KEY) return json3({ error: "off" }, 503);
+  if (req.method !== "POST" || +(req.headers.get("content-length") || 0) > 3e3) return json3({ error: "bad" }, 400);
+  const raw = await unseal2(env, await req.json().catch(() => null), now);
+  const x = clean2(raw);
+  if (!x || x.src === "signup") return json3({ error: "bad" }, 403);
+  if (!x.d && !x.t && raw.areas) x.t = townIn(String(raw.areas).slice(0, 200), towns);
+  const h = await hashOf2(x.e);
+  if (await env.PD.get("mx:" + h)) return json3({ ok: true, added: false, why: "stopped" });
+  await keep(env, h, x, now);
+  return json3({ ok: true, added: true });
+}
+function townIn(text, towns) {
+  const T = " " + text.toLowerCase().replace(/[^a-z]+/g, " ") + " ";
+  let best = null, at = Infinity;
+  for (const t of towns) {
+    const names = [t.name.toLowerCase().replace(/[^a-z]+/g, " ")];
+    if (/-on-|-under-|-upon-/.test(t.slug)) names.push(t.name.toLowerCase().split(/[^a-z]+/)[0]);
+    for (const n of names) {
+      const i = T.indexOf(" " + n + " ");
+      if (i >= 0 && i < at) {
+        at = i;
+        best = t.slug;
+      }
+    }
+  }
+  return best || "";
+}
+async function keep(env, h, x, now) {
+  const old = await env.PD.get("ml:" + h, "json").catch(() => null);
+  const at = new Date(now).toISOString();
+  const asked = (old && old.asked || []).concat([{ at, src: x.src, w: x.w }]).slice(-10);
+  const rec = { e: x.e, first: x.first || old && old.first || "", d: x.d || old && old.d || "", t: x.t || old && old.t || "", since: old && old.since || at, asked };
+  await env.PD.put("ml:" + h, JSON.stringify(rec));
+  return rec;
+}
+async function signup(env, req, base, send, now = Date.now()) {
+  if (!env.PD || !env.PROPERTYDATA_KEY) return json3({ error: "off" }, 503);
+  if (req.method !== "POST" || +(req.headers.get("content-length") || 0) > 3e3) return json3({ error: "bad" }, 400);
+  const x = clean2(await unseal2(env, await req.json().catch(() => null), now));
+  if (!x || x.src !== "signup") return json3({ error: "bad" }, 403);
+  const h = await hashOf2(x.e);
+  if (await env.PD.get("ml:" + h)) return json3({ ok: true, state: "already" });
+  const waiting = await env.PD.get("mp:" + h, "json").catch(() => null);
+  if (waiting && now - Date.parse(waiting.at) < DAY4 * 1e3) return json3({ ok: true, state: "sent" });
+  await env.PD.put("mp:" + h, JSON.stringify({ ...x, at: new Date(now).toISOString() }), { expirationTtl: ML_PENDING });
+  const ok = await send(x.e, confirmMail(x, await link(env, base, "confirm", h), base)).catch(() => false);
+  return ok ? json3({ ok: true, state: "sent" }) : json3({ error: "send" }, 502);
+}
+function confirmMail(x, url, base) {
+  const subject = "Please confirm your monthly house price email";
+  const text = [
+    "Please confirm your monthly house price email",
+    "",
+    "Someone, we hope you, asked for our monthly house price update to be sent to this address from assuredestates.co.uk.",
+    "",
+    "Confirm here: " + url,
+    "",
+    "If it was not you, ignore this email and you will not hear from us again.",
+    "",
+    "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS."
+  ].join("\n");
+  const esc4 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const f = "font-family:Inter,Arial,Helvetica,sans-serif;";
+  const html = '<div style="max-width:560px;margin:0 auto;padding:24px 20px;' + f + 'color:#1E2328"><p style="margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:.2em">ASSURED<br><span style="font-size:12px;font-weight:400;letter-spacing:.42em;color:#2F4558">ESTATES</span></p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.25">Please confirm your monthly house price email</h1><p style="margin:0 0 16px;font-size:16px;line-height:1.55">Someone, we hope you, asked for our monthly house price update to be sent to this address from assuredestates.co.uk.</p><p style="margin:0 0 18px"><a href="' + esc4(url) + '" style="display:inline-block;padding:13px 22px;background:#1E2328;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">Confirm my email</a></p><p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#56606A">If it was not you, ignore this email and you will not hear from us again.</p><p style="margin:0;font-size:12px;line-height:1.5;color:#56606A">Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.</p></div>';
+  return { subject, text, html };
+}
+async function confirm(env, req, url, now = Date.now()) {
+  if (!env.PD) return { state: "bad" };
+  const h = await linkOk(env, "confirm", url);
+  if (!h) return { state: "bad" };
+  if (await env.PD.get("ml:" + h)) return { state: "done" };
+  const p = await env.PD.get("mp:" + h, "json").catch(() => null);
+  if (!p) return { state: "expired" };
+  if (req.method !== "POST") return { state: "ask" };
+  await env.PD.delete("mx:" + h);
+  await keep(env, h, clean2(p), now);
+  await env.PD.delete("mp:" + h);
+  return { state: "done" };
+}
+async function stop2(env, url) {
+  if (!env.PD) return false;
+  const h = await linkOk(env, "stop", url);
+  if (!h) return false;
+  await env.PD.put("mx:" + h, "1");
+  await env.PD.delete("ml:" + h);
+  await env.PD.delete("mp:" + h);
+  return true;
+}
+async function area(env, req, url, towns) {
+  if (!env.PD) return { state: "bad" };
+  const h = await linkOk(env, "area", url);
+  if (!h) return { state: "bad" };
+  const rec = await env.PD.get("ml:" + h, "json").catch(() => null);
+  if (!rec) return { state: "gone" };
+  if (req.method === "POST") {
+    const f = await req.formData().catch(() => null);
+    const t = String(f && f.get("t") || ""), pc = String(f && f.get("pc") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const dm = /^([A-Z]{1,2}[0-9][0-9A-Z]?)([0-9][A-Z]{2})?$/.exec(pc);
+    if (t && !towns.some((x) => x.slug === t)) return { state: "ask", rec, bad: true };
+    rec.t = t || rec.t;
+    rec.d = pc ? dm ? dm[1] : rec.d : "";
+    await env.PD.put("ml:" + h, JSON.stringify(rec));
+    return { state: "saved", rec };
+  }
+  return { state: "ask", rec };
+}
+var ukParts = (ms) => Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+function nextTuesday10(ms) {
+  for (let t = ms - ms % 36e5; t < ms + 9 * DAY4 * 1e3; t += 36e5) {
+    const u = ukParts(t);
+    if (u.weekday === "Tue" && +u.hour === 10 && t + 3599999 >= ms) return Math.max(t, ms);
+  }
+  return ms;
+}
+var sendFrom = (preview) => nextTuesday10(preview + 20 * 3600 * 1e3);
+var MONTHS3 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var monthName = (ms) => {
+  const u = ukParts(ms);
+  return MONTHS3[+u.month - 1] + " " + u.year;
+};
+async function run2(env, base, deps, now = Date.now()) {
+  const out = { step: "none", sent: 0, failed: 0 };
+  if (!env.PD || !env.PROPERTYDATA_KEY || !deps.index || !deps.index.latest) return out;
+  const latest = String(deps.index.latest), key = "mm:" + latest;
+  const from = env.ML_FROM || deps.from;
+  if (from && latest < String(from)) return { ...out, step: "not-yet" };
+  let st = await env.PD.get(key, "json").catch(() => null);
+  if (!st) {
+    const first = ((await env.PD.list({ prefix: "ml:", limit: 1 })).keys || [])[0];
+    if (!first) return out;
+    const sample = await env.PD.get(first.name, "json").catch(() => null);
+    st = { latest, month: monthName(now), preview: now, approved: null, held: null, cursor: null, done: false, sent: 0, failed: 0 };
+    const mail = await build(env, base, deps, sample, st.month, "preview");
+    const total = await count(env);
+    const intro = "PREVIEW for the office, not sent to anyone else. This month's house price email is ready for " + total + (total === 1 ? " person" : " people") + ". Below is the copy one of them would get.";
+    const go = await link(env, base, "go", latest).then((u) => u.replace("?h=", "?m="));
+    const hold = await link(env, base, "hold", latest).then((u) => u.replace("?h=", "?m="));
+    const note = env.ML_AUTO === "1" ? "It goes out by itself from 10am UK time next Tuesday unless you press Hold: " + hold : "Nothing goes until you press Send: " + go + "  (Hold: " + hold + ")";
+    const ok = mail && await deps.send(deps.office, {
+      subject: "[Preview] " + mail.subject,
+      text: intro + "\n" + note + "\n\n" + mail.text,
+      html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto 16px;padding:14px 16px;background:#FFF4D6;border:1px solid #E2C46B;color:#1E2328;font-size:15px;line-height:1.5"><b>' + intro + "</b><br>" + (env.ML_AUTO === "1" ? 'It goes out by itself from 10am UK time next Tuesday unless you press Hold. <a href="' + hold + '">Hold this month</a>' : '<a href="' + go + '" style="display:inline-block;margin:8px 8px 0 0;padding:10px 16px;background:#1E2328;color:#fff;text-decoration:none;font-weight:bold">Send to everyone</a><a href="' + hold + '">Hold this month</a>') + "</div>" + mail.html
+    }).catch(() => false);
+    if (!ok) return { ...out, step: "preview-failed" };
+    await env.PD.put(key, JSON.stringify(st));
+    return { ...out, step: "preview" };
+  }
+  if (st.done || st.held) return { ...out, step: st.done ? "done" : "held" };
+  if (!st.approved && env.ML_AUTO === "1" && now - st.preview > DAY4 * 1e3) st.approved = st.preview + DAY4 * 1e3;
+  if (!st.approved) return { ...out, step: "waiting" };
+  if (now < sendFrom(st.preview)) return { ...out, step: "approved" };
+  const page2 = await env.PD.list({ prefix: "ml:", cursor: st.cursor || void 0, limit: 50 });
+  for (const k of page2.keys || []) {
+    if (out.sent + out.failed >= ML_BATCH) break;
+    const h = k.name.slice(3), mark = "ms:" + latest + ":" + h;
+    if (await env.PD.get(mark)) continue;
+    const rec = await env.PD.get(k.name, "json").catch(() => null);
+    if (!rec || await env.PD.get("mx:" + h)) continue;
+    await env.PD.put(mark, "1", { expirationTtl: ML_SENT_KEEP });
+    const mail = await build(env, base, deps, rec, st.month, h).catch(() => null);
+    const ok = !!mail && await deps.send(rec.e, mail).catch(() => false);
+    ok ? out.sent++ : out.failed++;
+  }
+  st.sent += out.sent;
+  st.failed += out.failed;
+  if (out.sent + out.failed < ML_BATCH) {
+    if (page2.list_complete) st.done = true;
+    else st.cursor = page2.cursor;
+  }
+  await env.PD.put(key, JSON.stringify(st));
+  return { ...out, step: st.done ? "done" : "sending" };
+}
+async function count(env) {
+  let n = 0, cursor;
+  do {
+    const r = await env.PD.list({ prefix: "ml:", cursor, limit: 1e3 });
+    n += (r.keys || []).length;
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  return n;
+}
+async function build(env, base, deps, rec, month, h) {
+  if (!rec) return null;
+  let district = rec.d ? await deps.district(rec.d).catch(() => null) : null;
+  const slug = district && district.town || rec.t || "stoke-on-trent";
+  const town = await deps.town(slug).catch(() => null);
+  if (!town) return null;
+  if (district && district.town !== town.slug) district = null;
+  const hh = h === "preview" ? "0".repeat(40) : h;
+  const since = new Date(rec.since || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+  return monthlyMail({
+    town,
+    district,
+    base,
+    month,
+    news: await deps.news(slug).catch(() => []) || [],
+    sub: { first: rec.first || "", since, stop: await link(env, base, "stop", hh), change: await link(env, base, "area", hh) }
+  });
+}
+async function office(env, req, url, what, now = Date.now()) {
+  const m = String(url.searchParams.get("m") || "");
+  if (!env.PD || !/^\d{8}$/.test(m) || !await verify(env, "ml" + what + "|" + m, url.searchParams.get("s"))) return { state: "bad" };
+  const st = await env.PD.get("mm:" + m, "json").catch(() => null);
+  if (!st) return { state: "bad" };
+  const total = await count(env);
+  if (req.method !== "POST") return { state: "ask", st, total };
+  if (what === "go") {
+    st.approved = now;
+    st.held = null;
+  } else st.held = now;
+  await env.PD.put("mm:" + m, JSON.stringify(st));
+  return { state: what === "go" ? "approved" : "held", st, total, from: sendFrom(st.preview) };
+}
+
+// src/mlpages.js
+var esc3 = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var crumbs = '<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/market-reports">Market reports</a></div>';
+var page = (title, h1, body, status = 200) => ({
+  path: "",
+  title,
+  desc: "",
+  h1,
+  noindex: true,
+  status,
+  main: `<div class="wrap rp">${CSS}${ML_CSS}${crumbs}<div class="layout"><article><h1>${esc3(h1)}</h1>${body}</article></div></div>`
+});
+var back = '<div class="rp-cta"><a class="btn" href="/market-reports">See all house price reports</a><a class="btn rp-ghost" href="/privacy">Privacy notice</a></div>';
+var BAD = "The link was incomplete, perhaps cut short by your email program. Write to enquiries@assuredestates.co.uk and we will sort it out by hand.";
+function confirmPage(r) {
+  if (r.state === "ask") return page("Confirm your monthly email", "Confirm your monthly house price email", `<p class="lede">Press the button to start getting our monthly house price update. One email a month, and every one has an unsubscribe link.</p><form method="post" class="ml-one"><button class="btn" type="submit">Confirm my email</button></form>`);
+  if (r.state === "done") return page("Confirmed", "You are signed up", `<p class="lede">Your first monthly house price update arrives after the next figures come out, early in the month. Every email has an unsubscribe link.</p>${back}`);
+  if (r.state === "expired") return page("Link expired", "That link has expired", `<p class="lede">Confirm links last three days. Use the sign-up box on any house price report to get a new one.</p>${back}`, 410);
+  return page("Link not recognised", "That link did not work", `<p class="lede">${BAD}</p>${back}`, 400);
+}
+function stopPage2(ok) {
+  return ok ? page("Unsubscribed", "You will not get the monthly email again", `<p class="lede">We have taken your email address off the monthly house price list. You do not need to do anything else.</p><p>To have your other details removed too, write to enquiries@assuredestates.co.uk.</p>${back}`) : page("Unsubscribe link not recognised", "That link did not work", `<p class="lede">${BAD}</p>${back}`, 400);
+}
+function areaPage(r, towns) {
+  if (r.state === "gone") return page("Not on the list", "This address is not on the monthly list", `<p class="lede">It may have been unsubscribed already. Use the sign-up box on any house price report to join again.</p>${back}`, 410);
+  if (r.state === "bad") return page("Link not recognised", "That link did not work", `<p class="lede">${BAD}</p>${back}`, 400);
+  const rec = r.rec || {};
+  const opts = towns.map((t) => `<option value="${esc3(t.slug)}"${t.slug === rec.t ? " selected" : ""}>${esc3(t.name)}</option>`).join("");
+  const saved = r.state === "saved" ? `<p class="ml-ok">Saved. Your next email covers ${esc3((towns.find((t) => t.slug === rec.t) || {}).name || "your area")}${rec.d ? " and " + esc3(rec.d) : ""}.</p>` : "";
+  return page("Change my area", "Change the area in your monthly email", `${saved}<form method="post" class="ml-area">
+<label>Town or county<select name="t">${opts}</select></label>
+<label>Your postcode <i>(optional, for your own postcode area)</i><input name="pc" value="${esc3(rec.d || "")}" maxlength="8" autocapitalize="characters" placeholder="ST4 1AA"></label>
+${r.bad ? '<p class="ml-bad">Please pick a town from the list.</p>' : ""}<button class="btn" type="submit">Save</button></form>`);
+}
+function officePage(what, r, when) {
+  if (r.state === "bad") return page("Link not recognised", "That link did not work", `<p class="lede">The link is incomplete or for another month.</p>`, 400);
+  const n = r.total + (r.total === 1 ? " person" : " people");
+  if (r.state === "ask") {
+    if (r.st && r.st.done) return page("Already sent", "This month's email has gone", `<p class="lede">It went to ${r.st.sent} ${r.st.sent === 1 ? "person" : "people"}.</p>`);
+    return what === "go" ? page("Send this month's email", "Send the " + r.st.month + " house price email?", `<p class="lede">It goes to ${n} on the list, from 10am UK time on Tuesday at the earliest.</p><form method="post" class="ml-one"><button class="btn" type="submit">Send to everyone</button></form>`) : page("Hold this month's email", "Hold the " + r.st.month + " house price email?", `<p class="lede">Nobody gets it this month. Next month's figures start a new preview as usual.</p><form method="post" class="ml-one"><button class="btn" type="submit">Hold this month</button></form>`);
+  }
+  return r.state === "approved" ? page("Approved", "Approved", `<p class="lede">The ${esc3(r.st.month)} email goes to ${n}, starting ${esc3(when)}.</p>`) : page("Held", "Held", `<p class="lede">The ${esc3(r.st.month)} email will not be sent.</p>`);
+}
+function signupBox(name, slug, d) {
+  return `${ML_CSS}<div class="ml-box" data-ml-box><p class="ml-k">Free monthly email</p><h2 class="ml-h">Get ${esc3(name)} house prices by email each month</h2>
+<p class="ml-p">One short email a month with the latest sold prices for ${esc3(name)} and your postcode, straight from HM Land Registry. Unsubscribe any time.</p>
+<form class="ml-f" novalidate data-t="${esc3(slug)}"><label><b class="ml-l">Email</b><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+<label><b class="ml-l">Your postcode <i>(optional)</i></b><input type="text" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="8" value="${d ? esc3(d) + " " : ""}"></label>
+<input class="ml-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="ml-ts"></div><button type="submit">Send me the monthly update</button></form>
+<p class="ml-s" role="status">We email you once to confirm first. We use your email address only for this update. <a href="/privacy">Privacy notice</a>.</p></div>${ML_JS}`;
+}
+var ML_CSS = `<style id="ml-css">.ml-box{background:#1E2328;color:#fff;margin:36px 0;padding:28px 28px 22px}.rp .ml-box p.ml-k{margin:0 0 6px!important;font-size:12.5px!important;letter-spacing:.12em;text-transform:uppercase;color:#C9D3DC}
+.rp .ml-box h2.ml-h{margin:0 0 10px!important;color:#fff!important;font-size:24px!important;line-height:1.25!important;border:0!important;padding:0!important}.rp .ml-box p.ml-p{margin:0 0 18px!important;color:#D7DDE3!important;font-size:16px;line-height:1.55;max-width:640px}
+.ml-f{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ml-f label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:#fff;flex:1 1 220px;min-width:0}
+.ml-f .ml-l{display:block;font-weight:600}.ml-f .ml-l i{font-style:normal;font-weight:400;color:#C9D3DC}
+.ml-f input{font:inherit;font-size:16px;border:0;border-radius:0;padding:13px 14px;background:#fff;color:#1E2328;min-height:50px;box-sizing:border-box;width:100%}
+.ml-f input.ml-bad{box-shadow:0 0 0 3px #F2B8B5}.ml-f button{font:inherit;font-weight:700;font-size:16px;background:#fff;color:#1E2328;border:0;border-radius:0;padding:15px 22px;cursor:pointer;min-height:50px}
+.ml-f button[disabled]{opacity:.6;cursor:wait}.ml-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.ml-ts:empty{display:none}.ml-ts{flex:1 1 100%}
+.rp .ml-box p.ml-s{margin:16px 0 0!important;font-size:13.5px!important;line-height:1.5;color:#C9D3DC!important}.rp .ml-box .ml-s a{color:#fff!important}.rp .ml-box p.ml-s.ml-done{font-size:16px!important;color:#fff!important;font-weight:600}
+.ml-one{margin:18px 0}.ml-area{display:grid;gap:14px;max-width:420px;margin:18px 0}.ml-area label{display:grid;gap:6px;font-weight:600}.ml-area i{font-style:normal;font-weight:400;color:#56606A}
+.ml-area select,.ml-area input{font:inherit;font-size:16px;padding:12px;border:1.5px solid #C6CDD4;border-radius:0}.ml-ok{background:#E8F5EC;color:#14532D;padding:12px 14px}.ml-bad{color:#B3261E}
+@media(max-width:600px){.ml-box{padding:22px 18px 18px}.ml-f button{flex:1 1 100%}.rp .ml-box h2.ml-h{font-size:21px!important}}</style>`;
+var ML_JS = `<script>(function(){var b=document.querySelector('[data-ml-box]');if(!b||b.dataset.on)return;b.dataset.on=1;var f=b.querySelector('form'),s=b.querySelector('.ml-s'),w=null,tok='';
+function ts(cb){if(window.turnstile)return cb();var x=document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');if(!x){x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';x.async=true;document.head.appendChild(x);}var n=0,t=setInterval(function(){if(window.turnstile||++n>80){clearInterval(t);cb();}},100);}
+function go(){var fd=new FormData(f);fd.append('t',f.dataset.t);fd.append('cf-turnstile-response',tok);var btn=f.querySelector('button');btn.disabled=true;
+fetch('/register/monthly',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;s.className='ml-s ml-done';s.textContent=j.state==='already'?'You are already on the list. Look out for the next email early next month.':'Nearly done: we have sent you an email. Press the button in it to confirm.';f.hidden=true;if(window.umami)umami.track('Monthly email sign-up');}).catch(function(){btn.disabled=false;s.textContent='That did not go through. Please try again, or call 0121 815 0208.';if(w!==null&&window.turnstile)turnstile.reset(w);tok='';});}
+f.addEventListener('submit',function(e){e.preventDefault();var em=f.email;em.classList.remove('ml-bad');if(!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(em.value.trim())){em.classList.add('ml-bad');em.focus();return;}
+if(tok)return go();ts(function(){if(!window.turnstile){s.textContent='The security check did not load. Please try again, or call 0121 815 0208.';return;}if(w===null)w=turnstile.render(b.querySelector('.ml-ts'),{sitekey:'0x4AAAAAAGbGdV-0Ls9gjPTq',appearance:'interaction-only',callback:function(t){tok=t;go();}});else turnstile.execute(w);});});})();<\/script>`;
+
 // src/index.js
 var DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 var DATA_TTL = 10 * 60 * 1e3;
@@ -2336,14 +2775,14 @@ async function shell(env, req) {
 }
 var busy2 = () => new Response("This page is being updated. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 var redirect = (to) => new Response(null, { status: 301, headers: { location: to, "cache-control": "public, max-age=3600" } });
-async function respond(env, req, page) {
-  const html = merge(await shell(env, req), page, origin(env, req));
-  return new Response(html, { status: page.status || 200, headers: {
+async function respond(env, req, page2) {
+  const html = merge(await shell(env, req), page2, origin(env, req));
+  return new Response(html, { status: page2.status || 200, headers: {
     "content-type": "text/html; charset=utf-8",
-    "cache-control": page.noindex ? "no-store" : "public, max-age=300",
+    "cache-control": page2.noindex ? "no-store" : "public, max-age=300",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
-    ...page.noindex ? { "x-robots-tag": "noindex" } : {}
+    ...page2.noindex ? { "x-robots-tag": "noindex" } : {}
   } });
 }
 async function market(env, ctx, req, districts, wait, st) {
@@ -2390,6 +2829,77 @@ async function followUps(env, base, now) {
   };
   return run(env, base, send, now);
 }
+var ML_EVERY = 4 * 60;
+var ML_OFFICE = "enquiries@assuredestates.co.uk";
+var ML_FIRST = "20261031";
+var mlLast = 0;
+function withBox(env, page2, name, slug, d) {
+  if (env.ML_BOX === "0" || !slug || !page2.main.includes('<h2 id="types">')) return page2;
+  return { ...page2, main: page2.main.replace('<h2 id="types">', () => signupBox(name, slug, d) + '<h2 id="types">') };
+}
+function mlSend(env, base) {
+  return async (to, mail) => {
+    const body = await seal2(env, { to, subject: mail.subject, text: mail.text, html: mail.html }, Date.now());
+    const r = await env.SITE.fetch(new Request(base + "/__ml/send", { method: "POST", headers: { "content-type": "application/json" }, body }));
+    const j = await r.json().catch(() => null);
+    return !!(j && j.ok);
+  };
+}
+function mlDeps(env, base) {
+  const feed = (env.DATA_URL || DATA_DEFAULT).replace(/\/site-data\/reports\/?$/, "");
+  let newsIndex = null;
+  const articles = async (slug) => {
+    if (!newsIndex) newsIndex = await fetch(feed + "/index.json", { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => r.json()).catch(() => ({ articles: [] }));
+    const mine = (newsIndex.articles || []).filter((a) => a.slug && a.slug.includes(slug)).slice(0, 2);
+    const out = [];
+    for (const a of mine) {
+      const j = await fetch(feed + "/articles/" + a.slug + ".json", { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => r.json()).catch(() => null);
+      if (j && j.title) out.push({ title: j.title, href: base + "/news/" + a.slug, image: j.image });
+    }
+    return out;
+  };
+  return {
+    from: ML_FIRST,
+    office: ML_OFFICE,
+    send: mlSend(env, base),
+    district: (D) => data(env, `district/${D}.json`),
+    town: async (slug) => {
+      const t = await data(env, `town/${slug}.json`);
+      const a = (await articles(slug)).find((x) => x.image && x.image.url);
+      return a ? { ...t, photo: { url: a.image.url.replace(/w=\d+/, "w=1200"), alt: a.image.alt || "" } } : t;
+    },
+    news: async (slug) => (await articles(slug)).map((a) => ({ title: a.title, href: a.href })).concat([{ title: "Estate agency or auction? The two-minute check", href: base + "/which-route" }]).slice(0, 3)
+  };
+}
+async function monthlyRun(env, base, now) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const gate = new Request(base + "/house-prices/__ml-gate");
+  if (cache) {
+    if (await cache.match(gate)) return null;
+    await cache.put(gate, new Response("1", { headers: { "cache-control": `public, max-age=${ML_EVERY}` } }));
+  }
+  const deps = mlDeps(env, base);
+  deps.index = await data(env, "index.json");
+  return run2(env, base, deps, now);
+}
+async function monthlyRoute(env, req, url, p) {
+  const base = origin(env, req);
+  if (p === "/house-prices/ml/add") return add2(env, req, Date.now(), (await data(env, "index.json").catch(() => ({}))).towns || []);
+  if (p === "/house-prices/ml/signup") return signup(env, req, base, mlSend(env, base));
+  if (p === "/house-prices/ml/confirm") return respond(env, req, confirmPage(await confirm(env, req, url).catch(() => ({ state: "bad" }))));
+  if (p === "/house-prices/ml/stop") return respond(env, req, stopPage2(await stop2(env, url).catch(() => false)));
+  if (p === "/house-prices/ml/area") {
+    const towns = (await data(env, "index.json").catch(() => ({}))).towns || [];
+    return respond(env, req, areaPage(await area(env, req, url, towns).catch(() => ({ state: "bad" })), towns));
+  }
+  if (p === "/house-prices/ml/go" || p === "/house-prices/ml/hold") {
+    const what = p.endsWith("/go") ? "go" : "hold";
+    const r = await office(env, req, url, what).catch(() => ({ state: "bad" }));
+    const when = r.from ? new Date(r.from).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }) : "";
+    return respond(env, req, officePage(what, r, when));
+  }
+  return respond(env, req, notFoundPage());
+}
 var jsonOut = (o, status, age2) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age2}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 var index_default = {
   async fetch(req, env, ctx) {
@@ -2400,10 +2910,15 @@ var index_default = {
     if (!mine) return pass();
     const p = raw.replace(/\/+$/, "").toLowerCase();
     if (p === "/house-prices/fu/add") return add(env, req);
+    if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
     if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "GET" && await stop(env, url).catch(() => false)));
     if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1e3) {
       fuLast = Date.now();
       ctx.waitUntil(followUps(env, origin(env, req), fuLast).catch(() => null));
+    }
+    if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - mlLast > ML_EVERY * 1e3) {
+      mlLast = Date.now();
+      ctx.waitUntil(monthlyRun(env, origin(env, req), mlLast).catch((e) => console.log("monthly run fail", String(e))));
     }
     if (agents) {
       let known = false, blind = false;
@@ -2510,7 +3025,7 @@ var index_default = {
           const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
           const live = await market(env, ctx, req, ds, false, st);
           const l = await local(env, ctx, req, { districts: ds, table: true }, st);
-          return respond(env, req, townPage(t, index, base, { live, all: l.all, mapKey }));
+          return respond(env, req, withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
@@ -2518,7 +3033,7 @@ var index_default = {
           const st = {};
           const live = await market(env, ctx, req, [dist.d], true, st);
           const l = await local(env, ctx, req, { districts: [dist.d] }, st);
-          return respond(env, req, districtPage(d, index, base, { live, loc: l.loc, mapKey }));
+          return respond(env, req, withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d));
         }
       }
       return respond(env, req, notFoundPage());

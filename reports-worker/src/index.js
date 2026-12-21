@@ -28,6 +28,8 @@ import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPag
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
+import * as ml from "./mlist.js";
+import * as mlp from "./mlpages.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000, SHELL_EDGE = 600;   // SHELL_EDGE: seconds a borrowed page frame is kept at the edge
@@ -139,6 +141,85 @@ async function followUps(env, base, now) {
   return fu.run(env, base, send, now);
 }
 
+// ---- The monthly house price email (mlist.js, mlpages.js, monthly.js) ----
+// The sign-up box shows on town and postcode reports (it posts to the main site's /register/monthly); a Worker
+// variable ML_BOX = "0" hides it. The list and the run work whenever PD and PROPERTYDATA_KEY are there.
+// ML_FIRST = the first month of figures to send (the "latest" sale date in index.json); earlier months are skipped.
+// "20261031" skips the December 2026 figures, so the first preview comes with the January 2027 refresh. A Worker
+// variable ML_FROM overrides it.
+const ML_EVERY = 4 * 60, ML_OFFICE = "enquiries@assuredestates.co.uk", ML_FIRST = "20261031";
+let mlLast = 0;
+function withBox(env, page, name, slug, d) {
+  if (env.ML_BOX === "0" || !slug || !page.main.includes('<h2 id="types">')) return page;
+  return { ...page, main: page.main.replace('<h2 id="types">', () => mlp.signupBox(name, slug, d) + '<h2 id="types">') };
+}
+// One email out through the main site (which holds the mail settings). True when it went.
+function mlSend(env, base) {
+  return async (to, mail) => {
+    const body = await ml.seal(env, { to, subject: mail.subject, text: mail.text, html: mail.html }, Date.now());
+    const r = await env.SITE.fetch(new Request(base + "/__ml/send", { method: "POST", headers: { "content-type": "application/json" }, body }));
+    const j = await r.json().catch(() => null);
+    return !!(j && j.ok);
+  };
+}
+// What the run needs: the figures, a photo of the town and the newest pages about it (from the news feed).
+function mlDeps(env, base) {
+  const feed = (env.DATA_URL || DATA_DEFAULT).replace(/\/site-data\/reports\/?$/, "");
+  let newsIndex = null;
+  const articles = async (slug) => {
+    if (!newsIndex) newsIndex = await fetch(feed + "/index.json", { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => r.json()).catch(() => ({ articles: [] }));
+    const mine = (newsIndex.articles || []).filter((a) => a.slug && a.slug.includes(slug)).slice(0, 2);
+    const out = [];
+    for (const a of mine) {
+      const j = await fetch(feed + "/articles/" + a.slug + ".json", { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => r.json()).catch(() => null);
+      if (j && j.title) out.push({ title: j.title, href: base + "/news/" + a.slug, image: j.image });
+    }
+    return out;
+  };
+  return {
+    from: ML_FIRST,
+    office: ML_OFFICE,
+    send: mlSend(env, base),
+    district: (D) => data(env, `district/${D}.json`),
+    town: async (slug) => {
+      const t = await data(env, `town/${slug}.json`);
+      const a = (await articles(slug)).find((x) => x.image && x.image.url);
+      return a ? { ...t, photo: { url: a.image.url.replace(/w=\d+/, "w=1200"), alt: a.image.alt || "" } } : t;
+    },
+    news: async (slug) => (await articles(slug)).map((a) => ({ title: a.title, href: a.href }))
+      .concat([{ title: "Estate agency or auction? The two-minute check", href: base + "/which-route" }]).slice(0, 3),
+  };
+}
+async function monthlyRun(env, base, now) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const gate = new Request(base + "/house-prices/__ml-gate");
+  if (cache) {
+    if (await cache.match(gate)) return null;
+    await cache.put(gate, new Response("1", { headers: { "cache-control": `public, max-age=${ML_EVERY}` } }));
+  }
+  const deps = mlDeps(env, base);
+  deps.index = await data(env, "index.json");
+  return ml.run(env, base, deps, now);
+}
+async function monthlyRoute(env, req, url, p) {
+  const base = origin(env, req);
+  if (p === "/house-prices/ml/add") return ml.add(env, req, Date.now(), ((await data(env, "index.json").catch(() => ({}))).towns) || []);
+  if (p === "/house-prices/ml/signup") return ml.signup(env, req, base, mlSend(env, base));
+  if (p === "/house-prices/ml/confirm") return respond(env, req, mlp.confirmPage(await ml.confirm(env, req, url).catch(() => ({ state: "bad" }))));
+  if (p === "/house-prices/ml/stop") return respond(env, req, mlp.stopPage(await ml.stop(env, url).catch(() => false)));
+  if (p === "/house-prices/ml/area") {
+    const towns = ((await data(env, "index.json").catch(() => ({}))).towns) || [];
+    return respond(env, req, mlp.areaPage(await ml.area(env, req, url, towns).catch(() => ({ state: "bad" })), towns));
+  }
+  if (p === "/house-prices/ml/go" || p === "/house-prices/ml/hold") {
+    const what = p.endsWith("/go") ? "go" : "hold";
+    const r = await ml.office(env, req, url, what).catch(() => ({ state: "bad" }));
+    const when = r.from ? new Date(r.from).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }) : "";
+    return respond(env, req, mlp.officePage(what, r, when));
+  }
+  return respond(env, req, notFoundPage());
+}
+
 const jsonOut = (o, status, age) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 
 export default {
@@ -152,10 +233,15 @@ export default {
 
     const p = raw.replace(/\/+$/, "").toLowerCase();
     if (p === "/house-prices/fu/add") return fu.add(env, req);
+    if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
     if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "GET" && (await fu.stop(env, url).catch(() => false))));
     if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1000) {
       fuLast = Date.now();
       ctx.waitUntil(followUps(env, origin(env, req), fuLast).catch(() => null));
+    }
+    if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - mlLast > ML_EVERY * 1000) {
+      mlLast = Date.now();
+      ctx.waitUntil(monthlyRun(env, origin(env, req), mlLast).catch((e) => console.log("monthly run fail", String(e))));
     }
     if (agents) {
       // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
@@ -267,7 +353,7 @@ export default {
           const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
           const live = await market(env, ctx, req, ds, false, st);
           const l = await local(env, ctx, req, { districts: ds, table: true }, st);
-          return respond(env, req, townPage(t, index, base, { live, all: l.all, mapKey }));
+          return respond(env, req, withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
@@ -275,7 +361,7 @@ export default {
           const st = {};
           const live = await market(env, ctx, req, [dist.d], true, st);
           const l = await local(env, ctx, req, { districts: [dist.d] }, st);
-          return respond(env, req, districtPage(d, index, base, { live, loc: l.loc, mapKey }));
+          return respond(env, req, withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d));
         }
       }
       return respond(env, req, notFoundPage());
