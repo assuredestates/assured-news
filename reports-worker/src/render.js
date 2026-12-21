@@ -583,7 +583,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") +
       faqHtml(faq) + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
-    toc, cta: [`Selling in ${name}?`, "Start with a free valuation and an honest recommendation."],
+    toc, cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
@@ -669,7 +669,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
     body: typeSection(d, D) + chartSection(d, D) + nowSec + streetSec + (local ? local.html : "") + recentSection(d, {}, D) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + faqHtml(faq) + near + sourceNote(d.built),
-    toc, cta: [`Selling in ${D}?`, "Start with a free valuation and an honest recommendation."],
+    toc, cta: [`Selling in ${D}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: d.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: d.built }) };
 }
@@ -750,7 +750,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
       `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="${distUrl(D)}">All ${D} house prices</a></div>` +
       mapBox(opt.mapKey, `${S}, ${s.pc || D}, UK`, S, s),
     body: salesSec + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
-    toc, cta: [`Selling on ${S}?`, "Start with a free valuation and an honest recommendation."],
+    toc, cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: sd.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: sd.built }) };
 }
@@ -821,7 +821,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 
   const which = `<h2 id="which">Online estimate, written valuation or visit?</h2>
 <p>Start with the <a href="/instant-valuation">instant estimate</a> if you are only curious. It uses sold prices within a quarter of a mile of your home and gives a range. Where too few homes have sold that close, it says so instead of guessing.</p>
-<p>Ask for a <a href="/sell#form">written valuation</a> if you are thinking about selling in the next year. A person looks at the sales near you and leaves out the ones that are not like your home.</p>
+<p>Ask for a <a href="/sell#form">written valuation</a> if you are thinking about selling in the next year. We look at the sales near you and leave out the ones that are not like your home.</p>
 <p>Book a visit before you put the home on the market. A price set from data alone can miss by enough to leave a home sitting unsold.</p>
 <h3 id="formal">When you need a formal valuation instead</h3>
 <p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
@@ -854,7 +854,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
     meta: metaLine(t.built, t.latest),
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
     body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
-    toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and an honest recommendation."],
+    toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
@@ -904,7 +904,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
 
   const cash = `<h2 id="cash">Cash house buyers ${esc(inName)}: what to know</h2>
 <p>"We buy any house" companies offer speed and certainty, and that has a price: the offer is usually well below what the home would fetch on the open market or at auction, and some reduce it again after a survey. Ask for the offer in writing, ask who is paying the legal fees, and check the firm belongs to a redress scheme before you sign anything.</p>
-<p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures honestly, with <a href="/fees">every fee published</a>.</p>`;
+<p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures, with <a href="/fees">every fee published</a>.</p>`;
 
   const faq = [[`How quickly can I sell my house ${inName}?`,
     (midDom != null ? `Homes for sale ${inName} today have been on the market for a middle time of ${plural(midDom, "day", "days")}. ` : "") + `On the open market, expect a few weeks to find a buyer and usually three months or more for the legal work. At auction the sale is binding on the day and usually completes 28 days later.`],
@@ -916,7 +916,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
   const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
 
   const h1 = `Sell your house fast in ${name}`;
-  const title = `Sell my house fast in ${name}: the honest options`;
+  const title = `Sell my house fast in ${name}: your options compared`;
   const desc = clip(`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ` + (midDom != null ? `Homes here have been for sale a middle time of ${midDom} days.` : `Homes here sold for a middle price of ${gbp(t.med)}.`), 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [];
@@ -928,7 +928,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
     meta: metaLine(t.built, t.latest),
     top: ways,
     body: speed + worth + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
-    toc, cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and an honest recommendation on the fastest route."],
+    toc, cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and our recommendation on the fastest route."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
@@ -953,7 +953,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <li><b>A free written valuation within one working day.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
 <li><b>Every fee published before you sign anything.</b> No sale, no fee, and no tie-in. <a href="/fees">See our fees</a>.</li>
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
-<li><b>WhatsApp when it suits you.</b> Message us on 0121 815 0208 and a real person replies.</li>
+<li><b>WhatsApp when it suits you.</b> Message us on 0121 815 0208 and we reply.</li>
 </ul>
 <p>We sell homes and do not do lettings. Read <a href="/our-promise">our 12 promises to sellers</a>, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>.</p>`;
 
@@ -995,7 +995,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
-<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you honestly which suits it. Read about <a href="/property-auction-${p.auction}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you which suits it. Read about <a href="/property-auction-${p.auction}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
 
   const faq = [[`Do you cover ${name}?`, `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
     [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}.`]];
@@ -1031,7 +1031,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
     body: sell + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
-    toc, cta: [`Selling in ${name}?`, "Start with a free valuation and an honest recommendation."],
+    toc, cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: p.built }) };
 }
@@ -1099,7 +1099,7 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
     body: body + faqHtml(faq) + near +
       `<p class="rp-note">General information for England and Wales, not legal or tax advice. Inheritance tax thresholds are from GOV.UK and were checked in ${builtMonth(built)}.</p>`,
     toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling an inherited property"], ["faq", "Questions people ask"]],
-    cta: ["Need a probate valuation?", "Free and in writing, with an honest view on the best way to sell."],
+    cta: ["Need a probate valuation?", "Free and in writing, with our view on the best way to sell."],
   });
   return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
 }
@@ -1151,7 +1151,7 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
     meta: metaLine(index.built, index.latest),
     top: `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>`,
     body, toc: [["towns", "Town and county reports"], ["postcodes", "Postcode reports"], ["how", "How we build these reports"], ["faq", "Questions people ask"]],
-    cta: ["Thinking of selling?", "Start with a free valuation and an honest recommendation."],
+    cta: ["Thinking of selling?", "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: index.built }) };
 }

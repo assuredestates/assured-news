@@ -9,7 +9,7 @@ const GQ_CSS = `<style id="gq-css">
 .gq-band{background:#fff;border-top:1px solid #E4DED1;padding:48px 0;margin:0;max-width:none}
 .gq-band .gq-in{max-width:860px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 </style>`;
-const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our auctions are launching soon.";
+const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is in late June 2027.";
 const GQ = {
   "/estate-agents-stoke-on-trent": [
     ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
@@ -35,7 +35,7 @@ const GQ = {
   "/estate-agents-staffordshire": [
     ["Are you an independent estate agent in Staffordshire?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover North Staffordshire?", 'Yes. We cover Stoke-on-Trent, Newcastle-under-Lyme, Kidsgrove, Leek and Cheadle, as well as Stafford, Stone, Lichfield, Cannock, Tamworth and Burton upon Trent. See the <a href="/areas">areas we cover</a>.'],
-    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our honest view on which suits it."]],
+    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our view on which suits it."]],
   "/estate-agents-wolverhampton": [
     ["Are you an independent estate agent in Wolverhampton?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover Wednesfield?", "Yes. We sell homes across Wolverhampton and the areas around it, including Wednesfield, Tettenhall, Penn, Bushbury and Bilston."],
