@@ -70,3 +70,28 @@ html.rs .tk2 .tk-n{transition:transform .3s}
 html.rs .tk2 li a.on .tk-n,html.rs .tk2 li a:hover .tk-n{transform:translateX(6px)}
 html.rs .tk2 li a.on::after,html.rs .tk2 li a:hover::after{transform:translateX(4px)}
 html.rs .tk-card strong{font:400 22px/1.25 var(--serif)!important;color:#fff!important}
+/* The Assured Estates Journal (thanby 21 Dec 2026) */
+html.rs .hx-home .egh-jn .jn-k{margin:0 0 12px!important;font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#2F4558!important}
+@media (min-width:1001px){
+html.rs .hx-home .egh-jn .egh-row{display:grid!important;grid-template-columns:1.3fr 1fr;grid-auto-rows:auto;gap:0 44px!important;overflow:visible!important}
+html.rs .hx-home .egh-jn .egh-row>a:first-child{grid-row:1/span 4;padding-bottom:30px!important}
+html.rs .hx-home .egh-jn .egh-row>a:first-child img.hx-nph{aspect-ratio:4/3}
+html.rs .hx-home .egh-jn .egh-row>a:first-child b{font-size:32px!important;line-height:1.2!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child){display:grid!important;grid-template-columns:170px 1fr;grid-template-rows:auto auto 1fr;column-gap:22px;padding:22px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;transform:none!important;align-content:start}
+html.rs .hx-home .egh-jn .egh-row>a:nth-child(2){padding-top:0!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child)>*{margin-left:0!important;margin-right:0!important;grid-column:2}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) img.hx-nph{grid-column:1;grid-row:1/span 3;width:170px;aspect-ratio:4/3;margin:0!important;height:auto}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) span{display:none}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) b{font-size:20px!important;margin:6px 0 6px!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) small{padding-top:0!important}
+}
+@media (max-width:1000px){
+html.rs .hx-home .egh-jn .egh-row{display:block!important;overflow:visible!important}
+html.rs .hx-home .egh-jn .egh-row>a:first-child{margin-bottom:18px!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child){display:grid!important;grid-template-columns:112px 1fr;column-gap:16px;padding:16px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;align-items:start;width:auto!important;min-width:0!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child)>*{margin-left:0!important;margin-right:0!important;grid-column:2}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) img.hx-nph{grid-column:1;grid-row:1/span 3;width:112px;aspect-ratio:1/1;margin:0!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) span{display:none}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) b{font-size:18px!important;margin:4px 0!important}
+html.rs .hx-home .egh-jn .egh-row>a:not(:first-child) small{padding-top:0!important}
+}
