@@ -90,6 +90,17 @@ const PX_PHOTO = {
   wolv2: ["1509881511796-3a0c5a059ec1", "West Park, Wolverhampton, from the air in autumn", "50% 50%"], bham2: ["1548860258-be5cfff4f165", "The Selfridges building at the Bullring, Birmingham", "50% 50%"],
   lichfield: ["1775883513933-c497c933821d", "The three spires of Lichfield Cathedral above a park with spring flowers", "50% 28%"], dudley: ["1615469309092-35a9530b2da0", "Canal basin and old works at the Black Country Living Museum in Dudley", "50% 50%"],
   warwick: ["1698515497507-31ea92e47607", "The towers of Warwick Castle in Warwickshire", "50% 45%"],
+  // Ten street and housing photos added 21 December 2026. General pages only: they are not of our towns, so no place name.
+  terr: ["1547638599-d4bf222cf5d1", "A brick terrace of cottages with climbing plants across the front", "50% 55%"],
+  semis: ["1596292748295-1ab106b1f5a2", "Red-brick semi-detached houses behind a hedge and a tree", "50% 55%"],
+  suburb: ["1784641337755-52a47cb15214", "A quiet street of brick houses and hedges", "50% 45%"],
+  cott: ["1776163656886-825a1923c743", "A row of brick cottages beside a green", "50% 45%"],
+  cott2: ["1776163656904-d71d1d6aea61", "A long terrace of brick cottages on a green", "50% 50%"],
+  newb: ["1710883727446-0bf5692fd709", "A newly built brick and weatherboard house", "50% 50%"],
+  newb2: ["1710883727426-0c9e50a5824a", "A newly built house with a timber car barn", "50% 50%"],
+  works: ["1615469309844-c6146a57332c", "Red-brick workshop gables in Birmingham", "50% 50%"],
+  oldst: ["1763236685771-5344bc239601", "An old street of painted and brick town houses", "50% 50%"],
+  door: ["1578730261175-0f096e896fe0", "A red front door framed by ivy", "50% 50%"],
   leam: ["1771153607888-b144a86a2d8f", "A church spire and red-brick houses above the river in Leamington Spa", "50% 50%"],
 };
 const pxU = (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&amp;q=72&amp;auto=format&amp;fit=crop";
@@ -284,7 +295,7 @@ const PX_STOP = '<i class="ae-hero-img" hidden></i>';
 Object.assign(PX_I, { gavel: "M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9", clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
   people: "M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5", scale: "M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" });
 // Guides with no town photo of their own get one of the site's real local street photos, by guide section.
-const PX_POOL = ["homes", "stoke2", "walsall", "leam", "solihull", "sutton", "stafford2", "coventry2", "wolv2", "bham", "bham2", "lichfield", "dudley", "warwick"];
+const PX_POOL = ["homes", "stoke2", "walsall", "leam", "solihull", "sutton", "stafford2", "coventry2", "wolv2", "bham", "bham2", "lichfield", "dudley", "warwick", "terr", "semis", "suburb", "cott", "cott2", "newb", "newb2", "works", "oldst", "door"];
 const PX_SEC = { "auction-basics": "walsall", buying: "homes", selling: "leam", "selling-situations": "homes", "legal-checks": "solihull", "finance-and-tax": "bham", "commercial-land-and-property-types": "walsall" };
 // The top of an ordinary page: where its breadcrumb, heading, first lines, facts and (if it follows them) its own photo are.
 function pxHead(b, head, body) {
