@@ -30,7 +30,7 @@ export function bookingMain(embed, shortUrl) {
 <p class="ae-bk-alt">Calendar not showing? <a href="${esc(open)}" target="_blank" rel="noopener">Open the booking page in a new tab</a>, call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
 <h2 id="next">What happens next</h2>
 <ol class="ae-bk-steps">
-<li><b>You get a confirmation email straight away</b><span>It has the date, the time and how to change it if you need to.</span></li>
+<li><b>We call you to confirm your booking</b><span>You also get an email straight away with the date, the time and how to change it if you need to.</span></li>
 <li><b>We visit your home</b><span>We look round, ask what you want from the sale and talk you through selling on the open market or at auction.</span></li>
 <li><b>Your written valuation within one working day</b><span>For both routes, with our recommendation. There is no obligation to go ahead.</span></li>
 </ol>
