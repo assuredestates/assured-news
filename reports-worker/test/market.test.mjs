@@ -6,7 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { summarise, listings, usable, show, refresh, forPage, KEEP_DAYS, FRESH_DAYS, COST, _test } from "../src/market.js";
-import { districtPage, townPage, merge, formCard } from "../src/render.js";
+import { districtPage as R_districtPage, townPage as R_townPage, merge, formCard } from "../src/render.js";
+// Table cells carry their column name (data-l) for the phone card layout; these checks look at the content.
+const noL = (o) => { if (o && typeof o.main === "string") o.main = o.main.replace(/ data-l="[^"]*"/g, ""); return o; };
+const districtPage = (...a) => noL(R_districtPage(...a));
+const townPage = (...a) => noL(R_townPage(...a));
+
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(here, "..", "..", "site-data", "reports", f), "utf8"));

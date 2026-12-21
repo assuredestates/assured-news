@@ -6,7 +6,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { summariseLocal, localMeta, refreshLocal, refreshFlood, localFor, whereIs, tidyPc, L_KEEP, _test } from "../src/local.js";
-import { townPage, districtPage, placePage, valuationPage } from "../src/render.js";
+import { townPage as R_townPage, districtPage as R_districtPage, placePage as R_placePage, valuationPage as R_valuationPage } from "../src/render.js";
+// Table cells carry their column name (data-l) for the phone card layout; these checks look at the content.
+const noL = (o) => { if (o && typeof o.main === "string") o.main = o.main.replace(/ data-l="[^"]*"/g, ""); return o; };
+const townPage = (...a) => noL(R_townPage(...a));
+const districtPage = (...a) => noL(R_districtPage(...a));
+const placePage = (...a) => noL(R_placePage(...a));
+const valuationPage = (...a) => noL(R_valuationPage(...a));
+
 import worker from "../src/index.js";
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "site-data", "reports");
