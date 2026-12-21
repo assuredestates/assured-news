@@ -5,7 +5,7 @@
 // OFF SWITCH: set RS_ON to false and the site goes back to the old look. Nothing else needs undoing.
 const RS_ON = true;
 let RS_ENV = {};
-const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/bd149f7abce85d8e338f94ef83ec6ea315a84693/site-media/sold/";
+const RS_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/ccaa84364abd914d4cbbe4abfb8025005a3b36f0/site-media/sold/";
 const RS_SOLD_DATA = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/sold/";
 const RS_SV = true;
 // Tab icon in the new look (20 Dec 2026): the icon addresses are answered here; RS_ICON_ON false gives the old files back.
@@ -232,7 +232,7 @@ async function rsSoldRoute(request, p, inner, env, ctx) {
 async function rsMedia(request, p, ctx) {
   const m = /^\/sold-media\/([a-z0-9-]+)\/([a-z0-9-]+\.(jpg|png))$/.exec(p);
   if (!m || (m[1] !== "auction-examples" && m[1] !== "site" && !RS_SOLD.some((x) => x.slug === m[1]))) return new Response("Not found", { status: 404 });
-  const key = new Request(new URL(request.url).origin + p + "?v=bd149f7abce85d8e338f94ef83ec6ea315a84693");
+  const key = new Request(new URL(request.url).origin + p + "?v=ccaa84364abd914d4cbbe4abfb8025005a3b36f0");
   let cache = null;
   try { cache = caches.default; const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
   const r = await fetch(RS_MEDIA + m[1] + "/" + m[2], { cf: { cacheTtl: 86400 * 30, cacheEverything: true } });
@@ -246,7 +246,7 @@ async function rsMedia(request, p, ctx) {
 async function rsVideo(request, p, ctx) {
   const m = /^\/site-video\/(hero-b|hero-b-phone)\.(mp4|webm|jpg)$/.exec(p);
   if (!m || (m[1] === "hero-b-phone" && m[2] !== "mp4")) return new Response("Not found", { status: 404 });
-  const key = new Request(new URL(request.url).origin + p + "?v=bd149f7abce85d8e338f94ef83ec6ea315a84693");
+  const key = new Request(new URL(request.url).origin + p + "?v=ccaa84364abd914d4cbbe4abfb8025005a3b36f0");
   let cache = null, full = null;
   try { cache = caches.default; full = await cache.match(key); } catch (e) {}
   if (!full) {
