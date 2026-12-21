@@ -116,32 +116,48 @@
   if(document.readyState==='complete') setTimeout(wire,800); else window.addEventListener('load',function(){ setTimeout(wire,800); });
 })();
 
-/* computer header dropdowns (21 Dec 2026) */
+/* computer header dropdowns (21 Dec 2026; photo card swap made reliable 21 Dec 12:25) */
 (function(){
 var nav=document.querySelector('.hx-words.nv');if(!nav)return;
 var t=null;
+function U(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=640&h=760&q=70';}
+function txt(f,q){var e=f.querySelector(q);return e?e.textContent:'';}
+function setd(f){var i=f.querySelector('img');f.__d={src:i?i.getAttribute('src'):'',k:txt(f,'small'),t:txt(f,'strong'),b:txt(f,'b'),h:f.getAttribute('href'),key:'def'};}
+function ofl(l){return {src:U(l.dataset.img),k:l.dataset.k||'',t:l.dataset.t||'',b:l.dataset.b?l.dataset.b+' \u2192':null,h:l.getAttribute('href'),key:l.dataset.img+'|'+(l.dataset.t||'')};}
+function show(f,d,quick){
+  if(!f||!d||!d.src||f.dataset.cur===d.key)return;
+  f.dataset.cur=d.key;var tok=(f.__tok||0)+1;f.__tok=tok;
+  function words(){if(f.__tok!==tok)return;f.querySelector('small').textContent=d.k;f.querySelector('strong').textContent=d.t;if(d.b&&f.querySelector('b'))f.querySelector('b').textContent=d.b;f.setAttribute('href',d.h);f.classList.remove('sw');}
+  if(quick){words();}else{f.classList.add('sw');setTimeout(words,150);}
+  var n=new Image();n.alt='';n.style.opacity='0';n.src=d.src;
+  f.insertBefore(n,f.querySelector('span'));
+  function go(){
+    if(f.__tok!==tok){n.remove();return;}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      if(f.__tok!==tok){n.remove();return;}
+      n.style.opacity='1';
+      setTimeout(function(){if(f.__tok!==tok)return;[].forEach.call(f.querySelectorAll('img'),function(x){if(x!==n)x.remove();});},380);
+    });});
+  }
+  if(n.complete&&n.naturalWidth)go();else{n.onload=go;n.onerror=function(){n.remove();};}
+}
 function open(i){[].forEach.call(nav.children,function(c){c.classList.toggle('on',c===i);});}
 [].forEach.call(nav.children,function(it){
-  it.addEventListener('mouseenter',function(){clearTimeout(t);if(!it.classList.contains('on')){var l0=it.querySelector('.nv-l');if(l0)swap(it.querySelector('.nv-f'),l0);}open(it);});
-  it.addEventListener('mouseleave',function(){t=setTimeout(function(){it.classList.remove('on');},180);});
+  var f=it.querySelector('.nv-f'),back=null;
+  if(f){setd(f);f.dataset.cur='def';f.__show=show;}
+  function reset(){clearTimeout(back);if(f)show(f,f.__d,true);}
+  it.addEventListener('mouseenter',function(){clearTimeout(t);if(!it.classList.contains('on'))reset();open(it);});
+  it.addEventListener('mouseleave',function(){t=setTimeout(function(){it.classList.remove('on');reset();},180);});
   it.querySelector('.nv-h').addEventListener('focus',function(){open(it);});
-  var f=it.querySelector('.nv-f');
+  if(!f)return;
+  f.addEventListener('mouseenter',function(){clearTimeout(back);});
   [].forEach.call(it.querySelectorAll('.nv-l'),function(l){
-    l.addEventListener('mouseenter',function(){swap(f,l);});
-    l.addEventListener('focus',function(){swap(f,l);});
+    function on(){clearTimeout(back);if(l.dataset.img)show(f,ofl(l));}
+    l.addEventListener('mouseenter',on);l.addEventListener('focus',on);
+    l.addEventListener('mouseleave',function(){clearTimeout(back);back=setTimeout(function(){show(f,f.__d);},160);});
   });
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')open(null);});
-function swap(f,l){
-  if(!f||!l.dataset.img||f.dataset.cur===l.dataset.img+l.dataset.t)return;
-  f.dataset.cur=l.dataset.img+l.dataset.t;
-  var old=f.querySelector('img'),n=new Image();n.alt='';
-  n.src='https://images.unsplash.com/photo-'+l.dataset.img+'?auto=format&fit=crop&w=640&h=760&q=70';
-  n.style.opacity='0';f.insertBefore(n,old.nextSibling);
-  f.classList.add('sw');
-  setTimeout(function(){f.querySelector('small').textContent=l.dataset.k;f.querySelector('strong').textContent=l.dataset.t;if(l.dataset.b)f.querySelector('b').textContent=l.dataset.b+' \u2192';f.href=l.getAttribute('href');f.classList.remove('sw');},180);
-  n.onload=function(){requestAnimationFrame(function(){n.style.opacity='1';setTimeout(function(){old.remove();},380);});};
-}
 })();
 /* recently sold nearby: show the visitor's nearest town first (thanby 21 Dec 2026) */
 (function(){
@@ -174,7 +190,7 @@ function swap(f,l){
         var l=ls[i],k='Week ending '+e.d.getDate()+' '+M[e.d.getMonth()];
         l.setAttribute('href',e.h);l.dataset.k=k;l.dataset.t=e.t;
         l.querySelector('small').textContent=k;l.querySelector('strong').textContent=e.t;
-        if(i===0){var f=p.querySelector('.nv-f');f.setAttribute('href',e.h);f.querySelector('small').textContent=k;f.querySelector('strong').textContent=e.t;f.dataset.cur='';}
+        if(i===0){var f=p.querySelector('.nv-f');if(f.__d){f.__d.h=e.h;f.__d.k=k;f.__d.t=e.t;}if(!f.dataset.cur||f.dataset.cur==='def'){f.setAttribute('href',e.h);f.querySelector('small').textContent=k;f.querySelector('strong').textContent=e.t;}}
       });
     }).catch(function(){});
   }
