@@ -137,7 +137,32 @@
   "li_pdf": "linkedin-pdfs/03-house-prices.pdf",
   "li_title": "House prices in 10 Midlands towns",
   "li_date": "29/12/2026",
-  "li_time": "08:30"
+  "li_time": "08:30",
+  "platforms": [
+   "fb"
+  ]
+ },
+ {
+  "id": "c03ig",
+  "kind": "post",
+  "date": "29/12/2026",
+  "time": "18:00",
+  "platforms": [
+   "ig"
+  ],
+  "media": [
+   "posts/03-house-prices-instagram/house-prices-ig-01.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-02.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-03.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-04.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-05.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-06.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-07.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-08.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-09.jpg",
+   "posts/03-house-prices-instagram/house-prices-ig-10.jpg"
+  ],
+  "ig": "What did homes really sell for in the last year?\n\nThe middle sold price in 10 towns across Staffordshire and the Midlands (HM Land Registry, 12 months to October 2026):\n\nStoke-on-Trent £165,000\nWalsall £210,000\nDudley £225,000\nCannock £230,000\nBirmingham £232,000\nWolverhampton £237,750\nStafford £250,000\nLichfield £335,000\nSolihull £365,000\nSutton Coldfield £377,500\n\nThe middle price means half of homes sold for more and half for less. Swipe for each town's dearest and most affordable postcodes, then check your own street free on our website: link in bio.\n\nWhich one surprised you?\n\n#HousePrices #StokeOnTrent #Birmingham #Wolverhampton #Solihull #Staffordshire #WestMidlands #PropertyMarket"
  },
  {
   "id": "v03",
