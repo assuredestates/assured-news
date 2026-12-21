@@ -15,7 +15,10 @@
 // Source, tests and pictures: site-blocks/polish/ in the assured-news repository.
 // OFF SWITCH: set PO2_ON to false. Nothing else needs undoing.
 const PO2_ON = true;
-const PO2_CSS = __CSS__;
+// Ease-of-use fixes (21 Dec 2026 evening): the hidden last tile of numbered lists, calculator note width, keyboard
+// access to the homepage sold strip. OFF SWITCH for this part only: set PO2_UX to false.
+const PO2_UX = true;
+const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '');
 const PO2_JS = __JS__;
 const PO2_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const PO2_SELL_IMG = 'https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?';
@@ -51,6 +54,8 @@ function po2Home(s) {
     const me = s.indexOf('</a>', mi);
     if (me !== -1 && me < ve) s = s.slice(0, mi) + s.slice(me + 4);
   }
+  // Recently sold strip: it scrolls sideways, so keyboard users need to be able to reach it (PO2_UX).
+  if (PO2_UX) s = po2Once(s, '<ul class="hx-sold-grid">', '<ul class="hx-sold-grid" tabindex="0" aria-label="Recently sold homes">');
   // Photo sizes: phones get about twice their width in pixels, computers about the card's width.
   s = po2All(s, 'sizes="(max-width:900px) 100vw, 55vw"', 'sizes="(max-width:700px) 75vw, (max-width:900px) 100vw, 33vw"', 3);
   s = po2All(s, 'sizes="(max-width:900px) 78vw, 45vw"', 'sizes="(max-width:700px) 50vw, (max-width:900px) 78vw, 45vw"', 1);

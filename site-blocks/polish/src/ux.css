@@ -1,0 +1,15 @@
+/* Ease-of-use fixes (asked 21 Dec 2026 20:19 UTC: keep improving the user experience). Turned on and off with PO2_UX in block.js. */
+/* 1. The last tile of a numbered list (li.px-dark: "Ready to sell?", "Ready to talk?", "All commercial guides") was
+      designed as a dark box with white text. A later style removes every tile's background, so its text was white
+      on a pale background and could not be seen (/how-we-market, -commercial, -auction, /commercial).
+      Now it reads like the other tiles, in dark text, with an arrow to show it is the next step. */
+html body:not(#po2-x):not(#en-x):not(#en-y):not(#en-z) ul.px-tiles>li.px-dark{background:none !important}
+html body:not(#po2-x) ul.px-tiles>li.px-dark b{color:#1E2328}
+html body:not(#po2-x) ul.px-tiles>li.px-dark span{color:#56606A}
+html body:not(#po2-x) ul.px-tiles>li.px-dark b::after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s ease}
+html body:not(#po2-x) ul.px-tiles>li.px-dark a:hover b::after,html body:not(#po2-x) ul.px-tiles>li.px-dark a:focus-visible b::after{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){html body:not(#po2-x) ul.px-tiles>li.px-dark b::after{transition:none}}
+/* 2. Calculator page note ("These results are a guide...") ran to about 120 letters a line on computers. */
+html.rs main .cx-note p{max-width:76ch}
+/* 3. Homepage "Recently sold" strip can now be scrolled with the keyboard (it gets tabindex in block.js); show where focus is. */
+html.rs .hx-home .hx-sold-grid:focus-visible{outline:2px solid #1E2328;outline-offset:4px}
