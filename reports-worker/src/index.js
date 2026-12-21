@@ -24,7 +24,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, sellAuctionPage, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
@@ -146,7 +146,7 @@ export default {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
     const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) ||
-      agents || /^\/probate-valuation\/?$/i.test(raw);
+      agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
 
@@ -177,6 +177,7 @@ export default {
       const base = origin(env, req);
       const index = await data(env, "index.json");
       if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
+      if (p === "/sell-at-auction") return respond(env, req, sellAuctionPage(index, base));
       if (agents) {
         const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
         const has = new Set(index.districts.map((d) => d.d));

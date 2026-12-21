@@ -262,7 +262,7 @@ const goBar = (index, key) => (!index || !index.districts ? "" : `<form class="r
 
 // Long sections fold away behind their heading, so the figures and charts come first. The first two sections of a page
 // and the ones people come for (prices, streets, the comparison, questions) stay open. Folded text is still in the page.
-const OPEN_IDS = new Set(["types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "prices", "towns"]);
+const OPEN_IDS = new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "prices", "towns"]);
 export function foldBody(body) {
   let n = 0;
   return body.split(/(?=<h2 id=")/).map((part) => {
@@ -289,7 +289,7 @@ const cardImg = (id) => { const u = (w) => `https://images.unsplash.com/photo-${
   return `<img src="${u(640)}" srcset="${u(480)} 480w, ${u(640)} 640w, ${u(960)} 960w" sizes="(max-width:760px) 36vw, 380px" alt="" width="640" height="400" loading="lazy" onerror="this.remove()">`; };
 function nextCards(n = {}) {
   const a = n.area || ["/market-reports", "Every area", "House price reports for every town and postcode", ""];
-  const cards = [[a[0], a[1], a[2], CARD_TOWN[a[3]] || "1689867373120-355ce130d485"],
+  const cards = n.cards || [[a[0], a[1], a[2], CARD_TOWN[a[3]] || "1689867373120-355ce130d485"],
     ["/price-guide", "Sold prices", "Search every sale on your street", "1632301819487-d4677ed93fe2"],
     n.route ? ["/which-route", "Five questions", "Estate agency or auction: which suits you?", "1762523454393-517bd0d99729"]
       : ["/instant-valuation", "Two minutes", "Get an instant valuation of your home", "1761474911445-3e5b46b50f3f"]];
@@ -606,7 +606,7 @@ function localByPostcode(dists, all, place, hasReport) {
     `<p class="rp-note">Police-recorded crime and state schools by postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents.</p>`;
 }
 
-const ctaBand = (h, p) => `<div class="wrap"><div class="cta"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="/sell#form">Book a free valuation</a></div></div>`;
+const ctaBand = (h, p, href = "/sell#form", label = "Book a free valuation") => `<div class="wrap"><div class="cta"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="${href}">${esc(label)}</a></div></div>`;
 
 function ld(base, path, crumbs, faq, page) {
   const g = [{ "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + href })) },
@@ -667,12 +667,12 @@ ${crumbsHtml(o.crumbs)}
 <h1>${esc(o.h1)}</h1>
 <p class="lede">${o.lede}</p>
 <div class="meta">${o.meta.map((m) => `<span>${m}</span>`).join("")}</div>
-${goBar(o.index, o.px && o.px.key)}${o.top || ""}
+${o.noGo ? "" : goBar(o.index, o.px && o.px.key)}${o.top || ""}
 <div class="rp-body">
 ${foldBody(o.body)}
 </div></article>
 ${aside(o.toc)}
-</div></div>${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1])}${JS}`;
+</div></div>${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1], o.cta[2], o.cta[3])}${JS}`;
 }
 
 const metaLine = (built, latest) => [`<b>Updated:</b> ${builtMonth(built)}`, `Sales to ${monthOf(latest)}`, "Source: HM Land Registry"];
@@ -1317,6 +1317,71 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
   return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
 }
 
+// ---------- /sell-at-auction: the pillar page for selling at auction (SEO plan, thanby 21 Dec 2026) ----------
+const AUCTION_NAMES = { "birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry", "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield", "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull", "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent", "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire", "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton" };
+const SELL_AUCTION_CHECKED = "2026-12-21";
+export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
+  const path = "/sell-at-auction", built = SELL_AUCTION_CHECKED;
+  const steps = `<div class="rp-ways">
+<div><em>Step 1</em><b>Free appraisal</b><span>We look at the property and give you a guide price for auction and a figure for the open market, so you can compare.</span><a href="/auctions/appraisal">Book a free appraisal</a></div>
+<div><em>Step 2</em><b>Legal pack and marketing</b><span>We get the legal pack ready, then list the lot online and show buyers round for about four weeks.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
+<div><em>Step 3</em><b>Sold on the day</b><span>If bidding passes your reserve, contracts exchange when the auction ends. Completion normally follows 28 days later.</span><a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>
+</div>`;
+  const g = (u, t) => `<a href="/guides/${u}">${t}</a>`;
+  const body = `<h2 id="how">How selling at auction works</h2>
+<p>At auction, buyers do their checks before they bid. When the hammer falls, or the online timer ends, the highest bidder above the reserve is legally committed: contracts exchange there and then, the buyer pays a deposit, and completion normally follows 28 days later. That is why auction suits sellers who want a fixed date and a committed buyer.</p>
+<ul class="rp-pts">
+<li><b>Guide price and reserve.</b> The guide shows buyers where bidding may start. The reserve is the lowest figure you will accept, agreed with you and kept private. ${g("guide-price-vs-reserve-price", "Guide price and reserve price explained")}.</li>
+<li><b>The legal pack.</b> Title, searches and the special conditions of sale, ready before marketing starts so buyers can bid with confidence. It is included in our fee. ${g("what-is-in-an-auction-legal-pack", "What goes in an auction legal pack")}.</li>
+<li><b>Two ways to run the sale.</b> A traditional auction exchanges on the day. The modern method gives the buyer longer to complete. ${g("traditional-vs-modern-method-auction", "Traditional or modern method")}.</li>
+<li><b>Offers before and after.</b> Good offers can come in before the auction, and a lot that does not sell can still be sold straight afterwards. ${g("pre-auction-offers-and-unsold-lots", "Pre-auction offers and unsold lots")}.</li>
+</ul>
+
+<h2 id="cost">What it costs to sell at auction</h2>
+<p>Our auction fee is 1.5% + VAT of the sale price, with a minimum of \u00a32,000 + VAT, and it is only due when the property sells. There is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
+
+<h2 id="auction-suits">Which properties suit auction</h2>
+<ul class="rp-pts">
+<li><b>Homes that need work.</b> Many mortgage lenders will not lend on a property without a working kitchen or bathroom, so cash buyers and investors at auction are often the best market.</li>
+<li><b>Tenanted homes.</b> Investors buy with the tenant in place. ${g("tenants-in-situ-or-vacant-possession", "Tenants in situ or vacant possession")}.</li>
+<li><b>Inherited homes.</b> Executors get a fixed timetable and a committed buyer. Read about <a href="/probate-property-auction">probate property auctions</a> and ${g("selling-before-probate-is-granted", "selling before probate is granted")}.</li>
+<li><b>Unusual property.</b> Land, plots, mixed-use and homes that are hard to value can find their price in open bidding.</li>
+</ul>
+<p>Not every home suits auction. A well-presented family home with mortgage buyers will often sell for more on the open market. ${g("is-auction-right-for-my-property", "Is auction right for your property?")}, or try the <a href="/calculators/auction-or-estate-agent">auction or estate agent calculator</a>.</p>
+
+<h2 id="auction-guides">Our guides to selling at auction</h2>
+<div class="rp-ch">${g("auction-basics", "Auction basics")}${g("tips-for-a-successful-auction-sale", "Tips for a successful sale")}${g("what-happens-on-auction-day", "What happens on auction day")}${g("property-auctions-stoke-on-trent", "Auctions in Stoke-on-Trent")}${g("selling-at-auction-solihull", "Selling at auction in Solihull")}</div>
+
+<h2 id="auction-near">Selling at auction near you</h2>
+<p>We sell across Staffordshire and the Midlands. Our first auction is in late June 2027.</p>
+<div class="rp-ch">` + Object.entries(AUCTION_NAMES).map(([slug, name]) => `<a href="/property-auction-${slug}">${esc(name)}</a>`).join("") + `</div>`;
+  const faq = [
+    ["How long does it take to sell a house at auction?", "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, exchange when the auction ends, and completion normally 28 days later."],
+    ["What does it cost to sell at auction with Assured Estates?", "Our fee is 1.5% + VAT of the sale price, with a minimum of \u00a32,000 + VAT, due only when the property sells. There is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Your solicitor charges separately for handling the sale."],
+    ["What is a reserve price?", "The lowest price you will accept, agreed with us before the auction and kept private. If bidding does not reach it, the property is not sold."],
+    ["Can I sell before the auction?", "Yes. If a buyer makes a strong offer before the auction and you accept it, the sale can go ahead on auction terms."],
+    ["When is your first auction?", "Our first auction is in late June 2027. You can book a free appraisal now."],
+  ];
+  const h1 = "Selling a property at auction";
+  const title = "Selling a Property at Auction: How It Works and Costs";
+  const desc = "How selling a house at auction works in Staffordshire and the Midlands: guide and reserve prices, the legal pack, our fee and which homes suit auction.";
+  const crumbs = [["Home", "/"], ["Auctions", "/auctions"], ["Selling at auction", path]];
+  const main = frame({
+    index, crumbs, h1,
+    lede: "Auction gives you a fixed date and a buyer who is committed when the bidding ends. This page covers how it works, what it costs and which properties suit it, with links to each of our auction guides.",
+    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "Fee 1.5% + VAT, min \u00a32,000 + VAT", "First auction late June 2027"],
+    top: steps,
+    body: body + faqHtml(faq),
+    toc: [["how", "How it works"], ["cost", "What it costs"], ["auction-suits", "Which properties suit auction"], ["auction-guides", "Our auction guides"], ["auction-near", "Near you"], ["faq", "Questions people ask"]],
+    noGo: true,
+    next: { cards: [["/auctions/appraisal", "Free appraisal", "Get a guide price for auction and the open market", "1689867373120-355ce130d485"],
+      ["/calculators/auction-or-estate-agent", "Calculator", "Auction or estate agent: which leaves you more?", "1632301819487-d4677ed93fe2"],
+      ["/which-route", "Five questions", "Estate agency or auction: which suits you?", "1762523454393-517bd0d99729"]] },
+    cta: ["Thinking of selling at auction?", "A free appraisal gives you a guide price for auction and a figure for the open market.", "/auctions/appraisal", "Book a free appraisal"],
+  });
+  return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
+}
+
 export function hubPage(index, base = "https://assuredestates.co.uk") {
   const month = monthOf(index.latest), path = "/market-reports";
   const towns = index.towns.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -1397,7 +1462,7 @@ export function sitemapXml(index, base = "https://assuredestates.co.uk", streets
   const added = index.added || {}, at = (k) => (added[k] && added[k] > index.built ? added[k] : index.built);
   const urls = [["/market-reports", index.built], ...index.towns.map((t) => [townUrl(t.slug), at("t:" + t.slug)]), ...index.districts.map((d) => [distUrl(d.d), at("d:" + d.d)]),
     ...index.towns.map((t) => [valUrl(t.slug), at("t:" + t.slug)]), ...index.towns.map((t) => [fastUrl(t.slug), at("t:" + t.slug)]),
-    ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]), ["/probate-valuation", index.built],
+    ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]), ["/probate-valuation", index.built], ["/sell-at-auction", "2026-12-21"],
     ...Object.keys(streets).flatMap((d) => streets[d].map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `\n</urlset>\n`;

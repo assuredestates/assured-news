@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, placePage, probatePage, sellAuctionPage, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,7 +21,7 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 
 const index = read("index.json");
 const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)), ...index.towns.map((t) => sellFastPage(read(`town/${t.slug}.json`), index)),
-  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index)];
+  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index), sellAuctionPage(index)];
 const streets = read("street/index.json");
 const streetPages = Object.keys(streets).flatMap((d) => { const sd = read(`street/${d}.json`); return streets[d].map((u) => streetPage(sd, u, index)); });
 const nReports = pages.length;
@@ -32,7 +32,7 @@ const isPlace = (p) => index.places.some((x) => p.path === "/estate-agents-" + x
 const mainSite = new Set(index.towns.flatMap((t) => ["/estate-agents-" + t.slug, "/property-auction-" + t.slug]));
 
 test("there is a page for the hub, every town (report and valuation), every postcode, every neighbourhood and probate valuations", () => {
-  assert.equal(nReports, 1 + 3 * index.towns.length + index.districts.length + index.places.length + 1);
+  assert.equal(nReports, 1 + 3 * index.towns.length + index.districts.length + index.places.length + 2);   // + probate valuation + selling at auction
   assert.equal(streetPages.length, index.street_pages);
   assert.ok(streetPages.length >= 1000);
   assert.ok(index.places.length >= 10);
@@ -47,14 +47,17 @@ test("every page is complete and tidy", () => {
     assert.equal((p.main.match(/<h1[\s>]/g) || []).length, 1, where + ": one h1");
     assert.ok(!/undefined|NaN|\bnull\b|\[object/.test(p.main), where + ": no blanks leaking into the page");
     assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
-    assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
+    // only /sell-at-auction states a fee: our published auction fee (1.5% + VAT, min £2,000 + VAT), as /fees and the auction pages do
+    if (p.path === "/sell-at-auction") assert.ok(p.main.includes("1.5% + VAT") && !/\b1% \+ VAT/.test(p.main), where + ": auction fee only");
+    else assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
     if (!isPlace(p)) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");
     assert.ok(p.title.length >= 20 && p.title.length <= 70, where + ": title length " + p.title.length);
     assert.ok(p.desc.length >= 70 && p.desc.length <= 160, where + ": description length " + p.desc.length);
     assert.ok(!titles.has(p.title), where + ": title is unique"); titles.add(p.title);
     assert.ok(!descs.has(p.desc), where + ": description is unique"); descs.add(p.desc);
-    if (where !== "/probate-valuation") assert.ok(p.main.includes("Contains HM Land Registry data"), where + ": licence line");
-    assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
+    if (where !== "/probate-valuation" && where !== "/sell-at-auction") assert.ok(p.main.includes("Contains HM Land Registry data"), where + ": licence line");
+    if (where === "/sell-at-auction") assert.ok(p.main.includes('href="/auctions/appraisal"') && p.main.includes('href="tel:'), where + ": ways to enquire");
+    else assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
     for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports|house-valuation-|estate-agents-|property-auction-|probate-valuation)[^"#]*)/g)) assert.ok(known.has(m[1]) || mainSite.has(m[1]), where + ": link to a page that exists: " + m[1]);
     for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
     const ids = [...p.main.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -277,6 +280,9 @@ test("pages open with a postcode box, fold long sections, and end with three car
     assert.equal((p.main.match(/class="rp-next-g">[\s\S]*?<\/nav>/)[0].match(/<a href="\//g) || []).length, 3, p.path + ": three cards");
     assert.equal((p.main.match(/<details class="rp-fold">/g) || []).length, (p.main.match(/<\/details>/g) || []).length - (p.main.match(/<details class="rp-faq"/g) || []).length, p.path + ": every fold closes");
   }
+  // the selling-at-auction guide has no postcode box (it is not about sold prices) but keeps the three cards
+  const sa = sellAuctionPage(index);
+  assert.ok(!sa.main.includes('<form class="rp-go"') && (sa.main.match(/class="rp-next-g">[\s\S]*?<\/nav>/)[0].match(/<a href="\//g) || []).length === 3);
   // The first two sections and the ones people come for stay open; the rest fold, with the heading kept as it was.
   const f = foldBody('<h2 id="a">A</h2><p>1</p><h2 id="b">B</h2><p>2</p><h2 id="now">N</h2><p>3</p><h2 id="faq">Q</h2><p>4</p><h2 id="selling">S</h2><p>5</p>');
   assert.equal(f, '<h2 id="a">A</h2><p>1</p><h2 id="b">B</h2><p>2</p><details class="rp-fold"><summary><h2 id="now">N</h2></summary><p>3</p></details><h2 id="faq">Q</h2><p>4</p><details class="rp-fold"><summary><h2 id="selling">S</h2></summary><p>5</p></details>');
