@@ -14,8 +14,11 @@ no credit, and never beside "our team" or "founders" wording.
 
 ## Files
 
-- `site-media/photos/viewings/<name>-<width>.jpg`: 640, 1024 and 1536 wide (front-door 640 and 1024), JPEG,
-  made from the owner's PNGs. `MEDIA_SHA` pins the commit the Worker reads them from.
+- `site-media/photos/viewings/<name>-<width>.jpg`: 640, 1024 and 1536 wide JPEG, made from the owner's PNGs
+  (originals in `src/`). The three shown wide were doubled with OpenCV's EDSR 2x super-resolution model (Thanby asked
+  for sharper photos, 21 Dec): mews and townhouse also come at 2400, front-door at 1536 and 2048 (its 1024 crop of
+  the portrait original, doubled). Garden and doorstep are shown at most 720 px wide, so 1536 is already enough.
+  `MEDIA_SHA` pins the commit the Worker reads them from.
 - The Worker serves them at `/site-photos/viewings/<name>-<width>.jpg` (from raw.githubusercontent.com at that
   commit, edge cache 30 days, `immutable`). Any other name or width goes on to the rest of the Worker (404 page).
 
