@@ -436,7 +436,7 @@ const sourceNote = (built, extra = "") =>
 
 function aside(toc) {
   return `<aside class="side">
-<div class="box" data-rp-form><h3>Free valuation</h3><p>A written valuation within one working day, from sold prices near you. No obligation.</p><a class="btn block" href="/sell#form">Request my free valuation</a><p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p></div>
+<div class="box" data-rp-form><h3>Free valuation</h3><p>A written valuation within 72 hours, from sold prices near you. No obligation.</p><a class="btn block" href="/sell#form">Request my free valuation</a><p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p></div>
 <div class="box toc"><h3 style="font-size:18px">On this page</h3>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</div>
 </aside>`;
 }
@@ -722,7 +722,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   }
 
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
-<p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
+<p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within 72 hours, built from the same sold prices you see here.</p>
 <p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="${auctionUrl(t.slug)}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
 
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
@@ -817,7 +817,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
   }
 
   const selling = `<h2 id="selling">What this means if you are selling in ${D}</h2>
-<p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within one working day, built from the same sold prices you see here.</p>
+<p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within 72 hours, built from the same sold prices you see here.</p>
 <p>See the three ways to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>` +
     (d.places && d.places.length ? `<p>We also have a page for our ${placeLinks(d.places)}.</p>` : "");
 
@@ -921,7 +921,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
     `<p>See the full <a href="${distUrl(D)}">${D} house price report</a> for every street, the market right now, and schools, crime and flood risk. You can also check the <a href="${FLOOD_URL}" rel="noopener">long-term flood risk for any address</a> on GOV.UK.</p>`;
 
   const selling = `<h2 id="selling">If you are selling on ${esc(S)}</h2>
-<p>What your neighbours' homes sold for is the best starting point, but two homes on the same street can sell tens of thousands of pounds apart: size, condition, plot and parking all move the figure. We send a free written valuation within one working day, built from these sales and from what is for sale near you now.</p>
+<p>What your neighbours' homes sold for is the best starting point, but two homes on the same street can sell tens of thousands of pounds apart: size, condition, plot and parking all move the figure. We send a free written valuation within 72 hours, built from these sales and from what is for sale near you now.</p>
 <p><a href="/instant-valuation">Get an instant online estimate</a>, see the ways to get a <a href="${valUrl(sd.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>, or read about <a href="${agentsUrl(sd.town)}">selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(sd.town_name)}</a>.</p>`;
 
   const faq = [[`What is the average house price on ${S}, ${D}?`,
@@ -929,7 +929,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
   [`How many homes have sold on ${S}?`, `${num(s.n)} in the two years to ${month}, and ${num(sales.length)} since ${ymOf(first[0])}, on HM Land Registry's records.`],
   [`What was the most recent sale on ${S}?`, `The latest on record was ${TYPE_A[last[2]] || "a home"} sold for ${gbp(last[1])} in ${ymOf(last[0])}. Sales take a few weeks to a few months to reach the register.`],
   [`What kind of homes are on ${S}?`, types.length === 1 ? `Every home sold there in the last two years was ${TYPE_A[topType.t]}.` : `Going by the last two years of sales, mostly ${TYPE_PL[topType.t].toLowerCase()}: ${num(topType.n)} of ${num(s.n)} sales.` + (s.new ? " Most of those sales were brand-new homes." : "")],
-  [`What is my home on ${S} worth?`, `Sold prices on your own street are the best guide, but size, condition and plot change the figure from one home to the next. We send a free written valuation within one working day.`]];
+  [`What is my home on ${S} worth?`, `Sold prices on your own street are the best guide, but size, condition and plot change the figure from one home to the next. We send a free written valuation within 72 hours.`]];
 
   const near = `<h2 id="nearby">Other streets in ${D}</h2><div class="rp-ch">` + (s.near || []).map((n) => `<a href="${streetUrl(D.toLowerCase() + "/" + n.u)}">${esc(n.s)} <small>${gbp(n.med)}</small></a>`).join("") +
     `<a href="${distUrl(D)}">All ${D} streets</a><a href="${townUrl(sd.town)}">${esc(sd.town_name)} house prices</a></div>` +
@@ -1002,7 +1002,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 
   const ways = `<div class="rp-ways">
 <div><em>About a minute</em><b>Instant online estimate</b><span>A price range from homes that sold within a quarter of a mile of yours. A starting point, with no visit needed.</span><a href="/instant-valuation">Get an instant estimate</a></div>
-<div><em>Within one working day</em><b>Written valuation</b><span>One of us checks the sold prices near you and sends you a figure in writing. Free, with no obligation.</span><a href="/sell#form">Request a written valuation</a></div>
+<div><em>Within 72 hours</em><b>Written valuation</b><span>One of us checks the sold prices near you and sends you a figure in writing. Free, with no obligation.</span><a href="/sell#form">Request a written valuation</a></div>
 <div><em>At your home</em><b>Valuation visit</b><span>We see the things no data can: condition, layout, extensions, the street itself. This is the figure to rely on before you sell.</span><a href="/sell#form">Book a free visit</a></div>
 </div>`;
 
@@ -1041,7 +1041,7 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
     `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}. Your own home depends on its type, size, street and condition, so use the instant estimate for a range and a written valuation or a visit for a figure.`],
   [`Is a house valuation ${inName} free?`, `Yes. Our online estimate, written valuation and valuation visit are all free, and there is no obligation to sell with us.`],
   ["How accurate is an online house valuation?", "It is a starting point. It uses sold prices near you, but it cannot see condition, extensions, the layout or which side of the street you are on. We give a range online and confirm a figure in writing or at a visit."],
-  ["How long does a written valuation take?", "We send it within one working day of your request."]];
+  ["How long does a written valuation take?", "We send it within 72 hours of your request."]];
   if (core.length >= 2) faq.push([`Which ${name} postcode has the highest house prices?`, `${dear.d} (${dear.name}) has the highest middle sold price, at ${gbp(dear.med)}. ${cheap.d} (${cheap.name}) has the lowest, at ${gbp(cheap.med)}.`]);
 
   const near = `<h2 id="nearby">Valuations in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${valUrl(n.slug)}">House valuation in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
@@ -1120,7 +1120,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
   [`What is the fastest way to sell a house ${inName}?`, `A cash buyer or an auction. A cash buying company is quickest but usually pays well below market value. Auction gives a fixed date and competing bidders. Our first auction is in late June 2027.`],
   [`Can you buy my house for cash?`, `No. We are estate agents and auctioneers, so we do not buy homes ourselves. We market your home to cash buyers and investors as well as to buyers with a mortgage, and tell you plainly which route we would choose.`],
   [`Will I get less money if I sell fast?`, `Not always. A well-priced home often sells quickly for full value. The price falls when you need a fixed date within weeks, because fewer buyers can move that fast.`],
-  [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. Your own home depends on its type, size, street and condition. Our written valuation is free and arrives within one working day.`]];
+  [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. Your own home depends on its type, size, street and condition. Our written valuation is free and arrives within 72 hours.`]];
 
   const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a></div>`;
 
@@ -1161,7 +1161,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   const sell = `<h2 id="sell">Selling a home in ${esc(name)} with us</h2>
 <p>We are an independent estate agent, owned and run by its founders. We sell homes in ${esc(name)} on the open market, and this is what you can expect from us.</p>
 <ul class="rp-pts">
-<li><b>A free written valuation within one working day.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
+<li><b>A free written valuation within 72 hours.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
 <li><b>Every fee published before you sign anything.</b> No sale, no fee. <a href="/fees">See our fees</a>.</li>
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
 <li><b>Call or WhatsApp, whichever suits you.</b> <a href="tel:+441218150208">Call 0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</li>
@@ -1202,7 +1202,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     : `These live figures are for the whole of ${D}, which is wider than ${esc(name)}. The sold prices above are for ${esc(name)} alone.`);
 
   const worth = `<h2 id="worth">What is your home in ${esc(name)} worth?</h2>
-<p>There are three free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">written valuation</a> comes from one of us within one working day. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself.</p>
+<p>There are three free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">written valuation</a> comes from one of us within 72 hours. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself.</p>
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
@@ -1213,7 +1213,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   if (p.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     (p.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(p.med)}.` : `The middle sold price is ${p.chg > 0 ? "up" : "down"} ${pctAbs(p.chg)} on the 12 months before: ${gbp(p.prev)} then, ${gbp(p.med)} now.`) +
     (few ? ` With ${num(p.n)} sales in the year, the figure moves with the mix of homes sold as well as with prices.` : "")]);
-  faq.push([`How much is my house in ${name} worth?`, `Start with our instant online estimate, which uses sold prices within a quarter of a mile of your home and gives a range. For a figure, ask for a free written valuation, which we send within one working day, or book a visit.`]);
+  faq.push([`How much is my house in ${name} worth?`, `Start with our instant online estimate, which uses sold prices within a quarter of a mile of your home and gives a range. For a figure, ask for a free written valuation, which we send within 72 hours, or book a visit.`]);
   if (p.top && p.top.length) faq.push([`Which is the most expensive street in ${name}?`,
     `Of streets with at least three sales in the last two years, ${p.top[0].s} had the highest middle price, at ${gbp(p.top[0].med)}.` + (p.top[0].new ? " Most of those sales were brand-new homes." : "")]);
   if (nowSec) faq.push(...marketFaq(live, D).slice(0, 1));
@@ -1228,7 +1228,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   const h1 = `Estate agents in ${p.full}`;
   const title = [h1 + ": clear fees, no sale no fee", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp(p.med)} in the year to ${month}.`;
-  const descFull = descLead + " Free written valuation in one working day, no sale no fee.";
+  const descFull = descLead + " Free written valuation within 72 hours, no sale no fee.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, no sale no fee.", 158);
   const crumbs = [["Home", "/"], ["Areas we cover", "/areas"], [par.name, `/estate-agents-${p.agents}`], [name, path]];
   const toc = [["sell", "Selling with us"], ["about", `About ${name}`], ["prices", "House prices"]];
@@ -1239,7 +1239,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   const main = frame({
     index,
     crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
-    lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within one working day, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
+    lede: `We sell homes in ${esc(name)} on the open market, with a free written valuation within 72 hours, every fee published and no sale, no fee. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
     body: sell + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),

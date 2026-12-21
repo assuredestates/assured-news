@@ -267,6 +267,11 @@ test("wording the owner ruled out is on no page: 'honest', 'real person', 'launc
   for (const p of pages) assert.ok(!/\bhonest(ly|y)?\b|real person|launching soon|\bwe reply\b/i.test(p.main + " " + p.title + " " + p.desc), p.path);
 });
 
+test("valuations are promised within 72 hours, never within one working day (owner, 21 Dec 2026)", () => {
+  for (const p of pages) assert.ok(!/(one|1) working day/i.test(p.main + " " + p.title + " " + p.desc), p.path);
+  assert.ok(pages.some((p) => p.main.includes("within 72 hours")), "the new wording is on the pages");
+});
+
 test("pages open with a postcode box, fold long sections, and end with three cards", async () => {
   const { foldBody, cmpHtml } = await import("../src/render.js");
   const d = districtPage(read("district/ST4.json"), index), t = townPage(read("town/stoke-on-trent.json"), index);
