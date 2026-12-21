@@ -114,7 +114,7 @@ function po2Li(s, path) {
   s = po2All(s, 'enquiries@assuredestates.co.uk</a></div><div class="aef-cta">', 'enquiries@assuredestates.co.uk</a><a class="aef-li"' + a + '>Follow us on LinkedIn</a></div><div class="aef-cta">', 1);
   const q = a.split('"').join('\\"');
   s = po2All(s, 'enquiries@assuredestates.co.uk<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 'enquiries@assuredestates.co.uk<\\u002Fa><a class=\\"aef-li\\"' + q + '>Follow us on LinkedIn<\\u002Fa><\\u002Fdiv><div class=\\"aef-cta\\">', 1);
-  if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>LinkedIn</span><a' + a + '>Follow us on LinkedIn</a></li> <li><span>Opening hours</span>', 1);
+  if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>LinkedIn</span><a' + a + '>Follow us</a></li> <li><span>Opening hours</span>', 1);
   if (path === '/about') s = po2All(s, 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p>', 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>. You can also follow us on <a' + a + '>LinkedIn</a>.</p>', 1);
   return s;
 }
