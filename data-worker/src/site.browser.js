@@ -47,6 +47,23 @@
       ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
       ".ae-rate b{white-space:nowrap}",
       ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      "html body .ae-nr{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}",
+      "html body .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a545e;margin:0 0 14px}",
+      "html body .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      "html body .ae-nr-t{background:#fff;border:1px solid #e1e6eb;border-radius:10px;padding:14px 16px 13px}",
+      "html body .ae-nr-t b{display:block;font-size:30px;line-height:1.1;font-weight:600;color:#1e2328;margin:0 0 8px}",
+      "html body .ae-nr-t span{display:block;font-size:15px;line-height:1.4;color:#1e2328}",
+      "html body .ae-nr-t small{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px}",
+      "html body .ae-nr-f{font-size:13px;line-height:1.55;color:#5b6570;margin:16px 0 0}",
+      "html body .ae-book{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:22px 0 26px;padding:18px 20px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa}",
+      "html body .ae-book-tx b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:#1e2328;margin:0 0 4px}",
+      "html body .ae-book-tx span{display:block;font-size:14.5px;line-height:1.5;color:#4a545e}",
+      "html body a.ae-book-btn{flex:none;display:inline-block;background:#2f4558;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:14px 20px;border-radius:8px;white-space:nowrap}",
+      "html body a.ae-book-btn:hover{background:#22364a;color:#fff}",
+      "html body .ae-book-alt{font-size:14px;line-height:1.5;margin:12px 0 0;text-align:center;color:#4a545e}",
+      "html body .ae-book-alt a{color:#2f4558;text-decoration:underline;font-weight:600}",
+      "@media (max-width:640px){html body .ae-book{display:block;padding:16px}html body a.ae-book-btn{display:block;text-align:center;margin-top:14px}}",
+      "@media (max-width:640px){html body .ae-nr{padding:16px 16px 14px;margin:24px 0 30px}html body .ae-nr-g{grid-template-columns:1fr;gap:10px}html body .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}html body .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}html body .ae-nr-t span,html body .ae-nr-t small{grid-column:2;margin:0}}",
       ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
       ".ae-tile{border:1px solid #c9d2db;padding:12px 12px 10px;background:#fff}",
       ".ae-tile b{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}",
@@ -59,6 +76,11 @@
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
+      ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
+      ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
+      ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
+      // Area pages number their own lists with ::before counters; these lists stay plain.
+      "ul.ae-st.ae-st>li::before,ul.ae-st.ae-st>li::after{content:none!important;display:none!important}ul.ae-st.ae-st>li{counter-increment:none!important;list-style:none!important;padding:9px 14px!important;margin:0!important}",
       ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
       ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
       "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
@@ -71,6 +93,7 @@
       ".ae-epc b{text-align:right}",
       ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
       ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-home .ae-ctb{background:#eef1f4;color:#1e2328;border:1px solid #c9d2db}.ae-home p.ae-src:not(#ae-x){font-size:12.5px;color:#5b6570;margin-top:4px}",
       ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
       ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
       ".ae-ac{position:absolute;left:0;right:0;z-index:60;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9aa6b2;box-shadow:0 8px 24px rgba(30,35,40,.16);max-height:300px;overflow:auto;text-align:left}",
@@ -123,15 +146,29 @@
     if (/^\/news(\/\d{4}-\d{2}-\d{2})?$/.test(PATH) && !D.getElementById("ae-news-rate")) {
       var main = D.querySelector("main") || D.body, h1 = main.querySelector("h1");
       if (!h1 || !/interest rate|base rate|bank rate|bank of england|mortgage rate/i.test(main.textContent || "")) return;
-      var p = D.createElement("p");
-      p.id = "ae-news-rate";
-      p.className = "ae-rate";
+      var box = D.createElement("div");
+      box.id = "ae-news-rate";
+      box.className = "ae-nr";
+      box.hidden = true;
       main.setAttribute("data-ae-news", "1");
-      h1.parentNode.insertBefore(p, h1.nextSibling);
+      // After the intro paragraph under the heading, so the heading and intro read together.
+      var at = h1, n = h1.nextElementSibling, k = 0;
+      while (n && k < 3 && n.tagName !== "P") { n = n.nextElementSibling; k++; }
+      if (n && n.tagName === "P") at = n;
+      at.parentNode.insertBefore(box, at.nextSibling);
       rates().then(function (r) {
-        var line = rateLine(r, true);
-        if (!line) { p.remove(); return; }
-        p.innerHTML = "<b>Today</b>: " + line + "<small>Updated automatically from the Bank of England. Figures in older editions are as they were that week.</small>";
+        if (!r || !r.bank || !isFinite(r.bank.rate)) { box.remove(); return; }
+        var tiles = [[pct(r.bank.rate), "Bank of England base rate", r.bank.since ? "Since " + longDate(r.bank.since) : ""]];
+        if (r.fix2 && r.fix5) {
+          var when = monthYear(r.fix5.month + "-01") + ", 75% loan to value";
+          tiles.push([pct(r.fix2.rate), "Typical 2-year fixed mortgage", when]);
+          tiles.push([pct(r.fix5.rate), "Typical 5-year fixed mortgage", when]);
+        }
+        box.innerHTML = '<div class="ae-nr-k">Rates today</div><div class="ae-nr-g">' + tiles.map(function (t) {
+          return '<div class="ae-nr-t"><b>' + t[0] + "</b><span>" + t[1] + "</span>" + (t[2] ? "<small>" + t[2] + "</small>" : "") + "</div>";
+        }).join("") + '</div><div class="ae-nr-f">' + (r.bank.next ? "Next Bank of England decision: " + longDate(r.bank.next) + ". " : "") +
+          "Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div>";
+        box.hidden = false;
       });
     }
   }
@@ -224,7 +261,7 @@
   // ---------- Energy rating of the visitor's own home (instant valuation) ----------
   function doHomeEpc() {
     var res = D.getElementById("iv-3");
-    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home") || res.getAttribute("data-ae-epc")) return;
+    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home:not(.ae-ctax)") || res.getAttribute("data-ae-epc")) return;
     res.setAttribute("data-ae-epc", "1");
     var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
     var a = addrEl ? addrEl.value : "", u = addrEl ? addrEl.getAttribute("data-ae-uprn") || "" : "";
@@ -434,6 +471,186 @@
     });
   }
 
+  // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  function streetSection(flag) {
+    var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W[flag]) return null;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return null;
+    W[flag] = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    return { sec: sec, d: m[1], s: m[2] };
+  }
+  function caName(n) { n = String(n || "").trim(); return /conservation area/i.test(n) ? n : n + " Conservation Area"; }
+
+  // ---------- Planning: conservation areas, Article 4, protected trees, listed buildings (planning.data.gov.uk) ----------
+  function doStreetPlanning() {
+    var t = streetSection("__aePlanDone");
+    if (!t) return;
+    getJson("/ae-data/planning/street?d=" + t.d + "&s=" + t.s).then(function (p) {
+      if (!p || p.none || p.pending || !p.name) { t.sec.remove(); return; }
+      css();
+      var nm = esc(p.name), ins = (p.ca || []).filter(function (c) { return c.in; }), near = (p.ca || []).filter(function (c) { return !c.in; });
+      var h = '<h2 id="planning">Planning and listed buildings on ' + nm + "</h2>";
+      if (ins.length) {
+        h += "<p>" + (p.pcs > 1 ? "Part of " + nm + " is" : nm + " is") + " in the <b>" + ins.map(function (c) { return esc(caName(c.n)); }).join("</b> and the <b>") + "</b>. " +
+          "In a conservation area, most changes to the outside of a home, and work on trees, need the council's permission first.</p>";
+      } else if (near.length) {
+        h += "<p>" + nm + " is not in a conservation area, but the " + esc(caName(near[0].n)) + " is close by.</p>";
+      } else {
+        h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
+      }
+      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
+        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
+      var lb = p.lb || { n: 0 };
+      if (lb.n) {
+        var rank = function (k) { var i = ["I", "II*", "II"].indexOf(k); return i < 0 ? 9 : i; };
+        var g = Object.keys(lb.g || {}).sort(function (x, y) { return rank(x) - rank(y); }).map(function (k) { return (k === "?" ? "grade not given" : "Grade " + esc(k)) + ": " + lb.g[k]; }).join(", ");
+        h += "<p><b>" + lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + "</b> within 100 metres (" + g + ")" +
+          (lb.names && lb.names.length ? ", including " + lb.names.map(function (x) { return esc(x[0]) + " (Grade " + esc(x[1]) + ")"; }).join(", ") : "") + ". " +
+          "A listed building needs listed building consent for most changes, inside and out.</p>";
+      } else {
+        h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
+      }
+      h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Trains and trams (NaPTAN) ----------
+  function stationList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + (s.mi < 0.1 ? "under 0.1" : s.mi.toFixed(1)) + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  var ST_SRC = '<p class="ae-src">Distances are in a straight line from the middle of the area, so the walk or drive is a little longer. Source: NaPTAN (Department for Transport), Open Government Licence.</p>';
+  function doStreetTransport() {
+    var t = streetSection("__aeTransDone");
+    if (!t) return;
+    getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
+      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
+      t.sec.hidden = false;
+    });
+  }
+  function doTransport() {
+    var holder = areaSlot("transport");
+    if (!holder) return;
+    getJson("/ae-data/transport?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || (!v.rail.length && !v.tram.length)) { holder.remove(); return; }
+      var h = "";
+      if (v.rail.length) h += "<p>Train stations within " + (v.rail.length > 1 ? "a few miles" : "reach") + " of the middle of " + esc(v.name) + ":</p>" + stationList(v.rail, "Train stations");
+      if (v.tram.length) h += "<p>Tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Tram stops");
+      fillSlot(holder, "transport", "Train stations near " + esc(v.name), h + ST_SRC);
+    });
+  }
+
+  // ---------- Valuation visit booking (Google Calendar booking page, plain variable BOOK_URL) ----------
+  function doBooking() {
+    var url = W.__aeBook || "";
+    if (!url) return;
+    if (PATH === "/book-a-valuation") return;
+    var ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+    function link(cls, text) { return '<a class="' + cls + '" href="' + esc(url) + '"' + ext + ">" + text + "</a>"; }
+    function card(id) {
+      var box = D.createElement("div");
+      box.id = id;
+      box.className = "ae-book";
+      box.innerHTML = '<div class="ae-book-tx"><b>Pick a time for your free valuation visit</b><span>Choose a slot that suits you. We call you to confirm the booking, and send the written valuation within 72 hours of the visit.</span></div>' + link("ae-book-btn", "Choose a time");
+      css();
+      return box;
+    }
+    // Instant valuation: under "Get a figure you can rely on", and under the estimate once it is ready.
+    var iv3 = D.getElementById("iv3");
+    if (iv3 && !D.getElementById("ae-book-iv3")) {
+      var nx = iv3.nextElementSibling;
+      (nx && nx.tagName === "P" ? nx : iv3).insertAdjacentElement("afterend", card("ae-book-iv3"));
+    }
+    var res = D.getElementById("iv-3");
+    if (res && !D.getElementById("ae-book-res")) {
+      var small = res.querySelector(".iv-small");
+      var c = card("ae-book-res");
+      if (small) small.parentNode.insertBefore(c, small); else res.appendChild(c);
+    }
+    // The valuation form on /sell, and the "Free valuation" side card on guide and report pages.
+    var f = /^\/sell$/.test(PATH) ? D.getElementById("form") : null;
+    if (f && !D.getElementById("ae-book-sell")) {
+      var btn = f.querySelector("button");
+      if (btn) {
+        var p1 = D.createElement("p");
+        p1.id = "ae-book-sell";
+        p1.className = "ae-book-alt";
+        p1.innerHTML = "Prefer to pick a time now? " + link("", "Choose a valuation visit slot");
+        btn.insertAdjacentElement("afterend", p1);
+      }
+    }
+    var cw = D.querySelector(".gf-card .gf-cw");
+    if (cw && !D.getElementById("ae-book-gf")) {
+      var p2 = D.createElement("p");
+      p2.id = "ae-book-gf";
+      p2.className = "ae-book-alt";
+      p2.innerHTML = link("", "Or choose a visit time online");
+      cw.parentNode.insertBefore(p2, cw);
+    }
+  }
+
+  // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
+  function pounds(v) { return "£" + n0(v); }
+  function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
+  function doHomeCtax() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-ctax")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
+    if (!pc) return;
+    res.setAttribute("data-ae-ctax", "1");
+    getJson("/ae-data/ctax/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(addrEl ? addrEl.value : "")).then(function (c) {
+      if (!c || c.none) return;
+      var keys = Object.keys(c.bands || {}), band = c.band || (keys.length === 1 ? keys[0] : "");
+      if (!band) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home ae-ctax";
+      var h = '<div class="ae-badge ae-ctb" aria-hidden="true">' + esc(band) + "</div><div>";
+      h += "<h3>" + (c.band ? "Your home's council tax band: " : "Council tax band for homes at this postcode: ") + esc(band) + "</h3>";
+      if (c.charges && c.charges[band]) h += "<p>About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.</p>";
+      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults. Source: PropertyData.</p>';
+      box.innerHTML = h + "</div>";
+      var epc = res.querySelector(".ae-home:not(.ae-ctax)"), after = epc || res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+      track("Council tax shown");
+    });
+  }
+  function doStreetCtax() {
+    var t = streetSection("__aeCtaxDone");
+    if (!t) return;
+    getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
+      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      css();
+      var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
+      var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
+      h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
+        "Most of the " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>.") +
+        (c.council ? " The council is " + esc(c.council) + "." : "") + "</p>";
+      h += '<ul class="ae-st" aria-label="Council tax bands">' + order.map(function (b) {
+        return "<li><span>Band " + esc(b) + ": " + c.bands[b] + (c.bands[b] === 1 ? " home" : " homes") + "</span><b>" + (c.charges && c.charges[b] ? pounds(c.charges[b]) + " a year" : "") + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -447,6 +664,10 @@
       if (on("broadband")) doBroadband();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("book")) doBooking();
+      if (on("planning")) doStreetPlanning();
+      if (on("transport")) { doStreetTransport(); doTransport(); }
+      if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
