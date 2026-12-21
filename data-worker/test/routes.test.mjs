@@ -27,7 +27,7 @@ test("health says true/false only", async () => {
   const r = await worker.fetch(req("/ae-data/health"), { EPC_TOKEN: "secret-value", AD: kv() }, {});
   const t = await r.text();
   assert.equal(t.includes("secret-value"), false);
-  assert.deepEqual(JSON.parse(t), { on: [], epc: true, ofcom: false, ideal: false, pd: false, kv: true });
+  assert.deepEqual(JSON.parse(t), { on: [], epc: true, ofcom: false, ideal: false, pd: false, ch: false, kv: true });
 });
 
 test("lookups refuse other sites' pages", async () => {
