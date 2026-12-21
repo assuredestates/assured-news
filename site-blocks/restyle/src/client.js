@@ -180,3 +180,22 @@ function swap(f,l){
   }
   var it=p.parentNode;it.addEventListener('mouseenter',fill);it.addEventListener('focusin',fill);
 })();
+/* tricky sale list: photo card follows the hovered situation (21 Dec 2026) */
+(function(){
+  var s=document.querySelector('.tk2');if(!s)return;
+  var c=s.querySelector('.tk-card'),ls=s.querySelectorAll('li a');if(!c)return;
+  [].forEach.call(ls,function(l,i){
+    if(i<4){var im=new Image();im.src='https://images.unsplash.com/photo-'+l.dataset.img+'?auto=format&fit=crop&w=720&h=480&q=70';}
+    function go(){
+      [].forEach.call(ls,function(x){x.classList.toggle('on',x===l);});
+      if(c.getAttribute('href')===l.getAttribute('href'))return;
+      var old=c.querySelector('img'),n=new Image();n.alt='';n.style.opacity='0';
+      n.src='https://images.unsplash.com/photo-'+l.dataset.img+'?auto=format&fit=crop&w=720&h=480&q=70';
+      c.insertBefore(n,old.nextSibling);c.classList.add('sw');c.setAttribute('href',l.getAttribute('href'));
+      setTimeout(function(){c.querySelector('small').textContent=l.querySelector('.tk-n').textContent;c.querySelector('strong').textContent=l.dataset.t;c.classList.remove('sw');},180);
+      n.onload=function(){requestAnimationFrame(function(){n.style.opacity='1';setTimeout(function(){old.remove();},400);});};
+    }
+    l.addEventListener('mouseenter',go);l.addEventListener('focus',go);
+  });
+  ls[0].classList.add('on');
+})();
