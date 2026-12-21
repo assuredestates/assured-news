@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Area facts for our pages, rebuilt monthly by .github/workflows/area-data.yml.
+
+  site-data/area/schools/<DISTRICT>.json  open schools in each postcode district we cover
+      (Get Information about Schools, Department for Education, Open Government Licence)
+  site-data/area/flood/<DISTRICT>.json    homes in areas at risk of flooding from rivers and the sea, per postcode
+      (Environment Agency "Risk of Flooding from Rivers and Sea: postcodes in areas at risk", Open Government Licence)
+
+Only postcode districts listed in site-data/reports/index.json are written.
+  python3 tools/area-data/build.py [--inspect]
+"""
+import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "site-data", "area")
+UA = {"User-Agent": "Mozilla/5.0 (compatible; AssuredEstatesData/1.0; +https://assuredestates.co.uk)"}
+GIAS = "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata{d}.csv"
+ROFRS = ("https://environment.data.gov.uk/api/file/download?fileDataSetId=97781741-2982-4802-af2e-313fe3fd8f7e"
+         "&fileName=RoFRS_Postcodes_in_Areas_at_Risk.zip")
+INSPECT = "--inspect" in sys.argv
+
+
+def get(url, timeout=300):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def districts():
+    idx = json.load(open(os.path.join(ROOT, "site-data", "reports", "index.json")))
+    return sorted({d["d"] for d in idx["districts"]})
+
+
+def outward(pc):
+    pc = re.sub(r"\s+", "", (pc or "").upper())
+    return pc[:-3] if len(pc) >= 5 else ""
+
+
+def norm_pc(pc):
+    pc = re.sub(r"\s+", "", (pc or "").upper())
+    return (pc[:-3] + " " + pc[-3:]) if len(pc) >= 5 else ""
+
+
+def write(kind, d, obj):
+    os.makedirs(os.path.join(OUT, kind), exist_ok=True)
+    with open(os.path.join(OUT, kind, d + ".json"), "w") as f:
+        json.dump(obj, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+
+
+# ---------- Schools ----------
+PHASE = {"Primary": "P", "Secondary": "S", "All-through": "A", "16 plus": "16", "Middle deemed primary": "P",
+         "Middle deemed secondary": "S", "Nursery": "N", "Not applicable": ""}
+SKIP_TYPES = re.compile(r"children's centre|higher education|further education|online|welsh|offshore|"
+                        r"service children|secure unit|miscellaneous|institution funded|british schools overseas", re.I)
+
+
+def group(type_group, type_name):
+    t = (type_group or "") + " " + (type_name or "")
+    if re.search(r"independent", t, re.I): return "Independent"
+    if re.search(r"special", t, re.I): return "Special"
+    if re.search(r"free school", t, re.I): return "Free school"
+    if re.search(r"academ", t, re.I): return "Academy"
+    if re.search(r"local authority|community|voluntary|foundation", t, re.I): return "Council"
+    if re.search(r"pupil referral|alternative", t, re.I): return "Alternative"
+    return (type_group or type_name or "").strip()
+
+
+def schools(dset):
+    today = datetime.date.today()
+    raw = None
+    for back in range(0, 10):
+        day = (today - datetime.timedelta(days=back)).strftime("%Y%m%d")
+        try:
+            raw = get(GIAS.format(d=day)); print("schools file", day, len(raw)); break
+        except Exception as e:
+            print("schools file", day, "not found:", str(e)[:80])
+    if raw is None:
+        print("NO SCHOOLS FILE"); return False
+    text = raw.decode("cp1252", errors="replace")
+    rd = csv.DictReader(io.StringIO(text))
+    cols = rd.fieldnames or []
+    if INSPECT: print("GIAS columns:", cols)
+    def col(*names):
+        for n in names:
+            for c in cols:
+                if c.strip().lower() == n.lower(): return c
+        return None
+    C = {k: col(*v) for k, v in {
+        "urn": ["URN"], "name": ["EstablishmentName"], "status": ["EstablishmentStatus (name)"],
+        "type": ["TypeOfEstablishment (name)"], "group": ["EstablishmentTypeGroup (name)"],
+        "phase": ["PhaseOfEducation (name)"], "lo": ["StatutoryLowAge"], "hi": ["StatutoryHighAge"],
+        "gender": ["Gender (name)"], "pupils": ["NumberOfPupils"], "pc": ["Postcode"],
+        "insp": ["OfstedLastInsp"], "rating": ["OfstedRating (name)"], "e": ["Easting"], "n": ["Northing"],
+        "town": ["Town"], "street": ["Street"], "rel": ["ReligiousCharacter (name)"], "web": ["SchoolWebsite"],
+    }.items()}
+    print("GIAS mapped:", {k: bool(v) for k, v in C.items()})
+    out = {d: [] for d in dset}
+    n = 0
+    for r in rd:
+        if (r.get(C["status"]) or "").strip() not in ("Open", "Open, but proposed to close"): continue
+        tname = r.get(C["type"]) or ""
+        if SKIP_TYPES.search(tname): continue
+        d = outward(r.get(C["pc"]))
+        if d not in out: continue
+        ph = PHASE.get((r.get(C["phase"]) or "").strip(), "")
+        grp = group(r.get(C["group"]), tname)
+        if not ph and grp not in ("Independent", "Special", "Alternative"): continue
+        def num(x):
+            try: return int(float(x))
+            except Exception: return None
+        insp = (r.get(C["insp"]) or "").strip() if C["insp"] else ""
+        m = re.match(r"(\d{2})[-/](\d{2})[-/](\d{4})", insp)
+        if m: insp = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+        item = {"u": num(r.get(C["urn"])), "n": (r.get(C["name"]) or "").strip(), "p": ph, "t": grp,
+                "a": f"{r.get(C['lo']) or ''}-{r.get(C['hi']) or ''}".strip("-"),
+                "pu": num(r.get(C["pupils"])) if C["pupils"] else None, "pc": norm_pc(r.get(C["pc"])),
+                "e": num(r.get(C["e"])) if C["e"] else None, "no": num(r.get(C["n"])) if C["n"] else None}
+        g = (r.get(C["gender"]) or "").strip() if C["gender"] else ""
+        if g in ("Boys", "Girls"): item["g"] = g
+        rel = (r.get(C["rel"]) or "").strip() if C["rel"] else ""
+        if rel and rel not in ("None", "Does not apply", "Not applicable"): item["rel"] = rel
+        if insp: item["insp"] = insp
+        rt = (r.get(C["rating"]) or "").strip() if C["rating"] else ""
+        if rt and rt not in ("Not applicable", "Not yet inspected", "Serious Weaknesses", "Special Measures"): item["r"] = rt
+        out[d].append({k: v for k, v in item.items() if v not in (None, "")})
+        n += 1
+    built = today.isoformat()
+    for d, lst in out.items():
+        lst.sort(key=lambda x: ({"P": 0, "S": 1, "A": 2, "16": 3, "N": 4}.get(x.get("p", ""), 5), x["n"]))
+        write("schools", d, {"built": built, "src": "gias", "schools": lst})
+    print("schools written:", n, "in", sum(1 for v in out.values() if v), "districts")
+    return n > 0
+
+
+# ---------- Flood ----------
+def flood(dset):
+    try:
+        raw = get(ROFRS, timeout=600)
+    except Exception as e:
+        print("NO FLOOD FILE:", str(e)[:120]); return False
+    print("flood zip", len(raw))
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    names = [i.filename for i in z.infolist()]
+    print("flood zip files:", names[:20])
+    csvs = [n for n in names if n.lower().endswith(".csv")]
+    if not csvs:
+        print("NO CSV IN FLOOD ZIP"); return False
+    out = {d: {} for d in dset}
+    cols_seen = None
+    for name in csvs:
+        text = z.read(name).decode("utf-8-sig", errors="replace")
+        rd = csv.DictReader(io.StringIO(text))
+        cols = rd.fieldnames or []
+        if cols_seen is None:
+            cols_seen = cols; print("flood columns:", cols)
+        pcc = "PC" if "PC" in cols else next((c for c in cols if re.search(r"post ?code|pcds|pcd", c, re.I)), None)
+        if not pcc: print("no postcode column in", name); continue
+        # Counts per likelihood band; residential if the file splits property types.
+        band_cols = {}
+        for c in cols:
+            lc = c.lower()
+            if c == pcc: continue
+            band = "h" if "high" in lc else "m" if "medium" in lc else "vl" if "very" in lc else "l" if "low" in lc else None
+            if not band: continue
+            kind = "res" if re.search(r"res", lc) and not re.search(r"non", lc) else "non" if re.search(r"non", lc) else "all"
+            band_cols.setdefault(kind, {})[band] = c
+        if INSPECT: print("band columns:", band_cols)
+        if all(("RES_CNT_" + b) in cols for b in ("High", "Medium", "Low", "VeryLow")):
+            use = {"h": "RES_CNT_High", "m": "RES_CNT_Medium", "l": "RES_CNT_Low", "vl": "RES_CNT_VeryLow"}
+        else:
+            use = band_cols.get("res") or band_cols.get("all") or {}
+        print("flood uses:", use, "postcode column:", pcc)
+        if not use:
+            # Long format: one row per postcode and band
+            bc = next((c for c in cols if re.search(r"risk|likelihood|band|prob", c, re.I)), None)
+            cc = next((c for c in cols if re.search(r"count|number|props|properties|total", c, re.I) and not re.search(r"non", c, re.I)), None)
+            tc = next((c for c in cols if re.search(r"type|class", c, re.I)), None)
+            print("long format?", bc, cc, tc)
+            for r in rd:
+                d = outward(r.get(pcc))
+                if d not in out: continue
+                if tc and re.search(r"non", r.get(tc) or "", re.I): continue
+                lv = (r.get(bc) or "").lower()
+                band = "h" if "high" in lv else "m" if "medium" in lv else "vl" if "very" in lv else "l" if "low" in lv else None
+                if not band: continue
+                try: k = int(float(r.get(cc) or 0))
+                except Exception: k = 0
+                pc = norm_pc(r.get(pcc)); rec = out[d].setdefault(pc, {"h": 0, "m": 0, "l": 0, "vl": 0}); rec[band] += k
+            continue
+        for r in rd:
+            d = outward(r.get(pcc))
+            if d not in out: continue
+            rec = {}
+            for b, c in use.items():
+                try: rec[b] = int(float(r.get(c) or 0))
+                except Exception: rec[b] = 0
+            pc = norm_pc(r.get(pcc))
+            prev = out[d].get(pc)
+            if prev:
+                for b in rec: prev[b] = prev.get(b, 0) + rec[b]
+            else:
+                out[d][pc] = rec
+    built = datetime.date.today().isoformat()
+    total = 0
+    for d, pcs in out.items():
+        pcs = {pc: [v.get("h", 0), v.get("m", 0), v.get("l", 0), v.get("vl", 0)] for pc, v in pcs.items() if any(v.values())}
+        total += len(pcs)
+        sums = [sum(v[i] for v in pcs.values()) for i in range(4)]
+        write("flood", d, {"built": built, "src": "rofrs", "order": ["high", "medium", "low", "very low"], "sum": sums, "pcs": pcs})
+    print("flood postcodes written:", total)
+    return True
+
+
+if __name__ == "__main__":
+    ds = districts()
+    print("districts:", len(ds))
+    ok1 = schools(ds)
+    ok2 = flood(ds)
+    if not (ok1 or ok2):
+        sys.exit(1)

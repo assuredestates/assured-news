@@ -1,0 +1,85 @@
+// ---------- Valuation in 72 hours (21 December 2026) ----------
+// On 21 December 2026 the owner changed the written valuation promise from "within one working day" to
+// "within 72 hours" (thread "Change valuation promise to 72 hours"). This block wraps the finished Worker, so it
+// sees each page last, and swaps the old wording for the new in the page as served (bytes, never decoded).
+// Only valuation and appraisal wording changes. Reply times ("We answer within one working day", "We will call
+// you within one working day"), viewing feedback and complaint times stay as they are.
+// The rules are in site-blocks/valuation72/src/rules.json in the assured-news repository. A rule whose old
+// wording is not on a page does nothing there. Nothing inside the older blocks is edited.
+// OFF SWITCH: set VP_ON to false. Nothing else needs undoing.
+const VP_ON = true;
+const VP_RULES = __RULES__;
+const VP_ANCHOR = new TextEncoder().encode("orking day");
+let VP_PREP = null;
+// Each rule as [before bytes, after bytes, where the anchor sits in before], built once per Worker instance.
+function vpPrep() {
+  if (VP_PREP) return VP_PREP;
+  const enc = new TextEncoder();
+  VP_PREP = VP_RULES.map((r) => {
+    const b = enc.encode(r[0]);
+    return [b, enc.encode(r[1]), vpFind(b, VP_ANCHOR, 0)];
+  }).filter((r) => r[2] >= 0);
+  return VP_PREP;
+}
+// First place pat starts in b at or after from, or -1.
+function vpFind(b, pat, from) {
+  const n = pat.length, c = pat[0], end = b.length - n;
+  let i = b.indexOf(c, from);
+  while (i !== -1 && i <= end) {
+    let k = 1;
+    while (k !== n && b[i + k] === pat[k]) k++;
+    if (k === n) return i;
+    i = b.indexOf(c, i + 1);
+  }
+  return -1;
+}
+function vpAt(b, pat, i) {
+  if (i < 0 || i + pat.length > b.length) return false;
+  for (let k = 0; k < pat.length; k++) if (b[i + k] !== pat[k]) return false;
+  return true;
+}
+// The page with every swap made, or null when there is nothing to swap.
+function vpPage(b) {
+  const rules = vpPrep(), edits = [];
+  let a = vpFind(b, VP_ANCHOR, 0);
+  while (a !== -1) {
+    for (const r of rules) {
+      const s = a - r[2];
+      if (vpAt(b, r[0], s)) edits.push([s, r[0].length, r[1]]);
+    }
+    a = vpFind(b, VP_ANCHOR, a + VP_ANCHOR.length);
+  }
+  if (!edits.length) return null;
+  // Earliest first, longest first at the same place; anything overlapping an earlier swap is skipped.
+  edits.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
+  const keep = [];
+  let end = -1;
+  for (const e of edits) if (e[0] >= end) { keep.push(e); end = e[0] + e[1]; }
+  let size = b.length;
+  for (const e of keep) size += e[2].length - e[1];
+  const out = new Uint8Array(size);
+  let at = 0, to = 0;
+  for (const e of keep) {
+    out.set(b.subarray(at, e[0]), to); to += e[0] - at;
+    out.set(e[2], to); to += e[2].length; at = e[0] + e[1];
+  }
+  out.set(b.subarray(at), to);
+  return out;
+}
+async function vpFetch(request, env, ctx, inner) {
+  if (!VP_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
+  const res = await inner.fetch(request, env, ctx);
+  try {
+    if (!res || (res.status !== 200 && res.status !== 404) || !(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;
+    let buf = null;
+    try {
+      buf = new Uint8Array(await res.arrayBuffer());
+      const out = vpPage(buf);
+      if (!out) return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
+      const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+      return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
+    } catch (e) { return buf ? new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers }) : res; }
+  } catch (e) { return res; }
+}
+export default Object.assign({}, VP_INNER, { fetch(request, env, ctx) { return vpFetch(request, env, ctx, VP_INNER); } });
+// ---------- end of Valuation in 72 hours ----------

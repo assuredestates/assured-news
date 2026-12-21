@@ -1,0 +1,457 @@
+/* Assured Estates live data: base rate, address finder, energy ratings, broadband. Served by the Worker
+   "assured-data" at /ae-data/site.js; the Worker puts window.__aeDataOn (the parts switched on) in front of it.
+   Every part only adds to a page and quietly does nothing if its data is missing. ?ae-try=1 shows every part for
+   this browser tab (?ae-try=0 stops it), for checking before a part is switched on for everyone. */
+(function () {
+  "use strict";
+  var W = window, D = document;
+  if (W.__aeData) return;
+  W.__aeData = 1;
+
+  var TRY = false;
+  try {
+    var m = /[?&]ae-try=([01])/.exec(location.search);
+    if (m) sessionStorage.setItem("aeTry", m[1]);
+    TRY = sessionStorage.getItem("aeTry") === "1";
+  } catch (e) {}
+  var ON = W.__aeDataOn || [];
+  function on(part) { return TRY || ON.indexOf(part) !== -1; }
+  if (!TRY && !ON.length) return;
+
+  var PATH = location.pathname.replace(/\/+$/, "") || "/";
+  var BAND_COL = { A: "#008054", B: "#19b459", C: "#8dce46", D: "#ffd500", E: "#fcaa65", F: "#ef8023", G: "#e9153b" };
+  var BAND_INK = { A: "#fff", B: "#fff", C: "#1e2328", D: "#1e2328", E: "#1e2328", F: "#1e2328", G: "#fff" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function n0(n) { return Math.round(n).toLocaleString("en-GB"); }
+  function pct(n) { return String(+(+n).toFixed(2)) + "%"; }
+  function longDate(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? (+p[2]) + " " + MONTHS[+p[1] - 1] + " " + p[0] : ""; }
+  function monthYear(iso) { var p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1] + " " + p[0] : ""; }
+  function getJson(url) {
+    return fetch(url, { credentials: "same-origin", headers: { accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function track(name) { try { if (W.umami) W.umami.track(name, { page: PATH }); } catch (e) {} }
+
+  function css() {
+    if (D.getElementById("ae-d-css")) return;
+    var s = D.createElement("style");
+    s.id = "ae-d-css";
+    s.textContent = [
+      ".ae-d{margin:28px 0;font-size:16px;line-height:1.55}",
+      ".ae-d h2{margin:0 0 10px}",
+      ".ae-d .ae-src{font-size:13px;color:#5b6570;margin-top:10px}",
+      ".ae-d a{text-decoration:underline}",
+      ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
+      ".ae-rate b{white-space:nowrap}",
+      ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
+      ".ae-tile{border:1px solid #c9d2db;padding:12px 12px 10px;background:#fff}",
+      ".ae-tile b{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}",
+      ".ae-tile span{display:block;font-size:13px;line-height:1.35;color:#4a545e}",
+      ".ae-tile b small{font-size:15px;font-weight:600}",
+      "@media (max-width:700px){.ae-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      ".ae-bars{margin:14px 0 6px;display:grid;gap:9px;max-width:680px}",
+      ".ae-tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;font-size:14.5px;margin:12px 0 4px;background:#fff}",
+      ".ae-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;border:0;padding:10px 14px}",
+      ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
+      ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
+      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}}",
+      ".ae-more{margin-top:6px}.ae-more summary{cursor:pointer;text-decoration:underline;font-size:14.5px;padding:6px 0}",
+      ".ae-bar{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}",
+      "@media (max-width:560px){.ae-bar{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.ae-bar span{grid-column:1 / -1}}",
+      ".ae-bar i{display:block;height:18px;background:#eef1f4;position:relative}",
+      ".ae-bar i em{position:absolute;left:0;top:0;bottom:0;display:block}",
+      ".ae-bar b{text-align:right}",
+      ".ae-epc{display:grid;gap:4px;margin:14px 0;max-width:560px}",
+      ".ae-epc div{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:10px;font-size:14px}",
+      ".ae-epc span{display:block;height:26px;line-height:26px;padding:0 10px;font-weight:700;min-width:36px;box-sizing:border-box;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}",
+      ".ae-epc b{text-align:right}",
+      ".ae-home{margin:18px 0 6px;padding:16px;border:1px solid #c9d2db;background:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;text-align:left}",
+      ".ae-home .ae-badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}",
+      ".ae-home h3:not(#ae-x){margin:0 0 6px;font-size:18px;line-height:1.3}",
+      ".ae-home p:not(#ae-x){margin:0 0 6px;font-size:14.5px;line-height:1.5}",
+      ".ae-ac{position:absolute;left:0;right:0;z-index:60;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9aa6b2;box-shadow:0 8px 24px rgba(30,35,40,.16);max-height:300px;overflow:auto;text-align:left}",
+      ".ae-ac li{padding:9px 12px;font-size:14.5px;line-height:1.35;cursor:pointer;color:#1e2328;font-weight:400}",
+      ".ae-ac li[aria-selected=true],.ae-ac li:hover{background:#eef2f6}",
+      ".ae-ac li.ae-ac-note{cursor:default;font-size:12.5px;color:#5b6570;background:none}",
+      ".ae-acw{position:relative}",
+      "@media (max-width:560px){.ae-home:not(#ae-x){grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px}.ae-home .ae-badge:not(#ae-x){width:48px;height:48px;font-size:28px}}",
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
+  // ---------- Bank of England base rate ----------
+  var ratesP = null;
+  function rates() { if (!ratesP) ratesP = getJson("/ae-data/rates.json"); return ratesP; }
+  function rateLine(r, forCalc) {
+    if (!r || !r.bank || !isFinite(r.bank.rate)) return "";
+    var h = "Bank of England base rate: <b>" + pct(r.bank.rate) + "</b>" + (r.bank.since ? " since " + longDate(r.bank.since) : "") + ".";
+    if (r.bank.next) h += " Next decision: " + longDate(r.bank.next) + ".";
+    if (forCalc && r.fix2 && r.fix5) {
+      h += "<br>Typical fixed mortgage rates in " + monthYear(r.fix5.month + "-01") + ": <b>" + pct(r.fix2.rate) + "</b> for 2 years, <b>" + pct(r.fix5.rate) + "</b> for 5 years (75% loan to value).";
+    }
+    return h;
+  }
+  var CALCS = [["mg-r", ".cx-intro"], ["pm-r", ".au-note"]];
+  function doRates() {
+    CALCS.forEach(function (c) {
+      var inp = D.getElementById(c[0]);
+      if (!inp || inp.getAttribute("data-ae-rate")) return;
+      inp.setAttribute("data-ae-rate", "1");
+      rates().then(function (r) {
+        var line = rateLine(r, true);
+        if (!line) return;
+        var box = inp.closest("section") || inp.closest("form") || inp.parentNode;
+        var intro = box.querySelector(c[1]);
+        var p = D.createElement("p");
+        p.className = "ae-rate";
+        var started = false;
+        if (r.fix5 && String(inp.value).trim() === "5" && !inp.getAttribute("data-ae-touched")) {
+          inp.value = String(+(+r.fix5.rate).toFixed(2));
+          ["input", "change"].forEach(function (t) { inp.dispatchEvent(new Event(t, { bubbles: true })); });
+          started = true;
+        }
+        p.innerHTML = line + "<small>Source: Bank of England." + (started ? " The calculator starts at the typical 5-year fixed rate; put in the rate you have been offered." : "") + "</small>";
+        if (intro && intro.parentNode) intro.parentNode.insertBefore(p, intro.nextSibling);
+        else box.insertBefore(p, box.firstChild);
+      });
+    });
+    // News: the base rate today, on the news front page and weekly editions that talk about rates.
+    if (/^\/news(\/\d{4}-\d{2}-\d{2})?$/.test(PATH) && !D.getElementById("ae-news-rate")) {
+      var main = D.querySelector("main") || D.body, h1 = main.querySelector("h1");
+      if (!h1 || !/interest rate|base rate|bank rate|bank of england|mortgage rate/i.test(main.textContent || "")) return;
+      var p = D.createElement("p");
+      p.id = "ae-news-rate";
+      p.className = "ae-rate";
+      main.setAttribute("data-ae-news", "1");
+      h1.parentNode.insertBefore(p, h1.nextSibling);
+      rates().then(function (r) {
+        var line = rateLine(r, true);
+        if (!line) { p.remove(); return; }
+        p.innerHTML = "<b>Today</b>: " + line + "<small>Updated automatically from the Bank of England. Figures in older editions are as they were that week.</small>";
+      });
+    }
+  }
+
+  // ---------- Address finder (Ideal Postcodes) ----------
+  function postcodeFor(inp) {
+    if (inp.id === "iv-addr") return D.getElementById("iv-pc");
+    var f = inp.form || inp.closest("form");
+    return f ? f.querySelector('input[name="postcode"]') : null;
+  }
+  function fillAddress(inp, a) {
+    var line = [a.line1, a.line2].filter(Boolean).join(", ");
+    inp.value = line;
+    inp.setAttribute("data-ae-uprn", a.uprn || "");
+    ["input", "change"].forEach(function (t) { inp.dispatchEvent(new Event(t, { bubbles: true })); });
+    var pc = postcodeFor(inp);
+    if (pc && a.postcode && pc.value.replace(/\s/g, "").toUpperCase() !== a.postcode.replace(/\s/g, "")) {
+      pc.value = a.postcode;
+      ["input", "change"].forEach(function (t) { pc.dispatchEvent(new Event(t, { bubbles: true })); });
+    }
+  }
+  function finder(inp) {
+    if (inp.getAttribute("data-ae-ac")) return;
+    inp.setAttribute("data-ae-ac", "1");
+    var host = inp.parentNode;
+    if (getComputedStyle(host).position === "static") host.classList.add("ae-acw");
+    var list = D.createElement("ul");
+    var lid = "ae-ac-" + Math.random().toString(36).slice(2, 8);
+    list.id = lid; list.className = "ae-ac"; list.setAttribute("role", "listbox"); list.hidden = true;
+    host.appendChild(list);
+    inp.setAttribute("aria-autocomplete", "list");
+    inp.setAttribute("aria-controls", lid);
+    inp.setAttribute("aria-expanded", "false");
+    var hits = [], sel = -1, timer = 0, seq = 0, lastQ = "";
+    function place() { list.style.top = (inp.offsetTop + inp.offsetHeight) + "px"; list.style.left = inp.offsetLeft + "px"; list.style.width = inp.offsetWidth + "px"; list.style.right = "auto"; }
+    function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); sel = -1; }
+    function draw() {
+      if (!hits.length) { close(); return; }
+      list.innerHTML = hits.map(function (h, i) { return '<li role="option" id="' + lid + "-" + i + '" aria-selected="' + (i === sel) + '" data-i="' + i + '">' + esc(h.s) + "</li>"; }).join("") +
+        '<li class="ae-ac-note" aria-hidden="true">Not listed? Just type your address.</li>';
+      place();
+      list.hidden = false;
+      inp.setAttribute("aria-expanded", "true");
+      if (sel >= 0) inp.setAttribute("aria-activedescendant", lid + "-" + sel); else inp.removeAttribute("aria-activedescendant");
+    }
+    function look() {
+      var q = inp.value.trim(), pcEl = postcodeFor(inp), pc = pcEl ? pcEl.value.trim() : "";
+      if (q.length < 3 && pc.replace(/\s/g, "").length < 5) { hits = []; close(); return; }
+      var key = q + "|" + pc;
+      if (key === lastQ) { draw(); return; }
+      lastQ = key;
+      var my = ++seq;
+      getJson("/ae-data/address/find?q=" + encodeURIComponent(q) + "&pc=" + encodeURIComponent(pc)).then(function (j) {
+        if (my !== seq) return;
+        hits = (j && j.hits) || []; sel = -1; draw();
+      });
+    }
+    function pick(i) {
+      var h = hits[i];
+      if (!h) return;
+      close();
+      inp.setAttribute("data-ae-touched", "1");
+      getJson("/ae-data/address/get?id=" + encodeURIComponent(h.id)).then(function (a) {
+        if (a && a.line1) { fillAddress(inp, a); track("Address picked"); }
+        else { inp.value = h.s.split(",").slice(0, -2).join(",").trim() || h.s; }
+      });
+    }
+    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); timer = setTimeout(look, 220); });
+    inp.addEventListener("focus", function () { if (!inp.value.trim()) { clearTimeout(timer); timer = setTimeout(look, 150); } });
+    inp.addEventListener("keydown", function (e) {
+      if (list.hidden) return;
+      if (e.key === "ArrowDown") { sel = Math.min(sel + 1, hits.length - 1); draw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+      else if (e.key === "Enter" && sel >= 0) { pick(sel); e.preventDefault(); }
+      else if (e.key === "Escape") { close(); }
+    });
+    inp.addEventListener("blur", function () { setTimeout(close, 180); });
+    list.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    list.addEventListener("click", function (e) { var li = e.target.closest("li[data-i]"); if (li) pick(+li.getAttribute("data-i")); });
+  }
+  function doAddress() {
+    var inputs = D.querySelectorAll('form input[name="address"], #iv-addr');
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      if (inp.type === "hidden" || inp.getAttribute("data-ae-ac")) continue;
+      finder(inp);
+    }
+  }
+
+  // ---------- Energy rating of the visitor's own home (instant valuation) ----------
+  function doHomeEpc() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.querySelector(".ae-home") || res.getAttribute("data-ae-epc")) return;
+    res.setAttribute("data-ae-epc", "1");
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr");
+    var a = addrEl ? addrEl.value : "", u = addrEl ? addrEl.getAttribute("data-ae-uprn") || "" : "";
+    if (!pc && !u) return;
+    getJson("/ae-data/epc/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(a) + "&u=" + encodeURIComponent(u)).then(function (e) {
+      if (!e) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home";
+      if (e.band) {
+        var h = '<div class="ae-badge" style="background:' + BAND_COL[e.band] + ";color:" + BAND_INK[e.band] + '" aria-hidden="true">' + e.band + "</div><div>";
+        h += "<h3>Your home's energy rating: " + e.band + "</h3>";
+        h += "<p>" + (e.expired ? "Its certificate ran out in " + monthYear(e.until) + ", so you will need a new one before your home goes on the market." : "Certificate dated " + monthYear(e.date) + ", valid until " + monthYear(e.until) + ". You need a valid one before your home goes on the market.") + "</p>";
+        if (e.potential && e.potential !== e.band) h += "<p>It could reach <b>" + e.potential + "</b> with the improvements on the certificate.</p>";
+        if (e.area) h += "<p>Floor area: " + n0(e.area) + " m² (" + n0(e.area * 10.7639) + " sq ft).</p>";
+        if (e.cert) h += '<p><a href="https://find-energy-certificate.service.gov.uk/energy-certificate/' + encodeURIComponent(e.cert) + '" target="_blank" rel="noopener">See the full certificate on GOV.UK</a></p>';
+        box.innerHTML = h + "</div>";
+        track("EPC shown");
+      } else if (e.why === "notfound") {
+        box.style.gridTemplateColumns = "minmax(0,1fr)";
+        box.innerHTML = "<div><h3>Energy performance certificate</h3><p>We could not match a certificate to this address on the government register. If your home has one from the last ten years you can use it; if not, you will need one before your home goes on the market. <a href=\"https://www.gov.uk/find-energy-certificate\" target=\"_blank\" rel=\"noopener\">Look it up on GOV.UK</a>.</p></div>";
+      } else return;
+      var after = res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+    });
+  }
+
+  // ---------- Energy ratings on a street page ----------
+  function doStreetEpc() {
+    var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W.__aeStreetDone) return;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return;
+    W.__aeStreetDone = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    getJson("/ae-data/epc/street?d=" + m[1] + "&s=" + m[2]).then(function (e) {
+      if (!e || !e.n || e.none) { sec.remove(); return; }
+      css();
+      var top = "A", most = 0, bands = ["A", "B", "C", "D", "E", "F", "G"], max = 1;
+      bands.forEach(function (b) { if (e.counts[b] > most) { most = e.counts[b]; top = b; } max = Math.max(max, e.counts[b]); });
+      var good = (e.counts.A || 0) + (e.counts.B || 0) + (e.counts.C || 0);
+      var h = '<h2 id="energy">Energy ratings on ' + esc(e.name) + "</h2>";
+      h += "<p>The newest energy performance certificate for " + e.n + " homes on " + esc(e.name) + ", from the government register" + (e.first && e.last ? " (certificates from " + e.first + (e.first !== e.last ? " to " + e.last : "") + ")" : "") + ".</p>";
+      h += '<div class="ae-epc" role="img" aria-label="' + bands.map(function (b) { return b + ": " + e.counts[b]; }).join(", ") + '">';
+      bands.forEach(function (b, i) {
+        var w = 14 + Math.round(e.counts[b] / max * 86);
+        h += '<div><span style="width:' + w + "%;background:" + BAND_COL[b] + ";color:" + BAND_INK[b] + (e.counts[b] ? "" : ";opacity:.35") + '">' + b + "</span><b>" + e.counts[b] + "</b></div>";
+      });
+      h += "</div>";
+      h += "<p>The most common rating here is <b>" + top + "</b>, and " + good + " of the " + e.n + " homes are rated C or better. Every home needs a valid certificate, less than ten years old, before it goes on the market.</p>";
+      h += '<p class="ae-src">Source: Energy Performance of Buildings Register (MHCLG), Open Government Licence. Counts only; we do not show addresses. <a href="https://www.gov.uk/find-energy-certificate" target="_blank" rel="noopener">Look up any home\'s certificate on GOV.UK</a>.</p>';
+      sec.innerHTML = h;
+      sec.hidden = false;
+    });
+  }
+
+  // ---------- Area sections: broadband, crime, schools (town, neighbourhood and postcode report pages) ----------
+  // Each section gets its own slot, one after the other: after the "Local area" fold on report pages, or after the
+  // "Living in ..." text on town pages. Slots stay hidden until their data arrives, and are removed if there is none.
+  W.__aeSlots = W.__aeSlots || {};
+  function areaSlot(id) {
+    var isReport = /^\/house-prices\/[a-z0-9]+$/i.test(PATH), isPlace = /^\/estate-agents-[a-z0-9-]+$/i.test(PATH);
+    if ((!isReport && !isPlace) || W.__aeSlots[id]) return null;
+    // Report and neighbourhood pages that already carry their own section on this (the "Schools, crime and flood
+    // risk" fold on Stoke pages) are left alone, so nothing shows twice.
+    var own = D.getElementById(id);
+    if (own && !own.closest(".ae-d")) { W.__aeSlots[id] = 1; return null; }
+    var local = D.getElementById("local"), living = D.getElementById("living"), selling = D.getElementById("selling");
+    if (!local && !living && !selling) return null;
+    W.__aeSlots[id] = 1;
+    var det = local ? local.closest("details") : null;
+    var sellFold = !local && !living && selling ? selling.closest("details") || selling : null;
+    if (sellFold && sellFold.tagName === "DETAILS") det = sellFold;
+    var holder = D.createElement(det ? "details" : "section");
+    if (det) { holder.className = det.className; holder.open = det.open; }
+    holder.classList.add("ae-d");
+    holder.hidden = true;
+    var last = W.__aeSlotLast && W.__aeSlotLast.isConnected ? W.__aeSlotLast : null;
+    if (last) last.parentNode.insertBefore(holder, last.nextSibling);
+    else if (local) { var after = det || local; after.parentNode.insertBefore(holder, after.nextSibling); }
+    else if (sellFold) sellFold.parentNode.insertBefore(holder, sellFold);
+    else {
+      var nxt = living.nextElementSibling;
+      while (nxt && !/^H2$/.test(nxt.tagName)) nxt = nxt.nextElementSibling;
+      if (nxt) nxt.parentNode.insertBefore(holder, nxt); else living.parentNode.appendChild(holder);
+    }
+    W.__aeSlotLast = holder;
+    return holder;
+  }
+  function fillSlot(holder, id, title, body) {
+    css();
+    var head = holder.tagName === "DETAILS" ? '<summary><h2 id="' + id + '">' + title + "</h2></summary>" : '<h2 id="' + id + '">' + title + "</h2>";
+    holder.innerHTML = head + body;
+    holder.hidden = false;
+  }
+  function bars(rows, label) {
+    return '<div class="ae-bars" role="img" aria-label="' + esc(label) + '">' + rows.map(function (x) {
+      return '<div class="ae-bar"><span>' + esc(x[0]) + '</span><i><em style="width:' + x[1] + "%;background:" + x[2] + '"></em></i><b>' + esc(x[3]) + "</b></div>";
+    }).join("") + "</div>";
+  }
+
+  function doBroadband() {
+    var holder = areaSlot("broadband");
+    if (!holder) return;
+    getJson("/ae-data/broadband?p=" + encodeURIComponent(PATH)).then(function (b) {
+      if (!b || b.none || b.pending || !b.homes) { holder.remove(); return; }
+      var h = "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
+      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#257de0", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600", b.sf + "%"]],
+        "Gigabit " + b.gig + "%, ultrafast " + b.ultra + "%, superfast " + b.sf + "% of homes");
+      h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
+      h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband checker</a>.</p>';
+      fillSlot(holder, "broadband", "Broadband in " + esc(b.name), h);
+    });
+  }
+
+  function doCrime() {
+    var holder = areaSlot("crime");
+    if (!holder) return;
+    getJson("/ae-data/crime?p=" + encodeURIComponent(PATH)).then(function (c) {
+      if (!c || c.none || !c.n) { holder.remove(); return; }
+      var max = 1;
+      c.cats.forEach(function (x) { max = Math.max(max, x[1]); });
+      var h = "<p>In " + monthYear(c.month + "-01") + ", the police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(c.name) + ".";
+      if (c.prev != null) h += " In " + monthYear(c.prevMonth + "-01") + " it was " + n0(c.prev) + ".";
+      h += "</p>";
+      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#5b7083", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
+      h += '<p class="ae-src" style="margin-top:4px">The most common types, for one month. A one-mile circle takes in shops and town centres, so busier places show more crime. These are counts, not a rate per person.</p>';
+      h += '<p class="ae-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a>.</p>';
+      fillSlot(holder, "crime", "Crime in " + esc(c.name), h);
+    });
+  }
+
+  var PHASE_NAME = { P: "Primary", S: "Secondary", A: "All-through", "16": "Sixth form", N: "Nursery" };
+  function schoolKind(s) {
+    var k = s.t === "Independent" ? "Independent" : s.t === "Special" ? "Special school" : (PHASE_NAME[s.p] || "School");
+    var extra = [];
+    if (s.t && s.t !== "Independent" && s.t !== "Special") extra.push(s.t === "Council" ? "council-run" : s.t.toLowerCase());
+    if (s.g) extra.push(s.g.toLowerCase() + " only");
+    if (s.rel) extra.push(s.rel);
+    return k + (extra.length ? " (" + extra.join(", ") + ")" : "");
+  }
+  function doSchools() {
+    var holder = areaSlot("schools");
+    if (!holder) return;
+    getJson("/ae-data/schools?p=" + encodeURIComponent(PATH)).then(function (r) {
+      if (!r || r.none || !r.n) { holder.remove(); return; }
+      var c = r.counts, parts = [];
+      if (c.P) parts.push(c.P + " primary");
+      if (c.S + c.A) parts.push((c.S + c.A) + " secondary");
+      if (c.Independent) parts.push(c.Independent + " independent");
+      if (c.Special) parts.push(c.Special + " special");
+      var h = "<p>There are <b>" + r.n + " schools</b> in " + esc(r.name) + (parts.length ? ": " + parts.join(", ") : "") + ".</p>";
+      function row(s) {
+        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + "</td></tr>";
+      }
+      var head = '<table class="ae-tb rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th></tr></thead><tbody>';
+      var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
+      h += head + first.map(row).join("") + "</tbody></table>";
+      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      if (r.n > r.schools.length) h += '<p class="ae-src">These are the ' + r.schools.length + ' largest. <a href="https://get-information-schools.service.gov.uk/" target="_blank" rel="noopener">Find every school on GOV.UK</a>.</p>';
+      h += '<p class="ae-src">Living near a school does not guarantee a place: check admissions with the council. Each school\'s page on GOV.UK links to its latest Ofsted report.</p>';
+      h += '<p class="ae-src">Source: Department for Education, Get Information about Schools, Open Government Licence. Updated monthly.</p>';
+      fillSlot(holder, "schools", "Schools in " + esc(r.name), h);
+    });
+  }
+
+  // ---------- Flood risk on a street page (Environment Agency) ----------
+  function doStreetFlood() {
+    var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
+    if (!m || W.__aeFloodDone) return;
+    var anchor = D.getElementById("selling");
+    if (!anchor) return;
+    W.__aeFloodDone = 1;
+    var before = anchor.closest("details") || anchor;
+    var sec = D.createElement("section");
+    sec.className = "ae-d";
+    sec.hidden = true;
+    before.parentNode.insertBefore(sec, before);
+    getJson("/ae-data/flood/street?d=" + m[1] + "&s=" + m[2]).then(function (f) {
+      if (!f || f.none || !f.pcs) { sec.remove(); return; }
+      css();
+      var tot = f.h + f.m + f.l + f.vl;
+      var h = '<h2 id="flood">Flood risk on ' + esc(f.name) + "</h2>";
+      if (!tot) {
+        h += "<p>None of the homes in " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + " are in an area the Environment Agency shows at risk of flooding from rivers or the sea.</p>";
+      } else {
+        h += "<p>In " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + ", <b>" + n0(tot) + " homes</b> are in areas with some risk of flooding from rivers or the sea.</p>";
+        var mx = Math.max(1, f.h, f.m, f.l, f.vl);
+        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#c0392b", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#e67e22", n0(f.m)],
+          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#f1c40f", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#7fb3d5", n0(f.vl)]],
+          "Homes at high risk " + f.h + ", medium " + f.m + ", low " + f.l + ", very low " + f.vl);
+        h += '<p class="ae-src" style="margin-top:4px">Homes in each band: the chance of flooding in any one year.</p>';
+      }
+      if (f.live && f.live.w) {
+        if (f.live.w.length) h += "<p><b>In force nearby now:</b> " + f.live.w.map(function (w) { return esc(w.s) + " for " + esc(w.a); }).join("; ") + '. <a href="https://check-for-flooding.service.gov.uk/" target="_blank" rel="noopener">Latest from the Environment Agency</a>.</p>';
+        else h += "<p>No flood alerts or warnings are in force within 5 km right now.</p>";
+      }
+      h += '<p class="ae-src">This covers rivers and the sea, not surface water. To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\'s long term flood risk service</a>.</p>';
+      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
+      sec.innerHTML = h;
+      sec.hidden = false;
+    });
+  }
+
+  var busy = false;
+  function scan() {
+    busy = false;
+    try {
+      css();
+      if (on("rates")) doRates();
+      if (on("address")) doAddress();
+      if (on("epc")) doHomeEpc();
+      if (on("street")) doStreetEpc();
+      if (on("flood")) doStreetFlood();
+      if (on("broadband")) doBroadband();
+      if (on("crime")) doCrime();
+      if (on("schools")) doSchools();
+    } catch (e) {}
+  }
+  function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", scan); else scan();
+  W.addEventListener("load", soon);
+  // Some pages rebuild themselves after loading, and the instant valuation shows its answer later: watch for that.
+  try { new MutationObserver(soon).observe(D, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); } catch (e) {}
+})();

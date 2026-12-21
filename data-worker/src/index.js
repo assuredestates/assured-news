@@ -1,0 +1,116 @@
+// Worker "assured-data": live public data for assuredestates.co.uk, on the addresses /ae-data/*.
+//
+//   /ae-data/site.js                 the small browser script every page loads (added by the main Worker's
+//                                    "Data hook" block); it draws the parts listed in AD_ON
+//   /ae-data/rates.json              Bank of England base rate + typical 2- and 5-year fixed mortgage rates
+//   /ae-data/address/find?q=&pc=     address suggestions while typing (Ideal Postcodes, free)
+//   /ae-data/address/get?id=         the full address for a picked suggestion (one Ideal Postcodes lookup)
+//   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
+//   /ae-data/epc/street?d=&s=        counts of energy ratings on one of our street pages
+//   /ae-data/broadband?p=<page>      Ofcom broadband speeds for a town, neighbourhood or postcode report page
+//   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
+//   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
+//   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
+//   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
+//
+// Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY. KV binding AD keeps totals.
+// OFF SWITCH: the plain variable AD_ON lists the parts the public sees, e.g. "rates,address,epc,street,broadband".
+// Empty = nothing is drawn on any page (the script still loads but does nothing). Adding ?ae-try=1 to a page address
+// draws every part for that visit only, for checking before a part is switched on.
+import SITE_JS from "./site-js.gen.js";
+import { json, fromOurSite, allowance } from "./util.js";
+import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
+import { getRates } from "./rates.js";
+import { suggest, resolve } from "./address.js";
+import { home, streetCounts, cleanDistrict } from "./epc.js";
+import { placeForPath, streetInfo } from "./sitedata.js";
+import { placeTotals } from "./broadband.js";
+
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood"];
+
+export function partsOn(env) {
+  return String(env.AD_ON || "").split(",").map((s) => s.trim()).filter((s) => PARTS.includes(s));
+}
+
+async function handle(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "");
+  const q = (k) => (url.searchParams.get(k) || "").slice(0, 200);
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
+
+  if (path === "/ae-data/site.js") {
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";\n" + SITE_JS;
+    return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
+  }
+
+  if (path === "/ae-data/health") {
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, kv: !!env.AD });
+  }
+
+  if (path === "/ae-data/rates.json") {
+    const r = await getRates(env, ctx);
+    return json(r || {}, 200, r ? 1800 : 60);
+  }
+
+  if (path === "/ae-data/address/find") {
+    if (!fromOurSite(request)) return json({ hits: [] }, 403);
+    if (!(await allowance(request, "find", 400))) return json({ hits: [], limit: true }, 429);
+    return json(await suggest(env, q("q"), q("pc")));
+  }
+
+  if (path === "/ae-data/address/get") {
+    if (!fromOurSite(request)) return json({ error: "site" }, 403);
+    if (!(await allowance(request, "get", 20))) return json({ error: "limit" }, 429);
+    const a = await resolve(env, q("id"));
+    return a ? json(a) : json({ error: "notfound" }, 404);
+  }
+
+  if (path === "/ae-data/epc/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "epc", 30))) return json({ none: true, why: "limit" }, 429);
+    if (!env.EPC_TOKEN) return json({ none: true, why: "off" });
+    return json(await home(env, { pc: q("pc"), a: q("a"), u: q("u") }));
+  }
+
+  if (path === "/ae-data/epc/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await streetCounts(env, d, s, info.name, info.postcodes);
+    if (!v || v.n < 5) return json({ none: true, n: v ? v.n : 0 }, 200, 3600);
+    return json(Object.assign({ name: info.name }, v), 200, 21600);
+  }
+
+  if (path === "/ae-data/broadband") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const t = await placeTotals(env, place, 3);
+    return json(t, 200, t.pending ? 0 : 21600);
+  }
+
+  if (path === "/ae-data/crime" || path === "/ae-data/schools") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : await schoolsFor(env, place);
+    return json(v, 200, v.none ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/flood/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await floodForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 600 : 1800);
+  }
+
+  return json({ error: "notfound" }, 404);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    try { return await handle(request, env, ctx); }
+    catch (e) { return json({ error: "server" }, 500); }
+  },
+};

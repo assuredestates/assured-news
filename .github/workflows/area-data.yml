@@ -1,0 +1,24 @@
+name: Refresh area data
+on:
+  schedule:
+    - cron: "0 6 6 * *"   # 6th of each month: schools (DfE) and flood risk (Environment Agency) per postcode district
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/area-data/build.py --inspect
+      - run: |
+          git config user.name "area-data bot"
+          git config user.email "area-data@users.noreply.github.com"
+          git add site-data/area
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Area data: monthly refresh of schools and flood risk"
+          git pull --rebase
+          git push

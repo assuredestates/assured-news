@@ -1,0 +1,150 @@
+// Energy Performance Certificates from the government register ("Get energy performance of buildings data",
+// MHCLG). The bearer token is the Worker secret EPC_TOKEN (from the owner's account page on that service, signed in
+// with GOV.UK One Login); it is never written in code.
+//
+// Licence (the service's "Licensing restrictions" page): everything except the address fields is Open Government
+// Licence. The address fields are Ordnance Survey / Royal Mail data that may only be used for purposes about the
+// energy performance of buildings, which includes "promotion and better understanding of the current energy
+// efficiency of buildings ... in the building sale or rental markets". So:
+//   - a visitor's own home: we look it up when they ask, show it to them, and keep nothing (no store, short cache);
+//   - street pages: we only keep and show counts of ratings, never an address or a house number.
+import { fetchWithTimeout, kvGet, kvPut, isFresh, cleanPostcode, cleanDistrict } from "./util.js";
+
+export const EPC_API = "https://api.get-energy-performance-data.communities.gov.uk";
+export const BANDS = ["A", "B", "C", "D", "E", "F", "G"];
+
+async function epcGet(env, path, fetchImpl) {
+  if (!env.EPC_TOKEN) return { status: 0, data: null };
+  const r = await (fetchImpl || fetchWithTimeout)(EPC_API + path, {
+    headers: { authorization: "Bearer " + env.EPC_TOKEN, accept: "application/json" },
+  }, 9000);
+  if (r.status === 404) return { status: 404, data: null };
+  if (!r.ok) return { status: r.status, data: null };
+  return { status: 200, data: await r.json() };
+}
+
+// The search answer wraps the list in "data"; be lenient about the exact shape.
+export function records(j) {
+  if (!j) return [];
+  const d = j.data !== undefined ? j.data : j;
+  if (Array.isArray(d)) return d;
+  if (d && typeof d === "object") { for (const k of Object.keys(d)) if (Array.isArray(d[k])) return d[k]; }
+  return [];
+}
+
+export async function search(env, params, fetchImpl) {
+  const qs = new URLSearchParams(Object.assign({ page_size: "5000" }, params)).toString();
+  const r = await epcGet(env, "/api/domestic/search?" + qs, fetchImpl);
+  return { status: r.status, list: records(r.data) };
+}
+
+const band = (r) => String(r.currentEnergyEfficiencyBand || r.currentEnergyRating || r.current_energy_rating || "").toUpperCase().trim();
+const regDate = (r) => String(r.registrationDate || r.lodgementDate || r.lodgement_date || "").slice(0, 10);
+const lines = (r) => [r.addressLine1, r.addressLine2, r.addressLine3, r.addressLine4].filter(Boolean).join(", ");
+export const norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+
+// The newest certificate for each home (by UPRN, else by the address lines).
+export function newestPerHome(list) {
+  const m = new Map();
+  for (const r of list) {
+    if (!BANDS.includes(band(r))) continue;
+    const k = r.uprn ? "u" + r.uprn : "a" + norm(lines(r)) + "|" + norm(r.postcode);
+    const o = m.get(k);
+    if (!o || regDate(r) > regDate(o)) m.set(k, r);
+  }
+  return [...m.values()];
+}
+
+// Does a certificate's address match what the visitor typed ("12 Birks Street", "Flat 2, 5 High St")?
+// Every number they typed must be in the certificate's first lines, and so must the first word of the street.
+export function matchesTyped(r, typed) {
+  const t = norm(typed);
+  if (!t) return false;
+  const a = " " + norm([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
+  const nums = t.match(/\b\d+[A-Z]?\b/g) || [];
+  for (const n of nums) if (!a.includes(" " + n + " ")) return false;
+  const words = t.replace(/\b\d+[A-Z]?\b/g, " ").split(" ").filter((w) => w.length > 2 && !/^(FLAT|APARTMENT|UNIT|THE|ROAD|STREET|LANE|AVENUE|CLOSE|DRIVE)$/.test(w));
+  if (!nums.length && !words.length) return false;
+  if (words.length && !a.includes(" " + words[0])) return false;
+  return true;
+}
+
+function addYears(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCFullYear(d.getUTCFullYear() + n); return d.toISOString().slice(0, 10); }
+
+// Look through a full certificate (its keys vary by schema) for the potential rating and the floor area.
+export function extras(cert) {
+  const out = {};
+  const walk = (o, depth) => {
+    if (!o || typeof o !== "object" || depth > 6) return;
+    for (const [k, v] of Object.entries(o)) {
+      const kl = k.toLowerCase().replace(/[^a-z]/g, "");
+      if (!out.potential && /potentialenergy(efficiency)?(band|rating)$|^energyratingpotential$|^potentialenergyrating$/.test(kl) && typeof v === "string" && BANDS.includes(v.toUpperCase().trim())) out.potential = v.toUpperCase().trim();
+      else if (!out.area && /^totalfloorarea$/.test(kl) && isFinite(parseFloat(v)) && parseFloat(v) > 10) out.area = Math.round(parseFloat(v));
+      else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
+      else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
+      if (v && typeof v === "object") walk(v, depth + 1);
+    }
+  };
+  walk(cert, 0);
+  return out;
+}
+
+// A visitor's own home: postcode + what they typed (or the UPRN from the address finder).
+export async function home(env, q, fetchImpl) {
+  const pc = cleanPostcode(q.pc);
+  const uprn = /^\d{1,12}$/.test(String(q.u || "")) ? String(q.u) : "";
+  if (!pc && !uprn) return { none: true, why: "input" };
+  let found = [];
+  if (uprn) {
+    const r = await search(env, { uprn: uprn.padStart(12, "0") }, fetchImpl);
+    found = newestPerHome(r.list);
+  }
+  if (!found.length && pc && q.a) {
+    const r = await search(env, { postcode: pc }, fetchImpl);
+    found = newestPerHome(r.list.filter((x) => matchesTyped(x, q.a)));
+  }
+  if (found.length !== 1) return { none: true, why: found.length ? "several" : "notfound" };
+  const c = found[0];
+  const date = regDate(c);
+  const until = date ? addYears(date, 10) : "";
+  const today = new Date().toISOString().slice(0, 10);
+  const out = { band: band(c), date, until, expired: !!until && until <= today, cert: c.certificateNumber || "" };
+  if (c.certificateNumber) {
+    try {
+      const full = await epcGet(env, "/api/certificate?certificate_number=" + encodeURIComponent(c.certificateNumber), fetchImpl);
+      if (full.status === 200) Object.assign(out, extras(full.data));
+    } catch (e) {}
+  }
+  return out;
+}
+
+// Street pages: counts of the newest rating for each home on the street. Only counts are kept.
+// streetName: "Birks Street"; postcodes: the street's full postcodes (from our sold-price data).
+export async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
+  const key = "epc:s:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 45)) return rec.v;
+  if (!env.EPC_TOKEN) return null;
+  const want = norm(streetName);
+  let all = [], ok = false;
+  for (const pc of postcodes.slice(0, 8)) {
+    const r = await search(env, { postcode: pc }, fetchImpl);
+    if (r.status === 200 || r.status === 404) ok = true;
+    all = all.concat(r.list.filter((x) => (" " + norm(lines(x)) + " ").includes(" " + want + " ")));
+  }
+  if (!ok) return rec ? rec.v : null;
+  const homes = newestPerHome(all);
+  const counts = {}; for (const b of BANDS) counts[b] = 0;
+  let first = "", last = "";
+  for (const h of homes) {
+    counts[band(h)]++;
+    const y = regDate(h).slice(0, 4);
+    if (y && (!first || y < first)) first = y;
+    if (y && y > last) last = y;
+  }
+  const v = { n: homes.length, counts, first, last };
+  await kvPut(env, key, v, 90);
+  return v;
+}
+
+export { cleanDistrict };
