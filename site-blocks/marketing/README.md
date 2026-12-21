@@ -2,12 +2,18 @@
 
 One new page, "How we market your home", for the main site Worker (`site-contact-details`).
 It is a picture page in the same format as `/commercial`: photo top, three figures, four photo rows
-(photography, floor plan, portals, drone footage as an optional extra), "also included" tiles, five steps,
+(photography, floor plan, the portals we use, drone footage as an optional extra), "also included" tiles, five steps,
 the Friday update, recently sold, the enquiry form, questions and "read next" tiles.
 
 Every statement on the page is one the site already makes (`/our-promise`, `/faq`, `/instruct`, `/auctions`)
 or one the owner has confirmed. It names no fee figure, so a fee change does not touch it.
-Portals named: Rightmove, Zoopla, PrimeLocation and OnTheMarket (owner, 21 December 2026).
+
+Wording the owner set on 21 December 2026:
+
+- Portals: "We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket."
+  Do not say how many, that every home is on each one, or that they are included in the fee.
+- Viewings: we can accompany viewings, or the seller shows buyers round. Not "we accompany every viewing".
+- Agreement: 12 weeks with a two-week notice period. The page does not say "no tie-in".
 
 ## What the block does
 

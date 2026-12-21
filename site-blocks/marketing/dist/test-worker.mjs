@@ -322,13 +322,14 @@ const LB_SITEKEY = "test";
 // site's enquiry form (gfBand). Each is checked before use: without the styles the page is not answered at all,
 // without the sold strip or the form it is shown without them.
 // Every statement on the page is one the site already makes (/our-promise, /faq, /instruct, /auctions) or one the
-// owner has confirmed: four portals (21 December 2026), professional photographs and a floor plan included, drone
+// owner has confirmed: the portals we use (21 December 2026; named, but not promised per home or tied to the fee,
+// at the owner's request), professional photographs and a floor plan included, drone
 // footage at extra cost and priced on request. It names no fee figure, so a fee change does not touch it.
 // OFF SWITCH: set MK_ON to false. The page is no longer answered and the links and sitemap line go.
 const MK_ON = true;
 const MK_PATH = "/how-we-market", MK_URL = "https://assuredestates.co.uk/how-we-market", MK_DATE = "2026-12-21";
 const MK_TITLE = "How we market your home | Assured Estates";
-const MK_DESC = "Professional photographs, a measured floor plan, listings on Rightmove, Zoopla, PrimeLocation and OnTheMarket, accompanied viewings and an update every Friday. All included in the fee.";
+const MK_DESC = "Professional photographs, a measured floor plan, viewings and an update every Friday. We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket.";
 const mkBytes = (s) => new TextEncoder().encode(s);
 // First place pat starts in b at or after from and before to, or -1.
 function mkFind(b, pat, from, to) {
@@ -386,12 +387,13 @@ const MK_I = {
 };
 // The questions, used for the page and for its data block, so the two can never differ.
 const MK_FAQ = [
-  ["Do I pay for marketing?", "No. The photographs, the floor plan and the portal listings are all included in our fee, which is paid from the sale money on completion. There is nothing to pay up front, and if we do not sell your home you do not pay us.", ' Every figure is on our <a href="/fees">fees page</a>.'],
-  ["Where will my home be advertised?", "On Rightmove, Zoopla, PrimeLocation and OnTheMarket, and on our own website.", ""],
+  ["Do I pay anything up front?", "No. There is nothing to pay when you instruct us. The photographs and the floor plan are included in our fee, which is paid from the sale money on completion, and if we do not sell your home you do not pay us.", ' Every figure is on our <a href="/fees">fees page</a>.'],
+  ["Where will my home be advertised?", "We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket, alongside our own website.", ""],
   ["Can I see the listing before it goes live?", "Yes. You see the photographs, the floor plan and the description, and nothing is advertised until you have approved it.", ""],
-  ["Do I have to show buyers round?", "No. We accompany every viewing. You are welcome to be there if you would like to be, and within one working day you hear what the buyer thought.", ""],
+  ["Do I have to show buyers round?", "No, it is your choice. We can accompany viewings for you, or you can show buyers round yourself if you prefer. Either way, within one working day you hear what the buyer thought.", ""],
   ["How much is drone footage?", "Drone footage is an optional extra and costs more. Ask us and we will give you a price before anything is booked.", ""],
-  ["What if my home is not getting viewings?", "Your Friday update shows the week's viewings and enquiries, so you can see how the listing is doing. If we think something should change, such as the asking price, we show you the evidence first and you decide. There is no tie-in, so you are free to leave at any time.", ""],
+  ["What if my home is not getting viewings?", "Your Friday update shows the week's viewings and enquiries, so you can see how the listing is doing. If we think something should change, such as the asking price, we show you the evidence first and you decide.", ""],
+  ["How long do I sign up for?", "Our agreement with sellers runs for 12 weeks, with a two-week notice period. That gives us time to photograph your home, market it and find the right buyer.", ""],
   ["What if I sell at auction instead?", "Photographs, marketing and the legal pack are included in the auction fee, with no entry fee to pay up front. Every lot has its own page, and the catalogue is published four to six weeks before the auction. Our first auction is in late June 2027.", ' See <a href="/auctions">how our auctions work</a>.'],
 ];
 function mkData() {
@@ -420,13 +422,13 @@ function mkMain() {
   const html = '<main class="mk-page">' +
     '<section class="px-hero px-k-mk">' + mkImg("cam", true) + '<div class="px-hero-in"><p class="px-crumbs"><a href="/">Home</a><span>/</span>How we market your home</p><p class="px-kick">Estate agency &middot; marketing</p>' +
     "<h1>How we market your home</h1>" +
-    '<p class="px-lede">Professional photographs, a measured floor plan and a listing on Rightmove, Zoopla, PrimeLocation and OnTheMarket. We accompany every viewing and update you every Friday. It is all included in the fee.</p>' +
+    '<p class="px-lede">Professional photographs and a measured floor plan, advertised where buyers search. We can accompany viewings for you, and we update you every Friday until the day you complete.</p>' +
     '<div class="px-btns">' + btn("px-w", "Get a free valuation", val) + btn("px-o", "See what is included", "#mk-inc") + "</div>" +
     '<ul class="px-facts"><li>Nothing to pay up front</li><li>You approve the listing first</li><li>No sale, no fee</li></ul></div></section>' +
 
     '<section id="mk-inc"><div class="px-band mk-first"><div class="px-stats">' +
-    "<div><b>4 portals</b><span>Rightmove, Zoopla, PrimeLocation and OnTheMarket, plus our own website.</span></div>" +
-    "<div><b>&pound;0 up front</b><span>Photographs, floor plan and marketing are included in the fee, which is paid on completion.</span></div>" +
+    "<div><b>Every Friday</b><span>An update on viewings, feedback, enquiries and offers, whether or not there is news.</span></div>" +
+    "<div><b>&pound;0 up front</b><span>Nothing to pay when you instruct us. Our fee is paid from the sale money on completion.</span></div>" +
     "<div><b>1 working day</b><span>The longest you wait to hear what a buyer thought of your home after a viewing.</span></div>" +
     "</div></div>" +
     '<div class="px-band"><div class="mk-rows">' +
@@ -438,29 +440,29 @@ function mkMain() {
       "<p>A floor plan shows a buyer how the rooms fit together before they book a viewing, so the people who come round already know the layout could suit them.</p>" +
       ticks(["Measured and drawn for your listing", "Included in the fee"])) +
     row("web", "", "Online", "Listed where buyers search",
-      "<p>Your home is listed on four property portals, so buyers searching any of them can find it.</p>" +
+      "<p>Most buyers start their search on a property portal, so that is where we advertise. We use the major portals, including these.</p>" +
       '<ul class="mk-portals"><li>Rightmove</li><li>Zoopla</li><li>PrimeLocation</li><li>OnTheMarket</li></ul>' +
       "<p>It is on our own website too, where a buyer can save it, work out the mortgage and ask for a viewing.</p>" +
-      ticks(["All four portals are included in the fee", "A description written for your home, not copied from a template"])) +
+      ticks(["A description written for your home, not copied from a template", "You approve the listing before it goes live"])) +
     row("drone", "Optional extra", "Drone footage", "Drone footage, if you want it",
       "<p>Drone footage shows what a photograph from the ground cannot: the whole plot, the land and what is around it. It suits homes with a large garden, land or a view.</p>" +
       "<p>It costs extra. Ask us and we will give you a price first, and nothing is added without your say-so.</p>") +
     "</div></div></section>" +
 
-    '<section class="px-grey"><div class="px-band">' + head("Also included", "There is no marketing fee, no admin fee and nothing to pay up front.") + '<ul class="px-tiles">' +
-    [[MK_I.eye, "Accompanied viewings", "We show buyers round, so you do not have to. You are welcome to be there if you would like to be."],
+    '<section class="px-grey"><div class="px-band">' + head("Also included", "What every seller gets from us, from the first viewing to the day you complete.") + '<ul class="px-tiles">' +
+    [[MK_I.eye, "Viewings, your choice", "We can accompany viewings for you, or you can show buyers round yourself. Tell us which you prefer."],
       [MK_I.people, "Buyers registered with us", "Buyers who have told us what they are looking for are contacted when a matching home comes up."],
       [MK_I.chat, "Enquiries by phone, WhatsApp or online", "Buyers can call, message us on WhatsApp or ask through the website, 8am to 6pm, Monday to Saturday."],
       [MK_I.user, "One named person", "The same person looks after your sale from the valuation to completion."],
       [MK_I.tag, "Every offer passed on", "We tell you about every offer as soon as we receive it, with the buyer&rsquo;s position checked. The decision is always yours."],
-      [MK_I.open, "No tie-in", "If you are not happy with how your home is being marketed, you can leave at any time. There is no notice period and no charge."]].map(tile).join("") +
+      [MK_I.cal, "Chased to completion", "Once you accept an offer, we chase both solicitors, the buyer and the rest of the chain every week."]].map(tile).join("") +
     "</ul></div></section>" +
 
     '<section><div class="px-band">' + head("From your go-ahead to your first viewing", "Marketing starts once you have signed our agreement and we have confirmed your identity, as the law requires.") + '<ol class="px-steps">' +
     [[MK_I.camera, "Photographs and floor plan", "We arrange both, at a time that suits you."],
       [MK_I.tick, "You approve the listing", "You see the photographs, floor plan and description. Nothing goes live until you say yes."],
-      [MK_I.globe, "Your home goes live", "On the four portals and on our own website."],
-      [MK_I.eye, "We accompany every viewing", "Within one working day you hear what each buyer thought, good or bad."],
+      [MK_I.globe, "Your home goes live", "On the portals and on our own website."],
+      [MK_I.eye, "Viewings begin", "We accompany them, or you show buyers round yourself. Within one working day you hear what each buyer thought."],
       [MK_I.cal, "An update every Friday", "Viewings, feedback, enquiries and offers, until the day you complete."]].map(tile).join("") +
     "</ol></div></section>" +
 

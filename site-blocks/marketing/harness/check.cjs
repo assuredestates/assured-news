@@ -48,9 +48,9 @@ const { chromium } = require("playwright");
     if (w === 1440) {
       // wording rules (owner's standing rules) and facts
       const t = d.text;
-      for (const bad of [/honest/i, /genuine/i, /West Midlands/, /premium/i, /real person/i, /\bwe reply\b/i, /1(\.5)?% \+ VAT/, /Property ?Finder/i, /launching soon/i, /buyers pay nothing/i, /no referral/i, /video tour/i, /3D/i, /social media/i, /for sale board/i, /undefined|NaN|\bnull\b/])
+      for (const bad of [/honest/i, /genuine/i, /West Midlands/, /premium/i, /real person/i, /\bwe reply\b/i, /1(\.5)?% \+ VAT/, /Property ?Finder/i, /tie-in/i, /accompany every viewing/i, /leave at any time/i, /no notice period/i, /four (property )?portals/i, /4 portals/i, /portals? (listings? )?(are|is) (all )?included/i, /all included in (the|our) fee/i, /no marketing fee/i, /launching soon/i, /buyers pay nothing/i, /no referral/i, /video tour/i, /3D/i, /social media/i, /for sale board/i, /undefined|NaN|\bnull\b/])
         ok(!bad.test(t), "wording: no " + bad, (bad.exec(t) || [])[0]);
-      for (const good of ["Rightmove, Zoopla, PrimeLocation and OnTheMarket", "late June 2027", "0121 815 0208", "Staffordshire and the Midlands", "8am to 6pm, Monday to Saturday"]) ok(t.includes(good), "wording: has " + good);
+      for (const good of ["Rightmove, Zoopla, PrimeLocation and OnTheMarket", "late June 2027", "12 weeks", "two-week notice period", "We can accompany viewings", "0121 815 0208", "Staffordshire and the Midlands", "8am to 6pm, Monday to Saturday"]) ok(t.includes(good), "wording: has " + good);
       ok(d.ld.length === 1, "one data block", d.ld.length);
       let g = null; try { g = JSON.parse(d.ld[0])["@graph"]; } catch (e) {}
       ok(g && g.length === 3 && g[2]["@type"] === "FAQPage", "data block parses, with the questions");
