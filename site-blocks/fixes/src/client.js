@@ -327,7 +327,7 @@
   // shows where the money goes: one colour for each row, the same row always the same colour, and a dot beside the
   // row says which is which. The bar is redrawn whenever the calculator changes its rows. On the single pages the
   // questions open on a tap. Sliders and the share button are switched on with CV_MORE (or ?try=1 to look first).
-  var CV_MORE=true,CVON=path==='/calculators'||path.indexOf('/calculators/')===0;
+  var CV_MORE=true,CV_HOME=false,CVTRY=/[?&]try=1(&|$)/.test(location.search),CVON=path==='/calculators'||path.indexOf('/calculators/')===0||(path==='/'&&(CV_HOME||CVTRY));
   var CVC=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
   var CVI={'stamp-duty':'M3 12V4h8l10 10-8 8zM7.5 8h.01','selling-costs':PI.house,'auction-or-agency':'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z','auction-buying-costs':'M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9','rental-yield':'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','mortgage':'M14 9a5 5 0 11-10 0 5 5 0 0110 0zM12.5 12.5L21 21M17 17l2-2M19.5 19.5l1.5-1.5'};
   function cvNum(t){var m=/£\s?([\d,]+(?:\.\d+)?)/.exec(t||'');return m?Number(m[1].replace(/,/g,'')):null;}
@@ -425,15 +425,15 @@
   }
   function calcViz(){
     if(!CVON||!D.getElementById('px-css'))return;
-    var more=CV_MORE||/[?&]try=1(&|$)/.test(location.search),KEY={'stamp-duty':'sd','selling-costs':'sc','auction-or-agency':'av','auction-buying-costs':'ab','rental-yield':'ry','mortgage':'mg',stamp:'sd',sdlt:'sd',sell:'sc',selling:'sc',cost:'sc',versus:'av',vs:'av',compare:'av',buying:'ab',auction:'ab',yield:'ry'};
-    var SLUG={'stamp-duty-calculator':'sd','cost-of-selling-a-house':'sc','auction-or-estate-agent':'av','auction-buying-costs':'ab','rental-yield-calculator':'ry'};
+    var more=CV_MORE||CVTRY,KEY={'stamp-duty':'sd','selling-costs':'sc','auction-or-agency':'av','auction-buying-costs':'ab','rental-yield':'ry','mortgage':'mg',stamp:'sd',sdlt:'sd',sell:'sc',selling:'sc',cost:'sc',versus:'av',vs:'av',compare:'av',buying:'ab',auction:'ab',yield:'ry'};
+    var SLUG={'':'sc','stamp-duty-calculator':'sd','cost-of-selling-a-house':'sc','auction-or-estate-agent':'av','auction-buying-costs':'ab','rental-yield-calculator':'ry'};
     [].forEach.call(D.querySelectorAll('section.cx[id],section.gc'),function(s){
       var hub=s.classList.contains('cx'),k=hub?KEY[s.id]:SLUG[path.split('/').pop()],ul=s.querySelector('ul.cx-rows,ul.gc-rows'),h2=s.querySelector('h2');
       if(hub&&h2&&CVI[s.id]&&!h2.querySelector('.cc-ico')){s.classList.add('cc-sec');var n=Object.keys(CVI).indexOf(s.id);h2.insertBefore(pxEl('<span class="cc-ico" style="background:'+CVC[n]+'1f;color:'+CVC[n]+'">'+pxIco(CVI[s.id])+'</span>'),h2.firstChild);}
       if(ul&&ul.id&&k){if(k==='av')cvWatch(ul,function(){cvVs(ul);});else if(CVR[k])cvWatch(ul,function(){cvDraw(ul,CVR[k]);});}
       if(more){cvSliders(s);var res=s.querySelector('.cx-r,.gc-r');if(res&&h2)cvShare(res,h2.textContent.trim(),hub?'#'+s.id:'');}
     });
-    if(path!=='/calculators')[].forEach.call(D.querySelectorAll('.bj-body h3'),function(h){
+    if(path.indexOf('/calculators/')===0)[].forEach.call(D.querySelectorAll('.bj-body h3'),function(h){
       var p=h.nextElementSibling;if(!p||p.tagName!=='P'||h.closest('section,details'))return;
       var d=pxEl('<details class="px-fold px-q"><summary></summary></details>');d.firstChild.innerHTML=h.innerHTML;h.parentNode.insertBefore(d,h);d.appendChild(p);h.parentNode.removeChild(h);
     });

@@ -51,8 +51,8 @@ const PX_I = {
 const PX_SOLD = {
   stoke: { h: "Recently sold in Stoke-on-Trent", p: "Homes sold in Longton and Fenton.", a: "Homes sold through our estate agency in Longton and Fenton.", s: ["market-street-longton-3-bed", "drayton-road-longton", "foley-street-fenton"] },
   wm: { h: "Recently sold in the West Midlands", p: "Homes sold in Halesowen and Netherton.", a: "Homes sold through our estate agency in Halesowen and Netherton.", s: ["downing-street-halesowen", "century-way-halesowen", "cradley-park-road-netherton"] },
-  mix: { h: "Recently sold", p: "Homes sold across Staffordshire and the West Midlands.", a: "Homes sold through our estate agency across Staffordshire and the West Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "foley-street-fenton"] },
-  all: { h: "Recently sold", p: "Homes sold across Staffordshire and the West Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "century-way-halesowen", "foley-street-fenton", "cradley-park-road-netherton", "market-street-longton-3-bed"] },
+  mix: { h: "Recently sold", p: "Homes sold across Staffordshire and the Midlands.", a: "Homes sold through our estate agency across Staffordshire and the Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "foley-street-fenton"] },
+  all: { h: "Recently sold", p: "Homes sold across Staffordshire and the Midlands.", s: ["downing-street-halesowen", "drayton-road-longton", "century-way-halesowen", "foley-street-fenton", "cradley-park-road-netherton", "market-street-longton-3-bed"] },
 };
 // Which sold homes each town page shows: the nearest ones.
 const PX_TOWNS = { "stoke-on-trent": "stoke", "newcastle-under-lyme": "stoke", staffordshire: "stoke", stafford: "stoke", cannock: "stoke", lichfield: "stoke", "burton-upon-trent": "stoke", tamworth: "stoke",
@@ -138,7 +138,7 @@ function pxComMain() {
   } catch (e) { band = ""; }
   const html = '<main class="px-com">' + pxHero({ k: "px-k-com", img: pxImg("bham2", true), crumbs: '<a href="/">Home</a><span>/</span>Commercial', kick: "Commercial property &middot; sales only",
     h1: "Sell commercial property with clear advice and no surprises",
-    lede: "Shops, offices, mixed-use buildings, land and going concerns across Staffordshire and the West Midlands. One named person, a written recommendation and every cost set out before you sign.",
+    lede: "Shops, offices, mixed-use buildings, land and going concerns across Staffordshire and the Midlands. One named person, a written recommendation and every cost set out before you sign.",
     facts: ["Free written appraisal", "Open market or auction", "Nothing to pay upfront"], btns: pxBtn("px-w", "Ask for a free appraisal", band ? "#gf" : "/contact") + pxBtn("px-o", "Read the commercial guides", "#px-guides") }) +
     '<section><div class="px-band"><div class="px-head"><div><h2>What we sell</h2><p>Tell us what you have and we will say plainly how we would market it and what we think it will fetch.</p></div></div><ul class="px-tiles">' +
     [[PX_I.shop, "Shops and retail units", "High street units, parades and takeaways, vacant or let."], [PX_I.office, "Offices", "Whole buildings, floors and converted houses."],
@@ -156,7 +156,7 @@ function pxComMain() {
     '<li class="px-dark"><a class="px-t" href="/guides/commercial-land-and-property-types"><b>All commercial guides</b><span>Planning, use classes, leases, tax and checks.</span></a></li></ul></div></section></main>';
   return (PX_COM = fxBytes(html));
 }
-const PX_COM_TITLE = "Commercial property sales in Staffordshire and the West Midlands | Assured Estates";
+const PX_COM_TITLE = "Commercial property sales in Staffordshire and the Midlands | Assured Estates";
 const PX_COM_DESC = "Sell a shop, office, mixed-use building, land or going concern with Assured Estates. A free written appraisal, a clear recommendation between the open market and auction, and every cost set out before you sign.";
 // The frame page's bytes with its middle and its title lines swapped for the Commercial page's, or null.
 function pxComPage(b) {
@@ -330,6 +330,7 @@ function pxCalcOne(b, head, body, slug) {
 }
 // The page-specific picture edits for this address, or null.
 function pxEdits(b, p, head, body) {
+  if (p === "/") return []; // the homepage calculator uses the calculator styles
   if (p === "/calculators") return pxCalcHub(b, head, body);
   if (p.indexOf("/calculators/") === 0 && p.indexOf("/", 13) < 0) return pxCalcOne(b, head, body, p.slice(13));
   if (p === "/estate-agency") return pxRes(b, head, body);
