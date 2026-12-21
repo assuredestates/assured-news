@@ -6,7 +6,9 @@ import { fetchWithTimeout, cleanDistrict } from "./util.js";
 const MEM = new Map();
 
 export async function dataJson(env, path, fetchImpl) {
-  const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
+  // AREA_URL (optional) points the monthly area files somewhere else, e.g. a branch before it is merged.
+  const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
+  const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
   const url = base + "/" + path;
   const m = MEM.get(url);
   if (m && Date.now() - m.at < 3600000) return m.j;

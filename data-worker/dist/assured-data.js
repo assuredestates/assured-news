@@ -526,7 +526,8 @@ function median(v) {
 // src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
 async function dataJson(env, path, fetchImpl) {
-  const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
+  const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
+  const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
   const url = base + "/" + path;
   const m = MEM.get(url);
   if (m && Date.now() - m.at < 36e5) return m.j;
