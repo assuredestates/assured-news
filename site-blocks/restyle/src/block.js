@@ -113,13 +113,15 @@ function rsRobots(t) {
 }
 
 // ---- recently sold nearby (HM Land Registry figures already kept for the price guide) ----
-const RS_TOWNS = [["ST1", "Hanley"], ["ST3", "Longton"], ["ST4", "Stoke"], ["ST6", "Burslem"], ["ST5", "Newcastle"]];
 // more towns: shown first to visitors nearest them (thanby 21 Dec 2026); [district, town, lat, lon]
-const RS_GEO = [["ST1", "Hanley", 53.024, -2.177], ["ST3", "Longton", 52.989, -2.135], ["ST4", "Stoke", 53.003, -2.180], ["ST6", "Burslem", 53.045, -2.199], ["ST5", "Newcastle", 53.011, -2.227],
-  ["ST16", "Stafford", 52.806, -2.117], ["ST15", "Stone", 52.902, -2.146], ["ST13", "Leek", 53.105, -2.024], ["WS13", "Lichfield", 52.683, -1.826], ["B79", "Tamworth", 52.634, -1.695],
-  ["DE14", "Burton", 52.803, -1.637], ["WS11", "Cannock", 52.691, -2.030], ["WS1", "Walsall", 52.586, -1.982], ["WV1", "Wolverhampton", 52.586, -2.128], ["DY1", "Dudley", 52.512, -2.081],
-  ["B70", "West Bromwich", 52.519, -1.995], ["B15", "Birmingham", 52.465, -1.920], ["B73", "Sutton Coldfield", 52.565, -1.830], ["B91", "Solihull", 52.413, -1.778], ["B63", "Halesowen", 52.449, -2.050],
-  ["DY8", "Stourbridge", 52.456, -2.148], ["B67", "Smethwick", 52.493, -1.968], ["CV3", "Coventry", 52.393, -1.500], ["CV11", "Nuneaton", 52.522, -1.465], ["CV21", "Rugby", 52.372, -1.263], ["CV32", "Leamington Spa", 52.292, -1.535]];
+// whole patch, grouped by area (thanby 21 Dec 2026 "this needs to cover our patch across staffs and midlands"); [district, town, lat, lon, area]
+const RS_AREAS = ["Stoke-on-Trent", "Staffordshire", "Birmingham and Black Country", "Coventry and Warwickshire", "Worcestershire", "Shropshire"];
+const RS_GEO = [["ST1", "Hanley", 53.024, -2.177, 0], ["ST3", "Longton", 52.989, -2.135, 0], ["ST4", "Stoke", 53.003, -2.180, 0], ["ST6", "Burslem", 53.045, -2.199, 0], ["ST5", "Newcastle-under-Lyme", 53.011, -2.227, 0],
+  ["ST16", "Stafford", 52.806, -2.117, 1], ["ST15", "Stone", 52.902, -2.146, 1], ["ST13", "Leek", 53.105, -2.024, 1], ["ST14", "Uttoxeter", 52.898, -1.864, 1], ["WS13", "Lichfield", 52.683, -1.826, 1], ["B79", "Tamworth", 52.634, -1.695, 1], ["DE14", "Burton upon Trent", 52.803, -1.637, 1], ["WS11", "Cannock", 52.691, -2.030, 1],
+  ["B15", "Birmingham", 52.465, -1.920, 2], ["B73", "Sutton Coldfield", 52.565, -1.830, 2], ["B91", "Solihull", 52.413, -1.778, 2], ["WV1", "Wolverhampton", 52.586, -2.128, 2], ["WS1", "Walsall", 52.586, -1.982, 2], ["DY1", "Dudley", 52.512, -2.081, 2], ["B70", "West Bromwich", 52.519, -1.995, 2], ["B63", "Halesowen", 52.449, -2.050, 2], ["DY8", "Stourbridge", 52.456, -2.148, 2], ["B67", "Smethwick", 52.493, -1.968, 2],
+  ["CV3", "Coventry", 52.393, -1.500, 3], ["CV11", "Nuneaton", 52.522, -1.465, 3], ["CV21", "Rugby", 52.372, -1.263, 3], ["CV32", "Leamington Spa", 52.292, -1.535, 3], ["CV34", "Warwick", 52.282, -1.585, 3], ["CV37", "Stratford-upon-Avon", 52.192, -1.707, 3],
+  ["WR1", "Worcester", 52.193, -2.221, 4], ["DY10", "Kidderminster", 52.388, -2.249, 4], ["B97", "Redditch", 52.306, -1.946, 4], ["B61", "Bromsgrove", 52.335, -2.061, 4], ["WR14", "Malvern", 52.113, -2.325, 4],
+  ["SY1", "Shrewsbury", 52.708, -2.754, 5], ["TF3", "Telford", 52.677, -2.449, 5], ["SY11", "Oswestry", 52.860, -3.054, 5]];
 function rsNearest(cf) {
   const la = parseFloat(cf && cf.latitude), lo = parseFloat(cf && cf.longitude);
   if (!isFinite(la) || !isFinite(lo)) return "";
@@ -134,21 +136,28 @@ function rsDate(n) { const s = String(n), M = ["Jan", "Feb", "Mar", "Apr", "May"
 async function rsNearby() {
   if (RS_NEAR.html && Date.now() - RS_NEAR.at < 6 * 3600 * 1000) return RS_NEAR.html;
   try {
-    const sets = await Promise.all(RS_GEO.map(async ([d, town]) => {
+    const per = RS_SHORT ? 3 : 4;
+    const sets = await Promise.all(RS_GEO.map(async ([d, town, , , ar]) => {
       const r = await fetch(RS_SOLD_DATA + d + ".json", { cf: { cacheTtl: 21600, cacheEverything: true } });
       if (!r.ok) return [];
       const j = await r.json();
-      return (j.s || []).filter((x) => x[9] === "A" && RS_TYPE[x[3]] && x[8]).slice(0, 6).map((x) => ({ d: x[0], p: x[1], t: RS_TYPE[x[3]], ten: x[4] === "F" ? "Freehold" : "Leasehold", st: rsTitle(x[8]), town, dist: d }));
+      return (j.s || []).filter((x) => x[9] === "A" && RS_TYPE[x[3]] && x[8]).slice(0, per).map((x) => ({ d: x[0], p: x[1], t: RS_TYPE[x[3]], ten: x[4] === "F" ? "Freehold" : "Leasehold", st: rsTitle(x[8]), town, dist: d, ar }));
     }));
     const all = [].concat(...sets);
-    const base = [].concat(...sets.slice(0, RS_TOWNS.length));
-    if (base.length < 6) return RS_NEAR.html;
-    const card = (x, show) => '<li class="hx-sold-card" data-town="' + x.town + '"' + (show ? "" : " hidden") + '><p class="hx-sold-price">&pound;' + Number(x.p).toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + rsEsc(x.st) + ", " + x.town + '</p><p class="hx-sold-meta">' + x.t + " &middot; " + x.ten + " &middot; " + x.dist + '</p><p class="hx-sold-date">Sold ' + rsDate(x.d) + "</p></li>";
-    const top = base.slice().sort((a, b) => b.d - a.d).slice(0, RS_SHORT ? 3 : 6);
-    const year = String(top[0].d).slice(0, 4);
-    const html = '<section class="hx-sold" id="recently-sold-nearby"><div class="hx-sold-head"><p class="hx-eyebrow">Local market</p><h2>Recently sold nearby</h2><p>The latest completed sales near you, straight from HM Land Registry. Updated every month.</p><div class="hx-sold-tabs"><button type="button" class="on" data-town="" aria-pressed="true">All towns</button>' +
-      RS_GEO.map(([d, t], i) => sets[i].length ? '<button type="button" data-town="' + t + '" aria-pressed="false"' + (i < RS_TOWNS.length ? "" : " hidden") + ">" + t + "</button>" : "").join("") + '</div></div><ul class="hx-sold-grid">' +
-      top.map((x) => card(Object.assign({}, x, { town: x.town }), true).replace('data-town="' + x.town + '"', 'data-town=""')).join("") + (RS_SHORT ? [].concat(...sets.map((s) => s.slice(0, 3))) : all).map((x) => card(x, false)).join("") +
+    if (all.length < 12) return RS_NEAR.html;
+    // area view: newest 6 in the area; all view: newest sale from each area, then the next newest, up to 6
+    const byArea = RS_AREAS.map((_, i) => all.filter((x) => x.ar === i).sort((a, b) => b.d - a.d));
+    byArea.forEach((l) => l.slice(0, 6).forEach((x) => { x.atop = 1; }));
+    const pick = [];
+    for (let k = 0; pick.length < 6 && k < 6; k++) byArea.forEach((l) => { if (pick.length < 6 && l[k]) pick.push(l[k]); });
+    pick.forEach((x, i) => { x.top = i + 1; });
+    const card = (x) => '<li class="hx-sold-card" data-town="' + x.town + '" data-area="' + x.ar + '"' + (x.atop ? " data-atop" : "") + (x.top ? ' data-top="' + x.top + '" style="order:' + x.top + '"' : " hidden") + '><p class="hx-sold-price">&pound;' + Number(x.p).toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + rsEsc(x.st) + ", " + x.town + '</p><p class="hx-sold-meta">' + x.t + " &middot; " + x.ten + " &middot; " + x.dist + '</p><p class="hx-sold-date">Sold ' + rsDate(x.d) + "</p></li>";
+    const year = String(all.slice().sort((a, b) => b.d - a.d)[0].d).slice(0, 4);
+    const html = '<section class="hx-sold hx-sold2" id="recently-sold-nearby"><div class="hx-sold-head"><p class="hx-eyebrow">Local market</p><h2>Recently sold nearby</h2><p>The latest completed sales across Staffordshire and the Midlands, straight from HM Land Registry. Updated every month.</p>' +
+      '<div class="hx-sold-tabs" role="group" aria-label="Choose an area"><button type="button" class="on" data-area="" aria-pressed="true">All areas</button>' +
+      RS_AREAS.map((a, i) => byArea[i].length ? '<button type="button" data-area="' + i + '" aria-pressed="false">' + a + "</button>" : "").join("") + "</div>" +
+      '<div class="hx-sold-towns" role="group" aria-label="Choose a town" hidden>' + RS_GEO.map(([, t, , , ar], i) => sets[i].length ? '<button type="button" data-town="' + t + '" data-area="' + ar + '" aria-pressed="false" hidden>' + t + "</button>" : "").join("") + "</div></div>" +
+      '<ul class="hx-sold-grid">' + all.map(card).join("") +
       '</ul><p class="hx-sold-foot"><a href="/price-guide">See every sale on your street</a> &middot; Contains HM Land Registry data &copy; Crown copyright and database right ' + year + ". This data is licensed under the Open Government Licence v3.0.</p></section>";
     RS_NEAR = { at: Date.now(), html };
     return html;

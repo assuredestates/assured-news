@@ -3,14 +3,20 @@
   var d=document,de=d.documentElement;
   function panel(){return d.getElementById('hx-panel')}
   function set(open){var p=panel(),b=d.querySelector('.hx-menu');if(!p)return;p.hidden=!open;if(b)b.setAttribute('aria-expanded',open?'true':'false');de.classList.toggle('hx-open',open);}
+  // recently sold nearby: area chips, then town chips for that area (21 Dec 2026)
+  function rsSold(sec,tab){
+    var town=tab.closest('.hx-sold-towns')?tab.getAttribute('data-town'):'',area=tab.getAttribute('data-area')||'',tw=sec.querySelector('.hx-sold-towns');
+    [].forEach.call(sec.querySelectorAll('.hx-sold-tabs button'),function(b){var on=(b.getAttribute('data-area')||'')===area;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    if(tw){tw.hidden=!area;[].forEach.call(tw.querySelectorAll('button'),function(b){b.hidden=b.getAttribute('data-area')!==area;var on=b.getAttribute('data-town')===town;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
+    [].forEach.call(sec.querySelectorAll('.hx-sold-card'),function(c){c.hidden=town?c.getAttribute('data-town')!==town:area?(c.getAttribute('data-area')!==area||!c.hasAttribute('data-atop')):!c.hasAttribute('data-top');});
+  }
+  window.__rsSold=rsSold;
   d.addEventListener('click',function(e){
     var t=e.target;if(!t||!t.closest)return;
     if(t.closest('.hx-menu')){var p=panel();set(!!(p&&p.hidden));return;}
     var pn=panel();if(pn&&!pn.hidden&&!t.closest('#hx-panel'))set(false);
-    var tab=t.closest('.hx-sold-tabs button');
-    if(tab){var sec=tab.closest('.hx-sold'),town=tab.getAttribute('data-town')||'';
-      [].forEach.call(sec.querySelectorAll('.hx-sold-tabs button'),function(b){var on=b===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
-      [].forEach.call(sec.querySelectorAll('.hx-sold-card'),function(c){c.hidden=(c.getAttribute('data-town')||'')!==town;});return;}
+    var tab=t.closest('.hx-sold-tabs button,.hx-sold-towns button');
+    if(tab){rsSold(tab.closest('.hx-sold'),tab);return;}
     var mb=t.closest('[data-rs-map]');
     if(mb){var box=mb.closest('.rs-map'),kind=mb.getAttribute('data-rs-map'),src=box.getAttribute(kind==='sv'?'data-sv':'data-map');if(!src)return;
       var f=box.querySelector('iframe');if(!f){f=d.createElement('iframe');f.setAttribute('loading','lazy');f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');box.appendChild(f);}
@@ -164,10 +170,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')open(null);}
   var sec=document.getElementById('recently-sold-nearby');if(!sec||!window.fetch)return;
   fetch('/rs-near.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{};}).then(function(j){
     var t=j&&j.town;if(!t)return;
-    var tabs=sec.querySelector('.hx-sold-tabs'),b=tabs&&tabs.querySelector('button[data-town="'+t.replace(/"/g,'')+'"]');if(!b)return;
-    if(sec.querySelector('.hx-sold-tabs button.on')!==tabs.querySelector('button[data-town=""]'))return;
-    b.hidden=false;var all=tabs.querySelector('button[data-town=""]');if(all&&all.nextSibling!==b)tabs.insertBefore(b,all.nextSibling);
-    b.click();
+    var b=sec.querySelector('.hx-sold-towns button[data-town="'+t.replace(/"/g,'')+'"]');if(!b||!window.__rsSold)return;
+    var on=sec.querySelector('.hx-sold-tabs button.on');if(on&&on.getAttribute('data-area'))return;
+    window.__rsSold(sec,b);
   }).catch(function(){});
 })();
 /* News dropdown: fill the latest three editions from /news (21 Dec 2026) */

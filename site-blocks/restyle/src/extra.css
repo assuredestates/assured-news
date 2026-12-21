@@ -365,3 +365,11 @@ html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}@media 
 .rs-mapx.rs-map-on .rs-map-img,.rs-mapx.rs-map-on .rs-map-ring{visibility:hidden}
 .cs-loc .rs-map-small{margin:10px 0 0!important}
 @media (max-width:900px){.cs-loc2{grid-template-columns:1fr}.cs-loc{padding-bottom:60px}.rs-mapx{aspect-ratio:4/3}}
+/* recently sold nearby across the whole patch: area chips, then a row of town chips (21 Dec 2026) */
+.hx-sold2 .hx-sold-towns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.hx-sold2 .hx-sold-towns[hidden],.hx-sold2 .hx-sold-towns button[hidden]{display:none}
+.hx-sold2 .hx-sold-towns button{font:500 13px var(--sans,Inter,sans-serif);border:0;border-bottom:1px solid transparent;background:none;color:var(--mute,#56606A);padding:6px 10px;cursor:pointer;border-radius:0}
+.hx-sold2 .hx-sold-towns button:hover{color:var(--ink)}
+.hx-sold2 .hx-sold-towns button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.hx-sold2 .hx-sold-grid{display:grid}
+@media (max-width:700px){.hx-sold2 .hx-sold-tabs,.hx-sold2 .hx-sold-towns{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hx-sold2 .hx-sold-tabs::-webkit-scrollbar,.hx-sold2 .hx-sold-towns::-webkit-scrollbar{display:none}.hx-sold2 .hx-sold-tabs button,.hx-sold2 .hx-sold-towns button{flex:0 0 auto;white-space:nowrap}}
