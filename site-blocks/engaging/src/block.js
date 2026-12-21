@@ -19,7 +19,9 @@ const EN_ON = true;
 const EN_PORTALS = __PORTALS__;
 const EN_CSS = __CSS__;
 const EN_CSS_PATH = __CSSPATH__;
-const EN_LINK = '<link rel="stylesheet" href="' + EN_CSS_PATH + '" id="en-css">';
+// Full build: one cached stylesheet for every page. Friday-only build: the few rules sit in the homepage itself,
+// so the page and its styles can never come from two different versions.
+const EN_LINK = EN_PORTALS ? '<link rel="stylesheet" href="' + EN_CSS_PATH + '" id="en-css">' : '<style id="en-css">' + EN_CSS + '</style>';
 // Address -> [[before, after], ...]. Built from src/swaps.json, where each swap lists the pages it was found on.
 const EN_SWAPS = new Map(__SWAPS__);
 // Text as it sits inside the JSON template of the bundler pages: quotes escaped, "</" written as "<\u002F".

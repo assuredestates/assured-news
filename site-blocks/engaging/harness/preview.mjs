@@ -14,12 +14,12 @@ await ctx.route(/umami|elevenlabs|cloudflareinsights|challenges\.cloudflare|cale
 if (mode === "after") {
   await ctx.route((u) => u.hostname === "assuredestates.co.uk", async (route) => {
     const req = route.request();
-    if (new URL(req.url()).pathname === EN_CSS_PATH) return route.fulfill({ status: 200, contentType: "text/css", body: EN_CSS });
+    if (new URL(req.url()).pathname.startsWith("/_en/")) return route.fulfill({ status: 200, contentType: "text/css", body: EN_CSS });
     if (req.resourceType() !== "document") return route.continue();
     const res = await route.fetch();
     const ct = res.headers()["content-type"] || "";
     if (!ct.includes("text/html")) return route.fulfill({ response: res });
-    const pth = new URL(req.url()).pathname; const body = enPage(await res.text(), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
+    const pth = new URL(req.url()).pathname; const body = enPage((await res.text()).replace(/<link rel="stylesheet" href="\/_en\/[^"]+" id="en-css">/, ""), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
     return route.fulfill({ response: res, body, headers: { ...res.headers(), "content-length": String(Buffer.byteLength(body)) } });
   });
 }

@@ -11,11 +11,11 @@ const ctx = await b.newContext({ viewport: { width, height: 900 }, isMobile: mob
 await ctx.route(/umami|elevenlabs|cloudflareinsights|challenges\.cloudflare|calendar\.google|unpkg/, (r) => r.abort());
 if (mode === "after") await ctx.route((u) => u.hostname === "assuredestates.co.uk", async (route) => {
   const req = route.request(), pth = new URL(req.url()).pathname;
-  if (pth === EN_CSS_PATH) return route.fulfill({ status: 200, contentType: "text/css", body: EN_CSS });
+  if (pth.startsWith("/_en/")) return route.fulfill({ status: 200, contentType: "text/css", body: EN_CSS });
   if (req.resourceType() !== "document") return route.continue();
   const res = await route.fetch(); const ct = res.headers()["content-type"] || "";
   if (!ct.includes("text/html")) return route.fulfill({ response: res });
-  const body = enPage(await res.text(), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
+  const body = enPage((await res.text()).replace(/<link rel="stylesheet" href="\/_en\/[^"]+" id="en-css">/, ""), pth.length > 1 ? pth.replace(/\/+$/, "") : "/");
   return route.fulfill({ response: res, body, headers: { ...res.headers(), "content-length": String(Buffer.byteLength(body)) } });
 });
 const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 100)));
