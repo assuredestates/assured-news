@@ -99,3 +99,26 @@ to the head only on the pages that use them).
 Sold cards come from the new-look block (`RS_SOLD`, `rsSoldCard`), so a card is never written twice; a strip is left
 out if one of its homes is no longer in the list. Off switch: `PX_ON`. Tests: `node harness/test.mjs pictures`
 (731 checks on saved copies). When the header source points at `/commercial` itself, `pxLinks` can go.
+
+## Fourth round: Pictures v2 (21 December 2026)
+
+Approved by the owner's card on 21 December 2026 at 00:01 UTC ("All five").
+
+- `/property-auction-<place>` (19 pages; `/property-auction-solihull` is a different page and is left alone): photo top from
+  the page's own town photo (none where the town has none), the three figures large, "How it works" as picture steps,
+  three sold homes with the line "sold through our estate agency" (`pxSold(key, cls, true)`), all made on the server
+  as bytes (`pxAuction`). In the browser the lists become tiles, the price table folds away and the questions open
+  on a tap (`pxArticle` in `client.js`).
+- `/about`: photo top, the first two sections as tile bands, three sold homes (`pxAbout`).
+- `/guides/<guide>` for the 68 guides that have an article (`pxGuide`): photo top (the guide's own town photo, or one of the
+  site's real local street photos, chosen by section; the owner asked on 21 December for real UK street photos), three sold homes before the closing band. In the browser a heading followed by a
+  short plain list becomes a numbered stage with tiles. The hub and the seven section lists are not touched.
+- `/fees` and `/sell` build themselves in the browser, so their new parts are made there (`pxFees`, `pxFeesMore`,
+  `pxSell`): the server only adds the picture styles and a `template#px-strip` holding the sold strip. Other scripts
+  add parts to `/fees` after it is built, so `pxFeesMore` runs again whenever the page changes and each step does
+  nothing once done. Old parts are hidden with `pxOff` (inline `display:none !important`), because `hidden` loses to
+  the page's inline styles.
+- `PX_STOP` (an empty hidden element with the class `ae-hero-img`) tells `/ae-media.js` not to add a second top photo.
+- Tests: `FX_SNAP=<folder> NODE_USE_ENV_PROXY=1 node harness/sweep2.mjs 390 1440` loads every one of these pages from
+  saved copies in a browser. Server cost measured at 0.12 to 0.36 ms a page.
+- Off switch: `PX_ON` (all picture pages), or take the four lines for these pages out of `pxEdits`.

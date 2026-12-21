@@ -183,8 +183,148 @@
     W.addEventListener('popstate',function(){if(dlg&&dlg.open&&pushed){pushed=false;dlg.close();}});
   }
 
+
+  // 20. Picture pages, second round. The photo tops, steps and sold homes of the local auction pages, About and the
+  // guides are already in the page when it arrives. Here the lists further down become tiles, the long table folds
+  // away and the questions open on a tap. Fees and Sell build themselves in the browser, so their new parts are
+  // made here too, from the page's own words.
+  var PXCSS=(D.getElementById('px-css')||{}).textContent||'',PXSTRIP=(D.getElementById('px-strip')||{}).innerHTML||'';
+  var PXB=path==='/fees'||path==='/sell',pxEnd=0,pxN=0;
+  function pxCss(){
+    if(!PXB||!PXCSS||!D.head)return;
+    if(!D.getElementById('px-css')){var s=D.createElement('style');s.id='px-css';s.textContent=PXCSS;D.head.appendChild(s);}
+    var h=D.documentElement;h.classList.add('px2-'+path.slice(1));
+    if(pxEnd&&Date.now()<pxEnd&&!D.querySelector('.ae-page .px-hero,.ae-page .px-sellhero'))h.classList.add('px2-wait');
+  }
+  function pxShow(){pxEnd=0;D.documentElement.classList.remove('px2-wait');}
+  function pxOff(e){if(e.getAttribute('data-px-off'))return;e.setAttribute('data-px-off','1');e.style.setProperty('display','none','important');}
+  function pxEl(html){var t=D.createElement('template');t.innerHTML=html;return t.content.firstElementChild;}
+  function pxIco(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';}
+  var PI={house:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
+    doc:'M6 3h9l4 4v14H6zM15 3v4h4M9 14l2 2 4-5',key:'M14 9a5 5 0 11-10 0 5 5 0 0110 0zM12.5 12.5L21 21M17 17l2-2M19.5 19.5l1.5-1.5',tag:'M3 12V4h8l10 10-8 8zM7.5 8h.01',
+    shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',shop:'M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6',layers:'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+    pin:'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',gavel:'M13 4l7 7M9 8l7 7M11 6l-6 6 3 3 6-6M14.5 13.5L21 20M3 21h9',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+    tool:'M14 6a4 4 0 005 5l-9 9-3-3 9-9a4 4 0 01-2-2zM5 19l-1 1',people:'M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5',scale:'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',
+    chart:'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6'};
+  var PIC=[PI.house,PI.camera,PI.eye,PI.gavel,PI.doc,PI.key,PI.shield,PI.tag];
+  function pxKids(e,tag){return [].filter.call(e.children,function(c){return c.tagName===tag;});}
+  // a list becomes tiles: "<b>Title.</b> rest" or a plain line
+  function pxTiles(ul,icons,cls){
+    var lis=pxKids(ul,'LI'),h='';
+    lis.forEach(function(li,i){var b=li.firstElementChild,d=pxIco(icons[i%icons.length]);
+      if(b&&b.tagName==='B'&&!(li.firstChild.nodeType===3&&li.firstChild.textContent.trim())){h+='<li>'+d+'<b>'+b.textContent.replace(/[.:]$/,'')+'</b><span>'+li.innerHTML.replace(b.outerHTML,'').trim()+'</span></li>';}
+      else h+='<li>'+d+'<span>'+li.innerHTML+'</span></li>';});
+    var n=pxEl('<ul class="px-tiles '+cls+'">'+h+'</ul>');ul.parentNode.replaceChild(n,ul);return n;
+  }
+  function pxFold(text,q,open){var f=pxEl('<details class="px-fold'+(q?' px-q':'')+'"><summary></summary><div></div></details>');f.firstChild.textContent=text;if(open)f.open=true;return f;}
+  function pxPlain(ul,max){var lis=pxKids(ul,'LI');return lis.length>=2&&lis.length<=max&&lis.every(function(li){return li.textContent.length<300&&!li.querySelector('ul,ol,table,img');});}
+  function pxArticle(){
+    var hero=D.querySelector('main>.px-hero.px-k-art'),art=hero&&D.querySelector('main .layout>article');
+    if(!art||art.getAttribute('data-px'))return;art.setAttribute('data-px','1');
+    if(hero.classList.contains('px-k-auc')){
+      var u=art.querySelector('ul.aap-ul');if(u&&pxPlain(u,8))pxTiles(u,[PI.tool,PI.people,PI.doc,PI.shop,PI.shield],'px-two');
+      var ck=art.querySelector('ul.bj-ck');if(ck&&pxPlain(ck,8))pxTiles(ck,[PI.layers,PI.people,PI.pin,PI.doc,PI.scale],'px-two');
+      var tb=art.querySelector('table.bj-tb');
+      if(tb){var f=pxFold('See the price table'),src=tb.nextElementSibling;tb.parentNode.replaceChild(f,tb);f.lastChild.appendChild(tb);if(src&&src.classList.contains('bj-src'))f.lastChild.appendChild(src);}
+      [].forEach.call(art.querySelectorAll('.bj-q'),function(q,i){var h=q.querySelector('h3');if(!h)return;var d=pxFold(h.textContent,1,i===0);q.removeChild(h);while(q.firstChild)d.lastChild.appendChild(q.firstChild);q.parentNode.replaceChild(d,q);});
+    }else{
+      var prose=art.querySelector('.prose');if(!prose)return;
+      var gd=hero.classList.contains('px-k-gd'),n=0;
+      pxKids(prose,'H2').forEach(function(h){var u=h.nextElementSibling;while(u&&u.tagName==='P')u=u.nextElementSibling;
+        if(!u||(u.tagName!=='UL'&&u.tagName!=='OL')||!pxPlain(u,6))return;n++;
+        if(gd){h.classList.add('px-stage');h.insertAdjacentHTML('afterbegin','<span class="px-num">'+n+'</span>');}
+        pxTiles(u,PIC.slice(((n-1)*2)%6).concat(PIC),'px-two');});
+    }
+  }
+  function pxBand(h2,p,id,grey){return pxEl('<section'+(grey?' class="px-grey"':'')+(id?' id="'+id+'"':'')+'><div class="px-band"><div class="px-head"><div><h2>'+h2+'</h2>'+(p?'<p>'+p+'</p>':'')+'</div></div></div></section>');}
+  function pxHas(s,re){var h=s.querySelector('h2');return !!h&&re.test(h.textContent);}
+  function pxSecs(page){return [].filter.call(page.children,function(c){return c.tagName==='SECTION'&&c.hasAttribute('data-dc-tpl');});}
+  // the new bands run the full width of the window, whatever column the page sits in
+  function pxBleed(){
+    var cw=D.documentElement.clientWidth;
+    [].forEach.call(D.querySelectorAll('.ae-page>.px-hero,.ae-page>section.px-b,.ae-page>.px-sellhero'),function(e){
+      e.style.marginLeft=e.style.marginRight='0';e.style.removeProperty('padding-left');e.style.removeProperty('padding-right');
+      var r=e.getBoundingClientRect(),l=r.left,rt=cw-r.right;
+      if(e.classList.contains('px-sellhero')){var cs=getComputedStyle(e);e.style.setProperty('padding-left',(parseFloat(cs.paddingLeft)+l)+'px','important');e.style.setProperty('padding-right',(parseFloat(cs.paddingRight)+rt)+'px','important');}
+      e.style.marginLeft=-l+'px';e.style.marginRight=-rt+'px';});
+  }
+  function pxFees(page){
+    var secs=pxSecs(page),top=secs[0],h1=top&&top.querySelector('h1'),lede=h1&&h1.nextElementSibling,grid=h1&&h1.parentElement.nextElementSibling;
+    if(!h1||!lede||!grid||grid.children.length<2)return false;
+    var calc=secs.filter(function(s){return pxHas(s,/Fee calculator/);})[0];if(calc)calc.id='px-calc';
+    var hero=pxEl('<section class="px-hero px-k-fees"><img src="/ae-img/fees.jpg" alt="Calculator, notepad and house keys on a kitchen table" width="1280" height="720" style="object-position:50% 45%"><div class="px-hero-in"><p class="px-crumbs"><a href="/">Home</a><span>/</span>Fees</p><p class="px-kick">Fees</p><h1></h1><p class="px-lede"></p><div class="px-btns">'+
+      (calc?'<a class="px-btn px-w" href="#px-calc">Work out your fee</a>':'')+'<a class="px-btn px-o" href="/sell#form">Get a free valuation</a></div><ul class="px-facts"><li>No sale, no fee</li><li>Nothing to pay upfront</li><li>No tie-in period</li></ul></div></section>');
+    hero.querySelector('img').onerror=function(){this.remove();};
+    hero.querySelector('h1').textContent=h1.textContent;hero.querySelector('.px-lede').textContent=lede.textContent;
+    function card(k,n,t,lis,dark){return '<div class="px-fee'+(dark?' px-dark':'')+'"><p class="px-fee-k">'+k+'</p><p class="px-fee-n">'+n+'</p><p>'+t+'</p>'+(lis.length?'<ul>'+lis.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>':'')+'</div>';}
+    var out=[],bad=false;
+    [].forEach.call(grid.children,function(c,i){
+      var n=[].filter.call(c.querySelectorAll('div'),function(d){return /^\d+(\.\d+)?%$/.test(d.textContent.trim());})[0],ps=[].slice.call(c.querySelectorAll('p'));
+      if(!n||!ps.length){bad=true;return;}
+      out.push(card(ps[0].innerHTML,n.textContent.trim(),ps.slice(1).map(function(p){return p.innerHTML;}).join(' '),[].map.call(c.querySelectorAll('li'),function(l){return l.innerHTML;}),i===0));});
+    if(bad||out.length<2)return false;
+    var fees=pxEl('<section class="px-b"><div class="px-band px-tight"><div class="px-fees">'+out.join('')+'</div></div></section>');
+    page.insertBefore(hero,page.firstChild);page.insertBefore(fees,hero.nextSibling);top.parentNode.removeChild(top);
+    return true;
+  }
+  // Other scripts add the commercial card and rewrite the questions after the page is built, so these parts are
+  // checked again whenever the page changes. Each one does nothing once it is done.
+  function pxFeesMore(page){
+    var fees=page.querySelector('.px-fees');if(!fees)return;
+    var com=D.querySelector('#ae-com .ae-com-card');
+    if(com&&com.querySelector('.ae-com-big')&&com.querySelector('.ae-com-k')&&com.querySelector('.ae-com-t')&&!fees.querySelector('.px-fee-com')){
+      var c=pxEl('<div class="px-fee px-fee-com"><p class="px-fee-k">'+com.querySelector('.ae-com-k').innerHTML+'</p><p class="px-fee-n">'+com.querySelector('.ae-com-big').textContent+'</p><p>'+com.querySelector('.ae-com-t').innerHTML+'</p><ul>'+
+        [].map.call(com.querySelectorAll('.ae-com-u li'),function(l){return '<li>'+l.innerHTML+'</li>';}).slice(0,3).join('')+'</ul></div>');
+      fees.insertBefore(c,fees.children[1]||null);
+    }
+    [].forEach.call(page.querySelectorAll('figure.ae-hero-img'),function(f){pxOff(f);});
+    [].forEach.call(page.querySelectorAll('a[href="/"]'),function(a){var e=a.parentElement;if(e&&!e.closest('.px-hero')&&/^Home\s*\/?\s*Our fees$/.test(e.textContent.trim()))pxOff(e);});
+    var cmp=[].filter.call(page.querySelectorAll('h2'),function(h){return /How that compares/.test(h.textContent);})[0];
+    if(cmp){var box=cmp.parentElement,f=pxFold('How that compares with other agents and auction houses'),kids=[].filter.call(box.children,function(c){return c!==cmp;});box.replaceChild(f,cmp);kids.forEach(function(c){f.lastChild.appendChild(c);});}
+    var q=pxSecs(page).filter(function(s){return pxHas(s,/Fee questions/);})[0];
+    if(q){[].forEach.call(q.querySelectorAll('h3'),function(h){if(h.closest('details'))return;var w=h.parentElement;if(!w||w===q||w.querySelector('h2'))return;var d=pxFold(h.textContent,1,!q.querySelector('details'));w.removeChild(h);while(w.firstChild)d.lastChild.appendChild(w.firstChild);w.parentNode.replaceChild(d,w);});
+      if(PXSTRIP&&!page.querySelector('.px-sold')){var s=pxEl(PXSTRIP);if(s){s.classList.add('px-b');q.parentNode.insertBefore(s,q);}}}
+  }
+  function pxSell(page){
+    var secs=pxSecs(page),top=secs[0],h1=top&&top.querySelector('h1'),left=top&&top.firstElementChild;
+    if(!h1||!left)return false;
+    top.classList.add('px-sellhero');
+    var bg=pxEl('<img class="px-sellbg" src="https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?w=1400&amp;q=72&amp;auto=format&amp;fit=crop" alt="A church spire and red-brick houses above the river in Leamington Spa" width="1600" height="700">');
+    bg.onerror=function(){this.remove();};top.insertBefore(bg,top.firstChild);
+    h1.insertAdjacentHTML('beforebegin','<p class="px-kick">Sell your property</p>');
+    var box=[].filter.call(left.children,function(d){return d.tagName==='DIV'&&/Step 1/.test(d.textContent)&&d.querySelector('h3');})[0],steps=box?[].slice.call(box.children):[],ic=[PI.house,PI.doc,PI.camera,PI.key,PI.gavel],at=top;
+    if(steps.length>=2&&steps.length<=6&&steps.every(function(s){return s.querySelector('h3')&&s.firstElementChild;})){
+      var sb=pxBand('What happens next','From your enquiry to the day the money reaches you.','px-how');sb.classList.add('px-b');
+      sb.firstChild.appendChild(pxEl('<ol class="px-steps px-n'+steps.length+'">'+steps.map(function(s,i){var p=s.querySelector('p');return '<li>'+pxIco(ic[i%ic.length])+'<b>'+s.querySelector('h3').textContent+'</b><span><em>'+s.firstElementChild.textContent+'</em>'+(p?p.innerHTML:'')+'</span></li>';}).join('')+'</ol>'));
+      top.parentNode.insertBefore(sb,top.nextSibling);pxOff(box);at=sb;
+    }
+    if(PXSTRIP){var s=pxEl(PXSTRIP);if(s){s.classList.add('px-b');at.parentNode.insertBefore(s,at.nextSibling);}}
+    var sit=secs.filter(function(x){return pxHas(x,/particular situation/);})[0],as=sit?[].slice.call(sit.querySelectorAll('a')):[],si=[PI.doc,PI.clock,PI.scale,PI.people,PI.key];
+    if(as.length>=3&&as.length<=6){var b=pxBand('Selling in a particular situation?','Plain guides for the cases that need more care.');b.classList.add('px-b');
+      b.firstChild.appendChild(pxEl('<ul class="px-tiles px-five">'+as.map(function(a,i){return '<li><a class="px-t" href="'+a.getAttribute('href')+'">'+pxIco(si[i%si.length])+'<b>'+a.textContent+'</b></a></li>';}).join('')+'</ul>'));
+      sit.parentNode.insertBefore(b,sit);pxOff(sit);}
+    return true;
+  }
+  function pxBundled(){
+    if(!PXB||!PXCSS)return;
+    var page=D.querySelector('.ae-page');
+    if(!page||!page.querySelector('h1'))return;
+    if(!page.querySelector('.px-hero,.px-sellhero')){
+      pxCss();
+      try{if(path==='/fees')pxFees(page);else pxSell(page);}catch(x){}
+      pxShow();
+    }
+    try{if(path==='/fees')pxFeesMore(page);var n=page.querySelectorAll('.px-b,.px-hero,.px-sellhero').length;if(n!==pxN){pxN=n;pxBleed();}}catch(x){}
+  }
+  if(PXB&&PXCSS){
+    pxEnd=Date.now()+2500;pxCss();setTimeout(pxShow,2500);
+    try{new MutationObserver(function(){pxCss();pxBundled();}).observe(D,{childList:true,subtree:true});}catch(x){pxShow();}
+    W.addEventListener('resize',pxBleed);
+  }
+
   ready(function(){
     calcs();links();viewer();
+    try{pxArticle();pxBundled();}catch(x){}
     // 2. The price guide also accepts a postcode in its address (the homepage box without scripts, or an old link).
     if(path==='/price-guide'){
       var m=/[?&]pc=([^&#]*)/.exec(location.search),v='';
