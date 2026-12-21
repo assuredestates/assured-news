@@ -56,3 +56,8 @@ html.rs .hx-home .hx-rv:not(#po2n1){transform:translateY(10px);transition:opacit
 html.rs .hx-home .hx-rv.hx-in-v:not(#po2n1){transform:none}
 html.rs .hx-home .hx-rv2:not(#po2n1),html.rs .hx-home .hx-rv3:not(#po2n1){transition-delay:0s}
 }
+/* Footer: the first link column is capped at 240px for the computer layout; below 1000px (two columns, then the
+   phone accordion) the cap made the "Estate agency" row shorter than the others. Phones: room under the last
+   footer line so the round chat button does not sit on it at the end of the page. */
+@media (max-width:999px){html.rs footer#ae-foot .aef-cols>.aef-col:first-child:not(#po2n1):not(#po2n2){max-width:none}}
+@media (max-width:699px){html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#po2n1){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
