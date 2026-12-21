@@ -238,7 +238,7 @@ test("worker serves a street page and answers 404 for a street it does not have"
   } finally { globalThis.fetch = realFetch; }
 });
 
-test("a sell fast page is honest: no fee figure, no promise, and it says we do not buy homes", () => {
+test("a sell fast page makes no claim it cannot keep: no fee figure, no promise, and it says we do not buy homes", () => {
   const t = read("town/stoke-on-trent.json");
   const live = { ST4: { t: 1797700000, fs: 300, so: 80, sp: 21, dom: 70 }, ST6: { t: 1797700000, fs: 200, so: 60, sp: 23, dom: 55 } };
   const p = sellFastPage(t, index, undefined, { live });
@@ -261,4 +261,8 @@ test("report, valuation and neighbourhood pages open with the photo top and take
   const bare = pxFill(main, null);
   assert.ok(bare.includes('class="px-hero px-k-rep px-nop"><div>') && !bare.includes("<!--px-"), "with no feed the top has no photo and there is no strip");
   assert.ok(pxFill(main.replace(/stoke/g, "mix"), null).includes("images.unsplash.com"), "Warwickshire pages use the Leamington photo");
+});
+
+test("wording the owner ruled out is on no page: 'honest', 'real person', 'launching soon'", () => {
+  for (const p of pages) assert.ok(!/\bhonest(ly|y)?\b|real person|launching soon/i.test(p.main + " " + p.title + " " + p.desc), p.path);
 });

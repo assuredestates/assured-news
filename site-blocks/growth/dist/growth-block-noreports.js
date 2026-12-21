@@ -68,14 +68,14 @@ aside.side.gf-side{position:static}
 const GF_TEXT = {
   seller: { h: "Free valuation", p: "A written valuation within one working day, from sold prices near you. No obligation.", b: "Request my free valuation",
     band: "Request a free valuation", bp: "Tell us where the property is and we will come back to you within one working day. It is free and there is no obligation.",
-    li: ["A written valuation, for the open market and for auction", "An honest recommendation on which route suits your property", "Open Monday to Saturday, 8am to 6pm"] },
-  appraisal: { h: "Free auction appraisal", p: "We tell you honestly whether auction or the open market suits your property, with a guide price. No obligation.", b: "Request my free appraisal",
-    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within one working day with a guide price and our honest view on auction.",
-    li: ["A guide price and a suggested reserve", "An honest view on auction or the open market", "Our auctions are launching soon"] },
+    li: ["A written valuation, for the open market and for auction", "Our recommendation on which route suits your property", "Open Monday to Saturday, 8am to 6pm"] },
+  appraisal: { h: "Free auction appraisal", p: "We tell you whether auction or the open market suits your property, with a guide price. No obligation.", b: "Request my free appraisal",
+    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within one working day with a guide price and our view on auction.",
+    li: ["A guide price and a suggested reserve", "Our view on auction or the open market", "Our first auction is in late June 2027"] },
   buyer: { h: "Register as a buyer", p: "Tell us what you are looking for and we will contact you about homes that fit, often before they are advertised.", b: "Register as a buyer",
     band: "Register as a buyer", bp: "Tell us what you are looking for and we will contact you about homes that fit.", li: [] },
-  auction: { h: "Hear about our first auction", p: "Our auctions are launching soon. Leave your details and we will tell you when the first lots are listed.", b: "Keep me posted",
-    band: "Hear about our first auction", bp: "Our auctions are launching soon. Leave your details and we will tell you when the first lots are listed.", li: [] },
+  auction: { h: "Hear about our first auction", p: "Our first auction is in late June 2027. Leave your details and we will tell you when the first lots are listed.", b: "Keep me posted",
+    band: "Hear about our first auction", bp: "Our first auction is in late June 2027. Leave your details and we will tell you when the first lots are listed.", li: [] },
 };
 function gfForm(v) {
   const t = GF_TEXT[v], two = (a, b) => '<div class="gf-two">' + a + b + "</div>";
@@ -339,7 +339,7 @@ function gcHtml(k, o) {
   } else if (k === "abuy") {
     f = gcMoney("p", "Winning bid", price) + gcTwo(gcNum("d", "Deposit", "10", "%"), gcNum("fu", "Buyer's fee", GC_FEES.auction, "% + VAT")) + GC_BUYER + gcTwo(gcMoney("l", "Solicitor", "1,500", "Estimate"), gcMoney("s", "Survey", "0", "Optional"));
     r = '<p class="gc-big">To pay on auction day<b id="gc-out">&pound;0</b></p><ul class="gc-rows" id="gc-rows"></ul>';
-    go = "Hear about our first auction"; note = "The buyer's fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Check each lot's legal pack for any extra costs set by the seller. Our auctions are launching soon.";
+    go = "Hear about our first auction"; note = "The buyer's fee has a minimum of &pound;" + gcFmt(GC_FEES.auctionMin) + " + VAT. Check each lot's legal pack for any extra costs set by the seller. Our first auction is in late June 2027.";
   } else {
     f = gcMoney("p", "Purchase price", price) + gcTwo(gcMoney("r", "Monthly rent", gcFmt(o.rent || 850)), gcNum("v", "Empty weeks a year", "2", "weeks")) + gcTwo(gcMoney("c", "Yearly running costs", "1,000", "Insurance, repairs"), gcMoney("l", "Solicitor and survey", "2,000"))
       + '<label class="gc-chk"><input type="checkbox" id="gc-sd" checked> <span>Include stamp duty at the additional property rate</span></label>';
@@ -547,7 +547,7 @@ const GC_PAGES = {
 <h2 id="c3">Worked example</h2><p>A &pound;200,000 home that costs &pound;600 a month to keep. On the open market with an estate agent's fee of 1% + VAT, completing in five months, you keep about &pound;194,600. At auction with a fee of 1.5% + VAT, completing in two months, you keep about &pound;195,200. If the auction price were &pound;10,000 lower, the open market would be ahead.</p>`,
     faq: [["Is it better to sell at auction or through an estate agent?", "It depends on the property and how quickly you need the money. Auction suits homes that need work, tenanted or probate properties and anything hard to mortgage. A home in good order usually does better on the open market."],
       ["How quickly does an auction sale complete?", "Normally 28 days after the auction, because contracts are exchanged the moment the hammer falls."],
-      ["Can I try both?", "Yes. We value for both routes at the same visit and tell you which we would choose. Our auctions are launching soon."]],
+      ["Can I try both?", "Yes. We value for both routes at the same visit and tell you which we would choose. Our first auction is in late June 2027."]],
     rel: [["/which-route", "Which route suits your property? A two-minute check"], ["/guides/is-auction-right-for-my-property", "Is auction right for my property?"], ["/guides/auction-seller-fees-compared", "Auction seller fees compared"], ["/auctions", "Our auctions"]] },
   "auction-buying-costs": { k: "abuy", crumb: "Auction buying costs", h1: "Auction buying costs calculator",
     title: "Auction buying costs calculator: fees, deposit and stamp duty",
@@ -565,7 +565,7 @@ const GC_PAGES = {
     desc: "Work out the gross and net rental yield on a buy-to-let, including empty weeks, running costs and stamp duty. Free, no sign-up.",
     lede: "Work out the gross and net yield on a rental property, with empty weeks, running costs and stamp duty taken into account.",
     calc: { h: "What yield would it give you?", p: "Enter the price and the rent. Change any figure and the answer updates as you type.", href: "/buy#gf" },
-    body: `<h2 id="c2">Gross and net yield</h2><p><b>Gross yield</b> is a full year's rent divided by the purchase price. It is the quick figure used to compare properties.</p><p><b>Net yield</b> takes off the weeks the property is empty and the yearly running costs, and divides by everything it cost you to buy: the price, stamp duty, and your solicitor and survey. It is the more honest figure.</p>
+    body: `<h2 id="c2">Gross and net yield</h2><p><b>Gross yield</b> is a full year's rent divided by the purchase price. It is the quick figure used to compare properties.</p><p><b>Net yield</b> takes off the weeks the property is empty and the yearly running costs, and divides by everything it cost you to buy: the price, stamp duty, and your solicitor and survey. It is the fuller figure.</p>
 <h2 id="c3">Worked example</h2><p>A &pound;150,000 property let at &pound;850 a month brings in &pound;10,200 a year, a gross yield of 6.8%. Allow two empty weeks and &pound;1,000 of running costs, and add &pound;8,000 stamp duty and &pound;2,000 of buying costs, and the net yield is about 5.5%.</p>`,
     faq: [["What is a good rental yield?", "It depends on the area and the type of property. Yields are usually higher where prices are lower, and a higher yield often comes with more management and more risk. Compare like with like, and look at the net figure."],
       ["Does this include mortgage costs?", "No. It shows the yield before mortgage interest and income tax, so you can compare properties on the same footing."],
@@ -703,7 +703,7 @@ const GQ_CSS = `<style id="gq-css">
 .gq-band{background:#fff;border-top:1px solid #E4DED1;padding:48px 0;margin:0;max-width:none}
 .gq-band .gq-in{max-width:860px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 </style>`;
-const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our auctions are launching soon.";
+const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is in late June 2027.";
 const GQ = {
   "/estate-agents-stoke-on-trent": [
     ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
@@ -729,7 +729,7 @@ const GQ = {
   "/estate-agents-staffordshire": [
     ["Are you an independent estate agent in Staffordshire?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover North Staffordshire?", 'Yes. We cover Stoke-on-Trent, Newcastle-under-Lyme, Kidsgrove, Leek and Cheadle, as well as Stafford, Stone, Lichfield, Cannock, Tamworth and Burton upon Trent. See the <a href="/areas">areas we cover</a>.'],
-    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our honest view on which suits it."]],
+    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our view on which suits it."]],
   "/estate-agents-wolverhampton": [
     ["Are you an independent estate agent in Wolverhampton?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover Wednesfield?", "Yes. We sell homes across Wolverhampton and the areas around it, including Wednesfield, Tettenhall, Penn, Bushbury and Bilston."],
