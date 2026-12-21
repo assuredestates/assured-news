@@ -1,0 +1,28 @@
+name = "assured-data"
+main = "dist/assured-data.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+# Live public data for the website: /ae-data/* only. Nothing else on the site passes through here.
+routes = [
+  { pattern = "assuredestates.co.uk/ae-data/*", zone_name = "assuredestates.co.uk" },
+  { pattern = "www.assuredestates.co.uk/ae-data/*", zone_name = "assuredestates.co.uk" },
+]
+
+[vars]
+# The parts visitors see. Empty = none. Any of: rates,address,epc,street,broadband
+AD_ON = ""
+# Our sold-price data (rebuilt on the 3rd of each month by the "Refresh sold prices" GitHub action).
+DATA_URL = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data"
+
+# Totals kept between visits (broadband per postcode district, energy rating counts per street, the base rate).
+# Create the namespace "assured-data" in the dashboard first and put its id here.
+[[kv_namespaces]]
+binding = "AD"
+id = "REPLACE_WITH_NAMESPACE_ID"
+
+# Secrets, set in the Cloudflare dashboard (Worker > Settings > Variables and secrets), never here:
+#   EPC_TOKEN   bearer token from get-energy-performance-data.communities.gov.uk (My account)
+#   OFCOM_KEY   Ofcom API subscription key (api.ofcom.org.uk, Broadband coverage)
+#   IDEAL_KEY   Ideal Postcodes API key (begins ak_)
