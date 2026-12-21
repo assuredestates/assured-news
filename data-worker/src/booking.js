@@ -95,7 +95,10 @@ export async function bookingPage(request, env, ctx, fetchImpl = fetch) {
     if (hit) frame = await hit.text();
   }
   if (!frame) {
-    const r = await fetchImpl(new Request("https://assuredestates.co.uk" + FRAME_PATH, { headers: { accept: "text/html" } }));
+    // A Worker's own fetch to this domain skips the other Workers and goes straight to the origin, so the
+    // finished page (header, footer, styles) comes through the service binding SITE to the main Worker.
+    const req = new Request("https://assuredestates.co.uk" + FRAME_PATH, { headers: { accept: "text/html", "user-agent": "assured-data" } });
+    const r = await (env.SITE && typeof env.SITE.fetch === "function" ? env.SITE.fetch(req) : fetchImpl(req));
     if (!r.ok) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
     frame = await r.text();
     if (cache) ctx.waitUntil(cache.put(key, new Response(frame, { headers: { "cache-control": "public, max-age=600" } })));

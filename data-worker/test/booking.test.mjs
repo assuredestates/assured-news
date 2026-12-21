@@ -40,3 +40,14 @@ test("site.js points the buttons at our own page once the embed is set", async (
   const t = await (await worker.fetch(new Request("https://assuredestates.co.uk/ae-data/site.js"), { AD_ON: "book", BOOK_EMBED: EMBED, BOOK_URL: "https://calendar.app.google/x" }, {})).text();
   assert.ok(t.split("\n")[0].includes('window.__aeBook="/book-a-valuation";'));
 });
+
+test("booking page borrows its frame through the SITE binding to the main Worker", async () => {
+  const seen = [];
+  const env = { AD_ON: "book", BOOK_EMBED: EMBED, BOOK_URL: "https://calendar.app.google/madeUp",
+    SITE: { fetch: async (req) => { seen.push(new URL(req.url).pathname + " " + req.headers.get("user-agent")); return new Response(FRAME, { headers: { "content-type": "text/html" } }); } } };
+  const r = await worker.fetch(new Request("https://assuredestates.co.uk/book-a-valuation"), env, { waitUntil() {} });
+  assert.equal(r.status, 200);
+  assert.deepEqual(seen, ["/glossary assured-data"]);
+  const html = await r.text();
+  assert.ok(html.includes("<h1>Book a free valuation visit</h1>") && html.includes("We call you to confirm your booking"));
+});
