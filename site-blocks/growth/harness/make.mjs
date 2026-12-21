@@ -24,7 +24,11 @@ async function nxAfter(req, res) {
   const type = res.headers.get("content-type") || "";
   if (res.status !== 200 || !type.includes("text/html")) return res;
   const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("content-encoding");
-  return new Response(await grAfter(await res.text(), new URL(req.url).pathname), { status: 200, headers: hd });
+  // The live page already carries the live copy of the calculator: take it out so the copy under test is used.
+  let h = await res.text();
+  const cut = (a, z) => { let i; while ((i = h.indexOf(a)) >= 0) { const k = h.indexOf(z, i); if (k < 0) break; h = h.slice(0, i) + h.slice(k + z.length); } };
+  cut('<!--gr--><section class="gc"', "<!--/gr-->"); cut('<style id="gc-css">', "</style>"); cut("<script>(function GC_SCRIPT(C)", "</script>");
+  return new Response(await grAfter(h, new URL(req.url).pathname), { status: 200, headers: hd });
 }
 const RG_TS_SECRET = "test-secret";
 const RG_SCRIPT = "https://script.test/exec", RG_KEY = "test-shared-key";
