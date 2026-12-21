@@ -428,6 +428,13 @@
       if(lab){var d=D.createElement('div');d.className='cs-pick';var t=D.createElement('p');t.className='cs-pick-t';t.textContent=box.getAttribute('aria-label')||'';d.appendChild(t);d.appendChild(box);lab.parentNode.insertBefore(d,lab);d.appendChild(lab);lab.classList.add('cs-hid');}
       else sel.parentNode.insertBefore(box,sel);
     });
+    var fixes=[['gc-fa','Our estate agency fee','1','1% + VAT']];
+    if(path==='/calculators/auction-or-estate-agent')fixes.push(['gc-fu','Our auction fee','1.5','1.5% + VAT, min £2,000 + VAT']);
+    fixes.forEach(function(x){var inp=f.querySelector('#'+x[0]),lab=inp&&inp.closest('label');if(!lab)return;
+      inp.value=x[2];inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
+      var d=D.createElement('div');d.className='cs-fix';var sp=D.createElement('span');sp.textContent=x[1];var b=D.createElement('b');b.textContent=x[3];d.appendChild(sp);d.appendChild(b);
+      lab.parentNode.insertBefore(d,lab);lab.classList.add('cs-hid');lab.setAttribute('aria-hidden','true');
+      [].forEach.call(lab.querySelectorAll('input'),function(i){i.tabIndex=-1;if(i.type==='range')i.classList.remove('cs');});});
     var rows=[].slice.call(f.children),n=f.querySelectorAll('input.cs').length;
     if(n>4&&rows.length>3){var det=D.createElement('details');det.className='cs-fold';var sm=D.createElement('summary');sm.textContent='Fine-tune the figures';det.appendChild(sm);
       var bx=D.createElement('div');bx.className='cs-fold-in';det.appendChild(bx);f.appendChild(det);rows.slice(2).forEach(function(r){bx.appendChild(r);});}
