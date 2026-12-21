@@ -46,6 +46,9 @@ function enPage(h, path) {
     if (a !== r[0]) h = enSwap(h, a, enTpl(r[1]));
   }
   if (EN_PORTALS) h = enPortals(h);
+  // Bundler pages (/sell, /fees, ...) rebuild the page from a JSON template: the link goes in there too.
+  const t = h.indexOf("<\\u002Fhead>");
+  if (t >= 0) h = h.slice(0, t) + enTpl(EN_LINK) + h.slice(t);
   const i = h.indexOf("</head>");
   return h.slice(0, i) + EN_LINK + h.slice(i);
 }
@@ -54,12 +57,15 @@ async function enFetch(request, env, ctx, inner) {
   if (!EN_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
   const url = new URL(request.url);
   if (url.pathname === EN_CSS_PATH) return new Response(EN_CSS, { headers: { "content-type": "text/css; charset=utf-8", "cache-control": "public, max-age=31536000, immutable" } });
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+  // Friday-box-only build: every other page passes straight through, unread.
+  if (!EN_PORTALS && !EN_SWAPS.has(path)) return inner.fetch(request, env, ctx);
   const res = await inner.fetch(request, env, ctx);
   try {
     if (!res || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || res.headers.get("content-encoding")) return res;
     const text = await res.text();
     let out = text;
-    try { out = enPage(text, url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/"); } catch (e) { out = text; }
+    try { out = enPage(text, path); } catch (e) { out = text; }
     const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { return res; }
