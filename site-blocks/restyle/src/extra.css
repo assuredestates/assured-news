@@ -284,3 +284,27 @@ html.rs .nv .nv-p.three .nv-ls:first-child{align-content:start!important;padding
 /* /auctions: centre "How our auctions will work" under the appraisal button (thanby 21 Dec 2026) */
 @media (min-width:861px){html.rs .aua-cta{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;align-self:center;width:max-content}}
 html.rs .aua-cta .aua-link{display:none!important}
+/* tables: one tidy style on every main-site page (thanby 21 Dec 2026 "can make the tabeles look a lot nicer", "on every page") */
+html.rs main table:not(.rs-x){width:100%!important;border-collapse:separate!important;border-spacing:0!important;border:1px solid #DADDE1!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 2px rgba(30,35,40,.04),0 8px 24px -12px rgba(30,35,40,.12)!important;margin:28px 0!important;font-family:Inter,system-ui,-apple-system,sans-serif!important;font-size:15px!important;line-height:1.5!important;color:#1E2328!important;font-variant-numeric:tabular-nums!important}
+html.rs main table:not(.rs-x) caption{caption-side:top!important;text-align:left!important;padding:0 0 10px!important;font-weight:600!important;color:#56606A!important;font-size:14px!important}
+html.rs main table:not(.rs-x) th,html.rs main table:not(.rs-x) td{padding:15px 20px!important;border:0!important;border-bottom:1px solid #ECEEF1!important;vertical-align:top!important;background:transparent!important;color:inherit!important}
+html.rs main table:not(.rs-x) thead th,html.rs main table:not(.rs-x) thead td,html.rs main table:not(.rs-x) tr:first-child:not(:has(td))>th{background:#F3F5F7!important;color:#2F4558!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;border-bottom:1px solid #DADDE1!important;padding-top:13px!important;padding-bottom:13px!important}
+html.rs main table:not(.rs-x) tbody tr:not(:first-child:not(:has(td))):nth-child(even) td,html.rs main table:not(.rs-x) tbody tr:nth-child(even) th{background:#FAFBFC!important}
+html.rs main table:not(.rs-x) tbody tr:last-child td,html.rs main table:not(.rs-x) tbody tr:last-child th{border-bottom:0!important}
+html.rs main table:not(.rs-x) tbody th,html.rs main table:not(.rs-x) tbody td:first-child{font-weight:600!important}
+html.rs main table:not(.rs-x) tbody tr{transition:background-color .15s}
+html.rs main table:not(.rs-x) tbody tr:hover td,html.rs main table:not(.rs-x) tbody tr:hover th{background:#EEF3F7!important}
+html.rs main table:not(.rs-x) a{color:#2F4558!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:3px!important;text-decoration-thickness:1px!important}
+@media (max-width:700px){
+html.rs main table:not(.rs-x){display:block!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;font-size:14px!important;border-radius:12px!important}
+html.rs main table:not(.rs-x) th,html.rs main table:not(.rs-x) td{padding:12px 14px!important}
+}
+html.rs main table:not(.rs-x) tr:first-child>:first-child{border-top-left-radius:13px!important}
+html.rs main table:not(.rs-x) tr:first-child>:last-child{border-top-right-radius:13px!important}
+html.rs main table:not(.rs-x) tr:last-child>:first-child{border-bottom-left-radius:13px!important}
+html.rs main table:not(.rs-x) tr:last-child>:last-child{border-bottom-right-radius:13px!important}
+html.rs main table:not(.rs-x) thead+tbody tr:first-child>*{border-radius:0!important}
+/* link band above the footer: bold column headings (thanby 21 Dec 2026 "selling,house prices, claculators, areas needs to be bold") */
+html.rs body .gl-band .gl-bin h2:not(#x):not(#y){font-family:Inter,system-ui,-apple-system,sans-serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:0!important;color:#1E2328!important}
+/* tables already inside a sideways-scroll box (e.g. .gi-sc): no extra gap or second scroller */
+html.rs main [role=region]>table:not(.rs-x),html.rs main .gi-sc>table:not(.rs-x){margin:0!important;display:table!important;box-shadow:none!important}
