@@ -47,6 +47,15 @@
       ".ae-rate{margin:10px 0 16px;padding:12px 14px;border:1px solid #c9d2db;background:#f6f8fa;font-size:14.5px;line-height:1.5}",
       ".ae-rate b{white-space:nowrap}",
       ".ae-rate small{display:block;color:#5b6570;font-size:12.5px;margin-top:4px}",
+      "html body .ae-nr{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}",
+      "html body .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a545e;margin:0 0 14px}",
+      "html body .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      "html body .ae-nr-t{background:#fff;border:1px solid #e1e6eb;border-radius:10px;padding:14px 16px 13px}",
+      "html body .ae-nr-t b{display:block;font-size:30px;line-height:1.1;font-weight:600;color:#1e2328;margin:0 0 8px}",
+      "html body .ae-nr-t span{display:block;font-size:15px;line-height:1.4;color:#1e2328}",
+      "html body .ae-nr-t small{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px}",
+      "html body .ae-nr-f{font-size:13px;line-height:1.55;color:#5b6570;margin:16px 0 0}",
+      "@media (max-width:640px){html body .ae-nr{padding:16px 16px 14px;margin:24px 0 30px}html body .ae-nr-g{grid-template-columns:1fr;gap:10px}html body .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}html body .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}html body .ae-nr-t span,html body .ae-nr-t small{grid-column:2;margin:0}}",
       ".ae-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}",
       ".ae-tile{border:1px solid #c9d2db;padding:12px 12px 10px;background:#fff}",
       ".ae-tile b{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}",
@@ -123,15 +132,29 @@
     if (/^\/news(\/\d{4}-\d{2}-\d{2})?$/.test(PATH) && !D.getElementById("ae-news-rate")) {
       var main = D.querySelector("main") || D.body, h1 = main.querySelector("h1");
       if (!h1 || !/interest rate|base rate|bank rate|bank of england|mortgage rate/i.test(main.textContent || "")) return;
-      var p = D.createElement("p");
-      p.id = "ae-news-rate";
-      p.className = "ae-rate";
+      var box = D.createElement("div");
+      box.id = "ae-news-rate";
+      box.className = "ae-nr";
+      box.hidden = true;
       main.setAttribute("data-ae-news", "1");
-      h1.parentNode.insertBefore(p, h1.nextSibling);
+      // After the intro paragraph under the heading, so the heading and intro read together.
+      var at = h1, n = h1.nextElementSibling, k = 0;
+      while (n && k < 3 && n.tagName !== "P") { n = n.nextElementSibling; k++; }
+      if (n && n.tagName === "P") at = n;
+      at.parentNode.insertBefore(box, at.nextSibling);
       rates().then(function (r) {
-        var line = rateLine(r, true);
-        if (!line) { p.remove(); return; }
-        p.innerHTML = "<b>Today</b>: " + line + "<small>Updated automatically from the Bank of England. Figures in older editions are as they were that week.</small>";
+        if (!r || !r.bank || !isFinite(r.bank.rate)) { box.remove(); return; }
+        var tiles = [[pct(r.bank.rate), "Bank of England base rate", r.bank.since ? "Since " + longDate(r.bank.since) : ""]];
+        if (r.fix2 && r.fix5) {
+          var when = monthYear(r.fix5.month + "-01") + ", 75% loan to value";
+          tiles.push([pct(r.fix2.rate), "Typical 2-year fixed mortgage", when]);
+          tiles.push([pct(r.fix5.rate), "Typical 5-year fixed mortgage", when]);
+        }
+        box.innerHTML = '<div class="ae-nr-k">Rates today</div><div class="ae-nr-g">' + tiles.map(function (t) {
+          return '<div class="ae-nr-t"><b>' + t[0] + "</b><span>" + t[1] + "</span>" + (t[2] ? "<small>" + t[2] + "</small>" : "") + "</div>";
+        }).join("") + '</div><div class="ae-nr-f">' + (r.bank.next ? "Next Bank of England decision: " + longDate(r.bank.next) + ". " : "") +
+          "Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div>";
+        box.hidden = false;
       });
     }
   }
