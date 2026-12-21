@@ -46,12 +46,3 @@ html.rs .hx-hdr.hx-solid{background:#fff}
 /* link to /how-we-market under the residential button (thanby 21 Dec 2026) */
 html.rs .hx-svc .hx-svc-more{display:block;width:max-content;margin-top:16px;color:#2F4558;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 html.rs .hx-svc .hx-svc-more:hover{color:#1E2328}
-
-/* big animated wordmark band (thanby 21 Dec 2026) */
-.hwm{background:#1E2328;color:#fff;padding:clamp(48px,7vw,110px) clamp(16px,4vw,64px) clamp(40px,5vw,80px);overflow:hidden}
-.hwm-svg{display:block;width:100%;height:auto;max-width:1440px;margin:0 auto;transform:translateX(var(--d,0));transition:transform .2s linear}
-.hwm-l{transform-box:fill-box;transform-origin:50% 100%}
-@media (prefers-reduced-motion:no-preference){
-.hwm-l{opacity:0;transform:translateY(38%) scaleY(1.06);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 70ms)}
-.hwm.in .hwm-l{opacity:1;transform:none}
-}
