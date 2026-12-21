@@ -123,6 +123,8 @@ function rsPortals(h) {
   const i = h.indexOf('<footer id="ae-foot"');
   if (i < 0 || h.indexOf('class="pt-band-portals"') >= 0) return h;
   h = h.slice(0, i) + RS_PORTALS + h.slice(i);
+  // footer: Book a valuation (assured-data bookings page, 21 Dec 2026)
+  if (h.indexOf('<a href="/book-a-valuation">') < 0) h = h.replace('<li><a href="/sell">Sell your home</a></li>', '<li><a href="/sell">Sell your home</a></li><li><a href="/book-a-valuation">Book a valuation</a></li>');
   // footer Estate agency column: How we market (how-we-market thread, 21 Dec 2026)
   if (h.indexOf('<a href="/how-we-market">') < 0) h = h.replace('<li><a href="/estate-agency">How it works</a></li>', '<li><a href="/estate-agency">How it works</a></li><li><a href="/how-we-market">How we market your home</a></li>');
   if (h.indexOf('<li><a href="/how-we-market-auction">') < 0) h = h.replace('<li><a href="/probate-property-auction">Probate property auction</a></li>', '<li><a href="/how-we-market-auction">How we market at auction</a></li><li><a href="/probate-property-auction">Probate property auction</a></li>');
