@@ -1,0 +1,56 @@
+/* How we market (21 December 2026). Only the parts the picture pages do not already have: the photo rows, the
+   portal names, the tick lists and the questions. Every class starts mk-. The rest of the page uses the shared
+   picture-page classes (px-), so it follows them when they change. */
+.mk-page .px-stats{margin:0}
+.mk-page .px-band.mk-first{padding-bottom:0}
+.mk-page .px-band.mk-flow{padding-top:0}
+.mk-rows{display:grid;gap:72px}
+.mk-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}
+.mk-row:nth-child(even) .mk-pic{order:2}
+.mk-pic{position:relative;margin:0;overflow:hidden;background:#E9EDF0}
+.mk-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.mk-tag{position:absolute;left:0;top:0;background:#1E2328;color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px}
+.mk-txt>small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2F4558;margin:0 0 10px}
+.mk-txt h2{font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.15;margin:0 0 16px;color:#1E2328}
+.mk-txt p{font-size:16.5px;line-height:1.65;color:#3C454D;margin:0 0 14px;max-width:34em}
+.mk-txt p a,.mk-q p a{color:#2F4558;text-decoration:underline;text-underline-offset:3px}
+.mk-ticks{list-style:none;margin:20px 0 0;padding:0;max-width:34em}
+.mk-ticks li{position:relative;margin:0;padding:11px 0 11px 30px;border-top:1px solid #DDE2E7;font-size:15.5px;line-height:1.5;color:#1E2328}
+.mk-ticks li:last-child{border-bottom:1px solid #DDE2E7}
+.mk-ticks li:before{content:"";position:absolute;left:2px;top:17px;width:11px;height:6px;border-left:2px solid #2F4558;border-bottom:2px solid #2F4558;transform:rotate(-45deg)}
+.mk-portals{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mk-portals li{margin:0;border:1px solid #C9D1D8;background:#fff;padding:9px 14px;font-size:14.5px;font-weight:600;color:#1E2328}
+.mk-note{margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#56606A;max-width:52em}
+.mk-faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:72px;align-items:start}
+.mk-ask{position:sticky;top:112px}
+.mk-ask h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 12px;color:#1E2328}
+.mk-ask>p{margin:0;color:#56606A;font-size:16px;line-height:1.6}
+.mk-ask>p.gf-cw{margin-top:20px;max-width:340px}
+.mk-q{border-top:1px solid #DDE2E7;padding:22px 0}
+.mk-q:last-child{border-bottom:1px solid #DDE2E7}
+.mk-q h3{font-family:Inter,system-ui,sans-serif!important;font-size:18px;line-height:1.4;font-weight:600;margin:0 0 8px;color:#1E2328}
+.mk-q p{margin:0;font-size:16px;line-height:1.65;color:#3C454D}
+@media (max-width:900px){
+.mk-rows{gap:44px}
+.mk-row{grid-template-columns:1fr;gap:20px}
+.mk-row:nth-child(even) .mk-pic{order:0}
+.mk-pic img{aspect-ratio:16/10}
+.mk-txt p{font-size:16px}
+.mk-faqs{grid-template-columns:1fr;gap:26px}
+.mk-ask{position:static}
+.mk-q{padding:18px 0}
+.mk-q h3{font-size:17px}
+}
+/* the auction page's appraisal band (the appraisal form is on /auctions/appraisal) */
+.mk-cta{background:#1E2328;color:#fff}
+.mk-cta-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.mk-cta h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 12px;color:#fff}
+.mk-cta p{margin:0;font-size:16.5px;line-height:1.65;color:#D5DBE0;max-width:36em}
+.mk-cta-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.mk-cta .px-btn.mk-wa{background:#25D366;border-color:#25D366;color:#fff}
+.mk-cta .px-btn.mk-wa:hover{background:#1FB959;border-color:#1FB959;color:#fff}
+@media (max-width:1200px){
+.mk-cta-in{grid-template-columns:1fr;gap:24px}
+.mk-cta-btns{justify-content:flex-start}
+.mk-cta-btns .px-btn{flex:1 1 220px;text-align:center}
+}
