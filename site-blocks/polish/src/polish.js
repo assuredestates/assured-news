@@ -40,3 +40,26 @@
   W.addEventListener('load',set);
   setTimeout(set,1500); setTimeout(set,4000);
 })();
+(function(){
+  /* Polish v2, smoother scrolling (thanby 21 Dec 13:03 "the page seems a bit laggy"):
+     1. Fade-ins start a little before a section scrolls onto the screen, so it is already there when you reach it.
+     2. The hero video only plays while it is on screen (it is paused again when you scroll back up past it). */
+  var D=document, W=window;
+  if(!('IntersectionObserver' in W))return;
+  function early(){
+    var els=D.querySelectorAll('.hx-rv:not(.hx-in-v)'); if(!els.length)return;
+    if(!W.__po2io)W.__po2io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hx-in-v');W.__po2io.unobserve(e.target);}});},{rootMargin:'0px 0px 35% 0px'});
+    [].forEach.call(els,function(x){W.__po2io.observe(x);});
+  }
+  function vid(){
+    var v=D.querySelector('video.hx-hero-vid'); if(!v||v.__po2)return; v.__po2=1;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){ if(v.__po2p){ v.__po2p=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+      else if(!v.paused){ v.__po2p=1; v.pause(); }
+    });},{threshold:0}).observe(v);
+  }
+  function go(){early();vid();}
+  go();
+  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);
+  W.addEventListener('load',go);
+})();

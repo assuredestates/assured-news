@@ -86,6 +86,11 @@ function po2Tpl(s) {
 function po2Page(s, path) {
   if (!/<html[^>]*class="rs[ "]/.test(s.slice(0, 400)) || s.indexOf('id="po2-css"') !== -1) return s;
   if (path === "/") s = po2Home(s);
+  // Chat widget: its script is 1.6 MB, and loading it on the first scroll made the page stutter just as people
+  // started scrolling. It now loads once the page has been still for a moment, or on the first click or key press.
+  s = po2Once(s, 'ev=["pointerdown","touchstart","keydown","scroll","wheel"]', 'ev=["pointerdown","keydown"]');
+  s = po2Once(s, 'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});setTimeout(go,6000)',
+    'ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});(function(){var t,f=function(){clearTimeout(t);t=setTimeout(function(){removeEventListener("scroll",f,true);(window.requestIdleCallback||setTimeout)(go,{timeout:3000})},1500)};addEventListener("scroll",f,{capture:true,passive:true});setTimeout(f,3000)})()');
   if (path === "/sell") s = po2Sell(s);
   s = po2Tpl(s);
   s = po2Once(s, '<button class="hx-menu" type="button" aria-expanded="false"', '<button class="hx-menu" type="button" aria-label="Menu" aria-expanded="false"');
