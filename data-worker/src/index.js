@@ -12,12 +12,14 @@
 //   /ae-data/schools?p=<page>        open schools in that place (Department for Education register, monthly copy)
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
+//   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //
 // Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY. KV binding AD keeps totals.
 // OFF SWITCH: the plain variable AD_ON lists the parts the public sees, e.g. "rates,address,epc,street,broadband".
 // Empty = nothing is drawn on any page (the script still loads but does nothing). Adding ?ae-try=1 to a page address
 // draws every part for that visit only, for checking before a part is switched on.
 import SITE_JS from "./site-js.gen.js";
+import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet } from "./area.js";
 import { getRates } from "./rates.js";
@@ -28,8 +30,10 @@ import { placeTotals } from "./broadband.js";
 
 export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book"];
 
-// The public Google Calendar booking page for valuation visits (plain variable BOOK_URL), only from Google.
+// Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
+// (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
 export function bookUrl(env) {
+  if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
   return /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(u) ? u : "";
 }
@@ -43,6 +47,12 @@ async function handle(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, "");
   const q = (k) => (url.searchParams.get(k) || "").slice(0, 200);
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
+
+  if (path === BOOK_PATH) {
+    if (!partsOn(env).includes("book")) return Response.redirect("https://assuredestates.co.uk/sell#form", 302);
+    return bookingPage(request, env, ctx);
+  }
+  if (path.startsWith(BOOK_PATH)) return Response.redirect("https://assuredestates.co.uk" + BOOK_PATH, 301);
 
   if (path === "/ae-data/site.js") {
     const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + SITE_JS;

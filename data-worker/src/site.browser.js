@@ -469,7 +469,9 @@
   function doBooking() {
     var url = W.__aeBook || "";
     if (!url) return;
-    function link(cls, text) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + text + "</a>"; }
+    if (PATH === "/book-a-valuation") return;
+    var ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+    function link(cls, text) { return '<a class="' + cls + '" href="' + esc(url) + '"' + ext + ">" + text + "</a>"; }
     function card(id) {
       var box = D.createElement("div");
       box.id = id;
