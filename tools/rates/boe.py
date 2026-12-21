@@ -44,6 +44,8 @@ def parse(text):
                 out[c].append([d, float(v)])
             except ValueError:
                 pass
+    for c in out:
+        out[c].sort()
     return out
 
 
