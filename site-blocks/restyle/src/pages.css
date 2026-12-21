@@ -88,3 +88,8 @@ main.hb .closer h2{font-family:var(--serif)!important;font-weight:400!important}
 .pt-logos svg,.pt-logos img{display:block;width:auto}
 .pt-rm{height:28px}.pt-zp{height:22px}.pt-pl{height:40px}.pt-pf{height:38px}
 @media (max-width:860px){.pt-band-portals{padding:28px 20px}.pt-band-portals .pt-in{justify-content:center;text-align:center}.pt-band-portals p{width:100%}.pt-logos{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;justify-items:center;width:100%;max-width:420px;margin:0 auto}.pt-rm{height:24px}.pt-zp{height:19px}.pt-pl{height:34px}.pt-pf{height:32px}}
+/* six portals (thanby 21 Dec 2026: CoStar and NovaLoca added) */
+.pt-cs{height:30px}.pt-nl{height:30px}
+.pt-band-portals .pt-logos{gap:44px}
+@media (max-width:1240px){.pt-band-portals .pt-in{justify-content:center;text-align:center}.pt-band-portals p{width:100%}.pt-band-portals .pt-logos{justify-content:center;gap:30px 44px}}
+@media (max-width:860px){.pt-band-portals .pt-logos{gap:26px 34px}.pt-cs{height:26px}.pt-nl{height:26px}}
