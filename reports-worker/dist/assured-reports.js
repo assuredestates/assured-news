@@ -298,10 +298,10 @@ function foldBody(body) {
 }
 var AGENT_TOWNS = /* @__PURE__ */ new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
 var AUCTION_PLACES = /* @__PURE__ */ new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
-var AUC = { entry: 299, t: 2.5, tMin: 3e3, c: 1.5, cMin: 2e3 };
-var aucT = (p) => AUC.entry + Math.round(Math.max(p * AUC.t / 100, AUC.tMin));
-var aucC = (p) => AUC.entry + Math.round(Math.max(p * AUC.c / 100, AUC.cMin));
-var AUC_TEXT = "a \xA3299 entry fee, then 2.5% of the sale price (minimum \xA33,000) for a traditional auction or 1.5% (minimum \xA32,000) for a conditional one";
+var AUC = { entry: 299, t: 2.25, tMin: 3e3, c: 1.5, cMin: 2e3, vat: 0.2 };
+var aucT = (p) => Math.round((AUC.entry + Math.max(p * AUC.t / 100, AUC.tMin)) * (1 + AUC.vat));
+var aucC = (p) => Math.round((AUC.entry + Math.max(p * AUC.c / 100, AUC.cMin)) * (1 + AUC.vat));
+var AUC_TEXT = "a \xA3299 + VAT entry fee, then 2.25% + VAT of the sale price (minimum \xA33,000 + VAT) for a traditional auction or 1.5% + VAT (minimum \xA32,000 + VAT) for a conditional one";
 var auctionUrl = (slug) => AUCTION_PLACES.has(slug) ? "/property-auction-" + slug : "/auctions";
 var agentsUrl = (slug) => AGENT_TOWNS.has(slug) ? "/estate-agents-" + slug : "/estate-agency";
 var CARD_TOWN = {
@@ -1155,25 +1155,25 @@ function valuationPage(t, index, base = "https://assuredestates.co.uk", opt = {}
 function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = feesUrl(t.slug);
   const inName = t.county ? `across ${name}` : `in ${name}`;
-  const vat = (x) => Math.round(x * 1.2), ours = (p) => Math.round(p * 0.01), round10 = (x) => Math.round(x / 10) * 10;
+  const vat = (x) => Math.round(x * 1.2), ours = (p) => vat(p * 0.01), round10 = (x) => Math.round(x / 10) * 10;
   const M = t.med, types = t.types.filter((x) => x.n >= 10);
   const rows = [
-    ["Assured Estates, sole agency", "1%, no sale no fee", gbp(round10(ours(M))), "12-week agreement. Photos, floor plan, EPC and online marketing included."],
+    ["Assured Estates, sole agency", "1% + VAT, no sale no fee", gbp(round10(ours(M))), "12-week agreement. Photos, floor plan, EPC and online marketing included."],
     ["Typical high-street agent", "1% to 1.5% + VAT", `${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))}`, "Check the tie-in period and what costs extra."],
     ["Multi-agency", "2% to 3% + VAT", `${gbp(round10(vat(M * 0.02)))} to ${gbp(round10(vat(M * 0.03)))}`, "Two or more agents, a higher fee for the winner."],
     ["Fixed-fee online agent", "\xA3900 to \xA31,500 upfront", "\xA3900 to \xA31,500", "Usually paid whether or not you sell. Viewings are often extra."],
-    ["Assured Estates auction", "\xA3299 entry fee, then 2.5% (traditional, minimum \xA33,000) or 1.5% (conditional, minimum \xA32,000)", `${gbp(aucT(M))} or ${gbp(aucC(M))}`, "Traditional: binding on the day, completing about 28 days later. Conditional: the buyer exchanges within 28 days. First auction late June 2027."]
+    ["Assured Estates auction", "\xA3299 + VAT entry fee, then 2.25% + VAT (traditional, minimum \xA33,000 + VAT) or 1.5% + VAT (conditional, minimum \xA32,000 + VAT)", `${gbp(aucT(M))} or ${gbp(aucC(M))}`, "Traditional: binding on the day, completing about 28 days later. Conditional: the buyer exchanges within 28 days. First auction late June 2027."]
   ];
   const cmp = `<h2 id="compare">What selling ${esc(inName)} costs, option by option</h2>
-<p>Worked out on a home at ${esc(name)}'s middle sold price of ${gbp(M)} (12 months to ${month}). Other agents' figures include VAT. Ours have no VAT to add.</p>` + table(
+<p>Worked out on a home at ${esc(name)}'s middle sold price of ${gbp(M)} (12 months to ${month}). Figures include VAT.</p>` + table(
     `Estate agent fees ${inName} on a ${gbp(M)} home`,
     th("Option") + th("Fee") + th("On a " + gbp(M) + " home", "rp-n") + th("What to check", "rp-h"),
     rows.map((r) => `<tr><td class="rp-s">${r[0]}</td><td>${r[1]}</td><td class="rp-n rp-p">${r[2]}</td><td class="rp-h">${r[3]}</td></tr>`).join("")
   );
   const byType = types.length ? `<h2 id="by-type">Our fee on a typical home ${esc(inName)}</h2>
-<p>Middle sold prices by type of home, and what our 1% would come to, paid only when the sale completes.</p>` + table(
+<p>Middle sold prices by type of home, and what our 1% + VAT would come to, paid only when the sale completes.</p>` + table(
     `Our fee by type of home ${inName}`,
-    th("Type of home") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n"),
+    th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
     types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")
   ) : "";
   const hasReport = new Set(index.districts.map((d) => d.d));
@@ -1183,21 +1183,21 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   if (areas.length > 1) {
     const sorted = areas.slice().sort((a, b) => a.med - b.med), lo = sorted[0], top = sorted[sorted.length - 1];
     byArea = `<h2 id="by-area">Fees in each part of ${esc(name)}</h2>
-<p>Prices vary a lot across ${esc(name)}, so the fee does too. In ${esc(lo.name)} (${lo.d}) the middle home sold for ${gbp(lo.med)}, so our fee would be ${gbp(round10(ours(lo.med)))}. In ${esc(top.name)} (${top.d}) it sold for ${gbp(top.med)}, where our fee would be ${gbp(round10(ours(top.med)))} against ${gbp(hi(top.med))} with an agent charging 1.5% + VAT.</p>` + table(
+<p>Prices vary a lot across ${esc(name)}, so the fee does too. In ${esc(lo.name)} (${lo.d}) the middle home sold for ${gbp(lo.med)}, so our fee would be ${gbp(round10(ours(lo.med)))}. In ${esc(top.name)} (${top.d}) it sold for ${gbp(top.med)}, where our fee would be ${gbp(round10(ours(top.med)))} against ${gbp(hi(top.med))} at 1.5% + VAT.</p>` + table(
       `Estate agent fees by postcode ${inName}`,
-      th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Agent at 1.5% + VAT", "rp-n"),
+      th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("At 1.5% + VAT", "rp-n"),
       areas.map((d) => `<tr><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${gbp(d.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(d.med)))}</td><td class="rp-n">${gbp(hi(d.med))}</td></tr>`).join("")
     );
   }
   const rec = (t.recent || []).slice(0, 8);
   let recent = "";
   if (rec.length >= 3) {
-    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - ours(sum));
+    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - vat(sum * 0.01));
     const dt = (ymd2) => `${ymd2 % 100} ${MONTHS[Math.floor(ymd2 / 100) % 100 - 1].slice(0, 3)}`;
     recent = `<h2 id="recent">Recent sales ${esc(inName)} and the fee on each</h2>
-<p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1% comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales with an agent charging 1.5% + VAT.</p>` + table(
+<p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1% + VAT comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales at 1.5% + VAT.</p>` + table(
       `Recent sales ${inName} with the estate agent fee`,
-      th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee", "rp-n"),
+      th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee incl. VAT", "rp-n"),
       rec.map((r) => `<tr><td>${dt(r.date)}</td><td class="rp-s">${esc(r.street)}, ${r.d}</td><td class="rp-h">${TYPE[r.t] || ""}</td><td class="rp-n">${gbp(r.price)}</td><td class="rp-n rp-p">${gbp(round10(ours(r.price)))}</td></tr>`).join("")
     );
   }
@@ -1205,9 +1205,9 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   let ends = "";
   if (tops.length >= 3 && lows.length >= 3) {
     const row = (x) => `<tr><td class="rp-s">${esc(x.s)}, ${x.d}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`;
-    const hd = th("Street") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n");
+    const hd = th("Street") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n");
     ends = `<h2 id="streets">Streets at each end of the ${esc(name)} market</h2>
-<p>On ${esc(tops[0].s)} the middle sale was ${gbp(tops[0].med)}, a fee of ${gbp(round10(ours(tops[0].med)))}. On ${esc(lows[0].s)} it was ${gbp(lows[0].med)}, a fee of ${gbp(round10(ours(lows[0].med)))}. Whatever the price, the rate stays 1%.</p><h3>Highest-priced streets</h3>` + table(`Highest-priced streets ${inName} and our fee`, hd, tops.map(row).join("")) + `<h3>Lowest-priced streets</h3>` + table(`Lowest-priced streets ${inName} and our fee`, hd, lows.map(row).join(""));
+<p>On ${esc(tops[0].s)} the middle sale was ${gbp(tops[0].med)}, a fee of ${gbp(round10(ours(tops[0].med)))}. On ${esc(lows[0].s)} it was ${gbp(lows[0].med)}, a fee of ${gbp(round10(ours(lows[0].med)))}. Whatever the price, the rate stays 1% + VAT.</p><h3>Highest-priced streets</h3>` + table(`Highest-priced streets ${inName} and our fee`, hd, tops.map(row).join("")) + `<h3>Lowest-priced streets</h3>` + table(`Lowest-priced streets ${inName} and our fee`, hd, lows.map(row).join(""));
   }
   const live = opt.live || {}, lrows = areas.filter((d) => live[d.d] && live[d.d].dom != null);
   let mkt = "";
@@ -1217,31 +1217,31 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
     mkt = `<h2 id="market">The ${esc(name)} market and your fee</h2>
 <p>The middle sold price ${esc(inName)} ${up ? "rose" : "fell"} ${Math.abs(t.chg)}% over the year, from ${gbp(t.prev)} to ${gbp(M)}, across ${num(t.n)} sales. A percentage fee moves with the price, so our fee on a middle home went from ${gbp(round10(ours(t.prev)))} to ${gbp(round10(ours(M)))}.${midDom != null ? ` ${fs ? `About ${num(fs)} homes are for sale now, and they` : "Homes for sale now"} have been listed for a middle time of ${plural(midDom, "day", "days")}.` : ""} See the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> for every postcode and street.</p>`;
   }
-  const incl = `<h2 id="included">What is in our 1% fee</h2><ul class="rp-pts">
+  const incl = `<h2 id="included">What is in our 1% + VAT</h2><ul class="rp-pts">
 <li><b>A free written valuation within 72 hours,</b> from sold prices on your road, drawn from ${num(t.n)} ${esc(name)} sales in the last year.</li>
 <li><b>Professional photos, a floor plan and the EPC.</b></li>
-<li><b>Online marketing.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket.</li>
+<li><b>Online marketing.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk.</li>
 <li><b>Viewings,</b> accompanied by us or shown by you, offer checks and chasing the sale through to completion.</li>
 <li><b>No sale, no fee.</b> You pay our fee only when the sale completes.</li></ul>
-<p>Our agreement runs for 12 weeks, then two weeks' notice. If you take your home off the market during those 12 weeks, there is a withdrawal fee of \xA3300. <a href="/fees">Every fee is published on our fees page.</a></p>`;
+<p>Our agreement runs for 12 weeks, then two weeks' notice. If you take your home off the market during those 12 weeks, there is a withdrawal fee of \xA3300 + VAT. <a href="/fees">Every fee is published on our fees page.</a></p>`;
   const faq = [
-    [`How much are estate agent fees ${inName}?`, `Most high-street agents charge 1% to 1.5% + VAT. On a ${gbp(M)} home, ${name}'s middle sold price, that is ${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))} including VAT. Our fee is 1% with no VAT added, ${gbp(round10(ours(M)))} on the same home.`],
-    [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \xA3300.`],
-    [`Is VAT added to estate agent fees ${inName}?`, `Most agents add VAT at 20%. On a ${gbp(M)} sale, 1% is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 2e-3))}, so 1% + VAT is ${gbp(round10(vat(M * 0.01)))}. We add no VAT, so our 1% is ${gbp(round10(ours(M)))}.`],
-    [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \xA31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1%. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
-    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is ${AUC_TEXT}: ${gbp(aucT(M))} or ${gbp(aucC(M))} on a ${gbp(M)} home, including the entry fee. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells.`]
+    [`How much are estate agent fees ${inName}?`, `Most high-street agents charge 1% to 1.5% + VAT. On a ${gbp(M)} home, ${name}'s middle sold price, that is ${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))} including VAT. Our fee is 1% + VAT, ${gbp(round10(ours(M)))} on the same home.`],
+    [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \xA3300 + VAT.`],
+    [`Is VAT added to estate agent fees ${inName}?`, `Yes. Agents quote a percentage plus VAT at 20%. On a ${gbp(M)} sale, 1% is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 2e-3))}, so 1% + VAT is ${gbp(round10(ours(M)))}.`],
+    [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \xA31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1% + VAT. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
+    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is ${AUC_TEXT}: ${gbp(aucT(M))} or ${gbp(aucC(M))} on a ${gbp(M)} home, including the entry fee and VAT. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells.`]
   ];
   const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="${fastUrl(t.slug)}">Sell my house fast ${esc(inName)}</a><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a><a href="/calculators">Cost of selling calculator</a>` + t.near.map((n) => `<a href="${feesUrl(n.slug)}">Estate agent fees in ${esc(n.name)}</a>`).join("") + `</div>`;
   const h1 = `Estate agent fees ${inName}`;
   const title0 = `Estate agent fees ${inName}: costs compared`;
   const title = title0.length <= 60 ? title0 : `Estate agent fees ${inName}`;
-  const desc = clip(`What it costs to sell ${inName}: our 1% against high-street, online and multi-agency fees, worked out on the local middle price of ${gbp(M)}.`, 158);
+  const desc = clip(`What it costs to sell ${inName}: our 1% + VAT against high-street, online and multi-agency fees, worked out on the local middle price of ${gbp(M)}.`, 158);
   const crumbs2 = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const main = frame({
     index,
     crumbs: crumbs2,
     h1,
-    lede: `Our fee is 1%, paid only when your home sells, with no VAT added. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))}. Here is how it compares with the other ways to sell.`,
+    lede: `Our fee is 1% + VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))} including VAT. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
     top: `<div class="rp-cta"><a class="btn" href="${valUrl(t.slug)}">Get a free valuation</a><a class="btn rp-ghost" href="/fees">See all our fees</a></div>`,
     body: cmp + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
@@ -1331,16 +1331,16 @@ function cashPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = cashUrl(t.slug), M = t.med;
   const inName = t.county ? `across ${name}` : `in ${name}`;
   const vat = (x) => Math.round(x * 1.2), r10 = (x) => Math.round(x / 10) * 10, r500 = (x) => Math.round(x / 500) * 500;
-  const agency = (p) => r10(p * 0.01), auc = (p) => aucT(p);
+  const agency = (p) => r10(vat(p * 0.01)), auc = (p) => aucT(p);
   const lo = (p) => r500(p * 0.75), hi = (p) => r500(p * 0.85);
   const types = t.types.filter((x) => x.n >= 10);
   const top = `<div class="rp-ways">
 <div><em>Weeks, at a discount</em><b>A cash buying company</b><span>On a ${gbp(M)} home, an offer at 75% to 85% of market value is ${gbp(lo(M))} to ${gbp(hi(M))}: between ${gbp(M - hi(M))} and ${gbp(M - lo(M))} less than the home is worth. Some offers are cut again after a survey.</span><a href="#before">What to check first</a></div>
-<div><em>A fixed date, open bidding</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later. Our fee is a \xA3299 entry fee, then 2.5% (minimum \xA33,000): ${gbp(auc(M))} in all on a ${gbp(M)} sale, or less with a conditional auction at 1.5%. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
-<div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1%, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
+<div><em>A fixed date, open bidding</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later. Our fee is a \xA3299 + VAT entry fee, then 2.25% + VAT (minimum \xA33,000 + VAT): ${gbp(auc(M))} in all, including VAT, on a ${gbp(M)} sale, or less with a conditional auction at 1.5% + VAT. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
+<div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1% + VAT, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 </div>`;
   const gap = `<h2 id="gap">What a cash offer would mean ${esc(inName)}</h2>
-<p>Consumer groups put typical cash buyer offers at around 75% to 85% of market value. Here is what that range means for each type of home ${esc(inName)}, using middle sold prices for the 12 months to ${month} from ${num(t.n)} sales registered with HM Land Registry, set against our estate agency fee of 1%.</p>` + table(
+<p>Consumer groups put typical cash buyer offers at around 75% to 85% of market value. Here is what that range means for each type of home ${esc(inName)}, using middle sold prices for the 12 months to ${month} from ${num(t.n)} sales registered with HM Land Registry, set against our estate agency fee of 1% + VAT, shown with VAT.</p>` + table(
     `Cash offers against our fees ${inName}, by type of home`,
     th("Type of home") + th("Middle price", "rp-n") + th("Cash offer at 75% to 85%", "rp-n") + th("Our agency fee", "rp-n"),
     types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(lo(x.med))} to ${gbp(hi(x.med))}</td><td class="rp-n">${gbp(agency(x.med))}</td></tr>`).join("")
@@ -1406,10 +1406,10 @@ function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
   const steps = `<h2 id="steps">How your home gets listed</h2><ol class="rp-pts">
 <li><b>A free valuation.</b> We visit, look at what has sold near you and send a written figure within 72 hours.</li>
-<li><b>Our terms, in writing.</b> 1%, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \xA3300 withdrawal fee.</li>
+<li><b>Our terms, in writing.</b> 1% + VAT, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \xA3300 + VAT withdrawal fee.</li>
 <li><b>ID checks.</b> Money laundering rules mean we must confirm who you are and that the home is yours to sell before we market it.</li>
 <li><b>EPC, photos and floor plan.</b> A home must have an Energy Performance Certificate before it is marketed. We arrange it, with professional photos and a floor plan, all included in the fee.</li>
-<li><b>Live on the portals.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket. Your listing goes live as soon as the photos, floor plan and EPC are ready.</li></ol>`;
+<li><b>Live on the portals.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk. Your listing goes live as soon as the photos, floor plan and EPC are ready.</li></ol>`;
   const ready3 = `<h2 id="ready">What the listing must show</h2>
 <p>Trading Standards guidance says a listing must give buyers the material facts up front: the price, the council tax band and the tenure, and for a leasehold the years left on the lease and the charges. We gather these with you before the listing goes live, so a buyer does not pull out over something that could have been said at the start.</p>`;
   let comp = "";
@@ -1428,14 +1428,14 @@ function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const price = `<h2 id="prices">Set the asking price from sold prices</h2>
 <p>An asking price drawn from what has actually sold near you gets more viewings in the first fortnight, when interest is highest. These are middle sold prices ${esc(inName)} for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry, and what our fee would be on each.</p>` + table(
     `Middle sold prices and our fee ${inName}`,
-    th("Type of home") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n"),
-    types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(r10(x.med * 0.01))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")
+    th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
+    types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(r10(vat(x.med * 0.01)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")
   ) + `<p>See every postcode and street in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>`;
   const faq = [
     [`Can I list my house on Rightmove myself?`, `No. Rightmove, Zoopla, OnTheMarket and PrimeLocation take listings from estate agents, so a private seller has to go through an agent of some kind.`],
-    [`How much does it cost to list my house ${inName} with you?`, `Nothing upfront. Our fee is 1%, paid only when the sale completes: ${gbp(r10(M * 0.01))} on a ${gbp(M)} home, the middle sold price ${inName}.`],
+    [`How much does it cost to list my house ${inName} with you?`, `Nothing upfront. Our fee is 1% + VAT, paid only when the sale completes: ${gbp(r10(vat(M * 0.01)))} on a ${gbp(M)} home, the middle sold price ${inName}.`],
     [`Do I need an EPC before I list?`, `Yes. A home must have an Energy Performance Certificate before it is marketed for sale. We arrange it as part of our fee.`],
-    [`How long am I tied in?`, `Our agreement is 12 weeks of sole agency, then two weeks' notice. Taking your home off the market during the 12 weeks costs \xA3300.`],
+    [`How long am I tied in?`, `Our agreement is 12 weeks of sole agency, then two weeks' notice. Taking your home off the market during the 12 weeks costs \xA3300 + VAT.`],
     [`How quickly will my house be listed?`, `As soon as the photos, floor plan and EPC are ready. Book a valuation and we will give you a date.`]
   ];
   const others = [...LIST_TOWNS].filter((s) => s !== t.slug).map((s) => index.towns.find((x) => x.slug === s)).filter(Boolean);
@@ -1639,7 +1639,7 @@ function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
 </ul>
 
 <h2 id="cost">What it costs to sell at auction</h2>
-<p>Our auction fee is ${AUC_TEXT}. The seller fee is only due when the property sells. The entry fee is paid when your lot is listed and covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. On a \xA3150,000 sale you would pay ${gbp(aucT(15e4))} for a traditional auction or ${gbp(aucC(15e4))} for a conditional one, including the entry fee, with no VAT on top. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
+<p>Our auction fee is ${AUC_TEXT}. The seller fee is only due when the property sells. The entry fee is paid when your lot is listed and covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. On a \xA3150,000 sale you would pay ${gbp(aucT(15e4))} for a traditional auction or ${gbp(aucC(15e4))} for a conditional one, including the entry fee and VAT. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
 
 <h2 id="auction-suits">Which properties suit auction</h2>
 <ul class="rp-pts">
@@ -1658,7 +1658,7 @@ function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
 <div class="rp-ch">` + Object.entries(AUCTION_NAMES).map(([slug, name]) => `<a href="/property-auction-${slug}">${esc(name)}</a>`).join("") + `</div>`;
   const faq = [
     ["How long does it take to sell a house at auction?", "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, exchange when the auction ends, and completion normally 28 days later."],
-    ["What does it cost to sell at auction with Assured Estates?", `Our fee is ${AUC_TEXT}, with no VAT added. The seller fee is due only when the property sells. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. Your solicitor charges separately for handling the sale.`],
+    ["What does it cost to sell at auction with Assured Estates?", `Our fee is ${AUC_TEXT}. The seller fee is due only when the property sells. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. Your solicitor charges separately for handling the sale.`],
     ["What is a reserve price?", "The lowest price you will accept, agreed with us before the auction and kept private. If bidding does not reach it, the property is not sold."],
     ["Can I sell before the auction?", "Yes. If a buyer makes a strong offer before the auction and you accept it, the sale can go ahead on auction terms."],
     ["When is your first auction?", "Our first auction is in late June 2027. You can book a free appraisal now."]
@@ -1672,7 +1672,7 @@ function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
     crumbs: crumbs2,
     h1,
     lede: "Auction gives you a fixed date and a buyer who is committed when the bidding ends. This page covers how it works, what it costs and which properties suit it, with links to each of our auction guides.",
-    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "\xA3299 entry, then 2.5% or 1.5%", "First auction late June 2027"],
+    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "\xA3299 entry, then 2.25% or 1.5%, plus VAT", "First auction late June 2027"],
     top: steps,
     body: body + faqHtml(faq),
     toc: [["how", "How it works"], ["cost", "What it costs"], ["auction-suits", "Which properties suit auction"], ["auction-guides", "Our auction guides"], ["auction-near", "Near you"], ["faq", "Questions people ask"]],

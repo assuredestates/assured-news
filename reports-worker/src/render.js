@@ -317,12 +317,13 @@ export function foldBody(body) {
 const AGENT_TOWNS = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
 // Only these towns and counties have a /property-auction-<place> page on the main site; others link to /auctions.
 const AUCTION_PLACES = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
-// Our auction fees for sellers (Thanby, 22 Dec 2026; no VAT, we are not VAT-registered): a £299 entry fee on every
-// lot, then 2.5% (minimum £3,000) for a traditional auction or 1.5% (minimum £2,000) for a conditional one.
-export const AUC = { entry: 299, t: 2.5, tMin: 3000, c: 1.5, cMin: 2000 };
-export const aucT = (p) => AUC.entry + Math.round(Math.max(p * AUC.t / 100, AUC.tMin));
-export const aucC = (p) => AUC.entry + Math.round(Math.max(p * AUC.c / 100, AUC.cMin));
-export const AUC_TEXT = "a \u00a3299 entry fee, then 2.5% of the sale price (minimum \u00a33,000) for a traditional auction or 1.5% (minimum \u00a32,000) for a conditional one";
+// Our auction fees for sellers (Thanby, 22 Dec 2026 11:37, plus VAT: we register for VAT from the first customer): a £299 + VAT
+// entry fee on every lot, then 2.25% + VAT (minimum £3,000 + VAT) for a traditional auction or 1.5% + VAT (minimum £2,000 + VAT)
+// for a conditional one. aucT and aucC give the seller's total including the entry fee and VAT.
+export const AUC = { entry: 299, t: 2.25, tMin: 3000, c: 1.5, cMin: 2000, vat: 0.2 };
+export const aucT = (p) => Math.round((AUC.entry + Math.max(p * AUC.t / 100, AUC.tMin)) * (1 + AUC.vat));
+export const aucC = (p) => Math.round((AUC.entry + Math.max(p * AUC.c / 100, AUC.cMin)) * (1 + AUC.vat));
+export const AUC_TEXT = "a \u00a3299 + VAT entry fee, then 2.25% + VAT of the sale price (minimum \u00a33,000 + VAT) for a traditional auction or 1.5% + VAT (minimum \u00a32,000 + VAT) for a conditional one";
 export const auctionUrl = (slug) => (AUCTION_PLACES.has(slug) ? "/property-auction-" + slug : "/auctions");
 export const agentsUrl = (slug) => (AGENT_TOWNS.has(slug) ? "/estate-agents-" + slug : "/estate-agency");
 const CARD_TOWN = { "stoke-on-trent": "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", wolverhampton: "1706608936557-58e29826a511", coventry: "1597585444434-9d80cad08290",
@@ -1220,7 +1221,7 @@ export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = 
     ["Typical high-street agent", "1% to 1.5% + VAT", `${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))}`, "Check the tie-in period and what costs extra."],
     ["Multi-agency", "2% to 3% + VAT", `${gbp(round10(vat(M * 0.02)))} to ${gbp(round10(vat(M * 0.03)))}`, "Two or more agents, a higher fee for the winner."],
     ["Fixed-fee online agent", "\u00a3900 to \u00a31,500 upfront", "\u00a3900 to \u00a31,500", "Usually paid whether or not you sell. Viewings are often extra."],
-    ["Assured Estates auction", "\u00a3299 entry fee, then 2.5% (traditional, minimum \u00a33,000) or 1.5% (conditional, minimum \u00a32,000)", `${gbp(aucT(M))} or ${gbp(aucC(M))}`, "Traditional: binding on the day, completing about 28 days later. Conditional: the buyer exchanges within 28 days. First auction late June 2027."]];
+    ["Assured Estates auction", "\u00a3299 + VAT entry fee, then 2.25% + VAT (traditional, minimum \u00a33,000 + VAT) or 1.5% + VAT (conditional, minimum \u00a32,000 + VAT)", `${gbp(aucT(M))} or ${gbp(aucC(M))}`, "Traditional: binding on the day, completing about 28 days later. Conditional: the buyer exchanges within 28 days. First auction late June 2027."]];
   const cmp = `<h2 id="compare">What selling ${esc(inName)} costs, option by option</h2>
 <p>Worked out on a home at ${esc(name)}'s middle sold price of ${gbp(M)} (12 months to ${month}). Figures include VAT.</p>` +
     table(`Estate agent fees ${inName} on a ${gbp(M)} home`, th("Option") + th("Fee") + th("On a " + gbp(M) + " home", "rp-n") + th("What to check", "rp-h"),
@@ -1280,7 +1281,7 @@ export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = 
     [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \u00a3300 + VAT.`],
     [`Is VAT added to estate agent fees ${inName}?`, `Yes. Agents quote a percentage plus VAT at 20%. On a ${gbp(M)} sale, 1% is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 0.002))}, so 1% + VAT is ${gbp(round10(ours(M)))}.`],
     [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \u00a31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1% + VAT. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
-    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is ${AUC_TEXT}: ${gbp(aucT(M))} or ${gbp(aucC(M))} on a ${gbp(M)} home, including the entry fee. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells.`]];
+    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is ${AUC_TEXT}: ${gbp(aucT(M))} or ${gbp(aucC(M))} on a ${gbp(M)} home, including the entry fee and VAT. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells.`]];
   const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="${fastUrl(t.slug)}">Sell my house fast ${esc(inName)}</a><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a><a href="/calculators">Cost of selling calculator</a>` +
     t.near.map((n) => `<a href="${feesUrl(n.slug)}">Estate agent fees in ${esc(n.name)}</a>`).join("") + `</div>`;
   const h1 = `Estate agent fees ${inName}`;
@@ -1392,7 +1393,7 @@ export function cashPage(t, index, base = "https://assuredestates.co.uk", opt = 
 
   const top = `<div class="rp-ways">
 <div><em>Weeks, at a discount</em><b>A cash buying company</b><span>On a ${gbp(M)} home, an offer at 75% to 85% of market value is ${gbp(lo(M))} to ${gbp(hi(M))}: between ${gbp(M - hi(M))} and ${gbp(M - lo(M))} less than the home is worth. Some offers are cut again after a survey.</span><a href="#before">What to check first</a></div>
-<div><em>A fixed date, open bidding</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later. Our fee is a \u00a3299 entry fee, then 2.5% (minimum \u00a33,000): ${gbp(auc(M))} in all on a ${gbp(M)} sale, or less with a conditional auction at 1.5%. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
+<div><em>A fixed date, open bidding</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later. Our fee is a \u00a3299 + VAT entry fee, then 2.25% + VAT (minimum \u00a33,000 + VAT): ${gbp(auc(M))} in all, including VAT, on a ${gbp(M)} sale, or less with a conditional auction at 1.5% + VAT. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
 <div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1% + VAT, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 </div>`;
 
@@ -1707,7 +1708,7 @@ export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
 </ul>
 
 <h2 id="cost">What it costs to sell at auction</h2>
-<p>Our auction fee is ${AUC_TEXT}. The seller fee is only due when the property sells. The entry fee is paid when your lot is listed and covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. On a \u00a3150,000 sale you would pay ${gbp(aucT(150000))} for a traditional auction or ${gbp(aucC(150000))} for a conditional one, including the entry fee, with no VAT on top. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
+<p>Our auction fee is ${AUC_TEXT}. The seller fee is only due when the property sells. The entry fee is paid when your lot is listed and covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. On a \u00a3150,000 sale you would pay ${gbp(aucT(150000))} for a traditional auction or ${gbp(aucC(150000))} for a conditional one, including the entry fee and VAT. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
 
 <h2 id="auction-suits">Which properties suit auction</h2>
 <ul class="rp-pts">
@@ -1726,7 +1727,7 @@ export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
 <div class="rp-ch">` + Object.entries(AUCTION_NAMES).map(([slug, name]) => `<a href="/property-auction-${slug}">${esc(name)}</a>`).join("") + `</div>`;
   const faq = [
     ["How long does it take to sell a house at auction?", "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, exchange when the auction ends, and completion normally 28 days later."],
-    ["What does it cost to sell at auction with Assured Estates?", `Our fee is ${AUC_TEXT}, with no VAT added. The seller fee is due only when the property sells. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. Your solicitor charges separately for handling the sale.`],
+    ["What does it cost to sell at auction with Assured Estates?", `Our fee is ${AUC_TEXT}. The seller fee is due only when the property sells. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. Your solicitor charges separately for handling the sale.`],
     ["What is a reserve price?", "The lowest price you will accept, agreed with us before the auction and kept private. If bidding does not reach it, the property is not sold."],
     ["Can I sell before the auction?", "Yes. If a buyer makes a strong offer before the auction and you accept it, the sale can go ahead on auction terms."],
     ["When is your first auction?", "Our first auction is in late June 2027. You can book a free appraisal now."],
@@ -1738,7 +1739,7 @@ export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
   const main = frame({
     index, crumbs, h1,
     lede: "Auction gives you a fixed date and a buyer who is committed when the bidding ends. This page covers how it works, what it costs and which properties suit it, with links to each of our auction guides.",
-    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "\u00a3299 entry, then 2.5% or 1.5%", "First auction late June 2027"],
+    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "\u00a3299 entry, then 2.25% or 1.5%, plus VAT", "First auction late June 2027"],
     top: steps,
     body: body + faqHtml(faq),
     toc: [["how", "How it works"], ["cost", "What it costs"], ["auction-suits", "Which properties suit auction"], ["auction-guides", "Our auction guides"], ["auction-near", "Near you"], ["faq", "Questions people ask"]],
