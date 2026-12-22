@@ -7,6 +7,12 @@
 //   /book-a-valuation doorstep    above "What happens next"
 //   /our-promise      garden      above "While your home is on the market"
 //   /how-we-market    townhouse   inside "From your go-ahead to your first viewing", above the five steps
+// On 22 December 2026 the owner sent four more (thread "Swap photo on how we market page"): one to replace the
+// photo of a man with a phone on /how-we-market, and three "for wherever". They go in like this:
+//   /how-we-market    tablet-room   takes the place of the phone-and-laptop photo beside "Listed where buyers search"
+//   /how-we-market    floor-plan    takes the place of the drawing-desk photo beside "A floor plan, measured and drawn"
+//   /instant-valuation kitchen-table above "Get a figure you can rely on" (the in-person valuation)
+//   /guides/what-to-check-at-a-viewing  back-doors  above "Outside"
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
 // from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
 // (mews, front-door, townhouse) were doubled with an EDSR 2x upscaler on 21 December (owner asked for sharper photos).
@@ -15,18 +21,25 @@
 // OFF SWITCH: set VW_ON to false. Nothing else needs undoing.
 const VW_ON = true;
 const VW_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/__MEDIA_SHA__/site-media/photos/viewings/";
-const VW_FILES = { "mews": [640, 1024, 1536, 2400], "front-door": [640, 1024, 1536, 2048], "garden": [640, 1024, 1536], "townhouse": [640, 1024, 1536, 2400], "doorstep": [640, 1024, 1536] };
-const VW_SIZE = { "mews": [2400, 1600], "front-door": [2048, 1366], "garden": [1536, 1024], "townhouse": [2400, 1520], "doorstep": [1536, 984] };
+const VW_FILES = { "mews": [640, 1024, 1536, 2400], "front-door": [640, 1024, 1536, 2048], "garden": [640, 1024, 1536], "townhouse": [640, 1024, 1536, 2400], "doorstep": [640, 1024, 1536],
+  "tablet-room": [640, 1024, 1536], "floor-plan": [640, 1024, 1536], "kitchen-table": [640, 1024, 1536], "back-doors": [640, 1024, 1536] };
+const VW_SIZE = { "mews": [2400, 1600], "front-door": [2048, 1366], "garden": [1536, 1024], "townhouse": [2400, 1520], "doorstep": [1536, 984],
+  "tablet-room": [1536, 1024], "floor-plan": [1536, 864], "kitchen-table": [1536, 864], "back-doors": [1536, 1024] };
 const VW_ALT = {
   "mews": "Looking at property details on a tablet in a cobbled mews street",
   "front-door": "Arriving for a viewing at a Victorian front door",
   "garden": "A couple being shown a house from the garden doors",
   "townhouse": "A couple arriving for a viewing at a townhouse",
-  "doorstep": "Talking with a couple at their front door"
+  "doorstep": "Talking with a couple at their front door",
+  "tablet-room": "Looking over a kitchen and dining room on a tablet",
+  "floor-plan": "Pointing out rooms on a floor plan at a kitchen table",
+  "kitchen-table": "Going through a floor plan with a couple at their kitchen table",
+  "back-doors": "Showing a couple round from the garden doors of a house"
 };
 const VW_CSS = "<style id=\"vw-css\">.vw-pic{margin:0;overflow:hidden;background:#E9EDF1}.vw-pic img{display:block;width:100%;height:100%;object-fit:cover}"
   + ".vw-strip{height:clamp(260px,37vw,534px)}.vw-wide{aspect-ratio:2/1;margin:32px 0 30px}.vw-col{aspect-ratio:16/9;margin:28px 0 30px}.vw-mk{height:clamp(240px,30vw,440px);margin:0 0 32px}"
-  + "@media (max-width:700px){.vw-wide,.vw-col{aspect-ratio:3/2}.vw-wide{margin:24px 0 24px}.vw-col{margin:22px 0 26px}.vw-mk{margin-bottom:24px}}</style>";
+  + ".vw-in{aspect-ratio:16/9;margin:28px 0 30px}.vw-g{aspect-ratio:3/2;margin:28px 0 30px}"
+  + "@media (max-width:700px){.vw-wide,.vw-col{aspect-ratio:3/2}.vw-wide{margin:24px 0 24px}.vw-col,.vw-in,.vw-g{margin:22px 0 26px}.vw-mk{margin-bottom:24px}}</style>";
 
 function vwImg(k, sizes, pos) {
   const ws = VW_FILES[k], sz = VW_SIZE[k], mid = ws.length > 1 ? ws[1] : ws[0];
@@ -37,6 +50,7 @@ function vwImg(k, sizes, pos) {
 function vwFig(cls, k, sizes, pos) { return '<figure class="vw-pic ' + cls + '">' + vwImg(k, sizes, pos) + "</figure>"; }
 
 // [anchor, "before" or "after", html]. The anchor must be on the page exactly once, or the page is left alone.
+// "swap-img": the anchor is the start of an <img> tag; that whole tag is replaced by the html.
 const VW_PAGES = {
   // "/about" had the mews photo until 21 Dec 2026 16:57 UTC, when the owner asked for it to be taken off.
   // The mews files stay in VW_FILES so a page someone already has open still loads its picture.
@@ -47,7 +61,15 @@ const VW_PAGES = {
   "/our-promise": [["<h3>While your home is on the market</h3>", "before",
     VW_CSS + vwFig("vw-col", "garden", "(max-width: 900px) 100vw, 720px", "50% 32%")]],
   "/how-we-market": [['<h2>From your go-ahead to your first viewing</h2>', "near-ol",
-    VW_CSS + vwFig("vw-mk", "townhouse", "(max-width: 1240px) 100vw, 1200px", "50% 30%")]]
+    VW_CSS + vwFig("vw-mk", "townhouse", "(max-width: 1240px) 100vw, 1200px", "50% 30%")],
+    ['<img src="https://images.unsplash.com/photo-1740220501390-90302389b06a?', "swap-img",
+    vwImg("tablet-room", "(max-width: 900px) 94vw, 620px", "38% 50%")],
+    ['<img src="https://images.unsplash.com/photo-1610650394144-a778795cf585?', "swap-img",
+    vwImg("floor-plan", "(max-width: 900px) 94vw, 620px", "52% 50%")]],
+  "/instant-valuation": [['<h2 id="iv3">Get a figure you can rely on</h2>', "before",
+    VW_CSS + vwFig("vw-in", "kitchen-table", "(max-width: 900px) 100vw, 760px", "50% 40%")]],
+  "/guides/what-to-check-at-a-viewing": [['<h2 id="s2">Outside</h2>', "before",
+    VW_CSS + vwFig("vw-g", "back-doors", "(max-width: 900px) 100vw, 760px", "50% 35%")]]
 };
 
 function vwCount(s, a) { let n = 0, i = -1; while ((i = s.indexOf(a, i + 1)) > -1) { n++; if (n > 1) break; } return n; }
@@ -59,6 +81,13 @@ function vwPage(path, html) {
     if (vwCount(out, anchor) !== 1) continue;
     let at = out.indexOf(anchor);
     if (mode === "after") at += anchor.length;
+    else if (mode === "swap-img") {
+      const end = out.indexOf(">", at);
+      if (end < 0) continue;
+      out = out.slice(0, at) + add + out.slice(end + 1);
+      done++;
+      continue;
+    }
     else if (mode === "near-ol") {
       // the five steps list that follows this heading in the same section
       const ol = out.indexOf('<ol class="px-steps">', at), end = out.indexOf("</section>", at);
