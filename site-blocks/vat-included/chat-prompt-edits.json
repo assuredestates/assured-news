@@ -1,0 +1,39 @@
+{
+ "agent": "agent_8901m963fjhjfef891tqtdzss6wg",
+ "branch": "agtbrch_1101m963fkp8fc5tppxm84rqydt6",
+ "note": "Agency lines only. The auction section (incl. its '(The £50 + VAT ID check applies only to open-market purchases...)' line and the promises line's '£299 + VAT entry fee') is the auction fees thread's.",
+ "edits": [
+  {
+   "old": "Use £ figures exactly as written below, always keeping \"+ VAT\" wherever it appears after one of our fees (VAT is 20%).",
+   "new": "Use £ figures exactly as written below. Every fee of ours is quoted with VAT already included: never add \"+ VAT\" or VAT on top of one of our fees."
+  },
+  {
+   "old": "VAT: all our fees, estate agency and auction, are plus VAT at 20% (for example 1% + VAT is 1.2% including VAT). When you give one of these fees, say \"+ VAT\" and, where helpful, the total including VAT.",
+   "new": "VAT: every fee we quote, estate agency and auction, already includes VAT at 20%, so nothing is added on top (for example our estate agency fee is 1.2% of the sale price, including VAT). If asked, say our fees include VAT."
+  },
+  {
+   "old": "- Sellers pay 1% + VAT of the sale price (1.2% including VAT), paid on completion, deducted from the proceeds. No minimum.",
+   "new": "- Sellers pay 1.2% of the sale price, including VAT, paid on completion, deducted from the proceeds. No minimum."
+  },
+  {
+   "old": "there is a withdrawal fee of £300 + VAT (£360 including VAT).",
+   "new": "there is a withdrawal fee of £360, including VAT."
+  },
+  {
+   "old": "The only charge to a buyer is £50 + VAT (£60 including VAT) for the identity checks the law requires.",
+   "new": "The only charge to a buyer is £60, including VAT, per purchase for the identity checks the law requires."
+  },
+  {
+   "old": "- Examples: £150,000 sale = £1,500 + VAT (£1,800 in total). £300,000 = £3,000 + VAT (£3,600). £50,000 = £500 + VAT (£600). You may work out 1% + 20% VAT for other prices; show the working.",
+   "new": "- Examples: £150,000 sale = £1,800. £300,000 = £3,600. £50,000 = £600. You may work out 1.2% for other prices; show the working."
+  },
+  {
+   "old": "- Sellers pay 2% + VAT of the sale price (sole agency), minimum £5,000 + VAT, paid on completion.",
+   "new": "- Sellers pay 2.4% of the sale price, including VAT (sole agency), minimum £6,000, paid on completion."
+  },
+  {
+   "old": "- Buyers pay us no fee on the open market, only £50 + VAT for ID checks.",
+   "new": "- Buyers pay us no fee on the open market, only £60 (including VAT) per purchase for ID checks."
+  }
+ ]
+}
