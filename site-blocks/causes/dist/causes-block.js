@@ -3,7 +3,8 @@
 // every page, just above the footer, with the logos of St Basils (Birmingham) and Brighter Futures (Stoke-on-Trent)
 // and the line that we donate regularly. The logos are white versions copied from each organisation's own website
 // header and are served by this block from /ae-causes/<name>.png, on a tile in that organisation's own colour.
-// Also holds the footer line for The Property Ombudsman. It stays OFF until CG_TPO_NUMBER is filled in: never show
+// Also changes the footer line under the logo to name the property auction house, and holds the footer line for
+// The Property Ombudsman. It stays OFF until CG_TPO_NUMBER is filled in: never show
 // the TPO logo or membership before Assured Estates is actually a member (falsely claiming membership of a scheme is
 // a banned practice). To switch it on: put the number in CG_TPO_NUMBER and the logo TPO emails to members (PNG,
 // base64) in CG_TPO_LOGO.
@@ -67,6 +68,9 @@ const CG_BAND = '<section id="ae-give" class="cg" aria-labelledby="cg-h"><style 
 const CG_TPO_LINE = () => '<div class="aef-tpo"><style id="ae-tpo-css">' + CG_TPO_CSS + '</style>' + (CG_TPO_LOGO ? '<a href="https://www.tpos.co.uk/" target="_blank" rel="noopener"><img src="/ae-causes/tpo.png" alt="The Property Ombudsman" loading="lazy" decoding="async"></a>' : "") +
   '<span>Assured Estates is a member of The Property Ombudsman (membership number ' + cgEsc(CG_TPO_NUMBER) + ') and follows its Code of Practice for Residential Estate Agents.</span></div>';
 const CG_FOOT = '<footer id="ae-foot"';
+// Footer line under the logo (Thanby 22 Dec 2026: it should mention the property auction house too)
+const CG_TAG_OLD = '<p class="aef-tag">Estate agents for Staffordshire and the Midlands. First auction late June 2027.</p>';
+const CG_TAG_NEW = '<p class="aef-tag">Estate agency and property auction house for Staffordshire and the Midlands. First auction late June 2027.</p>';
 const CG_SMALL = '<p class="aef-small">&copy; 2026 Assured Estates.';
 
 function cgHtml(html) {
@@ -75,6 +79,8 @@ function cgHtml(html) {
   const put = (marker, add) => { if (out.includes(marker)) out = out.split(marker).join(add + marker); };
   put(CG_FOOT, CG_BAND);
   put(cgJson(CG_FOOT), cgJson(CG_BAND));
+  const swap = (a, b) => { if (out.includes(a)) out = out.split(a).join(b); };
+  swap(CG_TAG_OLD, CG_TAG_NEW); swap(cgJson(CG_TAG_OLD), cgJson(CG_TAG_NEW));
   if (CG_TPO_NUMBER) { put(CG_SMALL, CG_TPO_LINE()); put(cgJson(CG_SMALL), cgJson(CG_TPO_LINE())); }
   return out !== html ? out : null;
 }

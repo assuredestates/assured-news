@@ -31,6 +31,9 @@ for (const p of Object.keys(byPath).sort()) {
   // bundler template still parses as JSON and its page still has one band
   const m = out.match(/<script type="__bundler\/template">([\s\S]*?)<\/script>/);
   if (m) { let t = null; try { t = JSON.parse(m[1]); } catch (e) { ok(false, p + " template JSON " + e.message); } if (t) ok(count(t, '<section id="ae-give"') === 1, p + " band inside rebuilt page"); }
+  ok(count(out, "Estate agents for Staffordshire and the Midlands. First auction") === 0, p + " old footer line gone");
+  ok(count(out, '<p class="aef-tag">Estate agency and property auction house for Staffordshire and the Midlands. First auction late June 2027.</p>') === 1, p + " new footer line");
+  ok(count(out, '<p class=\\"aef-tag\\">Estate agency and property auction house') === footJ, p + " new footer line in json copy");
   const tpo = count(out, 'class="aef-tpo"');
   ok(process.env.CG_TPO_TEST ? tpo === 1 : tpo === 0, p + " TPO line " + tpo);
   ok(!/<img [^>]*src="\/ae-causes\/tpo\.png"/.test(out) || process.env.CG_TPO_TEST, p + " no TPO logo while off");
