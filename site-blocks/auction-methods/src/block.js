@@ -29,6 +29,11 @@ const AMB_RULES = [
     ["<b>Selling at auction</b><a href=/auctions/appraisal>Free auction valuation</a>", "<b>Selling at auction</b><a href=/auctions/appraisal>Free auction valuation</a><a href=/auctions/selling-guide>How selling at auction works</a>"],
     ["<b class=ae-mm-h>Selling at auction</b><a href=/auctions/appraisal>Free auction valuation</a>", "<b class=ae-mm-h>Selling at auction</b><a href=/auctions/appraisal>Free auction valuation</a><a href=/auctions/selling-guide>How selling at auction works</a>"],
     ["<a href=/guides/how-to-buy-at-auction-step-by-step>How to buy at auction</a>", "<a href=/auctions/buying-guide>How to buy at auction</a>"],
+    // the auction guide hub and the bidder code of conduct (Thanby 22 Dec 11:07 and 11:08 UK)
+    ["<a href=/guides/registering-to-bid>Registering to bid</a>", "<a href=/guides/registering-to-bid>Registering to bid</a><a href=/bidder-code-of-conduct>Bidder code of conduct</a>"],
+    ["<a href=/guides/auction-basics>Auction guides</a>", "<a href=/auction-guides>Auction guides</a>"],
+    ["<a href=/auctions#a-near>Auctions near you</a><a href=/auction-terms>Auction terms</a>", "<a href=/auctions#a-near>Auctions near you</a><a href=/auction-guides>Auction guide hub</a><a href=/auction-terms>Auction terms</a>"],
+    ['<a href="/auction-terms">Auction terms</a><a href="/privacy">', '<a href="/auction-terms">Auction terms</a><a href="/bidder-code-of-conduct">Bidder code of conduct</a><a href="/privacy">'],
   ]],
   // ---- the 19 local auction pages (and any page that shares these lines)
   [(p) => p.startsWith("/property-auction-") || p === "/probate-property-auction" || p === "/how-we-market-auction", [
