@@ -31,13 +31,15 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
 - Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.
 - Never name or criticise other estate agents, auctioneers or quick-sale companies; describe them generically.
 - Sales only: no lettings services. Auctions are "launching soon".
-- Fees: homes 1% + VAT, only when you sell, nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks'
-  notice after it, and a £300 + VAT withdrawal fee if they take the home off the market within the 12 weeks. Never write
+- Fees: homes 1.2% including VAT, only when you sell, nothing upfront. Sellers sign a 12-week sole agency agreement with
+  two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market within the 12 weeks. Never write
   "no tie-in" or "no withdrawal fee". Portals: "we use the major property portals, including Rightmove, Zoopla,
   PrimeLocation, OnTheMarket and Home.co.uk" (never "listed on all of them" or "included in the fee"). Viewings:
-  accompanied by us, or the seller shows buyers round. Commercial 2% + VAT, minimum £5,000 + VAT, paid on completion.
+  accompanied by us, or the seller shows buyers round. Commercial 2.4%, minimum £6,000, paid on completion.
   Auction fees are being changed (Dec 2026): quote them only as https://assuredestates.co.uk/fees shows them. Buyer ID
-  checks £50 + VAT per purchase. Our fees are always shown "+ VAT" (22 Dec 2026: VAT-registered from the first customer).
+  checks £60 per purchase. Our fees are always shown INCLUDING VAT, with no "+ VAT" after them (22 Dec 2026: the
+  advertising rules say fees quoted to home sellers and buyers must include VAT). Worked examples give the total, e.g.
+  "£2,592 on a £216,000 sale". Other firms' fees and solicitors' costs may still say "+ VAT".
 - No "best", "number one" or "only" claims. General information, not advice (the page adds the disclaimer).
 - WhatsApp is our strength: buyers and sellers can message us on 0121 815 0208.
 
