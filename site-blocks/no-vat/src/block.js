@@ -10,7 +10,7 @@
 // leaves alone (other agents' fees, solicitors' estimates, VAT on a commercial property's price, general VAT
 // guidance) are in site-blocks/no-vat/src/rules.js in the assured-news repository.
 // OFF SWITCH: set NV_ON to false. Nothing else needs undoing.
-const NV_ON = true;
+const NV_ON = false;
 __RULES__
 const NV_TEXT_PATHS = ["/llms.txt", "/llms-full.txt"];
 async function nvFetch(request, env, ctx, inner) {

@@ -10,7 +10,7 @@
 // leaves alone (other agents' fees, solicitors' estimates, VAT on a commercial property's price, general VAT
 // guidance) are in site-blocks/no-vat/src/rules.js in the assured-news repository.
 // OFF SWITCH: set NV_ON to false. Nothing else needs undoing.
-const NV_ON = true;
+const NV_ON = false;
 // ---- No VAT on our fees: the rules (22 December 2026) ----
 // Thanby, 22 Dec 2026 10:32 UK: the company is not VAT-registered, "dont put VAT on then". Every price of ours is
 // shown without "+ VAT" and without a "(£X including VAT)" total; calculators stop adding 20% to our fees.

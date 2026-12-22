@@ -46,3 +46,10 @@ still parse as JSON, the built block gave the same output as apply.mjs on all 23
 /fees (960 KB), 6 ms for /calculators, under 1 ms for pages without "VAT".
 
 Off switch: `NV_ON = false` in the block. Undo: delete both pieces and put the two renamed lines back.
+
+## Switched off (22 December 2026, 11:31 UTC)
+
+At 11:29 UTC the owner decided the company will be VAT-registered from its first customer and chose "same figures
++ VAT". The block stays in the main Worker with `NV_ON = false` (main Worker 8461d45c), so every page is served with
+"+ VAT" again and the "not yet VAT-registered" note is gone. The two news articles, GUIDES.md and the news Worker
+call to action were put back the same way; the report pages and the chat prompt went back separately.
