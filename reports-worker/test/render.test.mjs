@@ -48,11 +48,11 @@ test("every page is complete and tidy", () => {
     assert.equal((p.main.match(/<h1[\s>]/g) || []).length, 1, where + ": one h1");
     assert.ok(!/undefined|NaN|\bnull\b|\[object/.test(p.main), where + ": no blanks leaking into the page");
     assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
-    // Our estate agency fees carry VAT again (22 Dec 2026 11:29: VAT-registered from the first customer).
+    // Our estate agency fees are shown with VAT already in (22 Dec 2026 13:47: 1.2%, \u00a3360 withdrawal fee).
     // only /sell-at-auction states a fee: our published auction fee (22 Dec 2026), as /fees and the auction pages do
     if (p.path === "/sell-at-auction") assert.ok(p.main.includes(`${R.AUC_E}, then ${R.AUC_T} of the sale price (minimum ${R.AUC_TM})`) && p.main.includes(`${R.AUC_CTEXT} for a conditional one`) && !/no VAT/i.test(p.main) && !/estate agency[^.]{0,40}\b1%/i.test(p.main) && !/included in our fee|no entry fee/i.test(p.main), where + ": auction fee only");
-    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1% + VAT,") && p.main.includes(`Our fee is a ${R.AUC_E}, then ${R.AUC_T} (minimum ${R.AUC_TM})`) && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
-    else if (p.path.startsWith("/estate-agent-fees-") || p.path.startsWith("/list-my-house-")) assert.ok(p.main.includes("1% + VAT") && p.main.includes("\u00a3300 + VAT") && p.main.includes("12 weeks"), where + ": our published fee and terms");
+    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1.2%,") && p.main.includes(`Our fee is a ${R.AUC_E}, then ${R.AUC_T} (minimum ${R.AUC_TM})`) && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
+    else if (p.path.startsWith("/estate-agent-fees-") || p.path.startsWith("/list-my-house-")) assert.ok(p.main.includes("1.2%") && p.main.includes("\u00a3360") && !/[Oo]ur (?:fee is )?1% \+ VAT|\u00a3300(?![\d,])/.test(p.main) && p.main.includes("12 weeks"), where + ": our published fee and terms");
     else assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
     if (!isPlace(p) && !/^\/(estate-agent-fees|cash-house-buyers|list-my-house)-/.test(p.path)) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");
     assert.ok(p.title.length >= 20 && p.title.length <= 70, where + ": title length " + p.title.length);
@@ -141,7 +141,7 @@ test("estate agent fees pages work out the fees on the local middle price", () =
   assert.ok(p.title.length <= 60);
   const fee = "\u00a3" + String(Math.round(t.med * 0.012 / 10) * 10).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   assert.ok(p.main.includes(fee), fee);
-  assert.match(p.main, /\u00a3300 \+ VAT/); assert.match(p.main, /12 weeks/);
+  assert.match(p.main, /\u00a3360/); assert.doesNotMatch(p.main, /\u00a3300(?![\d,])|[Oo]ur (?:fee is )?1% \+ VAT/); assert.match(p.main, /12 weeks/);
   assert.doesNotMatch(p.main, /no tie-in|no withdrawal fee|buyers pay nothing/i);
 });
 
