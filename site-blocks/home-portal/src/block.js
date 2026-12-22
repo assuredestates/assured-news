@@ -6,7 +6,9 @@
 //     own header, text recoloured #1E2328 like the other logos, pink heart kept) goes after OnTheMarket, with a
 //     little CSS so seven logos sit neatly on phones (the last one spans both columns);
 //  2. our own wording "Rightmove, Zoopla, PrimeLocation and OnTheMarket" gains "and Home.co.uk";
-//  3. the portal list on /how-we-market gains a Home.co.uk item.
+//  3. the portal list on /how-we-market gains a Home.co.uk item;
+//  4. (added 22 Dec 2026, 13:07 UTC: "on the homepage button put propeorty and land auctions") the auction button
+//     in the homepage hero (a.hx-door-auc) reads "Property and land auctions" instead of "Property auctions".
 // General guide lines such as "Rightmove, Zoopla, OnTheMarket and PrimeLocation take listings from estate agents"
 // are left alone. Running it twice changes nothing. Source: site-blocks/home-portal in the assured-news repo.
 // OFF SWITCH: set HC_ON to false. Nothing else needs undoing.
@@ -14,7 +16,21 @@ const HC_ON = true;
 const HC_LOGO = '__LOGO__';
 const HC_CSS = '<style id="hc-css">html.rs .pt-hc{height:27px}@media (max-width:860px){html.rs .pt-hc{height:23px}html.rs .pt-logos>:last-child:nth-child(odd){grid-column:1/-1}}</style>';
 const HC_TEXT_PATHS = ["/llms.txt", "/llms-full.txt"];
+const HC_DOOR_OLD = "<b>Property auctions</b>";
+const HC_DOOR_NEW = "<b>Property and land auctions</b>";
+function hcDoor(s) {
+  let from = 0;
+  for (;;) {
+    const i = s.indexOf("hx-door-auc", from);
+    if (i === -1) return s;
+    const end = s.indexOf("</a>", i);
+    const j = s.indexOf(HC_DOOR_OLD, i);
+    if (j !== -1 && (end === -1 || j < end)) s = s.slice(0, j) + HC_DOOR_NEW + s.slice(j + HC_DOOR_OLD.length);
+    from = i + 11;
+  }
+}
 function hcText(s) {
+  s = hcDoor(s);
   if (s.indexOf("OnTheMarket") === -1) return s;
   if (s.indexOf('class="pt-hc"') === -1 && s.indexOf('<svg aria-label="CoStar" class="pt-cs"') !== -1) {
     s = s.replace('<svg aria-label="CoStar" class="pt-cs"', () => HC_LOGO + '<svg aria-label="CoStar" class="pt-cs"');
