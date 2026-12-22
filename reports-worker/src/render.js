@@ -320,7 +320,7 @@ const AUCTION_PLACES = new Set(["birmingham", "burton-upon-trent", "cannock", "c
 // Our auction fees for sellers (Thanby, 22 Dec 2026 11:37, plus VAT: we register for VAT from the first customer): a £299 + VAT
 // entry fee on every lot, then a percentage with a minimum, different for traditional and conditional auctions (values in AUC)
 // for a conditional one. aucT and aucC give the seller's total including the entry fee and VAT.
-export const AUC = { entry: 299, t: 1.5, tMin: 2000, c: 1, cMin: 2000, vat: 0.2 };
+export const AUC = { entry: 299, t: 1.25, tMin: 1750, c: 1, cMin: 1500, vat: 0.2 };
 export const aucT = (p) => Math.round((AUC.entry + Math.max(p * AUC.t / 100, AUC.tMin)) * (1 + AUC.vat));
 export const aucC = (p) => Math.round((AUC.entry + Math.max(p * AUC.c / 100, AUC.cMin)) * (1 + AUC.vat));
 const aucG = (n) => "\u00a3" + n.toLocaleString("en-GB");

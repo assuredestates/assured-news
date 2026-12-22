@@ -130,7 +130,7 @@ const AMB_SITEMAP = ["<url><loc>https://assuredestates.co.uk/auctions/buying-gui
 // share a sentence say "+ VAT" too. {V} is " + VAT" (empty when AMF.vat is 0); see amfFill for the other placeholders.
 // Old text is matched with or without "+ VAT" / "plus VAT" / "(£x)" totals, so it works whichever VAT wording is live.
 // Buyer fee on a traditional lot: bPct > 0 means bPct% of the winning bid with a bMin minimum; bPct 0 means the price bands.
-const AMF = { vat: 0.2, entry: 299, tPct: 1.5, tMin: 2000, cPct: 1, cMin: 2000, rPct: 3.5, rMin: 5000, admin: 195, id: 50,
+const AMF = { vat: 0.2, entry: 299, tPct: 1.25, tMin: 1750, cPct: 1, cMin: 1500, rPct: 3, rMin: 5000, admin: 195, id: 50,
   bPct: 1, bMin: 2000, bands: [[150000, 1650], [300000, 3400], [500000, 3900], [Infinity, 4400]] };
 const amfGbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
 const amfSeller = (p) => Math.max(p * AMF.tPct / 100, AMF.tMin);
