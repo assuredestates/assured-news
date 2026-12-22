@@ -19,38 +19,27 @@ const CG_LOGOS = {
   "brighter-futures": "__CG_LOGO_BRIGHTER_FUTURES__",
 };
 const CG_ORGS = [
-  { id: "st-basils", name: "St Basils", bg: "#E9333E", w: 420, h: 245, url: "https://stbasils.org.uk/", site: "stbasils.org.uk",
-    text: "A Birmingham charity helping young people aged 16 to 25 across the West Midlands who are homeless or at risk." },
-  { id: "brighter-futures", name: "Brighter Futures", bg: "#272F69", w: 600, h: 140, url: "https://brighter-futures.org.uk/", site: "brighter-futures.org.uk",
-    text: "A Stoke-on-Trent housing association, here since 1974, giving people facing homelessness a safe home and support." },
+  { id: "st-basils", name: "St Basils", place: "Birmingham", bg: "#E9333E", w: 420, h: 245, url: "https://stbasils.org.uk/" },
+  { id: "brighter-futures", name: "Brighter Futures", place: "Stoke-on-Trent", bg: "#272F69", w: 600, h: 140, url: "https://brighter-futures.org.uk/" },
 ];
 const CG_S = "html body section#ae-give:not(#cg-x1):not(#cg-x2)";
+// Slim strip (Thanby 22 Dec 2026 10:27 "needs to be smaller"): one line of text and the two logos, like the portal row.
 const CG_CSS = [
-  CG_S + "{display:block!important;background:#fff!important;border-top:1px solid #E1E5E9!important;margin:0!important;padding:60px 0 64px!important;font-family:Inter,system-ui,-apple-system,sans-serif!important;color:#1E2328!important;text-align:left!important;clear:both!important}",
+  CG_S + "{display:block!important;background:#fff!important;border-top:1px solid #E1E5E9!important;margin:0!important;padding:24px 0!important;font-family:Inter,system-ui,-apple-system,sans-serif!important;color:#1E2328!important;text-align:left!important;clear:both!important}",
   CG_S + " *{box-sizing:border-box!important}",
-  CG_S + " .cg-in{max-width:1280px!important;margin:0 auto!important;padding:0 48px!important;display:grid!important;grid-template-columns:minmax(0,380px) minmax(0,1fr)!important;gap:56px!important;align-items:center!important}",
-  CG_S + " .cg-eye{margin:0 0 12px!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#5B636B!important}",
-  CG_S + " h2.cg-h{margin:0 0 14px!important;padding:0!important;font-family:var(--serif,\"Gilda Display\",Georgia,serif)!important;font-size:34px!important;line-height:1.15!important;font-weight:400!important;letter-spacing:0!important;color:#1E2328!important;text-align:left!important;border:0!important;background:none!important}",
-  CG_S + " h2.cg-h::before," + CG_S + " h2.cg-h::after{content:none!important;display:none!important}",
-  CG_S + " .cg-lede{margin:0!important;max-width:380px!important;font-size:16px!important;line-height:1.6!important;color:#3A3D45!important}",
-  CG_S + " .cg-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;margin:0!important;padding:0!important;list-style:none!important}",
-  CG_S + " .cg-card{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;background:#fff!important;border:1px solid #DDE2E7!important;min-width:0!important}",
-  CG_S + " .cg-card::before{content:none!important}",
-  CG_S + " .cg-logo{display:flex!important;align-items:center!important;justify-content:center!important;height:136px!important;padding:20px!important;margin:0!important}",
-  CG_S + " .cg-logo img{display:block!important;width:auto!important;max-width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;opacity:1!important}",
-  CG_S + " .cg-logo-st-basils img{height:86px!important}",
-  CG_S + " .cg-logo-brighter-futures img{height:50px!important}",
-  CG_S + " .cg-body{display:block!important;padding:20px 24px 22px!important}",
-  CG_S + " .cg-name{display:block!important;margin:0 0 6px!important;font-size:17px!important;line-height:1.3!important;font-weight:700!important;color:#1E2328!important}",
-  CG_S + " .cg-text{display:block!important;margin:0 0 12px!important;font-size:14.5px!important;line-height:1.55!important;color:#4A525A!important}",
-  CG_S + " a.cg-link{display:inline-block!important;font-size:14px!important;font-weight:600!important;color:#2F4558!important;text-decoration:underline!important;text-underline-offset:3px!important;text-decoration-thickness:1px!important;background:none!important;padding:0!important;border:0!important}",
-  CG_S + " a.cg-link:hover{color:#1E2328!important}",
-  "@media (max-width:1000px){" + CG_S + " .cg-in{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}" + CG_S + " .cg-lede{max-width:640px!important}}",
-  "@media (max-width:700px){" + CG_S + "{padding:44px 0 48px!important}" + CG_S + " .cg-in{padding:0 20px!important;gap:22px!important}" + CG_S + " h2.cg-h{font-size:28px!important}" + CG_S + " .cg-lede{font-size:15.5px!important}" +
-    CG_S + " .cg-cards{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}" +
-    CG_S + " .cg-logo{height:104px!important;padding:14px!important}" +
-    CG_S + " .cg-logo-st-basils img{height:66px!important}" + CG_S + " .cg-logo-brighter-futures img{height:38px!important}" +
-    CG_S + " .cg-body{padding:16px 18px 18px!important}" + CG_S + " .cg-name{font-size:16px!important;margin:0 0 4px!important}" + CG_S + " .cg-text{font-size:14px!important;margin:0 0 8px!important}}",
+  CG_S + " .cg-in{max-width:1280px!important;margin:0 auto!important;padding:0 48px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px 40px!important;flex-wrap:wrap!important}",
+  CG_S + " .cg-txt{flex:1 1 420px!important;min-width:0!important;max-width:640px!important}",
+  CG_S + " .cg-eye{margin:0 0 6px!important;padding:0!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#5B636B!important}",
+  CG_S + " .cg-line{margin:0!important;padding:0!important;font-size:14.5px!important;line-height:1.5!important;color:#3A3D45!important}",
+  CG_S + " .cg-logos{display:flex!important;gap:12px!important;flex:none!important;margin:0!important;padding:0!important}",
+  CG_S + " a.cg-tile{display:flex!important;align-items:center!important;justify-content:center!important;height:60px!important;padding:0 20px!important;margin:0!important;border:0!important;border-radius:0!important;text-decoration:none!important;background-image:none!important;transition:opacity .2s!important}",
+  CG_S + " a.cg-tile:hover{opacity:.88!important}",
+  CG_S + " a.cg-tile img{display:block!important;width:auto!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;opacity:1!important}",
+  CG_S + " .cg-st-basils img{height:42px!important}",
+  CG_S + " .cg-brighter-futures img{height:26px!important}",
+  "@media (max-width:700px){" + CG_S + "{padding:22px 0 24px!important;text-align:center!important}" + CG_S + " .cg-in{padding:0 20px!important;justify-content:center!important;gap:14px!important}" +
+    CG_S + " .cg-txt{flex:1 1 100%!important;max-width:none!important;text-align:center!important}" + CG_S + " .cg-line{font-size:14px!important}" +
+    CG_S + " a.cg-tile{height:54px!important;padding:0 16px!important}" + CG_S + " .cg-st-basils img{height:38px!important}" + CG_S + " .cg-brighter-futures img{height:23px!important}}",
 ].join("");
 // Footer line for The Property Ombudsman (only when CG_TPO_NUMBER is set)
 const CG_TPO_CSS = "html body footer#ae-foot:not(#aef-x1):not(#aef-x2) .aef-tpo{display:flex!important;align-items:center!important;gap:16px!important;flex-wrap:wrap!important;margin:0 0 18px!important;color:rgba(255,255,255,.78)!important;font-size:13.5px!important;line-height:1.5!important}" +
@@ -59,12 +48,11 @@ const CG_TPO_CSS = "html body footer#ae-foot:not(#aef-x1):not(#aef-x2) .aef-tpo{
 const cgEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // The same text as it sits inside the JSON copy that bundler pages rebuild themselves from.
 const cgJson = (html) => JSON.stringify(html).slice(1, -1).replace(/<\//g, "<\\u002F");
-const CG_BAND = '<section id="ae-give" class="cg" aria-labelledby="cg-h"><style id="ae-give-css">' + CG_CSS + '</style><div class="cg-in"><div class="cg-txt">' +
-  '<p class="cg-eye">In our community</p><h2 class="cg-h" id="cg-h">Proudly supporting</h2>' +
-  '<p class="cg-lede">We are proud to support two local organisations that help people who are homeless or at risk of losing their home, and we donate to them regularly.</p></div>' +
-  '<ul class="cg-cards">' + CG_ORGS.map((o) => '<li class="cg-card"><div class="cg-logo cg-logo-' + o.id + '" style="background:' + o.bg + '"><img src="/ae-causes/' + o.id + '.png" alt="' + cgEsc(o.name) + ' logo" width="' + o.w + '" height="' + o.h + '" loading="lazy" decoding="async"></div>' +
-    '<div class="cg-body"><span class="cg-name">' + cgEsc(o.name) + '</span><span class="cg-text">' + cgEsc(o.text) + '</span><a class="cg-link" href="' + o.url + '" target="_blank" rel="noopener">Visit ' + cgEsc(o.site) + '</a></div></li>').join("") +
-  '</ul></div></section>';
+const CG_BAND = '<section id="ae-give" class="cg" aria-label="Organisations we support"><style id="ae-give-css">' + CG_CSS + '</style><div class="cg-in"><div class="cg-txt">' +
+  '<p class="cg-eye">Proudly supporting</p>' +
+  '<p class="cg-line">We donate regularly to St Basils in Birmingham and Brighter Futures in Stoke-on-Trent, who help people who are homeless or at risk of losing their home.</p></div>' +
+  '<div class="cg-logos">' + CG_ORGS.map((o) => '<a class="cg-tile cg-' + o.id + '" href="' + o.url + '" target="_blank" rel="noopener" style="background:' + o.bg + '" title="' + cgEsc(o.name) + ', ' + cgEsc(o.place) + '"><img src="/ae-causes/' + o.id + '.png" alt="' + cgEsc(o.name) + '" width="' + o.w + '" height="' + o.h + '" loading="lazy" decoding="async"></a>').join("") +
+  '</div></div></section>';
 const CG_TPO_LINE = () => '<div class="aef-tpo"><style id="ae-tpo-css">' + CG_TPO_CSS + '</style>' + (CG_TPO_LOGO ? '<a href="https://www.tpos.co.uk/" target="_blank" rel="noopener"><img src="/ae-causes/tpo.png" alt="The Property Ombudsman" loading="lazy" decoding="async"></a>' : "") +
   '<span>Assured Estates is a member of The Property Ombudsman (membership number ' + cgEsc(CG_TPO_NUMBER) + ') and follows its Code of Practice for Residential Estate Agents.</span></div>';
 const CG_FOOT = '<footer id="ae-foot"';
