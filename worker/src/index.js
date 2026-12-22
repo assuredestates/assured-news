@@ -504,7 +504,7 @@ function articleHtml(row, banner = "") {
 ${a.image ? `<img class="nw-img" src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager">` : ""}
 ${facts}${toc}${body}${faq}${rel}${src}
 <p class="nw-note">This guide is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
-</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the West Midlands"}?`, "Get a free, no-obligation valuation within one working day. Our fee is 1% + VAT, only when you sell, with nothing to pay upfront.")}</div>`;
+</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the West Midlands"}?`, "Get a free, no-obligation valuation within one working day. Our fee is 1%, only when you sell, with nothing to pay upfront.")}</div>`;
 }
 
 async function articlePage(env, req, slug) {
