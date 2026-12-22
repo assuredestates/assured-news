@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
+import * as R from "../src/render.js";
 import worker from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -49,8 +50,8 @@ test("every page is complete and tidy", () => {
     assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
     // Our estate agency fees carry VAT again (22 Dec 2026 11:29: VAT-registered from the first customer).
     // only /sell-at-auction states a fee: our published auction fee (22 Dec 2026), as /fees and the auction pages do
-    if (p.path === "/sell-at-auction") assert.ok(p.main.includes("\u00a3299 + VAT entry fee, then 2.25% + VAT of the sale price (minimum \u00a33,000 + VAT)") && p.main.includes("1.5% + VAT (minimum \u00a32,000 + VAT) for a conditional one") && !/no VAT/i.test(p.main) && !/\b1%[ ,]/.test(p.main) && !/included in our fee|no entry fee/i.test(p.main), where + ": auction fee only");
-    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1% + VAT,") && p.main.includes("Our fee is a \u00a3299 + VAT entry fee, then 2.25% + VAT (minimum \u00a33,000 + VAT)") && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
+    if (p.path === "/sell-at-auction") assert.ok(p.main.includes(`${R.AUC_E}, then ${R.AUC_T} of the sale price (minimum ${R.AUC_TM})`) && p.main.includes(`${R.AUC_C} (minimum ${R.AUC_CM}) for a conditional one`) && !/no VAT/i.test(p.main) && !/estate agency[^.]{0,40}\b1%/i.test(p.main) && !/included in our fee|no entry fee/i.test(p.main), where + ": auction fee only");
+    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1% + VAT,") && p.main.includes(`Our fee is a ${R.AUC_E}, then ${R.AUC_T} (minimum ${R.AUC_TM})`) && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
     else if (p.path.startsWith("/estate-agent-fees-") || p.path.startsWith("/list-my-house-")) assert.ok(p.main.includes("1% + VAT") && p.main.includes("\u00a3300 + VAT") && p.main.includes("12 weeks"), where + ": our published fee and terms");
     else assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
     if (!isPlace(p) && !/^\/(estate-agent-fees|cash-house-buyers|list-my-house)-/.test(p.path)) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");

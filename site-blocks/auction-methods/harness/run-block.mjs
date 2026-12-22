@@ -47,5 +47,14 @@ if (po2) for (const f of readdirSync(po2).filter((f) => f.endsWith(".js"))) {
 for (const t of Object.values(jsSrc)) rules.AMF_JS.forEach(([a], i) => { const n = cnt(t, a); if (n) jsHits.set(i, (jsHits.get(i) || 0) + n); });
 rules.AMF_RULES.forEach(([, pairs], gi) => pairs.forEach(([a], i) => { if (!amfHits.get(gi + "." + i)) { fails++; console.log("FEE NO HIT", gi + "." + i, String(a).slice(0, 110)); } else if (process.env.V) console.log("fee hit", gi + "." + i, amfHits.get(gi + "." + i), String(a).slice(0, 60)); }));
 rules.AMF_JS.forEach(([a], i) => { if (!jsHits.get(i)) { fails++; console.log("SCRIPT NO HIT", i, String(a).slice(0, 110)); } });
-const sm = await (await W.fetch(new Request("https://assuredestates.co.uk/sitemap.xml"), {}, {})).text(); ok(sm.includes("/auctions/selling-guide</loc>"), "sitemap has the selling guide");
+const sm = await (await W.fetch(new Request("https://assuredestates.co.uk/sitemap.xml"), {}, {})).text(); ok(sm.includes("/auctions/selling-guide</loc>") === !!pages["/auctions/selling-guide"], "sitemap has the selling guide only when it is served");
+ok(sm.includes("/auction-guides</loc>") && sm.includes("/bidder-code-of-conduct</loc>"), "sitemap has the new auction pages");
+if (pages["/auction-terms"]) for (const np of ["/auction-guides", "/bidder-code-of-conduct"]) {
+  const r = await W.fetch(new Request("https://assuredestates.co.uk" + np), {}, {}); const t = await r.text();
+  ok(r.status === 200 && t.includes('<link rel="canonical" href="https://assuredestates.co.uk' + np + '">') && !/\{[A-Z][A-Za-z0-9]*(?::\d+)?\}/.test(t) && !t.includes("Auction terms for buyers and bidders</h1>"), np + " built");
+  for (const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { ok(false, np + " search data parses"); } }
+  if (outDir) writeFileSync(outDir + "/" + np.slice(1) + ".html", t);
+}
+const sg = await W.fetch(new Request("https://assuredestates.co.uk/auctions/selling-guide"), {}, {});
+ok(pages["/auctions/selling-guide"] ? sg.status === 200 : sg.status === 302 && sg.headers.get("location") === "https://assuredestates.co.uk/sell-at-auction", "selling guide served or sent to the selling page");
 console.log(fails ? fails + " FAILED" : "all passed");
