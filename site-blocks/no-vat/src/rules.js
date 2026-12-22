@@ -14,9 +14,14 @@ const NV_KEEP = [
   /(?:&pound;|£)[\d,]+[–-](?:&pound;|£)[\d,]+ \+ VAT/g,      // "£1,000–£1,500 + VAT"
 ];
 const NV_RULES = [
+  // The note Thanby approved on 22 Dec 2026 (10:57 UK), on /fees after the opening paragraph. Typographic apostrophes,
+  // so the words are safe inside any script string too. The lookahead stops it being added twice.
+  [/no marketing fee on either route\.(?! We’re a new business)/g, "no marketing fee on either route. We’re a new business and not yet VAT-registered, so no VAT is added to our fees. We expect to register in future, and we’ll update our prices when we do. Fees agreed in your contract won’t change."],
+  // Solihull fees guide, worked example on a £350,000 sale: our 1% with no VAT.
+  [/Assured Estates: £4,200 including VAT, paid on completion\./g, "Assured Estates: £3,500, paid on completion, with no VAT added."],
   // Sentences that need new wording, not just "+ VAT" taken out.
   [/No\. VAT at 20% is added, so 1% \+ VAT comes to 1\.2% of the sale price in total\. Our (<a href="\/fees">)?fee calculator(<\/a>)? shows both figures for any price\./g,
-    "No VAT is added. 1% is the whole fee: £2,000 on a £200,000 sale, paid only when your home sells. Our $1fee calculator$2 shows the figure for any price."],
+    "No VAT is added. We’re a new business and not yet VAT-registered, so 1% is the whole fee: £2,000 on a £200,000 sale, paid only when your home sells. We expect to register in future, and we’ll update our prices when we do. Fees agreed in your contract won’t change. Our $1fee calculator$2 shows the figure for any price."],
   [/with our 1\.5% fee \(£3,492 including VAT\) leaves you around £25,000 better off/g, "with our 1.5% fee (£2,910) leaves you around £26,000 better off"],
   // A price with its VAT-inclusive total: "£300 + VAT (£360)", "£2,325 + VAT (£2,790 in total)".
   [/((?:&pound;|£)[\d,]+) \+ VAT \((?:&pound;|£)[\d,]+(?: in total)?\)/g, "$1"],
