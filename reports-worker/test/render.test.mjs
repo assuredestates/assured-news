@@ -49,9 +49,9 @@ test("every page is complete and tidy", () => {
     assert.ok(!/\u00a30(?![\d,.])/.test(p.main), where + ": no zero prices");
     // Our own fees carry no VAT (22 Dec 2026: not VAT-registered); other agents' fees may still say "+ VAT".
     assert.ok(!/Our fee incl\. VAT|our 1% \+ VAT|Our fee is 1(\.5)?% \+ VAT|\u00a3(300|2,000) \+ VAT|1\.5% \+ VAT, min/.test(p.main), where + ": no VAT on our fees");
-    // only /sell-at-auction states a fee: our published auction fee (1.5%, min £2,000), as /fees and the auction pages do
-    if (p.path === "/sell-at-auction") assert.ok(p.main.includes("1.5% of the sale price") && !/\b1%[ ,]/.test(p.main), where + ": auction fee only");
-    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1%,") && p.main.includes("Our fee is 1.5%,") && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
+    // only /sell-at-auction states a fee: our published auction fee (22 Dec 2026), as /fees and the auction pages do
+    if (p.path === "/sell-at-auction") assert.ok(p.main.includes("\u00a3299 entry fee, then 2.5% of the sale price (minimum \u00a33,000)") && p.main.includes("1.5% (minimum \u00a32,000) for a conditional one") && !/\b1%[ ,]/.test(p.main) && !/included in our fee|no entry fee/i.test(p.main), where + ": auction fee only");
+    else if (p.path.startsWith("/cash-house-buyers-")) assert.ok(p.main.includes("Our fee is 1%,") && p.main.includes("Our fee is a \u00a3299 entry fee, then 2.5% (minimum \u00a33,000)") && p.main.includes("do not buy homes ourselves"), where + ": our fees, and that we do not buy homes")
     else if (p.path.startsWith("/estate-agent-fees-") || p.path.startsWith("/list-my-house-")) assert.ok(/Our fee is 1%|1%, no sale no fee/.test(p.main) && p.main.includes("\u00a3300") && p.main.includes("12 weeks"), where + ": our published fee and terms");
     else assert.ok(!/\d\s*%\s*\+\s*VAT/i.test(p.main), where + ": no fee figure");
     if (!isPlace(p) && !/^\/(estate-agent-fees|cash-house-buyers|list-my-house)-/.test(p.path)) assert.ok(!/no sale,? no fee/i.test(p.main), where + ": no fee promises on a report");
