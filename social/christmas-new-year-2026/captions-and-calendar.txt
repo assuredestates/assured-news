@@ -13,7 +13,7 @@ Facts used, and where they come from:
 - Town prices: HM Land Registry, homes sold in the 12 months to October 2026, from our own report pages at assuredestates.co.uk/market-reports. "Middle price" means half sold for more and half for less.
 - Stamp duty: GOV.UK, rates for England from 1 April 2025 (unchanged in the November 2026 Budget).
 - Fees, 12-week agreement, withdrawal fee, ID check charge, 72-hour written valuation, first auction late June 2027: as on our website today.
-- 22 Dec 2026: every fee shows "+ VAT" (we register for VAT with our first customer), and the auction fees are now a £299 + VAT entry fee, then 2.25% + VAT (traditional, minimum £3,000 + VAT) or 1.5% + VAT (conditional, minimum £2,000 + VAT). Carousels `04-every-fee-published` and `05-is-auction-right` (and their LinkedIn PDFs) and videos `05-what-it-costs-to-sell` and `06-two-ways-to-sell` were remade to match.
+- 22 Dec 2026: every fee shows "+ VAT" (we register for VAT with our first customer), and the posts no longer quote auction rates: they point to the fees page (assuredestates.co.uk/fees), so they stay right when auction fees change. Carousels `04-every-fee-published` and `05-is-auction-right` (and their LinkedIn PDFs) and videos `05-what-it-costs-to-sell` and `06-two-ways-to-sell` were remade to match.
 
 ---
 
@@ -86,19 +86,19 @@ https://assuredestates.co.uk
 Every fee, set out before you sign.
 
 Selling your home: 1% + VAT, paid from the sale money on completion. No sale, no fee, and nothing up front.
-Selling at auction: a £299 + VAT entry fee, then 2.25% + VAT (traditional, minimum £3,000 + VAT) or 1.5% + VAT (conditional, minimum £2,000 + VAT).
+Selling at auction: our seller and buyer fees, all + VAT, are set out in full on our fees page.
 Commercial property: 2% + VAT (minimum £5,000 + VAT).
 
 Swipe for worked examples and the small print, in big print. Every figure is on our website: link in bio.
 
-#EstateAgentFees #SellingYourHome #EstateAgent #Staffordshire #WestMidlands #PropertyTips
+#EstateAgentFees #SellingYourHome #EstateAgent #Staffordshire #Midlands #PropertyTips
 
 **Facebook (carousel)**
 Same text, ending: Every figure is on our website: https://assuredestates.co.uk/fees
 #EstateAgent #Staffordshire #Midlands
 
 **TikTok / Instagram Reel (video)**
-What does it actually cost to sell a £200,000 home? With us, including VAT: £2,400 through our estate agency, or £3,959 at our online auction as a conditional sale (1.5% and the £299 entry fee, plus VAT; £5,759 as a traditional auction). On the open market, photos, floor plan and marketing are included, with nothing up front. Every fee is on our website.
+What does it actually cost to sell a £200,000 home? With us, through our estate agency: £2,400 including VAT (1% + VAT), paid when your sale completes. No sale, no fee. Photos, a floor plan and marketing are included, with nothing up front. Thinking of auction instead? Every auction fee is on our website too.
 
 #estateagent #sellingahouse #ukproperty #propertytips #stokeontrent
 
@@ -106,7 +106,7 @@ What does it actually cost to sell a £200,000 home? With us, including VAT: £2
 We publish every fee, with worked examples, so clients know the cost before they sign.
 
 Homes: 1% + VAT, paid on completion. No sale, no fee. A 12-week sole agency agreement, then two weeks' notice. If a seller withdraws during the 12 weeks, the fee is £300 + VAT.
-Auction sellers: a £299 + VAT entry fee, then 2.25% + VAT (traditional, minimum £3,000 + VAT) or 1.5% + VAT (conditional, minimum £2,000 + VAT), on completion. Auction buyers: a buyer fee from £1,650 + VAT, set by the price (or a 3% + VAT reservation fee on a conditional lot), plus a £500 + VAT admin fee and a £50 + VAT ID check.
+Auctions: every seller and buyer fee, all + VAT, is set out on our fees page with worked examples.
 Commercial: 2% + VAT, minimum £5,000 + VAT, paid on completion.
 Open-market buyers: no buyer fee. ID checks, which the law requires, are £50 + VAT per purchase.
 
@@ -228,14 +228,14 @@ Link in bio. (Facebook: https://assuredestates.co.uk/instant-valuation)
 Two ways to sell your property, one team.
 
 Estate agency: the open market, 1% + VAT on completion, no sale, no fee.
-Online auction: a fixed date for your sale, with a £299 + VAT entry fee, then 2.25% + VAT or 1.5% + VAT. Our first auction is in late June 2027.
+Online auction: a fixed date for your sale. Every auction fee, all + VAT, is on our website. Our first auction is in late June 2027.
 
 Not sure which suits you? One free valuation covers both, with a straight recommendation. Link in bio. (Facebook: https://assuredestates.co.uk/book-a-valuation)
 
 #estateagent #propertyauction #sellingahouse #staffordshire #midlands
 
 **LinkedIn**
-Two ways to sell, one team. Our free valuation covers both the open market (1% + VAT, no sale, no fee) and our timed online auctions (a £299 + VAT entry fee, then 2.25% + VAT or 1.5% + VAT; first sale late June 2027), with a straight recommendation on which suits the property.
+Two ways to sell, one team. Our free valuation covers both the open market (1% + VAT, no sale, no fee) and our timed online auctions (a fixed date for the sale, every fee published on our website, first sale late June 2027), with a straight recommendation on which suits the property.
 
 https://assuredestates.co.uk/calculators/auction-or-estate-agent
 
@@ -256,7 +256,7 @@ Facebook: #PropertyAuction #Staffordshire #Midlands
 **LinkedIn (PDF document, title "Is auction right for your property?")**
 For solicitors, executors, landlords and developers: our first timed online property auction is in late June 2027, and we are taking entries now.
 
-We sell homes, commercial property, land and probate property. Bidding is online, with an automatic maximum bid if a buyer prefers. On a traditional auction, contracts exchange when bidding closes and completion normally follows 28 days later. Sellers pay a £299 + VAT entry fee, then 2.25% + VAT (traditional, minimum £3,000 + VAT) or 1.5% + VAT (conditional, minimum £2,000 + VAT) on completion.
+We sell homes, commercial property, land and probate property. Bidding is online, with an automatic maximum bid if a buyer prefers. On a traditional auction, contracts exchange when bidding closes and completion normally follows 28 days later. Every auction fee, for sellers and buyers, is published on our website, all + VAT.
 
 Free auction appraisal, with a guide price in writing within 72 hours: https://assuredestates.co.uk/auctions
 
