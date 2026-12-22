@@ -129,9 +129,11 @@ const AMB_SITEMAP = ["<url><loc>https://assuredestates.co.uk/auctions/buying-gui
 // Every auction fee line on the site, and the auction parts of the calculators, say the new fees. Agency lines that
 // share a sentence say "+ VAT" too. {V} is " + VAT" (empty when AMF.vat is 0); see amfFill for the other placeholders.
 // Old text is matched with or without "+ VAT" / "plus VAT" / "(£x)" totals, so it works whichever VAT wording is live.
-// Buyer fee on a traditional lot: bPct > 0 means bPct% of the winning bid with a bMin minimum; bPct 0 means the price bands.
+// Buyer fee on a traditional lot: bPct > 0 means bPct% of the winning bid with a bMin minimum; bPct 0 means the price bands
+// (one band with no upper limit = a flat fee whatever the price; Thanby 22 Dec 12:56 UK: beat Bond Wolfe's flat fee on dearer lots too).
 const AMF = { vat: 0.2, entry: 299, tPct: 1.25, tMin: 1750, cPct: 1, cMin: 1500, rPct: 3, rMin: 5000, admin: 195, id: 50,
-  bPct: 1, bMin: 2000, bands: [[150000, 1650], [300000, 3400], [500000, 3900], [Infinity, 4400]] };
+  bPct: 0, bMin: 2000, bands: [[Infinity, 2000]] };
+const AMF_FLAT = !AMF.bPct && AMF.bands.length === 1;
 const amfGbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
 const amfSeller = (p) => Math.max(p * AMF.tPct / 100, AMF.tMin);
 const amfCond = (p) => Math.max(p * AMF.cPct / 100, AMF.cMin);
@@ -139,10 +141,10 @@ const amfRes = (p) => Math.max(p * AMF.rPct / 100, AMF.rMin);
 const amfInc = (n) => n * (1 + AMF.vat);
 const AMF_SELL = "a {ENT} entry fee, then {T} of the sale price (minimum {TM}) for a traditional auction, or {C} (minimum {CM}) for a conditional one";
 const AMF_BUY = "a buyer fee of {BR}{DEP}, on a traditional lot, or a {RP} reservation fee (minimum {RM}) on a conditional lot, plus a {ADM} admin fee";
-const AMF_BOX = "Sellers: {ENT} entry fee, then {T} (traditional) or {C} (conditional) on completion. Buyers: a buyer fee from {B0}, or a {RP} reservation fee, plus a {ADM} admin fee.";
+const AMF_BOX = "Sellers: {ENT} entry fee, then {T} (traditional) or {C} (conditional) on completion. Buyers: a buyer fee {BFR}{B0}, or a {RP} reservation fee, plus a {ADM} admin fee.";
 const AMF_EXTRAS = "Optional extras for sellers: drone photos £150{V}, a video tour £150{V}, a premium portal listing £99{V}, an EPC £95{V}, a fast-track place in the next auction as a featured lot £199{V}, and key holding with meter readings for an empty property at £50{V} a month. Buyers can set their own automatic maximum bid online for free, or our team can bid for them by proxy or by phone for £95{V} a lot, charged only if they win. Legal pack reviews, surveys, conveyancing and finance are available through partner firms at their own prices; if we receive a referral fee, we tell you the firm and the amount in writing before you agree.";
 const AMF_OTHER = "If you withdraw a lot after it goes live, the withdrawal fee is £500{V} plus your solicitor's legal pack invoice. If a buyer we introduced buys before or after the auction, the same fees apply. An unsold lot can be re-entered once without a new entry fee.";
-const AMF_BANDS = AMF.bPct ? `${AMF.bPct}%${AMF.vat ? " + VAT" : ""} of the winning bid, minimum ${amfGbp(AMF.bMin)}${AMF.vat ? " + VAT" : ""}` : AMF.bands.map(([to, f], i) => (i === AMF.bands.length - 1 ? "and " : "") + amfGbp(f) + (to === Infinity ? " above" : " up to " + amfGbp(to))).join(", ").replace(", and ", " and ") + (AMF.vat ? ", all + VAT" : "");
+const AMF_BANDS = AMF_FLAT ? `a flat ${amfGbp(AMF.bands[0][1])}${AMF.vat ? " + VAT" : ""}, whatever the price` : AMF.bPct ? `${AMF.bPct}%${AMF.vat ? " + VAT" : ""} of the winning bid, minimum ${amfGbp(AMF.bMin)}${AMF.vat ? " + VAT" : ""}` : AMF.bands.map(([to, f], i) => (i === AMF.bands.length - 1 ? "and " : "") + amfGbp(f) + (to === Infinity ? " above" : " up to " + amfGbp(to))).join(", ").replace(", and ", " and ") + (AMF.vat ? ", all + VAT" : "");
 const AMF_BUYJS = AMF.bPct ? `Math.max(p * ${AMF.bPct / 100}, ${AMF.bMin})` : "(" + AMF.bands.map(([to, f]) => to === Infinity ? String(f) : `p <= ${to} ? ${f} : `).join("") + ")";
 
 // Worked examples (Thanby 22 Dec 10:46 UK: "we need to give sellers / buyers examples of this"). Pack and searches are
@@ -168,7 +170,7 @@ const AMF_CMP = {
   tSell: [["Assured Estates", () => amfInc(amfSeller(AMF_CMP_P) + AMF.entry), () => `${amfGbp(AMF.entry)} entry fee and ${AMF.tPct}% (${amfGbp(amfSeller(AMF_CMP_P))}){PV}.`, 1],
     ["Under the Hammer", () => 3150, () => "1.75% + VAT: £2,625 + £525 VAT. Marketing included.", 0],
     ["Typical traditional auction house", () => 4800, () => "2.5% + VAT and a £250 entry fee + VAT.", 0]],
-  tBuy: [["Assured Estates", () => amfInc(amfBuyerFee(AMF_CMP_P) + AMF.admin + AMF.id), () => (AMF.bPct ? `${AMF.bPct}% buyer fee (${amfGbp(amfBuyerFee(AMF_CMP_P))}${amfBuyerFee(AMF_CMP_P) === AMF.bMin ? " minimum" : ""})` : `${amfGbp(amfBuyerFee(AMF_CMP_P))} buyer fee`) + ", {ADMn} admin fee and £50 ID check{PV}.", 1],
+  tBuy: [["Assured Estates", () => amfInc(amfBuyerFee(AMF_CMP_P) + AMF.admin + AMF.id), () => (AMF_FLAT ? `${amfGbp(amfBuyerFee(AMF_CMP_P))} flat buyer fee` : AMF.bPct ? `${AMF.bPct}% buyer fee (${amfGbp(amfBuyerFee(AMF_CMP_P))}${amfBuyerFee(AMF_CMP_P) === AMF.bMin ? " minimum" : ""})` : `${amfGbp(amfBuyerFee(AMF_CMP_P))} buyer fee`) + ", {ADMn} admin fee and £50 ID check{PV}.", 1],
     ["Bond Wolfe", () => 2700, () => "£2,250 + VAT buyer's fee.", 0],
     ["Under the Hammer", () => 3150, () => "1.75% + VAT, minimum £2,500 + VAT.", 0]],
   cBuy: [["Assured Estates", () => amfInc(amfRes(AMF_CMP_P) + AMF.admin + AMF.id), () => `${AMF.rPct}% reservation fee (${amfGbp(amfRes(AMF_CMP_P))}${amfRes(AMF_CMP_P) === AMF.rMin ? " minimum" : ""}), {ADMn} admin fee and £50 ID check{PV}.`, 1],
@@ -477,17 +479,18 @@ function amfFill(s) {
     Cn: AMF.cPct + "%", C: AMF.cPct + "%" + v, CMn: amfGbp(AMF.cMin), CM: amfGbp(AMF.cMin) + v, TMAX: amfGbp(Math.round(AMF.tMin / (AMF.tPct / 100) / 1000) * 1000),
     RPn: AMF.rPct + "%", RP: AMF.rPct + "%" + v, RMN: amfGbp(AMF.rMin), RM: amfGbp(AMF.rMin) + v,
     B0n: amfGbp(AMF.bPct ? AMF.bMin : AMF.bands[0][1]), B0: amfGbp(AMF.bPct ? AMF.bMin : AMF.bands[0][1]) + v,
-    BR: AMF.bPct ? AMF.bPct + "%" + v + " (minimum " + amfGbp(AMF.bMin) + v + ")" : amfGbp(AMF.bands[0][1]) + " to " + amfGbp(last) + v,
-    BY: AMF.bPct ? "" : " by price", DEP: AMF.bPct ? "" : ", depending on the price",
-    BBIG: AMF.bPct ? AMF.bPct + "%" : amfGbp(AMF.bands[0][1]) + "+",
+    BR: AMF_FLAT ? amfGbp(AMF.bands[0][1]) + v : AMF.bPct ? AMF.bPct + "%" + v + " (minimum " + amfGbp(AMF.bMin) + v + ")" : amfGbp(AMF.bands[0][1]) + " to " + amfGbp(last) + v,
+    BY: AMF.bPct || AMF_FLAT ? "" : " by price", DEP: AMF.bPct || AMF_FLAT ? "" : ", depending on the price",
+    BFR: AMF_FLAT ? "of " : "from ",
+    BBIG: AMF_FLAT ? amfGbp(AMF.bands[0][1]) : AMF.bPct ? AMF.bPct + "%" : amfGbp(AMF.bands[0][1]) + "+",
     AI: amfGbp(amfInc(AMF.admin)), ENT: amfGbp(AMF.entry) + v, ENTn: amfGbp(AMF.entry), ENTN: String(AMF.entry), ADM: amfGbp(AMF.admin) + v, ADMn: amfGbp(AMF.admin), AIDN: String(AMF.admin + AMF.id),
-    BCAP: AMF.bPct ? "of the winning bid" + (AMF.vat ? ", plus VAT" : "") + ", on a traditional lot, minimum " + amfGbp(AMF.bMin) + v + "." : "buyer fee on a traditional lot, set by the price" + (AMF.vat ? ", plus VAT" : "") + "." };
+    BCAP: AMF_FLAT ? "buyer fee on a traditional lot" + (AMF.vat ? ", plus VAT" : "") + ", whatever the price." : AMF.bPct ? "of the winning bid" + (AMF.vat ? ", plus VAT" : "") + ", on a traditional lot, minimum " + amfGbp(AMF.bMin) + v + "." : "buyer fee on a traditional lot, set by the price" + (AMF.vat ? ", plus VAT" : "") + "." };
   const N = { SEn: (n) => amfGbp(amfSeller(n) + AMF.entry), S: (n) => amfGbp(amfSeller(n)) + v, SE: (n) => amfGbp(amfSeller(n) + AMF.entry) + v, SI: (n) => amfGbp(amfInc(amfSeller(n))),
     SEI: (n) => amfGbp(amfInc(amfSeller(n) + AMF.entry)), CEI: (n) => amfGbp(amfInc(amfCond(n) + AMF.entry)),
     B: (n) => amfGbp(amfBuyerFee(n)) + v, BI: (n) => amfGbp(amfInc(amfBuyerFee(n) + AMF.admin + AMF.id)), BFI: (n) => amfGbp(amfInc(amfBuyerFee(n))),
     BA: (n) => amfGbp(amfBuyerFee(n) + AMF.admin), BAV: (n) => amfGbp((amfBuyerFee(n) + AMF.admin) * AMF.vat),
     DAY: (n) => amfGbp(Math.max(5000, n * 0.1) + amfInc(amfBuyerFee(n) + AMF.admin + AMF.id)) };
-  return s.replace(/\{(V|PV|IV|IVW|VM|PE|EI|Tn|T|TP|TR|TMN|TMn|TM|Cn|C|CMn|CM|TMAX|RPn|RP|RMN|RM|B0n|B0|BR|BY|DEP|BBIG|BCAP|AI|ENT|ENTn|ENTN|ADM|ADMn|AIDN|KEEPEX)\}|\{(SEn|S|SE|SI|SEI|CEI|B|BI|BFI|BA|BAV|DAY):(\d+)\}/g,
+  return s.replace(/\{(V|PV|IV|IVW|VM|PE|EI|Tn|T|TP|TR|TMN|TMn|TM|Cn|C|CMn|CM|TMAX|RPn|RP|RMN|RM|B0n|B0|BR|BY|DEP|BFR|BBIG|BCAP|AI|ENT|ENTn|ENTN|ADM|ADMn|AIDN|KEEPEX)\}|\{(SEn|S|SE|SI|SEI|CEI|B|BI|BFI|BA|BAV|DAY):(\d+)\}/g,
     (m, k, f, n) => k ? (k === "KEEPEX" ? amfFill(amfKeep()) : V[k]) : N[f](+n));
 }
 // Old text as a pattern that also finds it once the VAT block has taken "+ VAT", "plus VAT" or a "(£x)" total out.
