@@ -767,6 +767,13 @@ function ambPage(path, frame) {
   return out;
 }
 
+// /llms.txt (the plain-text site summary for AI search): replace the old one-line auction fee summary
+const AMB_LLMS = "- Auction (timed online, traditional and conditional{INC}): sellers pay a {ENT} entry fee, or none if the home is already on the market with our estate agency, then {T} of the sale price (minimum {TM}) at a traditional auction, or no commission at a conditional auction. Buyers pay a {B0} buyer fee at a traditional auction, or a {RP} reservation fee (minimum {RM}) at a conditional one, plus a {ADM} admin fee. The seller's own solicitor prepares the legal pack and the buyer pays that cost back if the lot sells. Our first auction is in late June 2027.";
+function ambLlms(t) {
+  const o = t.replace(/^- Auction: [^\n]*$/m, () => amfFill(AMB_LLMS.replace("{INC}", AMF.incl ? "; all our auction fees include VAT" : "")));
+  return o === t ? null : o;
+}
+
 async function ambFetch(request, env, ctx, inner) {
   if (!AMB_ON || request.method !== "GET") return inner.fetch(request, env, ctx);
   const url = new URL(request.url), path = ambPath(url.pathname);
@@ -788,6 +795,13 @@ async function ambFetch(request, env, ctx, inner) {
   // the selling guide lives on the auction platform; until that version is published, send visitors to the selling page
   if (path === "/auctions/selling-guide" && res && res.status === 404) return Response.redirect(url.origin + "/sell-at-auction", 302);
   const type = (res && res.headers.get("content-type")) || "";
+  if (path === "/llms.txt" && res && res.status === 200 && type.includes("text/plain") && !res.headers.get("content-encoding")) {
+    const t = await res.text(); let o = null;
+    try { o = ambLlms(t); } catch (e) { o = null; }
+    if (!o) return new Response(t, { status: res.status, statusText: res.statusText, headers: res.headers });
+    const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+    return new Response(o, { status: 200, statusText: res.statusText, headers: hd });
+  }
   const isMap = path === "/sitemap.xml" && type.includes("xml");
   if (!res || res.status !== 200 || !(type.includes("text/html") || isMap) || res.headers.get("content-encoding")) return res;
   let text = null;
