@@ -132,7 +132,10 @@ const AMB_SITEMAP = ["<url><loc>https://assuredestates.co.uk/auctions/buying-gui
 // Buyer fee on a traditional lot: bPct > 0 means bPct% of the winning bid with a bMin minimum; bPct 0 means the price bands
 // (one band with no upper limit = a flat fee whatever the price; Thanby 22 Dec 12:56 UK: beat Bond Wolfe's flat fee on dearer lots too).
 const AMF = { vat: 0.2, entry: 299, tPct: 1.25, tMin: 1750, cPct: 1, cMin: 1500, rPct: 3, rMin: 5000, admin: 195, id: 50,
-  bPct: 0, bMin: 2000, bands: [[Infinity, 2000]] };
+  bPct: 0, bMin: 2000, bands: [[Infinity, 2000]],
+  // "We'll match or beat a written quote" on /fees (Thanby 22 Dec 12:58 UK: flexi pricing to beat everyone, floor = the platform's £2,000 + VAT a sale). Off until Thanby says yes.
+  beat: false };
+const AMF_MATCH = '<style>.amf-match{margin:0 48px 40px;padding:28px 32px;border:1px solid #DDE2E7;background:#F6F8FA}@media (max-width:640px){.amf-match{margin:0 16px 32px;padding:22px 20px}}</style><section id="match" class="amf-match"><h2 style="font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:26px;line-height:1.2">Had a lower quote? We\'ll match or beat it</h2><p style="font-size:15px;line-height:1.55;margin-top:10px;color:#2B3138">If another auction house has quoted you lower seller fees for the same property, send us their written quote, dated in the last 30 days, and we\'ll match or beat it. The only limit is our own fixed cost on each sale: if a quote goes below it, we\'ll tell you the lowest we can do before you sign anything.</p><p style="font-size:15px;line-height:1.55;margin-top:10px;color:#2B3138">This covers seller fees. Buyer fees are set for each lot and shown before bidding, so they\'re the same for every bidder. <a href="https://wa.me/441218150208">Send us your quote on WhatsApp</a> or email it to enquiries@assuredestates.co.uk.</p></section>';
 const AMF_FLAT = !AMF.bPct && AMF.bands.length === 1;
 const amfGbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
 const amfSeller = (p) => Math.max(p * AMF.tPct / 100, AMF.tMin);
@@ -448,6 +451,11 @@ const AMF_RULES = [
     ["Our seller fee is the same either way: 1.5% plus VAT, £2,000 minimum, no entry fee.", "After a {ENT} entry fee, our seller fee is {T} (minimum {TM}) for a traditional auction or {C} (minimum {CM}) for a conditional one, because conditional buyers pay a reservation fee."],
     ["You can bid in the room, online, by telephone or by proxy, depending on the auction.", "You can bid in the room, online, by telephone or by proxy, depending on the auction. At ours you bid online and can set an automatic maximum bid for free, or our team bids for you by proxy or phone for £95{V} a lot, charged only if you win."],
     ["With Assured Estates the pack is included in the 1.5% plus VAT fee and every lot's pack is downloadable from its page.", "With Assured Estates every lot's pack is free to download from its page, and the buyer repays the seller's pack costs at exchange."],
+  ]],
+  // ---- match or beat a written quote (off until AMF.beat is true)
+  [(p) => AMF.beat && p === "/fees", [
+    ["<li>No seller fee if the lot doesn't sell</li>", "<li>No seller fee if the lot doesn't sell</li><li>A lower written quote? <a href=\"#match\">We'll match or beat it</a></li>"],
+    ['<section style="position:relative;margin:0 48px;background:#1E2328;color:#FFFFFF;border-radius:0;padding:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:48px">', AMF_MATCH + '<section style="position:relative;margin:0 48px;background:#1E2328;color:#FFFFFF;border-radius:0;padding:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:48px">'],
   ]],
 ];
 // The shared calculator scripts (served from /_po2/*.js, and inline on some pages).
