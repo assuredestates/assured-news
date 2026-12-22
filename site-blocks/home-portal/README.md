@@ -24,3 +24,9 @@ no old wording left, and a second run changes nothing.
 ## Off switch
 
 Set `HC_ON` to `false`.
+
+## Homepage auction button (22 December 2026)
+
+At 13:07 UTC the owner asked "on the homepage button put propeorty and land auctions". `hcDoor()` changes the
+auction button in the homepage hero (`a.hx-door-auc`) from "Property auctions" to "Property and land auctions".
+Nothing else that says "Property auctions" (menus, footer, the "What we do" tile) is changed.
