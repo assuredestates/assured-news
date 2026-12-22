@@ -133,30 +133,41 @@ const AMB_SITEMAP = ["<url><loc>https://assuredestates.co.uk/auctions/buying-gui
 // Old text is matched with or without "+ VAT" / "plus VAT" / "(£x)" totals, so it works whichever VAT wording is live.
 // Buyer fee on a traditional lot: bPct > 0 means bPct% of the winning bid with a bMin minimum; bPct 0 means the price bands
 // (one band with no upper limit = a flat fee whatever the price; Thanby 22 Dec 12:56 UK: beat Bond Wolfe's flat fee on dearer lots too).
-const AMF = { vat: 0.2, entry: 295, tPct: 1.25, tMin: 1750,
-  // Conditional sellers: a £295 entry fee and no commission (Thanby 22 Dec 13:26 UK). cPct > 0 brings a commission back.
-  cEntry: 295, cPct: 0, cMin: 0, rPct: 3, rMin: 5000, admin: 195, id: 0,
-  bPct: 0, bMin: 2000, bands: [[Infinity, 2000]],
+// PRICES INCLUDE VAT (Thanby 22 Dec 13:47 UK: consumer prices shown with VAT already in, no "+ VAT" anywhere; 13:48 UK
+// "Neat rounded figures"). So every amount below already includes VAT, and incl: true stops the code adding it again.
+// Before VAT these were: entry £295, 1.25% min £1,750, reservation 3% min £5,000, buyer fee £2,000, admin £195.
+const AMF = { vat: 0.2, incl: true, entry: 350, tPct: 1.5, tMin: 2100,
+  // Conditional sellers: an entry fee and no commission (Thanby 22 Dec 13:26 UK). cPct > 0 brings a commission back.
+  cEntry: 350, cPct: 0, cMin: 0, rPct: 3.6, rMin: 6000, admin: 235, id: 0,
+  bPct: 0, bMin: 2400, bands: [[Infinity, 2400]],
+  // Our estate agency fees, for the sentences that mention them (the VAT thread sets these elsewhere on the site).
+  ag: { pct: 1.2, com: 2.4, comMin: 6000, wd: 360 },
+  // Paid extras (Thanby 22 Dec): drone, video tour, premium portal listing, EPC, fast-track, key holding a month, proxy or phone bid, withdrawal.
+  x: { drone: 180, video: 180, portal: 120, epc: 115, fast: 240, keys: 60, proxy: 115, wd: 600 },
   // "We'll match or beat a written quote" on /fees (Thanby 22 Dec 12:58 UK: flexi pricing to beat everyone, floor = the platform's £2,000 + VAT a sale). Thanby said yes 22 Dec 13:28 UK.
   beat: true,
   // No entry fee for a home already on the market with our estate agency (Thanby 22 Dec 13:41 UK). The seller still pays their solicitor for the legal pack, which the buyer repays.
   agencyFree: true,
   // true = "+ VAT" after each of our fees. false = clean prices with one VAT line per page (Thanby picked that 22 Dec 13:45 UK; on hold because ASA advice says consumer fees should be quoted including VAT).
   vatSuffix: true };
-const AMF_SV = AMF.vat && AMF.vatSuffix;
+// AMF_SV: write " + VAT" after a fee. AMF_PLUS: the stored figures are before VAT (so "plus VAT" is true).
+const AMF_SV = AMF.vat && AMF.vatSuffix && !AMF.incl;
+const AMF_PLUS = AMF.vat && !AMF.incl;
 const AMF_MATCH = '<style>.amf-match{margin:0 48px 40px;padding:28px 32px;border:1px solid #DDE2E7;background:#F6F8FA}@media (max-width:640px){.amf-match{margin:0 16px 32px;padding:22px 20px}}</style><section id="match" class="amf-match"><h2 style="font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:26px;line-height:1.2">Had a lower quote? We\'ll match or beat it</h2><p style="font-size:15px;line-height:1.55;margin-top:10px;color:#2B3138">If another auction house has quoted you lower seller fees for the same property, send us their written quote, dated in the last 30 days, and we\'ll match or beat it. The only limit is our own fixed cost on each sale: if a quote goes below it, we\'ll tell you the lowest we can do before you sign anything.</p><p style="font-size:15px;line-height:1.55;margin-top:10px;color:#2B3138">This covers seller fees. Buyer fees are set for each lot and shown before bidding, so they\'re the same for every bidder. <a href="https://wa.me/441218150208">Send us your quote on WhatsApp</a> or email it to enquiries@assuredestates.co.uk.</p></section>';
 const AMF_FLAT = !AMF.bPct && AMF.bands.length === 1;
 const amfGbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
 const amfSeller = (p) => Math.max(p * AMF.tPct / 100, AMF.tMin);
 const amfCond = (p) => AMF.cPct ? Math.max(p * AMF.cPct / 100, AMF.cMin) : 0;
 const amfRes = (p) => Math.max(p * AMF.rPct / 100, AMF.rMin);
-const amfInc = (n) => n * (1 + AMF.vat);
+const amfInc = (n) => AMF.incl ? n : n * (1 + AMF.vat);
+// Our estate agency fee on a price, as the page shows it (1.2% with VAT in, or 1% before VAT).
+const amfAg = (p) => AMF.incl ? p * AMF.ag.pct / 100 : p * 0.01;
 const AMF_SELL = "a {ENT} entry fee, then {T} of the sale price (minimum {TM}) for a traditional auction, or {CSELL} for a conditional one";
 const AMF_BUY = "a buyer fee of {BR}{DEP}, on a traditional lot, or a {RP} reservation fee (minimum {RM}) on a conditional lot, plus a {ADM} admin fee";
 const AMF_BOX = "Sellers: {ENT} entry fee, then {T} on completion (traditional), or {CSHORT} (conditional). Buyers: a buyer fee {BFR}{B0}, or a {RP} reservation fee, plus a {ADM} admin fee.";
-const AMF_EXTRAS = "Optional extras for sellers: drone photos £150{V}, a video tour £150{V}, a premium portal listing £99{V}, an EPC £95{V}, a fast-track place in the next auction as a featured lot £199{V}, and key holding with meter readings for an empty property at £50{V} a month. Buyers can set their own automatic maximum bid online for free, or our team can bid for them by proxy or by phone for £95{V} a lot, charged only if they win. Legal pack reviews, surveys, conveyancing and finance are available through partner firms at their own prices; if we receive a referral fee, we tell you the firm and the amount in writing before you agree.";
-const AMF_OTHER = "If you withdraw a lot after it goes live, the withdrawal fee is £500{V} plus your solicitor's legal pack invoice. If a buyer we introduced buys before or after the auction, the same fees apply. An unsold lot can be re-entered once without a new entry fee." + (AMF.agencyFree ? " There's no entry fee to put a home we're already marketing through our estate agency into one of our auctions, and an unsold lot can move to our estate agency with nothing to pay up front." : "");
-const AMF_BANDS = AMF_FLAT ? `a flat ${amfGbp(AMF.bands[0][1])}${AMF_SV ? " + VAT" : ""}, whatever the price` : AMF.bPct ? `${AMF.bPct}%${AMF_SV ? " + VAT" : ""} of the winning bid, minimum ${amfGbp(AMF.bMin)}${AMF_SV ? " + VAT" : ""}` : AMF.bands.map(([to, f], i) => (i === AMF.bands.length - 1 ? "and " : "") + amfGbp(f) + (to === Infinity ? " above" : " up to " + amfGbp(to))).join(", ").replace(", and ", " and ") + (AMF.vat ? ", all + VAT" : "");
+const AMF_EXTRAS = "Optional extras for sellers: drone photos {XDR}, a video tour {XVI}, a premium portal listing {XPO}, an EPC {XEP}, a fast-track place in the next auction as a featured lot {XFA}, and key holding with meter readings for an empty property at {XKE} a month. Buyers can set their own automatic maximum bid online for free, or our team can bid for them by proxy or by phone for {PRX} a lot, charged only if they win. Legal pack reviews, surveys, conveyancing and finance are available through partner firms at their own prices; if we receive a referral fee, we tell you the firm and the amount in writing before you agree.";
+const AMF_OTHER = "If you withdraw a lot after it goes live, the withdrawal fee is {WD} plus your solicitor's legal pack invoice. If a buyer we introduced buys before or after the auction, the same fees apply. An unsold lot can be re-entered once without a new entry fee." + (AMF.agencyFree ? " There's no entry fee to put a home we're already marketing through our estate agency into one of our auctions, and an unsold lot can move to our estate agency with nothing to pay up front." : "");
+const AMF_BANDS = AMF_FLAT ? `a flat ${amfGbp(AMF.bands[0][1])}${AMF_SV ? " + VAT" : ""}, whatever the price` : AMF.bPct ? `${AMF.bPct}%${AMF_SV ? " + VAT" : ""} of the winning bid, minimum ${amfGbp(AMF.bMin)}${AMF_SV ? " + VAT" : ""}` : AMF.bands.map(([to, f], i) => (i === AMF.bands.length - 1 ? "and " : "") + amfGbp(f) + (to === Infinity ? " above" : " up to " + amfGbp(to))).join(", ").replace(", and ", " and ") + (AMF_PLUS ? ", all + VAT" : "");
 const AMF_BUYJS = AMF.bPct ? `Math.max(p * ${AMF.bPct / 100}, ${AMF.bMin})` : "(" + AMF.bands.map(([to, f]) => to === Infinity ? String(f) : `p <= ${to} ? ${f} : `).join("") + ")";
 
 // Worked examples (Thanby 22 Dec 10:46 UK: "we need to give sellers / buyers examples of this"). Pack and searches are
@@ -173,7 +184,7 @@ const amfEx = () => {
 };
 const amfExText = () => {
   const l = (f) => AMF_EX_P.map((p, i) => (i === AMF_EX_P.length - 1 ? "and " : "") + (AMF_SV ? f(p) : amfGbp(amfInc(+f(p).replace(/[£,]/g, "")))) + " on " + amfGbp(p)).join(", ") + (AMF_SV ? "{PV}" : AMF.vat ? ", including VAT" : "");
-  return [["What would I pay as a seller? Some examples", `At a traditional auction our fees, including the {ENTn} entry fee, come to ${l((p) => amfGbp(amfSeller(p) + AMF.entry))}. ${AMF.cPct ? `At a conditional auction they come to ${l((p) => amfGbp(amfCond(p) + AMF.cEntry))}.` : "At a conditional auction you pay only the {CENTn} entry fee" + (AMF_SV ? "{PV}" : AMF.vat ? " (" + amfGbp(amfInc(AMF.cEntry)) + " including VAT)" : "") + ", whatever the price, with no commission.{AGF}"} Before the auction you also pay your solicitor for the legal pack and searches, typically about £840 for a freehold, and the buyer repays that when the lot sells.`],
+  return [["What would I pay as a seller? Some examples", `At a traditional auction our fees, including the {ENTn} entry fee, come to ${l((p) => amfGbp(amfSeller(p) + AMF.entry))}. ${AMF.cPct ? `At a conditional auction they come to ${l((p) => amfGbp(amfCond(p) + AMF.cEntry))}.` : "At a conditional auction you pay only the {CENTn} entry fee" + (AMF_SV ? "{PV}" : AMF.vat ? (AMF.incl ? " including VAT" : " (" + amfGbp(amfInc(AMF.cEntry)) + " including VAT)") : "") + ", whatever the price, with no commission.{AGF}"} Before the auction you also pay your solicitor for the legal pack and searches, typically about £840 for a freehold, and the buyer repays that when the lot sells.`],
     ["What would I pay as a buyer? Some examples", `On a traditional lot, our buyer fee and the {ADMn} admin fee come to ${l((p) => amfGbp(amfBuyerFee(p) + AMF.admin + AMF.id))}. On a conditional lot, the {RPn} reservation fee (minimum {RMN}) and the admin fee come to ${l((p) => amfGbp(amfRes(p) + AMF.admin + AMF.id))}. You also repay the seller's legal pack and searches, typically about £840, and pay stamp duty and your own solicitor.`]];
 };
 
@@ -181,13 +192,13 @@ const amfExText = () => {
 // What each side pays on a £150,000 sale. Rival figures are from their own websites, checked 22 Dec 2026, VAT included.
 const AMF_CMP_P = 150000;
 const AMF_CMP = {
-  tSell: [["Assured Estates", () => amfInc(amfSeller(AMF_CMP_P) + AMF.entry), () => `${amfGbp(AMF.entry)} entry fee and ${AMF.tPct}% (${amfGbp(amfSeller(AMF_CMP_P))})${AMF.vat ? ", plus VAT" : ""}.`, 1],
-    ["Under the Hammer", () => 3150, () => "1.75% + VAT: £2,625 + £525 VAT. Marketing included.", 0],
-    ["Typical traditional auction house", () => 4800, () => "2.5% + VAT and a £250 entry fee + VAT.", 0]],
-  tBuy: [["Assured Estates", () => amfInc(amfBuyerFee(AMF_CMP_P) + AMF.admin + AMF.id), () => (AMF_FLAT ? `${amfGbp(amfBuyerFee(AMF_CMP_P))} flat buyer fee` : AMF.bPct ? `${AMF.bPct}% buyer fee (${amfGbp(amfBuyerFee(AMF_CMP_P))}${amfBuyerFee(AMF_CMP_P) === AMF.bMin ? " minimum" : ""})` : `${amfGbp(amfBuyerFee(AMF_CMP_P))} buyer fee`) + " and {ADMn} admin fee" + (AMF.vat ? ", plus VAT" : "") + ".", 1],
-    ["Bond Wolfe", () => 2700, () => "£2,250 + VAT buyer's fee.", 0],
-    ["Under the Hammer", () => 3150, () => "1.75% + VAT, minimum £2,500 + VAT.", 0]],
-  cBuy: [["Assured Estates", () => amfInc(amfRes(AMF_CMP_P) + AMF.admin + AMF.id), () => `${AMF.rPct}% reservation fee (${amfGbp(amfRes(AMF_CMP_P))}${amfRes(AMF_CMP_P) === AMF.rMin ? " minimum" : ""}) and {ADMn} admin fee${AMF.vat ? ", plus VAT" : ""}.`, 1],
+  tSell: [["Assured Estates", () => amfInc(amfSeller(AMF_CMP_P) + AMF.entry), () => `${amfGbp(AMF.entry)} entry fee and ${AMF.tPct}% (${amfGbp(amfSeller(AMF_CMP_P))})${AMF_PLUS ? ", plus VAT" : ""}.`, 1],
+    ["Under the Hammer", () => 3150, () => AMF.incl ? "2.1% including VAT. Marketing included." : "1.75% + VAT: £2,625 + £525 VAT. Marketing included.", 0],
+    ["Typical traditional auction house", () => 4800, () => AMF.incl ? "3% and a £300 entry fee, including VAT." : "2.5% + VAT and a £250 entry fee + VAT.", 0]],
+  tBuy: [["Assured Estates", () => amfInc(amfBuyerFee(AMF_CMP_P) + AMF.admin + AMF.id), () => (AMF_FLAT ? `${amfGbp(amfBuyerFee(AMF_CMP_P))} flat buyer fee` : AMF.bPct ? `${AMF.bPct}% buyer fee (${amfGbp(amfBuyerFee(AMF_CMP_P))}${amfBuyerFee(AMF_CMP_P) === AMF.bMin ? " minimum" : ""})` : `${amfGbp(amfBuyerFee(AMF_CMP_P))} buyer fee`) + " and {ADMn} admin fee" + (AMF_PLUS ? ", plus VAT" : "") + ".", 1],
+    ["Bond Wolfe", () => 2700, () => AMF.incl ? "£2,700 buyer's fee, including VAT." : "£2,250 + VAT buyer's fee.", 0],
+    ["Under the Hammer", () => 3150, () => AMF.incl ? "2.1% including VAT, minimum £3,000." : "1.75% + VAT, minimum £2,500 + VAT.", 0]],
+  cBuy: [["Assured Estates", () => amfInc(amfRes(AMF_CMP_P) + AMF.admin + AMF.id), () => `${AMF.rPct}% reservation fee (${amfGbp(amfRes(AMF_CMP_P))}${amfRes(AMF_CMP_P) === AMF.rMin ? " minimum" : ""}) and {ADMn} admin fee${AMF_PLUS ? ", plus VAT" : ""}.`, 1],
     ["iamsold", () => 6750, () => "Reservation fee usually 4.5% including VAT, minimum £6,600 including VAT.", 0]],
 };
 const AMF_CSS = '<style id="amfc-css">.amfc-wrap{padding:56px 48px 0}.amfc{margin:0}.amfc h2{font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.15;margin:0}.amfc-sub{color:#56606A;margin-top:8px;font-size:16px;line-height:1.5}.amfc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px}.amfc-fig{margin:0}.amfc-fig figcaption{font-weight:700;font-size:16px;color:#1E2328;padding-bottom:8px;border-bottom:1px solid #D8DDE2}.amfc-fig ul{list-style:none!important;margin:0!important;padding:0!important;counter-reset:none}.amfc-fig li.amfc-row{position:relative;padding:11px 0 9px!important;margin:0!important;outline:none;cursor:default;list-style:none!important}.amfc-fig li.amfc-row::before,.amfc-fig li.amfc-row::marker{content:none!important;display:none!important}.amfc-n{display:block;font-size:14px;color:#1E2328;line-height:1.35}.amfc-us .amfc-n{font-weight:700}.amfc-t{display:flex;align-items:center;gap:10px;margin-top:6px}.amfc-b{display:block;height:16px;border-radius:0 4px 4px 0;background:#838C96;min-width:4px;flex:none}.amfc-us .amfc-b{background:#2F4558}.amfc-v{font-size:15px;font-weight:700;color:#1E2328;white-space:nowrap}.amfc-tip{display:none;position:absolute;left:0;top:calc(100% - 4px);z-index:6;background:#1E2328;color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.amfc-row:hover .amfc-tip,.amfc-row:focus .amfc-tip{display:block}.amfc-row:hover .amfc-b,.amfc-row:focus .amfc-b{filter:brightness(.9)}.amfc-row:focus-visible{box-shadow:0 0 0 2px #2F4558}.amfc-sec{font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;color:#1E2328;margin:30px 0 0}.amfc-sec span{display:block;font-weight:400;font-size:14px;color:#56606A;margin-top:4px}.amfc-card{font-size:14px;line-height:1.55;color:#1E2328;border-top:1px solid #D8DDE2;padding-top:10px}.amfc-card b{display:block;font-size:16px;margin-bottom:6px}.amfc-note{font-size:13px;color:#56606A;line-height:1.55;margin-top:16px}.amfc-note a{color:inherit;text-decoration:underline}@media(max-width:760px){.amfc-wrap{padding:40px 20px 0}.amfc-grid{grid-template-columns:1fr;gap:26px}.amfc h2{font-size:26px}}</style>';
@@ -200,8 +211,8 @@ function amfChart() {
   const cSell = amfCond(AMF_CMP_P);
   return AMF_CSS + `<div class="amfc" id="fee-comparison"><h2>How our auction fees compare</h2><p class="amfc-sub">What you pay on a £150,000 sale, including VAT${AMF.vat ? ", so every firm is compared like for like" : " where the firm charges it. Our fees have no VAT"}. Traditional and conditional auctions work differently, so we compare them separately.</p>`
     + `<h3 class="amfc-sec">Traditional auction<span>The sale is binding when bidding ends, and completes about 28 days later.</span></h3><div class="amfc-grid">${fig("Selling: what the seller pays", sort(AMF_CMP.tSell), "s")}${fig("Buying: what the buyer pays", sort(AMF_CMP.tBuy), "b")}</div>`
-    + `<h3 class="amfc-sec">Conditional auction<span>The winning bidder pays a reservation fee, then exchanges contracts within 28 days.</span></h3><div class="amfc-grid">${fig("Buying: what the buyer pays", sort(AMF_CMP.cBuy), "c")}<div class="amfc-card"><b>Selling a conditional lot</b>${AMF.cPct ? `With us the seller pays the {CENTn} entry fee and ${AMF.cPct}% (${amfGbp(cSell)})${AMF.vat ? ", plus VAT" : ""}` : "With us the seller pays only the {CENTn} entry fee" + (AMF.vat ? ", plus VAT" : "") + ", with no commission"}, so ${amfGbp(amfInc(cSell + AMF.cEntry))} in all on £150,000${AMF.vat ? ", including VAT" : ""}. ${AMF.agencyFree ? " If we're already selling the home through our estate agency, there's no entry fee either." : ""} iamsold usually charges the seller no selling fee, because its buyer's reservation fee pays for the sale.</div></div>`
-    + `<p class="amfc-note">Other firms' figures are from their own published prices, checked on 22 December 2026. The typical traditional auction house figure is 2.5% plus VAT with a £250 entry fee plus VAT. iamsold's reservation fee can vary by property. The figures leave out the deposit, stamp duty, solicitors and legal pack costs, which you pay whoever you use. Fees can change.</p></div>`;
+    + `<h3 class="amfc-sec">Conditional auction<span>The winning bidder pays a reservation fee, then exchanges contracts within 28 days.</span></h3><div class="amfc-grid">${fig("Buying: what the buyer pays", sort(AMF_CMP.cBuy), "c")}<div class="amfc-card"><b>Selling a conditional lot</b>${AMF.cPct ? `With us the seller pays the {CENTn} entry fee and ${AMF.cPct}% (${amfGbp(cSell)})${AMF_PLUS ? ", plus VAT" : ""}` : "With us the seller pays only the {CENTn} entry fee" + (AMF_PLUS ? ", plus VAT" : "") + ", with no commission"}, so ${amfGbp(amfInc(cSell + AMF.cEntry))} in all on £150,000${AMF.vat ? ", including VAT" : ""}. ${AMF.agencyFree ? " If we're already selling the home through our estate agency, there's no entry fee either." : ""} iamsold usually charges the seller no selling fee, because its buyer's reservation fee pays for the sale.</div></div>`
+    + `<p class="amfc-note">Other firms' figures are from their own published prices, checked on 22 December 2026. The typical traditional auction house figure is ${AMF.incl ? "3% with a £300 entry fee, both including VAT" : "2.5% plus VAT with a £250 entry fee plus VAT"}. iamsold's reservation fee can vary by property. The figures leave out the deposit, stamp duty, solicitors and legal pack costs, which you pay whoever you use. Fees can change.</p></div>`;
 }
 const AMF_RULES = [
   // ---- older guides and pages that still quoted the old 1.5% fee with no entry fee (Thanby 22 Dec 11:59 UK)
@@ -215,9 +226,9 @@ const AMF_RULES = [
     // single guides
     ["Pay the 10% deposit and our buyer fee of 1.5% + VAT (minimum £2,000 + VAT) on the day.", "Pay the 10% deposit, our buyer fee ({BR}{BY}) and the {ADM} admin fee on the day. On a conditional lot you pay a {RP} reservation fee (minimum {RM}) instead, then exchange within 28 days."],
     ["Assured Estates deducts its fee on completion: 1.5% plus VAT, £2,000 minimum, nothing else.", "At a traditional auction, Assured Estates takes {T} (minimum {TM}) from the sale money on completion, after the {ENT} entry fee paid when the lot was listed. At a conditional auction we charge {CONLY}."],
-    ["Fees paid to Assured Estates, 1% plus VAT or 1.5% plus VAT, are allowable costs.", "Fees paid to Assured Estates, such as our 1%{V} agency fee or our auction entry fee and seller fee, are allowable costs."],
-    ["Assured Estates is paid from the proceeds on completion: 1% plus VAT through the agency or 1.5% plus VAT at auction. Nothing is paid upfront.", "Through the agency, Assured Estates is paid 1%{V} from the proceeds on completion. At a traditional auction it is a {ENT} entry fee when the lot is listed, then {T} on completion; at a conditional auction, {CONLY}. At auction you also pay your solicitor for the legal pack, which the buyer repays when the lot sells."],
-    ["Our agency route is 1% plus VAT and auction 1.5% plus VAT, both with a free valuation to help you compare.", "Our agency route is 1%{V}; at auction it is a {ENT} entry fee, then {T} (traditional), or {CSELL} (conditional). Both come with a free valuation to help you compare."],
+    ["Fees paid to Assured Estates, 1% plus VAT or 1.5% plus VAT, are allowable costs.", "Fees paid to Assured Estates, such as our {AG} agency fee or our auction entry fee and seller fee, are allowable costs."],
+    ["Assured Estates is paid from the proceeds on completion: 1% plus VAT through the agency or 1.5% plus VAT at auction. Nothing is paid upfront.", "Through the agency, Assured Estates is paid {AG} from the proceeds on completion. At a traditional auction it is a {ENT} entry fee when the lot is listed, then {T} on completion; at a conditional auction, {CONLY}. At auction you also pay your solicitor for the legal pack, which the buyer repays when the lot sells."],
+    ["Our agency route is 1% plus VAT and auction 1.5% plus VAT, both with a free valuation to help you compare.", "Our agency route is {AG}; at auction it is a {ENT} entry fee, then {T} (traditional), or {CSELL} (conditional). Both come with a free valuation to help you compare."],
     ["<td>High: exchange on the day</td>\n<td>1.5% + VAT, £2,000 minimum, no entry fee</td>", "<td>High: exchange on the day</td>\n<td>{ENT} entry fee, then {T}, minimum {TM}</td>"],
     ["<td>Good: buyer pays a reservation fee</td>\n<td>1.5% + VAT, £2,000 minimum, no entry fee</td>", "<td>Good: buyer pays a reservation fee</td>\n<td>{CSHORTC}</td>"],
     ['With no entry fee and the <a class="gx" href="/guides/what-is-in-an-auction-legal-pack">legal pack</a>, marketing, floor plan, EPC and photographs included, there is nothing to pay upfront.', 'The {ENT} entry fee covers photographs, the floor plan and marketing, and the rest of our fee comes from the sale money on completion. You pay your solicitor for the <a class="gx" href="/guides/what-is-in-an-auction-legal-pack">legal pack</a>, and the buyer repays it when the lot sells.'],
@@ -225,8 +236,8 @@ const AMF_RULES = [
     ["Our fee is 1.5% plus VAT with a £2,000 minimum per lot and no entry fee, and portfolio landlords get a free appraisal of the whole holding.", "Our fees are a {ENT} entry fee per lot, then {T} (minimum {TM}) at a traditional auction, or {CSELL} at a conditional one, and portfolio landlords get a free appraisal of the whole holding."],
     ["and selling at auction at 1.5% with no entry fee.", "and selling at auction."],
     ["Auction fee 1.5% plus VAT, £2,000 minimum, no entry fee. Developers get a free appraisal of any site.", "Auction fees: a {ENT} entry fee, then {T} (minimum {TM}) traditional, or {CSELL} conditional. Developers get a free appraisal of any site."],
-    ["1% plus VAT through the agency or 1.5% plus VAT at auction with no entry fee.", "1%{V} through the agency, or at auction a {ENT} entry fee, then {T} (traditional), or {CSELL} (conditional)."],
-    ["<td>1% + VAT agency or 1.5% + VAT auction</td>", "<td>1%{V} agency, or auction from {CENT}</td>"],
+    ["1% plus VAT through the agency or 1.5% plus VAT at auction with no entry fee.", "{AG} through the agency, or at auction a {ENT} entry fee, then {T} (traditional), or {CSELL} (conditional)."],
+    ["<td>1% + VAT agency or 1.5% + VAT auction</td>", "<td>{AG} agency, or auction from {CENT}</td>"],
     ["<td>1.5% + VAT auction, free investment appraisal</td>", "<td>Auction from {CENT}, free investment appraisal</td>"],
     ["With Assured Estates there is no entry fee to lose and the fee is 1.5% plus VAT with a £2,000 minimum.", "With Assured Estates you pay a {ENT} entry fee, then {T} (minimum {TM}) at a traditional auction, or {CSELL} at a conditional one."],
     ["and why auction with no entry fee works.", "and why auction works."],
@@ -239,11 +250,11 @@ const AMF_RULES = [
     ['At Assured Estates, sellers and buyers each pay one fee of 1.5% plus VAT (minimum £2,000 + VAT), printed beside every <a class="gx" href="/guides/guide-price-vs-reserve-price">guide price</a>, so there is nothing extra to find in our small print.', 'At Assured Estates, every buyer cost is printed beside the <a class="gx" href="/guides/guide-price-vs-reserve-price">guide price</a>: our buyer fee of {BR}{BY} (or a {RP} reservation fee on a conditional lot), the {ADM} admin fee and any repayment of the seller\'s legal pack costs.'],
     ["With Assured Estates there is no entry fee, so nothing is lost if the lot does not sell, and the fee is 1.5% plus VAT with a £2,000 minimum rather than a large discount on the price.", "With Assured Estates you pay a {ENT} entry fee, then {T} (minimum {TM}) if it sells, rather than giving away a large discount on the price."],
     ["An auction sale at £194,000 with our 1.5% fee (£3,492 including VAT) leaves you around £25,000 better off, in a similar timescale.", () => { const f = amfInc(amfSeller(194000) + AMF.entry); return `An auction sale at £194,000 with our fees (${amfGbp(f)}, including the entry fee${AMF.vat ? " and VAT" : ""}) leaves you around ${amfGbp(Math.round((194000 - 165000 - f) / 1000) * 1000)} better off, in a similar timescale.`; }],
-    ["Selling with Assured Estates: 1.5% plus VAT at auction with a £2,000 minimum and no entry fee (legal pack, marketing and photographs included), or 1% plus VAT through the agency.", "Selling with Assured Estates: at auction, a {ENT} entry fee, then {T} (minimum {TM}), or {CSELL} for a conditional sale; or through the agency at 2%{V} for commercial property (minimum £5,000{V})."],
+    ["Selling with Assured Estates: 1.5% plus VAT at auction with a £2,000 minimum and no entry fee (legal pack, marketing and photographs included), or 1% plus VAT through the agency.", "Selling with Assured Estates: at auction, a {ENT} entry fee, then {T} (minimum {TM}), or {CSELL} for a conditional sale; or through the agency at {AGC} for commercial property (minimum {AGCM})."],
     // page descriptions
     ["auction at 1.5% + VAT, and your rights.", "auction from {CENT}, and your rights."],
     ["auction at 1.5% + VAT with a £2,000 + VAT minimum, and your cancellation rights.", "auction with a {ENT} entry fee, then {T} (minimum {TM}), or {CSELL} at a conditional auction, and your cancellation rights."],
-    ["with our 1% + VAT agency fee and 1.5% + VAT auction fee compared.", "with our 1%{V} agency fee and our auction fees compared."],
+    ["with our 1% + VAT agency fee and 1.5% + VAT auction fee compared.", "with our {AG} agency fee and our auction fees compared."],
     ["how to choose between agency at 1% and auction at 1.5%, and where", "how to choose between agency at 1% and auction, and where"],
     // town agency pages
     ["start in late June 2027 at 1.5% + VAT (minimum £2,000 + VAT).", "start in late June 2027, with seller fees from {CENT}."],
@@ -255,7 +266,7 @@ const AMF_RULES = [
     // terms of business
     ["<li><b>Fee:</b> 1.5% of the sale price, plus VAT, with a minimum of £2,000 + VAT.</li>", "<li><b>Fees:</b> for a traditional auction, a {ENT} entry fee when the lot is listed, then {Tn} of the sale price{PV}, minimum {TM}, from the sale money on completion. For a conditional auction, {CONLY}.</li>"],
     ["<li><b>Included:</b> the legal pack (prepared with no upfront cost to you), photography, the catalogue and marketing.</li>", "<li><b>The entry fee covers</b> photography, the floor plan, the catalogue and marketing. Your solicitor prepares the legal pack and you pay them for it; the buyer repays that cost when the lot sells.</li>"],
-    ["<li><b>Nothing to pay if the lot doesn't sell.</b></li>", "<li><b>If the lot doesn't sell,</b> there is no seller fee, and you can re-enter it once without a new entry fee. Withdrawing a lot after it goes live costs £500{V} plus your solicitor's legal pack invoice.</li>"],
+    ["<li><b>Nothing to pay if the lot doesn't sell.</b></li>", "<li><b>If the lot doesn't sell,</b> there is no seller fee, and you can re-enter it once without a new entry fee. Withdrawing a lot after it goes live costs {WD} plus your solicitor's legal pack invoice.</li>"],
     ["<li><b>Contracts exchange when the lot is sold,</b> with completion normally 28 days later, under the conditions of sale in the legal pack.</li>", "<li><b>Traditional lots:</b> contracts exchange when bidding ends, with completion normally 28 days later. <b>Conditional lots:</b> the buyer pays a reservation fee and exchanges within 28 days. Both follow the conditions of sale in the legal pack.</li>"],
     ["<li>Buyers also pay us a fee of 1.5% + VAT (minimum £2,000 + VAT), shown beside every guide price.</li>", "<li>Buyers also pay us a buyer fee of {BR}{BY} on a traditional lot, or a {RP} reservation fee (minimum {RM}) on a conditional lot, plus a {ADM} admin fee, all shown beside the guide price.</li>"],
     ["<p>Last updated 21 December 2026.</p>\n</div>\n</article>", "<p>Last updated 22 December 2026.</p>\n</div>\n</article>"],
@@ -270,16 +281,21 @@ const AMF_RULES = [
     ["<td>Due on the day<small>Your £5,000 card hold goes towards this.</small></td><td>£17,760</td>", "<td>Due on the day<small>Your £5,000 card hold goes towards this.</small></td><td>{DAY:150000}</td>"],
     ["Our lots are sold unconditionally in this way unless the lot page says otherwise. We don't charge a reservation fee or a buyer's premium on top of the buyer fee.", "That is how a traditional lot works. On a conditional lot the winning bidder pays a {RP} reservation fee (minimum {RM}) instead of our buyer fee, then exchanges contracts within 28 days. Every lot page says which type it is."],
     [", just as an auctioneer waits before bringing the hammer down. So there is nothing to gain by waiting until the last second.", ", so nobody can snatch a lot in the last second, and there is nothing to gain by waiting."],
-    ['<span>Buyer fee</span><b data-g="fee">£2,250</b></div><div><span>VAT on the buyer fee</span><b data-g="vat">£450</b>', '<span>Buyer fee and {ADMn} admin fee</span><b data-g="fee">{BA:150000}</b></div><div><span>VAT on those fees</span><b data-g="vat">{BAV:150000}</b>'],
+    ['<span>Buyer fee</span><b data-g="fee">£2,250</b></div><div><span>VAT on the buyer fee</span><b data-g="vat">£450</b>', '<span>Buyer fee and {ADMn} admin fee</span><b data-g="fee">{BA:150000}</b></div><div><span>' + (AMF.incl ? "Of which VAT" : "VAT on those fees") + '</span><b data-g="vat">{BAV:150000}</b>'],
     ['<b data-g="day">£17,760</b>', '<b data-g="day">{DAY:150000}</b>'],
     [/var fee=Math\.max\(T\.m,Math\.round\(p\*T\.f\/100\)\)/g, () => `var fee=Math.round(${AMF_BUYJS})+${AMF.admin}`],
+    ["vat=Math.round(fee*T.v/100)", AMF.incl ? "vat=Math.round(fee/6)" : "vat=Math.round(fee*T.v/100)"],
+    ["day:dep+fee+vat+T.i", AMF.incl ? "day:dep+fee+T.i" : "day:dep+fee+vat+T.i"],
   ]],
   // ---- every page
   [() => true, [
+    ["<td>1.5%–2.5% + VAT, minimum often £2,500–£3,000</td>", AMF.incl ? "<td>1.8%–3% including VAT, minimum often £3,000–£3,600</td>" : "<td>1.5%–2.5% + VAT, minimum often £2,500–£3,000</td>"],
+    ["<td>£0–£500 + VAT, sometimes payable even if unsold</td>", AMF.incl ? "<td>£0–£600 including VAT, sometimes payable even if unsold</td>" : "<td>£0–£500 + VAT, sometimes payable even if unsold</td>"],
+    ["<td>Admin fee £1,000–£1,500 + VAT, plus a premium of 0%–2.5% + VAT on some lots</td>", AMF.incl ? "<td>Admin fee £1,200–£1,800, plus a premium of 0%–3% on some lots, including VAT</td>" : "<td>Admin fee £1,000–£1,500 + VAT, plus a premium of 0%–2.5% + VAT on some lots</td>"],
     [/(<b>Auction(?: fees| \(first sale June 2027\))?<\/b>)1\.5%(?: \+ VAT)? for sellers and buyers, minimum (?:£|&pound;)2,000(?: \+ VAT)?\.(?: No entry fee[;.] [Ll]egal pack, [a-zA-Z ,]+ included\.)?/g, "$1" + AMF_BOX],
-    ["Auction 1.5% + VAT for sellers and buyers; estate agency 1% + VAT.", "Auction from {CENT}; estate agency 1%{V}."],
+    ["Auction 1.5% + VAT for sellers and buyers; estate agency 1% + VAT.", "Auction from {CENT}; estate agency {AG}."],
     // the agency-or-auction slider (about 29 pages) and the buyer costs slider
-    ["It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction.", "It uses our own fees: 1%{V} with our estate agency, and a {ENT} entry fee plus {T} (minimum {TM}) for a traditional auction."],
+    ["It uses our own fees: 1% + VAT with our estate agency, 1.5% + VAT at our auction.", "It uses our own fees: {AG} with our estate agency, and a {ENT} entry fee plus {T} (minimum {TM}) for a traditional auction."],
     ["Our auction fee has a minimum of £2,000 + VAT. Solicitor's costs", "Our traditional auction fee has a minimum of {TM}, plus the {ENT} entry fee. Solicitor's costs"],
     ["The buyer's fee has a minimum of £2,000 + VAT. Check each lot's legal pack", "It shows a traditional lot: our buyer fee{BY}, plus the {ADM} admin fee. Check each lot's legal pack"],
     ['<input type="hidden" id="gc-fu" value="1.5">', '<input type="hidden" id="gc-fu" value="{TP}">'],
@@ -287,8 +303,8 @@ const AMF_RULES = [
   ]],
   // ---- the 19 local auction pages
   [(p) => p.startsWith("/property-auction-"), [
-    ["On a £130,000 terrace our auction fee is the £2,000 + VAT minimum, while our <a class=\"gx\" href=\"/estate-agency\">estate agency</a> fee would be £1,300 + VAT.", "On a £130,000 terrace our traditional auction fee is the {TM} minimum plus the {ENT} entry fee, while our <a class=\"gx\" href=\"/estate-agency\">estate agency</a> fee would be £1,300{V}."],
-    ["Online only, with an automatic maximum bid if you prefer.", "Online, with a free automatic maximum bid if you prefer, or our team can bid for you by proxy or phone for £95{V} a lot, charged only if you win."],
+    ["On a £130,000 terrace our auction fee is the £2,000 + VAT minimum, while our <a class=\"gx\" href=\"/estate-agency\">estate agency</a> fee would be £1,300 + VAT.", "On a £130,000 terrace our traditional auction fee is the {TM} minimum plus the {ENT} entry fee, while our <a class=\"gx\" href=\"/estate-agency\">estate agency</a> fee would be {AGP:130000}."],
+    ["Online only, with an automatic maximum bid if you prefer.", "Online, with a free automatic maximum bid if you prefer, or our team can bid for you by proxy or phone for {PRX} a lot, charged only if you win."],
     [/1\.5%(?: \+ VAT)?(?: \(min (?:£|&pound;)2,000(?: \+ VAT)?\))?(?:,| and) nothing upfront\./g, "seller fees from {CENT}."],
     ["<li>Fee: 1.5% + VAT, min £2,000 + VAT</li>", "<li>Fees: from {CENT}</li>"],
     ["<b>£0 upfront</b><span>and nothing to pay if it doesn't sell</span>", "<b>{ENT} entry fee</b><span>covers photos and marketing; the rest is paid on completion</span>"],
@@ -298,12 +314,12 @@ const AMF_RULES = [
     ["Buyers pay the same fee, 1.5% + VAT with a £2,000 + VAT minimum, on top of the winning bid. It is shown beside every", `Buyers pay ${AMF_BUY}, on top of the winning bid. Every fee is shown beside the`],
     ["<h3>What happens if my property doesn't sell at auction?</h3><p>You pay us nothing.", "<h3>What happens if my property doesn't sell at auction?</h3><p>There is no seller fee. The {ENT} entry fee isn't refunded, and you pay your solicitor for the legal pack."],
     ['"What happens if my property doesn\'t sell at auction?","acceptedAnswer":{"@type":"Answer","text":"You pay us nothing.', '"What happens if my property doesn\'t sell at auction?","acceptedAnswer":{"@type":"Answer","text":"There is no seller fee. The {ENT} entry fee isn\'t refunded, and you pay your solicitor for the legal pack.'],
-    ["Not usually. On a £130,000 terrace our auction fee is the £2,000 + VAT minimum, while our estate agency fee would be £1,300 + VAT.", "Not usually. On a £130,000 terrace our traditional auction fee is the {TM} minimum plus the {ENT} entry fee, while our estate agency fee would be £1,300{V}."],
+    ["Not usually. On a £130,000 terrace our auction fee is the £2,000 + VAT minimum, while our estate agency fee would be £1,300 + VAT.", "Not usually. On a £130,000 terrace our traditional auction fee is the {TM} minimum plus the {ENT} entry fee, while our estate agency fee would be {AGP:130000}."],
     // Solihull (bundler page)
-    ["Our auctions are online with telephone bidding, so Solihull sellers reach buyers nationally, and local buyers see the full cost, 1.5% + VAT with a £2,000 + VAT minimum, beside every guide price.", "Our auctions are timed and online, and our team can bid for buyers by proxy or phone for £95{V} a lot, so Solihull sellers reach buyers nationally, and local buyers see every fee beside the guide price."],
+    ["Our auctions are online with telephone bidding, so Solihull sellers reach buyers nationally, and local buyers see the full cost, 1.5% + VAT with a £2,000 + VAT minimum, beside every guide price.", "Our auctions are timed and online, and our team can bid for buyers by proxy or phone for {PRX} a lot, so Solihull sellers reach buyers nationally, and local buyers see every fee beside the guide price."],
     ["The same as everywhere we operate. Auction: 1.5% + VAT, minimum £2,000 + VAT, for sellers and for buyers, so £2,775 + VAT on a £185,000 semi.", "The same as everywhere we operate. Auction: a {ENT} entry fee, then {T} (minimum {TM}) for a traditional auction, or {CSELL} for a conditional one, so {S:185000} plus the entry fee on a £185,000 semi sold by traditional auction."],
     ["There is no entry fee and no legal pack charge on either route.", "At auction your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells."],
-    ["<li>Legal pack, photography and marketing with nothing upfront</li><li>A choice of auction at 1.5% + VAT or open market at 1% + VAT</li>", "<li>Photography and marketing for a {ENT} entry fee at auction</li><li>A choice of auction from {CENT} or the open market at 1%{V}</li>"],
+    ["<li>Legal pack, photography and marketing with nothing upfront</li><li>A choice of auction at 1.5% + VAT or open market at 1% + VAT</li>", "<li>Photography and marketing for a {ENT} entry fee at auction</li><li>A choice of auction from {CENT} or the open market at {AG}</li>"],
   ]],
   // ---- /auctions
   [(p) => p === "/auctions", [
@@ -320,7 +336,9 @@ const AMF_RULES = [
   [(p) => p === "/fees", [
     ["<p style=\"font-size:13px;color:#56606A;margin-top:10px;line-height:1.5\">Comparison figures are the published ranges we found in October 2026. Check each firm's own terms.</p>\n    </div>\n  </section>", () => "<p style=\"font-size:13px;color:#56606A;margin-top:10px;line-height:1.5\">Comparison figures are the published ranges we found in October 2026. Check each firm's own terms.</p>\n    </div>\n  </section>\n  <section class=\"amfc-wrap\">" + amfChart() + "</section>"],
     ["Auction 1.5% + VAT, minimum £2,000, for sellers and buyers.", "Auction: from {CENT} for sellers; buyer fees shown on every lot."],
-    ["Our fees: 1% + VAT on the open market, 1.5% + VAT at auction. That is the whole list.", "Our fees: 1%{V} for homes, 2%{V} for commercial property, and at auction a {ENT} entry fee plus {T} (traditional), or {CSELL} (conditional). Every fee is on this page."],
+    [/>1\.5% to 2\.5% \+ VAT<(\/|\\u002F)sc-raw-td>/g, AMF.incl ? ">1.8% to 3% incl. VAT<$1sc-raw-td>" : ">1.5% to 2.5% + VAT<$1sc-raw-td>"],
+    [/>1% to 1\.5% \+ VAT<(\/|\\u002F)sc-raw-td>/g, AMF.incl ? ">1.2% to 1.8% incl. VAT<$1sc-raw-td>" : ">1% to 1.5% + VAT<$1sc-raw-td>"],
+    ["Our fees: 1% + VAT on the open market, 1.5% + VAT at auction. That is the whole list.", "Our fees: {AG} for homes, {AGC} for commercial property, and at auction a {ENT} entry fee plus {T} (traditional), or {CSELL} (conditional). Every fee is on this page."],
     ["At auction, sellers and buyers each pay 1.5% + VAT with a £2,000 + VAT minimum. No admin charge, no legal pack fee, no marketing fee on either route.", "At auction, sellers pay a {ENT} entry fee, then {T} on completion (traditional), or {CSELL} (conditional). Buyers pay a buyer fee or a reservation fee, plus a {ADM} admin fee. Every amount is below."],
     ['1.5%</div><p style="font-size:14px;color:#56606A;margin-top:8px;line-height:1.5">of the sale price, plus VAT.<br>Minimum £2,000 + VAT.</p>', AMF.cPct ? '<span style="font-size:clamp(27px,7.2vw,48px)">{Tn}</span></div><p style="font-size:14px;color:#56606A;margin-top:8px;line-height:1.5">of the sale price{PV}, for a traditional auction, minimum {TM}, plus a {ENT} entry fee when the lot is listed. For a conditional auction, {CONLY}.</p>'
       : '<span style="font-size:clamp(27px,7.2vw,48px)">0%</span></div><p style="font-size:14px;color:#56606A;margin-top:8px;line-height:1.5"><b style="color:#1E2328">commission at a conditional auction</b>, with only a {CENT} entry fee when the lot is listed. At a traditional auction, {T} of the sale price (minimum {TM}), plus the same entry fee.</p>'],
@@ -328,9 +346,10 @@ const AMF_RULES = [
     ['1.5%</div><p style="font-size:14px;color:#56606A;margin-top:8px;line-height:1.5">of the purchase price, plus VAT.<br>Minimum £2,000 + VAT.</p>', '<span style="font-size:clamp(27px,7.2vw,48px)">{BBIG}</span></div><p style="font-size:14px;color:#56606A;margin-top:8px;line-height:1.5">{BCAP}<br>On a conditional lot, a {RP} reservation fee, minimum {RM}. Plus a {ADM} admin fee.</p>'],
     ["<li>No buyer's premium on top</li><li>Legal packs and viewings are free</li><li>The fee is shown beside every guide price</li>", `<li>Buyer fee: ${AMF_BANDS}</li><li>Legal packs are free to download and viewings are free</li><li>Every fee is shown beside the guide price</li>`],
     ["1.5% of this price is under £2,000, so the auction minimum fee applies.", "{Tn} of this price is under {TMn}, so the minimum seller fee applies."],
-    ["Math.max(2000, p * 0.015) : p * 0.01", "Math.max({TMN}, p * {TR}) + {ENTN} : p * 0.01"],
-    ["const bFee = auc ? fee : 0", `const bFee = auc ? ${AMF_BUYJS.split("p ").join("p ")} + {AIDN} : 0`],
-    ["feeLabel: auc ? 'Fee, 1.5% with a £2,000 minimum' : 'Fee, 1%'", "feeLabel: auc ? 'Traditional: {Tn} (minimum {TMn}) and {ENTn} entry fee' : 'Fee, 1%'"],
+    ["Math.max(2000, p * 0.015) : p * 0.01, vat = fee * 0.2, total = fee + vat", "Math.max({TMN}, p * {TR}) + {ENTN} : p * {AGR}, vat = {VROW}"],
+    ["const bFee = auc ? fee : 0, bVat = bFee * 0.2, bTotal = bFee + bVat", `const bFee = auc ? ${AMF_BUYJS.split("p ").join("p ")} + {AIDN} : 0, bVat = {BVROW}`],
+    ["feeLabel: auc ? 'Fee, 1.5% with a £2,000 minimum' : 'Fee, 1%'", "feeLabel: auc ? 'Traditional: {Tn} (minimum {TMn}) and {ENTn} entry fee' : 'Fee, {AG}'"],
+    [/>VAT at 20%<(\/|\\u002F)span>/g, AMF.incl ? ">Of which VAT<$1span>" : ">VAT at 20%<$1span>"],
     ["buyerFeeLabel: auc ? 'Buyer fee, 1.5% with a £2,000 minimum'", "buyerFeeLabel: auc ? 'Traditional: buyer fee{BY} and {ADMn} admin fee'"],
     ["minApplies: auc && p * 0.015 < 2000", "minApplies: auc && p * {TR} < {TMN}"],
     ["Auction fee</sc-raw-th>", "Auction seller fee, traditional</sc-raw-th>"],
@@ -340,7 +359,7 @@ const AMF_RULES = [
     ['border-bottom:1px solid #D8DDE2">£2,400</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£500</sc-raw-td>', 'border-bottom:1px solid #D8DDE2">{SEI:50000}</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£500</sc-raw-td>'],
     ['border-bottom:1px solid #D8DDE2">£2,700</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£1,500</sc-raw-td>', 'border-bottom:1px solid #D8DDE2">{SEI:150000}</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£1,500</sc-raw-td>'],
     ['border-bottom:1px solid #D8DDE2">£5,400</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£3,000</sc-raw-td>', 'border-bottom:1px solid #D8DDE2">{SEI:300000}</sc-raw-td><sc-raw-td style="padding:14px 0;border-bottom:1px solid #D8DDE2">£3,000</sc-raw-td>'],
-    ["Auction figures apply to the seller and to the buyer. Open-market figures apply to the seller only.", "Auction figures are the traditional seller fee, including the {ENTn} entry fee. Auction buyers pay a buyer fee of {BR}{BY}, or a {RPn} reservation fee on a conditional lot, plus a {ADMn} admin fee, all + VAT. Open-market figures apply to the seller only."],
+    ["Auction figures apply to the seller and to the buyer. Open-market figures apply to the seller only.", "Auction figures are the traditional seller fee, including the {ENTn} entry fee. Auction buyers pay a buyer fee of {BR}{BY}, or a {RPn} reservation fee on a conditional lot, plus a {ADMn} admin fee" + (AMF_PLUS ? ", all + VAT" : AMF.incl ? ", all including VAT" : "") + ". Open-market figures apply to the seller only."],
     ['Seller fee</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">1.5% + VAT</sc-raw-td>', 'Seller fee</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">{ENT} entry fee, then {T} (traditional), or {CSHORT} (conditional)</sc-raw-td>'],
     ['Buyer fee</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">1.5% + VAT</sc-raw-td>', 'Buyer fee</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">{BR}, or {RP} if conditional, plus {ADM} admin fee</sc-raw-td>'],
     ['Legal pack</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">Free</sc-raw-td>', 'Legal pack</sc-raw-td><sc-raw-td style="padding:12px 10px;border-bottom:1px solid #D8DDE2;background:#EEF1F4;font-weight:700">Repaid by the buyer</sc-raw-td>'],
@@ -354,7 +373,7 @@ const AMF_RULES = [
     ["Why does auction have a £2,000 minimum and the open market none?", "Why does auction have a minimum fee and the open market none?"],
     ["It only makes a difference on lots under £133,333, where 1.5% would come to less than £2,000.", "For a traditional auction it only makes a difference on lots under about {TMAX}, where {Tn} would come to less than {TMn}."],
     ["Legal packs are free to download, marketing and photography are included on both routes, and there is no fee if the property does not sell. There are two exceptions. If you take your home off the open market during our 12-week agreement, the withdrawal fee is £300 + VAT (£360). If you withdraw an auction lot after the catalogue is published, we pass on the solicitor's legal pack invoice, and we tell you the figure before you sign anything.",
-      `On the open market, marketing and photography are included and there is no fee if your home doesn't sell. If you take it off the market during our 12-week agreement, the withdrawal fee is £300{V}. At auction, the {ENT} entry fee covers marketing and photography, your solicitor prepares the legal pack and the buyer repays its cost when the lot sells, and there is no seller fee if the lot doesn't sell. ${AMF_OTHER}`],
+      `On the open market, marketing and photography are included and there is no fee if your home doesn't sell. If you take it off the market during our 12-week agreement, the withdrawal fee is {AGW}. At auction, the {ENT} entry fee covers marketing and photography, your solicitor prepares the legal pack and the buyer repays its cost when the lot sells, and there is no seller fee if the lot doesn't sell. ${AMF_OTHER}`],
   ]],
   // ---- /faq, /about, /auction-terms, /our-promise
   [(p) => p === "/faq" || p === "/about" || p === "/auction-terms", [
@@ -369,7 +388,7 @@ const AMF_RULES = [
   ]],
   // ---- calculators
   [(p) => p === "/calculators" || p.startsWith("/calculators/"), [
-    ["Compare what you'd keep selling on the open market (1% + VAT) or at auction (1.5% + VAT, minimum £2,000 + VAT).", "Compare what you'd keep selling on the open market (1%{V}) or at a traditional auction (a {ENT} entry fee plus {T}, minimum {TM})."],
+    ["Compare what you'd keep selling on the open market (1% + VAT) or at auction (1.5% + VAT, minimum £2,000 + VAT).", "Compare what you'd keep selling on the open market ({AG}) or at a traditional auction (a {ENT} entry fee plus {T}, minimum {TM})."],
     ["Our buyer fee is 1.5% + VAT of the winning bid, minimum £2,000 + VAT, with no buyer's premium or admin fee on top.", "On a traditional lot our buyer fee is {BR}{DEP}, plus a {ADM} admin fee."],
     ["Our buyer fee is the only fee we charge.", "Our buyer fee and admin fee are the only fees we charge."],
     ["auction: 0.015, auctionMin: 2000", "auction: {TR}, auctionMin: {TMN}"],
@@ -384,6 +403,7 @@ const AMF_RULES = [
   ]],
   // ---- probate (bundler page)
   [(p) => p === "/probate-property-auction", [
+    ["and the fee would be £2,700 + VAT.", "and our fees, with the {ENTn} entry fee, would be {SEI:180000}{IVW}."],
     ["legal pack, photography and marketing are included, and there is nothing to pay if the lot is unsold.", "legal pack, and the buyer repays its cost when the lot sells. If the lot is unsold, there is no seller fee."],
     ["for one fee of 1.5% + VAT (minimum £2,000 + VAT), and we can start before the grant arrives.", "for seller fees from {CENT}, and we can start before the grant arrives."],
     [/>1\.5% (?:<span style="font-size:18px;color:#FFFFFF">(?:\+ VAT)?<\/span>)?<\/div>/g, AMF.cPct ? '>From {CENTn} <span style="font-size:18px;color:#FFFFFF">{VS}</span></div>' : '>0% <span style="font-size:18px;color:#FFFFFF;display:block;max-width:220px;line-height:1.3;margin-top:6px">commission at a conditional auction</span></div>'],
@@ -402,10 +422,13 @@ const AMF_RULES = [
     ["No marketing, entry or legal pack charges on either route.", "At auction there is also a {ENT} entry fee, and the buyer repays your legal pack costs."],
     ["You pay nothing on either route.", "On the open market you pay nothing. At auction there is no seller fee, only the {ENT} entry fee and your solicitor's legal pack invoice."],
     ["Nothing upfront, and the fee comes out of the proceeds on completion.", "On the open market nothing is paid upfront; at auction there is a {ENT} entry fee. Our fee comes out of the proceeds on completion."],
-    ["Math.max(2000, p * 0.015) : p * 0.01", "Math.max({TMN}, p * {TR}) + {ENTN} : p * 0.01"],
-    ["routePct: auc ? '1.5%' : '1%'", "routePct: auc ? '{Tn}' : '1%'"],
+    ["Math.max(2000, p * 0.015) : p * 0.01, vat = fee * 0.2, total = fee + vat", "Math.max({TMN}, p * {TR}) + {ENTN} : p * {AGR}, vat = {VROW}"],
+    ["routePct: auc ? '1.5%' : '1%'", "routePct: auc ? '{Tn}' : '{AG}'"],
+    [/>VAT at 20%<(\/|\\u002F)span>/g, AMF.incl ? ">Of which VAT<$1span>" : ">VAT at 20%<$1span>"],
+    [/(>Of which VAT<(?:\/|\\u002F)span><b style=\\?"font-family:Inter,Helvetica,Arial,sans-serif;font-weight:700\\?">)less /g, "$1"],
+    [/(white-space:nowrap\\?">(?:\{\{ routePct \}\})? )<span style=\\?"font-size:18px;color:#56606A\\?">\+ VAT<(?:\/|\\u002F)span>/g, (m, a) => AMF.incl ? a.trimEnd() : m],
     [/routeFeeCopy: auc \? 'Minimum (?:£|\\u00a3)2,000(?: \+ VAT)?, deducted from the proceeds on completion\. Legal pack, photography and marketing are included\. If the lot doesn\\\\?'t sell, you pay nothing\.'/g, "routeFeeCopy: auc ? 'Traditional auction, minimum {TM}, deducted from the proceeds on completion, plus a {ENT} entry fee that covers photography and marketing. Conditional auction: {CSHORT}. The buyer repays your legal pack costs.'"],
-    ["feeLabel: auc ? 'Our fee, 1.5% with a £2,000 minimum'", "feeLabel: auc ? 'Our fee, {Tn} (minimum {TMn}) and {ENTn} entry fee'"],
+    ["feeLabel: auc ? 'Our fee, 1.5% with a £2,000 minimum' : 'Our fee, 1%'", "feeLabel: auc ? 'Our fee, {Tn} (minimum {TMn}) and {ENTn} entry fee' : 'Our fee, {AG}'"],
   ]],
   // ---- how we market
   [(p) => p === "/how-we-market-auction" || p === "/how-we-market", [
@@ -416,7 +439,7 @@ const AMF_RULES = [
     ["<span>Photographs and the legal pack, with no entry fee.</span>", "<span>Photographs and marketing for a {ENT} entry fee, and the legal pack from your solicitor.</span>"],
     ["No. There is no entry fee. Photographs, marketing and the legal pack are included in our fee, which is paid from the sale money on completion, and if the lot does not sell you do not pay us.", "Only the {ENT} entry fee, which covers photographs and marketing. Our seller fee is paid from the sale money on completion, and if the lot does not sell there is no seller fee."],
     ["Nothing up front. The legal pack is prepared with no upfront cost to you, and buyers download it free.", "Your solicitor prepares it and buyers download it free. When the lot sells, the buyer repays its cost at exchange, through the special conditions. If the lot doesn't sell, you pay your solicitor's invoice."],
-    [/If you withdraw the lot after the catalogue is published, we pass on the solicitor(?:&rsquo;|’|')s legal pack invoice, and we tell you the figure before you sign anything\./g, "If you withdraw the lot after it goes live, there is also a £500{V} withdrawal fee, and we tell you every figure before you sign anything."],
+    [/If you withdraw the lot after the catalogue is published, we pass on the solicitor(?:&rsquo;|’|')s legal pack invoice, and we tell you the figure before you sign anything\./g, "If you withdraw the lot after it goes live, there is also a {WD} withdrawal fee, and we tell you every figure before you sign anything."],
     ["Photographs, marketing and the legal pack are included in the auction fee, with no entry fee to pay up front.", "At auction, a {ENT} entry fee covers photographs and marketing, and your solicitor prepares the legal pack."],
   ]],
   // ---- guides
@@ -444,25 +467,25 @@ const AMF_RULES = [
     ["<td>Legal pack</td>\n<td>£0</td>\n<td>£400</td>", "<td>Legal pack (to your solicitor, not in the totals)</td>\n<td>About £840, repaid by the buyer if it sells</td>\n<td>£200 to £900, sometimes repaid by the buyer</td>"],
     ["<td>EPC, photos, floor plan</td>\n<td>£0</td>\n<td>£150</td>", "<td>EPC, photos, floor plan</td>\n<td>Covered by the entry fee</td>\n<td>£150</td>"],
     ["<td>Total cost to sell</td>\n<td>£4,500</td>\n<td>£6,910</td>", "<td>Total cost to sell, including VAT</td>\n<td>{SEI:250000}</td>\n<td>£7,950</td>"],
-    ["On a £120,000 lot the £2,000 minimum applies: £2,400 including VAT with us, against roughly £3,700 all-in elsewhere.", "On a £120,000 lot our {TM} minimum applies: {SEI:120000} with us including the entry fee and VAT, against about £4,050 at a typical house charging 2.5% + VAT. For a conditional sale we charge {CONLY}: {CEI:250000} in all, including VAT, on the same £250,000 sale. Our fees are plus VAT at 20%, and the figures in this table include it. The typical house uses the 2.5% + VAT commission and £250 + VAT entry fee published by Midlands auction houses."],
+    ["On a £120,000 lot the £2,000 minimum applies: £2,400 including VAT with us, against roughly £3,700 all-in elsewhere.", "On a £120,000 lot our {TM} minimum applies: {SEI:120000} with us including the entry fee and VAT, against about £4,050 at a typical house charging " + (AMF.incl ? "3% including VAT" : "2.5% + VAT") + ". For a conditional sale we charge {CONLY}: {CEI:250000} in all, including VAT, on the same £250,000 sale. " + (AMF.incl ? "Every figure in this table includes VAT. The typical house figures use the 3% commission and £300 entry fee, including VAT, that Midlands auction houses publish." : "Our fees are plus VAT at 20%, and the figures in this table include it. The typical house uses the 2.5% + VAT commission and £250 + VAT entry fee published by Midlands auction houses.")],
     ["With Assured Estates, the pack is included in the fee.", "With Assured Estates, the buyer repays the pack's cost when the lot sells."],
-    ["Buyers bid in the room, online, by phone or by proxy.", "Buyers bid online, or our team bids for them by proxy or phone for £95{V} a lot, charged only if they win."],
+    ["Buyers bid in the room, online, by phone or by proxy.", "Buyers bid online, or our team bids for them by proxy or phone for {PRX} a lot, charged only if they win."],
     ["plus our buyer fee of 1.5% + VAT (minimum £2,000 + VAT), shown beside every guide price.", "plus our buyer fee ({BR}{BY}) and a {ADM} admin fee, shown beside every guide price."],
     ["The seller's fee is deducted on completion: 1.5% plus VAT with a £2,000 minimum and no entry fee.", "The seller's fee is deducted on completion: {T} with a {TM} minimum for a traditional auction, after a {ENT} entry fee."],
-    ["Agency: 1% plus VAT, no sale no fee. Auction: 1.5% plus VAT, £2,000 minimum, no entry fee.", "Agency: 1%{V}, no sale no fee. Auction: a {ENT} entry fee, then {T} (minimum {TM}), or {CSELL} for a conditional sale."],
+    ["Agency: 1% plus VAT, no sale no fee. Auction: 1.5% plus VAT, £2,000 minimum, no entry fee.", "Agency: {AG}, no sale no fee. Auction: a {ENT} entry fee, then {T} (minimum {TM}), or {CSELL} for a conditional sale."],
     ["With Assured Estates, there is no entry fee to lose if your lot does not sell.", "With Assured Estates, an unsold lot can be re-entered once without a new entry fee."],
-    ["Our auction fee is 1.5% plus VAT with a £2,000 minimum and no entry fee; the agency is 1% plus VAT.", "Our auction fee is a {ENT} entry fee, then {T} (minimum {TM}) for a traditional auction, or {CSELL} for a conditional one; the agency is 1%{V}."],
+    ["Our auction fee is 1.5% plus VAT with a £2,000 minimum and no entry fee; the agency is 1% plus VAT.", "Our auction fee is a {ENT} entry fee, then {T} (minimum {TM}) for a traditional auction, or {CSELL} for a conditional one; the agency is {AG}."],
     ["Our auction fee is <b>1.5% + VAT for sellers and buyers, with a minimum of £2,000 + VAT</b>, and no entry fee. The minimum applies to sales up to about £133,000, which covers many homes in the city.", "Our auction fee for sellers is <b>a {ENT} entry fee, then {T} with a minimum of {TM}</b> for a traditional auction, or {CSELL} for a conditional one. The traditional minimum applies to sales up to about {TMAX}, which covers many homes in the city."],
-    ["<tr><td>£100,000</td><td>£2,000 + VAT (£2,400)</td>", "<tr><td>£100,000</td><td>{SE:100000} with the entry fee ({SEI:100000})</td>"],
-    ["<tr><td>£150,000</td><td>£2,250 + VAT (£2,700)</td>", "<tr><td>£150,000</td><td>{SE:150000} with the entry fee ({SEI:150000})</td>"],
+    ["<tr><td>£100,000</td><td>£2,000 + VAT (£2,400)</td>", "<tr><td>£100,000</td><td>" + (AMF.incl ? "{SEI:100000} with the entry fee" : "{SE:100000} with the entry fee ({SEI:100000})") + "</td>"],
+    ["<tr><td>£150,000</td><td>£2,250 + VAT (£2,700)</td>", "<tr><td>£150,000</td><td>" + (AMF.incl ? "{SEI:150000} with the entry fee" : "{SE:150000} with the entry fee ({SEI:150000})") + "</td>"],
     ["free appraisal, legal pack included, marketing, auction day, 28-day completion and a 1.5% fee with no entry fee.", "free appraisal, legal pack, marketing, auction day, 28-day completion and our fees."],
     ["</a> prepared by your solicitor and included in our fee.", "</a> prepared by your solicitor; the buyer repays its cost when the lot sells."],
     ["Four to six weeks of marketing with professional photographs, floor plan and EPC included.", "Four to six weeks of marketing with professional photographs, floor plan and EPC, covered by the {ENT} entry fee."],
     ["<li>1.5% plus VAT with a £2,000 minimum, deducted on completion.</li>\n<li>No entry fee. Nothing to pay if the property does not sell.</li>", "<li>Traditional: a {ENT} entry fee, then {T} with a {TM} minimum, deducted on completion. Conditional: {CSELL}.</li>\n<li>No commission if the property does not sell, and one free re-entry.</li>"],
     ["Photographs, floor plan, EPC and the marketing campaign are included in our 1.5% plus VAT fee.", "Photographs, floor plan, EPC and the marketing campaign are covered by our {ENT} entry fee."],
-    ["There is no entry fee, so an unsold lot costs you nothing and can be re-entered or switched to the agency at 1% plus VAT.", "An unsold lot pays no seller fee and can be re-entered once without a new entry fee, or switched to the agency at 1%{V}."],
+    ["There is no entry fee, so an unsold lot costs you nothing and can be re-entered or switched to the agency at 1% plus VAT.", "An unsold lot pays no seller fee and can be re-entered once without a new entry fee, or switched to the agency at {AG}."],
     ["Our seller fee is the same either way: 1.5% plus VAT, £2,000 minimum, no entry fee.", "For a traditional auction we charge a {ENT} entry fee, then {T} (minimum {TM}). For a conditional one we charge {CONLY}, because the buyer pays a reservation fee. Read the full <a href=\"/traditional-or-conditional-auction\">pros and cons for sellers and buyers</a>."],
-    ["You can bid in the room, online, by telephone or by proxy, depending on the auction.", "You can bid in the room, online, by telephone or by proxy, depending on the auction. At ours you bid online and can set an automatic maximum bid for free, or our team bids for you by proxy or phone for £95{V} a lot, charged only if you win."],
+    ["You can bid in the room, online, by telephone or by proxy, depending on the auction.", "You can bid in the room, online, by telephone or by proxy, depending on the auction. At ours you bid online and can set an automatic maximum bid for free, or our team bids for you by proxy or phone for {PRX} a lot, charged only if you win."],
     ["With Assured Estates the pack is included in the 1.5% plus VAT fee and every lot's pack is downloadable from its page.", "With Assured Estates every lot's pack is free to download from its page, and the buyer repays the seller's pack costs at exchange."],
   ]],
   // ---- match or beat a written quote (off until AMF.beat is true)
@@ -488,6 +511,9 @@ const AMF_RULES = [
 // The shared calculator scripts (served from /_po2/*.js, and inline on some pages).
 const AMF_JS = [
   ["au:0.015,min:2000,", "au:{TR},min:{TMN},"],
+  [/\['gc-fa','Our estate agency fee','1','1%(?: \+ VAT)?'\]/g, "['gc-fa','Our estate agency fee','1','{AG}']"],
+  [/card\('ag','Estate agency','Our fee: 1%(?: \+ VAT)?',/g, "card('ag','Estate agency','Our fee: {AG}',"],
+  [/\["Our estate agency fee, " \+ \+fa\.toFixed\(2\) \+ "%(?: \+ VAT)?"/g, '["Our estate agency fee, " + +(fa{AGX}).toFixed(2) + "%{V}"'],
   [/fu=Math\.max\(p\*F\.au,F\.min\)(?:\*\(1\+F\.vat\))?/g, "fu=(Math.max(p*F.au,F.min)+{ENTN})*{VM}"],
   [/card\('au','Auction','Our fee: 1\.5%(?: \+ VAT)?, minimum (?:£|\\u00a3)2,000(?: \+ VAT)?',\['The sale is binding when the hammer falls',/g, "card('au','Auction','Our fee: {ENT} entry fee, then {T} (minimum {TM})',['Traditional or conditional auction',"],
   [/fixes\.push\(\['gc-fu','Our auction fee','1\.5','1\.5%(?: \+ VAT)?, min (?:£|\\u00a3)2,000(?: \+ VAT)?'\]\)/g, "fixes.push(['gc-fu','Our auction fee','{TP}','{T}, min {TM}, plus {ENT} entry fee'])"],
@@ -502,14 +528,20 @@ const AMF_JS = [
 // carry " + VAT" (the ...n forms don't), {V} is " + VAT", {S:price} {SE:price} are the seller fee without / with the entry fee + VAT,
 // {SI:price} {SEI:price} {CEI:price} {BI:price} the same including VAT (CEI conditional, BI buyer fee + admin).
 function amfKeep() {
-  const p = 200000, mo = 600, open = p - amfInc(p * 0.01) - 5 * mo, auc = p - amfInc(amfSeller(p) + AMF.entry) - 2 * mo, r = (n) => amfGbp(Math.round(n / 100) * 100);
-  return `On the open market with an estate agent's fee of 1%{V}, completing in five months, you keep about ${r(open)}. At a traditional auction with our {ENTn} entry fee and ${AMF.tPct}% fee{PV}, completing in two months, you keep about ${r(auc)}.` + (auc >= open ? " If the auction price were lower, the open market would be ahead." : " The open market comes out ahead here, but an auction sale is quicker and more certain.");
+  const p = 200000, mo = 600, open = p - amfInc(amfAg(p)) - 5 * mo, auc = p - amfInc(amfSeller(p) + AMF.entry) - 2 * mo, r = (n) => amfGbp(Math.round(n / 100) * 100);
+  return `On the open market with an estate agent's fee of {AG}, completing in five months, you keep about ${r(open)}. At a traditional auction with our {ENTn} entry fee and ${AMF.tPct}% fee{PV}, completing in two months, you keep about ${r(auc)}.` + (auc >= open ? " If the auction price were lower, the open market would be ahead." : " The open market comes out ahead here, but an auction sale is quicker and more certain.");
 }
 function amfFill(s) {
   if (typeof s !== "string" || !s.includes("{")) return s;
   const v = AMF_SV ? " + VAT" : "", last = AMF.bands[AMF.bands.length - 1][1];
-  const V = { V: v, PV: AMF_SV ? ", plus VAT" : "", IV: AMF.vat ? " incl. VAT" : "", IVW: AMF.vat ? ", including VAT" : "", VM: String(1 + AMF.vat),
-    PE: AMF.vat ? "+ VAT and a " + amfGbp(AMF.entry) + " + VAT entry fee" : "+ " + amfGbp(AMF.entry) + " entry fee", EI: amfGbp(amfInc(AMF.entry)),
+  const V = { V: v, PV: AMF_SV ? ", plus VAT" : "", IV: AMF.vat ? " incl. VAT" : "", IVW: AMF.vat ? ", including VAT" : "", VM: AMF.incl ? "1" : String(1 + AMF.vat),
+    // fees.html / sell.html calculators show fee, VAT and total rows: with prices including VAT the VAT row shows the VAT inside the fee
+    VROW: AMF.incl ? "fee / 6, total = fee" : "fee * 0.2, total = fee + vat", BVROW: AMF.incl ? "bFee / 6, bTotal = bFee" : "bFee * 0.2, bTotal = bFee + bVat",
+    AG: AMF.incl ? AMF.ag.pct + "%" : "1%" + v, AGC: AMF.incl ? AMF.ag.com + "%" : "2%" + v, AGCM: AMF.incl ? amfGbp(AMF.ag.comMin) : "£5,000" + v, AGW: AMF.incl ? amfGbp(AMF.ag.wd) : "£300" + v,
+    AGR: AMF.incl ? String(AMF.ag.pct / 100) : "0.01", AGX: AMF.incl ? " * " + (1 + AMF.vat) : "",
+    XDR: amfGbp(AMF.x.drone) + v, XVI: amfGbp(AMF.x.video) + v, XPO: amfGbp(AMF.x.portal) + v, XEP: amfGbp(AMF.x.epc) + v, XFA: amfGbp(AMF.x.fast) + v, XKE: amfGbp(AMF.x.keys) + v,
+    PRX: amfGbp(AMF.x.proxy) + v, WD: amfGbp(AMF.x.wd) + v,
+    PE: AMF_SV ? "+ VAT and a " + amfGbp(AMF.entry) + " + VAT entry fee" : "+ " + amfGbp(AMF.entry) + " entry fee", EI: amfGbp(amfInc(AMF.entry)),
     Tn: AMF.tPct + "%", T: AMF.tPct + "%" + v, TP: String(AMF.tPct), TR: String(AMF.tPct / 100), TMN: String(AMF.tMin), TMn: amfGbp(AMF.tMin), TM: amfGbp(AMF.tMin) + v,
     Cn: AMF.cPct + "%", C: AMF.cPct + "%" + v, CMn: amfGbp(AMF.cMin), CM: amfGbp(AMF.cMin) + v, TMAX: amfGbp(Math.round(AMF.tMin / (AMF.tPct / 100) / 1000) * 1000),
     RPn: AMF.rPct + "%", RP: AMF.rPct + "%" + v, RMN: amfGbp(AMF.rMin), RM: amfGbp(AMF.rMin) + v,
@@ -532,9 +564,9 @@ function amfFill(s) {
   const N = { SEn: (n) => amfGbp(amfSeller(n) + AMF.entry), S: (n) => amfGbp(amfSeller(n)) + v, SE: (n) => amfGbp(amfSeller(n) + AMF.entry) + v, SI: (n) => amfGbp(amfInc(amfSeller(n))),
     SEI: (n) => amfGbp(amfInc(amfSeller(n) + AMF.entry)), CEI: (n) => amfGbp(amfInc(amfCond(n) + AMF.cEntry)),
     B: (n) => amfGbp(amfBuyerFee(n)) + v, BI: (n) => amfGbp(amfInc(amfBuyerFee(n) + AMF.admin + AMF.id)), BFI: (n) => amfGbp(amfInc(amfBuyerFee(n))),
-    BA: (n) => amfGbp(amfBuyerFee(n) + AMF.admin), BAV: (n) => amfGbp((amfBuyerFee(n) + AMF.admin) * AMF.vat),
+    BA: (n) => amfGbp(amfBuyerFee(n) + AMF.admin), BAV: (n) => amfGbp((amfBuyerFee(n) + AMF.admin) * (AMF.incl ? AMF.vat / (1 + AMF.vat) : AMF.vat)), AGP: (n) => amfGbp(amfAg(n)) + v,
     DAY: (n) => amfGbp(Math.max(5000, n * 0.1) + amfInc(amfBuyerFee(n) + AMF.admin + AMF.id)) };
-  return s.replace(/\{(V|PV|IV|IVW|VM|PE|EI|Tn|T|TP|TR|TMN|TMn|TM|Cn|C|CMn|CM|CENT|CENTn|VS|CSELL|CSHORT|CSHORTC|CONLY|CONLYC|CCOMM|AGF|AGFC|TMAX|RPn|RP|RMN|RM|B0n|B0|BR|BY|DEP|BFR|BBIG|BCAP|AI|ENT|ENTn|ENTN|ADM|ADMn|AIDN|KEEPEX)\}|\{(SEn|S|SE|SI|SEI|CEI|B|BI|BFI|BA|BAV|DAY):(\d+)\}/g,
+  return s.replace(/\{(V|PV|IV|IVW|VM|PE|EI|Tn|T|TP|TR|TMN|TMn|TM|Cn|C|CMn|CM|CENT|CENTn|VS|CSELL|CSHORT|CSHORTC|CONLY|CONLYC|CCOMM|AGF|AGFC|VROW|BVROW|AG|AGC|AGCM|AGW|AGR|AGX|XDR|XVI|XPO|XEP|XFA|XKE|PRX|WD|TMAX|RPn|RP|RMN|RM|B0n|B0|BR|BY|DEP|BFR|BBIG|BCAP|AI|ENT|ENTn|ENTN|ADM|ADMn|AIDN|KEEPEX)\}|\{(SEn|S|SE|SI|SEI|CEI|B|BI|BFI|BA|BAV|AGP|DAY):(\d+)\}/g,
     (m, k, f, n) => k ? (k === "KEEPEX" ? amfFill(amfKeep()) : V[k]) : N[f](+n));
 }
 // Old text as a pattern that also finds it once the VAT block has taken "+ VAT", "plus VAT" or a "(£x)" total out.
@@ -618,7 +650,7 @@ ${AMB_GRID([["/fees#fee-comparison", "Our fees, and how they compare", "Every au
 <p>We sell across Staffordshire, the West Midlands and Warwickshire. Read about selling at auction where you are:</p>
 <div class="ah-towns">${AMB_TOWNS.map(([s, n]) => `<a href="/property-auction-${s}">${n}</a>`).join("")}</div>
 <h2 id="h7">Quick answers</h2>
-<h3>Do I need to be there in person?</h3><p>No. Our auctions are timed and online, so you bid from your phone or computer. You can set a maximum bid and the system bids for you, or our team can bid for you by proxy or phone for £95{V} a lot, charged only if you win.</p>
+<h3>Do I need to be there in person?</h3><p>No. Our auctions are timed and online, so you bid from your phone or computer. You can set a maximum bid and the system bids for you, or our team can bid for you by proxy or phone for {PRX} a lot, charged only if you win.</p>
 <h3>Is a winning bid binding?</h3><p>On a traditional lot, yes: contracts are exchanged when bidding ends, and you pay the deposit and fees that day. On a conditional lot you pay the reservation fee when bidding ends and must exchange contracts within ${AMB_D} days.</p>
 <h3>What happens if someone bids at the last minute?</h3><p>Late bids add time, so a lot only closes once bidding has stopped. Nobody can snatch a lot in the final second.</p>
 <h3>What does it cost to sell?</h3><p>For a traditional auction, a {ENT} entry fee when your lot is listed, which covers photos, the floor plan and marketing, then {T} (minimum {TM}) from the sale money on completion. For a conditional auction, {CONLY}.{AGF} You also pay your solicitor for the legal pack, and the buyer repays that when the lot sells. If you don't have a solicitor, we can arrange the legal pack for you.</p>
@@ -632,7 +664,7 @@ ${AMB_GRID([["/fees#fee-comparison", "Our fees, and how they compare", "Every au
     meta: "<span><b>Assured Estates</b></span><span>Updated 22 December 2026</span>",
     toc: [["t1", "The difference in a minute"], ["t2", "For sellers"], ["t3", "For buyers"], ["t4", "What each one costs"], ["t5", "Which should I choose?"], ["t6", "Quick answers"]],
     body: () => {
-      const P = 150000, g = amfGbp, v = AMF_SV ? " + VAT" : "", t = (n) => AMF_SV ? g(n) + v : g(amfInc(n)), pv = AMF.vat && !AMF_SV ? ", plus VAT" : "";
+      const P = 150000, g = amfGbp, v = AMF_SV ? " + VAT" : "", t = (n) => AMF_SV ? g(n) + v : g(amfInc(n)), pv = AMF_PLUS && !AMF_SV ? ", plus VAT" : "";
       const pc = (pros, cons) => `<div class="pc-grid"><div class="pc"><h4>Pros</h4><ul>${pros.map((x) => `<li>${x}</li>`).join("")}</ul></div><div class="pc pc-con"><h4>Cons</h4><ul>${cons.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
       const cFee = (AMF.cPct ? "Lower commission: {CONLY}." : "A lower cost to you: {CONLY}, because the buyer's reservation fee pays for the sale.") + "{AGF}";
       return `<style>.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 8px}.pc{border:1px solid var(--line);padding:16px 18px}.pc h4{margin:0 0 6px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}.pc h4::before{content:"+ ";}.pc-con h4::before{content:"− ";}.pc ul{margin:0;padding-left:18px}.pc li{margin:6px 0}.ah-tab{overflow-x:auto}.ah-tab table{min-width:520px}@media (max-width:980px){.pc-grid{grid-template-columns:1fr}}</style>
@@ -701,7 +733,7 @@ ${pc([`Time to arrange a mortgage: you have ${AMB_D} days to exchange, so you ca
 <h2 id="c5">Bid fairly</h2>
 <ul><li>No bids placed to push up the price, whether for the seller or anyone else.</li><li>No agreements with other bidders not to bid against each other, or to share a lot afterwards.</li><li>No bidding from more than one account, and no false or misleading information.</li><li>No attempts to interfere with the website, the bidding or other bidders.</li></ul>
 <h2 id="c6">Proxy and phone bids</h2>
-<ul><li>Our team can bid for you by proxy or by phone for £95{V} a lot, charged only if you win.</li><li>You must be registered and ID-checked first, and sign our form giving the lot and your maximum.</li><li>We bid up to your maximum and no further. Phone calls are recorded.</li><li>A bid we place for you binds you just as if you had placed it yourself. We do our best to reach you, but we can't guarantee to.</li></ul>
+<ul><li>Our team can bid for you by proxy or by phone for {PRX} a lot, charged only if you win.</li><li>You must be registered and ID-checked first, and sign our form giving the lot and your maximum.</li><li>We bid up to your maximum and no further. Phone calls are recorded.</li><li>A bid we place for you binds you just as if you had placed it yourself. We do our best to reach you, but we can't guarantee to.</li></ul>
 <h2 id="c7">How lots close</h2>
 <ul><li>Each lot closes at its set time, unless a late bid adds time. Keep the lot page open near the end.</li><li>If the website has a fault, we may pause a lot, extend it or run its bidding again.</li></ul>
 <h2 id="c8">Respect people and property</h2>
