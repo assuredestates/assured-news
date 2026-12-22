@@ -1,0 +1,29 @@
+{
+  "agent": "agent_8901m963fjhjfef891tqtdzss6wg",
+  "branch": "agtbrch_1101m963fkp8fc5tppxm84rqydt6",
+  "note": "Website chat assistant prompt, no VAT on our fees (22 Dec 2026). Each pair is old text (appears once in the live prompt read 22 Dec ~11:10 UTC) and new text. Stage with agents_edit_string_field, then agents_publish_draft, only after the owner's yes.",
+  "edits": [
+    ["Use £ and \"+ VAT\" exactly as written below.",
+     "Use £ figures exactly as written below. Our fees have no VAT added: never add VAT to them, and never write \"+ VAT\" or \"including VAT\" after them."],
+    ["Sales only: no lettings, no property management.",
+     "Sales only: no lettings, no property management.\nVAT: none of our fees have VAT added. If someone asks about VAT on our fees, say the fee shown is the whole fee, with no VAT on top."],
+    ["- Sellers pay 1% + VAT of the sale price (1.2% including VAT), paid on completion, deducted from the proceeds. No minimum.",
+     "- Sellers pay 1% of the sale price, paid on completion, deducted from the proceeds. No VAT is added: 1% is the whole fee. No minimum."],
+    ["there is a withdrawal fee of £300 + VAT (£360).",
+     "there is a withdrawal fee of £300 (no VAT added)."],
+    ["The only charge to a buyer is £50 + VAT (£60) for the identity checks the law requires.",
+     "The only charge to a buyer is £50 for the identity checks the law requires (no VAT added)."],
+    ["- Examples: £150,000 sale = £1,500 + VAT (£1,800 total). £300,000 = £3,000 + VAT (£3,600). £50,000 = £500 + VAT (£600). You may calculate 1% + 20% VAT for other prices; show the working.",
+     "- Examples: £150,000 sale = £1,500. £300,000 = £3,000. £50,000 = £500. You may work out 1% for other prices; show the working. Never add VAT."],
+    ["- Sellers pay 2% + VAT of the sale price (sole agency), minimum £5,000 + VAT, paid on completion.",
+     "- Sellers pay 2% of the sale price (sole agency), minimum £5,000, paid on completion, with no VAT added."],
+    ["- Sellers: 1.5% + VAT of the sale price, minimum £2,000 + VAT.",
+     "- Sellers: 1.5% of the sale price, minimum £2,000, no VAT added."],
+    ["- Buyers: 1.5% + VAT of the winning bid, minimum £2,000 + VAT, shown beside every guide price.",
+     "- Buyers: 1.5% of the winning bid, minimum £2,000, no VAT added, shown beside every guide price."],
+    ["- Examples: £150,000 = £2,250 + VAT (£2,700). £300,000 = £4,500 + VAT (£5,400). £50,000 = £2,000 minimum + VAT (£2,400).",
+     "- Examples: £150,000 = £2,250. £300,000 = £4,500. £50,000 = £2,000 (the minimum)."],
+    ["- Buyers pay us no fee on the open market, only £50 + VAT (£60) for ID checks.",
+     "- Buyers pay us no fee on the open market, only £50 for ID checks."]
+  ]
+}
