@@ -387,8 +387,18 @@ const AMF_RULES = [
     ["Ours will be free to download.", "Ours will be free to download, and the buyer repays the seller's pack costs at exchange."],
     ["Auction is 1.5% + VAT, minimum £2,000 + VAT. Every fee is on our", "Auction is from {CENT} for sellers. Every fee is on our"],
     ["registering to bid, ID checks, the 1.5% + VAT buyer fee, guide and reserve prices", "registering to bid, ID checks, buyer fees, guide and reserve prices"],
-    ["If you buy, you pay us a fee of 1.5% of the purchase price, plus VAT, with a minimum of £2,000 + VAT. It is shown beside every guide price. There is no separate buyer's premium or administration charge on top.", `If you buy a traditional lot, you pay us a buyer fee${AMF.bPct ? " of " : " set by the price: "}${AMF_BANDS}. If you buy a conditional lot, you pay a reservation fee of {RP} of the price, minimum {RM}, instead. On every lot you also pay a {ADM} admin fee. Every fee is shown beside the guide price.`],
+    ["If you buy, you pay us a fee of 1.5% of the purchase price, plus VAT, with a minimum of £2,000 + VAT. It is shown beside every guide price. There is no separate buyer's premium or administration charge on top.", `If you buy a traditional lot, you pay us ${AMF_FLAT ? "a flat buyer fee of " + AMF_BANDS.replace(/^a flat /, "") : "a buyer fee " + (AMF.bPct ? "of " : "set by the price: ") + AMF_BANDS}. If you buy a conditional lot, you pay a reservation fee of {RP} of the price, minimum {RM}, instead. On every lot you also pay a {ADM} admin fee. Every fee is shown beside the guide price. The seller's legal pack costs, which you repay at exchange, are shown in the legal pack.`],
     ["and our buyer fee, on the day.", "and our buyer fee and admin fee, on the day."],
+  ]],
+  // ---- /auction-terms only: ID checks, both auction types when you win, the date
+  [(p) => p === "/auction-terms", [
+    ["which are carried out for us by Coadjute. We may ask for proof of funds.", "which are carried out through our online auction platform at no charge to you. We may ask for proof of funds."],
+    ["<li><b>Arrange your funding</b> before the auction. If you win, you are legally bound to complete.</li>", `<li><b>Arrange your funding</b> before the auction. If you win a traditional lot, you are legally bound to complete. If you win a conditional lot, you must exchange contracts within ${AMB_D} days.</li>`],
+    ["<li>When the lot is sold to you, contracts are exchanged and you are legally bound to buy.</li>", "<li><b>At a traditional auction,</b> contracts are exchanged when bidding ends and you are legally bound to buy.</li>"],
+    ["<li>You pay the deposit set out in the conditions of sale for that lot (usually 10% of the price), and our buyer fee and admin fee, on the day.</li>", "<li>You pay a holding deposit, our buyer fee and the admin fee by card when the lot ends, and the rest of the deposit set out in the conditions of sale (usually 10% of the price) by 12 noon on the next working day.</li>"],
+    ["<li>If you fail to complete, you may lose your deposit and be liable for the seller's losses.</li>", `<li>If you fail to complete, you may lose your deposit and be liable for the seller's losses.</li>\n<li><b>At a conditional auction,</b> you pay the reservation fee and the admin fee by card when the lot ends, and the property is reserved for you. Contracts must be exchanged within ${AMB_D} days, when you pay the deposit. If you don't exchange in time and it isn't the seller's fault, you lose the reservation fee and admin fee.</li>`],
+    ["<span>Updated 1 December 2026</span>", "<span>Updated 22 December 2026</span>"],
+    ["<p>Last updated 1 December 2026.</p>", "<p>Last updated 22 December 2026.</p>"],
   ]],
   // ---- calculators
   [(p) => p === "/calculators" || p.startsWith("/calculators/"), [
