@@ -73,7 +73,7 @@ function median(v) {
 
 // src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
-var DATA_CACHE_V = "3";
+var DATA_CACHE_V = "4";
 async function dataJson(env, path, fetchImpl) {
   const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
   const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
