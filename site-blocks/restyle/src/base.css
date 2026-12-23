@@ -1,5 +1,5 @@
 /* Restyle v1: colours, type and layout. Our own code and wording. */
-:root{--ink:#1E2328;--paper:#fff;--mute:#56606A;--line:#D8DDE2;--soft:#F1F3F5;--band:#2F4558;--on-band:#fff;--wm:#2F4558;--btn:#2F4558;--btn-ink:#fff;--pop:#2F4558;--panel:#1E2328;--door:#fff;--door-ink:#1E2328;--auc:#1E2328;--auc-ink:#fff;--serif:"Gilda Display",Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,4.2vw,64px)}
+:root{--ink:#1E2328;--paper:#fff;--mute:#56606A;--line:#D8DDE2;--soft:#F1F3F5;--band:#2F4558;--on-band:#fff;--wm:#2F4558;--btn:#2F4558;--btn-ink:#fff;--pop:#2F4558;--panel:#1E2328;--door:#fff;--door-ink:#1E2328;--auc:#1E2328;--auc-ink:#fff;--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:DM Sans,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,4.2vw,64px)}
 /* Assured Estates: look v7 mock-up. Our own code and wording; layout ideas only from reference sites. */
 .hx-home *,.hx-hdr *,.hx-panel *{box-sizing:border-box}
 .hx-home{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -271,14 +271,14 @@ a.hx-bar{padding:0 26px}
 .hx-name .hx-wm{display:block;height:40px;width:auto}@media (max-width:860px){.hx-name .hx-wm{height:32px}}
 .hx-sold,.hx-ours{padding:96px 6vw;border-top:1px solid var(--line,#D8DDE2)}
 .hx-sold-head{max-width:760px;margin:0 auto 40px;text-align:center}
-.hx-sold-head h2{font-family:"Gilda Display",serif;font-weight:400;font-size:clamp(34px,4vw,54px);margin:6px 0 12px;letter-spacing:-.01em}
+.hx-sold-head h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,54px);margin:6px 0 12px;letter-spacing:-.01em}
 .hx-sold-head p{color:var(--mute,#56606A);margin:0}
 .hx-sold-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
-.hx-sold-tabs button{font:500 14px Inter,sans-serif;border:1px solid var(--line,#D8DDE2);background:#fff;color:var(--ink);padding:9px 16px;border-radius:2px;cursor:pointer}
+.hx-sold-tabs button{font:500 14px DM Sans,sans-serif;border:1px solid var(--line,#D8DDE2);background:#fff;color:var(--ink);padding:9px 16px;border-radius:2px;cursor:pointer}
 .hx-sold-tabs button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
 .hx-sold-grid,.hx-ours-grid{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#D8DDE2);border:1px solid var(--line,#D8DDE2)}
 .hx-sold-card,.hx-ours-card{background:#fff;padding:28px 26px}
-.hx-sold-price{font-family:"Gilda Display",serif;font-size:34px;margin:0 0 8px;color:var(--ink)}
+.hx-sold-price{font-family:Fraunces,serif;font-size:34px;margin:0 0 8px;color:var(--ink)}
 .hx-sold-st{font-weight:600;margin:0 0 4px}
 .hx-sold-meta,.hx-sold-date{color:var(--mute,#56606A);font-size:14px;margin:0 0 4px}
 .hx-sold-date{margin-top:14px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
@@ -288,7 +288,7 @@ a.hx-bar{padding:0 26px}
 .hx-ours-card{border:1px solid var(--line,#D8DDE2);padding:0 0 24px}
 .hx-ours-card p{padding:0 24px}
 .hx-ours-img{position:relative;aspect-ratio:4/3;background:var(--soft,#F1F3F5);margin-bottom:22px}
-.hx-ours-tag{position:absolute;left:0;top:18px;background:var(--btn);color:#fff;font:600 13px Inter;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px}
+.hx-ours-tag{position:absolute;left:0;top:18px;background:var(--btn);color:#fff;font:600 13px DM Sans;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px}
 .hx-ours-ex{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
 .hx-ours-g{color:var(--btn);font-weight:600;font-size:14px;margin-top:12px}
 @media(max-width:900px){.hx-sold-grid{grid-template-columns:minmax(0,1fr)}.hx-sold,.hx-ours{padding:64px 20px}.hx-sold-price{font-size:28px}}

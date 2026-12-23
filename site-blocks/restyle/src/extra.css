@@ -117,7 +117,7 @@ html.rs .hx-home .hx-sold-head .hx-eyebrow{color:var(--mute);opacity:1}
 .hx-calc{padding:clamp(48px,7vw,96px) 5vw;background:#F3F4F6}
 .hx-calc-in{max-width:980px;margin:0 auto}
 .hx-calc .gc{max-width:none;margin:0;padding:clamp(22px,3.4vw,44px);border:1px solid var(--line,#D9DDE2)}
-.hx-calc .gc h2.gc-h{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em;margin:10px 0 8px}
+.hx-calc .gc h2.gc-h{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em;margin:10px 0 8px}
 .hx-calc .gc .gc-p{margin:0 0 22px}
 .hx-calc .gc label{display:block;margin:0 0 14px}
 .hx-calc .gc ul.gc-rows{margin:14px 0;padding:0;list-style:none}
@@ -143,7 +143,7 @@ a.hx-in:hover{text-decoration-thickness:2px!important}
 .hx-search-in{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(70px,9vh,120px) var(--pad) 80px;max-width:1180px;margin:0 auto}
 .hx-search-x{position:fixed;top:22px;right:var(--pad);width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;z-index:2}
 .hx-search-x svg{width:22px;height:22px}
-.hx-search-h{font-family:"Gilda Display",Georgia,serif!important;font-weight:400!important;font-size:clamp(34px,4.6vw,60px)!important;line-height:1.05!important;letter-spacing:-.01em;margin:0 0 26px;color:var(--ink)}
+.hx-search-h{font-family:Fraunces,Georgia,serif!important;font-weight:400!important;font-size:clamp(34px,4.6vw,60px)!important;line-height:1.05!important;letter-spacing:-.01em;margin:0 0 26px;color:var(--ink)}
 .hx-search-box{display:flex;align-items:center;gap:14px;border:1px solid var(--ink);padding:0 20px;height:68px;background:#fff}
 .hx-search-box svg{width:24px;height:24px;flex:none;color:var(--mute)}
 .hx-search-box input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;font:400 19px/1.2 var(--sans);color:var(--ink);height:100%;padding:0;-webkit-appearance:none;appearance:none}
@@ -190,7 +190,7 @@ html.hx-searching,html.hx-searching body{overflow:hidden}
 .hx-home :is(.hx-ours-grid,.hx-sold-grid)>[hidden]{display:none!important}
 }
 /* chat orb bubble */
-.hx-askb{position:fixed;z-index:2147483601;transform:translate(6px,-50%);background:#1E2328;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 14px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hx-askb{position:fixed;z-index:2147483601;transform:translate(6px,-50%);background:#1E2328;color:#fff;font:600 14px/1 DM Sans,system-ui,sans-serif;padding:11px 14px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .hx-askb::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#1E2328;transform:translateY(-50%) rotate(45deg)}
 .hx-askb.on{opacity:1;transform:translate(0,-50%)}
 /* buttons: smooth colour change and slight lift on hover, site-wide (thanby 21 Dec 2026) */
@@ -275,7 +275,7 @@ html.rs .nv .nv-p:not(.two) .nv-f{min-height:260px!important}
 /* auctions dropdown with "Sell at auction if..." scenarios (thanby 21 Dec 2026) */
 .nv-p.three{width:1040px;grid-template-columns:1fr 1fr 240px;left:-50px}
 .nv-p.three .nv-sc{border-left:1px solid #E4E7EA;align-content:start!important;gap:0}
-.nv-p.three .nv-sh{margin:2px 10px 8px;font:600 11px/1.2 var(--sans,Inter,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
+.nv-p.three .nv-sh{margin:2px 10px 8px;font:600 11px/1.2 var(--sans,DM Sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
 html.rs .nv .nv-p.three .nv-s{padding:7px 10px!important;min-height:0!important}
 html.rs .nv .nv-p.three .nv-s strong{font-size:14px!important}
 html.rs .nv .nv-p.three .nv-s em{font-size:12.5px!important}
@@ -285,7 +285,7 @@ html.rs .nv .nv-p.three .nv-ls:first-child{align-content:start!important;padding
 @media (min-width:861px){html.rs .aua-cta{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;align-self:center;width:max-content}}
 html.rs .aua-cta .aua-link{display:none!important}
 /* tables: one tidy style on every main-site page (thanby 21 Dec 2026 "can make the tabeles look a lot nicer", "on every page") */
-html.rs main table:not(.rs-x):not(.rp-tb){width:100%!important;border-collapse:separate!important;border-spacing:0!important;border:1px solid #DADDE1!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 2px rgba(30,35,40,.04),0 8px 24px -12px rgba(30,35,40,.12)!important;margin:28px 0!important;font-family:Inter,system-ui,-apple-system,sans-serif!important;font-size:15px!important;line-height:1.5!important;color:#1E2328!important;font-variant-numeric:tabular-nums!important}
+html.rs main table:not(.rs-x):not(.rp-tb){width:100%!important;border-collapse:separate!important;border-spacing:0!important;border:1px solid #DADDE1!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 2px rgba(30,35,40,.04),0 8px 24px -12px rgba(30,35,40,.12)!important;margin:28px 0!important;font-family:DM Sans,system-ui,-apple-system,sans-serif!important;font-size:15px!important;line-height:1.5!important;color:#1E2328!important;font-variant-numeric:tabular-nums!important}
 html.rs main table:not(.rs-x):not(.rp-tb) caption{caption-side:top!important;text-align:left!important;padding:0 0 10px!important;font-weight:600!important;color:#56606A!important;font-size:14px!important}
 html.rs main table:not(.rs-x):not(.rp-tb) th,html.rs main table:not(.rs-x):not(.rp-tb) td{padding:15px 20px!important;border:0!important;border-bottom:1px solid #ECEEF1!important;vertical-align:top!important;background:transparent!important;color:inherit!important}
 html.rs main table:not(.rs-x):not(.rp-tb) thead th,html.rs main table:not(.rs-x):not(.rp-tb) thead td,html.rs main table:not(.rs-x):not(.rp-tb) tr:first-child:not(:has(td))>th{background:#F3F5F7!important;color:#2F4558!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;border-bottom:1px solid #DADDE1!important;padding-top:13px!important;padding-bottom:13px!important}
@@ -305,7 +305,7 @@ html.rs main table:not(.rs-x):not(.rp-tb) tr:last-child>:first-child{border-bott
 html.rs main table:not(.rs-x):not(.rp-tb) tr:last-child>:last-child{border-bottom-right-radius:13px!important}
 html.rs main table:not(.rs-x):not(.rp-tb) thead+tbody tr:first-child>*{border-radius:0!important}
 /* link band above the footer: bold column headings (thanby 21 Dec 2026 "selling,house prices, claculators, areas needs to be bold") */
-html.rs body .gl-band .gl-bin h2:not(#x):not(#y){font-family:Inter,system-ui,-apple-system,sans-serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:0!important;color:#1E2328!important}
+html.rs body .gl-band .gl-bin h2:not(#x):not(#y){font-family:DM Sans,system-ui,-apple-system,sans-serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:0!important;color:#1E2328!important}
 /* tables already inside a sideways-scroll box (e.g. .gi-sc): no extra gap or second scroller */
 html.rs main [role=region]>table:not(.rs-x):not(.rp-tb),html.rs main .gi-sc>table:not(.rs-x):not(.rp-tb){margin:0!important;display:table!important;box-shadow:none!important}
 /* dropdowns: more breathing room (thanby 21 Dec 2026 "maybe a bigger gap here looks clustered") */
@@ -320,19 +320,19 @@ html.rs .nv .nv-p.three .nv-sc{padding-left:30px}
 }
 /* News heading: latest editions (thanby 21 Dec 2026) */
 .nv-news .nv-p{width:820px;grid-template-columns:1fr 260px}
-.nv-news .nv-sh{margin:0 16px 6px;font:600 11px/1.2 var(--sans,Inter,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
+.nv-news .nv-sh{margin:0 16px 6px;font:600 11px/1.2 var(--sans,DM Sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
 html.rs .nv .nv-ed{align-items:center}
 html.rs .nv .nv-ed::after{display:none}
 .nv-th{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:10px;background:#E4E7EA}
-html.rs .nv .nv-ed small{display:block;font:600 11.5px/1.3 var(--sans,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#5B636B!important;margin-bottom:4px}
+html.rs .nv .nv-ed small{display:block;font:600 11.5px/1.3 var(--sans,DM Sans,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#5B636B!important;margin-bottom:4px}
 html.rs .nv .nv-ed strong{font-size:15px!important;line-height:1.35!important}
 .nv-more{display:flex;gap:22px;margin:10px 16px 0;padding-top:14px;border-top:1px solid #E4E7EA}
-html.rs .nv .nv-more a{font:600 14px/1.3 var(--sans,Inter,sans-serif);color:#2F4558!important;text-decoration:underline!important;text-underline-offset:3px}
+html.rs .nv .nv-more a{font:600 14px/1.3 var(--sans,DM Sans,sans-serif);color:#2F4558!important;text-decoration:underline!important;text-underline-offset:3px}
 html.rs .nv .nv-more a:hover{color:#1E2328!important}
 /* header icon hover labels, same look as the chat orb bubble (thanby 21 Dec 2026) */
 @media (hover:hover) and (min-width:701px){
 html.rs .hx-hdr [data-tip]{position:relative}
-html.rs .hx-hdr [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,-4px);background:#1E2328;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:10px 13px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:60}
+html.rs .hx-hdr [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,-4px);background:#1E2328;color:#fff;font:600 13px/1 DM Sans,system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:10px 13px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:60}
 html.rs .hx-hdr [data-tip]::before{content:"";position:absolute;top:calc(100% + 7px);left:50%;width:10px;height:10px;background:#1E2328;transform:translate(-50%,-4px) rotate(45deg);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:61}
 html.rs .hx-hdr [data-tip]:hover::after,html.rs .hx-hdr [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 html.rs .hx-hdr [data-tip]:hover::before,html.rs .hx-hdr [data-tip]:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg)}
@@ -359,7 +359,7 @@ html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}@media 
 .rs-mapx .rs-map-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .rs-mapx .rs-map-ring{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(47,69,88,.10);border:2px solid rgba(47,69,88,.55);pointer-events:none}
 .rs-mapx .rs-map-btns{position:absolute;left:14px;top:14px;bottom:auto;gap:8px;z-index:2}
-.rs-chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#fff;color:#1E2328;border:0;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14px/1 var(--sans,Inter,sans-serif);cursor:pointer;transition:background .2s,color .2s}
+.rs-chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#fff;color:#1E2328;border:0;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14px/1 var(--sans,DM Sans,sans-serif);cursor:pointer;transition:background .2s,color .2s}
 .rs-chip:hover,.rs-chip[aria-pressed=true]{background:#1E2328;color:#fff}
 .rs-mapx iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;z-index:1}
 .rs-mapx.rs-map-on .rs-map-img,.rs-mapx.rs-map-on .rs-map-ring{visibility:hidden}
@@ -368,7 +368,7 @@ html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}@media 
 /* recently sold nearby across the whole patch: area chips, then a row of town chips (21 Dec 2026) */
 .hx-sold2 .hx-sold-towns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .hx-sold2 .hx-sold-towns[hidden],.hx-sold2 .hx-sold-towns button[hidden]{display:none}
-.hx-sold2 .hx-sold-towns button{font:500 13px var(--sans,Inter,sans-serif);border:0;border-bottom:1px solid transparent;background:none;color:var(--mute,#56606A);padding:6px 10px;cursor:pointer;border-radius:0}
+.hx-sold2 .hx-sold-towns button{font:500 13px var(--sans,DM Sans,sans-serif);border:0;border-bottom:1px solid transparent;background:none;color:var(--mute,#56606A);padding:6px 10px;cursor:pointer;border-radius:0}
 .hx-sold2 .hx-sold-towns button:hover{color:var(--ink)}
 .hx-sold2 .hx-sold-towns button.on{color:var(--ink);border-bottom-color:var(--ink)}
 .hx-sold2 .hx-sold-grid{display:grid}

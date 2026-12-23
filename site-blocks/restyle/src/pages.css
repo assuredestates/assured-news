@@ -83,7 +83,7 @@ main.hb .closer h2{font-family:var(--serif)!important;font-weight:400!important}
 /* portal logos above the footer (21 Dec 2026) */
 .pt-band-portals{background:#fff;border-top:1px solid #E4E7EA;padding:34px 24px}
 .pt-band-portals .pt-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.pt-band-portals p{margin:0;font:600 12px/1 var(--sans,Inter,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
+.pt-band-portals p{margin:0;font:600 12px/1 var(--sans,DM Sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#5B636B}
 .pt-logos{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
 .pt-logos svg,.pt-logos img{display:block;width:auto}
 .pt-rm{height:28px}.pt-zp{height:22px}.pt-pl{height:40px}.pt-pf{height:38px}

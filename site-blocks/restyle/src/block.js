@@ -24,7 +24,7 @@ const RS_HOME = __HOME__;
 const RS_JS = __JS__;
 const RS_SOLD = __SOLD__;
 const RS_WM = (/<svg class="hx-wm"[\s\S]*?<\/svg>/.exec(RS_HDR) || [""])[0];
-const RS_FONT_URL = "https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;400;500;600;700&display=swap";
+const RS_FONT_URL = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..700&display=swap";
 // one font sheet, loaded without holding up the first paint (RS_FAST false = the old blocking link)
 const RS_FAST = true;
 // shorter homepage: six of our sold cards, three Land Registry sales a town (false = all of them)
@@ -57,8 +57,11 @@ function rsColours(t) {
   // square corners; circles (50%) stay round
   t = t.replace(/border-radius(\s*:\s*)([^;}"'\\<]+)/g, (m, c, v) => (/50%/.test(v) || /^0(\s|!|$)/.test(v.trim()) ? m : "border-radius" + c + "0" + (/!\s*important/.test(v) ? "!important" : "")));
   // type
-  t = t.replace(/(["'])Schibsted Grotesk\1/g, "Inter").replace(/(?<!@font-face\{)font-family:Montserrat/g, "font-family:Inter");
-  t = t.replace(/family=Schibsted\+Grotesk:wght@400;500;600;700;800&(?:amp;)?family=Spline\+Sans\+Mono:wght@500/g, "family=Gilda+Display&family=Inter:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@500");
+  t = t.replace(/(["'])Schibsted Grotesk\1/g, "DM Sans").replace(/(?<!@font-face\{)font-family:Montserrat/g, "font-family:DM Sans");
+  t = t.replace(/family=Schibsted\+Grotesk:wght@400;500;600;700;800&(?:amp;)?family=Spline\+Sans\+Mono:wght@500/g, "family=Fraunces:opsz,wght@9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..700&family=Spline+Sans+Mono:wght@500");
+  // fonts (23 Dec 2026, Thanby picked Fraunces headings + DM Sans text): rename the old families wherever other blocks set them
+  t = t.replace(/\\?["']Gilda Display\\?["']/g, "Fraunces").replace(/Gilda Display/g, "Fraunces").replace(/family=Gilda\+Display&(?:amp;)?family=Inter:wght@300;400;500;600;700/g, "family=Fraunces:opsz,wght@9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..700");
+  t = t.replace(/(font(?:-family)?\s*:[^;{}<]*?)\bInter\b(?=\s*[,;!}])/g, "$1DM Sans").replace(/(--sans\s*:\s*)Inter\b/g, "$1DM Sans").replace(/(var\(--sans,\s*)Inter\b/g, "$1DM Sans");
   return t;
 }
 function rsEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -337,24 +340,24 @@ function rsAuc(h) {
 const RS_AUP = true;
 const RS_AUP_CSS = `figure.ae-hero-img{display:none!important}
 .aup-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid #D8DDE2;padding:8px;margin:10px 0 18px;background:#fff}
-.aup-bar b{background:#1E2328;color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;margin-right:8px}
-html.rs body .aup-bar a:not(#x){font:600 14.5px/1 Inter,sans-serif;color:#1E2328;text-decoration:none;padding:10px 12px}
+.aup-bar b{background:#1E2328;color:#fff;font:600 12px/1 DM Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;margin-right:8px}
+html.rs body .aup-bar a:not(#x){font:600 14.5px/1 DM Sans,sans-serif;color:#1E2328;text-decoration:none;padding:10px 12px}
 html.rs body .aup-bar a.on:not(#x){background:#1E2328;color:#fff}
 .aup-bar .sp{flex:1}
 .aup-hero{position:relative;color:#fff;padding:56px 48px 0;background-color:#14181C;background-repeat:no-repeat;background-size:100% 100%,auto 100%;background-position:0 0,right top;margin:0 0 22px;background-image:linear-gradient(90deg,rgba(20,24,28,1) 0%,rgba(20,24,28,1) 34%,rgba(20,24,28,.55) 52%,rgba(20,24,28,0) 68%),url(/sold-media/pitcairn-road-smethwick/01.jpg)}
-.aup-hero .aup-pill{display:inline-block;background:#fff;color:#1E2328;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px}
+.aup-hero .aup-pill{display:inline-block;background:#fff;color:#1E2328;font:600 11.5px/1 DM Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px}
 html.rs body .aup-hero h1:not(#x):not(#y){color:#fff;font-size:54px;line-height:1.05;margin:18px 0 14px;max-width:520px}
 html.rs body .aup-hero p.aup-lede:not(#x){color:#E6EAEE;font-size:18px;line-height:1.5;max-width:480px;margin:0 0 26px}
 .aup-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;max-width:520px}
-html.rs body .aup-btns a:not(#x){display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 Inter,sans-serif;padding:17px 24px;text-decoration:none;border:1px solid #fff}
+html.rs body .aup-btns a:not(#x){display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 DM Sans,sans-serif;padding:17px 24px;text-decoration:none;border:1px solid #fff}
 html.rs body .aup-btns a.p:not(#x){background:#fff;color:#1E2328}
 html.rs body .aup-btns a.s:not(#x){background:#2F4558;border-color:#2F4558;color:#fff}
 html.rs body .aup-btns a.g:not(#x){background:transparent;color:#fff}
 .aup-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#14181C;margin:0 -48px;border-top:1px solid rgba(255,255,255,.18)}
 .aup-dates div{padding:18px 24px 20px 48px;border-right:1px solid rgba(255,255,255,.14)}
 .aup-dates div:last-child{border-right:0}
-.aup-dates small{display:block;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C9D3DC;margin-bottom:8px}
-.aup-dates b{display:block;font-family:"Gilda Display",Georgia,serif!important;font-weight:400!important;font-size:22px;line-height:1.2;color:#fff}
+.aup-dates small{display:block;font:600 11.5px/1 DM Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C9D3DC;margin-bottom:8px}
+.aup-dates b{display:block;font-family:Fraunces,Georgia,serif!important;font-weight:400!important;font-size:22px;line-height:1.2;color:#fff}
 .aup-dates span{display:block;font-size:14px;color:#C9D3DC;margin-top:4px}
 .aup-how{margin:34px 0 10px}
 html.rs body .aup-how h2:not(#x):not(#y){font-size:34px;margin:0 0 6px}
@@ -363,16 +366,16 @@ html.rs body .aup-how h2:not(#x):not(#y){font-size:34px;margin:0 0 6px}
 .aup-ex figure{margin:0;border:1px solid #D8DDE2;background:#fff;display:flex;flex-direction:column}
 .aup-ex .im{position:relative;height:300px;overflow:hidden;background:#F1F3F5;border-bottom:1px solid #D8DDE2}
 .aup-ex .im img{width:100%;display:block}
-.aup-ex figure>i{display:block;background:#1E2328;color:#fff;font:600 10.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
+.aup-ex figure>i{display:block;background:#1E2328;color:#fff;font:600 10.5px/1 DM Sans,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
 .aup-rel{border:1px solid #D8DDE2;margin:18px 0}
-.aup-rel>summary{cursor:pointer;font:600 17px/1 Inter,sans-serif;color:#1E2328;padding:18px 16px}
+.aup-rel>summary{cursor:pointer;font:600 17px/1 DM Sans,sans-serif;color:#1E2328;padding:18px 16px}
 .aup-rel>section{padding:0 16px 8px}
 .aup-ex figcaption{padding:14px 16px 18px}
-.aup-ex figcaption small{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2F4558}
-.aup-ex figcaption b{display:block;font:600 17px/1.25 Inter,sans-serif;color:#1E2328;margin:8px 0 6px}
+.aup-ex figcaption small{font:600 11.5px/1 DM Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2F4558}
+.aup-ex figcaption b{display:block;font:600 17px/1.25 DM Sans,sans-serif;color:#1E2328;margin:8px 0 6px}
 .aup-ex figcaption span{font-size:14.5px;line-height:1.45;color:#56606A}
 .aup-how .aup-foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#56606A}
-html.rs body .aup-how .aup-foot a:not(#x){font:600 15px/1 Inter,sans-serif;color:#1E2328;border:1px solid #1E2328;padding:13px 18px;text-decoration:none}
+html.rs body .aup-how .aup-foot a:not(#x){font:600 15px/1 DM Sans,sans-serif;color:#1E2328;border:1px solid #1E2328;padding:13px 18px;text-decoration:none}
 @media (max-width:900px){
 .aup-hero{padding:190px 20px 0;margin-left:-4px;margin-right:-4px;background-size:100% 100%,100% auto;background-position:0 0,top center;background-image:linear-gradient(180deg,rgba(20,24,28,.05) 0,rgba(20,24,28,.2) 110px,rgba(20,24,28,1) 215px,rgba(20,24,28,1) 100%),url(/sold-media/pitcairn-road-smethwick/01-s.jpg)}
 html.rs body .aup-hero h1:not(#x):not(#y){font-size:38px}
