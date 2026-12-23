@@ -38,13 +38,16 @@ if (faq.length < 5) throw new Error("questions not found");
 pages["/lettings"] = { title: "Letting Agents in Staffordshire and the Midlands: Launching Soon | Assured Estates", desc: "Lettings and property management for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands, launching soon. See our fees and register your interest.", crumb: "Lettings", main, ld: faqLd(faq) };
 pages["/lettings/guides"] = { title: "Landlord Guides for Staffordshire and the Midlands | Assured Estates", desc: "Plain guides for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands: the landlord database, the Renters' Rights Act, letting agent fees and more.", crumb: "Landlord guides",
   main: `<section class="aec-hero"><div class="aec-w"><p class="aec-eb">Landlord guides</p><h1>Guides for landlords in <span>Staffordshire and the Midlands.</span></h1><p class="aec-sub">Plain guides to the rules and the costs of letting a home, checked against GOV.UK.</p></div></section><section class="aec-w lg">${CSS}<p class="lg-crumb"><a href="/lettings">Lettings</a> &rsaquo; Landlord guides</p><ul class="lg-list">${guides.map(link).join("")}</ul></section>` + band, ld: "" };
+// --no-rent leaves out the rental valuation page and its button (dist/lettings-block-no-rent.js) until it is approved.
+const NO_RENT = process.argv.includes("--no-rent");
 const rent = readFileSync(new URL("rent-main.html", here), "utf8");
 pages["/lettings/rental-valuation"] = { title: "Free Rental Valuation: What Rent Could I Get? | Assured Estates", desc: "Find out what rent your property could get. Free rental valuations for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands.", crumb: "Rental valuation", main: rent, ld: faqLd([...rent.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])])) };
+if (NO_RENT) { delete pages["/lettings/rental-valuation"]; pages["/lettings"].main = pages["/lettings"].main.replace(/<a class="aec-b aec-b1" href="\/lettings\/rental-valuation">[\s\S]*?<\/a>\n<a class="aec-b aec-b2" href="#interest">Register your interest<\/a>/, '<a class="aec-b aec-b1" href="#interest">Register your interest <span aria-hidden="true" class="aec-ar">&rarr;</span></a>'); if (JSON.stringify(pages).includes("rental-valuation")) throw new Error("rent link left"); }
 for (const g of guides) pages["/lettings/guides/" + g.slug] = guidePage(g);
 const esc = (s) => JSON.stringify(s, null, 0).replace(/<\/script/gi, "<\\/script").replace(/\u2028|\u2029/g, "");
 const src = readFileSync(new URL("src/block.js", here), "utf8");
 const text = src.replace("__PAGES__", () => esc(pages)).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
 mkdirSync(new URL("dist/", here), { recursive: true });
 const sum = (s) => { let a = 0; for (let i = 0; i < s.length; i++) a = (a * 31 + s.charCodeAt(i)) % 1000000007; return a; };
-writeFileSync(new URL("dist/lettings-block.js", here), text);
+writeFileSync(new URL(NO_RENT ? "dist/lettings-block-no-rent.js" : "dist/lettings-block.js", here), text);
 console.log("pages:", Object.keys(pages).length, "| dist/lettings-block.js", text.length, "chars, checksum", sum(text), ", without the last newline", sum(text.replace(/\n$/, "")));
