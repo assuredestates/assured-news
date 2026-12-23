@@ -210,26 +210,8 @@ function clEgBodyClass(html, cls) {
   return html.replace(m[0], () => tag);
 }
 
-// ---- Look changes from the site review (owner's yes, 23 Dec 2026 20:40): a pause button on the homepage film, and the
-// fee notes shown under their bars on touch screens. /how-we-market-auction keeps its gavel photo (owner, 20:59).
-const CL_EG_FILM = '<style id="cleg-film-css">.cleg-film{position:absolute;z-index:6;right:20px;top:84px;width:44px;height:44px;padding:0;margin:0;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(30,35,40,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
-  '.cleg-film:hover{background:rgba(30,35,40,.85)}.cleg-film:focus-visible{outline:2px solid #fff;outline-offset:2px}.cleg-film svg{display:block;width:16px;height:16px;fill:currentColor}' +
-  '@media (min-width:900px){.cleg-film{right:60px;top:104px}}@media (prefers-reduced-motion:reduce){.cleg-film{display:none}}</style>' +
-  '<script id="cleg-film-js">(function(){try{var v=document.querySelector("video.hx-hero-vid");if(!v||!v.parentElement||document.querySelector(".cleg-film"))return;' +
-  'var K="clegFilmOff",b=document.createElement("button"),off=false;try{off=sessionStorage.getItem(K)==="1"}catch(e){}' +
-  'b.type="button";b.className="cleg-film";' +
-  'function draw(){b.setAttribute("aria-label",off?"Play the background film":"Pause the background film");b.innerHTML=\'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="\'+(off?"M4 2l10 6-10 6z":"M3 2h3.500v12H3zM9.500 2H13v12H9.500z")+\'"/></svg>\'}' +
-  'function set(){if(off){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}' +
-  // other scripts on the page restart the film (when it comes back into view, on a first touch): the visitor's choice wins
-  'v.addEventListener("play",function(){if(off)v.pause()});' +
-  'b.addEventListener("click",function(){off=!off;try{sessionStorage.setItem(K,off?"1":"0")}catch(e){}draw();set()});' +
-  'draw();v.insertAdjacentElement("afterend",b);if(off)set()}catch(e){}})();</script>';
-function clEgFilm(html) {
-  if (html.indexOf('id="cleg-film-js"') !== -1 || html.indexOf('hx-hero-vid" autoplay') === -1) return html;
-  const i = html.lastIndexOf('</body>');
-  return i === -1 ? html : html.slice(0, i) + CL_EG_FILM + html.slice(i);
-}
-
+// ---- Look change from the site review (owner's yes, 23 Dec 2026 20:40): the fee notes shown under their bars on touch
+// screens. The pause button on the homepage film was removed the same evening (owner, 21:41): don't add it back. /how-we-market-auction keeps its gavel photo (owner, 20:59).
 const CL_EG_TIPS = '<style id="cleg-tips">@media (hover:none){html body .amfc-row .amfc-tip{display:block;position:static;background:none;color:#56606A;box-shadow:none;padding:4px 0 0;max-width:none}}</style>';
 // /fees swaps its whole document for the JSON template, so the style goes into the head of both copies.
 function clEgTips(html) {
@@ -249,7 +231,6 @@ CL_PARTS.push(function clEgRun(path, html) {
     let out = clEgCss(html);
     if (out.indexOf('id="gr-rel"') !== -1 && out.indexOf('class="gl-band"') !== -1) out = clEgBodyClass(out, 'cleg-has-rel');
     if (path === '/fees') out = clEgTips(clEgFees(out));
-    else if (path === '/') out = clEgFilm(out);
     else if (path === '/auctions') out = clEgAuctions(out);
     else if (path === '/guides/how-to-sell-your-house-step-by-step') out = clEgGuide(out);
     else if (/^\/estate-agents-[a-z-]+$/.test(path) && out.indexOf('id="living"') !== -1 && out.indexOf('id="cleg-town-js"') === -1) {
