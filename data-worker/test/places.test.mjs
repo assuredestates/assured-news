@@ -11,6 +11,7 @@ const PLACES = {
   p: [["Town Park", 52.501, -1.9]],
   ph: [],
   pub: [["The Anchor", 52.502, -1.9], ["The Bell", 52.503, -1.9]],
+  ae: [["Sample General Hospital", 52.6, -1.9], ["Far Hospital", 52.95, -1.9], ["County Hospital", 52.62, -1.9]],
 };
 const NHS = { built: "2030-01-06", g: [["Near Surgery", 52.504, -1.9, "ZZ1 1AA"]], d: [] };
 
@@ -33,6 +34,7 @@ test("placesFor: towns get all four lists; counties get none", async () => {
   assert.equal(v.pub.n, 2);
   assert.equal(v.p.near[0].n, "Town Park");
   assert.deepEqual(v.ph, { n: 0, near: [] });
+  assert.deepEqual(v.ae.map((x) => x.n), ["Sample General Hospital", "County Hospital, Stafford"], "A&E over 25 miles away is left out; town added to plain names");
   assert.deepEqual(await placesFor(env, { key: "c:x", name: "X", county: true, parts: [] }), { none: true });
 });
 
@@ -48,5 +50,6 @@ test("placesForStreet: the nearest of each plus the nearest GP, kept 30 days", a
   assert.equal(v.near.s.n, "Big Shop");
   assert.equal(v.near.gp.n, "Near Surgery");
   assert.equal(v.near.ph, undefined);
-  assert.ok(env.AD.m.has("places:ZZ1:sample-road"));
+  assert.equal(v.near.ae.n, "Sample General Hospital", "nearest A&E, up to 25 miles away");
+  assert.ok(env.AD.m.has("places2:ZZ1:sample-road"));
 });

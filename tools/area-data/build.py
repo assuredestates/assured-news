@@ -20,9 +20,9 @@
       `pip install osmium`; see site-data/area/PLACES-LICENCE.md)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places] [bus] [food] [surface]
 """
-import csv, io, json, os, re, sys, zipfile, datetime, urllib.parse, urllib.request
+import csv, io, json, os, re, sys, time, zipfile, datetime, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "site-data", "area")
@@ -683,18 +683,44 @@ def place_name(tags, fallback):
     return re.sub(r"\s+", " ", n)[:60]
 
 
+# Hospitals in and around the area with a full A&E department open to adults (type 1), as named on OpenStreetMap.
+# Not City Hospital or Sandwell General (their A&Es moved to Midland Metropolitan in October 2024), and not
+# Birmingham Children's Hospital (children only). Check against NHS England's list when hospitals change.
+AE_SITES = [
+    "queen elizabeth hospital birmingham", "queen elizabeth hospital", "heartlands hospital", "good hope hospital",
+    "solihull hospital", "midland metropolitan university hospital", "russells hall hospital", "manor hospital",
+    "new cross hospital", "university hospital coventry", "warwick hospital", "george eliot hospital",
+    "royal stoke university hospital", "county hospital", "queen's hospital", "worcestershire royal hospital",
+    "alexandra hospital", "royal shrewsbury hospital", "princess royal hospital", "royal derby hospital",
+    "leighton hospital", "macclesfield district general hospital", "countess of chester hospital",
+]
+AE_NOT = re.compile(r"children|urgent|community|private|nuffield|spire|bmi|mental|psychiatric", re.I)
+
+
+def is_ae_site(name):
+    n = re.sub(r"\s+", " ", name.replace("\u2019", "'")).strip().lower()
+    if not n or AE_NOT.search(n): return False
+    n = re.sub(r"^(birmingham|walsall|the) ", "", n)
+    n = re.sub(r" & warwickshire$| \(.*\)$|, .*$", "", n)
+    return n in AE_SITES
+
+
 def place_kind(t):
     """Which list an OpenStreetMap object belongs in, with its fallback name, or None."""
     if t.get("disused") or t.get("abandoned") or t.get("access") in ("private", "no"): return None
     if t.get("shop") == "supermarket": return ("s", "Supermarket")
     if t.get("amenity") == "pharmacy": return ("ph", "Pharmacy")
+    # Hospitals with a full (type 1) A&E department. OpenStreetMap's emergency tag is patchy (it missed Worcester,
+    # Burton and Nuneaton and included an urgent care centre), so the hospitals are matched by name against AE_SITES.
+    if t.get("amenity") == "hospital" and is_ae_site(t.get("name") or ""): return ("ae", None)
     if t.get("amenity") == "pub" and t.get("name"): return ("pub", None)
     if t.get("leisure") == "park" and t.get("name"): return ("p", None)
     return None
 
 
 def places():
-    """site-data/area/places.json: supermarkets ("s"), pharmacies ("ph"), pubs ("pub") and named parks ("p") in and
+    """site-data/area/places.json: supermarkets ("s"), pharmacies ("ph"), pubs ("pub"), named parks ("p") and hospitals
+    with A&E ("ae") in and
     around the counties we cover, as [name, lat, lng]. Source: OpenStreetMap, (c) OpenStreetMap contributors,
     Open Database Licence (see site-data/area/PLACES-LICENCE.md)."""
     try:
@@ -739,7 +765,7 @@ def places():
         finally:
             if os.path.exists(f): os.remove(f)
     out = {"built": datetime.date.today().isoformat(), "src": "osm"}
-    for key in ("s", "ph", "pub", "p"):
+    for key in ("s", "ph", "pub", "p", "ae"):
         seen, lst = set(), []
         for kind, nm, lat, lng in found.values():
             if kind != key: continue
@@ -748,6 +774,13 @@ def places():
             seen.add(k)
             lst.append([nm, round(lat, 5), round(lng, 5)])
         lst.sort(key=lambda x: (x[1], x[2]))
+        if key == "ae":
+            # One entry per hospital: OpenStreetMap often maps a site and its main building separately.
+            keep = []
+            for x in lst:
+                if not any(abs(x[1] - y[1]) < 0.01 and abs(x[2] - y[2]) < 0.015 for y in keep): keep.append(x)
+            lst = keep
+            print("places ae:", [x[0] for x in lst])
         print("places", key, len(lst))
         if INSPECT:
             for x in lst[:3]: print("  sample", x)
@@ -759,6 +792,130 @@ def places():
         json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
     return True
 
+
+# ---------- Bus stops (NaPTAN) ----------
+# On-street bus stops ("BCT") and bus station bays ("BCS"), active only, in tiles of 0.1 by 0.1 degrees so a street page
+# loads one small file: site-data/area/bus/<floor(lat*10)>_<floor(lng*10)>.json = {"s": [[name, lat, lng], ...]}.
+def bus():
+    try:
+        raw = get(NAPTAN, timeout=900)
+    except Exception as e:
+        print("NO NAPTAN FILE:", str(e)[:120]); return False
+    rd = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    s, n, w, e = PLACES_BOX
+    tiles, total = {}, 0
+    for r in rd:
+        if (r.get("StopType") or "").strip().upper() not in ("BCT", "BCS"): continue
+        if re.search(r"inactive|del", r.get("Status") or "", re.I): continue
+        try:
+            lat, lng = float(r.get("Latitude") or "nan"), float(r.get("Longitude") or "nan")
+        except ValueError:
+            continue
+        if not (s <= lat <= n and w <= lng <= e): continue
+        name = re.sub(r"\s+", " ", r.get("CommonName") or "").strip()[:50]
+        ind = re.sub(r"\s+", " ", r.get("Indicator") or "").strip()
+        if not name: continue
+        if ind and len(ind) <= 14 and ind.lower() not in name.lower(): name += " (" + ind + ")"
+        key = "%d_%d" % (int(lat * 10 // 1), int(lng * 10 // 1))
+        tiles.setdefault(key, []).append([name, round(lat, 5), round(lng, 5)])
+        total += 1
+    print("bus stops kept:", total, "in", len(tiles), "tiles")
+    if total < 5000:
+        print("TOO FEW BUS STOPS, not written"); return False
+    built = datetime.date.today().isoformat()
+    for key, lst in tiles.items():
+        lst.sort(key=lambda x: (x[1], x[2]))
+        write("bus", key, {"built": built, "src": "naptan", "s": lst})
+    if INSPECT: print("bus sample:", next(iter(tiles.values()))[:2])
+    return True
+
+
+# ---------- Food hygiene ratings (Food Standards Agency) ----------
+# Eating and drinking places only (restaurants and cafes, takeaways, pubs and bars), counted per postcode district by
+# rating 0-5: site-data/area/food.json = {"d": {"WS13": [n0, n1, n2, n3, n4, n5]}}. No business names are kept.
+FSA = "https://api.ratings.food.gov.uk"
+FSA_TYPES = {1, 7843, 7844}  # Restaurant/Cafe/Canteen, Pub/bar/nightclub, Takeaway/sandwich shop
+
+
+def fsa(path):
+    # The ratings API answers 429 when asked too quickly: wait and try again, up to five times.
+    for wait in (0, 10, 30, 60, 120):
+        if wait:
+            print("fsa busy, waiting", wait, "s"); time.sleep(wait)
+        req = urllib.request.Request(FSA + path, headers={**UA, "x-api-version": "2", "accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504): raise
+    raise RuntimeError("FSA still busy after five tries")
+
+
+def food(dset):
+    want = set(dset)
+    try:
+        auths = fsa("/Authorities").get("authorities", [])
+    except Exception as e:
+        print("NO FSA AUTHORITIES:", str(e)[:120]); return False
+    mine = [a for a in auths if (a.get("RegionName") or "").lower() == "west midlands"]
+    print("fsa authorities in the West Midlands:", len(mine))
+    out, seen_types = {}, {}
+    for a in mine:
+        page, pages = 1, 1
+        while page <= pages:
+            try:
+                j = fsa("/Establishments?localAuthorityId=%d&pageSize=5000&pageNumber=%d" % (a["LocalAuthorityId"], page))
+            except Exception as e:
+                print("FSA failed for", a.get("Name"), str(e)[:80]); return False
+            pages = (j.get("meta") or {}).get("totalPages") or 1
+            for x in j.get("establishments", []):
+                seen_types[x.get("BusinessTypeID")] = x.get("BusinessType")
+                if x.get("BusinessTypeID") not in FSA_TYPES: continue
+                rv = str(x.get("RatingValue") or "")
+                if rv not in ("0", "1", "2", "3", "4", "5"): continue
+                d = outward(x.get("PostCode"))
+                if d not in want: continue
+                out.setdefault(d, [0, 0, 0, 0, 0, 0])[int(rv)] += 1
+            page += 1
+        print("fsa", a.get("Name"), "pages", pages)
+        time.sleep(2)
+    if INSPECT: print("fsa business types:", sorted((k, v) for k, v in seen_types.items() if k)[:30])
+    n = sum(sum(v) for v in out.values())
+    print("food: districts", len(out), "rated places", n)
+    if n < 3000:
+        print("TOO FEW FOOD RATINGS, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "food.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "fsa", "d": out}, f, separators=(",", ":"), sort_keys=True)
+    return True
+
+
+# ---------- Surface water flood risk (Environment Agency, postcodes) ----------
+# Postcodes Risk Assessment: the long term flood risk for each postcode, as used by GOV.UK's check-your-flood-risk
+# service. First run with --inspect to see its columns; surface water counts are written once the columns are known.
+PRA = ("https://environment.data.gov.uk/api/file/download?fileDataSetId=fb921496-1788-4fc2-b469-7b51e2a45553"
+       "&fileName=Postcodes_Risk_Assessment_All.csv")
+
+
+def surface(dset):
+    try:
+        raw = get(PRA, timeout=900)
+    except Exception as e:
+        print("NO POSTCODE RISK FILE:", str(e)[:120]); return False
+    print("postcode risk file bytes:", len(raw))
+    text = raw.decode("utf-8-sig", errors="replace")
+    rd = csv.DictReader(io.StringIO(text))
+    print("postcode risk columns:", rd.fieldnames)
+    shown, vals = 0, {}
+    for r in rd:
+        if shown < 4:
+            print("row:", {k: (v[:30] if isinstance(v, str) else v) for k, v in r.items()}); shown += 1
+        for k, v in r.items():
+            if k and re.search(r"sw|surface|risk|band|cat", k, re.I):
+                vals.setdefault(k, {}); vals[k][v] = vals[k].get(v, 0) + 1
+    for k, c in vals.items():
+        print("values of", k, ":", sorted(c.items(), key=lambda x: -x[1])[:12])
+    return False
 
 if __name__ == "__main__":
     ds = districts()
@@ -772,5 +929,8 @@ if __name__ == "__main__":
     ok6 = nhs() if not only or "nhs" in only else False
     ok7 = childcare() if not only or "childcare" in only else False
     ok8 = places() if not only or "places" in only else False
-    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8):
+    ok9 = bus() if not only or "bus" in only else False
+    ok10 = food(ds) if not only or "food" in only else False
+    ok11 = surface(ds) if "surface" in only else False  # inspect only for now
+    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8 or ok9 or ok10):
         sys.exit(1)
