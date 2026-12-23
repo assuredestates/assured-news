@@ -3122,7 +3122,8 @@ CL_PARTS.push(function clEgRun(path, html) {
 //    under "Read more" (native <details>, so search engines and find-in-page still see them), checklists can be ticked off (nothing is stored);
 //  - /how-we-market, -commercial, -auction: a "what you pay us" slider with our published fees, shorter sections, questions
 //    that open on tap;
-//  - /auction-help: questions that open on tap, with a search box.
+//  - /auction-help: questions that open on tap, with a search box;
+//  - /our-promise: the twelve promises open on tap; /about and /landlords-and-investors: key figures, shorter sections.
 // Contract: string work only, idempotent (data-clq), never throws. Runs after every other part (file name order).
 // A key figure is only shown while the page itself still states it (third value = text that must be on the page).
 
@@ -3306,6 +3307,63 @@ function clQHelp(html) {
   return html.slice(0, a) + bar + body + html.slice(end);
 }
 
+// ---------- our promise, about, landlords ----------
+function clQFactsRow(f) { return '<section class="clq-facts" aria-label="Key facts"><p class="clq-k">In short</p>' + clQGrid(f) + "</section>"; }
+function clQGrid(f) { return '<div class="clq-fg clq-n' + f.length + '">' + f.map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>"; }
+function clQHas(text, f) { return f.filter(function (x) { return text.indexOf(x[2]) !== -1; }); }
+// Rewrites the text column section by section: fn(id, blocks) returns the new HTML of a section, or null to fold it the usual way.
+function clQBody(html, fn) {
+  const open = '<div class="bj-body">', i = html.indexOf(open); if (i < 0) return html;
+  const a = i + open.length, e = clQEnd(html, a, "div"); if (e < 0) return html;
+  const blocks = clQBlocks(html.slice(a, e)); if (!blocks) return html;
+  let out = "", sec = [], id = "", about = "";
+  const flush = function () { const raw = sec.map(function (b) { return b.html; }).join(""); const own = id ? fn(id, raw) : raw; out += own === null ? clQSection(sec, about, 18) : own; sec = []; };
+  for (const b of blocks) { if (b.tag === "h2") { flush(); id = (/\bid="([^"]+)"/.exec(b.open) || [])[1] || "-"; about = clQStripKeep(b.html).trim(); out += id === "l2" ? b.html.replace(/^<h2/, "<h2 data-clq-ticks") : b.html; } else sec.push(b); }
+  flush();
+  return html.slice(0, a) + out + html.slice(e);
+}
+function clQPromise(html) {
+  const li = /<li id="(promise-\d+)">\s*<b>([\s\S]*?)<\/b>\s*<span>([\s\S]*?)<\/span>\s*<\/li>/g;
+  if ((html.match(li) || []).length !== 12) return html; // all twelve or nothing
+  const text = clQStripKeep(html), f = clQHas(text, [["72 hours", "To get your valuation in writing after our visit", "Within 72 hours of our visit"], ["£0", "Up front, and no fee if we do not sell", "No charge to instruct us"], ["Every Friday", "An update until your sale completes", "every Friday until your sale completes"], ["1 working day", "To hear back when you contact us", "hear back within one working day"]]);
+  html = clQBody(html, function (id, raw) {
+    if (id === "p1") {
+      // the twelve titles below now do the job of the "at a glance" card, so the card makes way for them
+      const bl = clQBlocks(raw); if (!bl) return raw;
+      return bl.filter(function (b) { return !(b.tag === "div" && b.open.indexOf('data-clco="promise-map"') !== -1); }).map(function (b) { return b.html; }).join("")
+        .replace(li, function (all, n, t, s) { return '<li class="clq-pl"><details class="clq-q clq-pq" id="' + n + '"><summary><b>' + t + '</b></summary><div class="clq-in">' + s + "</div></details></li>"; });
+    }
+    if (id === "p2" && raw.indexOf("within three working days") !== -1 && raw.indexOf("within fifteen working days") !== -1) {
+      const bl = clQBlocks(raw).filter(function (b) { return b.tag; });
+      return bl[0].html + clQGrid([["3 working days", "To acknowledge a complaint in writing"], ["15 working days", "After that, for a full written reply"]]) + '<div class="clq-gap"></div>' + clQMore(bl.slice(1).map(function (b) { return b.html; }).join(""), "our complaints procedure");
+    }
+    return null;
+  });
+  return html.replace('<div class="bj-body">', '<div class="bj-body" data-clq="promise">' + (f.length === 4 ? clQFactsRow(f) : ""));
+}
+function clQLandlords(html) {
+  const text = clQStripKeep(html), f = clQHas(text, [["1.2%", "Our fee to sell a rental, let or empty, paid on completion", "costs 1.2% of the sale price"], ["12 weeks", "Our agreement, then two weeks\u2019 notice", "Our agreement runs for 12 weeks"], ["60 days", "To report and pay any Capital Gains Tax after completion", "within 60 days of completion"], ["7.3%", "The highest gross yield on our map: B18, Hockley", "to 7.3% (B18, Hockley"]]);
+  html = clQBody(html, function (id, raw) {
+    // the two choices side by side; the full paragraphs open under them
+    if (id === "l3" && raw.indexOf("One lot is quicker and reaches fewer buyers") !== -1) return clQGrid([["One by one", "Usually raises more in total, and takes longer"], ["One lot", "Quicker, and reaches fewer buyers"]]) + '<div class="clq-gap"></div>' + clQMore(raw, "HMOs and portfolios");
+    if (id === "l4" && raw.indexOf("The open market suits a rental in good order") !== -1 && raw.indexOf("Auction suits a property that needs work") !== -1) return clQGrid([["Open market", "A rental in good order, in a street where homes sell well"], ["Auction", "Needs work, a short lease, a problem tenant, or a date to sell by"]]) + '<div class="clq-gap"></div>' + clQMore(raw, "open market or auction");
+    if (id === "l5") return raw; // short, and "we are not tax advisers" stays in view
+    if (id === "l6") return raw.replace(/<div class="clco-note">([\s\S]*?)<\/div>/, function (all, x) { return clQMore('<div class="clco-note">' + x + "</div>", "where these yields come from"); });
+    if (id === "l7" && /no fee if it does not sell/.test(raw) && raw.indexOf("£360") !== -1 && raw.indexOf("1.2%") !== -1)
+      return '<dl class="clq-fr"><div><dt>When you instruct us</dt><dd>£0</dd></div><div><dt>If it does not sell</dt><dd>£0</dd></div><div><dt>If you withdraw within the 12 weeks</dt><dd>£360</dd></div><div><dt>When the sale completes</dt><dd>1.2% of the price</dd></div></dl>' + clQMore(raw, "our fees");
+    return null;
+  });
+  return html.replace('<div class="bj-body">', '<div class="bj-body" data-clq="landlords">' + (f.length > 1 ? clQFactsRow(f) : ""));
+}
+function clQAbout(html) {
+  if (html.indexOf('<section id="story">') < 0) return html;
+  html = html.replace(/<p class="px-intro"([^>]*)>([\s\S]*?)<\/p>/g, function (all, at, x) { const s = clQLead(x); return s ? '<p class="px-intro"' + at + '>' + s[0] + "</p>" + clQMore("<p>" + s[1] + "</p>", "our story") : all; });
+  html = html.replace(/<ul class="px-tiles (px-two|px-inv)">/g, '<ul class="px-tiles $1 clq-tap">');
+  const a = html.indexOf('<h2 id="s3v">'), z = html.indexOf('<h2 id="s3">', a); if (a < 0 || z < 0) return html;
+  const from = html.indexOf("</h2>", a) + 5, bl = clQBlocks(html.slice(from, z)); if (!bl) return html;
+  return (html.slice(0, from) + clQSection(bl, "how we value property", 18) + html.slice(z)).replace('<section id="story">', '<section id="story" data-clq="about">');
+}
+
 const CL_Q_CSS = `
 S .clq-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 S .clq-facts{margin:0 0 26px;padding:18px 0 0;border:0;border-top:3px solid #1E2328;background:none}
@@ -3360,6 +3418,14 @@ S .clq-rows{margin:22px 0 0;border-top:1px solid #47525D}
 S .clq-rows>div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #47525D}
 S .clq-rows dt{margin:0;color:#DDE3E8;font-weight:400}S .clq-rows dd{margin:0;color:#fff;font-weight:700;text-align:right}
 S .clq-foot{margin:18px 0 0}S .clq-foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+S .clq-gap{height:14px}
+S .clq-pq{border:0}S .clq-pl{display:block!important;padding-top:0!important;padding-bottom:0!important}
+S .clq-pl::before{top:9px!important;width:40px!important;height:40px!important;font-size:16px!important}
+S .bj-body>.clq-facts{margin-top:22px}S .px-intro+.clq-more{margin-top:-14px}
+S .clq-pq>summary{display:flex;align-items:center;min-height:58px;padding:10px 40px 10px 0}S .clq-pq>summary b{margin:0;font:700 16.5px/1.35 "DM Sans",sans-serif;color:#1E2328}
+S .clq-pq>summary::after{top:50%;margin-top:-8px}S .clq-pq[open]>summary::after{top:50%;margin-top:-3px}
+S .clq-fr{margin:0 0 14px;border-top:1px solid #D9DEE3}S .clq-fr>div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #D9DEE3}
+S .clq-fr dt{margin:0;font-weight:400;color:#4A545E}S .clq-fr dd{margin:0;font-weight:700;color:#1E2328;text-align:right}
 S .clq-find{margin:8px 0 26px;padding:18px;background:#F1F3F5}
 S .clq-find[hidden],S .clq-none[hidden],S .clq-all[hidden],S .clq-hq[hidden]{display:none}
 S .clq-off{display:none!important}
@@ -3414,6 +3480,9 @@ CL_PARTS.push(function clQuick(path, html) {
     let out = html;
     if (CL_Q_PAY[path]) out = clQMarketing(html, path);
     else if (path === "/auction-help") out = clQHelp(html);
+    else if (path === "/our-promise") out = clQPromise(html);
+    else if (path === "/about") out = clQAbout(html);
+    else if (path === "/landlords-and-investors") out = clQLandlords(html);
     else { const m = /^\/guides\/([a-z0-9-]+)$/.exec(path); if (m) out = clQGuide(html, m[1]); }
     if (out === html) return html;
     const h = out.indexOf("</head>"), b = out.lastIndexOf("</body>"); if (h < 0 || b < h) return html;
