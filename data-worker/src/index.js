@@ -23,7 +23,8 @@
 //   /ae-data/noise/street?d=&s=      modelled road and rail noise (Defra 2022 noise maps, Lden) at the street's postcodes
 //   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street
 //   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
-//   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day)
+//   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day),
+//                                    or the council's yearly charges for each band until we have them ("la")
 //   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
 //   /ae-data/reviews                 our Google review score, once there are enough reviews (Places API, reviews.js)
 //   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
@@ -48,7 +49,7 @@ import { noiseForStreet } from "./noise.js";
 import { placesFor, placesForStreet } from "./places.js";
 import { childcareFor } from "./childcare.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
-import { ctaxForStreet, ctaxForHome } from "./ctax.js";
+import { ctaxForStreet, ctaxForHome, councilCtax } from "./ctax.js";
 import { commercialRents } from "./comrents.js";
 import { searchCompanies, companyCheck } from "./company.js";
 import { googleReviews } from "./reviews.js";
@@ -216,6 +217,11 @@ async function handle(request, env, ctx) {
     const info = await streetInfo(env, d, s);
     if (!info) return json({ none: true }, 404, 3600);
     const v = await ctaxForStreet(env, d, s, info.name, info.postcodes);
+    if (v.none || v.pending) {
+      // No bands for this street yet: give the council's yearly charges instead (free government figures).
+      const la = await councilCtax(env, d, s, info.postcodes);
+      if (la) return json(Object.assign({}, v, { name: info.name, la }), 200, v.pending ? 600 : 21600);
+    }
     return json(v, 200, v.none || v.pending ? 600 : 21600);
   }
 

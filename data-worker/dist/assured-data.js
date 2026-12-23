@@ -718,7 +718,7 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
 
 // src/topics.js
 var TOPIC_ROOT = "/local-data";
-var PAGE_CACHE_V = "3";
+var PAGE_CACHE_V = "4";
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var n0 = (x) => Number(x).toLocaleString("en-GB");
 var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -892,7 +892,7 @@ function airMain(air) {
   const lo = 3, top = Math.max(...all.map((x) => x.v), eng) + 0.3, w = (v) => Math.max(4, Math.round((v - lo) / (top - lo) * 100));
   const col = (v) => {
     const d = Math.round((v - eng) * 10) / 10;
-    return d >= 0.2 ? "#b4572e" : d <= -0.2 ? "#3f7d5a" : "#5b7083";
+    return d >= 0.2 ? "#a3573a" : d <= -0.2 ? "#2f4558" : "#8a96a3";
   };
   const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
   let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + " \xB5g/m\xB3 in " + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
@@ -1026,7 +1026,7 @@ function ctaxMain(c) {
     h += rs.map((x) => "<tr><td>" + esc(x.n) + (x.prev ? "<small>Band D " + chg(x.b[3], x.prev) + "</small>" : "") + "</td>" + x.b.map((v, i) => '<td data-l="' + "ABCDEFGH"[i] + '"' + (i === 3 ? ' class="tp-d"' : "") + ">" + gbp(v) + "</td>").join("") + "</tr>").join("");
     h += "</tbody></table></div></section>";
   }
-  h += `<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to \xA340,000) to H (over \xA3320,000). You can check any home's band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows the bands for the homes on that street. Find a street from its <a href="/market-reports">town report</a>.</p>`;
+  h += `<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to \xA340,000) to H (over \xA3320,000). You can check any home's band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows its council's charges, with the bands for the homes on that street where we have them. Find a street from its <a href="/market-reports">town report</a>.</p>`;
   h += "<p>A home's actual bill can differ a little, because parish charges vary within a council area, and discounts such as the 25% single person discount bring it down.</p></div>";
   h += '<p class="tp-src">Average area council tax by band, including parish precepts. Source: Ministry of Housing, Communities and Local Government, <a href="' + esc(c.src) + '">Council Tax levels set by local authorities in England ' + esc(c.year) + "</a>, Table 9; changes compare with the year before. Open Government Licence.</p>";
   return h;
@@ -1188,7 +1188,7 @@ var STYLE = `<style>
 .tp-h3{margin:16px 0 4px;font-size:18px}
 .tp-down{margin:12px 0 0;font-size:15px}.tp-down a:after{content:" \\2192"}
 .tp-src{font-size:13px;color:#5b6570;margin-top:14px;max-width:760px}
-.tp-warn{background:#f6f2ea;border-left:3px solid #b08a3e;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
+.tp-warn{background:#f1f3f5;border-left:3px solid #2f4558;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
 .tp-note{background:#f3f5f7;border-radius:10px;padding:16px 20px;margin:26px 0}.tp-note h3{margin:0 0 6px;font-size:18px}.tp-note p{margin:6px 0;font-size:15px}
 .tp-st,.tp-chg{list-style:none;margin:10px 0;padding:0;max-width:560px}
 .tp-st li,.tp-chg li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e3e8ed}
@@ -1197,11 +1197,11 @@ var STYLE = `<style>
 .tp-sub{margin:14px 0 0;font-weight:600;font-size:14px;color:#4a545e}
 .tp-bars{display:grid;gap:8px;max-width:680px;margin:12px 0}
 .tp-bar{display:grid;grid-template-columns:minmax(130px,38%) 1fr auto;align-items:center;gap:10px;font-size:14.5px}
-.tp-bar i{display:block;height:14px;border-radius:7px;background:#5b7083}
+.tp-bar i{display:block;height:14px;border-radius:7px;background:#2f4558}
 .tp-bar b{font-weight:600;min-width:34px;text-align:right}
 .tp-ref span,.tp-ref b{color:#5b6570}.tp-ref i{background:#c9d1d9}
 .tp-key{font-size:13px;color:#4a545e}.tp-key span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}.tp-key span:first-child{margin-left:0}
-.tp-key .g{background:#3f7d5a}.tp-key .m{background:#5b7083}.tp-key .r{background:#b4572e}
+.tp-key .g{background:#2f4558}.tp-key .m{background:#8a96a3}.tp-key .r{background:#a3573a}
 .tp-hero{display:flex;gap:22px;align-items:center;background:#1E2328;color:#fff;border-radius:12px;padding:20px 24px;margin:20px 0}
 .tp-hero b{display:block;font-size:44px;line-height:1;font-weight:600}.tp-hero span{display:block;font-size:13px;opacity:.85;margin-top:6px}.tp-hero p{margin:0;font-size:16px;line-height:1.5}
 .tp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;list-style:none;margin:12px 0;padding:0}
@@ -1243,7 +1243,7 @@ function hubMain(facts, topics = TOPICS) {
   let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
   for (const t of topics) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
   h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
-  h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  h += '<p>Each street page also shows energy ratings, flood risk, council tax and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
   return h;
 }
 async function topicPage(env, ctx, path, fetchImpl) {
@@ -1712,9 +1712,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   // ---------- Area sections: broadband, crime, schools (town, neighbourhood and postcode report pages) ----------
   // Each section gets its own slot, one after the other: after the "Local area" fold on report pages, or after the
   // "Living in ..." text on town pages. Slots stay hidden until their data arrives, and are removed if there is none.
+  // Only postcode-district reports (/house-prices/ws13) have area data; the town reports (/house-prices/lichfield)
+  // link to the local facts pages instead, so they make no requests.
   W.__aeSlots = W.__aeSlots || {};
   function areaSlot(id) {
-    var isReport = /^\\/house-prices\\/[a-z0-9]+$/i.test(PATH), isPlace = /^\\/estate-agents-[a-z0-9-]+$/i.test(PATH);
+    var isReport = /^\\/house-prices\\/[a-z]{1,2}\\d[a-z\\d]?$/i.test(PATH), isPlace = /^\\/estate-agents-[a-z0-9-]+$/i.test(PATH);
     if ((!isReport && !isPlace) || W.__aeSlots[id]) return null;
     // Report and neighbourhood pages that already carry their own section on this (the "Schools, crime and flood
     // risk" fold on Stoke pages) are left alone, so nothing shows twice.
@@ -1760,7 +1762,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     getJson("/ae-data/broadband?p=" + encodeURIComponent(PATH)).then(function (b) {
       if (!b || b.none || b.pending || !b.homes) { holder.remove(); return; }
       var h = "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
-      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#257de0", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600", b.sf + "%"]],
+      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#2f4558", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#5b7083", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#8a96a3", b.sf + "%"]],
         "Gigabit " + b.gig + "%, ultrafast " + b.ultra + "%, superfast " + b.sf + "% of homes");
       h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
       h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\\'s broadband checker</a>.</p>';
@@ -1778,7 +1780,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var h = "<p>In " + monthYear(c.month + "-01") + ", the police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(c.name) + ".";
       if (c.prev != null) h += " In " + monthYear(c.prevMonth + "-01") + " it was " + n0(c.prev) + ".";
       h += "</p>";
-      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#5b7083", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
+      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#2f4558", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
       h += '<p class="ae-src" style="margin-top:4px">The most common types, for one month. A one-mile circle takes in shops and town centres, so busier places show more crime. These are counts, not a rate per person.</p>';
       h += '<p class="ae-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a>.</p>';
       fillSlot(holder, "crime", "Crime in " + esc(c.name), h);
@@ -1875,11 +1877,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var v = c.v, e = c.england, when = c.date ? monthYear(c.date + "-01") : "";
       var h = "<p>Across " + esc(c.council) + ", <b>" + pcs(v.ff) + " of homes can get full fibre</b> and " + pcs(v.gig) + " can get gigabit-capable broadband, against " + pcs(e.ff) + " and " + pcs(e.gig) + " across England. "
         + (v.sf >= 99.5 ? "Almost every home" : pcs(v.sf) + " of homes") + " can get superfast broadband of 30 Mbps or more.</p>";
-      h += bars([["Full fibre", v.ff, "#257de0", pcb(v.ff)], ["Gigabit-capable", v.gig, "#00b894", pcb(v.gig)], ["100 Mbps or more", v.u100, "#2f8f9d", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#f2a600", pcb(v.sf)]],
+      h += bars([["Full fibre", v.ff, "#1e2328", pcb(v.ff)], ["Gigabit-capable", v.gig, "#2f4558", pcb(v.gig)], ["100 Mbps or more", v.u100, "#5b7083", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#8a96a3", pcb(v.sf)]],
         "Homes that can get each: full fibre " + pcs(v.ff) + ", gigabit " + pcs(v.gig) + ", 100 Mbps " + pcs(v.u100) + ", superfast " + pcs(v.sf));
       h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each. England: full fibre ' + pcs(e.ff) + ", gigabit " + pcs(e.gig) + ", 100 Mbps " + pcs(e.u100) + ", superfast " + pcs(e.sf) + ".</p>";
       h += "<p><b>Mobile signal:</b> " + pcs(v.g4all) + " of homes and businesses get 4G indoors from all four networks (England " + pcs(e.g4all) + "), and " + pcs(v.g4any) + " get it from at least one. At least one network offers 5G outdoors at " + pcs(v.g5any) + " of them.</p>";
-      h += bars([["4G indoors, all four networks", v.g4all, "#5b7083", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#8a96a3", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#2f4558", pcb(v.g5any)]],
+      h += bars([["4G indoors, all four networks", v.g4all, "#2f4558", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#5b7083", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#8a96a3", pcb(v.g5any)]],
         "Mobile signal: 4G indoors from all four networks " + pcs(v.g4all) + ", from at least one " + pcs(v.g4any) + ", 5G outdoors " + pcs(v.g5any));
       h += '<p class="ae-src">Figures are for the whole council area' + (when ? ", at " + esc(when) : "") + ', so a single street can be better or worse. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\\'s broadband and mobile checker</a>. Source: Ofcom Connected Nations, Open Government Licence. See <a href="/local-data/broadband-and-mobile">every council area we cover</a>.</p>';
       fillSlot(holder, "broadband-and-mobile", "Broadband and mobile signal in " + esc(c.name), h);
@@ -2043,11 +2045,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         '<div class="ae-tile"><b>' + pc(t.deg) + "</b><span>of people 16 and over have a degree-level qualification (England " + pc(e.deg) + ")</span></div>" +
         '<div class="ae-tile"><b>' + pc(t.emp) + "</b><span>of people 16 and over were in work (England " + pc(e.emp) + ")</span></div></div>";
       h += "<p><b>Homes by type.</b> " + pc(hm.semi) + " are semi-detached, " + pc(hm.det) + " detached, " + pc(hm.ter) + " terraced and " + pc(hm.flat) + " flats or maisonettes.</p>";
-      h += bars([["Semi-detached", hm.semi, "#2f4558", pc(hm.semi)], ["Detached", hm.det, "#5b7083", pc(hm.det)], ["Terraced", hm.ter, "#8a96a3", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#b7a27a", pc(hm.flat)]],
+      h += bars([["Semi-detached", hm.semi, "#1e2328", pc(hm.semi)], ["Detached", hm.det, "#2f4558", pc(hm.det)], ["Terraced", hm.ter, "#5b7083", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#8a96a3", pc(hm.flat)]],
         "Homes by type: semi-detached " + pc(hm.semi) + ", detached " + pc(hm.det) + ", terraced " + pc(hm.ter) + ", flats " + pc(hm.flat));
       h += '<p class="ae-src" style="margin-top:4px">England: semi-detached ' + pc(eh.semi) + ", detached " + pc(eh.det) + ", terraced " + pc(eh.ter) + ", flats " + pc(eh.flat) + ".</p>";
       h += "<p><b>Owning and renting.</b> " + pc(tn.out + tn.mort) + " of households own their home (" + pc(tn.out) + " outright), " + pc(tn.priv) + " rent privately and " + pc(tn.soc) + " rent from a council or housing association.</p>";
-      h += bars([["Own outright", tn.out, "#2f4558", pc(tn.out)], ["Own with a mortgage", tn.mort, "#5b7083", pc(tn.mort)], ["Rent privately", tn.priv, "#8a96a3", pc(tn.priv)], ["Social rent", tn.soc, "#b7a27a", pc(tn.soc)]],
+      h += bars([["Own outright", tn.out, "#1e2328", pc(tn.out)], ["Own with a mortgage", tn.mort, "#2f4558", pc(tn.mort)], ["Rent privately", tn.priv, "#5b7083", pc(tn.priv)], ["Social rent", tn.soc, "#8a96a3", pc(tn.soc)]],
         "Households: own outright " + pc(tn.out) + ", own with a mortgage " + pc(tn.mort) + ", rent privately " + pc(tn.priv) + ", social rent " + pc(tn.soc));
       h += '<p class="ae-src" style="margin-top:4px">England: own outright ' + pc(et.out) + ", with a mortgage " + pc(et.mort) + ", rent privately " + pc(et.priv) + ", social rent " + pc(et.soc) + ".</p>";
       var w = c.work, we = c.workEng;
@@ -2082,8 +2084,8 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       } else {
         h += "<p>In " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + ", <b>" + n0(tot) + " homes</b> are in areas with some risk of flooding from rivers or the sea.</p>";
         var mx = Math.max(1, f.h, f.m, f.l, f.vl);
-        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#c0392b", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#e67e22", n0(f.m)],
-          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#f1c40f", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#7fb3d5", n0(f.vl)]],
+        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#1e2328", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#2f4558", n0(f.m)],
+          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#5b7083", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#8a96a3", n0(f.vl)]],
           "Homes at high risk " + f.h + ", medium " + f.m + ", low " + f.l + ", very low " + f.vl);
         h += '<p class="ae-src" style="margin-top:4px">Homes in each band: the chance of flooding in any one year.</p>';
       }
@@ -2176,7 +2178,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var pct = function (db) { return Math.max(3, Math.min(100, Math.round(((db || 38) - 35) / 40 * 100))); };
       var rows = [["Road traffic, typical on the street", pct(r.med), "#2f4558", dbText(r.med)]];
       if (v.pcs > 1 && r.max > r.med) rows.push(["Road traffic, noisiest part", pct(r.max), "#5b7083", dbText(r.max)]);
-      rows.push(["Railway, noisiest part", pct(rl.max), "#b7a27a", dbText(rl.max)]);
+      rows.push(["Railway, noisiest part", pct(rl.max), "#8a96a3", dbText(rl.max)]);
       h += bars(rows, "Road noise typical " + dbText(r.med) + ", noisiest " + dbText(r.max) + "; railway " + dbText(rl.max));
       h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
       h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
@@ -2329,12 +2331,25 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       track("Council tax shown");
     });
   }
+  // A street we have no bands for yet: the council's average yearly charge for each band (government figures).
+  function councilCtaxHtml(c) {
+    var la = c.la, nm = esc(c.name || "this street");
+    var h = '<h2 id="council-tax">Council tax on ' + nm + "</h2>";
+    h += "<p>" + nm + " is in <b>" + esc(la.council) + "</b>. These are the council's yearly charges for each band. We don't have the bands for the homes on this street yet, but you can look up any home's band on " +
+      '<a href="https://www.gov.uk/council-tax-bands" rel="noopener">GOV.UK</a>.</p>';
+    h += '<ul class="ae-st" aria-label="Council tax by band">' + "ABCDEFGH".split("").filter(function (b) { return la.charges[b]; }).map(function (b) {
+      return "<li><span>Band " + b + "</span><b>" + pounds(la.charges[b]) + " a year</b></li>";
+    }).join("") + "</ul>";
+    h += '<p class="ae-src">Average yearly charges in ' + esc(la.council) + ctaxYear(la.year) + ", with the county, police, fire and parish charges included, for two adults before any discounts. Source: Ministry of Housing, Communities and Local Government. Open Government Licence.</p>";
+    return h;
+  }
   function doStreetCtax() {
     var t = streetSection("__aeCtaxDone");
     if (!t) return;
     getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
-      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      if (!c || ((c.none || c.pending || !c.n) && !(c.la && c.la.charges))) { t.sec.remove(); return; }
       css();
+      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); t.sec.hidden = false; return; }
       var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
       var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
       h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
@@ -2784,6 +2799,35 @@ async function ctaxForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const out = { name, council: first.council, year: first.year, n: homes.length, bands, charges, pcs: asked };
   await kvPut(env, key, out, KEEP);
   return out;
+}
+async function councilCtax(env, d, slug, postcodes, fetchImpl) {
+  const key = "ctax:la:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  let council = isFresh(rec, 365) ? rec.v : "";
+  if (!council) {
+    for (const raw of postcodes.slice(0, 2)) {
+      const pc = cleanPostcode(raw);
+      if (!pc) continue;
+      try {
+        const r = await (fetchImpl || fetchWithTimeout)("https://api.postcodes.io/postcodes/" + encodeURIComponent(pc), {}, 8e3);
+        const j = await r.json();
+        council = String(j && j.result && j.result.admin_district || "");
+      } catch (e) {
+      }
+      if (council) break;
+    }
+    if (council) await kvPut(env, key, council, 365);
+  }
+  if (!council) return null;
+  const t = await dataJson(env, "topics/ctax.json", fetchImpl);
+  const la = t && t.la && t.la[council];
+  if (!la || !Array.isArray(la.b) || la.b.length !== BANDS.length) return null;
+  const charges = {};
+  BANDS.forEach((b, i) => {
+    const v = money(la.b[i]);
+    if (v) charges[b] = v;
+  });
+  return { council, year: String(t.year || ""), charges };
 }
 var norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 var SHORT = { RD: "ROAD", ST: "STREET", AVE: "AVENUE", AV: "AVENUE", DR: "DRIVE", LN: "LANE", CL: "CLOSE", CRES: "CRESCENT", GDNS: "GARDENS", PL: "PLACE", TER: "TERRACE", GR: "GROVE", CT: "COURT", SQ: "SQUARE" };
@@ -3378,6 +3422,10 @@ async function handle(request, env, ctx) {
     const info = await streetInfo(env, d, s);
     if (!info) return json({ none: true }, 404, 3600);
     const v = await ctaxForStreet(env, d, s, info.name, info.postcodes);
+    if (v.none || v.pending) {
+      const la = await councilCtax(env, d, s, info.postcodes);
+      if (la) return json(Object.assign({}, v, { name: info.name, la }), 200, v.pending ? 600 : 21600);
+    }
     return json(v, 200, v.none || v.pending ? 600 : 21600);
   }
   if (path === "/ae-data/ctax/home") {
