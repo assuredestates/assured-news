@@ -364,7 +364,7 @@ async function render(env, req, title, main, o = {}) {
   const canon = base + (o.path || new URL(req.url).pathname);
   const head = (index ? `<link rel="canonical" href="${esc(canon)}">\n` : '<meta name="robots" content="noindex">\n') +
     (o.desc ? `<meta name="description" content="${esc(o.desc)}">\n<meta property="og:title" content="${esc(o.ogTitle || title)}">\n<meta property="og:description" content="${esc(o.desc)}">\n<meta property="og:type" content="${o.article ? "article" : "website"}">\n<meta property="og:url" content="${esc(canon)}">\n<meta property="og:site_name" content="Assured Estates">\n` : "") +
-    (o.image ? `<meta property="og:image" content="${esc(o.image)}">\n<meta name="twitter:card" content="summary_large_image">\n` : "") +
+    `<meta property="og:image" content="${esc(o.image || base + "/og-share.jpg?v=ae1")}">\n<meta name="twitter:card" content="summary_large_image">\n` +
     `<link rel="alternate" type="application/rss+xml" title="Assured Estates property news" href="/news/feed.xml">\n` +
     (o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, "\\u003c")}</script>\n` : "");
   html = html.replace("</head>", () => head + "</head>");
@@ -583,7 +583,7 @@ async function guidesPage(env, req) {
   const arts = await publishedArts(env);
   const base = origin(env, req);
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", ""]])}
-<div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and straightforward advice on timing and costs. New guides every week.</p></div>
+<div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
 ${arts.length ? guideCards(arts) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
 <p style="margin:0 0 40px">Looking for more? We also have <a href="/guides">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
   return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, { path: "/news/guides",

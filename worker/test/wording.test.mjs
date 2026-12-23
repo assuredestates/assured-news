@@ -44,11 +44,11 @@ test("/news: hero and description say Staffordshire and the Midlands", async () 
   assert.equal(/honest/i.test(outsideStored(text)), false);
 });
 
-test("/news/guides: straightforward advice, Staffordshire and the Midlands in the label, title and description", async () => {
+test("/news/guides: clear advice, Staffordshire and the Midlands in the label, title and description", async () => {
   const { status, text } = await get("/news/guides");
   assert.equal(status, 200);
   assert.ok(text.includes(`<span class="nw-k">${NEW}</span><h1>Local property guides</h1>`));
-  assert.ok(text.includes("and straightforward advice on timing and costs."));
+  assert.ok(text.includes("and clear advice on timing and costs."));
   assert.ok(text.includes(`Local property guides for ${NEW} | Assured Estates`));
   assert.ok(text.includes(`across ${NEW}: prices, timings, costs and checks.`));
   assert.equal(/honest/i.test(outsideStored(text)), false);
