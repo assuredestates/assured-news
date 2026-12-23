@@ -755,6 +755,128 @@
     });
   }
 
+  // ---------- Green belt, National Landscapes and National Parks (planning.data.gov.uk) ----------
+  var CS_SRC = "Source: Planning Data (Ministry of Housing, Communities and Local Government), with green belt from councils and National Landscapes and National Parks from Natural England, Open Government Licence.";
+  function landList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (x) {
+      return "<li><span>" + esc(x.n) + "</span><b>within " + x.mi + " miles</b></li>";
+    }).join("") + "</ul>";
+  }
+  function doCountryside() {
+    var holder = areaSlot("green-belt");
+    if (!holder) return;
+    getJson("/ae-data/countryside?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || v.pending || !v.of) { holder.remove(); return; }
+      var f = v.gb / v.of, word = !v.gb ? "none" : f <= 0.3 ? "some" : f <= 0.7 ? "about half" : f < 1 ? "most" : "all";
+      var h;
+      if (v.gb) {
+        h = "<p>Green belt covers <b>" + word + "</b> of the land 1 to 2 miles from the middle of " + esc(v.name) + ": " + v.gb + " of the " + v.of +
+          " spots we checked, in eight directions, are green belt. Green belt stops towns spreading into the countryside, so new estates on it are rare and the open land around is likely to stay open.</p>";
+        var per = v.per || [];
+        if (per.length === 2) h += bars([["1 mile out", Math.max(2, Math.round(per[0] / 8 * 100)), "#2f4558", per[0] + " of 8"], ["2 miles out", Math.max(2, Math.round(per[1] / 8 * 100)), "#5b7083", per[1] + " of 8"]],
+          "Green belt: " + per[0] + " of 8 directions 1 mile out, " + per[1] + " of 8 directions 2 miles out");
+      } else {
+        h = "<p>None of the land 1 to 2 miles from the middle of " + esc(v.name) + " is green belt (we checked " + v.of + " spots, in eight directions).</p>";
+      }
+      if (v.land && v.land.length) h += "<p style=\"margin-top:16px\">Protected landscapes nearby, measured from the middle of " + esc(v.name) + ":</p>" + landList(v.land, "National Landscapes and National Parks nearby");
+      else h += "<p>There is no National Landscape or National Park within 20 miles.</p>";
+      h += '<p class="ae-src">National Landscapes were called Areas of Outstanding Natural Beauty until 2023. Distances are rounded up to 2, 5, 10 or 20 miles. ' + CS_SRC + "</p>";
+      fillSlot(holder, "green-belt", "Green belt and countryside around " + esc(v.name), h);
+    });
+  }
+  function doStreetCountryside() {
+    var t = streetSection("__aeCsDone");
+    if (!t) return;
+    getJson("/ae-data/countryside/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.pcs) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), one = v.pcs === 1;
+      var h = '<h2 id="green-belt">Green belt and protected countryside on ' + nm + "</h2>";
+      if (!v.gb) h += "<p>" + (one ? nm + " is not" : "None of " + nm + "'s " + v.pcs + " postcodes are") + " in the green belt.</p>";
+      else h += "<p>" + (v.gb === v.pcs ? (one ? nm + " is" : "All " + v.pcs + " of " + nm + "'s postcodes are") : "<b>" + v.gb + " of " + nm + "'s " + v.pcs + " postcodes</b> are") +
+        " in the <b>green belt</b>. " +
+        "New buildings there are allowed only in special cases, and extensions must stay modest next to the original house, so a big extension or a new home in the garden is harder to get permission for.</p>";
+      (v.inside || []).forEach(function (x) {
+        h += "<p>" + (x.c >= v.pcs ? nm + " is" : "Part of " + nm + " is") + " inside <b>" + esc(x.n) + "</b>. Planning decisions there must protect the landscape, and some extensions and changes that need no planning permission elsewhere do need it here.</p>";
+      });
+      if (v.near && v.near.length) h += "<p><b>" + v.near.map(esc).join("</b> and <b>") + "</b> " + (v.near.length > 1 ? "are" : "is") + " within " + v.mi + " miles, for walks and days out.</p>";
+      else if (!(v.inside || []).length) h += "<p>There is no National Landscape or National Park within " + v.mi + " miles.</p>";
+      h += '<p class="ae-src">Checked at ' + (one ? "the street's postcode" : "up to six of the street's postcodes") + ". A home near a boundary can sit just inside or outside it, so check with the council before you plan any work. National Landscapes were called Areas of Outstanding Natural Beauty until 2023. " + CS_SRC + "</p>";
+      t.sec.innerHTML = h;
+      aeShow(t.sec);
+    });
+  }
+
+  // ---------- Price per square foot near a street (PropertyData: nearest sales with energy certificate floor areas) ----------
+  function doStreetSqf() {
+    var t = streetSection("__aeSqfDone");
+    if (!t) return;
+    getJson("/ae-data/sqf/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.avg) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), gbp = function (x) { return "£" + n0(x); };
+      var tiles = [[gbp(v.avg), "average price per sq ft"]];
+      if (v.lo && v.hi) tiles.push([gbp(v.lo) + "<small> to </small>" + gbp(v.hi), "what 7 in 10 homes sold for, per sq ft"]);
+      if (v.house) tiles.push([gbp(v.house.avg), "average for houses (" + v.house.n + " sales)"]);
+      if (v.flat) tiles.push([gbp(v.flat.avg), "average for flats (" + v.flat.n + " sales)"]);
+      if (tiles.length < 4 && v.area) tiles.push([n0(v.area) + "<small> sq ft</small>", "typical size of the homes sold"]);
+      var h = '<h2 id="price-per-sq-ft">Price per square foot near ' + nm + "</h2>";
+      h += "<p>Homes sold near " + nm + " went for an average of <b>" + gbp(v.avg) + " per square foot</b>, from the " + v.n + " nearest sales" +
+        (v.from && v.to ? " between " + monthYear(v.from + "-01") + " and " + monthYear(v.to + "-01") : "") + (v.mi ? ", all within " + (v.mi < 0.1 ? "0.1" : v.mi.toFixed(2).replace(/0$/, "")) + " miles" : "") + ".</p>";
+      h += '<div class="ae-tiles">' + tiles.slice(0, 4).map(function (x) { return '<div class="ae-tile"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
+      h += "<p>As a rough guide, " + (v.house ? "a 1,000 sq ft house at the average rate for houses here" : "1,000 sq ft at the average rate") + " is about <b>" + gbp((v.house ? v.house.avg : v.avg) * 1000) + "</b>. Condition, layout, parking and the garden can move a home's price well away from the average, so ask us to value yours.</p>";
+      h += '<p class="ae-src">Floor areas come from the homes\' energy performance certificates and prices from HM Land Registry. Source: PropertyData.</p>';
+      t.sec.innerHTML = h;
+      aeShow(t.sec);
+    });
+  }
+
+  // ---------- Freehold or leasehold: tenure of the street's recent sales (HM Land Registry) ----------
+  function doStreetTenure() {
+    var t = streetSection("__aeTenDone");
+    if (!t) return;
+    getJson("/ae-data/tenure/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || !v.n) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), fr = v.n - v.l, since = v.from ? " since " + v.from : "";
+      var homes = function (n) { return n + (n === 1 ? " home" : " homes"); };
+      var h = '<h2 id="tenure">Freehold or leasehold on ' + nm + "</h2>";
+      if (!v.l) h += "<p>Every one of the " + homes(v.n) + " sold on " + nm + since + " was <b>freehold</b>: the buyer owns the building and the land it stands on, with no lease.</p>";
+      else if (!fr) h += "<p>All " + homes(v.n) + " sold on " + nm + since + " were <b>leasehold</b>.</p>";
+      else h += "<p>Of the " + homes(v.n) + " sold on " + nm + since + ", <b>" + fr + " " + (fr === 1 ? "was" : "were") + " freehold</b> and <b>" + v.l + " leasehold</b>.</p>";
+      var max = Math.max(v.houses, v.flats, 1), rows = [];
+      if (v.houses) { rows.push(["Houses, freehold", Math.round((v.houses - v.housesL) / max * 100), "#2f4558", String(v.houses - v.housesL)]); if (v.housesL) rows.push(["Houses, leasehold", Math.max(2, Math.round(v.housesL / max * 100)), "#5b7083", String(v.housesL)]); }
+      if (v.flats) { if (v.flats - v.flatsL) rows.push(["Flats, freehold", Math.max(2, Math.round((v.flats - v.flatsL) / max * 100)), "#2f4558", String(v.flats - v.flatsL)]); rows.push(["Flats, leasehold", Math.max(2, Math.round(v.flatsL / max * 100)), "#5b7083", String(v.flatsL)]); }
+      if (v.l && rows.length > 1) h += bars(rows, rows.map(function (r) { return r[0] + ": " + r[3]; }).join("; "));
+      if (v.flatsL) h += "<p>Flats are almost always leasehold: you own the flat for a set number of years and usually pay ground rent and service charges to the freeholder.</p>";
+      if (v.housesL) h += "<p><b>" + v.housesL + (v.housesL === 1 ? " house" : " houses") + "</b> sold here " + (v.housesL === 1 ? "was" : "were") + " leasehold" + (v.newL ? ", including " + v.newL + " new " + (v.newL === 1 ? "build" : "builds") : "") +
+        ", which is less usual. Before you buy a leasehold house, ask your solicitor about the years left on the lease, the ground rent and any estate charges.</p>";
+      h += '<p class="ae-src">Home sales registered with HM Land Registry' + (v.from && v.to && v.to > v.from ? " from " + v.from + " to " + v.to : since) + '. Contains HM Land Registry data &copy; Crown copyright and database right 2026, Open Government Licence.</p>';
+      t.sec.innerHTML = h;
+      aeShow(t.sec);
+    });
+  }
+
+  // ---------- Licensed shared houses (HMOs) near a street (councils' registers, via PropertyData; counts only) ----------
+  function doStreetHmo() {
+    var t = streetSection("__aeHmoDone");
+    if (!t) return;
+    getJson("/ae-data/hmo/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || v.got == null) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), hm = function (n) { return n + (n === 1 ? " licensed HMO" : " licensed HMOs"); };
+      var near = (v.more ? "at least " : "") + v.near, h = '<h2 id="hmos">Shared houses (HMOs) near ' + nm + "</h2>";
+      if (v.on) h += "<p>Councils' licence registers list <b>" + (v.more && v.on >= v.got ? "at least " : "") + hm(v.on) + " on " + nm + "</b>" + (v.near > v.on ? ", and " + near + " within a quarter of a mile" : "") + ".";
+      else if (v.near) h += "<p>No licensed HMO is listed on " + nm + " itself, but councils' licence registers list <b>" + (v.more ? "at least " : "") + hm(v.near) + "</b> within a quarter of a mile.";
+      else h += "<p>Councils' licence registers list <b>no licensed HMOs</b> on " + nm + " or within a quarter of a mile." + (v.next != null ? " The nearest is " + (v.next === 1 ? "1 mile" : v.next.toFixed(1) + " miles") + " away." : "");
+      if (v.occ && (v.on || v.near)) h += " Most are for " + (v.occ[0] === v.occ[1] ? v.occ[0] : v.occ[0] + " to " + v.occ[1]) + " tenants.";
+      h += "</p><p>An HMO (house in multiple occupation) is a home shared by three or more people who are not one household. Larger ones, for five or more people, need a licence from the council; smaller shared houses often don't, so there may be more than the registers show.</p>";
+      h += '<p class="ae-src">From the ' + v.got + " registered HMOs nearest to " + esc(v.pc || nm) + ". Registers can be a few months behind with renewals. Counts only; we do not show addresses. Source: councils' HMO licence registers, via PropertyData.</p>";
+      t.sec.innerHTML = h;
+      aeShow(t.sec);
+    });
+  }
+
   // ---------- Census 2021 town profile (ONS built-up areas; travel to work by council) ----------
   function doCensus() {
     var holder = areaSlot("census");
@@ -1176,6 +1298,8 @@
       if (on("rates")) doRates();
       if (on("address")) doAddress();
       if (on("epc")) doHomeEpc();
+      if (on("sqf")) doStreetSqf();
+      if (on("tenure")) doStreetTenure();
       if (on("street")) doStreetEpc();
       if (on("flood")) doStreetFlood();
       if (on("broadband")) doBroadband();
@@ -1187,12 +1311,15 @@
       if (on("places")) doPlaces();
       if (on("food")) doFood();
       if (on("brownfield")) doBrownfield();
+      if (on("greenbelt")) doCountryside();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
+      if (on("greenbelt")) doStreetCountryside();
+      if (on("hmo")) doStreetHmo();
       if (on("brownfield")) doStreetBrownfield();
       if (on("places")) doStreetPlaces();
       if (on("noise")) doStreetNoise();
