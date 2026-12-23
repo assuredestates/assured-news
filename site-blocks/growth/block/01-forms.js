@@ -218,7 +218,7 @@ function GF_SCRIPT(SK) {
     var h = a.getAttribute("href"), v = f.getAttribute("data-v");
     var mine = (v === "seller" || v === "appraisal") ? (h === "/sell#form" || (v === "appraisal" && h === "/auctions/appraisal")) : (v === "buyer" && (h === "/register" || h === "/register#buyer"));
     if (!mine) return;
-    e.preventDefault(); go(null);
+    e.preventDefault(); try { history.pushState({ aeGf: 1 }, ''); } catch (x) {} go(null);
   });
   // The postcode typed into the homepage box, if any.
   try { var f0 = F(), pc0 = sessionStorage.getItem("aeLbPc") || ""; if (f0 && pc0 && f0.elements.postcode && !f0.elements.postcode.value) f0.elements.postcode.value = pc0; } catch (e) {}
