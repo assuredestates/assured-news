@@ -51,5 +51,5 @@ test("placesForStreet: the nearest of each plus the nearest GP, kept 30 days", a
   assert.equal(v.near.gp.n, "Near Surgery");
   assert.equal(v.near.ph, undefined);
   assert.equal(v.near.ae.n, "Sample General Hospital", "nearest A&E, up to 25 miles away");
-  assert.ok(env.AD.m.has("places2:ZZ1:sample-road"));
+  assert.ok(env.AD.m.has("places3:ZZ1:sample-road"));
 });
