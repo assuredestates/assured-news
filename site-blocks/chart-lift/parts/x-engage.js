@@ -42,8 +42,12 @@ const CL_EG_CSS = '<style id="cleg-css">' +
   'html body .aup-bar:not(#x)>.sp{display:none!important}}' +
   // ---- page end ----
   'html body.cleg-has-rel nav.gl-band{display:none!important}' +
-  '@media (max-width:700px){html.rs body .pt-band-portals .pt-logos:not(#x){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 12px!important;align-items:center;justify-items:center}' +
-  'html.rs body .pt-band-portals .pt-logos:not(#x)>*{grid-column:auto!important;max-width:100%!important;height:auto!important;max-height:19px!important;width:auto!important}}' +
+  '@media (max-width:700px){html.rs body .pt-band-portals .pt-logos:not(#x){display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:14px 12px!important;align-items:center;justify-items:center}' +
+  'html.rs body .pt-band-portals .pt-logos:not(#x)>*{grid-column:span 2!important;max-width:100%!important;height:auto!important;max-height:19px!important;width:auto!important}' +
+  // A short last row (one, two or three logos) sits in the middle.
+  'html.rs body .pt-band-portals .pt-logos:not(#x)>:nth-child(4n+1):nth-last-child(3){grid-column:2/span 2!important}' +
+  'html.rs body .pt-band-portals .pt-logos:not(#x)>:nth-child(4n+1):nth-last-child(2){grid-column:3/span 2!important}' +
+  'html.rs body .pt-band-portals .pt-logos:not(#x)>:nth-child(4n+1):last-child{grid-column:4/span 2!important}}' +
   // ---- town pages on phones ----
   '@media (max-width:700px){' +
   'html body.cleg-town .side .box.toc{display:none!important}' +
