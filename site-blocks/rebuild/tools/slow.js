@@ -1,0 +1,12 @@
+// node slow.js </path>: every file arrives late (400 ms each) and the processor is 8 times slower. What a phone shows while loading, before and after:
+// page width, placeholders seen, layout shift. Pictures in pics/<name>-slow.jpg.
+const L = require('./lib'); const { chromium } = require('playwright'); const { execFileSync } = require('child_process');
+(async () => { const p = process.argv[2], b = await chromium.launch(), f = [];
+  for (const [t, k] of [['before', L.OLD], ['after', L.newWorker()]]) {
+    const c = await L.ctxFor(b, 390); await L.route(c, k, { delay: 400 });
+    await c.addInitScript(() => { window.__w = {}; window.__cls = 0; window.__ph = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
+      const iv = setInterval(() => { const w = document.documentElement && document.documentElement.clientWidth; window.__w[w] = (window.__w[w] || 0) + 1; if (document.body && /\{\{/.test(document.body.innerText)) window.__ph++; }, 16); setTimeout(() => clearInterval(iv), 6000); });
+    const pg = await c.newPage(); const cd = await c.newCDPSession(pg); await cd.send('Emulation.setCPUThrottlingRate', { rate: 8 }); pg.goto(L.SITE + p).catch(() => {}); await pg.waitForFunction(() => document.body && document.body.innerText.length > 300, null, { polling: 16 }); const x = L.RB + 'out/' + L.slug(p) + '-slow-' + t + '.png';
+    await pg.evaluate(() => scrollTo(0, 1400)); await pg.evaluate(() => scrollTo(0, 0)); const sh = await cd.send('Page.captureScreenshot', { format: 'png' }); require('fs').writeFileSync(x, Buffer.from(sh.data, 'base64')); f.push(x); await pg.waitForTimeout(9000);
+    console.log(t, await pg.evaluate(() => ({ widthsSeen: Object.keys(window.__w), placeholderFrames: window.__ph, shift: +window.__cls.toFixed(4) }))); await c.close(); }
+  execFileSync('python3', ['-I', '-c', "import sys\nfrom PIL import Image,ImageDraw,ImageFont\na,b=[Image.open(x).convert('RGB') for x in sys.argv[1:3]]\nh=844;a=a.resize((390,h));b=b.resize((390,h));o=Image.new('RGB',(820,h+60),'#ccd2d8');o.paste(a,(0,60));o.paste(b,(430,60));q=ImageDraw.Draw(o);ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',26);q.text((16,14),'Before',fill='#1E2328',font=ft);q.text((446,14),'After',fill='#1E2328',font=ft);o.save(sys.argv[3],quality=85)", ...f, L.RB + 'pics/' + L.slug(p) + '-slow.jpg']); await b.close(); })();

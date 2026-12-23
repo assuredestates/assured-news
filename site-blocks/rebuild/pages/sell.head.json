@@ -1,0 +1,37 @@
+{
+ "path": "/sell",
+ "htmlClass": "px2-sell",
+ "shared": [
+  "px",
+  "lb",
+  "plv",
+  "fee"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "ae-foot"
+ ],
+ "title": "Sell your house in Staffordshire & the Midlands | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Free valuation within 72 hours of our visit. Estate agency with every fee published and no sale, no fee. First auction around mid 2027.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/sell\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta property=\"og:title\" content=\"Sell your house in Staffordshire & the Midlands | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Free valuation within 72 hours of our visit. Estate agency with every fee published and no sale, no fee. First auction around mid 2027.\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/sell\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://assuredestates.co.uk/#org\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://assuredestates.co.uk/icon-512.png\",\"width\":512,\"height\":512},\"description\":\"Estate agency and property auctions in Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Solihull and Coventry. Auction from £350; estate agency 1.2%.\",\"areaServed\":[{\"@type\":\"Place\",\"name\":\"Solihull\"},{\"@type\":\"Place\",\"name\":\"Shirley, Solihull\"},{\"@type\":\"Place\",\"name\":\"Birmingham\"},{\"@type\":\"Place\",\"name\":\"Stoke-on-Trent\"},{\"@type\":\"Place\",\"name\":\"Staffordshire\"},{\"@type\":\"Place\",\"name\":\"Warwickshire\"}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Sell\",\"item\":\"https://assuredestates.co.uk/sell\"}]}]}</script>",
+  "<script id=\"gr-qa-ld\" type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How do I sell my house with Assured Estates?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Fill in the form on this page. We visit, compare your home with recent sales nearby and send you a written valuation within 72 hours of the visit, for the open market and for auction. If you go ahead, we handle the photographs, the listing, viewings, offers and the sale through to completion.\"}},{\"@type\":\"Question\",\"name\":\"How can I sell my house fast in Birmingham or Solihull?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A realistic price from the first day and having your paperwork ready do the most to speed up a sale. If speed matters more than the last pound, auction gives you a fixed date. Our guide on how to sell a property fast goes through the options.\"}},{\"@type\":\"Question\",\"name\":\"What should I know about selling a house in Staffordshire?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prices and demand vary a lot from town to town and even street to street, so look at recent sold prices for your own postcode before you settle on a price. Our price guide shows them for free.\"}}]}</script>"
+ ],
+ "noscriptCss": ".ae-page [data-rb-q]+p[hidden]{display:block!important}"
+}

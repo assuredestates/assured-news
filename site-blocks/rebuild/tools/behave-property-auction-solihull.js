@@ -1,0 +1,35 @@
+// node behave-property-auction-solihull.js old|new [width]: questions, charts and the appraisal form, printed step by step.
+// Run for both and diff. Nothing leaves this machine: POSTs are caught and answered here.
+const L = require('./lib'); const { chromium } = require('playwright'); const P = '/property-auction-solihull';
+const TS = 'window.turnstile={render:function(b,o){window.__renders=(window.__renders||0)+1;setTimeout(function(){o.callback&&o.callback(window.__noTok?"":"TESTTOKEN")},50);return 1},reset:function(){window.__resets=(window.__resets||0)+1},getResponse:function(){return window.__noTok?"":"TESTTOKEN"}};setTimeout(function(){window.__aeLbTs&&window.__aeLbTs()},0);';
+(async () => {
+  const which = process.argv[2], w = +(process.argv[3] || 1440), worker = which === 'old' ? L.OLD : L.newWorker(), b = await chromium.launch(), say = (...a) => console.log(...a);
+  const fresh = async (path, o = {}) => {
+    const c = await L.ctxFor(b, w, undefined, { reducedMotion: o.motion ? 'no-preference' : 'reduce' }), log = [];
+    await c.addInitScript(() => { window.umami = { track: (n, d) => { (window.__ev = window.__ev || []).push(n + ' ' + JSON.stringify(d || {})); } }; }); if (o.init) await c.addInitScript(o.init);
+    await L.route(c, worker, { log, stub: { 'turnstile/v0/api.js': TS }, onPost: (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.reply || { ok: true }) }) });
+    const pg = await L.open(c, path, { walk: false }); pg.log = log; return pg;
+  };
+  const F = { name: 'Test <Person>', phone: '07000 000000', postcode: 'b91 3aa', email: 'test@example.com', address: '1 Test Street' };
+  const fill = async (pg, not) => { for (const k in F) if (k !== not) await pg.fill('#gf-form [name=' + k + ']', F[k]); };
+  const send = (pg) => pg.click('#gf-form button[type=submit]');
+  const msg = (pg) => pg.evaluate(() => { const f = document.getElementById('gf-form'); if (!f) return 'form replaced: ' + document.querySelector('.gf-done').outerHTML; return f.querySelector('.gf-msg').textContent + ' | bad ' + [...f.querySelectorAll('.gf-bad')].map((e) => e.name) + ' | aria ' + [...f.querySelectorAll('[aria-invalid]')].map((e) => e.name) + ' | focus ' + (document.activeElement.name || document.activeElement.tagName) + ' | button ' + f.querySelector('button').textContent + ' ' + f.querySelector('button').disabled; });
+  const sent = (l) => l.map((x) => x.method + ' ' + x.url + ' ' + ([...x.body.matchAll(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--/g)].map((m) => m[1] + '=' + m[2]).join(' ; ') || x.body));
+  const faq = (pg) => pg.evaluate(() => { const h = [...document.querySelectorAll('.ae-page button')].filter((e) => /\?/.test(e.textContent)); return h.map((e) => e.innerText.replace(/\s+/g, ' ') + ' => ' + [...e.parentElement.querySelectorAll('p')].filter((q) => q.getClientRects().length).map((q) => q.innerText + ' ' + [...q.querySelectorAll('a')].map((a) => a.getAttribute('href') + '/' + getComputedStyle(a).fontWeight + '/' + getComputedStyle(a).textDecorationLine) + ' ' + Math.round(q.getBoundingClientRect().height))); });
+  let pg = await fresh(P); say('## questions', await faq(pg));
+  for (const i of [1, 2, 2, 0, 0, 1]) { await pg.locator('.ae-page button:has-text("?")').nth(i).click(); await pg.waitForTimeout(100); say('click', i, await faq(pg), 'height', await pg.evaluate(() => document.documentElement.scrollHeight)); }
+  await pg.locator('.ae-page button:has-text("?")').nth(2).focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(100); say('Enter key on 3', await faq(pg));
+  say('\n## chart tips'); for (const [k, i] of (await pg.locator('.cltw-tlb .cltw-bar').all()).entries()) { await i.focus(); await pg.waitForTimeout(250); say(k, await i.evaluate((e) => { const c = getComputedStyle(e, '::after'); return [c.content, c.opacity, c.visibility, c.display, c.width, c.left, c.top, c.backgroundColor, c.color].join(' | '); })); }
+  say('events', await pg.evaluate(() => window.__ev), 'errors', pg.errs); await pg.context().close();
+  pg = await fresh(P, { motion: 1 }); const figs = () => pg.evaluate(() => [...document.querySelectorAll('figure.cltw')].map((f) => f.className));
+  say('\n## charts with motion: before scroll', await figs()); const seen = await pg.evaluate(async () => { const e = document.querySelector('[data-cltw-n]'), s = new Set(); let on = 1; const t = () => { s.add(e.querySelector('cltw-n') ? 'counting' : e.textContent); if (on) requestAnimationFrame(t); }; t(); document.querySelector('.cltw-wk').scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((k) => setTimeout(k, 3000)); on = 0; return [...s]; }); say('number', seen, 'end', await pg.textContent('[data-cltw-n]'), await figs());
+  await pg.evaluate(() => document.querySelector('.cltw-cost').scrollIntoView({ block: 'center' })); await pg.waitForTimeout(2500); say('after both', await figs(), 'errors', pg.errs); await pg.context().close();
+  pg = await fresh(P); await pg.click('#po2-main section a[href="/sell#form"]'); await pg.waitForTimeout(700); say('\n## appraisal button', await pg.evaluate(() => [location.pathname + location.hash, Math.round(document.getElementById('gf').getBoundingClientRect().top), document.activeElement.name, document.getElementById('gf').className]));
+  await pg.goBack(); await pg.waitForTimeout(400); say('back', await pg.evaluate(() => location.pathname + location.hash));
+  await send(pg); await pg.waitForTimeout(100); say('empty:', await msg(pg)); await fill(pg); say('filled:', await msg(pg));
+  for (const [k, v] of [['email', 'nope'], ['phone', '123'], ['postcode', 'B91']]) { await pg.fill('#gf-form [name=' + k + ']', v); await send(pg); await pg.waitForTimeout(100); say('bad', k, await msg(pg)); await pg.fill('#gf-form [name=' + k + ']', F[k]); }
+  say('posts so far', pg.log.length); await pg.check('#gf-form [data-me]'); await send(pg); await pg.waitForTimeout(900); say('sent:', sent(pg.log)); say(await msg(pg)); say('events', await pg.evaluate(() => window.__ev), 'boxes', await pg.evaluate(() => window.__renders), 'errors', pg.errs); await pg.context().close();
+  for (const [t, o] of [['no monthly tick', {}], ['server says no', { reply: { ok: false, error: 'x' } }], ['check failed', { reply: { ok: false, error: 'security check' } }], ['no token', { init: () => { window.__noTok = 1; } }], ['postcode from the homepage', { init: () => { if (location.hostname) sessionStorage.setItem('aeLbPc', 'WS1 1AA'); } }]]) {
+    pg = await fresh(P, o); say('\n## ' + t, 'postcode box', await pg.inputValue('#gf-form [name=postcode]')); await fill(pg, /postcode/.test(t) ? 'postcode' : ''); await send(pg); await pg.waitForTimeout(o.init && /token/.test(t) ? 13000 : 900); say(sent(pg.log), await msg(pg), 'resets', await pg.evaluate(() => window.__resets), 'events', await pg.evaluate(() => window.__ev), pg.errs); await pg.context().close(); }
+  await b.close();
+})().catch((e) => { console.log('STOPPED', e.message); process.exit(1); });

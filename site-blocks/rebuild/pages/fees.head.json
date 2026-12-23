@@ -1,0 +1,40 @@
+{
+ "path": "/fees",
+ "htmlClass": "px2-fees",
+ "shared": [
+  "plv",
+  "fee"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "ae-foot",
+  "commercial-fee",
+  "match",
+  "fee-comparison",
+  "gf",
+  "gf-form",
+  "ae-com"
+ ],
+ "noscriptCss": "",
+ "title": "Estate agent fees: 1.2% | Staffordshire & the Midlands",
+ "meta": [
+  "<meta name=\"description\" content=\"Estate agency 1.2%, no sale no fee. Auction: from £350 for sellers; buyer fees shown on every lot. Buyer ID checks £60. Calculator and examples.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/fees\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta property=\"og:title\" content=\"Estate agent fees: 1.2% | Staffordshire & the Midlands\">",
+  "<meta property=\"og:description\" content=\"Estate agency 1.2%, no sale no fee. Auction: from £350 for sellers; buyer fees shown on every lot. Buyer ID checks £60. Calculator and examples.\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/fees\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://assuredestates.co.uk/#org\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://assuredestates.co.uk/icon-512.png\",\"width\":512,\"height\":512},\"description\":\"Estate agency and property auctions in Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Solihull and Coventry. Auction from £350; estate agency 1.2%.\",\"areaServed\":[{\"@type\":\"Place\",\"name\":\"Solihull\"},{\"@type\":\"Place\",\"name\":\"Shirley, Solihull\"},{\"@type\":\"Place\",\"name\":\"Birmingham\"},{\"@type\":\"Place\",\"name\":\"Stoke-on-Trent\"},{\"@type\":\"Place\",\"name\":\"Staffordshire\"},{\"@type\":\"Place\",\"name\":\"Warwickshire\"}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our fees\",\"item\":\"https://assuredestates.co.uk/fees\"}]}]}</script>"
+ ]
+}

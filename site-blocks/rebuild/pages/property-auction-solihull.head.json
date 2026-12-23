@@ -1,0 +1,36 @@
+{
+ "path": "/property-auction-solihull",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "ae-book-gf"
+ ],
+ "noscriptCss": ".ae-page [data-rb-q]+p[hidden]{display:block!important}",
+ "title": "Sell your house at auction in Solihull | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Sell or buy at auction in Solihull in about eight to ten weeks, or sell on the open market with every fee published. Shirley, Olton, Knowle, Dorridge.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/property-auction-solihull\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta property=\"og:title\" content=\"Sell your house at auction in Solihull | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Sell or buy at auction in Solihull in about eight to ten weeks, or sell on the open market with every fee published. Shirley, Olton, Knowle, Dorridge.\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/property-auction-solihull\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://assuredestates.co.uk/#org\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://assuredestates.co.uk/icon-512.png\",\"width\":512,\"height\":512},\"description\":\"Estate agency and property auctions in Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Solihull and Coventry. Auction from £350; estate agency 1.2%.\",\"areaServed\":[{\"@type\":\"Place\",\"name\":\"Solihull\"},{\"@type\":\"Place\",\"name\":\"Shirley, Solihull\"},{\"@type\":\"Place\",\"name\":\"Birmingham\"},{\"@type\":\"Place\",\"name\":\"Stoke-on-Trent\"},{\"@type\":\"Place\",\"name\":\"Staffordshire\"},{\"@type\":\"Place\",\"name\":\"Warwickshire\"}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Property auction Solihull\",\"item\":\"https://assuredestates.co.uk/property-auction-solihull\"}]},{\"@type\":\"Service\",\"name\":\"Property auction in Solihull\",\"serviceType\":\"Property auction\",\"provider\":{\"@id\":\"https://assuredestates.co.uk/#org\"},\"areaServed\":[\"Solihull\",\"Birmingham\"],\"url\":\"https://assuredestates.co.uk/property-auction-solihull\"}]}</script>"
+ ]
+}
