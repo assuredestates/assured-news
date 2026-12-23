@@ -69,6 +69,8 @@ async function plFetch(request, env, ctx, inner) {
     const [type, body] = PL_ASSETS[path];
     return new Response(request.method === "HEAD" ? null : body, { status: 200, headers: { "content-type": type, "cache-control": new URL(request.url).searchParams.has("v") ? "public, max-age=86400" : "public, max-age=3600" } });
   }
+  // Smaller video and photo files (parts/r5-media.js). Any fault: the request carries on as before.
+  if (typeof plMedia === "function" && path.startsWith("/_pl/m/")) { try { const f = await plMedia(request, path, ctx); if (f) return f; } catch (e) { /* carry on */ } }
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
   // Round 4, speed-11: a text file that a part corrects (PL_TEXT). Only a plain 200 answer of a script or stylesheet is
