@@ -195,7 +195,7 @@ test("reports#10 and #11: no 'seller's market' beside 0% under offer, and the ma
 
 test("reports#16: phone layouts keep 'What to check', tenure and the price range instead of hiding them", () => {
   const fees = feesPage(T("birmingham"), index).main;
-  assert.ok(fees.includes('<td data-l="What to check" class="rp-w">12-week agreement.'));
+  assert.ok(fees.includes('<td data-l="What to check" class="rp-w">12-week agreement (\u00a3360 only if you withdraw in the first 12 weeks).'));
   assert.ok(!fees.includes("#rp-fee-tb td.rp-h{display:none}"));
   assert.ok(CSS.includes(".rp .rp-tb.rp-cards td.rp-w{flex-basis:100%"));
   const st = streetPage(read("street/B14.json"), "alcester-road-south", index).main;

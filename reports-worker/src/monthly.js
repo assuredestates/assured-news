@@ -71,7 +71,7 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
     .concat(recent.length ? ["", "Recent sales in " + (D || place) + ":"].concat(recent.map((r) => "- " + r.street + ", " + r.d + ", " + TYPE1[r.t] + ", " + shortMonth(r.date) + ": " + gbp(r.price))) : [])
     .concat(["", "Every street in " + (D || place) + ": " + tag(report, base, campaign), "",
       "What is your home worth? Get an instant online valuation: " + tag(base + "/instant-valuation", base, campaign),
-      "Or book a free valuation visit and we send a written valuation within 72 hours: " + tag(base + "/book-a-valuation", base, campaign), ""])
+      "Or book a free valuation visit and we send a written valuation within 72 hours of our visit: " + tag(base + "/book-a-valuation", base, campaign), ""])
     .concat(news && news.length ? ["New on our website:"].concat(news.map((n) => "- " + n.title + ": " + tag(n.href, base, campaign)), [""]) : [])
     .concat(["Our first property auction is around mid 2027, and we are taking entries now: " + tag(base + "/auctions", base, campaign), "",
       "Call 0121 815 0208 or WhatsApp us on https://wa.me/441218150208, Monday to Saturday, 8am to 6pm.", "",
@@ -132,7 +132,7 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
     // what is my home worth
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 6px;background:' + INK + '"><tr><td style="padding:24px 22px 16px">'
     + '<h2 style="margin:0 0 8px;' + font + 'font-size:21px;line-height:1.3;color:#ffffff">What is your home worth now?</h2>'
-    + '<p style="margin:0 0 16px;' + font + 'font-size:15px;line-height:1.55;color:#D7DDE3">See an instant figure from the homes sold within a quarter of a mile of yours, or book a free visit and we send a written valuation within 72 hours. No obligation.</p>'
+    + '<p style="margin:0 0 16px;' + font + 'font-size:15px;line-height:1.55;color:#D7DDE3">See an instant figure from the homes sold within a quarter of a mile of yours, or book a free visit and we send a written valuation within 72 hours of our visit. No obligation.</p>'
     + btn(base + "/instant-valuation", "Instant valuation", "#ffffff", INK) + btn(base + "/book-a-valuation", "Book a free visit", INK, "#ffffff", "#ffffff")
     + "</td></tr></table>"
     + (news && news.length ? h2("New on our website") + news.map((n) => p("&#8594; " + a(n.href, n.title), "margin:0 0 10px;font-size:15px")).join("") : "")
