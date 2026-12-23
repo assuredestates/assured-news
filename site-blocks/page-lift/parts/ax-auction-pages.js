@@ -38,9 +38,9 @@ const PL_AX_PAGES = {
 
 const PL_AX_CSS = [
   // photo band
-  "main>section.plax-hero{position:relative;display:grid;grid-template-columns:minmax(48px,1fr) minmax(0,620px) minmax(0,484px) minmax(48px,1fr);background:#1E2328;color:#fff;margin:0;overflow:hidden}",
+  "main>section.plax-hero{position:relative;display:grid;grid-template-columns:minmax(48px,1fr) minmax(0,620px) minmax(0,484px) minmax(48px,1fr);background:#1E2328;color:#fff;margin:-12px 0 0;overflow:hidden}",
   "main>section.plax-hero>img.plax-hero-img{grid-column:3/5;grid-row:1;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}",
-  "main>section.plax-hero>.plax-hero-in{grid-column:2/3;grid-row:1;position:relative;z-index:1;padding:26px 36px 48px 0;min-height:440px;display:flex;flex-direction:column;box-sizing:border-box}",
+  "main>section.plax-hero>.plax-hero-in{grid-column:2/3;grid-row:1;position:relative;z-index:1;padding:38px 36px 48px 0;min-height:440px;display:flex;flex-direction:column;box-sizing:border-box}",
   "main>section.plax-hero .plax-crumbs:not(#plaxz){font-size:13px;line-height:1.6;color:rgba(255,255,255,.74);margin:0 0 auto;padding:0 0 34px}",
   "main>section.plax-hero .plax-crumbs:not(#plaxz) a{color:rgba(255,255,255,.86)!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4)!important;text-underline-offset:3px}",
   "main>section.plax-hero .plax-crumbs:not(#plaxz) span{margin:0 7px;opacity:.6}",

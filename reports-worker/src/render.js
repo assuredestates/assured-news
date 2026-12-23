@@ -155,7 +155,7 @@ html.rs .rp :is(.rp-st div,.rp-sc,.rp-chart,.rp-list,.rp-faq,.rp-ways div){borde
 html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a){color:var(--pop,#2F4558)}
 /* Tables, 21 Dec 2026: light header, room to breathe, shaded rows, strong prices, price-range bars, cards on phones */
 .rp .rp-sc{border:1px solid #D8DDE2;border-radius:0;background:#fff}
-.rp .rp-tb{font-size:15.5px;font-variant-numeric:tabular-nums}
+.rp .rp-tb{font-size:15.5px}.rp .rp-tb .rp-n,.rp .rp-tb td.rp-p{font-variant-numeric:tabular-nums}
 .rp .rp-tb th{background:#F3F5F7;color:#5B6B7A;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #C9D2DB}
 .rp .rp-tb td{padding:14px 16px;border-top:1px solid #E6E9ED;vertical-align:middle}
 @media(max-width:600px){.rp .rp-tb th,.rp .rp-tb td{padding:11px 7px}.rp .rp-tb{font-size:14.5px}.rp .rp-tb th{font-size:11px;letter-spacing:.03em}}

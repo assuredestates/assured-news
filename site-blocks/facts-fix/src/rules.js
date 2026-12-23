@@ -23,14 +23,14 @@ const FF_RULES = [
   [new RegExp("Homes we" + FF_Q + "ve sold", "g"), "Homes that have sold"],
   [/See what we have sold/g, "See homes that have sold"],
   [/(commercial property) we have sold/g, "$1 that have sold"],
-  [/\s*(?:&middot;|·) Sold by Assured Estates(?=<)/g, ""],
+  [/\s*(?:&middot;|·) Sold by Assured Estates(?=<|\\u003c)/g, ""],
+  [/, sold by Assured Estates(?=\\?")/g, ""],
   [/(class=\\?"hx-eyebrow\\?">)Sold by Assured Estates/g, "$1Sold"],
   [/, sold by Assured Estates for /g, ", sold for "],
   [/Homes sold by Assured Estates and projects delivered by our founders/g, "Homes that have sold and projects delivered by our founders"],
   [/Homes sold through our estate agency (in|across) /g, "Homes that have sold $1 "],
-  [/(<p>)Homes sold (in|across) /g, "$1Homes that have sold $2 "],
+  [/(<p>|\\u003cp>)Homes sold (in|across) /g, "$1Homes that have sold $2 "],
   [new RegExp("Before we sold anyone else" + FF_Q + "s property, we sold our own\\.", "g"), "Before we ever acted for a seller, we were sellers ourselves."],
-  [/a probate lot we sold \(/g, "a probate lot ("],
   // 4. Selling calculators: one fee line including VAT, not "Our fee, 1%" plus a "VAT on the fee" line.
   [/\["Our fee, " \+ \+fa\.toFixed\(2\) \+ "% \(paid on completion\)", minus\(fee\), 0, K2\], \["VAT on the fee", minus\(vat\), 0, K2\], /g,
     '["Our fee, " + +(fa * 1.2).toFixed(2) + "% incl. VAT", minus(fee + vat), 0, K2], '],
@@ -43,12 +43,15 @@ const FF_RULES = [
   [/For anything else, the quickest way is a WhatsApp message or an email\. We reply within one working day\./g,
     "For anything else, the quickest way is to call us on 0121 815 0208 or send a WhatsApp message."],
   [/It takes about a minute, and we reply within one working day\./g, "It takes about a minute."],
+  [new RegExp("It takes about two minutes, and we" + FF_Q + "ll reply within one working day\\.", "g"), "It takes about two minutes, and you hear back within one working day."],
   [/and a person replies the same day\. Get in touch in the evening or on a Sunday and we reply the next morning we are open\./g,
     "and you hear back the same day. Get in touch in the evening or on a Sunday and you hear back the next morning we are open."],
   // 6. Timed online auctions only: no "auction room".
   [/our online auction room/g, "our online auction platform"],
   // 7. Legal pack: always the seller's own solicitor; no track record we don't have yet.
   [/Our solicitors or yours prepare/g, "Your solicitor prepares"],
+  [/a power of attorney or a renunciation can be arranged\. Our solicitors deal with this regularly\./g,
+    "your solicitor can arrange a power of attorney or a renunciation."],
   [/Our solicitors deal with this regularly\./g, "Your solicitor can arrange this."],
   [/Our solicitors prepare the pack\./g, "Your solicitor prepares the pack."],
   [/In most cases we agree a sale with the highest bidder within days, on the same auction terms\./g,
@@ -63,11 +66,48 @@ const FF_RULES = [
   [/Staffordshire and the West Midlands/g, "Staffordshire and the Midlands"],
   [/, as well as the West Midlands and Warwickshire\./g, ", as well as the rest of the Midlands."],
   [/Warwickshire and the rest of the West Midlands\./g, "Warwickshire and the rest of the Midlands."],
+  [/Recently sold in the West Midlands/g, "Recently sold in the Midlands"],
+  [/across the West Midlands/g, "across the Midlands"],
+  // 13. Timed online auctions only (no room, no live auctioneer); the bidding guide lists three ways to bid.
+  [/What you need to register, and the four ways to place a bid\./g, "What you need to register, and the ways to place a bid."],
+  [/and bidding in the room, online, by phone or by proxy\./g, "and bidding online, by phone or by proxy."],
+  [/(What (?:buyers|you|a buyer) pays? on top of the) hammer price/g, "$1 winning bid"],
+  // 12. A guide title dropped into a sentence starts with a capital letter.
+  [/(<a href=\\?"\/guides\/is-auction-right-for-my-property\\?">)is auction right for my property\?/g, "$1Is auction right for my property?"],
   // 11. Example auction screens: corrected copies (new buyer fee; no "turn sound on").
   [/(\/sold-media\/auction-examples\/ex[23])\.jpg/g, "$1-ff.jpg"],
 ];
 // Rules for one page only.
 const FF_PAGE_RULES = {
+  "/guides/pre-auction-offers-and-unsold-lots": [
+    [/The auctioneer will take offers straight after the sale\./g, "We take offers on it straight after the auction ends."],
+    [/whether it beats what the room is likely to do\./g, "whether it beats what bidders are likely to pay."],
+  ],
+  "/guides/registering-to-bid": [
+    [new RegExp("from the buyer" + FF_Q + "s side of the room as well as the seller" + FF_Q + "s\\.", "g"), "from the buyer's side as well as the seller's."],
+  ],
+  "/auction-terms": [
+    [new RegExp("and the auctioneer" + FF_Q + "s decision on the conduct of the auction is final\\.", "g"), "and our decision on the conduct of the auction is final."],
+    [/Lots may be offered in a different order\./g, "Lot closing times may change."],
+    [/(accept) for an unconditional lot\./g, "$1 for a traditional lot."],
+  ],
+  "/contact": [
+    [/(<b>1 working day<(?:\\u002F|\/)b><span>)to reply to every message/g, "$1to hear back on every message"],
+    [/a member of our team will reply in plain English, with no hard sell\./g, "you hear back from a member of our team in plain English, with no hard sell."],
+    [/How quickly will you reply\?/g, "How quickly will I hear back?"],
+  ],
+  "/our-promise": [
+    [/(<b>)A reply the same day(<)/g, "$1Hear back the same day$2"],
+  ],
+  "/estate-agents-solihull": [
+    [/a 1% fee is £3,320 \+ VAT/g, "a 1.2% fee including VAT is £3,984"],
+  ],
+  "/property-auction-solihull": [
+    [/(<a href=\\?"\/areas\\?">)West Midlands(<)/g, "$1Midlands$2"],
+  ],
+  "/guides/selling-a-rental-or-hmo-in-stoke-on-trent": [
+    [/<b>(Article 4 Direction came into force on 23 October 2026)<(?:\\u002F|\/)b>/g, "$1"],
+  ],
   "/guides/how-to-sell-your-house-step-by-step": [
     [/How to Sell Your House in Shirley (?:&amp;|&) Solihull: Step by Step/g, "How to Sell Your House: Step by Step"],
     [/How to sell your house in Shirley, step by step/g, "How to sell your house, step by step"],

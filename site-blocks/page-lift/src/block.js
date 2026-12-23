@@ -2,7 +2,7 @@
 // Thanby picked "All of A, B and C" on 22 Dec 2026 (23:16 UTC, thread "Find next website improvements"). B makes the
 // weakest pages more engaging; C gets more enquiries from phones. Each part lives in site-blocks/page-lift/parts/ in
 // the assured-news repository and registers an HTML transform in PL_PARTS (and optional files in PL_ASSETS, served at
-// /_pl/...). This block runs them on every main-site HTML page (status 200) after the blocks before it.
+// /_pl/...). This block runs them on every main-site HTML page (status 200, and 404 pages so they get the same phone menu) after the blocks before it.
 // OFF SWITCH: set PL_ON to false. Nothing else needs undoing.
 const PL_ON = true;
 const PL_PARTS = [];
@@ -19,7 +19,7 @@ async function plFetch(request, env, ctx, inner) {
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
   try {
-    if (!res || res.status !== 200 || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    if (!res || (res.status !== 200 && res.status !== 404) || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
     let text = null;
     try {
       text = await res.text();
