@@ -1,0 +1,198 @@
+{
+ "slug": "making-tax-digital-landlords",
+ "title": "Making Tax Digital for landlords: who, when and how",
+ "seo_title": "Making Tax Digital for landlords",
+ "description": "When landlords must start Making Tax Digital: the £50,000, £30,000 and £20,000 limits, the four quarterly deadlines, and the penalties that begin in 2027.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Landlords with more than £50,000 of income from rent and self-employment have been in Making Tax Digital since April 2026. The £30,000 limit follows in April 2027.",
+ "key_facts": [
+  {
+   "value": "£30,000",
+   "label": "Income limit from 6 April 2027"
+  },
+  {
+   "value": "4 a year",
+   "label": "Updates sent to HMRC"
+  },
+  {
+   "value": "7 August",
+   "label": "First deadline each year"
+  },
+  {
+   "value": "£200",
+   "label": "Penalty at four points"
+  }
+ ],
+ "sections": [
+  {
+   "id": "who",
+   "heading": "Who has to use it and when",
+   "blocks": [
+    {
+     "p": "Making Tax Digital for Income Tax means keeping digital records and sending HMRC a summary every three months through software. It depends on your qualifying income, which is your income from property and self-employment before expenses."
+    },
+    {
+     "table": {
+      "head": [
+       "Qualifying income",
+       "Tax year looked at",
+       "You start on"
+      ],
+      "rows": [
+       [
+        "Over £50,000",
+        "2024 to 2025",
+        "6 April 2026"
+       ],
+       [
+        "Over £30,000",
+        "2025 to 2026",
+        "6 April 2027"
+       ],
+       [
+        "Over £20,000",
+        "2026 to 2027",
+        "6 April 2028"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "What that means in rent",
+   "blocks": [
+    {
+     "p": "The test uses rent before costs, so a landlord with a large mortgage can be over the limit while making little profit. Three homes let at £850 a month bring in £30,600 a year, which is just over the £30,000 limit."
+    },
+    {
+     "p": "If you also run a business as a sole trader, add its turnover. Wages from a job do not count. If you own a property with someone else, only your share of the rent counts."
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "heading": "The quarterly deadlines",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Period",
+       "Send by"
+      ],
+      "rows": [
+       [
+        "6 April to 5 July",
+        "7 August"
+       ],
+       [
+        "6 July to 5 October",
+        "7 November"
+       ],
+       [
+        "6 October to 5 January",
+        "7 February"
+       ],
+       [
+        "6 January to 5 April",
+        "7 May"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "You can use calendar quarters instead, with the same deadlines, if you choose that in your software before the first update of the year. You still send a tax return after the year ends."
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "heading": "Homes you own with someone else",
+   "blocks": [
+    {
+     "p": "You can send both income and expenses for a jointly let property each quarter, or send only the income and add the expenses after the tax year ends, before your tax return. If you also own a property on your own, send its income and expenses each quarter."
+    }
+   ]
+  },
+  {
+   "id": "penalties",
+   "heading": "Penalties",
+   "blocks": [
+    {
+     "p": "For the 2026 to 2027 tax year HMRC gives no penalty points for a late quarterly update. After that each late update is a point, and four points bring a £200 penalty. Late tax returns earn points as well."
+    }
+   ]
+  },
+  {
+   "id": "ready",
+   "heading": "Getting ready",
+   "blocks": [
+    {
+     "steps": [
+      "Add up the rent on your last tax return, before any costs.",
+      "Check which start date applies to you.",
+      "Choose software that works with Making Tax Digital, or ask your accountant which one they use.",
+      "Keep rent and costs for each property as they happen, with a photo of each receipt.",
+      "Sign up on GOV.UK before your start date."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I have to use Making Tax Digital if I have one rental property?",
+   "a": "Only if your income from property and self-employment is over the limit for that year. One home let at £850 a month brings in £10,200, which is below every limit announced so far, unless you have other income that counts."
+  },
+  {
+   "q": "Is the limit based on rent or profit?",
+   "a": "Rent. It is your income before expenses."
+  },
+  {
+   "q": "Can a letting agent do it for me?",
+   "a": "An agent can give you the rent and cost figures. The updates are sent by you or by an accountant or tax agent you have authorised."
+  },
+  {
+   "q": "Do I still send a tax return?",
+   "a": "Yes, after the end of the tax year."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax",
+   "url": "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
+  },
+  {
+   "name": "GOV.UK: Work out your qualifying income",
+   "url": "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax"
+  },
+  {
+   "name": "GOV.UK: Send quarterly updates",
+   "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "Landlords living abroad: tax on UK rent",
+   "href": "/lettings/guides/landlord-living-abroad-tax-rent"
+  },
+  {
+   "title": "Landlord database: how to register your rental property before 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

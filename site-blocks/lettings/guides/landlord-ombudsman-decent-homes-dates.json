@@ -1,0 +1,189 @@
+{
+ "slug": "landlord-ombudsman-decent-homes-dates",
+ "title": "What is next for landlords: ombudsman, Decent Homes and more",
+ "seo_title": "Landlord ombudsman and Decent Homes dates",
+ "description": "The dates landlords should plan for after 2026: the landlord database, the ombudsman expected in 2028, energy rating C by 2030 and the Decent Homes Standard.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "The biggest changes came in on 1 May 2026, but more are on the way. This is the order to plan for, with what is settled and what is not.",
+ "key_facts": [
+  {
+   "value": "14 March 2027",
+   "label": "Landlord database, our region"
+  },
+  {
+   "value": "2028",
+   "label": "Joining the ombudsman expected"
+  },
+  {
+   "value": "1 October 2030",
+   "label": "Energy rating C planned"
+  },
+  {
+   "value": "2035 or 2037",
+   "label": "Decent Homes, still to be decided"
+  }
+ ],
+ "sections": [
+  {
+   "id": "timeline",
+   "heading": "The dates in order",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Change",
+       "When",
+       "Status"
+      ],
+      "rows": [
+       [
+        "Landlord database, West Midlands region",
+        "By 14 March 2027",
+        "Settled"
+       ],
+       [
+        "Making Tax Digital, over £30,000",
+        "6 April 2027",
+        "Settled"
+       ],
+       [
+        "Landlord ombudsman",
+        "Expected in 2028",
+        "Date to be confirmed"
+       ],
+       [
+        "Energy rating of C",
+        "1 October 2030",
+        "Planned"
+       ],
+       [
+        "Decent Homes Standard",
+        "2035 or 2037",
+        "Being decided"
+       ],
+       [
+        "Awaab's Law",
+        "No date",
+        "Consultation open until 31 December 2026"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ombudsman",
+   "heading": "The landlord ombudsman",
+   "blocks": [
+    {
+     "p": "Every private landlord in England will have to join a new ombudsman, including those who use an agent. It is free for tenants and gives them somewhere to take a complaint without going to court. Landlords pay for it, probably through a small yearly fee for each property."
+    },
+    {
+     "p": "The government's roadmap says it will choose who runs the scheme first, then require landlords to join, which it expects in 2028. You will be given notice of your deadline."
+    }
+   ]
+  },
+  {
+   "id": "powers",
+   "heading": "What the ombudsman will be able to do",
+   "blocks": [
+    {
+     "list": [
+      "Tell a landlord to put something right, or to stop doing something.",
+      "Ask for an apology or an explanation.",
+      "Award compensation."
+     ]
+    },
+    {
+     "p": "Its decisions will be binding. A landlord who does not join could be fined up to £7,000, and up to £40,000 or prosecuted for carrying on. Landlords will not be able to use it to complain about tenants."
+    }
+   ]
+  },
+  {
+   "id": "decent",
+   "heading": "The Decent Homes Standard",
+   "blocks": [
+    {
+     "p": "Social housing already has to meet this standard. It covers serious hazards, the state of repair, facilities and warmth. The Renters' Rights Act allows it to be applied to private renting. The government has proposed 2035 or 2037 and has not yet confirmed which."
+    },
+    {
+     "p": "A home that is in good repair, warm and free of serious hazards is unlikely to need much. Older terraces with original kitchens, wiring or windows may need a plan."
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "heading": "What to do now",
+   "blocks": [
+    {
+     "steps": [
+      "Register on the landlord database before the deadline.",
+      "Set up a simple way for tenants to complain, in writing, and answer within a set time.",
+      "Check your energy rating and the cost of reaching C.",
+      "List the repairs each property will need in the next five years.",
+      "Check GOV.UK, or our guides, twice a year for confirmed dates."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do landlords have to join an ombudsman now?",
+   "a": "Not yet. The government expects joining to become compulsory in 2028 and has said landlords will be given notice."
+  },
+  {
+   "q": "Do I have to join if I use a letting agent?",
+   "a": "Yes. The duty will be on the landlord, even when an agent manages the property."
+  },
+  {
+   "q": "When does the Decent Homes Standard apply to private landlords?",
+   "a": "It has not been confirmed. The government proposed 2035 or 2037."
+  },
+  {
+   "q": "When does Awaab's Law start for private landlords?",
+   "a": "There is no date yet. A consultation is open until 31 December 2026."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Implementing the Renters' Rights Act 2025, roadmap",
+   "url": "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector"
+  },
+  {
+   "name": "GOV.UK: Guide to the Renters' Rights Act",
+   "url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"
+  },
+  {
+   "name": "GOV.UK: Extending Awaab's Law to private rented tenancies, consultation",
+   "url": "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"
+  },
+  {
+   "name": "GOV.UK: Improving the energy performance of privately rented homes, government response",
+   "url": "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update/outcome/improving-the-energy-performance-of-privately-rented-homes-government-response-html"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord database: how to register your rental property before 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "EPC rules for landlords: E now, C by October 2030",
+   "href": "/lettings/guides/epc-rules-landlords-2030"
+  },
+  {
+   "title": "Landlord repairs, damp and mould: what you must fix",
+   "href": "/lettings/guides/landlord-repairs-damp-mould-responsibilities"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

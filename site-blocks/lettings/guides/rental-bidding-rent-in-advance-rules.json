@@ -1,0 +1,145 @@
+{
+ "slug": "rental-bidding-rent-in-advance-rules",
+ "title": "Advertising a rent: bidding wars and rent in advance",
+ "seo_title": "Rental bidding and rent in advance rules",
+ "description": "Since May 2026 landlords in England must advertise one rent, cannot take a higher offer, and can ask for only one month in advance. What to do instead.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You must publish an asking rent and cannot accept more than it, even if the tenant offers. You can ask for one month's rent in advance, and only after signing.",
+ "key_facts": [
+  {
+   "value": "1 price",
+   "label": "Must be in the advert"
+  },
+  {
+   "value": "£7,000",
+   "label": "Fine for taking a higher offer"
+  },
+  {
+   "value": "1 month",
+   "label": "Most rent in advance"
+  },
+  {
+   "value": "1 May 2026",
+   "label": "Rules began"
+  }
+ ],
+ "sections": [
+  {
+   "id": "bidding",
+   "heading": "The end of bidding",
+   "blocks": [
+    {
+     "p": "An advert for a rented home must show a specific rent. You or your agent cannot ask for, encourage or accept an offer above it. That applies even when a tenant offers more without being asked. A 'to let' board does not need to show the price."
+    },
+    {
+     "p": "A council can fine a landlord or agent up to £7,000, and more than once for repeated breaches."
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "heading": "Why the first price matters more now",
+   "blocks": [
+    {
+     "p": "A low advert used to correct itself, because tenants bid it up. Now the advertised rent is the most you can get, and the next chance to change it is a yearly increase using Form 4A. An advert set too high can sit empty, and one empty month costs about 8% of a year's rent."
+    },
+    {
+     "p": "Compare with homes that have let recently in the same few streets, with the same number of bedrooms and in similar condition."
+    }
+   ]
+  },
+  {
+   "id": "advance",
+   "heading": "Rent in advance",
+   "blocks": [
+    {
+     "p": "You cannot ask for or accept any rent before the tenancy agreement is signed. Between signing and the start of the tenancy you can ask for up to one month, or 28 days if the rent is not paid monthly."
+    },
+    {
+     "p": "After the tenancy starts you cannot make a tenant pay before the rent is due. A tenant can still choose to."
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "heading": "If a tenant looks risky",
+   "blocks": [
+    {
+     "p": "Some landlords used to ask for six months up front from tenants without a UK credit record or a steady wage. That is no longer allowed. These are."
+    },
+    {
+     "list": [
+      "A guarantor who agrees in writing to pay if the tenant does not.",
+      "Full affordability checks, counting every kind of income.",
+      "A tenancy deposit of up to five weeks' rent.",
+      "Rent guarantee insurance, bought by the landlord."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "heading": "Choosing between several applicants",
+   "blocks": [
+    {
+     "p": "You can still choose. Base it on references, affordability and when each person can move, and keep a note of your reasons. You cannot turn someone away because they have children or get benefits."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I accept more than the asking rent if the tenant offers it?",
+   "a": "No. Accepting a higher offer is banned, even when the tenant suggests it."
+  },
+  {
+   "q": "Can I lower the rent after advertising it?",
+   "a": "Yes. The rule only stops you taking more than the advertised rent."
+  },
+  {
+   "q": "Can a tenant pay six months in advance?",
+   "a": "You cannot ask for it. Once the tenancy has started, a tenant can choose to pay early."
+  },
+  {
+   "q": "Can I advertise a range of rents?",
+   "a": "No. The advert must give a specific figure."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for landlords",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-an-overview-for-landlords"
+  },
+  {
+   "name": "GOV.UK: Guide to the Renters' Rights Act",
+   "url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"
+  },
+  {
+   "name": "GOV.UK: Rent payments and deposits",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/rent-payments-and-deposits"
+  }
+ ],
+ "related": [
+  {
+   "title": "How to increase the rent: section 13 and Form 4A",
+   "href": "/lettings/guides/how-to-increase-rent-section-13"
+  },
+  {
+   "title": "Renting to tenants on benefits or with children: the rules",
+   "href": "/lettings/guides/renting-to-tenants-benefits-children"
+  },
+  {
+   "title": "Tenant fees: what a landlord can and cannot charge",
+   "href": "/lettings/guides/tenant-fees-what-landlords-can-charge"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}
