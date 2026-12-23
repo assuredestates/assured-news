@@ -134,14 +134,14 @@ const ALL = ["gilda-display-v20-latin-ext.woff2", "gilda-display-v20-latin.woff2
     ok(sha(b) === sha(readFileSync(new URL(f, FONTS))), "font " + f + ": same bytes as site-assets/fonts");
   }
   const embedded = (src.match(/b64: "[A-Za-z0-9+/=]+"/g) || []).length;
-  ok(fetched.length === ALL.length - embedded && fetched.every((u) => u.startsWith("https://fonts.gstatic.com/s/")), "fonts: only the not-embedded files are fetched, from Google's address while PI_FONT_SHA is empty", fetched.join(" "));
+  ok(fetched.length === ALL.length - embedded && fetched.every((u) => u.startsWith("https://fonts.gstatic.com/s/") || u.startsWith("https://raw.githubusercontent.com/assuredestates/assured-news/")), "fonts: only the not-embedded files are fetched, from our repository (PI_FONT_SHA) or, while that is empty, Google's address", fetched.join(" "));
   // second request comes from memory
   const before = fetched.length;
   await B.piRoute(req("/fonts/ae/inter-v21-latin-ext.woff2"), new URL("https://assuredestates.co.uk/fonts/ae/inter-v21-latin-ext.woff2"), {}, ctx);
   ok(fetched.length === before, "fonts: kept in memory after the first fetch");
   // with PI_FONT_SHA filled: the repository copy at that commit is used first; a wrong file is refused
   const dir = mkdtempSync(tmpdir() + "/pig-");
-  const t = readFileSync(DIST, "utf8").replace('const PI_FONT_SHA = "";', 'const PI_FONT_SHA = "0123456789abcdef0123456789abcdef01234567";');
+  const t = readFileSync(DIST, "utf8").replace(/const PI_FONT_SHA = "[0-9a-f]*";/, 'const PI_FONT_SHA = "0123456789abcdef0123456789abcdef01234567";');
   writeFileSync(dir + "/b.js", t);
   const B2 = await loadBlock(inner, dir + "/b.js");
   fetched.length = 0;
