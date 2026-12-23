@@ -89,7 +89,7 @@
 <tbody>
 <tr><td>Full management<span>Finding the tenant, collecting the rent, repairs, inspections and day-to-day contact</span></td><td><b>16.8%</b><span>of the rent collected, minimum &pound;84 a month</span></td><td>Each month, from the rent<span>Plus a &pound;594 set-up fee for each new tenancy</span></td></tr>
 <tr><td>Rent collection<span>Finding the tenant, then collecting the rent and paying it to you</span></td><td><b>12%</b><span>of the rent collected, minimum &pound;60 a month</span></td><td>Each month, from the rent<span>Plus a &pound;594 set-up fee for each new tenancy</span></td></tr>
-<tr><td>Tenant find only<span>Marketing, viewings, referencing and the tenancy paperwork</span></td><td><b>4.8 weeks&rsquo; rent</b><span>for example &pound;886 on a rent of &pound;800 a month</span></td><td>When the tenancy starts</td></tr>
+<tr><td>Tenant find only<span>Marketing, viewings, referencing and the tenancy paperwork</span></td><td><b>The first month&rsquo;s rent, with VAT included</b><span>for example &pound;960 on a rent of &pound;800 a month</span></td><td>When the tenancy starts</td></tr>
 <tr><td>Repairs we arrange<span>On managed properties</span></td><td><b>12%</b><span>added to the contractor&rsquo;s invoice</span></td><td>When the work is paid for</td></tr>
 <tr><td>Inventory<span>A written and photographed record at the start of the tenancy</span></td><td><b>Included</b><span>with full management, &pound;120 otherwise</span></td><td>When the tenancy starts</td></tr>
 <tr><td>Deposit registration</td><td><b>Included</b></td><td>&nbsp;</td></tr>
@@ -227,7 +227,7 @@ function set(id,t){var e=el(id);if(e)e.textContent=t;}
 function rows(id,list){var ul=el(id);if(!ul)return;ul.textContent="";list.forEach(function(r){var li=D.createElement("li"),s=D.createElement("span"),b=D.createElement("b");if(r[2])li.className="t";s.textContent=r[0];b.textContent=r[1];li.appendChild(s);li.appendChild(b);ul.appendChild(li);});}
 function fee(){
  var rent=num("fee-rent"),svc=st["fee-svc"],year=rent*12,m=0,setup=594,total,list;
- if(svc==="find"){total=year/52*4.8;list=[["One fee of 4.8 weeks' rent",gbp(total)],["Monthly fee","None"],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1]];}
+ if(svc==="find"){total=rent*1.2;list=[["One fee: the first month's rent, with VAT",gbp(total)],["Monthly fee","None"],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1]];}
  else{var p=svc==="full"?16.8:12,min=svc==="full"?84:60;m=rent?Math.max(rent*p/100,min):0;total=m*12+(rent?setup:0);
   list=[["Monthly fee, "+p+"% of rent"+(rent&&m===min?" (minimum)":""),gbp(m)],["Set-up fee for the new tenancy",gbp(rent?setup:0)],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1],["Our fees in later years",gbp(m*12)]];}
  set("fee-out",gbp(total));rows("fee-rows",list);
@@ -293,7 +293,7 @@ calc();
 <details><summary>When will the lettings service open?</summary><p>We have not set a date. Everyone who registers their interest will hear from us first.</p></details>
 <details><summary>Do I still have to register on the landlord database if an agent manages my property?</summary><p>Yes. The landlord must start the registration and pay the government's fee. An agent can then be given access to enter the property details for you.</p></details>
 <details><summary>When is the landlord database deadline in Staffordshire and the Midlands?</summary><p>Midnight on 14 March 2027 for rented homes in the West Midlands region, which includes Staffordshire, Stoke-on-Trent, Birmingham, Shropshire, Worcestershire and Warwickshire. Other regions of England follow, up to 14 November 2027.</p></details>
-<details><summary>What will you charge?</summary><p>From launch, full management is 16.8% of the rent with a &pound;594 set-up fee for each new tenancy, rent collection is 12% with the same set-up fee, and finding a tenant only is 4.8 weeks&rsquo; rent. All figures include VAT. The <a href="#fees">full list</a> is on this page.</p></details>
+<details><summary>What will you charge?</summary><p>From launch, full management is 16.8% of the rent with a &pound;594 set-up fee for each new tenancy, rent collection is 12% with the same set-up fee, and finding a tenant only costs the first month&rsquo;s rent with VAT added, which is &pound;960 on a rent of &pound;800. All figures include VAT. The <a href="#fees">full list</a> is on this page.</p></details>
 <details><summary>Do you offer a discount for more than one property?</summary><p>Yes. Landlords who place two or more properties with us pay a reduced management fee, and the rate falls as the portfolio grows. Tell us how many properties you let when you register and we will prepare a portfolio quote.</p></details>
 <details><summary>Which areas will you cover?</summary><p>The same area as our estate agency: <a href="/areas">Staffordshire and the Midlands</a>, including Stoke-on-Trent and Birmingham.</p></details>
 <details><summary>I would rather sell my rental property. Can you help now?</summary><p>Yes. Our estate agency is open now, and we can sell a property with a tenant in place or empty. Start with a <a href="/sell#form">free valuation</a>, or read about <a href="/auctions">selling at auction</a>.</p></details>
