@@ -2021,7 +2021,7 @@ CL_PARTS.push(function clEgRun(path, html) {
     if (path === '/fees') out = clEgFees(out);
     else if (path === '/auctions') out = clEgAuctions(out);
     else if (path === '/guides/how-to-sell-your-house-step-by-step') out = clEgGuide(out);
-    else if (/^\/estate-agents-[a-z-]+$/.test(path) && out.indexOf('id="gk-facts"') !== -1 && out.indexOf('id="cleg-town-js"') === -1) {
+    else if (/^\/estate-agents-[a-z-]+$/.test(path) && out.indexOf('id="living"') !== -1 && out.indexOf('id="cleg-town-js"') === -1) {
       out = clEgBodyClass(out, 'cleg-town');
       const i = out.lastIndexOf('</body>');
       if (i !== -1) out = out.slice(0, i) + CL_EG_TOWN_JS + out.slice(i);
