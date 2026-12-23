@@ -133,7 +133,7 @@
     "https://staffordbc.gov.uk/node/162601"
    ]
   ],
-  "guide": null,
+  "guide": "stafford-newcastle-under-lyme-hmo-rules",
   "near": [
    "stoke-on-trent",
    "cannock",
@@ -166,8 +166,8 @@
    "The average here is £127 a month more than in Stoke-on-Trent next door, so it is worth checking which side of the boundary a property is on before you compare rents. Keele University also brings demand for shared houses and rooms."
   ],
   "lic": [
-   "A shared house for five or more people from two or more households needs an HMO licence.",
-   "In May 2026 the council said it was looking into a rule that would make every new shared house need planning permission across the borough. It had not been decided then, so check the current position before you buy a property to convert."
+   "A shared house for five or more people from two or more households needs an HMO licence. The fee is £750 for up to five bedrooms, and a licence lasts five years.",
+   "Since 27 November 2026, turning a home into a shared house for three to six people has needed planning permission in 14 wards of Newcastle and Kidsgrove. The council is asking for views until 18 January 2027 before it decides whether to keep the rule."
   ],
   "src": [
    [
@@ -175,11 +175,15 @@
     "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000195/"
    ],
    [
-    "Newcastle-under-Lyme Borough Council: Shared housing rules to be investigated",
-    "https://www.newcastle-staffs.gov.uk/news/article/526/shared-housing-rules-to-be-investigated-to-improve-communities"
+    "Newcastle-under-Lyme Borough Council: Consultation on permanent controls for shared housing",
+    "https://www.newcastle-staffs.gov.uk/news/article/618/consultation-begins-on-permanent-controls-for-shared-housing"
+   ],
+   [
+    "Newcastle-under-Lyme Borough Council: Apply for an HMO licence",
+    "https://www.newcastle-staffs.gov.uk/landlords-private-renting/houses-multiple-occupation-hmo-licences/3"
    ]
   ],
-  "guide": null,
+  "guide": "stafford-newcastle-under-lyme-hmo-rules",
   "near": [
    "stoke-on-trent",
    "stafford"

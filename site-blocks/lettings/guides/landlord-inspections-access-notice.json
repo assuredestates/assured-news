@@ -1,0 +1,174 @@
+{
+ "slug": "landlord-inspections-access-notice",
+ "title": "Landlord visits: how much notice and how often?",
+ "seo_title": "Landlord visits: notice and access",
+ "description": "When a landlord can go into a rented home, the 24 hours' notice rule, how often to inspect, what to look for and what to do if the tenant says no.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Give at least 24 hours' notice, go at a reasonable time and have a reason. If the tenant says no, you cannot let yourself in unless it is an emergency.",
+ "key_facts": [
+  {
+   "value": "24 hours",
+   "label": "Least notice before a visit"
+  },
+  {
+   "value": "Emergency",
+   "label": "The only exception"
+  },
+  {
+   "value": "In writing",
+   "label": "How to give notice"
+  },
+  {
+   "value": "Photos",
+   "label": "Of the property, not their things"
+  }
+ ],
+ "sections": [
+  {
+   "id": "rules",
+   "heading": "The basic rules",
+   "blocks": [
+    {
+     "list": [
+      "Give at least 24 hours' notice, in writing.",
+      "Visit at a reasonable time of day.",
+      "Say why you are coming and who will be with you.",
+      "Offer another time if it does not suit."
+     ]
+    },
+    {
+     "p": "A tenant has the right to live in the home undisturbed. Having a key does not change that."
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "heading": "What counts as an emergency",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Go in now",
+       "Give notice"
+      ],
+      "rows": [
+       [
+        "Smell of gas",
+        "Yearly gas safety check"
+       ],
+       [
+        "Fire, or smoke",
+        "A dripping tap"
+       ],
+       [
+        "Water coming through a ceiling",
+        "Measuring for new windows"
+       ],
+       [
+        "Serious worry for someone's safety",
+        "A routine visit"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Try to phone first, take someone with you if you can, and leave a note saying what you did."
+    }
+   ]
+  },
+  {
+   "id": "often",
+   "heading": "How often to visit",
+   "blocks": [
+    {
+     "p": "No number is set in law. A visit in the first few months and then once or twice a year is common. More than that can feel like checking up on someone. Our own full management service includes one visit in the tenancy, and more can be added."
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "heading": "What to look for",
+   "blocks": [
+    {
+     "steps": [
+      "Damp or mould, particularly behind furniture and in bathrooms.",
+      "Leaks under sinks and around the boiler.",
+      "Smoke and carbon monoxide alarms: press the button.",
+      "Gutters, roof and fences.",
+      "More people living there than you agreed to.",
+      "Anything the tenant would like fixed. Ask them."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "heading": "Write it up",
+   "blocks": [
+    {
+     "p": "Note the date, what you saw and what you will do. Send the tenant a copy with dates for any repairs. Photograph the problem, not their belongings, and ask before you do."
+    }
+   ]
+  },
+  {
+   "id": "refuse",
+   "heading": "If the tenant says no",
+   "blocks": [
+    {
+     "p": "Ask why, and offer other times. Often it is a matter of work shifts, or wanting to be there. For a safety check, write each time and keep the letters, because they show you tried. If it goes on, take advice about a court order. Do not go in without agreement, and do not keep turning up: that can be harassment, which is a crime."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord enter without permission?",
+   "a": "Only in a real emergency."
+  },
+  {
+   "q": "Can my landlord do viewings while I still live there?",
+   "a": "Only by arrangement with you, or as your agreement says, and with proper notice."
+  },
+  {
+   "q": "Can a tenant change the locks?",
+   "a": "It depends on the agreement. Many ask the tenant to get permission and give the landlord a key."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Private renting, your rights and responsibilities",
+   "url": "https://www.gov.uk/private-renting/your-rights-and-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Renting out your property, making repairs",
+   "url": "https://www.gov.uk/renting-out-a-property/making-repairs"
+  },
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord repairs, damp and mould: what you must fix",
+   "href": "/lettings/guides/landlord-repairs-damp-mould-responsibilities"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Legionella: what landlords need to do",
+   "href": "/lettings/guides/legionella-risk-assessment-landlords"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

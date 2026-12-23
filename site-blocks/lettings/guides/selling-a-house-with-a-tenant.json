@@ -1,0 +1,188 @@
+{
+ "slug": "selling-a-house-with-a-tenant",
+ "title": "Selling a house with a tenant living there",
+ "seo_title": "Selling a house with a tenant",
+ "description": "How to sell a rental with the tenant in place: who buys, what happens to the tenancy, deposit and rent, the papers buyers want, and when to wait.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You can sell without asking the tenant to leave. The tenancy passes to the buyer on the same terms, so the buyer is usually another landlord.",
+ "key_facts": [
+  {
+   "value": "Same terms",
+   "label": "The tenancy carries on"
+  },
+  {
+   "value": "2 months",
+   "label": "For the buyer to give their details"
+  },
+  {
+   "value": "4 months",
+   "label": "Notice, if you sell empty instead"
+  },
+  {
+   "value": "24 hours",
+   "label": "Least notice before a visit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "choice",
+   "heading": "With the tenant or empty?",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "Tenant stays",
+       "Sold empty"
+      ],
+      "rows": [
+       [
+        "Who buys",
+        "Landlords and investors",
+        "Anyone, including people who will live there"
+       ],
+       [
+        "Rent",
+        "Paid until completion",
+        "Stops when the tenant leaves"
+       ],
+       [
+        "Time",
+        "Can start now",
+        "Four months' notice first, and not in the first year of the tenancy"
+       ],
+       [
+        "Price",
+        "Depends on the rent and the tenant's record",
+        "Often higher for a family home"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "If you give notice so that you can sell, you cannot let the home again for 12 months. That matters if the sale falls through."
+    }
+   ]
+  },
+  {
+   "id": "papers",
+   "heading": "What a buyer will ask for",
+   "blocks": [
+    {
+     "list": [
+      "The tenancy agreement and any changes to it.",
+      "A rent statement for the last 12 months.",
+      "Proof that the deposit is protected.",
+      "Gas, electrical and energy certificates.",
+      "The inventory from the start of the tenancy.",
+      "The date and amount of the last rent increase.",
+      "Any licence. It does not pass to the buyer."
+     ]
+    },
+    {
+     "p": "A tidy file is worth money. It lets an investor work out the yield and makes the legal work quicker."
+    }
+   ]
+  },
+  {
+   "id": "tenant",
+   "heading": "Talking to the tenant",
+   "blocks": [
+    {
+     "p": "Tell them early that you plan to sell and that their tenancy will continue. Agree times for photos and viewings instead of just announcing them. A tenant who feels informed is far more likely to keep the place tidy and let people in."
+    }
+   ]
+  },
+  {
+   "id": "completion",
+   "heading": "On completion day",
+   "blocks": [
+    {
+     "steps": [
+      "Rent is divided between you and the buyer to the day.",
+      "The deposit is transferred, or the scheme is told who the new landlord is.",
+      "You write to the tenant with the date of the sale and where to pay rent.",
+      "The buyer sends the tenant their name and address, in writing, within two months.",
+      "Keys, certificates and manuals are handed over."
+     ]
+    },
+    {
+     "p": "Until the tenant has been given the new landlord's details, you can stay responsible for problems, so do not leave the letter to the buyer alone."
+    }
+   ]
+  },
+  {
+   "id": "arrears",
+   "heading": "If the tenant owes rent",
+   "blocks": [
+    {
+     "p": "Tell the buyer. Debt from before the sale normally passes to the new landlord, so agree in the contract who gets it. Arrears usually lower the price an investor will pay."
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "heading": "Agent or auction?",
+   "blocks": [
+    {
+     "p": "An estate agent suits a well-kept home with a good tenant. An auction can suit a property with a problem, such as repairs or an uneven rent record, because the buyer is committed once the hammer falls. We do both, so we can tell you which we think fits."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does a tenant have to leave when a house is sold?",
+   "a": "No. The tenancy carries on with the new owner as landlord."
+  },
+  {
+   "q": "Do I need a tenant's permission to sell?",
+   "a": "No, but you need their cooperation for viewings."
+  },
+  {
+   "q": "Is a house worth less with a tenant in it?",
+   "a": "It can be, because fewer people can buy it. A reliable tenant paying close to the market rent makes the gap smaller."
+  },
+  {
+   "q": "Can the tenant buy the house?",
+   "a": "Yes, if you both want to. It is worth asking before you advertise."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Shelter Legal: Tenants' rights when a landlord sells",
+   "url": "https://england.shelter.org.uk/professional_resources/legal/renting/change_of_landlord/tenants_rights_when_a_landlord_sells"
+  },
+  {
+   "name": "Shelter Legal: Deposits and a change of landlord",
+   "url": "https://england.shelter.org.uk/legal/housing_options/deposits/change_of_landlord"
+  },
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for landlords",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-an-overview-for-landlords"
+  }
+ ],
+ "related": [
+  {
+   "title": "Should you let or sell your house? How to decide",
+   "href": "/lettings/guides/let-or-sell-your-house"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "How to get your property back now section 21 has ended",
+   "href": "/lettings/guides/how-to-evict-a-tenant-without-section-21"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}
