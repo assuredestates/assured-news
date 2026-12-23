@@ -53,9 +53,33 @@ async function grRoute(request) {
     const add = Object.keys(GC_PAGES).map((s) => "/calculators/" + s).filter((u) => !x.includes(u + "</loc>"))
       .map((u) => "<url><loc>https://assuredestates.co.uk" + u + "</loc><lastmod>2026-12-20</lastmod></url>").join("");
     if (add && x.includes("</urlset>")) x = x.replace("</urlset>", add + "</urlset>");
+    try { x = await grDates(x); } catch (e) {}
     return grReply(res, x);
   }
   return null;
+}
+// Real "last changed" dates for /sitemap.xml: site-data/sitemap-dates.json is kept by tools/sitemap-dates/update.py
+// (daily GitHub Action), which moves a page's date only when the words on it change. Pages it does not list keep
+// the date they had. If the file cannot be read, the sitemap is served unchanged.
+let GR_DATES = { at: 0, v: null };
+async function grDates(x) {
+  const now = Date.now();
+  if (!GR_DATES.v || now - GR_DATES.at > 3600000) {
+    let v = null;
+    try {
+      const r = await Promise.race([fetch(GR_DATA.replace(/reports\/$/, "") + "sitemap-dates.json", { cf: { cacheTtl: 3600, cacheEverything: true } }),
+        new Promise((done) => setTimeout(() => done(null), 1500))]);
+      const j = r && r.ok ? await r.json() : null;
+      if (j && typeof j === "object" && Object.keys(j).length > 50) v = j;
+    } catch (e) { v = null; }
+    if (v || !GR_DATES.v) GR_DATES = { at: v ? now : now - 3300000, v: v || GR_DATES.v };
+  }
+  const d = GR_DATES.v;
+  if (!d) return x;
+  return x.replace(/<url>\s*<loc>\s*https:\/\/assuredestates\.co\.uk([^<\s]*)\s*<\/loc>\s*<lastmod>[^<]*<\/lastmod>/g, (m, p) => {
+    const e = d[p || "/"];
+    return e && /^\d{4}-\d{2}-\d{2}$/.test(e.d) ? m.replace(/<lastmod>[^<]*<\/lastmod>/, "<lastmod>" + e.d + "</lastmod>") : m;
+  });
 }
 async function grAfter(html, path) {
   try {
