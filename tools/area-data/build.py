@@ -13,9 +13,14 @@
       (Ofsted monthly management information, latest inspections of state-funded schools, Open Government Licence)
   site-data/area/nhs.json                 GP practices and NHS dental practices, with their position
       (NHS Organisation Data Service epraccur/egdpprac, Open Government Licence; postcodes.io, ONS Postcode Directory)
+  site-data/area/childcare.json           nurseries and pre-schools (group settings only, no childminders) with their
+      latest Ofsted result (Ofsted childcare providers and inspections, twice a year, Open Government Licence)
+  site-data/area/places.json              supermarkets, pharmacies, pubs and named parks
+      (OpenStreetMap county extracts from Geofabrik, (c) OpenStreetMap contributors, Open Database Licence; needs
+      `pip install osmium`; see site-data/area/PLACES-LICENCE.md)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places]
 """
 import csv, io, json, os, re, sys, zipfile, datetime, urllib.parse, urllib.request
 
@@ -643,36 +648,10 @@ def childcare():
 
 
 # ---------- Shops, parks, pharmacies and pubs (OpenStreetMap) ----------
-PLACES_BOX = (51.95, 53.25, -3.25, -1.15)  # south, west, north, east of the counties we cover, roughly
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-            "https://overpass.private.coffee/api/interpreter"]
-PLACE_KINDS = [("s", '["shop"="supermarket"]', "Supermarket"), ("ph", '["amenity"="pharmacy"]', "Pharmacy"),
-               ("pub", '["amenity"="pub"]["name"]', None), ("p", '["leisure"="park"]["name"]', None)]
-
-
-def overpass(query):
-    last = None
-    for attempt in range(6):
-        url = OVERPASS[attempt % len(OVERPASS)]
-        try:
-            req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": query}).encode(), headers={
-                "User-Agent": "AssuredEstatesData/1.0 (+https://assuredestates.co.uk; monthly area facts)",
-                "Accept": "application/json, */*", "Content-Type": "application/x-www-form-urlencoded"})
-            with urllib.request.urlopen(req, timeout=400) as r:
-                body = r.read()
-            try:
-                return json.loads(body)
-            except ValueError:
-                raise ValueError("not JSON: " + body[:160].decode("utf-8", "replace").replace("\n", " "))
-        except Exception as e:
-            last = e
-            msg = str(e)[:160]
-            if hasattr(e, "read"):
-                try: msg += " | " + e.read()[:160].decode("utf-8", "replace").replace("\n", " ")
-                except Exception: pass
-            print("overpass retry", url, msg)
-            import time; time.sleep(20 * (attempt + 1))
-    raise last
+PLACES_BOX = (51.95, 53.25, -3.25, -1.15)  # south, north, west, east of the counties we cover, roughly
+# OpenStreetMap county extracts from Geofabrik (made for downloading; updated daily), parsed with pyosmium.
+GEOFABRIK = "https://download.geofabrik.de/europe/united-kingdom/england/%s-latest.osm.pbf"
+PLACE_COUNTIES = ["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire", "derbyshire", "cheshire"]
 
 
 def place_name(tags, fallback):
@@ -681,27 +660,71 @@ def place_name(tags, fallback):
     return re.sub(r"\s+", " ", n)[:60]
 
 
+def place_kind(t):
+    """Which list an OpenStreetMap object belongs in, with its fallback name, or None."""
+    if t.get("disused") or t.get("abandoned") or t.get("access") in ("private", "no"): return None
+    if t.get("shop") == "supermarket": return ("s", "Supermarket")
+    if t.get("amenity") == "pharmacy": return ("ph", "Pharmacy")
+    if t.get("amenity") == "pub" and t.get("name"): return ("pub", None)
+    if t.get("leisure") == "park" and t.get("name"): return ("p", None)
+    return None
+
+
 def places():
     """site-data/area/places.json: supermarkets ("s"), pharmacies ("ph"), pubs ("pub") and named parks ("p") in and
     around the counties we cover, as [name, lat, lng]. Source: OpenStreetMap, (c) OpenStreetMap contributors,
     Open Database Licence (see site-data/area/PLACES-LICENCE.md)."""
-    s, w, n, e = PLACES_BOX[0], PLACES_BOX[2], PLACES_BOX[1], PLACES_BOX[3]
-    bbox = "(%s,%s,%s,%s)" % (s, w, n, e)
-    out = {"built": datetime.date.today().isoformat(), "src": "osm"}
-    for key, sel, fallback in PLACE_KINDS:
+    try:
+        import osmium
+    except ImportError:
+        print("NO OSMIUM (pip install osmium)"); return False
+    s, n, w, e = PLACES_BOX
+    found = {}
+
+    class Grab(osmium.SimpleHandler):
+        def take(self, oid, tags, lat, lng):
+            if oid in found or not (s <= lat <= n and w <= lng <= e): return
+            t = {x.k: x.v for x in tags}
+            k = place_kind(t)
+            if not k: return
+            nm = place_name(t, k[1])
+            if nm: found[oid] = (k[0], nm, lat, lng)
+
+        def node(self, o):
+            if len(o.tags) and o.location.valid(): self.take("n%d" % o.id, o.tags, o.location.lat, o.location.lon)
+
+        def area(self, a):
+            if not len(a.tags) or not place_kind({x.k: x.v for x in a.tags}): return
+            lat = lng = 0.0; c = 0
+            for ring in a.outer_rings():
+                pts = [(nd.location.lat, nd.location.lon) for nd in ring if nd.location.valid()]
+                if len(pts) > 1 and pts[0] == pts[-1]: pts.pop()  # the ring repeats its first point at the end
+                for la, ln in pts: lat += la; lng += ln; c += 1
+            if c: self.take(("w%d" if a.from_way() else "r%d") % a.orig_id(), a.tags, lat / c, lng / c)
+
+    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "osm")
+    os.makedirs(tmp, exist_ok=True)
+    for county in PLACE_COUNTIES:
+        f = os.path.join(tmp, county + ".osm.pbf")
         try:
-            j = overpass("[out:json][timeout:300];nwr%s%s;out center tags;" % (sel, bbox))
+            req = urllib.request.Request(GEOFABRIK % county, headers=UA)
+            with urllib.request.urlopen(req, timeout=600) as r, open(f, "wb") as out:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b: break
+                    out.write(b)
+            before = len(found)
+            Grab().apply_file(f, locations=True)
+            print("places", county, os.path.getsize(f) // 1000000, "MB, found", len(found) - before)
         except Exception as ex:
-            print("NO OVERPASS for", key, str(ex)[:120]); return False
+            print("NO OSM FILE for", county, str(ex)[:160]); return False
+        finally:
+            if os.path.exists(f): os.remove(f)
+    out = {"built": datetime.date.today().isoformat(), "src": "osm"}
+    for key in ("s", "ph", "pub", "p"):
         seen, lst = set(), []
-        for el in j.get("elements", []):
-            lat = el.get("lat") or (el.get("center") or {}).get("lat")
-            lng = el.get("lon") or (el.get("center") or {}).get("lon")
-            if lat is None or lng is None: continue
-            tags = el.get("tags") or {}
-            if tags.get("disused") or tags.get("abandoned") or tags.get("access") in ("private", "no"): continue
-            nm = place_name(tags, fallback)
-            if not nm: continue
+        for kind, nm, lat, lng in found.values():
+            if kind != key: continue
             k = (nm.lower(), round(lat, 3), round(lng, 3))
             if k in seen: continue
             seen.add(k)
@@ -711,8 +734,7 @@ def places():
         if INSPECT:
             for x in lst[:3]: print("  sample", x)
         out[key] = lst
-        import time; time.sleep(5)
-    if len(out.get("s", [])) < 300 or len(out.get("p", [])) < 300:
+    if len(out["s"]) < 300 or len(out["p"]) < 300:
         print("TOO FEW PLACES, not written"); return False
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "places.json"), "w") as f:
