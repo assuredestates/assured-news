@@ -650,8 +650,31 @@ def childcare():
 # ---------- Shops, parks, pharmacies and pubs (OpenStreetMap) ----------
 PLACES_BOX = (51.95, 53.25, -3.25, -1.15)  # south, north, west, east of the counties we cover, roughly
 # OpenStreetMap county extracts from Geofabrik (made for downloading; updated daily), parsed with pyosmium.
-GEOFABRIK = "https://download.geofabrik.de/europe/united-kingdom/england/%s-latest.osm.pbf"
+OSM_MIRRORS = ["https://download.geofabrik.de/europe/united-kingdom/england/%s-latest.osm.pbf",
+               "https://download.openstreetmap.fr/extracts/europe/united_kingdom/england/%s-latest.osm.pbf"]
 PLACE_COUNTIES = ["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire", "derbyshire", "cheshire"]
+
+
+def osm_download(county, f):
+    """Fetch one county file, trying each mirror, over IPv4 if the default route fails."""
+    import socket
+    for url in OSM_MIRRORS:
+        for v4 in (False, True):
+            real = socket.getaddrinfo
+            if v4: socket.getaddrinfo = lambda *a, **k: [x for x in real(*a, **k) if x[0] == socket.AF_INET]
+            try:
+                req = urllib.request.Request(url % county, headers=UA)
+                with urllib.request.urlopen(req, timeout=600) as r, open(f, "wb") as out:
+                    while True:
+                        b = r.read(1 << 20)
+                        if not b: break
+                        out.write(b)
+                return True
+            except Exception as ex:
+                print("osm download retry", url.split("/")[2], "ipv4" if v4 else "", str(ex)[:120])
+            finally:
+                socket.getaddrinfo = real
+    return False
 
 
 def place_name(tags, fallback):
@@ -707,12 +730,7 @@ def places():
     for county in PLACE_COUNTIES:
         f = os.path.join(tmp, county + ".osm.pbf")
         try:
-            req = urllib.request.Request(GEOFABRIK % county, headers=UA)
-            with urllib.request.urlopen(req, timeout=600) as r, open(f, "wb") as out:
-                while True:
-                    b = r.read(1 << 20)
-                    if not b: break
-                    out.write(b)
+            if not osm_download(county, f): return False
             before = len(found)
             Grab().apply_file(f, locations=True)
             print("places", county, os.path.getsize(f) // 1000000, "MB, found", len(found) - before)
