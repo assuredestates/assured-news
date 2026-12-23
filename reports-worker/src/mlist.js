@@ -34,6 +34,7 @@ export const hashOf = async (email) => hex(await crypto.subtle.digest("SHA-256",
 export const WORDING = {
   "news-v1": "Also email me occasional news, market updates and auction dates (optional)",
   "news-v2": "Also email me occasional news and market updates (optional)",
+  "news-v3": "Also email me our monthly house price update for my area and occasional news (optional). Unsubscribe any time.",
   "account-v1": "Also send me occasional news and auction updates by email. You can stop these at any time.",
   "monthly-v1": "Email me a monthly update on house prices in my area (optional). One email a month, unsubscribe any time.",
   "signup-v1": "Get <town> house prices by email each month. One short email a month with the latest sold prices for <town> and your postcode, straight from HM Land Registry. Unsubscribe any time.",

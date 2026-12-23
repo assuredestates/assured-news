@@ -175,6 +175,8 @@ export const CSS = `<style id="rp-css">
 .rp-svr iframe{display:block;width:100%;height:340px;border:1px solid var(--line,#E4DED1);border-radius:10px;background:#fff}
 div.rp-svr{margin:10px 0 18px}
 .rp-svr p{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted,#5B5E66)}
+.rp p.rp-gm{display:flex;align-items:center;gap:6px;margin:10px 0 8px;font-size:13px;line-height:1.5;color:var(--muted,#5B5E66)}
+.rp p.rp-gm svg{flex:none;color:#1E3A6E}
 .rp-st+p{margin-top:14px}
 .rp-risk{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#E7F1E8;color:#1F5130;white-space:nowrap}
 .rp-risk.rp-r2{background:#FBF0D5;color:#6B4A00}.rp-risk.rp-r3{background:#F8E1DD;color:#8A1F11}
@@ -735,11 +737,17 @@ const mapBox = (key, q, label, sv) => {
   const u = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&amp;q=${encodeURIComponent(q)}`;
   return `<div class="rp-map" data-rp-map data-rp-svkey="${esc(key)}"${sv && sv.pc ? " data-rp-svh" : ""}><div class="rp-mapb"><button type="button" class="rp-show" data-src="${u}" data-t="Map of ${esc(label)}">Show ${esc(label)} on a map</button>` +
     `<button type="button" class="rp-show" data-src="${u}&amp;maptype=satellite" data-t="Satellite view of ${esc(label)}">See ${esc(label)} from above</button>` +
-    (sv && sv.pc ? `<button type="button" class="rp-show" data-rp-sv="${esc(sv.pc)}" data-n="${esc(sv.s)}" aria-expanded="false">Look along ${esc(label)} in Street View</button>` : "") + `</div><div class="rp-mapf"></div><small>Maps and Street View come from Google and only load when you tap.</small></div>`;
+    (sv && sv.pc ? `<button type="button" class="rp-show" data-rp-sv="${esc(sv.pc)}" data-n="${esc(sv.s)}" aria-expanded="false">Look along ${esc(label)} in Street View</button>` : "") + `</div><div class="rp-mapf"></div><small>${GM_NOTE}</small></div>`;
 };
 // A Street View button for one street row; s.pc is the postcode with the most of the street's sales.
 const SV_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const svBtn = (key, s) => (key && s && s.pc ? `<button type="button" class="rp-sv" data-rp-sv="${esc(s.pc)}" data-n="${esc(s.s)}" aria-expanded="false" aria-label="Street View of ${esc(s.s)}" title="Street View of ${esc(s.s)}">${SV_ICON}</button>` : "");
+// Privacy (22 Dec 2026, W21): the approved note beside every set of map and Street View buttons. In the map box it
+// replaces the old "only load when you tap" line (lead's decision D5, 23 Dec). Above a street table whose rows carry
+// Street View buttons it sits with the same pin as the buttons, so it is seen before any of them is tapped. Only
+// where such buttons are drawn (a Maps key is set).
+export const GM_NOTE = "Loads Google Maps, which may set cookies.";
+const svNote = (key, streets) => (key && (streets || []).some((s) => s && s.pc) ? `<p class="rp-gm">${SV_ICON}<span>${GM_NOTE}</span></p>` : "");
 
 // ---------- schools, crime and flood risk (src/local.js keeps the figures) ----------
 const PHASES = { P: "Primary", S: "Secondary", A: "All-through", X: "Special", N: "Nursery", 6: "16 plus", U: "Pupil referral unit" };
@@ -952,12 +960,12 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   if (t.top && t.top.length) {
     streets += `<h2 id="top">Most expensive streets in ${esc(name)}</h2>
 <p>Streets with at least five sales in the last two years (${num(t.streets_ranked)} streets), ranked by middle sold price.${t.top.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
-      table(`Most expensive streets in ${name}`, streetHead, streetRows(t.top));
+      svNote(opt.mapKey, t.top) + table(`Most expensive streets in ${name}`, streetHead, streetRows(t.top));
   }
   if (t.low && t.low.length) {
     streets += `<h2 id="low">Most affordable streets in ${esc(name)}</h2>
 <p>The same ${num(t.streets_ranked)} streets from the other end: the lowest middle sold prices over the last two years.</p>` +
-      table(`Most affordable streets in ${name}`, streetHead, streetRows(t.low));
+      svNote(opt.mapKey, t.low) + table(`Most affordable streets in ${name}`, streetHead, streetRows(t.low));
   }
 
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
@@ -1046,7 +1054,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") +
-      table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets", l2: "minmax(0,1fr) 7.4em 3.8em" }) +
+      svNote(opt.mapKey, streets) + table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets", l2: "minmax(0,1fr) 7.4em 3.8em" }) +
       `<p id="rp-streets-none" hidden>No street with three or more sales matches that. <a href="/price-guide#${D}">Search every sale in ${D}</a> instead.</p>` +
       (streets.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-streets">Show all ${streets.length} streets</button>` : "");
     if (ranked.length >= 12) {
@@ -1771,7 +1779,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     const rep = (p.reports || []).filter((d) => hasReport.has(d));
     streets = `<h2 id="streets">Where homes sell in ${esc(name)}</h2>
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
-      table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
+      svNote(opt.mapKey, p.streets) + table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
         p.streets.map((s, i, a) => `<tr><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""), { l2: "minmax(0,1fr) 7.4em 3.8em" });
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${sName(s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
@@ -2198,10 +2206,23 @@ export function merge(shell, page, base = "https://assuredestates.co.uk") {
   // The enquiry form inside the page: the main site puts one in the side column of the page we borrow the shell
   // from, together with its styles (in the head) and its script (after the main part). We lift that one card, so
   // the form here is always the site's own and a restyle carries over. Without it the plain button box stays.
-  const card = formCard(shell.slice(a, z));
+  const card = formSmallPrint(formCard(shell.slice(a, z)));
   const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
   tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
   return head + `<main>${pxFill(main, pxFeedOf(shell))}</main>` + tail;
+}
+
+// Privacy (22 Dec 2026, W20): the borrowed form's small print must never say we never share the details. The main
+// site's privacy block puts the approved line (W1, valuation form) on the page we borrow from; this puts the same line
+// in if a copy of that page from before the change is still in a cache. Small print that doesn't say "never share" is
+// left exactly as the main site has it.
+export const FORM_SMALL = 'We use these details to arrange your valuation and contact you about it. See our <a href="/privacy">privacy notice</a>.';
+const FORM_SMALL_OTHER = 'We use these details to contact you about your enquiry. See our <a href="/privacy">privacy notice</a>.';
+export function formSmallPrint(card) {
+  if (!card) return card;
+  const seller = /data-v="seller"/.test(card) || !/data-v="/.test(card);
+  return card.replace(/<small([^>]*)>([\s\S]*?)<\/small>/g, (m, attrs, inner) =>
+    (/never\s+share/i.test(inner) ? `<small${attrs}>${seller ? FORM_SMALL : FORM_SMALL_OTHER}</small>` : m));
 }
 
 export function formCard(mainHtml) {
