@@ -27,6 +27,8 @@ routes = [
   { pattern = "assuredestates.co.uk/estate-agents-eccleshall*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/estate-agents-kings-heath*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/estate-agents-walmley*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-boldmere*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-bournville*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/probate-valuation*", zone_name = "assuredestates.co.uk" },
 ]
 
