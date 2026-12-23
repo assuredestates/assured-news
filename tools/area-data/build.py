@@ -683,13 +683,36 @@ def place_name(tags, fallback):
     return re.sub(r"\s+", " ", n)[:60]
 
 
+# Hospitals in and around the area with a full A&E department open to adults (type 1), as named on OpenStreetMap.
+# Not City Hospital or Sandwell General (their A&Es moved to Midland Metropolitan in October 2024), and not
+# Birmingham Children's Hospital (children only). Check against NHS England's list when hospitals change.
+AE_SITES = [
+    "queen elizabeth hospital birmingham", "queen elizabeth hospital", "heartlands hospital", "good hope hospital",
+    "solihull hospital", "midland metropolitan university hospital", "russells hall hospital", "manor hospital",
+    "new cross hospital", "university hospital coventry", "warwick hospital", "george eliot hospital",
+    "royal stoke university hospital", "county hospital", "queen's hospital", "worcestershire royal hospital",
+    "alexandra hospital", "royal shrewsbury hospital", "princess royal hospital", "royal derby hospital",
+    "leighton hospital", "macclesfield district general hospital", "countess of chester hospital",
+]
+AE_NOT = re.compile(r"children|urgent|community|private|nuffield|spire|bmi|mental|psychiatric", re.I)
+
+
+def is_ae_site(name):
+    n = re.sub(r"\s+", " ", name.replace("\u2019", "'")).strip().lower()
+    if not n or AE_NOT.search(n): return False
+    n = re.sub(r"^(birmingham|walsall|the) ", "", n)
+    n = re.sub(r" & warwickshire$| \(.*\)$|, .*$", "", n)
+    return n in AE_SITES
+
+
 def place_kind(t):
     """Which list an OpenStreetMap object belongs in, with its fallback name, or None."""
     if t.get("disused") or t.get("abandoned") or t.get("access") in ("private", "no"): return None
     if t.get("shop") == "supermarket": return ("s", "Supermarket")
     if t.get("amenity") == "pharmacy": return ("ph", "Pharmacy")
-    # Hospitals with an emergency department (A&E). Minor injury units are usually tagged as clinics, not hospitals.
-    if t.get("amenity") == "hospital" and t.get("emergency") == "yes" and t.get("name"): return ("ae", None)
+    # Hospitals with a full (type 1) A&E department. OpenStreetMap's emergency tag is patchy (it missed Worcester,
+    # Burton and Nuneaton and included an urgent care centre), so the hospitals are matched by name against AE_SITES.
+    if t.get("amenity") == "hospital" and is_ae_site(t.get("name") or ""): return ("ae", None)
     if t.get("amenity") == "pub" and t.get("name"): return ("pub", None)
     if t.get("leisure") == "park" and t.get("name"): return ("p", None)
     return None
@@ -751,6 +774,13 @@ def places():
             seen.add(k)
             lst.append([nm, round(lat, 5), round(lng, 5)])
         lst.sort(key=lambda x: (x[1], x[2]))
+        if key == "ae":
+            # One entry per hospital: OpenStreetMap often maps a site and its main building separately.
+            keep = []
+            for x in lst:
+                if not any(abs(x[1] - y[1]) < 0.01 and abs(x[2] - y[2]) < 0.015 for y in keep): keep.append(x)
+            lst = keep
+            print("places ae:", [x[0] for x in lst])
         print("places", key, len(lst))
         if INSPECT:
             for x in lst[:3]: print("  sample", x)
