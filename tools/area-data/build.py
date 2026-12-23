@@ -300,7 +300,9 @@ BLANK = ("", "NULL", "Not applicable", "N/A", "Not judged", "-")
 
 def dmy(x):
     m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", (x or "").strip())
-    return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else ""
+    if m: return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", (x or "").strip())
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
 
 
 def ofsted(dset):
@@ -582,8 +584,62 @@ def childcare():
     # The file can start with notes: the header is the first row naming a URN column.
     start = next((i for i, r in enumerate(rows[:30]) if any("URN" in x for x in r)), 0)
     rows = rows[start:]
-    show_columns(rows, "childcare")
-    return False
+    head = [h.strip() for h in rows[0]]
+    if INSPECT: show_columns(rows, "childcare")
+    col = {h: i for i, h in enumerate(head) if h}
+    need = ["Provider URN", "Provider type", "Provider subtype", "Provider Early Years Register flag", "Provider name",
+            "Provider postcode", "Local authority", "EYR OEIF/CIF: Most recent: Overall effectiveness",
+            "EYR OEIF: Most recent: Full inspection date", "EYR REIF: Most recent: Inspection date"]
+    miss = [h for h in need if h not in col]
+    if miss: print("CHILDCARE COLUMNS MISSING", miss); return False
+    rc = [h for h in head if h.startswith("EYR REIF: Most recent: ") and h.split(": ")[-1] not in
+          ("Inspection visit type", "Inspection number", "Inspection date", "Safeguarding standards met?")]
+    print("childcare report card areas", [h.split(": ")[-1] for h in rc])
+    from collections import Counter
+    cm_pc = Counter()
+    keep = []
+    for r in rows[1:]:
+        if len(r) < len(head): r = r + [""] * (len(head) - len(r))
+        g = lambda h: r[col[h]].strip()
+        typ, sub = g("Provider type"), g("Provider subtype")
+        pc = norm_pc(g("Provider postcode"))
+        area = pc.split(" ")[0].rstrip("0123456789") if pc else ""
+        if typ.startswith("Childminder"):
+            cm_pc["with postcode" if pc else "no postcode"] += 1
+            continue
+        if typ != "Childcare on non-domestic premises" or sub not in ("Full day care", "Sessional day care"): continue
+        if g("Provider Early Years Register flag") != "Y" or not pc or area not in NHS_AREAS: continue
+        name = g("Provider name")
+        if not name or "REDACTED" in name.upper(): continue
+        # Latest inspection: the new report cards (from November 2025) or the older single overall grade.
+        rdate, odate = dmy(g("EYR REIF: Most recent: Inspection date")), dmy(g("EYR OEIF: Most recent: Full inspection date"))
+        grade = ""
+        if rdate:
+            words = [r[col[h]].strip() for h in rc]
+            grade = "r:" + "".join({"Exceptional": "X", "Strong standard": "S", "Expected standard": "E", "Needs attention": "N",
+                                    "Urgent improvement": "U"}.get(w, "-") for w in words) + ":" + rdate[:7]
+        elif odate and g("EYR OEIF/CIF: Most recent: Overall effectiveness") in ("1", "2", "3", "4"):
+            grade = "o:" + g("EYR OEIF/CIF: Most recent: Overall effectiveness") + ":" + odate[:7]
+        keep.append([tidy_name(name) if name.isupper() else re.sub(r"\s+", " ", name), pc, "N" if sub == "Full day care" else "P", grade, g("Provider URN")])
+    print("childcare: childminders", dict(cm_pc), "nurseries and pre-schools kept", len(keep), "with a grade", sum(1 for k in keep if k[3]))
+    where = geocode([k[1] for k in keep])
+    out = []
+    for name, pc, kind, grade, urn in keep:
+        ll = where.get(pc)
+        if not ll or not (BOX[0] <= ll[0] <= BOX[1] and BOX[2] <= ll[1] <= BOX[3]): continue
+        out.append([name, ll[0], ll[1], pc, kind, grade, urn])
+    out.sort(key=lambda x: (x[0], x[3]))
+    print("childcare placed", len(out))
+    if INSPECT:
+        print("  grades", Counter((x[5] or "none")[:2] for x in out).most_common())
+    if len(out) < 300:
+        print("TOO FEW CHILDCARE PROVIDERS, not written"); return False
+    as_at = re.search(r"as_at_(\d+_[A-Za-z]+_\d{4})", src)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "childcare.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "ofsted", "asAt": as_at.group(1).replace("_", " ") if as_at else "",
+                   "rc": [h.split(": ")[-1] for h in rc], "n": out}, f, separators=(",", ":"), ensure_ascii=False)
+    return True
 
 
 # ---------- Shops, parks, pharmacies and pubs (OpenStreetMap) ----------
@@ -599,12 +655,22 @@ def overpass(query):
     for attempt in range(6):
         url = OVERPASS[attempt % len(OVERPASS)]
         try:
-            req = urllib.request.Request(url, data=("data=" + urllib.parse.quote(query)).encode(), headers=UA)
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": query}).encode(), headers={
+                "User-Agent": "AssuredEstatesData/1.0 (+https://assuredestates.co.uk; monthly area facts)",
+                "Accept": "application/json, */*", "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=400) as r:
-                return json.load(r)
+                body = r.read()
+            try:
+                return json.loads(body)
+            except ValueError:
+                raise ValueError("not JSON: " + body[:160].decode("utf-8", "replace").replace("\n", " "))
         except Exception as e:
             last = e
-            print("overpass retry", url, str(e)[:100])
+            msg = str(e)[:160]
+            if hasattr(e, "read"):
+                try: msg += " | " + e.read()[:160].decode("utf-8", "replace").replace("\n", " ")
+                except Exception: pass
+            print("overpass retry", url, msg)
             import time; time.sleep(20 * (attempt + 1))
     raise last
 
