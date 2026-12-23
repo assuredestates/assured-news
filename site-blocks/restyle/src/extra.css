@@ -376,3 +376,4 @@ html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}@media 
 /* footer: "Around mid 2027" pill under its link (Safari kept it beside the link and pushed the columns off screen); four columns share the width so they never run past the edge */
 @media (min-width:1000px){html.rs footer#ae-foot .aef-cols:not(#x){display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.3fr);column-gap:28px;justify-content:stretch}
 html.rs footer#ae-foot .aef-cols:not(#x) .aef-soon{display:block!important;width:max-content;max-width:100%;margin:6px 0 2px!important}}
+html.rs footer#ae-foot .aef-cols:not(#x) .aef-soon{display:none!important}
