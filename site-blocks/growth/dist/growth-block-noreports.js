@@ -844,7 +844,7 @@ const GQ_CSS = `<style id="gq-css">
 .gq-band{background:#fff;border-top:1px solid #E4DED1;padding:48px 0;margin:0;max-width:none}
 .gq-band .gq-in{max-width:860px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 </style>`;
-const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is in late June 2027.";
+const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is planned for around mid 2027.";
 const GQ = {
   "/estate-agents-stoke-on-trent": [
     ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
@@ -1619,6 +1619,7 @@ const GS_ANS = {
   "/guides/what-is-in-an-auction-legal-pack": ["What is in an auction legal pack?", "Title documents and plan, local authority and water searches, the special conditions of sale, any lease or tenancy, planning and building control papers, and replies to standard questions. Buyers should read it, ideally with a solicitor, before bidding."],
   "/guides/pre-auction-offers-and-unsold-lots": ["What happens if my property doesn't sell at auction?", "It can often still sell straight after the auction to a bidder or someone who registered interest, at a price you agree. If not, you can enter it in a later auction, usually with a revised guide, or sell through an estate agent."],
   "/guides/auction-buyer-fees-compared": ["Do buyers pay fees at a property auction?", "Usually yes: a buyer's fee to the auctioneer, the 10% deposit on exchange, stamp duty, their own legal costs, and any extra costs listed in the special conditions. Always read the special conditions before bidding."],
+  "/guides/commercial-property-costs-tax-and-checks": ["Do you pay stamp duty on commercial property?", "Yes. Buying commercial or mixed-use property in England usually means paying Stamp Duty Land Tax at non-residential rates: nothing on the first £150,000, 2% on the next £100,000 and 5% on the part above £250,000. So a £400,000 shop pays £9,500. New leases are taxed differently, and Wales and Scotland have their own taxes."],
   "/guides/stamp-duty-in-england": ["Do you pay stamp duty on an auction property?", "Yes. An auction purchase pays stamp duty in the same way as any other purchase, at the rates in force on the completion date. Buy-to-let homes and second homes pay a higher rate. Use our stamp duty calculator to see the figure for your purchase."],
   "/guides/capital-gains-tax-when-you-sell": ["Do I pay capital gains tax when I sell a rental property?", "Usually yes, on the gain since you bought it, after allowable costs and your annual allowance. For UK residential property you must report and pay within 60 days of completion. Ask an accountant, as your own figures and reliefs change the answer."],
   "/guides/selling-an-inherited-property": ["Who signs when selling an inherited house?", "The executors named in the grant of probate sign the contract, or the administrators named in letters of administration if there was no will. Every executor who has taken up the role must sign."],
@@ -1898,6 +1899,7 @@ const GK_PAGES = {
   "/guides/property-auctions-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "guide" },
   "/estate-agents-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "agent" },
   "/estate-agents-staffordshire": { slug: "staffordshire", name: "Staffordshire", kind: "agent" },
+  "/guides/pre-auction-offers-and-unsold-lots": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "unsold" },
 };
 
 function gkTiles(t, cfg, lead) {
@@ -1936,6 +1938,23 @@ function gkGuide(t, cfg) {
   return { facts, faq };
 }
 
+function gkUnsold(t, cfg) {
+  const terr = t.types.find((x) => x.t === "T");
+  const qa = [
+    ["What happens to an unsold auction property in Stoke-on-Trent?", "If the bidding does not reach the reserve, the property does not sell on the day. " +
+      "The people who registered to bid are often still interested, so we contact them straight away, and an unsold lot can often still sell in the days after. " +
+      "If it does not, you can enter the next auction at a new guide price, or sell through our estate agency instead."],
+    ["Should I lower the reserve or sell on the open market?", "Start with what similar homes have sold for. " +
+      (terr ? "Terraced houses in Stoke-on-Trent sold for a typical " + gkGbp(terr.med) + " in the 12 months to " + gkMonth(t) + ". " : "") +
+      "If your reserve was well above homes like yours, a lower reserve may be enough. If your home is in good order and a buyer could get a mortgage on it, the open market may get a better price. " +
+      "We are an estate agent and an auction house, so we can compare both routes for you."],
+  ];
+  return '<section class="gk gk-faq"><h2 id="gk-unsold">Unsold at auction in Stoke-on-Trent?</h2><p>Here is what homes in the city have sold for over the last year, to help you set the next price.</p>' +
+    gkTiles(t, cfg, "guide") + qa.map(([q, a]) => "<h3>" + grEsc(q) + "</h3><p>" + grEsc(a) + "</p>").join("") +
+    '<p>See <a href="/property-auction-stoke-on-trent">selling at auction in Stoke-on-Trent</a>, <a href="/estate-agents-stoke-on-trent">our Stoke-on-Trent estate agency</a>, ' +
+    'or ask for a <a href="/auctions/appraisal">free auction appraisal</a>.</p></section>';
+}
+
 function gkAgent(t, cfg) {
   return '<section class="gk"><h2 id="gk-facts">' + grEsc(cfg.name) + " market at a glance</h2>" + gkTiles(t, cfg, "agent") +
     '<p class="gk-src">How our fee compares with other agents: <a href="/estate-agent-fees-' + cfg.slug + '">estate agent fees in ' + grEsc(cfg.name) +
@@ -1966,6 +1985,10 @@ async function gkAfter(h, path) {
     h = h.slice(0, s2) + wrap(facts) + h.slice(s2);
     const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
     if (at > 0) h = h.slice(0, at) + wrap(faq) + h.slice(at);
+  } else if (cfg.kind === "unsold") {
+    const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
+    if (at < 0) return h;
+    h = h.slice(0, at) + wrap(gkUnsold(t, cfg)) + h.slice(at);
   } else {
     // Near the top: before the selling calculator (gcAfter), else after the hero, else at the start of the text.
     let at = h.indexOf('<!--gr--><section class="gc"');
