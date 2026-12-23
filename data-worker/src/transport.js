@@ -17,10 +17,12 @@ export function nearest(list, at, kind, n, maxMiles) {
 }
 
 export function stationsNear(data, at, wide) {
-  const rail = nearest(data.s, at, "r", wide ? 6 : 3, wide ? 4 : 8);
+  // Count every station in range (railN), then list only the nearest few.
+  const allRail = nearest(data.s, at, "r", 999, wide ? 4 : 8);
+  const rail = allRail.slice(0, wide ? 6 : 3);
   const tram = nearest(data.s, at, "t", 2, wide ? 3 : 1.5);
   if (!rail.length && !tram.length) return null;
-  return { rail, tram, built: data.built };
+  return { rail, tram, railN: allRail.length, built: data.built };
 }
 
 export const BUS_M = 400; // about a 5-minute walk

@@ -3,7 +3,7 @@
 // Government Licence). Towns get the sites within 3 km of the middle; streets get those within 1 km. Kept 30 days.
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 import { streetPoints, middle, boxWkt, wktPoint, metres, miles } from "./geo.js";
-import { centreFor } from "./area.js";
+import { centreFor, centreKey } from "./area.js";
 import { PDG, titleCase } from "./planning.js";
 
 export const BF_TOWN_M = 3000, BF_STREET_M = 1000, BF_LIMIT = 500;
@@ -59,7 +59,7 @@ export async function brownfieldFor(env, place, fetchImpl) {
   if (place.county) return { none: true };
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return { none: true };
-  const v = await lookup(env, "bf:" + place.key, c, BF_TOWN_M, fetchImpl);
+  const v = await lookup(env, "bf:" + centreKey(place), c, BF_TOWN_M, fetchImpl);
   return v.none || v.pending ? v : Object.assign({ name: place.name }, v);
 }
 
