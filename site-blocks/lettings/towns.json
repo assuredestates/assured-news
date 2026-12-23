@@ -1,0 +1,501 @@
+[
+ {
+  "slug": "stoke-on-trent",
+  "name": "Stoke-on-Trent",
+  "area": "Stoke-on-Trent",
+  "rent": 728,
+  "prev": 693,
+  "ch": "5.0%",
+  "beds": [
+   527,
+   675,
+   812,
+   1099
+  ],
+  "types": [
+   922,
+   778,
+   736,
+   587
+  ],
+  "price": 154000,
+  "places": "Hanley, Burslem, Tunstall, Longton, Fenton, Stoke, Trentham, Meir and the surrounding villages",
+  "local": [
+   "Stoke-on-Trent has the lowest average rent of the eleven areas we cover on these pages, and also the lowest average house price. That is why the simple return on an average home here is higher than in most of them.",
+   "The city is made up of six towns, and rents differ between them and from one street to the next. The figures here are for the whole city, so use them as a starting point."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence, from £895 for up to six bedrooms. Since 23 October 2026, turning a family home into a small shared house has needed planning permission across the city.",
+   "The council's earlier selective licensing schemes, in parts of Fenton and Cobridge, ended in 2019. We found no current scheme on its website in December 2026."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stoke-on-Trent",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000021/"
+   ],
+   [
+    "Stoke-on-Trent City Council: Planning rules for HMOs",
+    "https://www.stoke.gov.uk/info/20041/private_renting_and_landlords/408/houses_in_multiple_occupation_hmos/7"
+   ]
+  ],
+  "guide": "stoke-on-trent-hmo-rules-landlords",
+  "near": [
+   "newcastle-under-lyme",
+   "stafford"
+  ]
+ },
+ {
+  "slug": "birmingham",
+  "name": "Birmingham",
+  "area": "Birmingham",
+  "rent": 1117,
+  "prev": 1080,
+  "ch": "3.4%",
+  "beds": [
+   841,
+   1019,
+   1154,
+   1603
+  ],
+  "types": [
+   1457,
+   1172,
+   1114,
+   931
+  ],
+  "price": 235000,
+  "places": "Edgbaston, Harborne, Erdington, Sutton Coldfield, Handsworth, Hall Green, Kings Heath, Selly Oak and the city centre",
+  "local": [
+   "Birmingham has the second highest average rent of the eleven areas we cover on these pages, after Solihull. Flats average £931 a month and terraced houses £1,114.",
+   "A city this size has many separate rental markets. A city centre flat, a student house in Selly Oak and a family home in Sutton Coldfield let to different people at very different rents."
+  ],
+  "lic": [
+   "Birmingham licenses ordinary rented homes in 25 wards, at £700 for a licence. Most shared houses with three or more people need a licence too, wherever they are in the city.",
+   "The council's website has a tool that tells you whether an address is in one of the 25 wards. Check it before you let."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Birmingham",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/"
+   ],
+   [
+    "Birmingham City Council: Selective licensing",
+    "https://www.birmingham.gov.uk/info/20175/private_housing/2649/selective_licensing"
+   ],
+   [
+    "Birmingham City Council: Additional licensing",
+    "https://www.birmingham.gov.uk/additionallicence"
+   ]
+  ],
+  "guide": "birmingham-landlord-licensing-selective-hmo",
+  "near": [
+   "solihull",
+   "walsall",
+   "wolverhampton"
+  ]
+ },
+ {
+  "slug": "stafford",
+  "name": "Stafford",
+  "area": "Stafford borough",
+  "rent": 907,
+  "prev": 858,
+  "ch": "5.7%",
+  "beds": [
+   634,
+   796,
+   985,
+   1361
+  ],
+  "types": [
+   1193,
+   964,
+   920,
+   710
+  ],
+  "price": 258000,
+  "places": "Stafford town, Stone, Eccleshall, Gnosall, Great Haywood and the surrounding villages",
+  "local": [
+   "Average rents in Stafford borough rose 5.7% in a year, faster than the 3.7% rise across the West Midlands region.",
+   "The borough includes Stone and Eccleshall as well as the county town, so village homes and town-centre flats are both in these averages."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. Four friends sharing one tenancy count as four households.",
+   "The council's HMO page does not mention any extra licensing for smaller homes. Councils can bring in new rules, so check before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stafford",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000197/"
+   ],
+   [
+    "Stafford Borough Council: HMOs and mandatory licensing",
+    "https://staffordbc.gov.uk/node/162601"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stoke-on-trent",
+   "cannock",
+   "lichfield"
+  ]
+ },
+ {
+  "slug": "newcastle-under-lyme",
+  "name": "Newcastle-under-Lyme",
+  "area": "Newcastle-under-Lyme borough",
+  "rent": 855,
+  "prev": 797,
+  "ch": "7.2%",
+  "beds": [
+   593,
+   764,
+   919,
+   1342
+  ],
+  "types": [
+   1169,
+   890,
+   856,
+   679
+  ],
+  "price": 200000,
+  "places": "Newcastle town, Wolstanton, May Bank, Clayton, Westlands, Kidsgrove, Silverdale, Keele and Madeley",
+  "local": [
+   "Average rents in the borough rose 7.2% in a year, almost twice the rise across the West Midlands region.",
+   "The average here is £127 a month more than in Stoke-on-Trent next door, so it is worth checking which side of the boundary a property is on before you compare rents. Keele University also brings demand for shared houses and rooms."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence.",
+   "In May 2026 the council said it was looking into a rule that would make every new shared house need planning permission across the borough. It had not been decided then, so check the current position before you buy a property to convert."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Newcastle-under-Lyme",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000195/"
+   ],
+   [
+    "Newcastle-under-Lyme Borough Council: Shared housing rules to be investigated",
+    "https://www.newcastle-staffs.gov.uk/news/article/526/shared-housing-rules-to-be-investigated-to-improve-communities"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stoke-on-trent",
+   "stafford"
+  ]
+ },
+ {
+  "slug": "wolverhampton",
+  "name": "Wolverhampton",
+  "area": "Wolverhampton",
+  "rent": 952,
+  "prev": 888,
+  "ch": "7.2%",
+  "beds": [
+   677,
+   848,
+   1020,
+   1453
+  ],
+  "types": [
+   1285,
+   1010,
+   951,
+   740
+  ],
+  "price": 218000,
+  "places": "Tettenhall, Penn, Bilston, Wednesfield, Bushbury, Compton, Finchfield and the city centre",
+  "local": [
+   "Average rents in Wolverhampton rose 7.2% in a year, from £888 to £952, almost twice the rise across the West Midlands region.",
+   "The average is still £38 a month below the regional figure, and £165 below Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence. The council charges £990 when you apply and £576 once the licence is approved, for up to six bedrooms.",
+   "Turning a house into a shared house for three to six people has needed planning permission across the whole city since September 2017."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Wolverhampton",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000031/"
+   ],
+   [
+    "City of Wolverhampton Council: Do I need an HMO licence?",
+    "https://wolverhampton.gov.uk/node/11283"
+   ],
+   [
+    "City of Wolverhampton Council: Small HMO Article 4 direction",
+    "https://www.wolverhampton.gov.uk/planning/planning-policies/small-houses-multiple-occupation-article-4-direction"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "walsall",
+   "birmingham",
+   "cannock"
+  ]
+ },
+ {
+  "slug": "walsall",
+  "name": "Walsall",
+  "area": "Walsall borough",
+  "rent": 942,
+  "prev": 879,
+  "ch": "7.2%",
+  "beds": [
+   665,
+   813,
+   974,
+   1352
+  ],
+  "types": [
+   1254,
+   983,
+   931,
+   764
+  ],
+  "price": 221000,
+  "places": "Walsall town, Aldridge, Bloxwich, Brownhills, Willenhall, Darlaston, Pelsall, Streetly and Rushall",
+  "local": [
+   "Average rents in Walsall borough rose 7.2% in a year, and average house prices rose 4.9%.",
+   "Three-bedroom homes average £974 a month, £180 less than in Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence anywhere in the borough. In Palfrey, Paddock, Pleck and St Matthews wards, shared houses with three or more people need one as well, under a scheme that runs until 31 August 2027.",
+   "Since 1 October 2025, turning a home into a shared house of any size has needed planning permission across the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Walsall",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000030/"
+   ],
+   [
+    "Walsall Council: Additional HMO licensing",
+    "https://go.walsall.gov.uk/housing/information-landlords/houses-multiple-occupation-hmo/additional-hmo-licensing"
+   ],
+   [
+    "Walsall Council: New planning controls for HMOs",
+    "https://go.walsall.gov.uk/newsroom/new-planning-controls-introduced-houses-multiple-occupation-across-walsall"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "wolverhampton",
+   "cannock"
+  ]
+ },
+ {
+  "slug": "solihull",
+  "name": "Solihull",
+  "area": "Solihull borough",
+  "rent": 1293,
+  "prev": 1247,
+  "ch": "3.6%",
+  "beds": [
+   865,
+   1076,
+   1277,
+   1898
+  ],
+  "types": [
+   1832,
+   1336,
+   1247,
+   1024
+  ],
+  "price": 336000,
+  "places": "Solihull town, Shirley, Olton, Knowle, Dorridge, Balsall Common, Marston Green and Castle Bromwich",
+  "local": [
+   "Solihull has the highest average rent of the eleven areas we cover on these pages, at £1,293 a month. That is £303 above the average for the West Midlands region.",
+   "House prices are high too, so the simple return on an average home is lower than in Stoke-on-Trent or Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. The council's standard fee is £1,075.",
+   "Its HMO page does not mention extra licensing for smaller homes. Councils can bring in new rules, so check before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Solihull",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000029/"
+   ],
+   [
+    "Solihull Council: Homes in multiple occupation",
+    "https://www.solihull.gov.uk/housing/homes-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "tamworth"
+  ]
+ },
+ {
+  "slug": "lichfield",
+  "name": "Lichfield",
+  "area": "Lichfield district",
+  "rent": 1047,
+  "prev": 1041,
+  "ch": "0.5%",
+  "beds": [
+   701,
+   918,
+   1100,
+   1611
+  ],
+  "types": [
+   1444,
+   1083,
+   1040,
+   840
+  ],
+  "price": 334000,
+  "places": "Lichfield city, Burntwood, Whittington, Alrewas, Shenstone, Armitage and Fradley",
+  "local": [
+   "Average rents in Lichfield district are above the West Midlands average but rose only 0.5% in a year. When rents are steady, the opening price matters more, because an advert set too high can sit empty.",
+   "Homes with four or more bedrooms average £1,611 a month here, close to the Birmingham figure."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Lichfield District Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Lichfield",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000194/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "tamworth",
+   "burton-upon-trent",
+   "cannock"
+  ]
+ },
+ {
+  "slug": "tamworth",
+  "name": "Tamworth",
+  "area": "Tamworth borough",
+  "rent": 936,
+  "prev": 937,
+  "ch": "-0.1%",
+  "beds": [
+   682,
+   838,
+   1019,
+   1454
+  ],
+  "types": [
+   1256,
+   987,
+   925,
+   764
+  ],
+  "price": 241000,
+  "places": "Tamworth town, Amington, Glascote, Wilnecote, Belgrave, Dosthill, Fazeley and Two Gates",
+  "local": [
+   "Average rents in Tamworth were almost unchanged over the year, at £936 a month compared with £937, while average house prices rose 3.5%.",
+   "With rents flat, keeping a good tenant is often worth more than a small increase, because one empty month costs about 8% of the year's rent."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Tamworth Borough Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Tamworth",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000199/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "lichfield",
+   "burton-upon-trent",
+   "solihull"
+  ]
+ },
+ {
+  "slug": "burton-upon-trent",
+  "name": "Burton upon Trent",
+  "area": "East Staffordshire",
+  "rent": 865,
+  "prev": 811,
+  "ch": "6.6%",
+  "beds": [
+   618,
+   782,
+   952,
+   1414
+  ],
+  "types": [
+   1184,
+   926,
+   845,
+   685
+  ],
+  "price": 232000,
+  "places": "Burton town, Stretton, Branston, Stapenhill, Winshill, Horninglow, Barton-under-Needwood, Tutbury and Uttoxeter",
+  "local": [
+   "The official figures are for East Staffordshire, which covers Burton upon Trent, Uttoxeter and the villages around them. Average rents there rose 6.6% in a year, against 3.7% for the West Midlands region.",
+   "A terraced house averages £845 a month across the district."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and East Staffordshire Borough Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in East Staffordshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000193/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "lichfield",
+   "tamworth",
+   "stafford"
+  ]
+ },
+ {
+  "slug": "cannock",
+  "name": "Cannock",
+  "area": "Cannock Chase",
+  "rent": 809,
+  "prev": 819,
+  "ch": "-1.2%",
+  "beds": [
+   548,
+   728,
+   900,
+   1255
+  ],
+  "types": [
+   1091,
+   850,
+   817,
+   629
+  ],
+  "price": 239000,
+  "places": "Cannock town, Hednesford, Rugeley, Heath Hayes, Norton Canes, Bridgtown and Great Wyrley nearby",
+  "local": [
+   "The official figures are for the Cannock Chase district, which also covers Hednesford and Rugeley. Average rents there fell 1.2% in a year, the only clear fall among the eleven areas on these pages.",
+   "When rents are slipping, the first advert matters. Setting the rent from homes that have let recently, rather than from adverts still waiting, helps you avoid an empty month."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Cannock Chase District Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Cannock Chase",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000192/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stafford",
+   "walsall",
+   "lichfield"
+  ]
+ }
+]
