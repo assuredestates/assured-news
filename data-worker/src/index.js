@@ -21,6 +21,7 @@
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
 //   /ae-data/noise/street?d=&s=      modelled road and rail noise (Defra 2022 noise maps, Lden) at the street's postcodes
+//   /ae-data/surface/street?d=&s=    surface water flood risk (Environment Agency map) at the street's postcodes
 //   /ae-data/food?p=<page path>      food hygiene ratings of the cafes, restaurants, takeaways and pubs (FSA, food.js)
 //   /ae-data/brownfield?p=           sites on councils' brownfield land registers within 3 km (new homes planned)
 //   /ae-data/brownfield/street?d=&s= the same within 1 km of a street, counts only
@@ -49,6 +50,7 @@ import { json, fromOurSite, allowance } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor, nhsFor, censusFor } from "./area.js";
 import { planningForStreet } from "./planning.js";
 import { noiseForStreet } from "./noise.js";
+import { surfaceForStreet } from "./surface.js";
 import { placesFor, placesForStreet } from "./places.js";
 import { foodFor } from "./food.js";
 import { brownfieldFor, brownfieldForStreet } from "./brownfield.js";
@@ -65,7 +67,7 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -224,6 +226,15 @@ async function handle(request, env, ctx) {
     const info = await streetInfo(env, d, s);
     if (!info) return json({ none: true }, 404, 3600);
     const v = await noiseForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 86400);
+  }
+
+  if (path === "/ae-data/surface/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await surfaceForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none || v.pending ? 600 : 86400);
   }
 

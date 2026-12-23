@@ -68,3 +68,24 @@ test("transport street: bus stops alongside stations, from the tile files", asyn
   assert.equal(v.rail[0].n, "Sample Halt");
   assert.equal(v.bus.n, 1); assert.equal(v.bus.near[0].n, "Sample Stop");
 });
+
+test("surface water: highest band at each postcode, very low outside the map, one at a time with a cool-down", async () => {
+  const { surfaceForStreet, surfaceUrl } = await import("../src/surface.js");
+  const bands = { "52.50000": [{ properties: { risk_band: "Medium" } }, { properties: { risk_band: "Low" } }], "52.51000": [] };
+  const log = stubFetch([
+    ["/postcodes", () => res(200, { result: [
+      { query: "ZZ1 1AA", result: { postcode: "ZZ1 1AA", latitude: 52.5, longitude: -1.9 } },
+      { query: "ZZ1 1AB", result: { postcode: "ZZ1 1AB", latitude: 52.51, longitude: -1.9 } }] })],
+    ["nafra2-risk-of-flooding-from-surface-water", (u) => {
+      const lat = (Number(/BBOX=[^,]+,([^,]+)/.exec(u)[1]) + 0.0001).toFixed(5);
+      return res(200, { features: bands[lat] || [] });
+    }],
+  ]);
+  assert.ok(surfaceUrl({ lat: 52.5, lng: -1.9 }).includes("propertyName=risk_band"), "no shapes, only the band");
+  const env = { AD: kv() };
+  const v = await surfaceForStreet(env, "ZZ1", "sample-road", "Sample Road", ["ZZ1 1AA", "ZZ1 1AB"]);
+  assert.deepEqual(v.pcs, [{ pc: "ZZ1 1AA", b: "m" }, { pc: "ZZ1 1AB", b: "vl" }]);
+  const n = log.length;
+  await surfaceForStreet(env, "ZZ1", "sample-road", "Sample Road", ["ZZ1 1AA", "ZZ1 1AB"]);
+  assert.equal(log.length, n, "kept in KV");
+});

@@ -2149,10 +2149,28 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         if (f.live.w.length) h += "<p><b>In force nearby now:</b> " + f.live.w.map(function (w) { return esc(w.s) + " for " + esc(w.a); }).join("; ") + '. <a href="https://check-for-flooding.service.gov.uk/" target="_blank" rel="noopener">Latest from the Environment Agency</a>.</p>';
         else h += "<p>No flood alerts or warnings are in force within 5 km right now.</p>";
       }
-      h += '<p class="ae-src">This covers rivers and the sea, not surface water. To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\\'s long term flood risk service</a>.</p>';
-      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
+      var sw = on("surface") ? "<div data-ae-sw></div>" : "";
+      h += sw + '<p class="ae-src">' + (sw ? "" : "This covers rivers and the sea, not surface water. ") + 'To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\\'s long term flood risk service</a>.</p>';
+      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea' + (sw ? ", Risk of Flooding from Surface Water" : "") + ' and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
       sec.innerHTML = h;
       sec.hidden = false;
+      if (sw) doStreetSurface(m[1], m[2], sec.querySelector("[data-ae-sw]"));
+    });
+  }
+
+  // Surface water (Environment Agency map), at the middle of each of the street's postcodes; shown inside the flood section.
+  var SW_TXT = { h: "High: more than 3.3% a year", m: "Medium: 1% to 3.3% a year", l: "Low: 0.1% to 1% a year", vl: "Very low: under 0.1% a year" };
+  function doStreetSurface(d, s, slot) {
+    if (!slot) return;
+    getJson("/ae-data/surface/street?d=" + d + "&s=" + s).then(function (v) {
+      if (!v || v.none || v.pending || !v.pcs || !v.pcs.length) { slot.remove(); return; }
+      var risk = v.pcs.filter(function (p) { return p.b !== "vl"; }).length, n = v.pcs.length;
+      var h = "<h3>Surface water</h3><p>Surface water flooding happens when heavy rain can't drain away fast enough. ";
+      if (!risk) h += "Near the middle of " + (n === 1 ? esc(v.name) + "'s postcode" : "each of " + esc(v.name) + "'s " + n + " postcodes") + ", the Environment Agency's surface water map shows a <b>very low</b> risk.</p>";
+      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
+      h += '<ul class="ae-st" aria-label="Surface water risk by postcode">' + v.pcs.map(function (p) { return "<li><span>" + esc(p.pc) + "</span><b>" + SW_TXT[p.b] + "</b></li>"; }).join("") + "</ul>";
+      h += '<p class="ae-src">The map shows where rainwater could pool or flow, often along roads, not whether a home would flood.</p>';
+      slot.innerHTML = h;
     });
   }
 
@@ -2667,6 +2685,58 @@ async function noiseForStreet(env, d, slug, name, postcodes, fetchImpl) {
   return v;
 }
 
+// src/surface.js
+var SW_WMS = "https://environment.data.gov.uk/spatialdata/nafra2-risk-of-flooding-from-surface-water/wms";
+var SW_PTS = 4;
+var SW_COOL = "sw:cool";
+var SW_COOL_MIN = 20;
+var SW_BANDS = ["vl", "l", "m", "h"];
+var BAND = { low: "l", medium: "m", high: "h" };
+var UA6 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+function surfaceUrl(p) {
+  const d = 1e-4, f = (x) => x.toFixed(5);
+  const bbox = [f(p.lng - d), f(p.lat - d), f(p.lng + d), f(p.lat + d)].join(",");
+  return SW_WMS + "?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=rofsw&QUERY_LAYERS=rofsw&STYLES=&CRS=CRS:84&BBOX=" + bbox + "&WIDTH=3&HEIGHT=3&I=1&J=1&INFO_FORMAT=application/json&FEATURE_COUNT=5&propertyName=risk_band";
+}
+async function surfaceAt(p, fetchImpl) {
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(surfaceUrl(p), { headers: UA6 }, 8e3);
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!j || !Array.isArray(j.features)) return null;
+    let best = 0;
+    for (const f of j.features) {
+      const b = BAND[String(f.properties && f.properties.risk_band || "").toLowerCase()];
+      if (b) best = Math.max(best, SW_BANDS.indexOf(b));
+    }
+    return SW_BANDS[best];
+  } catch (e) {
+    return null;
+  }
+}
+async function surfaceForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const key = "sw:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, rec && rec.v && rec.v.part ? 60 : 365)) return rec.v;
+  const pts = (await streetPoints(env, d, slug, postcodes, fetchImpl)).slice(0, SW_PTS);
+  if (!pts.length) return { none: true };
+  if (isFresh(await kvGet(env, SW_COOL), SW_COOL_MIN / 1440)) return rec ? rec.v : { pending: true };
+  const got = [];
+  for (const p of pts) {
+    const b = await surfaceAt(p, fetchImpl);
+    if (b === null) {
+      await kvPut(env, SW_COOL, 1, SW_COOL_MIN / 1440);
+      break;
+    }
+    got.push({ pc: p.pc, b });
+  }
+  if (got.length < Math.ceil(pts.length / 2)) return rec ? rec.v : { pending: true };
+  const v = { name, pcs: got, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
+  if (got.length < pts.length) v.part = true;
+  await kvPut(env, key, v, got.length === pts.length ? 400 : 60);
+  return v;
+}
+
 // src/places.js
 var PLACE_KINDS = ["s", "p", "ph", "pub"];
 var PL_R = 1;
@@ -2747,7 +2817,7 @@ async function foodFor(env, place, fetchImpl) {
 var BF_TOWN_M = 3e3;
 var BF_STREET_M = 1e3;
 var BF_LIMIT = 500;
-var UA6 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA7 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 function brownfieldUrl(at, radiusM) {
   return PDG + "?dataset=brownfield-land&geometry=" + encodeURIComponent(boxWkt([at], radiusM)) + "&geometry_relation=intersects&limit=" + BF_LIMIT;
 }
@@ -2787,7 +2857,7 @@ async function lookup(env, key, at, radiusM, fetchImpl) {
   if (isFresh(rec, 30)) return rec.v;
   let j = null;
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(brownfieldUrl(at, radiusM), { headers: UA6 }, 12e3);
+    const r = await (fetchImpl || fetchWithTimeout)(brownfieldUrl(at, radiusM), { headers: UA7 }, 12e3);
     if (r.ok) j = await r.json();
   } catch (e) {
   }
@@ -3134,7 +3204,7 @@ async function googleReviews(env, fetchImpl) {
 // src/ev.js
 var OCM = "https://api.openchargemap.io/v3/poi";
 var EV_RADIUS = 2;
-var UA7 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA8 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
 var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
 var RAPID_KW = 50;
@@ -3177,7 +3247,7 @@ async function ocmProviders(env, fetchImpl) {
   const rec = await kvGet(env, "ev:prov");
   if (isFresh(rec, 30)) return rec.v;
   try {
-    const r = await (fetchImpl || fetchWithTimeout)("https://api.openchargemap.io/v3/referencedata?key=" + encodeURIComponent(env.OCM_KEY), { headers: UA7 }, 1e4);
+    const r = await (fetchImpl || fetchWithTimeout)("https://api.openchargemap.io/v3/referencedata?key=" + encodeURIComponent(env.OCM_KEY), { headers: UA8 }, 1e4);
     if (!r.ok) return rec ? rec.v : null;
     const j = await r.json();
     const v = {};
@@ -3199,7 +3269,7 @@ async function evFor(env, place, fetchImpl) {
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return { none: true };
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA7 }, 1e4);
+    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA8 }, 1e4);
     if (!r.ok) return rec ? rec.v : { none: true };
     const v = evSummary(await r.json(), c, place.name);
     if (!v.none) {
@@ -3476,7 +3546,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -3599,6 +3669,14 @@ async function handle(request, env, ctx) {
     const info = await streetInfo(env, d, s);
     if (!info) return json({ none: true }, 404, 3600);
     const v = await noiseForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 86400);
+  }
+  if (path === "/ae-data/surface/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await surfaceForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none || v.pending ? 600 : 86400);
   }
   if (path === "/ae-data/ctax/street") {
