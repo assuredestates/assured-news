@@ -15,7 +15,8 @@
     TRY = sessionStorage.getItem("aeTry") === "1";
   } catch (e) {}
   var ON = W.__aeDataOn || [];
-  function on(part) { return TRY || ON.indexOf(part) !== -1; }
+  // mcrates loads a script from mortgage-compare.uk, which the privacy notice doesn't name: never in test mode, only if switched on.
+  function on(part) { return (TRY && part !== "mcrates") || ON.indexOf(part) !== -1; }
   if (!TRY && !ON.length) return;
 
   var PATH = location.pathname.replace(/\/+$/, "") || "/";
