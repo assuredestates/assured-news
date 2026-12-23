@@ -22,6 +22,11 @@
 //   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
 //   /ae-data/noise/street?d=&s=      modelled road and rail noise (Defra 2022 noise maps, Lden) at the street's postcodes
 //   /ae-data/surface/street?d=&s=    surface water flood risk (Environment Agency map) at the street's postcodes
+//   /ae-data/countryside?p=<page>    green belt around a town, and National Landscapes / Parks within 20 miles
+//   /ae-data/countryside/street?d=&s= green belt at a street's postcodes, National Landscapes / Parks within 3 miles
+//   /ae-data/sqf/street?d=&s=        price per square foot of the 20 nearest sales (PropertyData; SQF_DAY lookups a day)
+//   /ae-data/hmo/street?d=&s=        licensed shared houses on and near a street, counts only (PropertyData; HMO_DAY)
+//   /ae-data/tenure/street?d=&s=     freehold or leasehold: the tenure of the street's recent sales (Land Registry)
 //   /ae-data/food?p=<page path>      food hygiene ratings of the cafes, restaurants, takeaways and pubs (FSA, food.js)
 //   /ae-data/brownfield?p=           sites on councils' brownfield land registers within 3 km (new homes planned)
 //   /ae-data/brownfield/street?d=&s= the same within 1 km of a street, counts only
@@ -54,6 +59,9 @@ import { surfaceForStreet } from "./surface.js";
 import { placesFor, placesForStreet } from "./places.js";
 import { foodFor } from "./food.js";
 import { brownfieldFor, brownfieldForStreet } from "./brownfield.js";
+import { countrysideFor, countrysideForStreet } from "./countryside.js";
+import { sqfForStreet, hmoForStreet } from "./pdstreet.js";
+import { tenureForStreet } from "./tenure.js";
 import { childcareFor } from "./childcare.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome, councilCtax } from "./ctax.js";
@@ -75,7 +83,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -182,7 +190,7 @@ async function handle(request, env, ctx) {
 
   if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect"
     || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare"
-    || path === "/ae-data/food" || path === "/ae-data/brownfield") {
+    || path === "/ae-data/food" || path === "/ae-data/brownfield" || path === "/ae-data/countryside") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place)
@@ -190,6 +198,7 @@ async function handle(request, env, ctx) {
       : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place)
       : path === "/ae-data/places" ? await placesFor(env, place) : path === "/ae-data/childcare" ? await childcareFor(env, place)
       : path === "/ae-data/food" ? await foodFor(env, place) : path === "/ae-data/brownfield" ? await brownfieldFor(env, place)
+      : path === "/ae-data/countryside" ? await countrysideFor(env, place)
       : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
   }
@@ -248,6 +257,28 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await surfaceForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none || v.pending ? 600 : 86400);
+  }
+
+  if (path === "/ae-data/countryside/street" || path === "/ae-data/tenure/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    if (path === "/ae-data/tenure/street") { const v = await tenureForStreet(env, d, s); return json(v, 200, v.none ? 3600 : 21600); }
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await countrysideForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 86400);
+  }
+
+  // PropertyData lookups cost credits: only for our own pages, a few a day per visitor, and a daily cap in pdstreet.js.
+  if (path === "/ae-data/sqf/street" || path === "/ae-data/hmo/street") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    if (!(await allowance(request, "pdst", 80))) return json({ none: true, why: "limit" }, 429);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = path === "/ae-data/sqf/street" ? await sqfForStreet(env, d, s, info.name, info.postcodes) : await hmoForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none ? 3600 : v.pending ? 600 : 21600);
   }
 
   if (path === "/ae-data/ctax/street") {
