@@ -26,6 +26,7 @@ const GK_PAGES = {
   "/guides/property-auctions-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "guide" },
   "/estate-agents-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "agent" },
   "/estate-agents-staffordshire": { slug: "staffordshire", name: "Staffordshire", kind: "agent" },
+  "/guides/pre-auction-offers-and-unsold-lots": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "unsold" },
 };
 
 function gkTiles(t, cfg, lead) {
@@ -64,6 +65,23 @@ function gkGuide(t, cfg) {
   return { facts, faq };
 }
 
+function gkUnsold(t, cfg) {
+  const terr = t.types.find((x) => x.t === "T");
+  const qa = [
+    ["What happens to an unsold auction property in Stoke-on-Trent?", "If the bidding does not reach the reserve, the property does not sell on the day. " +
+      "The people who registered to bid are often still interested, so we contact them straight away, and an unsold lot can often still sell in the days after. " +
+      "If it does not, you can enter the next auction at a new guide price, or sell through our estate agency instead."],
+    ["Should I lower the reserve or sell on the open market?", "Start with what similar homes have sold for. " +
+      (terr ? "Terraced houses in Stoke-on-Trent sold for a typical " + gkGbp(terr.med) + " in the 12 months to " + gkMonth(t) + ". " : "") +
+      "If your reserve was well above homes like yours, a lower reserve may be enough. If your home is in good order and a buyer could get a mortgage on it, the open market may get a better price. " +
+      "We are an estate agent and an auction house, so we can compare both routes for you."],
+  ];
+  return '<section class="gk gk-faq"><h2 id="gk-unsold">Unsold at auction in Stoke-on-Trent?</h2><p>Here is what homes in the city have sold for over the last year, to help you set the next price.</p>' +
+    gkTiles(t, cfg, "guide") + qa.map(([q, a]) => "<h3>" + grEsc(q) + "</h3><p>" + grEsc(a) + "</p>").join("") +
+    '<p>See <a href="/property-auction-stoke-on-trent">selling at auction in Stoke-on-Trent</a>, <a href="/estate-agents-stoke-on-trent">our Stoke-on-Trent estate agency</a>, ' +
+    'or ask for a <a href="/auctions/appraisal">free auction appraisal</a>.</p></section>';
+}
+
 function gkAgent(t, cfg) {
   return '<section class="gk"><h2 id="gk-facts">' + grEsc(cfg.name) + " market at a glance</h2>" + gkTiles(t, cfg, "agent") +
     '<p class="gk-src">How our fee compares with other agents: <a href="/estate-agent-fees-' + cfg.slug + '">estate agent fees in ' + grEsc(cfg.name) +
@@ -94,6 +112,10 @@ async function gkAfter(h, path) {
     h = h.slice(0, s2) + wrap(facts) + h.slice(s2);
     const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
     if (at > 0) h = h.slice(0, at) + wrap(faq) + h.slice(at);
+  } else if (cfg.kind === "unsold") {
+    const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
+    if (at < 0) return h;
+    h = h.slice(0, at) + wrap(gkUnsold(t, cfg)) + h.slice(at);
   } else {
     // Near the top: before the selling calculator (gcAfter), else after the hero, else at the start of the text.
     let at = h.indexOf('<!--gr--><section class="gc"');
