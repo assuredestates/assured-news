@@ -65,6 +65,14 @@ import { evFor } from "./ev.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
+
+// /ae-data/site.js version tag (worked out once per running copy; the file only changes with settings or a deploy).
+let siteTag = null;
+function hashText(t) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 + c, 2246822519) ^ (h2 >>> 13); }
+  return (h1 >>> 0).toString(36) + "-" + (h2 >>> 0).toString(36) + "-" + t.length.toString(36);
+}
 import { placeTotals } from "./broadband.js";
 
 export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface"];
@@ -119,7 +127,11 @@ async function handle(request, env, ctx) {
 
   if (path === "/ae-data/site.js") {
     const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + SITE_JS;
-    return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
+    // A tag for this exact file, so a browser that already has it gets a short "not changed" answer.
+    if (!siteTag || siteTag.body !== body) siteTag = { body, etag: '"' + hashText(body) + '"' };
+    const headers = { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300, stale-while-revalidate=86400", etag: siteTag.etag };
+    if ((request.headers.get("if-none-match") || "").split(/\s*,\s*/).includes(siteTag.etag)) return new Response(null, { status: 304, headers });
+    return new Response(body, { headers });
   }
 
   if (path === "/ae-data/health") {

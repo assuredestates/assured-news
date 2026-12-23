@@ -73,7 +73,7 @@ function median(v) {
 
 // src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
-var DATA_CACHE_V = "3";
+var DATA_CACHE_V = "4";
 async function dataJson(env, path, fetchImpl) {
   const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
   const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
@@ -526,7 +526,17 @@ function monthsBack(ym, n) {
   const t = y * 12 + (m - 1) - n;
   return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0");
 }
+var FIXED_CENTRES = {
+  "t:sutton-coldfield": { lat: 52.5636, lng: -1.8224 },
+  // The Parade
+  "t:leamington-spa": { lat: 52.289, lng: -1.5356 }
+  // The Parade, by the town hall
+};
+function centreKey(place) {
+  return place.key + (FIXED_CENTRES[place.key] ? "@c2" : "");
+}
 async function centreFor(env, place, fetchImpl) {
+  if (FIXED_CENTRES[place.key]) return FIXED_CENTRES[place.key];
   const key = "ctr:" + place.key;
   const rec = await kvGet(env, key);
   if (isFresh(rec, 180)) return rec.v;
@@ -577,7 +587,7 @@ async function crimeFor(env, place, fetchImpl) {
   }
   const month = latest && latest.v;
   if (!month) return { none: true };
-  const key = "cr:" + place.key + ":" + month;
+  const key = "cr:" + centreKey(place) + ":" + month;
   const rec = await kvGet(env, key);
   if (rec) return rec.v;
   const c = await centreFor(env, place, fetchImpl);
@@ -694,9 +704,9 @@ async function liveWarnings(env, pc, fetchImpl) {
     } catch (e) {
     }
   }
-  const { j: p } = await getJson(PIO2 + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
+  const { j: p } = await getJson(PIO2 + "/postcodes/" + encodeURIComponent(pc), fetchImpl, 1500);
   if (!p || !p.result) return null;
-  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
+  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl, 1500);
   if (!j || !Array.isArray(j.items)) return null;
   const w = j.items.filter((x) => +x.severityLevel >= 1 && +x.severityLevel <= 3).map((x) => ({ s: x.severity || "", l: +x.severityLevel, a: x.description || x.eaAreaName || "" })).sort((a, b) => a.l - b.l).slice(0, 5);
   const out = { w, at: (/* @__PURE__ */ new Date()).toISOString() };
@@ -718,7 +728,7 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
 
 // src/topics.js
 var TOPIC_ROOT = "/local-data";
-var PAGE_CACHE_V = "4";
+var PAGE_CACHE_V = "5";
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var n0 = (x) => Number(x).toLocaleString("en-GB");
 var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -755,9 +765,12 @@ function ugNote(uo) {
   if (/improv/i.test(uo)) return "improving at a later check";
   return "confirmed at a later check";
 }
+var isCollege = (s) => s.p === "16" || /^(16|19)-/.test(String(s.a || ""));
+var noResult = (s) => isCollege(s) ? "Inspected as a college: see Ofsted" : "Not inspected yet";
+var plainCheck = (uo) => String(uo).replace(/ - S5 Next$/, "").replace(/\s*\(Improving\)/i, ", with signs of improvement").replace(/\s*\(Concerns\)/i, ", with some concerns");
 function ofstedText(s) {
   const o = s.o;
-  if (!o) return "Not inspected yet";
+  if (!o) return noResult(s);
   let txt = "", last = "";
   if (o.rc && (!o.od || o.rc >= o.od)) {
     const n = {};
@@ -772,8 +785,8 @@ function ofstedText(s) {
     txt = "Inspected " + monYr(o.od) + (o.qe ? ": quality of education " + o.qe : "");
     last = o.od;
   }
-  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + o.uo.replace(/ - S5 Next$/, "");
-  return txt || "Not inspected yet";
+  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + plainCheck(o.uo);
+  return txt || noResult(s);
 }
 function ofstedBucket(s) {
   const o = s.o;
@@ -786,7 +799,7 @@ function ofstedBucket(s) {
 }
 var ofstedLink = (u) => "https://www.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/" + encodeURIComponent(u);
 function schoolRows(list) {
-  return list.map((s) => "<tr><td>" + esc(s.n) + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="tp-of">' + (s.o ? '<a href="' + ofstedLink(s.u) + '" rel="noopener">' + esc(ofstedText(s)) + "</a>" : esc(ofstedText(s))) + "</td></tr>").join("");
+  return list.map((s) => "<tr><td>" + esc(s.n) + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : '<span class="tp-na">Not given</span>') + '</td><td class="tp-of">' + (s.o ? '<a href="' + ofstedLink(s.u) + '" rel="noopener">' + esc(ofstedText(s)) + "</a>" : esc(ofstedText(s))) + "</td></tr>").join("");
 }
 var SCHOOL_HEAD = '<table class="tp-tb tp-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
 function schoolSummary(t) {
@@ -805,6 +818,7 @@ function schoolsMain(data) {
     tot.sec += t.count.secondary;
     tot.pri += t.count.primary;
   }
+  if (data.total) tot = { sec: data.total.secondary, pri: data.total.primary };
   let h = '<p class="lede">Every state secondary school in the ' + towns.length + " main towns we cover, with its latest Ofsted result, and the primary schools on request. " + n0(tot.sec) + " secondary and " + n0(tot.pri) + " primary schools in all, updated monthly from the Department for Education and Ofsted.</p>";
   h += jump(towns);
   h += '<h2 id="compare">Compare towns</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Secondary</th><th>Primary</th><th>Good or better*</th><th>New report cards</th></tr></thead><tbody>';
@@ -836,6 +850,8 @@ async function primaryHtml(env, slug, fetchImpl) {
   if (!f || !Array.isArray(f.schools)) return null;
   return '<h3 class="tp-h3">Primary schools in ' + esc(f.name) + " (" + f.schools.length + ')</h3><div class="tp-scroll">' + SCHOOL_HEAD + schoolRows(f.schools) + "</tbody></table></div>";
 }
+var miTxt = (mi) => mi < 0.1 ? "under 0.1" : mi.toFixed(1);
+var railCount = (t) => t.railN != null ? String(t.railN) : (t.rail || []).length >= 6 ? "6 or more" : String((t.rail || []).length);
 function stationsMain(data) {
   const towns = (data.towns || []).filter((t) => t.rail && t.rail.length || t.tram && t.tram.length);
   let h = '<p class="lede">The nearest train stations and tram stops to the centre of each main town we cover, with straight-line distances. Handy if you commute, or are buying near a station.</p>';
@@ -843,13 +859,13 @@ function stationsMain(data) {
   h += '<h2 id="compare">Nearest station to each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Nearest station</th><th>Miles</th><th>Stations within 4 miles</th></tr></thead><tbody>';
   for (const t of towns) {
     const r = (t.rail || [])[0];
-    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? r.mi.toFixed(1) : "") + "</td><td>" + (t.rail || []).length + "</td></tr>";
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? miTxt(r.mi) : "") + "</td><td>" + railCount(t) + "</td></tr>";
   }
   h += "</tbody></table></div>";
   for (const t of towns) {
     h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Stations near ' + esc(t.name) + "</h2>";
-    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
-    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + miTxt(s.mi) + " miles</span></li>").join("") + "</ul>";
+    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + miTxt(s.mi) + " miles</span></li>").join("") + "</ul>";
     h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
   }
   h += '<p class="tp-src">Distances are in a straight line from the middle of each town, so the walk or drive is longer. For times and fares, see <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail</a> and <a href="https://westmidlandsmetro.com/" target="_blank" rel="noopener">West Midlands Metro</a>. Source: Department for Transport, NaPTAN. Open Government Licence. Updated ' + esc(monthYear(data.built)) + ".</p>";
@@ -896,7 +912,10 @@ function airMain(air) {
   };
   const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
   let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + " \xB5g/m\xB3 in " + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
-  h += "<p>Cleanest: <b>" + esc(sorted[0].n) + "</b> (" + sorted[0].v.toFixed(1) + "). Highest: <b>" + esc(sorted[sorted.length - 1].n) + "</b> (" + sorted[sorted.length - 1].v.toFixed(1) + "). Lower is better.</p>";
+  const same = (x) => sorted.filter((y) => y.v.toFixed(1) === x.v.toFixed(1)).map((y) => y.n).sort();
+  const listed = (ns) => "<b>" + (ns.length > 1 ? ns.slice(0, -1).map(esc).join(", ") + " and " + esc(ns[ns.length - 1]) : esc(ns[0])) + "</b>";
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+  h += "<p>Cleanest: " + listed(same(best)) + " (" + best.v.toFixed(1) + "). Highest: " + listed(same(worst)) + " (" + worst.v.toFixed(1) + "). Lower is better.</p>";
   for (const [county] of AIR_COUNCILS) {
     const rows = all.filter((x) => x.county === county).sort((a, b) => a.v - b.v);
     if (!rows.length) continue;
@@ -1257,6 +1276,7 @@ async function topicPage(env, ctx, path, fetchImpl) {
     if (sch) {
       let n = 0;
       for (const t of sch.towns) n += t.count.secondary + t.count.primary;
+      if (sch.total) n = sch.total.secondary + sch.total.primary;
       facts.schools = n0(n) + " schools in " + sch.towns.length + " towns";
     }
     if (towns) facts.stations = towns.towns.length + " towns";
@@ -1392,6 +1412,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     s.id = "ae-d-css";
     s.textContent = [
       ".ae-d{margin:28px 0;font-size:16px;line-height:1.55}",
+      ".ae-d.po2-r{opacity:1!important;translate:none!important;transform:none!important}",
       ".ae-d h2{margin:0 0 10px}",
       ".ae-d .ae-src{font-size:13px;color:#5b6570;margin-top:10px}",
       ".ae-d a{text-decoration:underline}",
@@ -1441,7 +1462,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-sch td:nth-child(3):not(:empty)::before{content:\\"Ages \\"}.ae-sch td:nth-child(4):not(:empty)::before{content:\\"\\\\00b7  Pupils \\"}html body .ae-tb.rs-x td.ae-of{display:block;margin-top:3px}.ae-tb td.ae-of:not(:empty)::before{content:\\"Ofsted: \\";color:#4a545e}}",
-      ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45}.ae-tb td.ae-of a{color:#2f4558}",
+      ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45;white-space:normal}.ae-tb td.ae-of a{color:#2f4558}",
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
@@ -1583,21 +1604,30 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     if (getComputedStyle(host).position === "static") host.classList.add("ae-acw");
     var list = D.createElement("ul");
     var lid = "ae-ac-" + Math.random().toString(36).slice(2, 8);
-    list.id = lid; list.className = "ae-ac"; list.setAttribute("role", "listbox"); list.hidden = true;
+    list.id = lid; list.className = "ae-ac"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", "Address suggestions"); list.hidden = true;
     host.appendChild(list);
+    // Read out how many addresses were found (screen readers); visually hidden.
+    var say = D.createElement("span");
+    say.setAttribute("role", "status"); say.setAttribute("aria-live", "polite");
+    say.style.cssText = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";
+    host.appendChild(say);
+    inp.setAttribute("role", "combobox");
     inp.setAttribute("aria-autocomplete", "list");
     inp.setAttribute("aria-controls", lid);
     inp.setAttribute("aria-expanded", "false");
     var hits = [], sel = -1, timer = 0, seq = 0, lastQ = "";
     function place() { list.style.top = (inp.offsetTop + inp.offsetHeight) + "px"; list.style.left = inp.offsetLeft + "px"; list.style.width = inp.offsetWidth + "px"; list.style.right = "auto"; }
-    function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); sel = -1; }
+    function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); say.textContent = ""; sel = -1; }
     function draw() {
-      if (!hits.length) { close(); return; }
+      // Only while the address box has focus: a late answer must not open the list over the next box or the send button.
+      if (!hits.length || D.activeElement !== inp) { close(); return; }
       list.innerHTML = hits.map(function (h, i) { return '<li role="option" id="' + lid + "-" + i + '" aria-selected="' + (i === sel) + '" data-i="' + i + '">' + esc(h.s) + "</li>"; }).join("") +
         '<li class="ae-ac-note" aria-hidden="true">Not listed? Just type your address.</li>';
       place();
+      var wasHidden = list.hidden;
       list.hidden = false;
       inp.setAttribute("aria-expanded", "true");
+      if (wasHidden) say.textContent = hits.length === 1 ? "1 address found." : hits.length + " addresses found. Use the down arrow to choose one.";
       if (sel >= 0) inp.setAttribute("aria-activedescendant", lid + "-" + sel); else inp.removeAttribute("aria-activedescendant");
     }
     function look() {
@@ -1622,14 +1652,14 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         else { inp.value = h.s.split(",").slice(0, -2).join(",").trim() || h.s; }
       });
     }
-    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); timer = setTimeout(look, 220); });
+    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); if (D.activeElement !== inp) return; timer = setTimeout(look, 220); });
     inp.addEventListener("focus", function () { if (!inp.value.trim()) { clearTimeout(timer); timer = setTimeout(look, 150); } });
     inp.addEventListener("keydown", function (e) {
       if (list.hidden) return;
       if (e.key === "ArrowDown") { sel = Math.min(sel + 1, hits.length - 1); draw(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
       else if (e.key === "Enter" && sel >= 0) { pick(sel); e.preventDefault(); }
-      else if (e.key === "Escape") { close(); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(); }
     });
     inp.addEventListener("blur", function () { setTimeout(close, 180); });
     list.addEventListener("mousedown", function (e) { e.preventDefault(); });
@@ -1705,7 +1735,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       h += "<p>The most common rating here is <b>" + top + "</b>, and " + good + " of the " + e.n + " homes are rated C or better. Every home needs a valid certificate, less than ten years old, before it goes on the market.</p>";
       h += '<p class="ae-src">Source: Energy Performance of Buildings Register (MHCLG), Open Government Licence. Counts only; we do not show addresses. <a href="https://www.gov.uk/find-energy-certificate" target="_blank" rel="noopener">Look up any home\\'s certificate on GOV.UK</a>.</p>';
       sec.innerHTML = h;
-      sec.hidden = false;
+      aeShow(sec);
     });
   }
 
@@ -1729,7 +1759,8 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     var sellFold = !local && !living && selling ? selling.closest("details") || selling : null;
     if (sellFold && sellFold.tagName === "DETAILS") det = sellFold;
     var holder = D.createElement(det ? "details" : "section");
-    if (det) { holder.className = det.className; holder.open = det.open; }
+    // Copy the fold's look, not its one-off reveal-on-scroll classes (po2-*), which would leave the new row invisible.
+    if (det) { holder.className = det.className.replace(/\\bpo2-\\S+/g, "").replace(/\\s+/g, " ").trim(); holder.open = det.open; }
     holder.classList.add("ae-d");
     holder.hidden = true;
     var last = W.__aeSlotLast && W.__aeSlotLast.isConnected ? W.__aeSlotLast : null;
@@ -1922,7 +1953,10 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       }).join("") + "</ul>";
       var others = (v.src || []).filter(function (p) { return p.n && !/open charge map/i.test(p.n); });
       h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0)' +
-        (others.length ? ", with data from " + others.map(function (p) { return (p.u ? '<a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
+        (others.length ? ", with data from " + others.map(function (p) {
+          // https only; the old National Chargepoint Registry site has closed, so it keeps its credit without a link.
+          var u = p.u && !/chargepoints\\.dft\\.gov\\.uk/i.test(p.u) ? String(p.u).replace(/^http:\\/\\//i, "https://") : "";
+          return (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
       fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
     });
   }
@@ -2025,7 +2059,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -2087,7 +2121,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         (v.near != null ? " The nearest is " + miText(v.near) + " away." : "") + "</p>";
       h += '<p class="ae-src">' + BF_SRC + "</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -2160,7 +2194,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       h += sw + '<p class="ae-src">' + (sw ? "" : "This covers rivers and the sea, not surface water. ") + 'To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\\'s long term flood risk service</a>.</p>';
       h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea' + (sw ? ", Risk of Flooding from Surface Water" : "") + ' and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
       sec.innerHTML = h;
-      sec.hidden = false;
+      aeShow(sec);
       if (sw) doStreetSurface(m[1], m[2], sec.querySelector("[data-ae-sw]"));
     });
   }
@@ -2174,7 +2208,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var risk = v.pcs.filter(function (p) { return p.b !== "vl"; }).length, n = v.pcs.length;
       var h = "<h3>Surface water</h3><p>Surface water flooding happens when heavy rain can't drain away fast enough. ";
       if (!risk) h += "Near the middle of " + (n === 1 ? esc(v.name) + "'s postcode" : "each of " + esc(v.name) + "'s " + n + " postcodes") + ", the Environment Agency's surface water map shows a <b>very low</b> risk.</p>";
-      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
+      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk === n ? (n === 2 ? "both" : "all " + n) + " of " + esc(v.name) + "'s postcodes have" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
       h += '<ul class="ae-st" aria-label="Surface water risk by postcode">' + v.pcs.map(function (p) { return "<li><span>" + esc(p.pc) + "</span><b>" + SW_TXT[p.b] + "</b></li>"; }).join("") + "</ul>";
       h += '<p class="ae-src">The map shows where rainwater could pool or flow, often along roads, not whether a home would flood.</p>';
       slot.innerHTML = h;
@@ -2182,6 +2216,15 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   }
 
   // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  // Show a street box that arrived late without pushing down the text the visitor is reading:
+  // if the box opens above the middle of the screen on a scrolled page, scroll by the same amount.
+  function aeShow(sec) {
+    var nx = sec.nextElementSibling, y0 = nx ? nx.getBoundingClientRect().top : null;
+    sec.hidden = false;
+    if (y0 === null) return;
+    var d = nx.getBoundingClientRect().top - y0;
+    if (d > 1 && y0 < (W.innerHeight || 0) / 2 && (W.pageYOffset || D.documentElement.scrollTop || 0) > 0) W.scrollBy(0, d);
+  }
   function streetSection(flag) {
     var m = /^\\/house-prices\\/([a-z0-9]+)\\/([a-z0-9-]+)$/i.exec(PATH);
     if (!m || W[flag]) return null;
@@ -2214,8 +2257,25 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       } else {
         h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
       }
-      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
-        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.a4 && p.a4.n) {
+        // Most directions here are about shared houses (HMOs); say what those cover, and keep the general line for the rest.
+        var a4n = p.a4.names || [], isHmo = function (x) { return /\\bHMOs?\\b|multiple occupation/i.test(x); };
+        var hmo = a4n.filter(isHmo), oth = a4n.filter(function (x) { return !isHmo(x); });
+        var caps = function (x) {
+          if (x !== x.toUpperCase() || !/[A-Z]/.test(x)) return x;
+          return x.toLowerCase().replace(/\\b[a-z][a-z']*/g, function (w, i) { return i && /^(of|and|the|in|on|at|to)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1); })
+            .replace(/\\bHmos?\\b/g, function (w) { return w.toUpperCase().replace("HMOS", "HMOs"); });
+        };
+        if (hmo.length) {
+          var wide = hmo.some(function (x) { return /\\b(city|borough|district)\\b|\\bwide\\b/i.test(x); });
+          h += "<p>An <b>Article 4 direction</b> on shared houses covers " + (wide ? "" : "all or part of ") + nm +
+            ". Turning a family home into a small shared house (an HMO, for three to six people who are not one household) needs planning permission here.</p>";
+        }
+        var allWide = oth.length && oth.every(function (x) { return /\\bwide\\b/i.test(x); });
+        if (oth.length || !hmo.length) h += "<p>" + (hmo.length ? "Another" : "An") + " <b>Article 4 direction</b> covers " +
+          (allWide ? "the whole council area" : "part of the street" + (oth.length ? " (" + oth.map(function (x) { return esc(caps(x)); }).join("; ") + ")" : "")) +
+          ". Some work or changes of use that normally need no planning permission need it here. Ask the council what it covers before you plan any work.</p>";
+      }
       if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
       var lb = p.lb || { n: 0 };
       if (lb.n) {
@@ -2229,7 +2289,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       }
       h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -2264,7 +2324,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
       h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -2288,7 +2348,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
       if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
   function doTransport() {
@@ -2342,8 +2402,9 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         btn.insertAdjacentElement("afterend", p1);
       }
     }
-    var cw = D.querySelector(".gf-card .gf-cw");
-    if (cw && !D.getElementById("ae-book-gf")) {
+    // Only under valuation forms (seller, auction appraisal), not under the buyer or "keep me posted" forms.
+    var cw = D.querySelector(".gf-card .gf-cw"), gf = D.getElementById("gf-form"), gfv = gf ? gf.getAttribute("data-v") || "" : "";
+    if (cw && !D.getElementById("ae-book-gf") && (!gfv || gfv === "seller" || gfv === "appraisal")) {
       var p2 = D.createElement("p");
       p2.id = "ae-book-gf";
       p2.className = "ae-book-alt";
@@ -2433,7 +2494,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
       if (!c || ((c.none || c.pending || !c.n) && !(c.la && c.la.charges))) { t.sec.remove(); return; }
       css();
-      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); t.sec.hidden = false; return; }
+      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); aeShow(t.sec); return; }
       var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
       var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
       h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
@@ -2444,7 +2505,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       }).join("") + "</ul>";
       h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -2889,7 +2950,7 @@ async function brownfieldFor(env, place, fetchImpl) {
   if (place.county) return { none: true };
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return { none: true };
-  const v = await lookup(env, "bf:" + place.key, c, BF_TOWN_M, fetchImpl);
+  const v = await lookup(env, "bf:" + centreKey(place), c, BF_TOWN_M, fetchImpl);
   return v.none || v.pending ? v : Object.assign({ name: place.name }, v);
 }
 async function brownfieldForStreet(env, d, slug, name, postcodes, fetchImpl) {
@@ -2944,10 +3005,11 @@ function nearest(list, at, kind, n, maxMiles) {
   return (list || []).filter((s) => s[3] === kind).map((s) => ({ n: s[0], mi: Math.round(miles(metres(at, { lat: s[1], lng: s[2] })) * 10) / 10 })).filter((s) => s.mi <= maxMiles).sort((a, b) => a.mi - b.mi || a.n.length - b.n.length || (a.n < b.n ? -1 : 1)).filter((s, i, all) => !all.slice(0, i).some((k) => s.n.startsWith(k.n + " ") && Math.abs(s.mi - k.mi) <= 0.3)).slice(0, n);
 }
 function stationsNear(data, at, wide) {
-  const rail = nearest(data.s, at, "r", wide ? 6 : 3, wide ? 4 : 8);
+  const allRail = nearest(data.s, at, "r", 999, wide ? 4 : 8);
+  const rail = allRail.slice(0, wide ? 6 : 3);
   const tram = nearest(data.s, at, "t", 2, wide ? 3 : 1.5);
   if (!rail.length && !tram.length) return null;
-  return { rail, tram, built: data.built };
+  return { rail, tram, railN: allRail.length, built: data.built };
 }
 var BUS_M = 400;
 function busTiles(pts, padM) {
@@ -3271,7 +3333,7 @@ async function ocmProviders(env, fetchImpl) {
     const v = {};
     for (const d of j && j.DataProviders || []) {
       if (!d || !d.ID) continue;
-      v[d.ID] = { n: tidy(d.Title), l: String(d.License || "").replace(/\s+/g, " ").trim().slice(0, 160), u: /^https?:\/\//.test(d.WebsiteURL || "") ? String(d.WebsiteURL).slice(0, 200) : "" };
+      v[d.ID] = { n: tidy(d.Title), l: String(d.License || "").replace(/\s+/g, " ").trim().slice(0, 160), u: /^https?:\/\//.test(d.WebsiteURL || "") ? String(d.WebsiteURL).replace(/^http:\/\//i, "https://").slice(0, 200) : "" };
     }
     await kvPut(env, "ev:prov", v, 60);
     return v;
@@ -3281,7 +3343,7 @@ async function ocmProviders(env, fetchImpl) {
 }
 async function evFor(env, place, fetchImpl) {
   if (place.county || !env.OCM_KEY) return { none: true };
-  const key = "ev:" + place.key;
+  const key = "ev:" + centreKey(place);
   const rec = await kvGet(env, key);
   if (isFresh(rec, 14)) return rec.v;
   const c = await centreFor(env, place, fetchImpl);
@@ -3564,6 +3626,16 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
+var siteTag = null;
+function hashText(t) {
+  let h1 = 2166136261, h2 = 16777619;
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = Math.imul(h2 + c, 2246822519) ^ h2 >>> 13;
+  }
+  return (h1 >>> 0).toString(36) + "-" + (h2 >>> 0).toString(36) + "-" + t.length.toString(36);
+}
 var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
@@ -3602,7 +3674,10 @@ async function handle(request, env, ctx) {
   }
   if (path === "/ae-data/site.js") {
     const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + site_js_gen_default;
-    return new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
+    if (!siteTag || siteTag.body !== body) siteTag = { body, etag: '"' + hashText(body) + '"' };
+    const headers = { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300, stale-while-revalidate=86400", etag: siteTag.etag };
+    if ((request.headers.get("if-none-match") || "").split(/\s*,\s*/).includes(siteTag.etag)) return new Response(null, { status: 304, headers });
+    return new Response(body, { headers });
   }
   if (path === "/ae-data/health") {
     return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, ocm: !!env.OCM_KEY, kv: !!env.AD });

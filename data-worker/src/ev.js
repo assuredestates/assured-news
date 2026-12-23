@@ -3,7 +3,7 @@
 // says otherwise; each data provider is credited with its licence). Needs the secret OCM_KEY (a free key from openchargemap.org). Answers are kept 14 days per place.
 // Only working, public sites are counted: planned, removed and out-of-use sites and private ones are left out.
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
-import { centreFor } from "./area.js";
+import { centreFor, centreKey } from "./area.js";
 import { metres, miles } from "./geo.js";
 
 export const OCM = "https://api.openchargemap.io/v3/poi";
@@ -64,7 +64,7 @@ export async function ocmProviders(env, fetchImpl) {
     const v = {};
     for (const d of (j && j.DataProviders) || []) {
       if (!d || !d.ID) continue;
-      v[d.ID] = { n: tidy(d.Title), l: String(d.License || "").replace(/\s+/g, " ").trim().slice(0, 160), u: /^https?:\/\//.test(d.WebsiteURL || "") ? String(d.WebsiteURL).slice(0, 200) : "" };
+      v[d.ID] = { n: tidy(d.Title), l: String(d.License || "").replace(/\s+/g, " ").trim().slice(0, 160), u: /^https?:\/\//.test(d.WebsiteURL || "") ? String(d.WebsiteURL).replace(/^http:\/\//i, "https://").slice(0, 200) : "" };
     }
     await kvPut(env, "ev:prov", v, 60);
     return v;
@@ -73,7 +73,7 @@ export async function ocmProviders(env, fetchImpl) {
 
 export async function evFor(env, place, fetchImpl) {
   if (place.county || !env.OCM_KEY) return { none: true };
-  const key = "ev:" + place.key;
+  const key = "ev:" + centreKey(place);
   const rec = await kvGet(env, key);
   if (isFresh(rec, 14)) return rec.v;
   const c = await centreFor(env, place, fetchImpl);
