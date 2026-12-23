@@ -21,7 +21,7 @@
   "price": 154000,
   "places": "Hanley, Burslem, Tunstall, Longton, Fenton, Stoke, Trentham, Meir and the surrounding villages",
   "local": [
-   "Stoke-on-Trent has the lowest average rent of the eleven areas we cover on these pages, and also the lowest average house price. That is why the simple return on an average home here is higher than in most of them.",
+   "Stoke-on-Trent has the lowest average rent of the twenty areas on these pages, and also the lowest average house price. That is why the simple return on an average home here is higher than in most of them.",
    "The city is made up of six towns, and rents differ between them and from one street to the next. The figures here are for the whole city, so use them as a starting point."
   ],
   "lic": [
@@ -66,7 +66,7 @@
   "price": 235000,
   "places": "Edgbaston, Harborne, Erdington, Sutton Coldfield, Handsworth, Hall Green, Kings Heath, Selly Oak and the city centre",
   "local": [
-   "Birmingham has the second highest average rent of the eleven areas we cover on these pages, after Solihull. Flats average £931 a month and terraced houses £1,114.",
+   "Birmingham has the third highest average rent of the twenty areas on these pages, after Solihull and Warwick district. Flats average £931 a month and terraced houses £1,114.",
    "A city this size has many separate rental markets. A city centre flat, a student house in Selly Oak and a family home in Sutton Coldfield let to different people at very different rents."
   ],
   "lic": [
@@ -91,7 +91,10 @@
   "near": [
    "solihull",
    "walsall",
-   "wolverhampton"
+   "wolverhampton",
+   "west-bromwich",
+   "coventry",
+   "worcester"
   ]
  },
  {
@@ -137,7 +140,9 @@
   "near": [
    "stoke-on-trent",
    "cannock",
-   "lichfield"
+   "lichfield",
+   "telford",
+   "shrewsbury"
   ]
  },
  {
@@ -236,7 +241,9 @@
   "near": [
    "walsall",
    "birmingham",
-   "cannock"
+   "cannock",
+   "dudley",
+   "telford"
   ]
  },
  {
@@ -286,7 +293,8 @@
   "near": [
    "birmingham",
    "wolverhampton",
-   "cannock"
+   "cannock",
+   "west-bromwich"
   ]
  },
  {
@@ -311,7 +319,7 @@
   "price": 336000,
   "places": "Solihull town, Shirley, Olton, Knowle, Dorridge, Balsall Common, Marston Green and Castle Bromwich",
   "local": [
-   "Solihull has the highest average rent of the eleven areas we cover on these pages, at £1,293 a month. That is £303 above the average for the West Midlands region.",
+   "Solihull has the highest average rent of the twenty areas on these pages, at £1,293 a month. That is £303 above the average for the West Midlands region.",
    "House prices are high too, so the simple return on an average home is lower than in Stoke-on-Trent or Birmingham."
   ],
   "lic": [
@@ -331,7 +339,9 @@
   "guide": null,
   "near": [
    "birmingham",
-   "tamworth"
+   "tamworth",
+   "coventry",
+   "leamington-spa"
   ]
  },
  {
@@ -415,7 +425,8 @@
   "near": [
    "lichfield",
    "burton-upon-trent",
-   "solihull"
+   "solihull",
+   "nuneaton"
   ]
  },
  {
@@ -482,7 +493,7 @@
   "price": 239000,
   "places": "Cannock town, Hednesford, Rugeley, Heath Hayes, Norton Canes, Bridgtown and Great Wyrley nearby",
   "local": [
-   "The official figures are for the Cannock Chase district, which also covers Hednesford and Rugeley. Average rents there fell 1.2% in a year, the only clear fall among the eleven areas on these pages.",
+   "The official figures are for the Cannock Chase district, which also covers Hednesford and Rugeley. Average rents there fell 1.2% in a year, one of only two clear falls among the twenty areas on these pages.",
    "When rents are slipping, the first advert matters. Setting the rent from homes that have let recently, rather than from adverts still waiting, helps you avoid an empty month."
   ],
   "lic": [
@@ -500,6 +511,455 @@
    "stafford",
    "walsall",
    "lichfield"
+  ]
+ },
+ {
+  "slug": "coventry",
+  "name": "Coventry",
+  "area": "Coventry",
+  "rent": 1024,
+  "prev": 1008,
+  "ch": "1.6%",
+  "beds": [
+   760,
+   916,
+   1072,
+   1456
+  ],
+  "types": [
+   1238,
+   1080,
+   1045,
+   854
+  ],
+  "price": 228000,
+  "places": "Earlsdon, Cheylesmore, Stoke, Tile Hill, Walsgrave, Radford, Holbrooks and the rest of the city",
+  "local": [
+   "Average rents in Coventry rose 1.6% in a year, less than half the 3.7% rise across the West Midlands region, but they are still above the regional average.",
+   "Two universities bring steady demand for shared houses, and homes with four or more bedrooms average £1,456 a month. The licence and planning rules below matter most for those homes."
+  ],
+  "lic": [
+   "Every shared house in Coventry needs a licence, not only the larger ones. Homes with five or more people are covered by the national rule, and the council's own scheme covers those with three or four people across the whole city until 3 May 2030. A five-year licence costs £944 in total.",
+   "In eleven wards, turning a family home into a small shared house also needs planning permission. Check the ward with the council before you buy or convert."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Coventry",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000026/"
+   ],
+   [
+    "Coventry City Council: Additional licensing scheme 2025",
+    "https://www.coventry.gov.uk/housing-enforcement/additional-licensing-scheme-2025/print"
+   ],
+   [
+    "Coventry City Council: HMO licensing policy and fees",
+    "https://www.coventry.gov.uk/hmopolicy"
+   ],
+   [
+    "Coventry City Council: Homes in Multiple Occupation planning document",
+    "https://www.coventry.gov.uk/downloads/file/44523/hmo-dpd-adoption-march-2025"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "solihull",
+   "rugby",
+   "nuneaton"
+  ]
+ },
+ {
+  "slug": "dudley",
+  "name": "Dudley",
+  "area": "Dudley borough",
+  "rent": 856,
+  "prev": 838,
+  "ch": "2.2%",
+  "beds": [
+   609,
+   781,
+   942,
+   1247
+  ],
+  "types": [
+   1083,
+   913,
+   869,
+   678
+  ],
+  "price": 234000,
+  "places": "Dudley, Stourbridge, Halesowen, Brierley Hill, Kingswinford, Sedgley and Coseley",
+  "local": [
+   "The official figures are for the whole borough, which includes Stourbridge and Halesowen. The average rent is £101 a month less than in Sandwell next door.",
+   "Three-bedroom homes average £942 a month, and flats £678."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Dudley Council. Its landlord page lists no extra scheme for smaller shared houses or ordinary rented homes, as checked in December 2026.",
+   "Since 15 September 2023, turning a family home into a shared house for three to six people has needed planning permission anywhere in the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Dudley",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000027/"
+   ],
+   [
+    "Dudley Council: HMO Article 4 direction",
+    "https://www.dudley.gov.uk/residents/planning/planning-policy/hmo-article-4-direction"
+   ],
+   [
+    "Dudley Council: Private landlords",
+    "https://www.dudley.gov.uk/residents/housing/private-sector-housing-enforcement/private-landlords/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "west-bromwich",
+   "wolverhampton",
+   "birmingham"
+  ]
+ },
+ {
+  "slug": "west-bromwich",
+  "name": "West Bromwich",
+  "area": "Sandwell",
+  "rent": 957,
+  "prev": 913,
+  "ch": "4.8%",
+  "beds": [
+   682,
+   855,
+   1020,
+   1411
+  ],
+  "types": [
+   1255,
+   1032,
+   950,
+   766
+  ],
+  "price": 214000,
+  "places": "West Bromwich, Oldbury, Smethwick, Tipton, Wednesbury and Rowley Regis",
+  "local": [
+   "The official figures are for Sandwell, the borough that covers West Bromwich, Oldbury, Smethwick, Tipton, Wednesbury and Rowley Regis. Average rents there rose 4.8% in a year, from £913 to £957.",
+   "The average is £160 a month less than in Birmingham next door, and average house prices are £21,000 lower."
+  ],
+  "lic": [
+   "Every shared house in Sandwell needs a licence. The national rule covers homes with five or more people, and since 1 October 2024 the council's own scheme has covered those with three or four people across the borough.",
+   "Since 17 November 2026, turning a family home into a small shared house has needed planning permission across Sandwell. The council asked for views until 21 December 2026 and will then decide whether to make the rule permanent."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Sandwell",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000028/"
+   ],
+   [
+    "Sandwell Council: Additional licensing",
+    "https://sandwell.gov.uk/additionallicensing"
+   ],
+   [
+    "Sandwell Council: New planning requirements for HMOs",
+    "https://www.sandwell.gov.uk/news/article/864/sandwell-council-introduces-new-planning-requirements-for-hmos-across-the-borough"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "dudley",
+   "walsall"
+  ]
+ },
+ {
+  "slug": "leamington-spa",
+  "name": "Leamington Spa",
+  "area": "Warwick district",
+  "rent": 1253,
+  "prev": 1229,
+  "ch": "1.9%",
+  "beds": [
+   890,
+   1116,
+   1345,
+   1925
+  ],
+  "types": [
+   1744,
+   1308,
+   1220,
+   1030
+  ],
+  "price": 374000,
+  "places": "Leamington Spa, Warwick, Kenilworth, Whitnash and the villages around them",
+  "local": [
+   "The official figures are for Warwick district, which covers Leamington Spa, Warwick and Kenilworth. It has the second highest average rent of the twenty areas on these pages, after Solihull.",
+   "It also has the highest average house price of the twenty, at £374,000, so the simple return on an average home is among the lowest. Homes with four or more bedrooms average £1,925 a month."
+  ],
+  "lic": [
+   "Every shared house in Warwick district needs a licence. The national rule covers homes with five or more people, and the council's own scheme has covered those with three or four people since 18 January 2024. It runs for five years.",
+   "In Leamington Spa, a shared house of any size also needs planning permission. The council will not process a licence application until the planning position is settled."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Warwick",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000222/"
+   ],
+   [
+    "Warwick District Council: Houses in multiple occupation",
+    "https://www.warwickdc.gov.uk/hmo"
+   ],
+   [
+    "Warwick District Council: Questions about HMO licensing",
+    "https://warwickdc.gov.uk/info/20163/private_housing/179/houses_in_multiple_occupation/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "rugby",
+   "solihull"
+  ]
+ },
+ {
+  "slug": "rugby",
+  "name": "Rugby",
+  "area": "Rugby borough",
+  "rent": 1054,
+  "prev": 1012,
+  "ch": "4.2%",
+  "beds": [
+   757,
+   937,
+   1129,
+   1661
+  ],
+  "types": [
+   1534,
+   1105,
+   1007,
+   842
+  ],
+  "price": 283000,
+  "places": "Rugby town, Bilton, Hillmorton, Brownsover, Dunchurch, Wolston and the villages around them",
+  "local": [
+   "Average rents in Rugby borough rose 4.2% in a year, from £1,012 to £1,054, while average house prices rose 1.3%.",
+   "The average is a little above Coventry's, at £30 a month more. Detached homes average £1,534 a month."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Rugby Borough Council.",
+   "Since 23 February 2025, turning a family home into a small shared house has needed planning permission in five central wards: Benn, Coton and Boughton, Eastlands, New Bilton, and Newbold and Brownsover."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Rugby",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000220/"
+   ],
+   [
+    "Rugby Borough Council: Article 4 direction for HMOs",
+    "https://www.rugby.gov.uk/-/article-4-direction-hmos"
+   ],
+   [
+    "Rugby Borough Council: Housing licences",
+    "https://www.rugby.gov.uk/housing-and-street-licences"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "leamington-spa",
+   "nuneaton"
+  ]
+ },
+ {
+  "slug": "nuneaton",
+  "name": "Nuneaton",
+  "area": "Nuneaton and Bedworth",
+  "rent": 898,
+  "prev": 906,
+  "ch": "-1.0%",
+  "beds": [
+   634,
+   812,
+   984,
+   1419
+  ],
+  "types": [
+   1200,
+   962,
+   883,
+   722
+  ],
+  "price": 224000,
+  "places": "Nuneaton, Bedworth, Bulkington, Attleborough, Weddington and Whitestone",
+  "local": [
+   "The official figures are for Nuneaton and Bedworth borough. Average rents there slipped from £906 to £898 in a year, while the average for the West Midlands region rose 3.7%.",
+   "When rents are slipping, set the price from homes that have let recently, not from adverts still waiting. The average is £126 a month less than in Coventry."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. It costs £841 for five people, £882 for six to ten and £923 for eleven or more.",
+   "The council says smaller shared houses do not need that licence, and that a home shared by up to six people does not usually need planning permission unless the right has been removed for that property. Check the current position before you convert one."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Nuneaton and Bedworth",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000219/"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO licence",
+    "https://www.nuneatonandbedworth.gov.uk/hmo"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO questions",
+    "https://www.nuneatonandbedworth.gov.uk/private-housing/houses-multiple-occupation-hmo/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "rugby",
+   "tamworth"
+  ]
+ },
+ {
+  "slug": "worcester",
+  "name": "Worcester",
+  "area": "Worcester",
+  "rent": 997,
+  "prev": 933,
+  "ch": "6.9%",
+  "beds": [
+   725,
+   928,
+   1112,
+   1573
+  ],
+  "types": [
+   1372,
+   1066,
+   975,
+   810
+  ],
+  "price": 255000,
+  "places": "Worcester city, St Johns, Barbourne, Warndon, Battenhall and the villages around them",
+  "local": [
+   "Average rents in Worcester rose 6.9% in a year, from £933 to £997, while average house prices rose 1.0%.",
+   "The university adds demand for shared houses, and homes with four or more bedrooms average £1,573 a month."
+  ],
+  "lic": [
+   "Every shared house in Worcester needs a licence. The national rule covers homes with five or more people, and the council's own scheme covers those with three or four people across the whole city from 1 September 2025 to 31 August 2030.",
+   "Turning a family home into a small shared house has also needed planning permission in the city since 1 July 2014."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Worcester",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000237/"
+   ],
+   [
+    "Worcester City Council: Houses in multiple occupation",
+    "https://www.worcester.gov.uk/houses-in-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "dudley"
+  ]
+ },
+ {
+  "slug": "shrewsbury",
+  "name": "Shrewsbury",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Shrewsbury, Oswestry, Ludlow, Bridgnorth, Market Drayton, Whitchurch and the rest of the county",
+  "local": [
+   "The official figures are for the Shropshire Council area, which covers Shrewsbury and the market towns but not Telford. Average rents there rose 5.7% in a year, from £794 to £839.",
+   "House prices are high compared with rents, so the simple return on an average home is the lowest of the twenty areas on these pages. One street or village can be very different from the county figure."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "telford",
+   "stafford"
+  ]
+ },
+ {
+  "slug": "telford",
+  "name": "Telford",
+  "area": "Telford and Wrekin",
+  "rent": 863,
+  "prev": 823,
+  "ch": "4.9%",
+  "beds": [
+   599,
+   773,
+   957,
+   1358
+  ],
+  "types": [
+   1201,
+   915,
+   847,
+   685
+  ],
+  "price": 223000,
+  "places": "Telford, Wellington, Madeley, Oakengates, Donnington, Newport and Ironbridge",
+  "local": [
+   "The official figures are for Telford and Wrekin, which also covers Wellington and Newport. Average rents there rose 4.9% in a year, from £823 to £863.",
+   "Rents are a little higher than in the rest of Shropshire, and the average house price is £61,000 lower, so the simple return on an average home is higher."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which costs £1,522.42 for five people. The council had planned to license homes with three or four people too, but it cancelled that scheme in September 2026.",
+   "From 27 February 2027, turning a family home into a shared house of any size will need planning permission across the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Telford and Wrekin",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000020/"
+   ],
+   [
+    "Telford and Wrekin Council: Houses in multiple occupancy",
+    "https://www.telford.gov.uk/public-protection/licensing/houses-in-multiple-occupancy-hmos/"
+   ],
+   [
+    "Telford and Wrekin Council: New planning rules for smaller HMOs",
+    "https://newsroom.telford.gov.uk/news/new-planning-rules-for-smaller-hmos"
+   ],
+   [
+    "National Residential Landlords Association: Telford licensing scheme cancelled",
+    "https://www.nrla.org.uk/majortelfordlicensingwin"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "shrewsbury",
+   "stafford",
+   "wolverhampton"
   ]
  }
 ]

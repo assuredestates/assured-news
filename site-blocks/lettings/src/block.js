@@ -25,7 +25,10 @@ function ltPage(html, path) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/, (m, x, y) => x + ltEsc(pg.desc) + y)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (m, x, y) => x + url + y)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (m, x, y) => x + url + y)
-    .replace('"name":"Contact us","item":"https://assuredestates.co.uk/contact"', () => '"name":' + JSON.stringify(pg.crumb).replace(/</g, "\\u003C") + ',"item":"' + url + '"')
+    .replace('{"@type":"ListItem","position":2,"name":"Contact us","item":"https://assuredestates.co.uk/contact"}', () => {
+      const trail = [["Lettings", "/lettings"], ["Landlord guides", "/lettings/guides"], [pg.name || pg.crumb, path]].filter((x, n) => n === 2 ? path !== "/lettings" && path !== "/lettings/guides" : n === 0 || path.startsWith(x[1]));
+      return trail.map((x, n) => JSON.stringify({ "@type": "ListItem", position: n + 2, name: x[0], item: LT_ORIGIN + x[1] }).replace(/</g, "\\u003C")).join(",");
+    })
     .replace("</head>", () => [pg.ld, pg.art].filter(Boolean).map((x) => '<script type="application/ld+json">' + x + "</script>").join("") + "</head>");
   if (head.indexOf(url + '"') < 0) return null;
   return head + html.slice(a, k + 8) + pg.main + html.slice(b);

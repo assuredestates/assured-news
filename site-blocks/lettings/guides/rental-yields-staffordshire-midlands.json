@@ -2,18 +2,18 @@
  "slug": "rental-yields-staffordshire-midlands",
  "title": "Rental yields compared: Staffordshire, Birmingham and the Black Country",
  "seo_title": "Rental yields: Staffordshire and Midlands",
- "description": "Average rents, house prices and simple rental yields for eleven areas, from Birmingham and Stoke-on-Trent to Lichfield, using official December 2026 figures.",
+ "description": "Average rents, house prices and simple rental yields for twenty areas, from Birmingham and Stoke-on-Trent to Shrewsbury, using official December 2026 figures.",
  "area": "Staffordshire and the Midlands",
  "category": "Landlords",
- "summary": "On average figures, Birmingham and Stoke-on-Trent give the highest simple yield of the eleven areas compared here, and Lichfield the lowest. The cost of buying in is very different.",
+ "summary": "On average figures, Birmingham and Stoke-on-Trent give the highest simple yield of the twenty areas compared here, and Shropshire the lowest. The cost of buying in is very different.",
  "key_facts": [
   {
    "value": "5.7%",
    "label": "Birmingham and Stoke-on-Trent"
   },
   {
-   "value": "3.8%",
-   "label": "Lichfield"
+   "value": "3.5%",
+   "label": "Shropshire"
   },
   {
    "value": "£154,000",
@@ -51,6 +51,18 @@
         "5.7%"
        ],
        [
+        "Coventry",
+        "£1,024",
+        "£228,000",
+        "5.4%"
+       ],
+       [
+        "West Bromwich",
+        "£957",
+        "£214,000",
+        "5.4%"
+       ],
+       [
         "Wolverhampton",
         "£952",
         "£218,000",
@@ -69,10 +81,28 @@
         "5.1%"
        ],
        [
+        "Nuneaton",
+        "£898",
+        "£224,000",
+        "4.8%"
+       ],
+       [
+        "Worcester",
+        "£997",
+        "£255,000",
+        "4.7%"
+       ],
+       [
         "Tamworth",
         "£936",
         "£241,000",
         "4.7%"
+       ],
+       [
+        "Telford",
+        "£863",
+        "£223,000",
+        "4.6%"
        ],
        [
         "Solihull",
@@ -87,6 +117,18 @@
         "4.5%"
        ],
        [
+        "Rugby",
+        "£1,054",
+        "£283,000",
+        "4.5%"
+       ],
+       [
+        "Dudley",
+        "£856",
+        "£234,000",
+        "4.4%"
+       ],
+       [
         "Stafford",
         "£907",
         "£258,000",
@@ -99,16 +141,28 @@
         "4.1%"
        ],
        [
+        "Leamington Spa",
+        "£1,253",
+        "£374,000",
+        "4.0%"
+       ],
+       [
         "Lichfield",
         "£1,047",
         "£334,000",
         "3.8%"
+       ],
+       [
+        "Shrewsbury",
+        "£839",
+        "£284,000",
+        "3.5%"
        ]
       ]
      }
     },
     {
-     "p": "Rents are for November 2026 and prices for October 2026 (provisional), from the Office for National Statistics. The figures for Burton upon Trent cover East Staffordshire, and Cannock covers Cannock Chase."
+     "p": "Rents are for November 2026 and prices for October 2026 (provisional), from the Office for National Statistics. Some figures cover a wider area than the town: East Staffordshire for Burton upon Trent, Cannock Chase for Cannock, Sandwell for West Bromwich, Warwick district for Leamington Spa, and the Shropshire Council area for Shrewsbury."
     }
    ]
   },
@@ -203,7 +257,7 @@
   },
   {
    "q": "Which area has the highest rental yield?",
-   "a": "Of the eleven areas here, Birmingham and Stoke-on-Trent, both at about 5.7% on average figures."
+   "a": "Of the twenty areas here, Birmingham and Stoke-on-Trent, both at about 5.7% on average figures."
   },
   {
    "q": "Is yield more important than price growth?",
@@ -224,6 +278,10 @@
   {
    "title": "Should you let or sell your house? How to decide",
    "href": "/lettings/guides/let-or-sell-your-house"
+  },
+  {
+   "title": "Areas we cover, town by town",
+   "href": "/lettings#areas"
   },
   {
    "title": "Birmingham landlord licensing: do you need a licence?",
