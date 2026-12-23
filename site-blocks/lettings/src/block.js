@@ -1,44 +1,46 @@
 // ---------- Lettings page (23 December 2026) ----------
-// Thanby asked on 23 Dec 2026 (19:09-19:31 UTC, thread "Plan a lettings arm") for a lettings page that is public so Google
+// Thanby asked on 23 Dec 2026 (19:09-19:57 UTC, thread "Plan a lettings arm") for a lettings page that is public so Google
 // can rank it, but "completely separate and hidden": no menu, footer, News or other page links to it. This block serves
-// /lettings (the /contact page's frame with its own content, title, description and questions data) and adds /lettings to
-// /sitemap.xml. It changes no other page. The interest form posts to /register/submit as a seller row whose notes start
-// "LETTINGS landlord interest". OFF SWITCH: set LT_ON to false; /lettings then answers as before (page not found).
+// /lettings, the guide hub /lettings/guides and each /lettings/guides/<slug> (the /contact page's frame with their own
+// content, title, description and questions data) and adds them to /sitemap.xml. It changes no other page. Guides are
+// linked only from /lettings and from each other. The interest form posts to /register/submit as a seller row whose
+// notes start "LETTINGS landlord interest". OFF SWITCH: set LT_ON to false; these addresses then answer as before.
 const LT_ON = true;
-const LT_TITLE = "Letting Agents in Staffordshire and the Midlands: Launching Soon | Assured Estates";
-const LT_DESC = "Lettings and property management for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands, launching soon. See our fees and register your interest.";
-const LT_URL = "https://assuredestates.co.uk/lettings";
-const LT_MAIN = __MAIN__;
-const LT_FAQ = __FAQ__;
+const LT_ORIGIN = "https://assuredestates.co.uk";
+// path -> { title, desc, crumb, main, ld }
+const LT_PAGES = __PAGES__;
 const ltEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-function ltPage(html) {
+function ltPage(html, path) {
+  const pg = LT_PAGES[path];
   const a = html.indexOf("<main tabindex"), b = html.indexOf('<section class="rs-mapband"');
-  if (a < 0 || b < a) return null;
+  if (!pg || a < 0 || b < a) return null;
   const k = html.indexOf("</style>", a);
   if (k < 0 || k > b) return null;
+  const url = LT_ORIGIN + path;
   let head = html.slice(0, a);
   if (!/<title>[^<]*<\/title>/.test(head) || head.indexOf('rel="canonical"') < 0) return null;
-  head = head.replace(/<title>[^<]*<\/title>/, () => "<title>" + ltEsc(LT_TITLE) + "</title>")
-    .replace(/(<meta name="description" content=")[^"]*(")/, (m, x, y) => x + ltEsc(LT_DESC) + y)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/, (m, x, y) => x + ltEsc(LT_TITLE) + y)
-    .replace(/(<meta property="og:description" content=")[^"]*(")/, (m, x, y) => x + ltEsc(LT_DESC) + y)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, (m, x, y) => x + LT_URL + y)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, (m, x, y) => x + LT_URL + y)
-    .replace('"name":"Contact us","item":"https://assuredestates.co.uk/contact"', () => '"name":"Lettings","item":"' + LT_URL + '"')
-    .replace("</head>", () => '<script type="application/ld+json">' + LT_FAQ + "</script></head>");
-  if (head.indexOf(LT_URL) < 0) return null;
-  return head + html.slice(a, k + 8) + LT_MAIN + html.slice(b);
+  head = head.replace(/<title>[^<]*<\/title>/, () => "<title>" + ltEsc(pg.title) + "</title>")
+    .replace(/(<meta name="description" content=")[^"]*(")/, (m, x, y) => x + ltEsc(pg.desc) + y)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, (m, x, y) => x + ltEsc(pg.title) + y)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, (m, x, y) => x + ltEsc(pg.desc) + y)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, (m, x, y) => x + url + y)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, (m, x, y) => x + url + y)
+    .replace('"name":"Contact us","item":"https://assuredestates.co.uk/contact"', () => '"name":' + JSON.stringify(pg.crumb).replace(/</g, "\\u003C") + ',"item":"' + url + '"')
+    .replace("</head>", () => (pg.ld ? '<script type="application/ld+json">' + pg.ld + "</script>" : "") + "</head>");
+  if (head.indexOf(url + '"') < 0) return null;
+  return head + html.slice(a, k + 8) + pg.main + html.slice(b);
 }
 async function ltFetch(request, env, ctx, inner) {
   if (!LT_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
   let url;
   try { url = new URL(request.url); } catch (e) { return inner.fetch(request, env, ctx); }
-  if (url.pathname === "/lettings/") return Response.redirect(url.origin + "/lettings", 301);
-  if (url.pathname === "/lettings") {
+  const path = url.pathname;
+  if (path.length > 1 && path.endsWith("/") && LT_PAGES[path.slice(0, -1)]) return Response.redirect(url.origin + path.slice(0, -1), 301);
+  if (LT_PAGES[path]) {
     try {
       const res = await inner.fetch(new Request(url.origin + "/contact", { method: "GET", headers: request.headers }), env, ctx);
       if (res && res.status === 200 && !res.headers.get("content-encoding") && (res.headers.get("content-type") || "").includes("text/html")) {
-        const out = ltPage(await res.text());
+        const out = ltPage(await res.text(), path);
         if (out) {
           const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("last-modified");
           return new Response(request.method === "HEAD" ? null : out, { status: 200, headers: hd });
@@ -47,16 +49,19 @@ async function ltFetch(request, env, ctx, inner) {
     } catch (e) { /* fall through to the page as it was */ }
     return inner.fetch(request, env, ctx);
   }
-  if (url.pathname === "/sitemap.xml" && request.method === "GET") {
+  if (path === "/sitemap.xml" && request.method === "GET") {
     const res = await inner.fetch(request, env, ctx);
     let text = null;
     try {
       if (!res || res.status !== 200 || res.headers.get("content-encoding")) return res;
       text = await res.text();
       const end = text.lastIndexOf("</urlset>");
-      if (end < 0 || text.indexOf("<loc>" + LT_URL + "</loc>") > -1) return new Response(text, { status: 200, headers: res.headers });
+      if (end < 0) return new Response(text, { status: 200, headers: res.headers });
+      let add = "";
+      for (const p of Object.keys(LT_PAGES)) if (text.indexOf("<loc>" + LT_ORIGIN + p + "</loc>") < 0) add += "<url><loc>" + LT_ORIGIN + p + "</loc><lastmod>__DATE__</lastmod></url>";
+      if (!add) return new Response(text, { status: 200, headers: res.headers });
       const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
-      return new Response(text.slice(0, end) + "<url><loc>" + LT_URL + "</loc><lastmod>__DATE__</lastmod></url>" + text.slice(end), { status: 200, headers: hd });
+      return new Response(text.slice(0, end) + add + text.slice(end), { status: 200, headers: hd });
     } catch (e) { return text !== null ? new Response(text, { status: 200, headers: res.headers }) : res; }
   }
   return inner.fetch(request, env, ctx);

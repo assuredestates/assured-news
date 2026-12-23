@@ -105,7 +105,7 @@
       "rows": [
        [
         "Inventory",
-        "Included by some agents; otherwise £102 to £400 depending on the size of the home"
+        "Included by some agents; otherwise £102 to £500 depending on the size of the home"
        ],
        [
         "Check-out at the end of the tenancy",
@@ -188,7 +188,7 @@
  "faq": [
   {
    "q": "How much do letting agents charge in Stoke-on-Trent?",
-   "a": "For full management, the Stoke-on-Trent agents we checked in December 2026 charge 12% to 16.8% of the rent including VAT, with set-up fees from £180 to £594. Tenant find only costs from £420."
+   "a": "For full management, the Stoke-on-Trent agents we checked in December 2026 charge 12% to 16.8% of the rent including VAT, with set-up fees from £180 to £714. Tenant find only costs from £420."
   },
   {
    "q": "How much do letting agents charge in Birmingham?",
@@ -214,11 +214,11 @@
   },
   {
    "title": "How to register on the landlord database",
-   "href": "/news/landlord-database-register-rental-property"
+   "href": "/lettings/guides/landlord-database-register-rental-property"
   },
   {
    "title": "The Renters' Rights Act for landlords",
-   "href": "/news/renters-rights-act-landlords-guide"
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
   },
   {
    "title": "Landlords and investors",
@@ -242,6 +242,5 @@
    "name": "GOV.UK: Tenant Fees Act 2019 guidance",
    "url": "https://www.gov.uk/government/publications/tenant-fees-act-2019-guidance"
   }
- ],
- "publish_now": true
+ ]
 }

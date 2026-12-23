@@ -224,11 +224,11 @@
   },
   {
    "title": "How to register on the landlord database",
-   "href": "/news/landlord-database-register-rental-property"
+   "href": "/lettings/guides/landlord-database-register-rental-property"
   },
   {
    "title": "What letting agents charge in Stoke-on-Trent and Birmingham",
-   "href": "/news/letting-agent-fees-stoke-on-trent-birmingham"
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
   },
   {
    "title": "Landlords and investors",
@@ -265,6 +265,5 @@
    "name": "The Independent Landlord: Renters' Rights implementation timetable",
    "url": "https://theindependentlandlord.com/renters-rights-timetable/"
   }
- ],
- "publish_now": true
+ ]
 }
