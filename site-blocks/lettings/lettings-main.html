@@ -1,4 +1,4 @@
-<section class="aec-hero"><div class="aec-w">
+<section class="aec-hero lt-hero"><div class="aec-w">
 <p class="aec-eb">Lettings &middot; launching soon</p>
 <h1>Letting agents for Staffordshire and the Midlands, <span>launching soon.</span></h1>
 <p class="aec-sub"><b>We are setting up a lettings and property management service for Staffordshire and the Midlands.</b> We are not taking on rental properties yet. Register your interest and we will tell you the day we open.</p>
@@ -16,7 +16,7 @@
 </ul>
 </div></section>
 
-<section class="aec-w aec-two">
+<section class="aec-w aec-two lt-sec">
 <div class="aec-left">
 <p class="aec-eb">The landlord database</p>
 <h2>Landlords here must register <span>by 14 March 2027.</span></h2>
@@ -56,51 +56,104 @@
 </div>
 </section>
 
-<section class="aec-w aec-plan">
-<style>.aec-plan .aec-left{max-width:none;width:100%}.aec-plan .aec-lead{max-width:640px}@media(min-width:861px){.aec-plan .aec-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:none}.aec-plan .aec-steps li{margin:0}}</style>
-<div class="aec-left">
+<section class="aec-w lt-tint lt-plan" id="services">
+<style>
+main .lt-hero.aec-hero{padding:88px 0 0}
+main .lt-hero .aec-sub{margin-top:26px}main .lt-hero .aec-cta{margin-top:36px}main .lt-hero .aec-facts{margin-top:64px}
+main section.aec-w.lt-sec,main section.aec-w.lt-tint{padding:112px 32px!important;margin-top:0;margin-bottom:0}
+main section.aec-w.lt-tint{background:#F3F5F7;box-shadow:0 0 0 100vmax #F3F5F7;clip-path:inset(0 -100vmax)}
+main .lt-sec .aec-steps{gap:26px;margin-top:36px}main .lt-sec .aec-note{margin-top:30px}
+main .lt-head{max-width:680px;margin:0 0 48px}main .lt-head h2{margin-bottom:0}main .lt-head .aec-lead{max-width:none}
+.lt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0}
+.lt-card{background:#fff;border:1px solid #DDE2E7;padding:36px 32px;display:flex;flex-direction:column}
+.lt-card h3{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.2;margin:0 0 14px;color:#1E2328}
+.lt-card>p{margin:0 0 28px;font-size:16px;line-height:1.6;color:#3A3D45}
+.lt-price{margin-top:auto;padding-top:24px;border-top:1px solid #DDE2E7;font-size:14.5px;line-height:1.55;color:#56606A}
+.lt-price b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.15;font-weight:600;color:#1E2328;margin-bottom:8px}
+.lt-price b.w{font-size:25px}.lt-price span{display:block;margin-top:8px}
+.lt-port{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center;margin:28px 0 0;padding:26px 32px;background:#1E2328;color:rgba(255,255,255,.85);font-size:16px;line-height:1.55}
+.lt-port b{color:#fff;font-size:18px}
+main .aec-fees .fg{background:#fff;border:1px solid #DDE2E7;margin:0 0 14px}
+main .aec-fees .fg summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;cursor:pointer;list-style:none}
+main .aec-fees .fg summary::-webkit-details-marker{display:none}
+main .aec-fees .fg summary::after{content:"+";flex:none;font-size:28px;line-height:1;color:#2F4558;transition:transform .2s}
+main .aec-fees .fg[open] summary::after{transform:rotate(45deg)}
+main .aec-fees .fg summary b{display:block;font-size:18.5px;color:#1E2328}main .aec-fees .fg summary small{display:block;margin-top:4px;font-size:14.5px;color:#56606A}
+main .aec-fees .fg table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0!important;font-size:16px;border:0!important;border-top:1px solid #DDE2E7!important;border-radius:0!important;box-shadow:none!important}
+main .aec-fees th,main .aec-fees td{text-align:left;padding:20px 28px!important;border-bottom:1px solid #E6EAEE;vertical-align:top;background:#fff!important}
+main .aec-fees tr:last-child td{border-bottom:0}
+main .aec-fees th{width:27%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2F4558;padding-top:16px!important;padding-bottom:16px!important}main .aec-fees th:first-child{width:50%}main .aec-fees th:last-child{width:23%}
+main .aec-fees td:first-child{font-weight:600;color:#1E2328}main .aec-fees td b{font-size:19px;color:#1E2328}main .aec-fees td span{display:block;color:#56606A;font-size:14.5px;line-height:1.5;margin-top:5px;font-weight:400}
+.lt-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:56px}
+.lt-notes h3{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;margin:0 0 12px;color:#1E2328}main .lt-notes .aec-note{margin:0;max-width:none;font-size:15px;line-height:1.7}
+main .lc.lt-tint .lc-tabs{margin-top:0;gap:12px}main .lc.lt-tint .lc-box{padding:40px;margin:28px 0 0}main .lc.lt-tint .lc-body{gap:48px}main .lc.lt-tint .lc-f{gap:22px}main .lc.lt-tint .lc-r{padding:30px}main .lc.lt-tint .lc-pane>p{margin-bottom:28px}main .lc.lt-tint .lc-rows li{padding:11px 0}
+main #areas.lt-sec h2{margin:0 0 28px}main #areas.lt-sec .lcv li{padding:20px 0!important}main #areas.lt-sec>p{margin:48px 0 20px!important}main #areas.lt-sec .lt-near{gap:12px}
+main #guides .lg-list{margin:0 0 40px!important;gap:28px!important}
+main section.aec-w.aec-faq.lt-sec{padding-bottom:24px!important}
+main .lt-end.aec-w{padding-top:112px;padding-bottom:64px}main .lt-end .aec-band{margin:0;padding:80px 40px}
+@media(max-width:860px){.lt-cards{grid-template-columns:minmax(0,1fr);gap:20px}.lt-notes{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:640px){
+main .lt-hero.aec-hero{padding:52px 0 0}main .lt-hero .aec-cta{margin-top:30px}main .lt-hero .aec-facts{margin-top:44px;row-gap:28px}
+main section.aec-w.lt-sec,main section.aec-w.lt-tint{padding:72px 18px!important}main .lt-head{margin-bottom:34px}main .aec-two.lt-sec{gap:52px}
+.lt-card{padding:28px 24px}.lt-port{grid-template-columns:minmax(0,1fr);padding:24px}
+main .aec-fees .fg summary{padding:20px}main .aec-fees .fg thead{display:none}
+main #fees.aec-fees table,main #fees.aec-fees tbody,main #fees.aec-fees tr,main #fees.aec-fees td{display:block!important;width:auto!important;min-width:0!important}
+main #fees.aec-fees tr{padding:20px;border-bottom:1px solid #E6EAEE}main #fees.aec-fees tr:last-child{border-bottom:0}main #fees.aec-fees tbody tr td{border:0!important;padding:0!important}
+main #fees.aec-fees td:nth-child(2){margin-top:10px!important}main #fees.aec-fees td:nth-child(3){margin-top:6px!important;color:#56606A;font-size:14.5px}
+main .lc.lt-tint .lc-box{padding:26px 18px}main .lc.lt-tint .lc-body{gap:30px}main .lc.lt-tint .lc-r{padding:24px 20px}
+main #areas.lt-sec .lt-near{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}main #areas.lt-sec .lt-near a{display:block;height:100%;box-sizing:border-box}
+main #guides .lg-list{gap:16px!important}
+main section.aec-w.aec-faq.lt-sec{padding-bottom:0!important}
+main .lt-end.aec-w{padding-top:72px;padding-bottom:40px}main .lt-end .aec-band{padding:56px 22px}}
+</style>
+<div class="lt-head">
 <p class="aec-eb">What we are planning</p>
 <h2>Three services, <span>when we open.</span></h2>
-<p class="aec-lead">None of these is available yet. This is what we are building.</p>
-<ol class="aec-steps">
-<li><i>01</i><span><b>Finding a tenant.</b> Marketing, viewings, referencing and the tenancy paperwork, then the property is handed back to you.</span></li>
-<li><i>02</i><span><b>Rent collection.</b> Finding the tenant, then collecting the rent and paying it over to you each month.</span></li>
-<li><i>03</i><span><b>Full management.</b> Everything above, plus repairs, a property visit during the tenancy and the day-to-day contact with your tenant.</span></li>
-</ol>
+<p class="aec-lead">None of these is available yet. This is what we are building, and what each one will cost. All figures include VAT, and it costs nothing to register your interest.</p>
 </div>
+<div class="lt-cards">
+<div class="lt-card"><h3>Finding a tenant</h3><p>Marketing, viewings, referencing and the tenancy paperwork. Then the property is handed back to you.</p>
+<div class="lt-price"><b class="w">The first month&rsquo;s rent, with VAT included</b>For example &pound;960 on a rent of &pound;800 a month.<span>Paid when the tenancy starts. No separate set-up fee.</span></div></div>
+<div class="lt-card"><h3>Rent collection</h3><p>Collecting the rent and paying it over to you each month, chasing arrears, statements and renewal negotiation.</p>
+<div class="lt-price"><b>12% of the rent</b>Minimum &pound;60 a month where the rent is &pound;700 or less.<span>Taken each month from the rent, plus &pound;714 to set up each new tenancy.</span></div></div>
+<div class="lt-card"><h3>Full management</h3><p>Rent collection, plus repairs, one property visit during the tenancy, deposit negotiation and day-to-day contact with your tenant.</p>
+<div class="lt-price"><b>16.8% of the rent</b>Minimum &pound;84 a month where the rent is &pound;700 or less.<span>Taken each month from the rent, plus &pound;714 to set up each new tenancy.</span></div></div>
+</div>
+<p class="lt-port"><b>More than one property?</b><span>Landlords with two or more properties with us pay reduced rates. The larger the portfolio, the lower the management fee, agreed with you before we start.</span></p>
 </section>
 
-<section class="aec-w aec-fees" id="fees">
-<style>.aec-fees{padding-top:8px}.aec-fees table{width:100%;border-collapse:collapse;margin:22px 0 14px;font-size:16px}.aec-fees th,.aec-fees td{text-align:left;padding:14px 12px;border-bottom:1px solid #DDE2E7;vertical-align:top}.aec-fees thead th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2F4558}.aec-fees td b{font-size:19px;color:#1E2328;white-space:nowrap}.aec-fees tr.g td{background:#F4F6F8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2F4558;font-weight:700;padding:10px 12px}.aec-fees h3.aec-tf{font-family:Fraunces,Georgia,serif;font-size:22px;margin:26px 0 6px;color:#1E2328}.aec-fees td span{display:block;color:#56606A;font-size:14.5px;margin-top:3px}@media(max-width:640px){main #fees.aec-fees thead{display:none}main #fees.aec-fees table,main #fees.aec-fees tbody,main #fees.aec-fees tr,main #fees.aec-fees td{display:block!important;width:auto!important;min-width:0!important}main #fees.aec-fees tr{padding:13px 14px;border-bottom:1px solid #DDE2E7}main #fees.aec-fees table tbody tr td{border:0!important;padding:2px 0!important;background:transparent!important}main #fees.aec-fees td:first-child{font-weight:600}main #fees.aec-fees td:first-child span{font-weight:400}main #fees.aec-fees td b{font-size:18px;white-space:normal}main #fees.aec-fees td:nth-child(3){color:#56606A;font-size:14px}main #fees.aec-fees td:nth-child(3):empty{display:none!important}}</style>
+<section class="aec-w lt-sec aec-fees" id="fees">
+<div class="lt-head">
 <p class="aec-eb">Our fees from launch</p>
-<h2>Every landlord fee, <span>on one page.</span></h2>
-<p class="aec-lead">These are the fees we will charge when our lettings service opens. All figures include VAT. Nothing is payable to register your interest.</p>
-<table>
-<thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead>
-<tbody>
-<tr class="g"><td colspan="3">Our three services</td></tr>
-<tr><td>Full management<span>Finding the tenant, collecting the rent, repairs, one property visit during the tenancy, deposit negotiation and day-to-day contact</span></td><td><b>16.8%</b><span>of the rent, minimum &pound;84 a month where the rent is &pound;700 or less</span></td><td>Each month, from the rent<span>Plus the tenancy set-up fee</span></td></tr>
-<tr><td>Rent collection<span>Collecting the rent, chasing arrears, statements and renewal negotiation</span></td><td><b>12%</b><span>of the rent, minimum &pound;60 a month where the rent is &pound;700 or less</span></td><td>Each month, from the rent<span>Plus the tenancy set-up fee</span></td></tr>
-<tr><td>Tenant find only<span>Marketing, viewings, negotiating offers and everything in the tenancy set-up</span></td><td><b>The first month&rsquo;s rent, with VAT included</b><span>for example &pound;960 on a rent of &pound;800 a month</span></td><td>When the tenancy starts<span>No separate set-up fee</span></td></tr>
-<tr class="g"><td colspan="3">Setting up and changing a tenancy</td></tr>
+<h2>Every other fee, <span>set out clearly.</span></h2>
+<p class="aec-lead">Which of these apply depends on the service you choose and what the property needs. Tap a heading to open it. All figures include VAT.</p>
+</div>
+<details class="fg" open><summary><span><b>Setting up and changing a tenancy</b><small>Set-up &pound;714, inventory &pound;150</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Tenancy set-up<span>With full management or rent collection: marketing, viewings, referencing, right to rent and identity checks, safety paperwork, the tenancy agreement, deposit registration and move-in money</span></td><td><b>&pound;714</b></td><td>When the tenancy starts</td></tr>
 <tr><td>Inventory<span>A written and photographed record at the start of each tenancy</span></td><td><b>&pound;150</b></td><td>When the tenancy starts</td></tr>
 <tr><td>Check-out report<span>The property compared with the inventory when the tenant leaves</span></td><td><b>&pound;150</b></td><td>When the tenancy ends</td></tr>
 <tr><td>New or updated tenancy agreement<span>For the same tenant, including a yearly rent review</span></td><td><b>&pound;180</b></td><td>When it is prepared</td></tr>
 <tr><td>Change of sharer<span>Replacing one tenant on a joint tenancy</span></td><td><b>&pound;180</b></td><td>When it is done</td></tr>
 <tr><td>Taking over a property<span>Where a tenant is already in place</span></td><td><b>&pound;300</b></td><td>When we take over</td></tr>
-<tr class="g"><td colspan="3">Looking after the property</td></tr>
+</tbody></table></details>
+<details class="fg"><summary><span><b>Looking after the property</b><small>Repairs, visits and keys</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Repairs we arrange<span>On managed properties</span></td><td><b>12%</b><span>added to the contractor&rsquo;s invoice</span></td><td>When the work is paid for</td></tr>
 <tr><td>Extra property visit<span>One visit during the tenancy is included with full management, with a written report</span></td><td><b>&pound;150</b><span>for each extra visit</span></td><td>After the visit</td></tr>
 <tr><td>Waiting at the property<span>For a contractor you have appointed yourself</span></td><td><b>&pound;60</b><span>an hour or part of an hour</span></td><td>After the visit</td></tr>
 <tr><td>Furnishing the property<span>Buying part or all of the furniture for you</span></td><td><b>12%</b><span>of the total cost</span></td><td>When the items are bought</td></tr>
 <tr><td>Key cutting</td><td><b>&pound;30</b><span>plus the cost of the keys</span></td><td>When it is done</td></tr>
-<tr class="g"><td colspan="3">Safety and licensing</td></tr>
+</tbody></table></details>
+<details class="fg"><summary><span><b>Safety and licensing</b><small>Gas, electrical, energy and licences</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Gas safety certificate<span>Arranged with a Gas Safe engineer, inspection included</span></td><td><b>&pound;126</b></td><td>When the check is done</td></tr>
 <tr><td>Electrical safety report<span>The five-yearly EICR, arranged with a qualified electrician</span></td><td><b>&pound;270</b></td><td>When the check is done</td></tr>
 <tr><td>Energy performance certificate<span>Arranged when the property needs a new one</span></td><td><b>&pound;120</b></td><td>When the check is done</td></tr>
 <tr><td>Licence application<span>For an HMO, additional or selective licence. You remain the licence holder</span></td><td><b>&pound;450</b></td><td>When we apply</td></tr>
-<tr class="g"><td colspan="3">Statements and tax</td></tr>
+</tbody></table></details>
+<details class="fg"><summary><span><b>Statements and tax</b><small>Tax statements and overseas landlords</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Annual tax statement<span>Your income and costs for the year in one document</span></td><td><b>&pound;150</b></td><td>When you ask for it</td></tr>
 <tr><td>Overseas landlords: tax held back for HMRC<span>Holding back tax and completing the returns</span></td><td><b>&pound;99</b><span>each quarter</span></td><td>Each quarter</td></tr>
 <tr><td>Overseas landlords: yearly HMRC statement</td><td><b>&pound;50</b></td><td>Each year</td></tr>
@@ -108,26 +161,31 @@
 <tr><td>Rent confirmation letter<span>For your mortgage lender</span></td><td><b>&pound;50</b></td><td>When you ask for it</td></tr>
 <tr><td>Paper statements by post</td><td><b>&pound;3</b><span>a month</span></td><td>Each month</td></tr>
 <tr><td>Statutory declaration<span>Where a form must be witnessed by a solicitor</span></td><td><b>&pound;24</b></td><td>When it is done</td></tr>
-<tr class="g"><td colspan="3">Deposits, notices and court</td></tr>
+</tbody></table></details>
+<details class="fg"><summary><span><b>Deposits, notices and court</b><small>Deductions, disputes and hearings</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Negotiating deposit deductions<span>At the end of a tenancy</span></td><td><b>&pound;300</b></td><td>When it is done</td></tr>
 <tr><td>Deposit dispute submission<span>Where you told us not to prepare an inventory</span></td><td><b>&pound;300</b></td><td>When it is submitted</td></tr>
 <tr><td>Serving a notice<span>Preparing and serving the notice on the correct form</span></td><td><b>&pound;250</b></td><td>When the notice is served</td></tr>
 <tr><td>Attending court or a tribunal</td><td><b>&pound;420</b><span>a day or part of a day</span></td><td>After the hearing</td></tr>
-<tr class="g"><td colspan="3">If plans change</td></tr>
+</tbody></table></details>
+<details class="fg"><summary><span><b>If plans change</b><small>Withdrawing or moving agent</small></span></summary>
+<table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Withdrawing before a tenancy starts<span>After you have told us to go ahead</span></td><td><b>&pound;360</b></td><td>When you withdraw</td></tr>
 <tr><td>Instructing another agent<span>During our sole agency period</span></td><td><b>&pound;360</b></td><td>When it happens</td></tr>
 <tr><td>Withdrawing after accepting a tenant&rsquo;s offer<span>Before the tenancy agreement is granted</span></td><td><b>4.8 months&rsquo; rent</b><span>four months&rsquo; rent with VAT added</span></td><td>When you withdraw</td></tr>
 <tr><td>Ending our service while our tenant stays</td><td><b>7.2 weeks&rsquo; rent</b><span>six weeks&rsquo; rent with VAT added</span></td><td>When our service ends</td></tr>
 <tr><td>Rent received after our service ends</td><td><b>&pound;50</b><span>each payment we pass on</span></td><td>From the payment</td></tr>
-<tr class="g"><td colspan="3">Landlords with more than one property</td></tr>
-<tr><td>Portfolio landlords<span>Two or more properties with us</span></td><td><b>Reduced rates</b><span>the larger the portfolio, the lower the management fee</span></td><td>Agreed with you before we start</td></tr>
-</tbody></table>
-<p class="aec-note">Example: on a rent of &pound;800 a month, full management is &pound;134.40 a month, plus &pound;714 to set up a new tenancy and &pound;150 for the inventory. The fees under &ldquo;If plans change&rdquo; are not charged where we have broken our agreement with you. The government&rsquo;s landlord database fee is paid at cost.</p>
-<h3 class="aec-tf">What tenants can be charged</h3>
-<p class="aec-note">The law limits what a tenant pays. We charge tenants only these: a holding deposit of up to one week&rsquo;s rent, a tenancy deposit of up to five weeks&rsquo; rent, interest on rent more than 14 days late at 3% above the Bank of England base rate, up to &pound;30 for each replacement key, and &pound;50 to change the tenancy at the tenant&rsquo;s request. A tenant who asks to leave early may be asked to cover the landlord&rsquo;s costs of finding a new tenant.</p>
+</tbody></table></details>
+<div class="lt-notes">
+<div><h3>A worked example</h3>
+<p class="aec-note">On a rent of &pound;800 a month, full management is &pound;134.40 a month, plus &pound;714 to set up a new tenancy and &pound;150 for the inventory. The fees under &ldquo;If plans change&rdquo; are not charged where we have broken our agreement with you. The government&rsquo;s landlord database fee is paid at cost.</p></div>
+<div><h3>What tenants can be charged</h3>
+<p class="aec-note">The law limits what a tenant pays. We charge tenants only these: a holding deposit of up to one week&rsquo;s rent, a tenancy deposit of up to five weeks&rsquo; rent, interest on rent more than 14 days late at 3% above the Bank of England base rate, up to &pound;30 for each replacement key, and &pound;50 to change the tenancy at the tenant&rsquo;s request. A tenant who asks to leave early may be asked to cover the landlord&rsquo;s costs of finding a new tenant.</p></div>
+</div>
 </section>
 
-<section class="aec-w lc" id="calculators" aria-labelledby="lc-title">
+<section class="aec-w lc lt-tint" id="calculators" aria-labelledby="lc-title">
 <style>
 .lc{padding-top:8px;padding-bottom:8px}.lc-box{background:#fff;border:1px solid #D8DDE2;padding:26px 28px;margin:22px 0 10px;box-sizing:border-box}
 .lc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
@@ -163,9 +221,9 @@
 @media (max-width:760px){.lc-box{padding:20px 16px}.lc-body{grid-template-columns:minmax(0,1fr);gap:18px}.lc-pane h3{font-size:21px}.lc-big b{font-size:30px}.lc-tabs button{flex:1 1 46%;padding:11px 8px;font-size:14.5px}}
 @media (max-width:360px){.lc-two{grid-template-columns:1fr}}
 </style>
-<p class="aec-eyebrow">Landlord calculators</p>
-<h2 id="lc-title">Work out the numbers before you let.</h2>
-<p>Four free calculators for landlords. Change any figure and the answer updates straight away.</p>
+<div class="lt-head"><p class="aec-eb">Landlord calculators</p>
+<h2 id="lc-title">Work out the numbers <span>before you let.</span></h2>
+<p class="aec-lead">Four free calculators for landlords. Change any figure and the answer updates straight away.</p></div>
 <div class="lc-tabs" role="tablist" aria-label="Landlord calculators">
 <button type="button" role="tab" id="lc-t-fee" aria-controls="lc-p-fee" aria-selected="true">Letting fees</button>
 <button type="button" role="tab" id="lc-t-yld" aria-controls="lc-p-yld" aria-selected="false">Rental yield</button>
@@ -310,7 +368,7 @@ calc();
 </script>
 </section>
 
-<section class="aec-w aec-faq">
+<section class="aec-w aec-faq lt-sec">
 <div>
 <p class="aec-eb">Questions</p>
 <h2>Landlords ask us</h2>
@@ -328,17 +386,17 @@ calc();
 </div>
 </section>
 
-<section class="aec-w" id="guides" style="padding:64px 0 24px">
-<p class="aec-eb">Landlord guides</p>
-<h2>Guides for landlords.</h2>
-<p class="aec-lead">Plain guides to the rules and the costs, written for landlords in Staffordshire and the Midlands.</p>
+<section class="aec-w lt-tint" id="guides">
+<div class="lt-head"><p class="aec-eb">Landlord guides</p>
+<h2>Guides <span>for landlords.</span></h2>
+<p class="aec-lead">Plain guides to the rules and the costs, written for landlords in Staffordshire and the Midlands.</p></div>
 <ul class="lg-list">
 __GUIDE_LINKS__
 </ul>
-<p><a href="/lettings/guides">See all landlord guides <span aria-hidden="true">&rarr;</span></a></p>
+<p><a class="aec-b aec-b2" href="/lettings/guides">See all landlord guides <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<section class="aec-w"><div class="aec-band">
+<section class="aec-w lt-end"><div class="aec-band">
 <h2>Thinking of selling <span>a rental property?</span></h2>
 <p>Our estate agency is open now. Start with a free valuation, with no obligation to sell.</p>
 <div class="aec-cta"><a class="aec-b aec-b3" href="/sell#form">Book a free valuation <span aria-hidden="true" class="aec-ar">&rarr;</span></a><a class="aec-b aec-b2" href="#interest">Register for lettings</a></div>

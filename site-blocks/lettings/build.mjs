@@ -65,7 +65,7 @@ function guidePage(g) {
 const pages = {};
 let main = readFileSync(new URL("lettings-main.html", here), "utf8");
 if (!main.includes("__GUIDE_LINKS__")) throw new Error("guide links placeholder");
-main = main.replace("__GUIDE_LINKS__", () => FEATURED.map((s) => link(bySlug(s))).join("\n")).replace("</ul>\n<p><a href=\"/lettings/guides\">", () => "</ul>" + CSS.replace("<style>", "<style>#guides .lg-list{margin-top:22px}") + "\n<p><a href=\"/lettings/guides\">");
+main = main.replace("__GUIDE_LINKS__", () => FEATURED.slice(0, 6).map((s) => link(bySlug(s))).join("\n")).replace("</ul>\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">", () => "</ul>" + CSS.replace("<style>", "<style>#guides .lg-list{margin-top:22px}") + "\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">");
 const faq = [...main.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])]);
 if (faq.length < 5) throw new Error("questions not found");
 pages["/lettings"] = { title: "Letting Agents in Staffordshire and the Midlands, Launching Soon", desc: "Lettings and property management for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands, launching soon. See our fees and register your interest.", crumb: "Lettings", main, ld: faqLd(faq) };
@@ -123,7 +123,7 @@ function townPage(t) {
 }
 for (const t of towns) pages[townUrl(t)] = townPage(t);
 { const m = pages["/lettings"].main, i = m.indexOf(' id="guides"'), k = m.lastIndexOf("<section", i); if (i < 0) throw new Error("guides section");
-  pages["/lettings"].main = m.slice(0, k) + `<section class="aec-w lg" id="areas">${TCSS}<h2>Areas we cover</h2>${coverList}<p style="margin-top:26px">Average rents and local licence rules, town by town:</p><ul class="lt-near">${towns.map((t) => `<li><a href="${townUrl(t)}">Letting agents in ${h(t.name)}</a></li>`).join("")}</ul></section>\n` + m.slice(k); }
+  pages["/lettings"].main = m.slice(0, k) + `<section class="aec-w lg lt-sec" id="areas">${TCSS}<h2>Areas we cover</h2>${coverList}<p style="margin-top:26px">Average rents and local licence rules, town by town:</p><ul class="lt-near">${towns.map((t) => `<li><a href="${townUrl(t)}">Letting agents in ${h(t.name)}</a></li>`).join("")}</ul></section>\n` + m.slice(k); }
 const esc = (s) => JSON.stringify(s, null, 0).replace(/<\/script/gi, "<\\/script").replace(/\u2028|\u2029/g, "");
 const src = readFileSync(new URL("src/block.js", here), "utf8");
 const text = src.replace("__PAGES__", () => esc(pages)).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
