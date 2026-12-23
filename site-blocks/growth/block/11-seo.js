@@ -37,7 +37,7 @@ const GS_TITLES = {
   "/guides/legal-pack-checklist-for-buyers": "Auction Legal Pack Checklist: 10 Checks Before You Bid",
   "/guides/paperwork-before-marketing": "Documents You Need to Sell a House",
   "/guides/preparing-your-home-for-viewings": "Preparing Your Home for Viewings",
-  "/guides/property-auctions-stoke-on-trent": "Is Auction Right for a Stoke-on-Trent Home?",
+  "/guides/property-auctions-stoke-on-trent": "Property Auctions in Stoke-on-Trent: Is It Right for You?",
   "/guides/refurbishment-and-development-finance": "Refurbishment and Development Finance Explained",
   "/guides/selling-a-development-site-with-planning": "Selling Land With Planning Permission",
   "/guides/selling-a-house-flat-or-hmo": "Selling a House, Flat or HMO: What Each Sale Involves",
@@ -75,6 +75,7 @@ function gsTitle(p, cur) {
 
 // Descriptions over 160 characters, trimmed to one sentence and a reason to click.
 const GS_DESCS = {
+  "/guides/property-auctions-stoke-on-trent": "Property auctions in Stoke-on-Trent: which homes suit auction, local sold prices, how long it takes and what it costs.",
   "/areas": "Areas we cover across Staffordshire and the Midlands, with local sold prices and every fee published.",
   "/auctions/appraisal": "Free auction appraisal for property in Staffordshire and the Midlands: what it could achieve, with every cost up front.",
   "/auctions/buying-guide": "How to buy at our online auctions: registering, the legal pack, bidding, the deposit and completion, with every cost.",
@@ -95,6 +96,10 @@ const GS_DESCS = {
 
 // One page per search: a short pointer near the top of the pages that compete with the page we chose.
 const GS_PICK = {
+  "/estate-agents-stoke-on-trent": ['Thinking of auction? See <a href="/property-auction-stoke-on-trent">selling your house at auction in Stoke-on-Trent</a>, or read <a href="/guides/property-auctions-stoke-on-trent">property auctions in Stoke-on-Trent: is it right for you?</a>'],
+  "/estate-agents-staffordshire": ['Thinking of auction? See <a href="/property-auction-staffordshire">selling your house at auction in Staffordshire</a>.'],
+  "/property-auction-stoke-on-trent": ['New to auctions? Read <a href="/guides/property-auctions-stoke-on-trent">property auctions in Stoke-on-Trent: is it right for you?</a>'],
+  "/property-auction-staffordshire": ['Selling in the city? See <a href="/property-auction-stoke-on-trent">selling your house at auction in Stoke-on-Trent</a>.'],
   "/guides/property-auctions-stoke-on-trent": ['Ready to sell at auction in Stoke-on-Trent? See <a href="/property-auction-stoke-on-trent">selling at auction in Stoke-on-Trent</a> for our fee, local prices and a free appraisal.'],
   "/guides/selling-a-house-in-stoke-on-trent": ['Selling now? See <a href="/estate-agents-stoke-on-trent">estate agents in Stoke-on-Trent</a> for our fee and local sold prices, or <a href="/sell-my-house-fast-stoke-on-trent">sell my house fast in Stoke-on-Trent</a> if timing matters most.'],
   "/guides/stoke-on-trent-house-prices": ['For the latest figures by postcode and street, see <a href="/house-prices/stoke-on-trent">house prices in Stoke-on-Trent</a>, updated every month.'],
@@ -102,6 +107,7 @@ const GS_PICK = {
 
 // Answer-box paragraphs: one question and a short answer near the top of the page.
 const GS_ANS = {
+  "/guides/property-auctions-stoke-on-trent": ["Are there property auctions in Stoke-on-Trent?", "Yes. Regional auction houses sell Stoke-on-Trent homes in online auctions, and buyers can bid from anywhere. Ours are timed online auctions, with our first sale planned for around mid 2027."],
   "/property-auction-staffordshire": ["How does selling a house at auction work?", "You get a free appraisal, agree a guide and reserve price, and sign the auction agreement. Your solicitor prepares the legal pack, the lot is marketed for about four weeks, and buyers bid online. When the reserve is met, the highest bidder exchanges contracts at once and usually completes within 28 days."],
   "/guides/auction-seller-fees-compared": ["How much does it cost to sell a house at auction?", "Auction houses usually charge sellers a commission on the sale price, and some add an entry fee or charge for the legal pack. With us there is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Our fee is 1.5% + VAT of the sale price, with a minimum of £2,000 + VAT, and it is only due when the property sells. Your solicitor charges separately for handling the sale."],
   "/guides/guide-price-vs-reserve-price": ["What is the difference between a guide price and a reserve price?", "The guide price is the auctioneer's published estimate, there to attract bidders. The reserve is the confidential minimum the seller will accept, and it cannot be set above the guide price, or above the top of a guide range. If bidding does not reach the reserve, the lot is not sold."],
@@ -111,6 +117,7 @@ const GS_ANS = {
   "/guides/what-is-in-an-auction-legal-pack": ["What is in an auction legal pack?", "Title documents and plan, local authority and water searches, the special conditions of sale, any lease or tenancy, planning and building control papers, and replies to standard questions. Buyers should read it, ideally with a solicitor, before bidding."],
   "/guides/pre-auction-offers-and-unsold-lots": ["What happens if my property doesn't sell at auction?", "It can often still sell straight after the auction to a bidder or someone who registered interest, at a price you agree. If not, you can enter it in a later auction, usually with a revised guide, or sell through an estate agent."],
   "/guides/auction-buyer-fees-compared": ["Do buyers pay fees at a property auction?", "Usually yes: a buyer's fee to the auctioneer, the 10% deposit on exchange, stamp duty, their own legal costs, and any extra costs listed in the special conditions. Always read the special conditions before bidding."],
+  "/guides/commercial-property-costs-tax-and-checks": ["Do you pay stamp duty on commercial property?", "Yes. Buying commercial or mixed-use property in England usually means paying Stamp Duty Land Tax at non-residential rates: nothing on the first £150,000, 2% on the next £100,000 and 5% on the part above £250,000. So a £400,000 shop pays £9,500. New leases are taxed differently, and Wales and Scotland have their own taxes."],
   "/guides/stamp-duty-in-england": ["Do you pay stamp duty on an auction property?", "Yes. An auction purchase pays stamp duty in the same way as any other purchase, at the rates in force on the completion date. Buy-to-let homes and second homes pay a higher rate. Use our stamp duty calculator to see the figure for your purchase."],
   "/guides/capital-gains-tax-when-you-sell": ["Do I pay capital gains tax when I sell a rental property?", "Usually yes, on the gain since you bought it, after allowable costs and your annual allowance. For UK residential property you must report and pay within 60 days of completion. Ask an accountant, as your own figures and reliefs change the answer."],
   "/guides/selling-an-inherited-property": ["Who signs when selling an inherited house?", "The executors named in the grant of probate sign the contract, or the administrators named in letters of administration if there was no will. Every executor who has taken up the role must sign."],

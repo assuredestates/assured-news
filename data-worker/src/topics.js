@@ -14,7 +14,7 @@ import { commercialRents } from "./comrents.js";
 import { WHO_PM25, centreFor, practicesNear, NHS_R } from "./area.js";
 
 export const TOPIC_ROOT = "/local-data";
-const PAGE_CACHE_V = "3"; // 3: GPs and dentists, Census pages (21 Dec 2026)
+const PAGE_CACHE_V = "4"; // 4: council tax wording, chart colours (23 Dec 2026)
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const n0 = (x) => Number(x).toLocaleString("en-GB");
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -196,7 +196,7 @@ function airMain(air) {
   for (const [county, names] of AIR_COUNCILS) for (const n of names) if (byName[n] && isFinite(byName[n].v)) all.push({ county, n, v: byName[n].v, y: byName[n].y });
   // Bars start at 3 µg/m³ so the differences between councils can be seen; the figure is always printed beside each bar.
   const lo = 3, top = Math.max(...all.map((x) => x.v), eng) + 0.3, w = (v) => Math.max(4, Math.round((v - lo) / (top - lo) * 100));
-  const col = (v) => { const d = Math.round((v - eng) * 10) / 10; return d >= 0.2 ? "#b4572e" : d <= -0.2 ? "#3f7d5a" : "#5b7083"; };
+  const col = (v) => { const d = Math.round((v - eng) * 10) / 10; return d >= 0.2 ? "#a3573a" : d <= -0.2 ? "#2f4558" : "#8a96a3"; };
   const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
   let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + ' µg/m³ in ' + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
   h += '<p>Cleanest: <b>' + esc(sorted[0].n) + "</b> (" + sorted[0].v.toFixed(1) + "). Highest: <b>" + esc(sorted[sorted.length - 1].n) + "</b> (" + sorted[sorted.length - 1].v.toFixed(1) + "). Lower is better.</p>";
@@ -330,7 +330,7 @@ function ctaxMain(c) {
     h += rs.map((x) => "<tr><td>" + esc(x.n) + (x.prev ? "<small>Band D " + chg(x.b[3], x.prev) + "</small>" : "") + "</td>" + x.b.map((v, i) => '<td data-l="' + "ABCDEFGH"[i] + '"' + (i === 3 ? ' class="tp-d"' : "") + ">" + gbp(v) + "</td>").join("") + "</tr>").join("");
     h += "</tbody></table></div></section>";
   }
-  h += '<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to £40,000) to H (over £320,000). You can check any home\'s band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows the bands for the homes on that street. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  h += '<div class="tp-note"><h3>Which band is a home in?</h3><p>Bands in England are based on what a home would have sold for on 1 April 1991, from A (up to £40,000) to H (over £320,000). You can check any home\'s band on <a href="https://www.gov.uk/council-tax-bands">GOV.UK</a>, and each street page on our site shows its council\'s charges, with the bands for the homes on that street where we have them. Find a street from its <a href="/market-reports">town report</a>.</p>';
   h += "<p>A home's actual bill can differ a little, because parish charges vary within a council area, and discounts such as the 25% single person discount bring it down.</p></div>";
   h += '<p class="tp-src">Average area council tax by band, including parish precepts. Source: Ministry of Housing, Communities and Local Government, <a href="' + esc(c.src) + '">Council Tax levels set by local authorities in England ' + esc(c.year) + "</a>, Table 9; changes compare with the year before. Open Government Licence.</p>";
   return h;
@@ -451,7 +451,7 @@ const STYLE = `<style>
 .tp-h3{margin:16px 0 4px;font-size:18px}
 .tp-down{margin:12px 0 0;font-size:15px}.tp-down a:after{content:" \\2192"}
 .tp-src{font-size:13px;color:#5b6570;margin-top:14px;max-width:760px}
-.tp-warn{background:#f6f2ea;border-left:3px solid #b08a3e;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
+.tp-warn{background:#f1f3f5;border-left:3px solid #2f4558;padding:12px 16px;border-radius:6px;font-size:15px;max-width:760px}
 .tp-note{background:#f3f5f7;border-radius:10px;padding:16px 20px;margin:26px 0}.tp-note h3{margin:0 0 6px;font-size:18px}.tp-note p{margin:6px 0;font-size:15px}
 .tp-st,.tp-chg{list-style:none;margin:10px 0;padding:0;max-width:560px}
 .tp-st li,.tp-chg li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e3e8ed}
@@ -460,11 +460,11 @@ const STYLE = `<style>
 .tp-sub{margin:14px 0 0;font-weight:600;font-size:14px;color:#4a545e}
 .tp-bars{display:grid;gap:8px;max-width:680px;margin:12px 0}
 .tp-bar{display:grid;grid-template-columns:minmax(130px,38%) 1fr auto;align-items:center;gap:10px;font-size:14.5px}
-.tp-bar i{display:block;height:14px;border-radius:7px;background:#5b7083}
+.tp-bar i{display:block;height:14px;border-radius:7px;background:#2f4558}
 .tp-bar b{font-weight:600;min-width:34px;text-align:right}
 .tp-ref span,.tp-ref b{color:#5b6570}.tp-ref i{background:#c9d1d9}
 .tp-key{font-size:13px;color:#4a545e}.tp-key span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}.tp-key span:first-child{margin-left:0}
-.tp-key .g{background:#3f7d5a}.tp-key .m{background:#5b7083}.tp-key .r{background:#b4572e}
+.tp-key .g{background:#2f4558}.tp-key .m{background:#8a96a3}.tp-key .r{background:#a3573a}
 .tp-hero{display:flex;gap:22px;align-items:center;background:#1E2328;color:#fff;border-radius:12px;padding:20px 24px;margin:20px 0}
 .tp-hero b{display:block;font-size:44px;line-height:1;font-weight:600}.tp-hero span{display:block;font-size:13px;opacity:.85;margin-top:6px}.tp-hero p{margin:0;font-size:16px;line-height:1.5}
 .tp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;list-style:none;margin:12px 0;padding:0}
@@ -511,7 +511,7 @@ function hubMain(facts, topics = TOPICS) {
   let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
   for (const t of topics) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
   h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
-  h += '<p>Each street page also shows energy ratings, flood risk, council tax bands and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
+  h += '<p>Each street page also shows energy ratings, flood risk, council tax and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
   return h;
 }
 

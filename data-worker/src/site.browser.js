@@ -90,7 +90,7 @@
       ".ae-tb th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a545e;background:#f3f5f7;border:0;padding:10px 14px}",
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
-      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-tb td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-tb td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}html body .ae-tb.rs-x td.ae-of{display:block;margin-top:3px}.ae-tb td.ae-of:not(:empty)::before{content:\"Ofsted: \";color:#4a545e}}",
+      "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-sch td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-sch td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}html body .ae-tb.rs-x td.ae-of{display:block;margin-top:3px}.ae-tb td.ae-of:not(:empty)::before{content:\"Ofsted: \";color:#4a545e}}",
       ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45}.ae-tb td.ae-of a{color:#2f4558}",
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
@@ -362,9 +362,11 @@
   // ---------- Area sections: broadband, crime, schools (town, neighbourhood and postcode report pages) ----------
   // Each section gets its own slot, one after the other: after the "Local area" fold on report pages, or after the
   // "Living in ..." text on town pages. Slots stay hidden until their data arrives, and are removed if there is none.
+  // Only postcode-district reports (/house-prices/ws13) have area data; the town reports (/house-prices/lichfield)
+  // link to the local facts pages instead, so they make no requests.
   W.__aeSlots = W.__aeSlots || {};
   function areaSlot(id) {
-    var isReport = /^\/house-prices\/[a-z0-9]+$/i.test(PATH), isPlace = /^\/estate-agents-[a-z0-9-]+$/i.test(PATH);
+    var isReport = /^\/house-prices\/[a-z]{1,2}\d[a-z\d]?$/i.test(PATH), isPlace = /^\/estate-agents-[a-z0-9-]+$/i.test(PATH);
     if ((!isReport && !isPlace) || W.__aeSlots[id]) return null;
     // Report and neighbourhood pages that already carry their own section on this (the "Schools, crime and flood
     // risk" fold on Stoke pages) are left alone, so nothing shows twice.
@@ -410,7 +412,7 @@
     getJson("/ae-data/broadband?p=" + encodeURIComponent(PATH)).then(function (b) {
       if (!b || b.none || b.pending || !b.homes) { holder.remove(); return; }
       var h = "<p>The fastest broadband each home can get, from Ofcom's figures for " + n0(b.homes) + " homes" + (b.postcodes ? " in " + b.postcodes + " postcodes" : "") + " where homes change hands most often. The typical home here can get <b>" + n0(b.med) + " Mbps</b>.</p>";
-      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#257de0", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#00b894", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#f2a600", b.sf + "%"]],
+      h += bars([["Gigabit, 1,000 Mbps", b.gig, "#2f4558", b.gig + "%"], ["Ultrafast, 300 Mbps or more", b.ultra, "#5b7083", b.ultra + "%"], ["Superfast, 30 Mbps or more", b.sf, "#8a96a3", b.sf + "%"]],
         "Gigabit " + b.gig + "%, ultrafast " + b.ultra + "%, superfast " + b.sf + "% of homes");
       h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each speed.</p>';
       h += '<p class="ae-src">Source: Ofcom Connected Nations, predicted speeds. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband checker</a>.</p>';
@@ -428,7 +430,7 @@
       var h = "<p>In " + monthYear(c.month + "-01") + ", the police recorded <b>" + n0(c.n) + " crimes</b> within a mile of the centre of " + esc(c.name) + ".";
       if (c.prev != null) h += " In " + monthYear(c.prevMonth + "-01") + " it was " + n0(c.prev) + ".";
       h += "</p>";
-      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#5b7083", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
+      h += bars(c.cats.map(function (x) { return [x[0], Math.max(2, Math.round(x[1] / max * 100)), "#2f4558", n0(x[1])]; }), "Most common crimes: " + c.cats.map(function (x) { return x[0] + " " + x[1]; }).join(", "));
       h += '<p class="ae-src" style="margin-top:4px">The most common types, for one month. A one-mile circle takes in shops and town centres, so busier places show more crime. These are counts, not a rate per person.</p>';
       h += '<p class="ae-src">Source: data.police.uk, Open Government Licence. Crime locations are approximate. See the <a href="https://www.police.uk/" target="_blank" rel="noopener">crime map on police.uk</a>.</p>';
       fillSlot(holder, "crime", "Crime in " + esc(c.name), h);
@@ -487,7 +489,7 @@
       function row(s) {
         return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
       }
-      var head = '<table class="ae-tb rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
+      var head = '<table class="ae-tb ae-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
       var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
       h += head + first.map(row).join("") + "</tbody></table>";
       if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
@@ -525,11 +527,11 @@
       var v = c.v, e = c.england, when = c.date ? monthYear(c.date + "-01") : "";
       var h = "<p>Across " + esc(c.council) + ", <b>" + pcs(v.ff) + " of homes can get full fibre</b> and " + pcs(v.gig) + " can get gigabit-capable broadband, against " + pcs(e.ff) + " and " + pcs(e.gig) + " across England. "
         + (v.sf >= 99.5 ? "Almost every home" : pcs(v.sf) + " of homes") + " can get superfast broadband of 30 Mbps or more.</p>";
-      h += bars([["Full fibre", v.ff, "#257de0", pcb(v.ff)], ["Gigabit-capable", v.gig, "#00b894", pcb(v.gig)], ["100 Mbps or more", v.u100, "#2f8f9d", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#f2a600", pcb(v.sf)]],
+      h += bars([["Full fibre", v.ff, "#1e2328", pcb(v.ff)], ["Gigabit-capable", v.gig, "#2f4558", pcb(v.gig)], ["100 Mbps or more", v.u100, "#5b7083", pcb(v.u100)], ["Superfast, 30 Mbps or more", v.sf, "#8a96a3", pcb(v.sf)]],
         "Homes that can get each: full fibre " + pcs(v.ff) + ", gigabit " + pcs(v.gig) + ", 100 Mbps " + pcs(v.u100) + ", superfast " + pcs(v.sf));
       h += '<p class="ae-src" style="margin-top:4px">Share of homes that can get each. England: full fibre ' + pcs(e.ff) + ", gigabit " + pcs(e.gig) + ", 100 Mbps " + pcs(e.u100) + ", superfast " + pcs(e.sf) + ".</p>";
       h += "<p><b>Mobile signal:</b> " + pcs(v.g4all) + " of homes and businesses get 4G indoors from all four networks (England " + pcs(e.g4all) + "), and " + pcs(v.g4any) + " get it from at least one. At least one network offers 5G outdoors at " + pcs(v.g5any) + " of them.</p>";
-      h += bars([["4G indoors, all four networks", v.g4all, "#5b7083", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#8a96a3", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#2f4558", pcb(v.g5any)]],
+      h += bars([["4G indoors, all four networks", v.g4all, "#2f4558", pcb(v.g4all)], ["4G indoors, at least one network", v.g4any, "#5b7083", pcb(v.g4any)], ["5G outdoors, at least one network", v.g5any, "#8a96a3", pcb(v.g5any)]],
         "Mobile signal: 4G indoors from all four networks " + pcs(v.g4all) + ", from at least one " + pcs(v.g4any) + ", 5G outdoors " + pcs(v.g5any));
       h += '<p class="ae-src">Figures are for the whole council area' + (when ? ", at " + esc(when) : "") + ', so a single street can be better or worse. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband and mobile checker</a>. Source: Ofcom Connected Nations, Open Government Licence. See <a href="/local-data/broadband-and-mobile">every council area we cover</a>.</p>';
       fillSlot(holder, "broadband-and-mobile", "Broadband and mobile signal in " + esc(c.name), h);
@@ -599,6 +601,146 @@
     });
   }
 
+  // ---------- Nurseries and pre-schools (Ofsted) ----------
+  function ccGrade(g) {
+    if (!g) return "Not inspected yet";
+    if (g.t === "o") return g.o + (g.d ? " (" + g.d.slice(0, 4) + ")" : "");
+    return "Report card" + (g.d ? " " + monYr(g.d) : "") + ": " + g.c.join(", ");
+  }
+  function doChildcare() {
+    var holder = areaSlot("childcare");
+    if (!holder) return;
+    getJson("/ae-data/childcare?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.near || !v.near.length) { holder.remove(); return; }
+      function count(n, one, many) { return n === 0 ? "no " + many : n === 1 ? "1 " + one : n0(n) + " " + many; }
+      var h = "<p>There " + (v.n === 1 ? "is" : "are") + " <b>" + count(v.nN, "nursery", "nurseries") + "</b> and <b>" +
+        count(v.nP, "pre-school", "pre-schools") + "</b> registered with Ofsted within " + v.r + " miles of the middle of " + esc(v.name) + ".</p>";
+      function row(x) {
+        var g = esc(ccGrade(x.g));
+        if (x.u) g = '<a href="https://reports.ofsted.gov.uk/provider/16/' + encodeURIComponent(x.u) + '" target="_blank" rel="noopener">' + g + "</a>";
+        return "<tr><td>" + esc(x.n) + "</td><td>" + (x.k === "P" ? "Pre-school" : "Nursery") + "</td><td>" + miText(x.mi) + '</td><td class="ae-of">' + g + "</td></tr>";
+      }
+      var head = '<table class="ae-tb rs-x"><thead><tr><th>Name</th><th>Type</th><th>Distance</th><th>Ofsted</th></tr></thead><tbody>';
+      var first = v.near.slice(0, 5), rest = v.near.slice(5);
+      h += head + first.map(row).join("") + "</tbody></table>";
+      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      h += '<p class="ae-src">Nurseries give full day care; pre-schools run shorter sessions. Since November 2025 Ofsted gives a report card with a grade for each area, shown here as how many areas got each grade; older inspections gave one overall grade. Childminders work from their own homes, so they are not listed here: <a href="https://reports.ofsted.gov.uk/" target="_blank" rel="noopener">search Ofsted for childminders near you</a>.</p>';
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Source: Ofsted, childcare providers and inspections' + (v.asAt ? " (as at " + esc(v.asAt) + ")" : "") + ", Open Government Licence. Updated twice a year.</p>";
+      fillSlot(holder, "childcare", "Nurseries and pre-schools near " + esc(v.name), h);
+    });
+  }
+
+  // ---------- Supermarkets, parks, pharmacies and pubs (OpenStreetMap) ----------
+  var PL = [["s", "supermarket", "supermarkets", "Supermarkets"], ["p", "park", "parks", "Parks"], ["ph", "pharmacy", "pharmacies", "Pharmacies"], ["pub", "pub", "pubs", "Pubs"]];
+  var OSM_SRC = 'Source: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, Open Database Licence.';
+  function miText(mi) { return (mi < 0.1 ? "under 0.1" : mi.toFixed(1)) + (mi === 1 ? " mile" : " miles"); }
+  function placeList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + miText(s.mi) + "</b></li>";
+    }).join("") + "</ul>";
+  }
+  function doPlaces() {
+    var holder = areaSlot("shops-and-parks");
+    if (!holder) return;
+    getJson("/ae-data/places?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none) { holder.remove(); return; }
+      var parts = PL.filter(function (k) { return v[k[0]]; }).map(function (k) {
+        var n = v[k[0]].n; return (n === 0 ? "no " + k[2] : n === 1 ? "1 " + k[1] : n0(n) + " " + k[2]);
+      });
+      var h = "<p>Within a mile of the middle of " + esc(v.name) + " there are <b>" + parts.slice(0, -1).join("</b>, <b>") + "</b> and <b>" + parts[parts.length - 1] + "</b>.</p>";
+      h += '<div class="ae-nhs">' + PL.map(function (k) {
+        var x = v[k[0]];
+        return x && x.near.length ? '<div><p class="ae-nhs-h">Nearest ' + k[2] + "</p>" + placeList(x.near, "Nearest " + k[2]) + "</div>" : "";
+      }).join("") + "</div>";
+      if (on("ae") && v.ae && v.ae.length) h += '<p style="margin-top:16px"><b>Nearest A&amp;E:</b> ' + v.ae.map(function (x) { return esc(x.n) + " (" + miText(x.mi) + ")"; }).join(", then ") + ".</p>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area, to the middle of each park. ' + OSM_SRC + "</p>";
+      fillSlot(holder, "shops-and-parks", "Shops, parks and pubs near " + esc(v.name), h);
+    });
+  }
+  function doStreetPlaces() {
+    var t = streetSection("__aePlacesDone");
+    if (!t) return;
+    getJson("/ae-data/places/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.near) { t.sec.remove(); return; }
+      css();
+      var nr = v.near, rows = [];
+      var label = { s: "Supermarket", p: "Park", ph: "Pharmacy", pub: "Pub", gp: "GP practice", ae: "A&E" };
+      ["s", "gp", "ph", "p", "pub", "ae"].forEach(function (k) { if (nr[k] && (k !== "ae" || on("ae"))) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
+      var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
+      h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
+      h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
+        // A place with no name on the map is shown by its type alone.
+        var same = String(r.n).toLowerCase() === r.k.toLowerCase();
+        return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // NaPTAN stop names end in a short indicator, e.g. "Witley Drive (opp)": spell the common ones out.
+  var BUS_IND = { adj: "beside", opp: "opposite", "o/s": "outside", nr: "near", "o.s.": "outside", "o/s.": "outside" };
+  function busName(n) {
+    return String(n).replace(/\(([^)]+)\)$/, function (all, k) { var w = BUS_IND[k.toLowerCase().trim()]; return w ? "(" + w + ")" : all; });
+  }
+
+  // ---------- Food hygiene ratings (Food Standards Agency; counts per postcode district, no business names) ----------
+  var FHRS = ["urgent improvement necessary", "major improvement necessary", "improvement necessary", "generally satisfactory", "good", "very good"];
+  function doFood() {
+    var holder = areaSlot("food-hygiene");
+    if (!holder) return;
+    getJson("/ae-data/food?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.n) { holder.remove(); return; }
+      var r = v.r, n = v.n, max = Math.max.apply(null, r) || 1, low = r[0] + r[1] + r[2];
+      var p5 = Math.round(r[5] / n * 100), p45 = Math.round((r[4] + r[5]) / n * 100);
+      var ds = v.ds || [], where = ds.length > 1 && ds.length <= 6 ? "the " + esc(ds.slice(0, -1).join(", ") + " and " + ds[ds.length - 1]) + " postcode areas around " + esc(v.name) : esc(v.name);
+      var h = "<p>Of the <b>" + n0(n) + " cafes, restaurants, takeaways and pubs</b> in " + where + " with a food hygiene rating, <b>" + p5 + "%</b> are rated 5 (very good) and " + p45 + "% are rated 4 or 5." +
+        (low ? " " + n0(low) + (low === 1 ? " is" : " are") + " rated 2 or below, which means improvement is needed." : "") + "</p>";
+      h += bars([5, 4, 3, 2, 1, 0].map(function (k) {
+        return [k + ": " + FHRS[k], r[k] ? Math.max(2, Math.round(r[k] / max * 100)) : 0, "#2f4558", n0(r[k])];
+      }), "Food hygiene ratings: " + [5, 4, 3, 2, 1, 0].map(function (k) { return "rated " + k + ", " + r[k]; }).join("; "));
+      h += '<p class="ae-src">Ratings given by council food safety officers, for places in ' + (ds.length === 1 ? "the " + esc(ds[0]) + " postcode area" : esc(v.name) + '\'s postcode areas') + '. To check any business, search the <a href="https://ratings.food.gov.uk/" target="_blank" rel="noopener">Food Standards Agency\'s ratings</a>. Source: Food Standards Agency, Open Government Licence.</p>';
+      fillSlot(holder, "food-hygiene", "Food hygiene ratings in " + esc(v.name), h);
+    });
+  }
+
+  // ---------- New homes planned nearby (councils' brownfield land registers, planning.data.gov.uk) ----------
+  function homesText(lo, hi) { return (lo === hi ? n0(hi) : n0(lo) + " to " + n0(hi)) + (hi === 1 ? " home" : " homes"); }
+  var BF_SRC = "Brownfield land is land that has been built on before, such as old factories, yards and car parks. Being on a register doesn't mean homes will be built, and the numbers are the council's own estimates. Source: councils' brownfield land registers, via planning.data.gov.uk, Open Government Licence.";
+  function doBrownfield() {
+    var holder = areaSlot("new-homes");
+    if (!holder) return;
+    getJson("/ae-data/brownfield?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || v.pending || !v.n) { holder.remove(); return; }
+      var h = "<p>Within 3 km (about 2 miles) of the middle of " + esc(v.name) + ", councils list <b>" + (v.more ? "at least " : "") + v.n + (v.n === 1 ? " brownfield site" : " brownfield sites") +
+        "</b> as suitable for new homes, with room for <b>" + homesText(v.lo, v.hi) + "</b> in all." +
+        (v.ok ? " " + (v.ok === v.n ? (v.n === 1 ? "It already has" : "All of them already have") : v.ok + " of them already " + (v.ok === 1 ? "has" : "have")) + " planning permission." : "") + "</p>";
+      if (v.top && v.top.length) {
+        h += "<p>The biggest sites:</p>" + '<ul class="ae-st" aria-label="Biggest brownfield sites">' + v.top.map(function (x) {
+          return "<li><span>" + esc(x.n) + ' <small class="ae-kw">' + miText(x.mi) + (x.ok ? ", planning permission" : "") + "</small></span><b>" + homesText(x.lo, x.hi) + "</b></li>";
+        }).join("") + "</ul>";
+      }
+      h += '<p class="ae-src">' + BF_SRC + "</p>";
+      fillSlot(holder, "new-homes", "New homes planned near " + esc(v.name), h);
+    });
+  }
+  function doStreetBrownfield() {
+    var t = streetSection("__aeBfDone");
+    if (!t) return;
+    getJson("/ae-data/brownfield/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.n) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="new-homes">New homes planned near ' + esc(v.name) + "</h2>";
+      h += "<p>Within 1 km (about 0.6 miles) of " + esc(v.name) + ", councils list <b>" + v.n + (v.n === 1 ? " brownfield site" : " brownfield sites") + "</b> as suitable for new homes, with room for <b>" + homesText(v.lo, v.hi) + "</b> in all." +
+        (v.ok ? " " + (v.ok === v.n ? (v.n === 1 ? "It already has" : "All of them already have") : v.ok + " of them already " + (v.ok === 1 ? "has" : "have")) + " planning permission." : "") +
+        (v.near != null ? " The nearest is " + miText(v.near) + " away." : "") + "</p>";
+      h += '<p class="ae-src">' + BF_SRC + "</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   // ---------- Census 2021 town profile (ONS built-up areas; travel to work by council) ----------
   function doCensus() {
     var holder = areaSlot("census");
@@ -616,11 +758,11 @@
         '<div class="ae-tile"><b>' + pc(t.deg) + "</b><span>of people 16 and over have a degree-level qualification (England " + pc(e.deg) + ")</span></div>" +
         '<div class="ae-tile"><b>' + pc(t.emp) + "</b><span>of people 16 and over were in work (England " + pc(e.emp) + ")</span></div></div>";
       h += "<p><b>Homes by type.</b> " + pc(hm.semi) + " are semi-detached, " + pc(hm.det) + " detached, " + pc(hm.ter) + " terraced and " + pc(hm.flat) + " flats or maisonettes.</p>";
-      h += bars([["Semi-detached", hm.semi, "#2f4558", pc(hm.semi)], ["Detached", hm.det, "#5b7083", pc(hm.det)], ["Terraced", hm.ter, "#8a96a3", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#b7a27a", pc(hm.flat)]],
+      h += bars([["Semi-detached", hm.semi, "#1e2328", pc(hm.semi)], ["Detached", hm.det, "#2f4558", pc(hm.det)], ["Terraced", hm.ter, "#5b7083", pc(hm.ter)], ["Flat or maisonette", hm.flat, "#8a96a3", pc(hm.flat)]],
         "Homes by type: semi-detached " + pc(hm.semi) + ", detached " + pc(hm.det) + ", terraced " + pc(hm.ter) + ", flats " + pc(hm.flat));
       h += '<p class="ae-src" style="margin-top:4px">England: semi-detached ' + pc(eh.semi) + ", detached " + pc(eh.det) + ", terraced " + pc(eh.ter) + ", flats " + pc(eh.flat) + ".</p>";
       h += "<p><b>Owning and renting.</b> " + pc(tn.out + tn.mort) + " of households own their home (" + pc(tn.out) + " outright), " + pc(tn.priv) + " rent privately and " + pc(tn.soc) + " rent from a council or housing association.</p>";
-      h += bars([["Own outright", tn.out, "#2f4558", pc(tn.out)], ["Own with a mortgage", tn.mort, "#5b7083", pc(tn.mort)], ["Rent privately", tn.priv, "#8a96a3", pc(tn.priv)], ["Social rent", tn.soc, "#b7a27a", pc(tn.soc)]],
+      h += bars([["Own outright", tn.out, "#1e2328", pc(tn.out)], ["Own with a mortgage", tn.mort, "#2f4558", pc(tn.mort)], ["Rent privately", tn.priv, "#5b7083", pc(tn.priv)], ["Social rent", tn.soc, "#8a96a3", pc(tn.soc)]],
         "Households: own outright " + pc(tn.out) + ", own with a mortgage " + pc(tn.mort) + ", rent privately " + pc(tn.priv) + ", social rent " + pc(tn.soc));
       h += '<p class="ae-src" style="margin-top:4px">England: own outright ' + pc(et.out) + ", with a mortgage " + pc(et.mort) + ", rent privately " + pc(et.priv) + ", social rent " + pc(et.soc) + ".</p>";
       var w = c.work, we = c.workEng;
@@ -655,8 +797,8 @@
       } else {
         h += "<p>In " + esc(f.name) + "'s " + (f.pcs === 1 ? "postcode" : f.pcs + " postcodes") + ", <b>" + n0(tot) + " homes</b> are in areas with some risk of flooding from rivers or the sea.</p>";
         var mx = Math.max(1, f.h, f.m, f.l, f.vl);
-        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#c0392b", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#e67e22", n0(f.m)],
-          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#f1c40f", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#7fb3d5", n0(f.vl)]],
+        h += bars([["High: more than 3.3% a year", Math.round(f.h / mx * 100), "#1e2328", n0(f.h)], ["Medium: 1% to 3.3% a year", Math.round(f.m / mx * 100), "#2f4558", n0(f.m)],
+          ["Low: 0.1% to 1% a year", Math.round(f.l / mx * 100), "#5b7083", n0(f.l)], ["Very low: under 0.1% a year", Math.round(f.vl / mx * 100), "#8a96a3", n0(f.vl)]],
           "Homes at high risk " + f.h + ", medium " + f.m + ", low " + f.l + ", very low " + f.vl);
         h += '<p class="ae-src" style="margin-top:4px">Homes in each band: the chance of flooding in any one year.</p>';
       }
@@ -664,10 +806,28 @@
         if (f.live.w.length) h += "<p><b>In force nearby now:</b> " + f.live.w.map(function (w) { return esc(w.s) + " for " + esc(w.a); }).join("; ") + '. <a href="https://check-for-flooding.service.gov.uk/" target="_blank" rel="noopener">Latest from the Environment Agency</a>.</p>';
         else h += "<p>No flood alerts or warnings are in force within 5 km right now.</p>";
       }
-      h += '<p class="ae-src">This covers rivers and the sea, not surface water. To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\'s long term flood risk service</a>.</p>';
-      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
+      var sw = on("surface") ? "<div data-ae-sw></div>" : "";
+      h += sw + '<p class="ae-src">' + (sw ? "" : "This covers rivers and the sea, not surface water. ") + 'To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\'s long term flood risk service</a>.</p>';
+      h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea' + (sw ? ", Risk of Flooding from Surface Water" : "") + ' and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
       sec.innerHTML = h;
       sec.hidden = false;
+      if (sw) doStreetSurface(m[1], m[2], sec.querySelector("[data-ae-sw]"));
+    });
+  }
+
+  // Surface water (Environment Agency map), at the middle of each of the street's postcodes; shown inside the flood section.
+  var SW_TXT = { h: "High: more than 3.3% a year", m: "Medium: 1% to 3.3% a year", l: "Low: 0.1% to 1% a year", vl: "Very low: under 0.1% a year" };
+  function doStreetSurface(d, s, slot) {
+    if (!slot) return;
+    getJson("/ae-data/surface/street?d=" + d + "&s=" + s).then(function (v) {
+      if (!v || v.none || v.pending || !v.pcs || !v.pcs.length) { slot.remove(); return; }
+      var risk = v.pcs.filter(function (p) { return p.b !== "vl"; }).length, n = v.pcs.length;
+      var h = "<h3>Surface water</h3><p>Surface water flooding happens when heavy rain can't drain away fast enough. ";
+      if (!risk) h += "Near the middle of " + (n === 1 ? esc(v.name) + "'s postcode" : "each of " + esc(v.name) + "'s " + n + " postcodes") + ", the Environment Agency's surface water map shows a <b>very low</b> risk.</p>";
+      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
+      h += '<ul class="ae-st" aria-label="Surface water risk by postcode">' + v.pcs.map(function (p) { return "<li><span>" + esc(p.pc) + "</span><b>" + SW_TXT[p.b] + "</b></li>"; }).join("") + "</ul>";
+      h += '<p class="ae-src">The map shows where rainwater could pool or flow, often along roads, not whether a home would flood.</p>';
+      slot.innerHTML = h;
     });
   }
 
@@ -723,6 +883,41 @@
     });
   }
 
+  // ---------- Road and rail noise on a street page (Defra strategic noise maps, 2022) ----------
+  function noiseWord(db) {
+    if (!db) return "below 40 dB, the quietest level the maps show";
+    if (db < 50) return "quiet, like a side street with little through traffic";
+    if (db < 55) return "moderate, like a street with steady local traffic";
+    if (db < 60) return "noticeable, like a street close to a busy road";
+    if (db < 65) return "loud, like a home facing a main road";
+    return "very loud, like a home beside a major road or motorway";
+  }
+  function dbText(db) { return db ? db + " dB" : "under 40 dB"; }
+  function doStreetNoise() {
+    var t = streetSection("__aeNoiseDone");
+    if (!t) return;
+    getJson("/ae-data/noise/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.road || !v.rail) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), r = v.road, rl = v.rail;
+      var h = '<h2 id="noise">Road and rail noise on ' + nm + "</h2>";
+      h += "<p>Road traffic noise along " + nm + " is about <b>" + dbText(r.med) + "</b> averaged over the day, evening and night: " + noiseWord(r.med) + ".";
+      if (v.pcs > 1 && r.max >= r.med + 3) h += " The noisiest part of the street reaches about " + dbText(r.max) + ".";
+      h += "</p>";
+      h += rl.max ? "<p>Railway noise reaches about <b>" + dbText(rl.max) + "</b> on the part of the street nearest the line.</p>"
+        : "<p>The maps show no railway noise above 40 dB on " + nm + ".</p>";
+      var pct = function (db) { return Math.max(3, Math.min(100, Math.round(((db || 38) - 35) / 40 * 100))); };
+      var rows = [["Road traffic, typical on the street", pct(r.med), "#2f4558", dbText(r.med)]];
+      if (v.pcs > 1 && r.max > r.med) rows.push(["Road traffic, noisiest part", pct(r.max), "#5b7083", dbText(r.max)]);
+      rows.push(["Railway, noisiest part", pct(rl.max), "#8a96a3", dbText(rl.max)]);
+      h += bars(rows, "Road noise typical " + dbText(r.med) + ", noisiest " + dbText(r.max) + "; railway " + dbText(rl.max));
+      h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
+      h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   // ---------- Trains and trams (NaPTAN) ----------
   function stationList(list, label) {
     return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
@@ -734,11 +929,14 @@
     var t = streetSection("__aeTransDone");
     if (!t) return;
     getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
-      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      var bus = on("bus") && v && v.bus && v.bus.n ? v.bus : null;
+      if (!v || v.none || (!(v.rail || []).length && !(v.tram || []).length && !bus)) { t.sec.remove(); return; }
       css();
-      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
-      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
-      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      var h = '<h2 id="transport">' + (bus ? "Buses, trains and trams near " : "Trains and trams near ") + esc(v.name) + "</h2>";
+      if (bus) h += "<p>There " + (bus.n === 1 ? "is <b>1 bus stop</b>" : "are <b>" + bus.n + " bus stops</b>") + " within a 5-minute walk (400 metres) of " + esc(v.name) + ". The nearest:</p>" +
+        '<ul class="ae-st" aria-label="Nearest bus stops">' + bus.near.map(function (b) { return "<li><span>" + esc(busName(b.n)) + "</span><b>" + b.m + " metres</b></li>"; }).join("") + "</ul>";
+      if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
       t.sec.hidden = false;
     });
@@ -867,12 +1065,25 @@
       track("Council tax shown");
     });
   }
+  // A street we have no bands for yet: the council's average yearly charge for each band (government figures).
+  function councilCtaxHtml(c) {
+    var la = c.la, nm = esc(c.name || "this street");
+    var h = '<h2 id="council-tax">Council tax on ' + nm + "</h2>";
+    h += "<p>" + nm + " is in <b>" + esc(la.council) + "</b>. These are the council's yearly charges for each band. We don't have the bands for the homes on this street yet, but you can look up any home's band on " +
+      '<a href="https://www.gov.uk/council-tax-bands" rel="noopener">GOV.UK</a>.</p>';
+    h += '<ul class="ae-st" aria-label="Council tax by band">' + "ABCDEFGH".split("").filter(function (b) { return la.charges[b]; }).map(function (b) {
+      return "<li><span>Band " + b + "</span><b>" + pounds(la.charges[b]) + " a year</b></li>";
+    }).join("") + "</ul>";
+    h += '<p class="ae-src">Average yearly charges in ' + esc(la.council) + ctaxYear(la.year) + ", with the county, police, fire and parish charges included, for two adults before any discounts. Source: Ministry of Housing, Communities and Local Government. Open Government Licence.</p>";
+    return h;
+  }
   function doStreetCtax() {
     var t = streetSection("__aeCtaxDone");
     if (!t) return;
     getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
-      if (!c || c.none || c.pending || !c.n) { t.sec.remove(); return; }
+      if (!c || ((c.none || c.pending || !c.n) && !(c.la && c.la.charges))) { t.sec.remove(); return; }
       css();
+      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); t.sec.hidden = false; return; }
       var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
       var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
       h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
@@ -930,13 +1141,20 @@
       if (on("census")) doCensus();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("childcare")) doChildcare();
       if (on("nhs")) doNhs();
+      if (on("places")) doPlaces();
+      if (on("food")) doFood();
+      if (on("brownfield")) doBrownfield();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
+      if (on("brownfield")) doStreetBrownfield();
+      if (on("places")) doStreetPlaces();
+      if (on("noise")) doStreetNoise();
       if (on("transport")) { doStreetTransport(); doTransport(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
       if (on("comrents")) doComRents();
