@@ -79,7 +79,6 @@ const FF_PAGE_RULES = {
       "On a traditional lot the buyer fee is a flat £2,400, plus a £235 admin fee, both including VAT."],
     [/(Sale type<(?:\\u002F|\/)div><b>)Unconditional/g, "$1Traditional"],
     [/(Buyer fee )£[\d,]+ \+ VAT(?=<)/g, "$1£2,400"],
-    [/(Format<(?:\\u002F|\/)span><b>)Online, phone and proxy/g, "$1Timed online auction"],
     [/These are AI-generated example photos for illustration only, not a real property\./g, "These photos are examples only, not a real property for sale."],
   ],
 };
