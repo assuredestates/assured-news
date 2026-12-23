@@ -9,7 +9,7 @@ const GQ_CSS = `<style id="gq-css">
 .gq-band{background:#fff;border-top:1px solid #E4DED1;padding:48px 0;margin:0;max-width:none}
 .gq-band .gq-in{max-width:860px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 </style>`;
-const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is in late June 2027.";
+const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is planned for around mid 2027.";
 const GQ = {
   "/estate-agents-stoke-on-trent": [
     ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
