@@ -77,11 +77,11 @@ pages["/lettings/guides"] = { title: named("Landlord Guides for Staffordshire an
 const NO_RENT = process.argv.includes("--no-rent");
 // The areas we cover, listed literally (Thanby, 23 Dec 2026). One list for /lettings and the rental valuation page.
 const COVER = [
-  ["Staffordshire", "Stoke-on-Trent, Newcastle-under-Lyme, Stafford, Lichfield, Tamworth, Burton upon Trent and Cannock"],
-  ["West Midlands", "Birmingham, Sutton Coldfield, Solihull, Coventry, Wolverhampton, Walsall, Dudley and West Bromwich"],
-  ["Warwickshire", "Warwick, Leamington Spa, Rugby and Nuneaton"],
-  ["Worcestershire", "Across the county"],
-  ["Shropshire", "Across the county"],
+  ["Staffordshire", "Stoke-on-Trent, Newcastle-under-Lyme, Stafford, Lichfield, Tamworth, Burton upon Trent, Cannock, Leek, Stone, Rugeley and Uttoxeter"],
+  ["West Midlands", "Birmingham, Sutton Coldfield, Solihull, Coventry, Wolverhampton, Walsall, Dudley, West Bromwich, Stourbridge and Halesowen"],
+  ["Warwickshire", "Warwick, Leamington Spa, Rugby, Nuneaton, Stratford-upon-Avon, Kenilworth and Bedworth"],
+  ["Worcestershire", "Worcester, Kidderminster, Redditch, Bromsgrove, Malvern, Evesham and Droitwich Spa"],
+  ["Shropshire", "Shrewsbury, Telford, Oswestry, Bridgnorth, Ludlow, Market Drayton and Whitchurch"],
 ];
 const coverList = `<style>.lcv{list-style:none!important;margin:18px 0 0!important;padding:0!important;border-top:1px solid #DDE2E7}.lcv li{display:grid;grid-template-columns:190px 1fr;gap:6px 24px;margin:0!important;padding:14px 0!important;border-bottom:1px solid #DDE2E7;font-size:16.5px;line-height:1.55;color:#2B3138}.lcv li:before{content:none!important}.lcv b{color:#1E2328}@media(max-width:640px){.lcv li{grid-template-columns:1fr}}</style><ul class="lcv">${COVER.map(([c, t]) => `<li><b>${c}</b><span>${t}</span></li>`).join("")}</ul>`;
 const rent = readFileSync(new URL("rent-main.html", here), "utf8").replace("__AREAS__", () => `<section class="aec-w" id="areas"><h2>Areas we cover</h2>${coverList}</section>`);
