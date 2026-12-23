@@ -168,10 +168,11 @@ function GV_SCRIPT() {
       if (d.error) { say("iv-m1", d.error === "postcode" ? "Please check the postcode." : "Sorry, the sold prices are not loading just now. Please try again in a minute."); return; }
       st.pc = pc; track("Instant estimate started");
       $("iv-teaser").innerHTML = "We work your estimate out from <b>" + TL[st.type] + " homes sold within a quarter of a mile</b> of " + esc(pc) + ", and nothing further away.";
-      $("iv-send").textContent = "Show my estimate"; step(2); ts(); setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
+      $("iv-send").textContent = "Show my estimate"; step(2); try { history.pushState({ aeIv: 2 }, ""); } catch (x) {} ts(); setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
     }).catch(function () { b.disabled = false; b.textContent = "Next"; say("iv-m1", "Sorry, the sold prices are not loading just now. Please try again in a minute."); });
   });
-  $("iv-back").addEventListener("click", function () { step(1); });
+  $("iv-back").addEventListener("click", function () { if (history.state && history.state.aeIv === 2) history.back(); else step(1); });
+  W.addEventListener("popstate", function () { if (!$("iv-2").hidden) step(1); });
   ["iv-name", "iv-phone", "iv-email", "iv-addr", "iv-when", "iv-pc"].forEach(function (i) { $(i).addEventListener("input", function () { this.classList.remove("lb-bad"); }); $(i).addEventListener("change", function () { this.classList.remove("lb-bad"); }); });
   function when(m) { return m === 12 ? "the last 12 months" : m === 24 ? "the last two years" : "the last three years"; }
   function estText() {
