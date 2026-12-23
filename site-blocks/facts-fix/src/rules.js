@@ -124,6 +124,9 @@ const FF_PAGE_RULES = {
 };
 // Extra style for pages with the dark valuation box in the tiles (its background was being cleared by a stronger rule).
 const FF_CSS = '<style id="ff-css">html body:not(#ff-a):not(#ff-b):not(#ff-c):not(#ff-d):not(#ff-e) ul.px-tiles>li.px-dark.px-cta{background:#1E2328!important}</style>';
+// Round 3 (23 Dec 2026): more rule files in src/more/*.js (pasted after this file, alphabetical) push into FF_RULES
+// and add page rules with ffAddPage(path, [[pattern, replacement], ...]).
+function ffAddPage(p, list) { (FF_PAGE_RULES[p] = FF_PAGE_RULES[p] || []).push(...list); }
 function ffText(s, path) {
   if (!s) return s;
   for (const [re, to] of FF_RULES) s = s.replace(re, to);

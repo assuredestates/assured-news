@@ -1,6 +1,8 @@
 // Preview of main-site pages with the Facts fix (FF) rules and the page-lift parts applied, using the live site.
 // node site-blocks/page-lift/tools/preview.js <path> <width> <out.png> [mode]
 //   mode: "full" (whole page, default), "top" (first screen), or "text=<some visible text>" (screen scrolled to it)
+// Also applies site-blocks/chart-lift/parts after the page-lift parts (CL=0 skips them).
+// Env: CL_ONLY=<chart-lift part> -> all page-lift parts + only that chart-lift part; CL=0 -> no chart-lift parts.
 // Env: BEFORE=1 -> only the FF rules (the page as it will be before page-lift); ONLY=<part> -> only that part;
 //      H=<viewport height> (default 900); DSF=<device scale factor> (default 1); EVAL=<js run in the page before the shot>.
 // Prints: scrollWidth/clientWidth (overflow check) and console errors from the page.
@@ -8,14 +10,24 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const pathMod = require('path');
 const ROOT = pathMod.resolve(__dirname, '..', '..');
-const ffCode = fs.readFileSync(pathMod.join(ROOT, 'facts-fix/src/rules.js'), 'utf8');
+const ffMoreDir = pathMod.join(ROOT, 'facts-fix/src/more');
+const ffCode = fs.readFileSync(pathMod.join(ROOT, 'facts-fix/src/rules.js'), 'utf8') + '\n' + (fs.existsSync(ffMoreDir) ? fs.readdirSync(ffMoreDir).filter((f) => f.endsWith('.js')).sort().map((f) => fs.readFileSync(pathMod.join(ffMoreDir, f), 'utf8')).join('\n') : '');
 const { ffText, ffHtml } = new Function(ffCode + '\nreturn { ffText, ffHtml };')();
 function loadParts() {
-  const dir = pathMod.join(ROOT, 'page-lift/parts');
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
-  const pick = process.env.ONLY ? files.filter((f) => f.replace(/\.js$/, '') === process.env.ONLY) : files;
-  const code = 'const PL_PARTS = [];\nconst PL_ASSETS = {};\n' + pick.map((f) => fs.readFileSync(pathMod.join(dir, f), 'utf8')).join('\n') + '\nreturn { PL_PARTS, PL_ASSETS };';
-  return new Function(code)();
+  // Page lift parts first, then Chart lift parts (site-blocks/chart-lift/parts; skip them with CL=0).
+  const dirs = [pathMod.join(ROOT, 'page-lift/parts')];
+  if (process.env.CL !== '0') dirs.push(pathMod.join(ROOT, 'chart-lift/parts'));
+  let code = 'const PL_PARTS = [];\nconst PL_ASSETS = {};\nconst CL_PARTS = PL_PARTS;\nconst CL_ASSETS = PL_ASSETS;\n';
+  for (const dir of dirs) {
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
+    // ONLY=<part> keeps just that page-lift part (and no chart-lift parts unless CL_ONLY is set); CL_ONLY=<part> keeps
+    // just that chart-lift part (all page-lift parts stay).
+    const isCl = dir.endsWith('chart-lift/parts');
+    const want = isCl ? (process.env.CL_ONLY || (process.env.ONLY ? '\u0000' : '')) : process.env.ONLY;
+    const pick = want ? files.filter((f) => f.replace(/\.js$/, '') === want) : files;
+    code += pick.map((f) => fs.readFileSync(pathMod.join(dir, f), 'utf8')).join('\n') + '\n';
+  }
+  return new Function(code + 'return { PL_PARTS, PL_ASSETS };')();
 }
 const { PL_PARTS, PL_ASSETS } = loadParts();
 function plHtml(html, path) { for (const fn of PL_PARTS) { try { const o = fn(path, html); if (typeof o === 'string') html = o; } catch (e) { console.log('PART ERROR', fn.name, e.message); } } return html; }
