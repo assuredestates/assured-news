@@ -71,11 +71,11 @@ aside.side.gf-side{position:static}
 @media (max-width:360px){.gf-two{grid-template-columns:1fr}}
 </style>`;
 const GF_TEXT = {
-  seller: { h: "Free valuation", p: "A written valuation within one working day, from sold prices near you. No obligation.", b: "Request my free valuation",
+  seller: { h: "Free valuation", p: "A written valuation within 72 hours, from sold prices near you. No obligation.", b: "Request my free valuation",
     band: "Request a free valuation", bp: "Tell us where the property is and we will come back to you within one working day. It is free and there is no obligation.",
     li: ["A written valuation, for the open market and for auction", "Our recommendation on which route suits your property", "Open Monday to Saturday, 8am to 6pm"] },
   appraisal: { h: "Free auction appraisal", p: "We tell you whether auction or the open market suits your property, with a guide price. No obligation.", b: "Request my free appraisal",
-    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within one working day with a guide price and our view on auction.",
+    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within 72 hours with a guide price and our view on auction.",
     li: ["A guide price and a suggested reserve", "Our view on auction or the open market", "Our first auction is in late June 2027"] },
   buyer: { h: "Register as a buyer", p: "Tell us what you are looking for and we will contact you about homes that fit, often before they are advertised.", b: "Register as a buyer",
     band: "Register as a buyer", bp: "Tell us what you are looking for and we will contact you about homes that fit.", li: [] },

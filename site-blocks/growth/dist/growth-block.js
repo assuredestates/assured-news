@@ -71,11 +71,11 @@ aside.side.gf-side{position:static}
 @media (max-width:360px){.gf-two{grid-template-columns:1fr}}
 </style>`;
 const GF_TEXT = {
-  seller: { h: "Free valuation", p: "A written valuation within one working day, from sold prices near you. No obligation.", b: "Request my free valuation",
+  seller: { h: "Free valuation", p: "A written valuation within 72 hours, from sold prices near you. No obligation.", b: "Request my free valuation",
     band: "Request a free valuation", bp: "Tell us where the property is and we will come back to you within one working day. It is free and there is no obligation.",
     li: ["A written valuation, for the open market and for auction", "Our recommendation on which route suits your property", "Open Monday to Saturday, 8am to 6pm"] },
   appraisal: { h: "Free auction appraisal", p: "We tell you whether auction or the open market suits your property, with a guide price. No obligation.", b: "Request my free appraisal",
-    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within one working day with a guide price and our view on auction.",
+    band: "Request a free auction appraisal", bp: "Tell us where the property is and we will come back to you within 72 hours with a guide price and our view on auction.",
     li: ["A guide price and a suggested reserve", "Our view on auction or the open market", "Our first auction is in late June 2027"] },
   buyer: { h: "Register as a buyer", p: "Tell us what you are looking for and we will contact you about homes that fit, often before they are advertised.", b: "Register as a buyer",
     band: "Register as a buyer", bp: "Tell us what you are looking for and we will contact you about homes that fit.", li: [] },
@@ -847,7 +847,7 @@ const GQ_CSS = `<style id="gq-css">
 const GQ_AUCTION = "Contracts are exchanged when the hammer falls and completion is normally 28 days later. Our first auction is planned for around mid 2027.";
 const GQ = {
   "/estate-agents-stoke-on-trent": [
-    ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within one working day. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
+    ["How do I sell my house in Stoke-on-Trent?", 'Start with a free valuation. We visit, compare your home with recent sales nearby and send you a written figure within 72 hours. If you go ahead, we take the photographs, write the listing, advertise your home and handle viewings, offers and the sale through to completion.'],
     ["Are you an independent estate agent in Stoke-on-Trent?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise, and we cover all six towns of Stoke-on-Trent and the rest of Staffordshire."],
     ["Should I sell to a cash house buyer in Stoke-on-Trent?", 'Companies that advertise as cash house buyers usually pay well below market value in return for speed. If you need a quick and certain sale, auction can give you a fixed date with buyers competing on price. Our guide to <a href="/guides/beware-of-quick-sale-companies">quick sale companies</a> explains what to check first.'],
     ["How do I list my house for sale with you?", "Ask for a free valuation with the form on this page, or call 0121 815 0208. Once you are happy with the price and our terms, we prepare the photographs and the description and list your house when you have approved them."]],
@@ -870,7 +870,7 @@ const GQ = {
   "/estate-agents-staffordshire": [
     ["Are you an independent estate agent in Staffordshire?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover North Staffordshire?", 'Yes. We cover Stoke-on-Trent, Newcastle-under-Lyme, Kidsgrove, Leek and Cheadle, as well as Stafford, Stone, Lichfield, Cannock, Tamworth and Burton upon Trent. See the <a href="/areas">areas we cover</a>.'],
-    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within one working day, for the open market and for auction, with our view on which suits it."]],
+    ["How do I sell my property in Staffordshire?", "Start with a free valuation. We visit, compare your property with recent sales nearby and send you a written figure within 72 hours, for the open market and for auction, with our view on which suits it."]],
   "/estate-agents-wolverhampton": [
     ["Are you an independent estate agent in Wolverhampton?", "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you cover Wednesfield?", "Yes. We sell homes across Wolverhampton and the areas around it, including Wednesfield, Tettenhall, Penn, Bushbury and Bilston."],
@@ -887,10 +887,11 @@ const GQ = {
     ["When do I pay the auction buyer fee?", "On auction day, together with the deposit, which is usually 10% of your winning bid."]],
   "/price-guide": [
     ["How do I find out what a house sold for?", "Type its postcode into the box above. The price guide lists the sales HM Land Registry has recorded at that postcode over the last two to three years, with the address, the date and the price paid."],
+    ["How can I find out when a house was last sold?", "Type the postcode into the box above. The price guide shows every sale HM Land Registry has recorded at that postcode over the last two to three years, with the date it sold and the price paid. For older sales, HM Land Registry's own price paid search goes back to 1995."],
     ["Is this house price checker free?", "Yes. You can check house prices as often as you like without signing up or giving us your details."],
     ["Can I see a house's sale history by address?", "Enter the postcode and look for the address in the list. Each sale from the last two to three years is shown on its own line, so a home that has sold more than once in that time appears more than once."]],
   "/sell": [
-    ["How do I sell my house with Assured Estates?", "Fill in the form on this page. We visit, compare your home with recent sales nearby and send you a written valuation within one working day, for the open market and for auction. If you go ahead, we handle the photographs, the listing, viewings, offers and the sale through to completion."],
+    ["How do I sell my house with Assured Estates?", "Fill in the form on this page. We visit, compare your home with recent sales nearby and send you a written valuation within 72 hours, for the open market and for auction. If you go ahead, we handle the photographs, the listing, viewings, offers and the sale through to completion."],
     ["How can I sell my house fast in Birmingham or Solihull?", 'A realistic price from the first day and having your paperwork ready do the most to speed up a sale. If speed matters more than the last pound, auction gives you a fixed date. Our guide on <a href="/guides/how-to-sell-a-property-fast">how to sell a property fast</a> goes through the options.'],
     ["What should I know about selling a house in Staffordshire in 2026?", 'Prices and demand vary a lot from town to town and even street to street, so look at recent sold prices for your own postcode before you settle on a price. Our <a href="/price-guide">price guide</a> shows them for free.']],
 };
@@ -1159,7 +1160,7 @@ function GV_SCRIPT() {
       if (r.asking) facts += '<div class="iv-fact"><b>For sale near you now</b>' + r.asking.n + " " + TL[st.type] + " homes with " + r.asking.beds + (r.asking.beds === 1 ? " bedroom" : " bedrooms") + " are for sale within a quarter of a mile, asking " + gbp(r.asking.lo) + (r.asking.hi > r.asking.lo ? " to " + gbp(r.asking.hi) + (r.asking.n > 2 ? ", typically about " + gbp(r.asking.mid) : "") : "") + ". Asking prices are usually higher than the price finally agreed.</div>";
       if (r.market && r.market.forSale) facts += '<div class="iv-fact"><b>The market in ' + esc(r.market.area) + "</b>" + r.market.forSale + " homes for sale" + (r.market.sstc ? ", " + r.market.sstc + " of them already sold subject to contract" : "") + (r.market.perMonth ? ". About " + r.market.perMonth + " sales a month" : "") + "." + (r.market.rating ? " Right now it is a " + esc(r.market.rating.toLowerCase()) + "." : "") + "</div>";
       if (facts) h += '<div class="iv-facts">' + facts + "</div>";
-      h += '<div class="iv-book" id="iv-book"><h4>Turn this into a figure you can rely on</h4><p>Book a free valuation visit. We look round, compare your home with the sales near it and send a written valuation within one working day of the visit. No obligation.</p><button class="iv-go" type="button" id="iv-visit">Book my free valuation visit</button><p class="iv-msg" id="iv-m3" role="alert" hidden></p>' + acts + "</div>";
+      h += '<div class="iv-book" id="iv-book"><h4>Turn this into a figure you can rely on</h4><p>Book a free valuation visit. We look round, compare your home with the sales near it and send a written valuation within 72 hours of the visit. No obligation.</p><button class="iv-go" type="button" id="iv-visit">Book my free valuation visit</button><p class="iv-msg" id="iv-m3" role="alert" hidden></p>' + acts + "</div>";
     } else {
       h += '<div class="iv-ok"><b>Thank you' + (first ? ", " + esc(first) : "") + ".</b> There are not enough recent sales of " + TL[st.type] + " homes within a quarter of a mile of " + esc(st.pc) + " for a fair instant figure, and we do not stretch further away to make one up. We will work your valuation out by hand and call you within one working day. We are open Monday to Saturday, 8am to 6pm.</div>" + acts;
     }
@@ -1284,7 +1285,7 @@ function geMail(o, type, beds, follow) {
     + (comps.length ? '<h2 style="margin:22px 0 8px;font-size:18px;color:#12213F">Recent ' + T + ' sales within a quarter of a mile</h2><table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px">' + comps.map((c) => '<tr><td style="padding:9px 0;border-top:1px solid #E4E7EA;font-size:15px;line-height:1.4">' + geEsc(c[0]) + '<br><span style="font-size:13px;color:#5B5E66">' + geEsc(c[1]) + '</span></td><td style="padding:9px 0;border-top:1px solid #E4E7EA;font-size:15px;font-weight:bold;text-align:right;white-space:nowrap">' + c[2] + "</td></tr>").join("") + "</table>" : "")
     + facts.map((f) => p(geEsc(f))).join("")
     + '<p style="margin:22px 0 18px"><a href="' + site + '/sell#form" style="display:inline-block;padding:13px 22px;background:#12213F;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">Book a free valuation visit</a></p>'
-    + p('We look round, compare your home with the sales near it and send a written valuation within one working day of the visit. No obligation. See <a href="' + report + '" style="color:#1E3A6E">sold prices street by street in ' + D + "</a>.")
+    + p('We look round, compare your home with the sales near it and send a written valuation within 72 hours of the visit. No obligation. See <a href="' + report + '" style="color:#1E3A6E">sold prices street by street in ' + D + "</a>.")
     + p(geEsc(foot), ";font-size:13px;color:#5B5E66") + p(geEsc(legal), ";font-size:12px;color:#5B5E66") + "</div>";
   return { subject, text, html };
 }
@@ -1338,7 +1339,7 @@ function gfuMail(x) {
   const intro = "A week ago you asked us for an instant valuation of your " + home + ". You ticked the box asking us to follow up once, so here we are.";
   const basis = "That figure came from " + x.n + " similar " + (x.n === 1 ? "home" : "homes") + " sold within a quarter of a mile. It is a fair starting point, but it could not see inside your home. The kitchen, an extension, the condition and the exact street can each move the price by thousands, in either direction.";
   const steps = [
-    ["Get an exact figure.", "We visit, look round and send a written valuation within one working day. It is free and you are under no obligation to sell with us.", site + "/sell#form", "Book a free valuation visit"],
+    ["Get an exact figure.", "We visit, look round and send a written valuation within 72 hours. It is free and you are under no obligation to sell with us.", site + "/sell#form", "Book a free valuation visit"],
     ["Check your own street.", "See what homes on your street and in " + D + " have sold for.", report, "Sold prices in " + D],
     ["Compare your options.", "Estate agency or auction? Our two-minute check shows which suits your home and your timescale.", site + "/which-route", "The two-minute check"],
   ];
@@ -1589,8 +1590,8 @@ const GS_DESCS = {
   "/estate-agents-newcastle-under-lyme": "Estate agents in Newcastle-under-Lyme, Kidsgrove and Keele. Every fee published and a free written valuation.",
   "/estate-agents-stafford": "Estate agents in Stafford and Stone. Every fee published, a free written valuation and one named contact.",
   "/estate-agents-staffordshire": "Independent estate agents across Staffordshire. Every fee published, local sold prices and a free valuation.",
-  "/estate-agents-warwickshire": "Selling in Warwickshire? Every fee published, local sold prices and a free valuation within one working day.",
-  "/estate-agents-wolverhampton": "Selling in Wolverhampton? Every fee published, local sold prices and a free valuation within one working day.",
+  "/estate-agents-warwickshire": "Selling in Warwickshire? Every fee published, local sold prices and a free valuation within 72 hours.",
+  "/estate-agents-wolverhampton": "Selling in Wolverhampton? Every fee published, local sold prices and a free valuation within 72 hours.",
   "/how-we-market": "How we market your home: professional photos, a floor plan, viewings, the major property portals and Friday updates.",
   "/terms-of-business": "Our terms for sellers: 1% + VAT estate agency on a 12-week agreement, auction at 1.5% + VAT, and your rights.",
   "/which-route": "Estate agent or auction? Answer five quick questions for a rough guide, then book a free valuation for both.",
