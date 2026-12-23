@@ -73,7 +73,7 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
       "What is your home worth? Get an instant online valuation: " + tag(base + "/instant-valuation", base, campaign),
       "Or book a free valuation visit and we send a written valuation within 72 hours: " + tag(base + "/book-a-valuation", base, campaign), ""])
     .concat(news && news.length ? ["New on our website:"].concat(news.map((n) => "- " + n.title + ": " + tag(n.href, base, campaign)), [""]) : [])
-    .concat(["Our first property auction is in late June 2027, and we are taking entries now: " + tag(base + "/auctions", base, campaign), "",
+    .concat(["Our first property auction is around mid 2027, and we are taking entries now: " + tag(base + "/auctions", base, campaign), "",
       "Call 0121 815 0208 or WhatsApp us on https://wa.me/441218150208, Monday to Saturday, 8am to 6pm.", "",
       foot, "Unsubscribe: " + sub.stop, "Change my area: " + sub.change, "", legal, "", data]).join("\n");
 
@@ -136,7 +136,7 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
     + btn(base + "/instant-valuation", "Instant valuation", "#ffffff", INK) + btn(base + "/book-a-valuation", "Book a free visit", INK, "#ffffff", "#ffffff")
     + "</td></tr></table>"
     + (news && news.length ? h2("New on our website") + news.map((n) => p("&#8594; " + a(n.href, n.title), "margin:0 0 10px;font-size:15px")).join("") : "")
-    + p("Our first property auction is in late June 2027, and we are taking entries now. " + a(base + "/auctions", "How our auctions work") + ".", "font-size:15px;margin-top:14px")
+    + p("Our first property auction is around mid 2027, and we are taking entries now. " + a(base + "/auctions", "How our auctions work") + ".", "font-size:15px;margin-top:14px")
     + '<div style="margin:24px 0 8px;padding:18px 0 4px;border-top:1px solid ' + LINE + '">'
     + p("Questions about your home or the market? Monday to Saturday, 8am to 6pm.", "font-size:15px;margin:0 0 12px")
     + btn("tel:+441218150208", "Call 0121 815 0208", "#ffffff", INK, INK) + wa + "</div>"

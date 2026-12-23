@@ -39,7 +39,7 @@
       "heading": "The short answer",
       "blocks": [
         {
-          "p": "If you need to sell quickly but still want a fair price, your best options are an estate agent pricing your home to sell from day one, or a traditional auction, where the buyer is legally committed when the hammer falls. A cash house-buying company is usually the fastest of all, but the discount is the price you pay for that speed."
+          "p": "If you need to sell quickly but still want a fair price, your best options are an estate agent pricing your home to sell from day one, or a traditional auction, where the buyer is legally committed when bidding ends. A cash house-buying company is usually the fastest of all, but the discount is the price you pay for that speed."
         },
         {
           "p": "Whichever route you choose, most of the waiting happens after an offer is accepted, while solicitors gather information. The government says the average home purchase takes around 120 days and one in three sales falls through. Getting your paperwork ready early is the biggest thing you control."
@@ -71,8 +71,8 @@
                 "Traditional auction",
                 "Contracts exchange on auction day, and completion usually follows about 28 days later",
                 "Set by bidding, and can be below open-market value",
-                "High: the buyer is committed when the hammer falls",
-                "Ours (first auction in late June 2027): set out on our fees page"
+                "High: the buyer is committed when bidding ends",
+                "Ours (first auction around mid 2027): set out on our fees page"
               ],
               [
                 "Modern method auction",
@@ -92,7 +92,7 @@
           }
         },
         {
-          "note": "We're an estate agency, not a cash buyer, so we have no reason to push you one way or the other. Our first online auction is in late June 2027. Until then, we'll tell you whether the open market suits your home and how to make it move quickly.",
+          "note": "We're an estate agency, not a cash buyer, so we have no reason to push you one way or the other. Our first online auction will be around mid 2027. Until then, we'll tell you whether the open market suits your home and how to make it move quickly.",
           "title": "Where we stand"
         }
       ]
@@ -202,7 +202,7 @@
     },
     {
       "q": "Is selling at auction quicker than using an estate agent?",
-      "a": "Usually, yes. At a traditional auction the buyer is legally committed when the hammer falls, so there's no waiting months for exchange. The trade-off is that the price is set by bidding on the day. Our first online auction is in late June 2027."
+      "a": "Usually, yes. At a traditional auction the buyer is legally committed when bidding ends, so there's no waiting months for exchange. The trade-off is that the price is set by bidding on the day. Our first online auction will be around mid 2027."
     },
     {
       "q": "Do I need an EPC before I put my house on the market?",
