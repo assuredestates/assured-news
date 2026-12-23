@@ -17,7 +17,7 @@
 Only postcode districts listed in site-data/reports/index.json are written.
   python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs]
 """
-import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
+import csv, io, json, os, re, sys, zipfile, datetime, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "site-data", "area")
@@ -547,6 +547,113 @@ def nhs():
     return True
 
 
+# ---------- Childcare (Ofsted early years register) ----------
+CHILDCARE_PAGE = "https://www.gov.uk/government/statistical-data-sets/childcare-providers-and-inspections-management-information"
+
+
+def childcare_csv():
+    html = get(CHILDCARE_PAGE, timeout=60).decode("utf-8", errors="replace")
+    links = re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+childcare_providers_data[^"]*\.csv)"', html)
+    if not links: print("NO CHILDCARE CSV LINK"); return None, ""
+    print("childcare file", links[0])
+    raw = get(links[0], timeout=600)
+    for enc in ("utf-8-sig", "cp1252"):
+        try: return raw.decode(enc), links[0]
+        except UnicodeDecodeError: pass
+    return raw.decode("cp1252", errors="replace"), links[0]
+
+
+def show_columns(rows, label):
+    """Prints each column with its most common values, but only for columns with few distinct values, so no
+    names, addresses or other free text reach the (public) workflow log."""
+    from collections import Counter
+    head = rows[0]
+    print(label, "rows", len(rows) - 1, "columns", len(head))
+    for i, h in enumerate(head):
+        c = Counter(r[i].strip() for r in rows[1:] if len(r) > i)
+        if len(c) <= 40: print("  [%d] %s -> %s" % (i, h, c.most_common(10)))
+        else: print("  [%d] %s -> %d distinct values" % (i, h, len(c)))
+
+
+def childcare():
+    text, src = childcare_csv()
+    if not text: return False
+    rows = list(csv.reader(io.StringIO(text)))
+    # The file can start with notes: the header is the first row naming a URN column.
+    start = next((i for i, r in enumerate(rows[:30]) if any("URN" in x for x in r)), 0)
+    rows = rows[start:]
+    show_columns(rows, "childcare")
+    return False
+
+
+# ---------- Shops, parks, pharmacies and pubs (OpenStreetMap) ----------
+PLACES_BOX = (51.95, 53.25, -3.25, -1.15)  # south, west, north, east of the counties we cover, roughly
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter"]
+PLACE_KINDS = [("s", '["shop"="supermarket"]', "Supermarket"), ("ph", '["amenity"="pharmacy"]', "Pharmacy"),
+               ("pub", '["amenity"="pub"]["name"]', None), ("p", '["leisure"="park"]["name"]', None)]
+
+
+def overpass(query):
+    last = None
+    for attempt in range(6):
+        url = OVERPASS[attempt % len(OVERPASS)]
+        try:
+            req = urllib.request.Request(url, data=("data=" + urllib.parse.quote(query)).encode(), headers=UA)
+            with urllib.request.urlopen(req, timeout=400) as r:
+                return json.load(r)
+        except Exception as e:
+            last = e
+            print("overpass retry", url, str(e)[:100])
+            import time; time.sleep(20 * (attempt + 1))
+    raise last
+
+
+def place_name(tags, fallback):
+    n = (tags.get("name") or tags.get("brand") or "").strip()
+    if not n: return fallback
+    return re.sub(r"\s+", " ", n)[:60]
+
+
+def places():
+    """site-data/area/places.json: supermarkets ("s"), pharmacies ("ph"), pubs ("pub") and named parks ("p") in and
+    around the counties we cover, as [name, lat, lng]. Source: OpenStreetMap, (c) OpenStreetMap contributors,
+    Open Database Licence (see site-data/area/PLACES-LICENCE.md)."""
+    s, w, n, e = PLACES_BOX[0], PLACES_BOX[2], PLACES_BOX[1], PLACES_BOX[3]
+    bbox = "(%s,%s,%s,%s)" % (s, w, n, e)
+    out = {"built": datetime.date.today().isoformat(), "src": "osm"}
+    for key, sel, fallback in PLACE_KINDS:
+        try:
+            j = overpass("[out:json][timeout:300];nwr%s%s;out center tags;" % (sel, bbox))
+        except Exception as ex:
+            print("NO OVERPASS for", key, str(ex)[:120]); return False
+        seen, lst = set(), []
+        for el in j.get("elements", []):
+            lat = el.get("lat") or (el.get("center") or {}).get("lat")
+            lng = el.get("lon") or (el.get("center") or {}).get("lon")
+            if lat is None or lng is None: continue
+            tags = el.get("tags") or {}
+            if tags.get("disused") or tags.get("abandoned") or tags.get("access") in ("private", "no"): continue
+            nm = place_name(tags, fallback)
+            if not nm: continue
+            k = (nm.lower(), round(lat, 3), round(lng, 3))
+            if k in seen: continue
+            seen.add(k)
+            lst.append([nm, round(lat, 5), round(lng, 5)])
+        lst.sort(key=lambda x: (x[1], x[2]))
+        print("places", key, len(lst))
+        if INSPECT:
+            for x in lst[:3]: print("  sample", x)
+        out[key] = lst
+        import time; time.sleep(5)
+    if len(out.get("s", [])) < 300 or len(out.get("p", [])) < 300:
+        print("TOO FEW PLACES, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "places.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -557,5 +664,7 @@ if __name__ == "__main__":
     ok4 = ofsted(ds) if not only or "ofsted" in only else False
     ok5 = air() if not only or "air" in only else False
     ok6 = nhs() if not only or "nhs" in only else False
-    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6):
+    ok7 = childcare() if not only or "childcare" in only else False
+    ok8 = places() if not only or "places" in only else False
+    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8):
         sys.exit(1)
