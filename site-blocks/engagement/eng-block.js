@@ -8,7 +8,15 @@ DY1:"Dudley",DY2:"Netherton",DY3:"Sedgley and Gornal",DY4:"Tipton",DY5:"Brierley
 ST1:"Hanley",ST2:"Bucknall and Abbey Hulton",ST3:"Longton",ST4:"Stoke and Trent Vale",ST5:"Newcastle-under-Lyme",ST6:"Burslem and Tunstall",ST7:"Kidsgrove and Talke",ST8:"Biddulph",ST9:"Werrington and Endon",ST10:"Cheadle",ST11:"Blythe Bridge",ST12:"Barlaston",ST13:"Leek",ST14:"Uttoxeter",ST15:"Stone",ST16:"Stafford north",ST17:"Stafford south",ST18:"Villages around Stafford",ST19:"Penkridge",ST20:"Gnosall",ST21:"Eccleshall",
 WS1:"Walsall town",WS2:"Walsall west",WS3:"Bloxwich and Pelsall",WS4:"Rushall",WS5:"Walsall south",WS6:"Cheslyn Hay and Great Wyrley",WS7:"Burntwood and Chasetown",WS8:"Brownhills",WS9:"Aldridge",WS10:"Darlaston and Wednesbury",WS11:"Cannock",WS12:"Hednesford and Heath Hayes",WS13:"Lichfield north",WS14:"Lichfield south",WS15:"Rugeley",
 WV1:"Wolverhampton city centre",WV2:"Blakenhall",WV3:"Compton and Finchfield",WV4:"Penn",WV5:"Wombourne",WV6:"Tettenhall",WV7:"Albrighton",WV8:"Codsall",WV9:"Pendeford",WV10:"Bushbury and Fallings Park",WV11:"Wednesfield",WV12:"Willenhall",WV13:"Willenhall",WV14:"Bilston and Coseley",
-DE13:"Villages around Burton",DE14:"Burton town",DE15:"Stapenhill and Winshill"};
+DE13:"Villages around Burton",DE14:"Burton town",DE15:"Stapenhill and Winshill",
+// Added 23 Dec 2026: the 57 districts in Shropshire, Worcestershire and south Warwickshire that have a /house-prices/ report
+// (names as in site-data/reports/index.json).
+B49:"Alcester",B50:"Bidford-on-Avon",B60:"Bromsgrove and Lickey End",B61:"Bromsgrove north and Catshill",B80:"Studley",B95:"Henley-in-Arden",B96:"Astwood Bank and Feckenham",B97:"Redditch west and Webheath",B98:"Redditch east and Church Hill",CV36:"Shipston-on-Stour",
+DY10:"Kidderminster east and Cookley",DY11:"Kidderminster west and Hartlebury",DY12:"Bewdley",DY13:"Stourport-on-Severn",DY14:"Cleobury Mortimer and Far Forest",
+SY1:"Shrewsbury town centre and north",SY2:"Shrewsbury east and Monkmoor",SY3:"Shrewsbury south and west, and Bayston Hill",SY4:"Wem, Baschurch and Shawbury",SY5:"Pontesbury and Minsterley",SY6:"Church Stretton",SY7:"Craven Arms and Clun",SY8:"Ludlow",SY10:"Oswestry south and Morda",SY11:"Oswestry, Gobowen and St Martin's",SY12:"Ellesmere",SY13:"Whitchurch and Prees",
+TF1:"Wellington and Hadley",TF2:"Donnington, St Georges and Priorslee",TF3:"Telford town centre and Stirchley",TF4:"Dawley and Lawley",TF5:"Admaston and Shawbirch",TF6:"High Ercall and Allscott",TF7:"Madeley and Sutton Hill, Telford",TF8:"Ironbridge and Coalbrookdale",TF9:"Market Drayton",TF10:"Newport",TF11:"Shifnal",TF12:"Broseley",TF13:"Much Wenlock",
+WR1:"Worcester city centre",WR2:"Worcester west, Rushwick and Powick",WR3:"Worcester north and Fernhill Heath",WR4:"Worcester east and Warndon",WR5:"Worcester south, Kempsey and Whittington",WR6:"Martley and the Teme Valley",WR7:"Inkberrow and Crowle",WR8:"Upton upon Severn",WR9:"Droitwich Spa",WR10:"Pershore",WR11:"Evesham",WR12:"Broadway",WR13:"Colwall, Welland and outer Malvern",WR14:"Great Malvern",WR15:"Tenbury Wells",
+WV15:"Bridgnorth east and Alveley",WV16:"Bridgnorth west and Highley"};
 // Town page for each district (first match wins), so a result can link to its local page.
 const ENG_TOWN_OF = [[/^B(9[0-4])$/, "solihull", "Solihull"], [/^B(7[2-6])$/, "sutton-coldfield", "Sutton Coldfield"], [/^B(7[7-9])$/, "tamworth", "Tamworth"], [/^B(6[2-9]|7[01])$/, "west-bromwich", "West Bromwich"], [/^B\d{1,2}$/, "birmingham", "Birmingham"],
   [/^CV([1-7])$/, "coventry", "Coventry"], [/^CV(1[0-2])$/, "nuneaton", "Nuneaton"], [/^CV(2[1-3])$/, "rugby", "Rugby"], [/^CV(3[1-4])$/, "leamington-spa", "Leamington Spa"], [/^CV/, "warwickshire", "Warwickshire"],
@@ -31,7 +39,13 @@ function engRow(r, d) {
   const no = [engTitle(r[7]), engTitle(r[6])].filter(Boolean).join(", ");
   return { date: String(r[0]).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), price: r[1], addr: [no, engTitle(r[8])].filter(Boolean).join(/^\d/.test(r[6] || "") || !r[6] ? " " : ", "), pc: d + " " + r[2], type: ENG_TYPES[r[3]] || "", ten: r[4] === "L" ? "Leasehold" : "Freehold", nb: !!r[5] };
 }
-function engTownOf(d) { for (const [re, slug, label] of ENG_TOWN_OF) if (re.test(d)) return [slug, label]; return null; }
+// The 57 districts added on 23 Dec 2026 have no /estate-agents- town page: each links to the /house-prices/ report of
+// its town or county instead (the same town as in site-data/reports/index.json), and never falls into a rule above.
+const ENG_REPORT_OF = [[/^B6[01]$/, "bromsgrove", "Bromsgrove"], [/^B9[78]$/, "redditch", "Redditch"], [/^DY1[01]$/, "kidderminster", "Kidderminster"], [/^(B49|B50|B80|B95|CV36)$/, "warwickshire", "Warwickshire"],
+  [/^WR[1-5]$/, "worcester", "Worcester"], [/^(B96|DY1[23]|WR([6-9]|1[0-5]))$/, "worcestershire", "Worcestershire"], [/^SY[1-3]$/, "shrewsbury", "Shrewsbury"], [/^TF([1-5]|7)$/, "telford", "Telford"],
+  [/^(DY14|SY([4-8]|1[0-3])|TF([689]|1[0-3])|WV1[56])$/, "shropshire", "Shropshire"]];
+function engReportOf(d) { for (const [re, slug, label] of ENG_REPORT_OF) if (re.test(d)) return [slug, label]; return null; }
+function engTownOf(d) { if (engReportOf(d)) return null; for (const [re, slug, label] of ENG_TOWN_OF) if (re.test(d)) return [slug, label]; return null; }
 // q: what the visitor typed. load(district) -> {d, u, s:[rows]} or null.
 async function engLookup(q, load) {
   const v = String(q || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -41,7 +55,8 @@ async function engLookup(q, load) {
   const f = await load(d);
   if (!f || !f.s) return { error: "source" };
   const rows = f.s, latest = f.u || rows[0][0], from12 = engYmdBack(latest, 12), sectorKey = inw ? inw[0] : "";
-  const out = { query: inw ? d + " " + inw : d, district: d, name: ENG_NAMES[d], upd: String(latest).slice(0, 6).replace(/^(\d{4})(\d\d)$/, "$1-$2"), town: engTownOf(d) };
+  const out = { query: inw ? d + " " + inw : d, district: d, name: ENG_NAMES[d], upd: String(latest).slice(0, 6).replace(/^(\d{4})(\d\d)$/, "$1-$2"), town: engTownOf(d) }, rep = engReportOf(d);
+  if (rep) out.rep = rep;
   out.dist = engStats(rows, from12);
   const yrs = {}; for (const r of rows) if (r[9] === "A" && "DSTF".includes(r[3])) (yrs[Math.floor(r[0] / 10000)] = yrs[Math.floor(r[0] / 10000)] || []).push(r[1]);
   out.years = Object.keys(yrs).sort().map((y) => [+y, engMed(yrs[y]), yrs[y].length]);
@@ -116,7 +131,7 @@ var y0=yr&&yr[0],y1=yr&&yr[yr.length-1];h+='<div><span>'+(yr?'Middle price in '+
 var b=bars(st);if(b)h+='<p class="eg-sub">Middle price by type of home, '+esc(stName)+'</p>'+b;
 var tabs=[];if(d.exact)tabs.push(['In '+d.query,d.exact]);if(d.street)tabs.push(['On '+d.street.name,d.street.rows]);tabs.push([d.exact?'Nearby in '+d.sector:'Latest in '+d.district,d.near]);
 h+='<div class="eg-tabs" role="tablist">'+tabs.map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(t[0])+' ('+t[1].length+')</button>'}).join('')+'</div>'+tabs.map(function(t,i){return '<div class="eg-pane" '+(i?'hidden':'')+'>'+list(t[1])+'</div>'}).join('');
-h+='<div class="eg-next"><a class="p" href="/sell"><b>Get a figure for your home</b><span>Free written valuation within one working day</span></a>'+(d.town?'<a href="/estate-agents-'+d.town[0]+'"><b>The '+esc(d.town[1])+' market</b><span>Prices postcode by postcode</span></a>':'')+'<a href="/calculators"><b>What would you keep?</b><span>Selling costs and stamp duty calculators</span></a></div>';
+h+='<div class="eg-next"><a class="p" href="/sell"><b>Get a figure for your home</b><span>Free written valuation within one working day</span></a>'+(d.town||d.rep?'<a href="'+(d.town?'/estate-agents-'+d.town[0]:'/house-prices/'+d.rep[0])+'"><b>The '+esc((d.town||d.rep)[1])+' market</b><span>Prices postcode by postcode</span></a>':'')+'<a href="/calculators"><b>What would you keep?</b><span>Selling costs and stamp duty calculators</span></a></div>';
 h+='<p class="eg-note">These are recorded sale prices, not valuations. Condition, size and extensions move prices a long way within one street, and sales take a few weeks to a few months to appear. The middle price is the one in the middle when all sales are lined up, so a few very high or low sales do not pull it about. Contains HM Land Registry data \\u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>';
 r.innerHTML=h;r.hidden=false;var tb=r.querySelectorAll('.eg-tabs button'),pn=r.querySelectorAll('.eg-pane');for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){var k=+this.getAttribute('data-i');for(var j=0;j<tb.length;j++){tb[j].setAttribute('aria-selected',j===k);pn[j].hidden=j!==k}});
 try{if(window.umami)umami.track('Price check',{area:d.district})}catch(e){}}

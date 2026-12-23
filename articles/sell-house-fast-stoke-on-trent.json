@@ -78,7 +78,7 @@
                 "Modern method auction",
                 "About 56 days to complete after the auction",
                 "Set by bidding",
-                "Good: the buyer pays a non-refundable reservation fee",
+                "Good: the buyer pays a reservation fee, refunded only if the seller pulls out or misses the exchange date",
                 "Ours: set out on our fees page"
               ],
               [
@@ -190,7 +190,7 @@
       "heading": "Selling with us in Stoke-on-Trent",
       "blocks": [
         {
-          "p": "We value your home within 72 hours, with a written report, a recommended asking price and a realistic timetable. Our fee is 1.2% including VAT, paid only when you sell, with nothing to pay upfront. See our [Stoke-on-Trent estate agents page](/estate-agents-stoke-on-trent) or [our fees](/fees)."
+          "p": "We give you a written valuation within 72 hours of our visit, with a recommended asking price and a realistic timetable. Our fee is 1.2% including VAT, paid only when you sell, with nothing to pay upfront. See our [Stoke-on-Trent estate agents page](/estate-agents-stoke-on-trent) or [our fees](/fees)."
         }
       ]
     }

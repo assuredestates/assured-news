@@ -1,0 +1,18 @@
+[
+ {
+  "old": "DE15:\"Stapenhill and Winshill\"};",
+  "new": "DE15:\"Stapenhill and Winshill\",\n// Added 23 Dec 2026: the 57 districts in Shropshire, Worcestershire and south Warwickshire that have a /house-prices/ report\n// (names as in site-data/reports/index.json).\nB49:\"Alcester\",B50:\"Bidford-on-Avon\",B60:\"Bromsgrove and Lickey End\",B61:\"Bromsgrove north and Catshill\",B80:\"Studley\",B95:\"Henley-in-Arden\",B96:\"Astwood Bank and Feckenham\",B97:\"Redditch west and Webheath\",B98:\"Redditch east and Church Hill\",CV36:\"Shipston-on-Stour\",\nDY10:\"Kidderminster east and Cookley\",DY11:\"Kidderminster west and Hartlebury\",DY12:\"Bewdley\",DY13:\"Stourport-on-Severn\",DY14:\"Cleobury Mortimer and Far Forest\",\nSY1:\"Shrewsbury town centre and north\",SY2:\"Shrewsbury east and Monkmoor\",SY3:\"Shrewsbury south and west, and Bayston Hill\",SY4:\"Wem, Baschurch and Shawbury\",SY5:\"Pontesbury and Minsterley\",SY6:\"Church Stretton\",SY7:\"Craven Arms and Clun\",SY8:\"Ludlow\",SY10:\"Oswestry south and Morda\",SY11:\"Oswestry, Gobowen and St Martin's\",SY12:\"Ellesmere\",SY13:\"Whitchurch and Prees\",\nTF1:\"Wellington and Hadley\",TF2:\"Donnington, St Georges and Priorslee\",TF3:\"Telford town centre and Stirchley\",TF4:\"Dawley and Lawley\",TF5:\"Admaston and Shawbirch\",TF6:\"High Ercall and Allscott\",TF7:\"Madeley and Sutton Hill, Telford\",TF8:\"Ironbridge and Coalbrookdale\",TF9:\"Market Drayton\",TF10:\"Newport\",TF11:\"Shifnal\",TF12:\"Broseley\",TF13:\"Much Wenlock\",\nWR1:\"Worcester city centre\",WR2:\"Worcester west, Rushwick and Powick\",WR3:\"Worcester north and Fernhill Heath\",WR4:\"Worcester east and Warndon\",WR5:\"Worcester south, Kempsey and Whittington\",WR6:\"Martley and the Teme Valley\",WR7:\"Inkberrow and Crowle\",WR8:\"Upton upon Severn\",WR9:\"Droitwich Spa\",WR10:\"Pershore\",WR11:\"Evesham\",WR12:\"Broadway\",WR13:\"Colwall, Welland and outer Malvern\",WR14:\"Great Malvern\",WR15:\"Tenbury Wells\",\nWV15:\"Bridgnorth east and Alveley\",WV16:\"Bridgnorth west and Highley\"};"
+ },
+ {
+  "old": "function engTownOf(d) { for (const [re, slug, label] of ENG_TOWN_OF) if (re.test(d)) return [slug, label]; return null; }",
+  "new": "// The 57 districts added on 23 Dec 2026 have no /estate-agents- town page: each links to the /house-prices/ report of\n// its town or county instead (the same town as in site-data/reports/index.json), and never falls into a rule above.\nconst ENG_REPORT_OF = [[/^B6[01]$/, \"bromsgrove\", \"Bromsgrove\"], [/^B9[78]$/, \"redditch\", \"Redditch\"], [/^DY1[01]$/, \"kidderminster\", \"Kidderminster\"], [/^(B49|B50|B80|B95|CV36)$/, \"warwickshire\", \"Warwickshire\"],\n  [/^WR[1-5]$/, \"worcester\", \"Worcester\"], [/^(B96|DY1[23]|WR([6-9]|1[0-5]))$/, \"worcestershire\", \"Worcestershire\"], [/^SY[1-3]$/, \"shrewsbury\", \"Shrewsbury\"], [/^TF([1-5]|7)$/, \"telford\", \"Telford\"],\n  [/^(DY14|SY([4-8]|1[0-3])|TF([689]|1[0-3])|WV1[56])$/, \"shropshire\", \"Shropshire\"]];\nfunction engReportOf(d) { for (const [re, slug, label] of ENG_REPORT_OF) if (re.test(d)) return [slug, label]; return null; }\nfunction engTownOf(d) { if (engReportOf(d)) return null; for (const [re, slug, label] of ENG_TOWN_OF) if (re.test(d)) return [slug, label]; return null; }"
+ },
+ {
+  "old": "town: engTownOf(d) };",
+  "new": "town: engTownOf(d) }, rep = engReportOf(d);\n  if (rep) out.rep = rep;"
+ },
+ {
+  "old": "(d.town?'<a href=\"/estate-agents-'+d.town[0]+'\"><b>The '+esc(d.town[1])+' market</b>",
+  "new": "(d.town||d.rep?'<a href=\"'+(d.town?'/estate-agents-'+d.town[0]:'/house-prices/'+d.rep[0])+'\"><b>The '+esc((d.town||d.rep)[1])+' market</b>"
+ }
+]

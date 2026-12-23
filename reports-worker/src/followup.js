@@ -4,7 +4,8 @@
 // hands each email back to the main site when it is due. The main site builds and sends the email itself.
 //
 //   POST /house-prices/fu/add    from the main site only (signed): remember one follow-up
-//   GET  /house-prices/fu/stop   the unsubscribe link in the emails (signed): stop it, and never add that address again
+//   GET  /house-prices/fu/stop   the unsubscribe link in the emails (signed): a page with one Unsubscribe button
+//   POST /house-prices/fu/stop   the press of that button: stop it, and never add that address again
 //   run()                        called now and then from ordinary page views: sends what is due
 //
 // What is kept, and for how long:
@@ -77,10 +78,24 @@ export async function add(env, req, now = Date.now()) {
 
 export const stopUrl = async (env, base, h) => base + "/house-prices/fu/stop?h=" + h + "&s=" + (await sign(env, "stop|" + h));
 
-// The unsubscribe link. Opening it is enough (no form to fill in). True when the link is genuine.
+// Is this a genuine unsubscribe link? Changes nothing. Opening the link (GET) only shows a page with one button:
+// many company mail systems open every link in an email to scan it, and that must not unsubscribe anyone.
+export async function stopCheck(env, url) {
+  const h = String(url.searchParams.get("h") || "");
+  return !!env.PD && /^[0-9a-f]{40}$/.test(h) && (await verify(env, "stop|" + h, url.searchParams.get("s")));
+}
+// What opening the link (GET) shows. Changes nothing. false = not genuine; "ask" = show the Unsubscribe button;
+// true = this address has already stopped the follow-up, so the page says so and does not ask a second time.
+// If the store cannot be read just now, a genuine link still gets the button.
+export async function stopState(env, url) {
+  if (!(await stopCheck(env, url))) return false;
+  return (await env.PD.get("fx:" + url.searchParams.get("h")).catch(() => null)) ? true : "ask";
+}
+// The unsubscribe itself: index.js calls it for the press of the button (a POST), which is also what a mail
+// program's own one-click unsubscribe sends. True when the link is genuine.
 export async function stop(env, url) {
   const h = String(url.searchParams.get("h") || "");
-  if (!env.PD || !/^[0-9a-f]{40}$/.test(h) || !(await verify(env, "stop|" + h, url.searchParams.get("s")))) return false;
+  if (!(await stopCheck(env, url))) return false;
   await env.PD.put("fx:" + h, "1");
   const key = await env.PD.get("fp:" + h);
   if (key && /^fu:\d{8}:[0-9a-f]{16}$/.test(key)) await env.PD.delete(key);
