@@ -5,7 +5,7 @@ the `assured-news` Worker in `worker/`). It never changes the main site Worker.
 
 | Address | What it is |
 | --- | --- |
-| `/market-reports` | Hub: every report, with a table of towns and a list of postcodes |
+| `/market-reports` | Hub: every report, with a price chart and a card for each town and county, and the postcodes in one closed section |
 | `/house-prices/<town>` | 20 town and county reports, for example `/house-prices/stoke-on-trent` |
 | `/house-prices/<postcode>` | Postcode reports, for example `/house-prices/st4` (a postcode needs 20 sales in a year) |
 | `/house-valuation-<town>` | 20 pages on how to find out what a home is worth, one per town and county |
