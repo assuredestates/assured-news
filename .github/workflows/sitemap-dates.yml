@@ -1,0 +1,30 @@
+name: Sitemap dates (real last-changed dates for /sitemap.xml)
+# Reads every page in the main sitemap and moves its date only when the words on the page change.
+# Runs before the IndexNow job (06:17 UTC), which sends pages with a fresh date to Bing.
+on:
+  schedule:
+    - cron: "40 5 * * *"   # every day 05:40 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-dates
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/sitemap-dates/update.py
+      - name: Save
+        run: |
+          git config user.name "sitemap-dates bot"
+          git config user.email "sitemap-dates@users.noreply.github.com"
+          git add site-data/sitemap-dates.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Sitemap dates: pages whose words changed"
+          git pull --rebase
+          git push

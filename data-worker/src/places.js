@@ -8,6 +8,13 @@ import { streetPoints, middle, metres, miles } from "./geo.js";
 
 export const PLACE_KINDS = ["s", "p", "ph", "pub"]; // supermarkets, parks, pharmacies, pubs
 export const PL_R = 1, PL_MAX = 3; // count within 1 mile of a town's centre; list nothing over 3 miles away
+export const AE_MAX = 25; // hospitals with a full A&E ("ae", matched by name in the area-data build): the nearest within 25 miles
+// Map names that don't say which town the hospital is in.
+export const AE_SHOW = {
+  "County Hospital": "County Hospital, Stafford", "Queen's Hospital": "Queen's Hospital, Burton", "Queen Elizabeth Hospital": "Queen Elizabeth Hospital Birmingham",
+  "Alexandra Hospital": "Alexandra Hospital, Redditch", "Princess Royal Hospital": "Princess Royal Hospital, Telford", "Leighton Hospital": "Leighton Hospital, Crewe",
+};
+const aeList = (list) => list.map((x) => [AE_SHOW[x[0]] || x[0], x[1], x[2]]);
 
 const mi1 = (m) => Math.round(miles(m) * 10) / 10;
 
@@ -31,12 +38,13 @@ export async function placesFor(env, place, fetchImpl) {
   const v = { name: place.name, r: PL_R, built: data.built || "" };
   let any = false;
   for (const k of PLACE_KINDS) { v[k] = nearestPlaces(data[k], c); if (v[k].near.length) any = true; }
+  if (Array.isArray(data.ae)) { const ae = nearestPlaces(aeList(data.ae), c, 2, AE_MAX, 0); if (ae.near.length) v.ae = ae.near; }
   return any ? v : { none: true };
 }
 
 // A street page: the single nearest of each, from the middle of the street's postcodes. Kept 30 days.
 export async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const key = "places:" + d + ":" + slug;
+  const key = "places3:" + d + ":" + slug; // 3: nearest A&E added (23 Dec 2026; places2 was written from the old cached file)
   const rec = await kvGet(env, key);
   if (isFresh(rec, 30)) return rec.v;
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
@@ -48,6 +56,10 @@ export async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) 
   for (const k of PLACE_KINDS) {
     const x = nearestPlaces(data[k], at, 1, 5, 0.5);
     if (x.near.length) near[k] = { n: x.near[0].n, mi: x.near[0].mi, c: x.n };
+  }
+  if (Array.isArray(data.ae)) {
+    const ae = nearestPlaces(aeList(data.ae), at, 1, AE_MAX, 0);
+    if (ae.near.length) near.ae = { n: ae.near[0].n, mi: ae.near[0].mi };
   }
   if (nhs && Array.isArray(nhs.g)) {
     const g = nearestPlaces(nhs.g, at, 1, 5, 1);
