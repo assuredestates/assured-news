@@ -14,7 +14,7 @@ import { commercialRents } from "./comrents.js";
 import { WHO_PM25, centreFor, practicesNear, NHS_R } from "./area.js";
 
 export const TOPIC_ROOT = "/local-data";
-const PAGE_CACHE_V = "4"; // 4: council tax wording, chart colours (23 Dec 2026)
+const PAGE_CACHE_V = "5"; // 5: school totals, station counts, college results (23 Dec 2026)
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const n0 = (x) => Number(x).toLocaleString("en-GB");
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -46,9 +46,14 @@ function ugNote(uo) {
 
 // Report cards (from November 2025) grade each area; older inspections gave one overall grade. Same wording as the
 // schools tables on the area pages.
+// Sixth form and adult colleges are inspected under the further education rules, so they have no school result here.
+export const isCollege = (s) => s.p === "16" || /^(16|19)-/.test(String(s.a || ""));
+const noResult = (s) => (isCollege(s) ? "Inspected as a college: see Ofsted" : "Not inspected yet");
+// Ofsted's own short codes in a later check, in plain words.
+const plainCheck = (uo) => String(uo).replace(/ - S5 Next$/, "").replace(/\s*\(Improving\)/i, ", with signs of improvement").replace(/\s*\(Concerns\)/i, ", with some concerns");
 export function ofstedText(s) {
   const o = s.o;
-  if (!o) return "Not inspected yet";
+  if (!o) return noResult(s);
   let txt = "", last = "";
   if (o.rc && (!o.od || o.rc >= o.od)) {
     const n = {};
@@ -61,8 +66,8 @@ export function ofstedText(s) {
   } else if (o.od) {
     txt = "Inspected " + monYr(o.od) + (o.qe ? ": quality of education " + o.qe : ""); last = o.od;
   }
-  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + o.uo.replace(/ - S5 Next$/, "");
-  return txt || "Not inspected yet";
+  if (o.ud && o.uo && o.ud > last) txt = txt ? txt + ", " + ugNote(o.uo) + " (" + o.ud.slice(0, 4) + ")" : "Checked " + monYr(o.ud) + ": " + plainCheck(o.uo);
+  return txt || noResult(s);
 }
 
 // The latest result in one word, for the town comparison: "rc" for a report card; otherwise the overall grade, or,
@@ -83,7 +88,7 @@ const ofstedLink = (u) => "https://www.ofsted.gov.uk/inspection-reports/find-ins
 export function schoolRows(list) {
   // School names are plain text here (the page lists hundreds); the Ofsted result links to the school's reports.
   return list.map((s) => "<tr><td>" + esc(s.n) + "</td><td>" + esc(schoolKind(s)) +
-    "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="tp-of">' +
+    "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : '<span class="tp-na">Not given</span>') + '</td><td class="tp-of">' +
     (s.o ? '<a href="' + ofstedLink(s.u) + '" rel="noopener">' + esc(ofstedText(s)) + "</a>" : esc(ofstedText(s))) + "</td></tr>").join("");
 }
 const SCHOOL_HEAD = '<table class="tp-tb tp-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
@@ -99,6 +104,8 @@ function schoolsMain(data) {
   const towns = data.towns || [];
   let tot = { sec: 0, pri: 0 };
   for (const t of towns) { tot.sec += t.count.secondary; tot.pri += t.count.primary; }
+  // A school on the edge of two towns is listed under both, but counted once in the total.
+  if (data.total) tot = { sec: data.total.secondary, pri: data.total.primary };
   let h = '<p class="lede">Every state secondary school in the ' + towns.length + " main towns we cover, with its latest Ofsted result, and the primary schools on request. " + n0(tot.sec) + " secondary and " + n0(tot.pri) + " primary schools in all, updated monthly from the Department for Education and Ofsted.</p>";
   h += jump(towns);
   h += '<h2 id="compare">Compare towns</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Secondary</th><th>Primary</th><th>Good or better*</th><th>New report cards</th></tr></thead><tbody>';
@@ -135,6 +142,9 @@ export async function primaryHtml(env, slug, fetchImpl) {
 }
 
 // ---------- Stations ----------
+const miTxt = (mi) => (mi < 0.1 ? "under 0.1" : mi.toFixed(1));
+// Older files only kept the nearest six, so "6 or more" until the monthly rebuild stores the full count.
+const railCount = (t) => (t.railN != null ? String(t.railN) : (t.rail || []).length >= 6 ? "6 or more" : String((t.rail || []).length));
 function stationsMain(data) {
   const towns = (data.towns || []).filter((t) => (t.rail && t.rail.length) || (t.tram && t.tram.length));
   let h = '<p class="lede">The nearest train stations and tram stops to the centre of each main town we cover, with straight-line distances. Handy if you commute, or are buying near a station.</p>';
@@ -142,13 +152,13 @@ function stationsMain(data) {
   h += '<h2 id="compare">Nearest station to each town centre</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Nearest station</th><th>Miles</th><th>Stations within 4 miles</th></tr></thead><tbody>';
   for (const t of towns) {
     const r = (t.rail || [])[0];
-    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? r.mi.toFixed(1) : "") + "</td><td>" + (t.rail || []).length + "</td></tr>";
+    h += '<tr><td><a href="#' + esc(t.slug) + '">' + esc(t.name) + "</a></td><td>" + (r ? esc(r.n) : "None close by") + "</td><td>" + (r ? miTxt(r.mi) : "") + "</td><td>" + railCount(t) + "</td></tr>";
   }
   h += "</tbody></table></div>";
   for (const t of towns) {
     h += '<section class="tp-town" id="' + esc(t.slug) + '"><h2>Stations near ' + esc(t.name) + "</h2>";
-    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
-    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + s.mi.toFixed(1) + " miles</span></li>").join("") + "</ul>";
+    if (t.rail && t.rail.length) h += '<ul class="tp-st">' + t.rail.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + miTxt(s.mi) + " miles</span></li>").join("") + "</ul>";
+    if (t.tram && t.tram.length) h += '<p class="tp-sub">West Midlands Metro tram stops</p><ul class="tp-st">' + t.tram.map((s) => "<li><b>" + esc(s.n) + "</b><span>" + miTxt(s.mi) + " miles</span></li>").join("") + "</ul>";
     h += '<p class="tp-down"><a href="/house-prices/' + esc(t.slug) + '">' + esc(t.name) + " house prices and local facts</a></p></section>";
   }
   h += '<p class="tp-src">Distances are in a straight line from the middle of each town, so the walk or drive is longer. For times and fares, see <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail</a> and <a href="https://westmidlandsmetro.com/" target="_blank" rel="noopener">West Midlands Metro</a>. Source: Department for Transport, NaPTAN. Open Government Licence. Updated ' + esc(monthYear(data.built)) + ".</p>";
@@ -199,7 +209,11 @@ function airMain(air) {
   const col = (v) => { const d = Math.round((v - eng) * 10) / 10; return d >= 0.2 ? "#a3573a" : d <= -0.2 ? "#2f4558" : "#8a96a3"; };
   const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
   let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + ' µg/m³ in ' + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
-  h += '<p>Cleanest: <b>' + esc(sorted[0].n) + "</b> (" + sorted[0].v.toFixed(1) + "). Highest: <b>" + esc(sorted[sorted.length - 1].n) + "</b> (" + sorted[sorted.length - 1].v.toFixed(1) + "). Lower is better.</p>";
+  // Name every council that shares the lowest or highest figure (to one decimal place, as shown).
+  const same = (x) => sorted.filter((y) => y.v.toFixed(1) === x.v.toFixed(1)).map((y) => y.n).sort();
+  const listed = (ns) => "<b>" + (ns.length > 1 ? ns.slice(0, -1).map(esc).join(", ") + " and " + esc(ns[ns.length - 1]) : esc(ns[0])) + "</b>";
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+  h += "<p>Cleanest: " + listed(same(best)) + " (" + best.v.toFixed(1) + "). Highest: " + listed(same(worst)) + " (" + worst.v.toFixed(1) + "). Lower is better.</p>";
   for (const [county] of AIR_COUNCILS) {
     const rows = all.filter((x) => x.county === county).sort((a, b) => a.v - b.v);
     if (!rows.length) continue;
@@ -524,7 +538,7 @@ export async function topicPage(env, ctx, path, fetchImpl) {
   if (!slug) {
     const [sch, towns, rates, ct] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx), dataJson(env, "topics/ctax.json", fetchImpl)]);
     const facts = {};
-    if (sch) { let n = 0; for (const t of sch.towns) n += t.count.secondary + t.count.primary; facts.schools = n0(n) + " schools in " + sch.towns.length + " towns"; }
+    if (sch) { let n = 0; for (const t of sch.towns) n += t.count.secondary + t.count.primary; if (sch.total) n = sch.total.secondary + sch.total.primary; facts.schools = n0(n) + " schools in " + sch.towns.length + " towns"; }
     if (towns) facts.stations = towns.towns.length + " towns";
     if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
     if (ct && ct.la) facts["council-tax"] = Object.keys(ct.la).length + " council areas, " + ct.year;

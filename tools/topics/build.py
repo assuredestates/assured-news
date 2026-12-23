@@ -33,7 +33,7 @@ def towns():
         if t.get("county"):
             continue
         tj = load("reports/town/%s.json" % t["slug"])
-        out.append({"slug": t["slug"], "name": t["name"], "dists": [d["d"] for d in tj.get("dists", []) if d.get("d")]})
+        out.append({"slug": t["slug"], "name": t["name"], "dists": [d["d"] for d in tj.get("dists", []) if d.get("d") and d.get("core", True)]})
     return sorted(out, key=lambda x: x["name"])
 
 
@@ -57,6 +57,7 @@ def build_schools(ts):
     primary/<town>.json: the primary schools, loaded only when a visitor asks for them."""
     built = date.today().isoformat()
     res = {"built": built, "towns": []}
+    all_sec, all_pri = set(), set()  # page totals count each school once, even where two towns share it
     for t in ts:
         seen, rows = set(), []
         for d in t["dists"]:
@@ -78,6 +79,9 @@ def build_schools(ts):
         res["towns"].append({"slug": t["slug"], "name": t["name"], "sec": sec, "special": spc,
                              "count": {"primary": len(pri), "secondary": len(sec), "special": len(spc), "nursery": nur}})
         write("primary/%s.json" % t["slug"], {"built": built, "name": t["name"], "schools": pri}, quiet=True)
+        all_sec.update(s["u"] for s in sec)
+        all_pri.update(s["u"] for s in pri)
+    res["total"] = {"secondary": len(all_sec), "primary": len(all_pri)}
     return res
 
 
@@ -103,6 +107,8 @@ def build_towns(ts):
         row = {"slug": t["slug"], "name": t["name"]}
         if tr.get("rail") or tr.get("tram"):
             row["rail"], row["tram"] = tr.get("rail", []), tr.get("tram", [])
+            if isinstance(tr.get("railN"), int):
+                row["railN"] = tr["railN"]
         if cr.get("month") and isinstance(cr.get("n"), int):
             row["crime"] = {k: cr.get(k) for k in ("month", "n", "cats", "prevMonth", "prev")}
         res["towns"].append(row)

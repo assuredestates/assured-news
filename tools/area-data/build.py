@@ -449,9 +449,15 @@ def tidy_name(n):
     t = " ".join(out)
     for pat, rep in ((r"\bH/Ctr\b\.?", "Health Centre"), (r"\bHc\b", "Health Centre"), (r"\bCtr\b\.?", "Centre"),
                      (r"\bPract\b\.?", "Practice"), (r"\bMed\b\.?", "Medical"), (r"\bSurg\b\.?", "Surgery"),
-                     (r"\bHlth\b\.?", "Health"), (r"\bRd\b\.?", "Road"), (r"\bSt\b\.?$", "Street")):
+                     (r"\bHlth\b\.?", "Health"), (r"\bRd\b\.?", "Road"), (r"\bSt\b\.?$", "Street"),
+                     (r"\bFam\.?\s*Hth\.?\s*Centre\b", "Family Health Centre"), (r"\bPct\b", "PCT")):
         t = re.sub(pat, rep, t, flags=re.I)
-    return re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+", " ", t).strip()
+    # A doctor's initials after the surname stay in capitals: "Dr Arora Rk" -> "Dr Arora RK".
+    m = re.match(r"^(.*\bDr [A-Z][A-Za-z'-]+) ([A-Za-z]{1,2})$", t)
+    if m and m.group(2).lower() not in SMALL:
+        t = m.group(1) + " " + m.group(2).upper()
+    return t
 
 
 GENERIC_DENTAL = re.compile(r"^(the )?dental (surgery|practice|centre|clinic)s?$", re.I)

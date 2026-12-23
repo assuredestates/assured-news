@@ -6,7 +6,7 @@ import { fetchWithTimeout, cleanDistrict } from "./util.js";
 const MEM = new Map();
 
 // Bump to make every copy of the data files kept at the edge (up to a day) be fetched again, e.g. after new fields.
-export const DATA_CACHE_V = "3"; // 2: Ofsted results added to the schools files (21 Dec 2026); 3: A&E added to places.json (23 Dec 2026)
+export const DATA_CACHE_V = "4"; // 2: Ofsted results added to the schools files (21 Dec 2026); 3: A&E added to places.json (23 Dec 2026); 4: schools.json total, tidier GP names (23 Dec 2026)
 
 export async function dataJson(env, path, fetchImpl) {
   // AREA_URL (optional) points the monthly area files somewhere else, e.g. a branch before it is merged.

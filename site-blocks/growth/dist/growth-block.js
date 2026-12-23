@@ -218,7 +218,7 @@ function GF_SCRIPT(SK) {
     var h = a.getAttribute("href"), v = f.getAttribute("data-v");
     var mine = (v === "seller" || v === "appraisal") ? (h === "/sell#form" || (v === "appraisal" && h === "/auctions/appraisal")) : (v === "buyer" && (h === "/register" || h === "/register#buyer"));
     if (!mine) return;
-    e.preventDefault(); go(null);
+    e.preventDefault(); try { history.pushState({ aeGf: 1 }, ''); } catch (x) {} go(null);
   });
   // The postcode typed into the homepage box, if any.
   try { var f0 = F(), pc0 = sessionStorage.getItem("aeLbPc") || ""; if (f0 && pc0 && f0.elements.postcode && !f0.elements.postcode.value) f0.elements.postcode.value = pc0; } catch (e) {}
@@ -553,6 +553,30 @@ function GC_SCRIPT(C) {
     var hp = String(h).split("#")[0], fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (hp === "/buy" && v === "buyer") || (hp === "/auctions" && v === "auction");
     if (fits && W.__aeGfGo) { e.preventDefault(); e.stopPropagation(); calc(); W.__aeGfGo(note); }
   }, true);
+  // On the calculator pages, keep the figures in the address, so a refresh or a shared link shows the same result.
+  var gcKeep = /^\/calculators\/[^\/]+$/.test(location.pathname), gcDef = {};
+  function gcBoxes() { var g = D.getElementById("gc"); return g ? Array.prototype.filter.call(g.querySelectorAll("input[id^='gc-'],select[id^='gc-']"), function (el) { return el.type !== "range" && el.type !== "hidden"; }) : []; }
+  function gcVal(el) { var id = el.id.slice(3); return el.type === "checkbox" ? (el.checked ? "1" : "0") : el.tagName === "SELECT" ? String(el.value) : String(num(id)); }
+  function gcSave() {
+    if (!gcKeep || !W.URLSearchParams || !W.history || !history.replaceState) return;
+    var q = new URLSearchParams(location.search), keys = []; q.forEach(function (v, k) { if (k.indexOf("gc-") === 0) keys.push(k); }); keys.forEach(function (k) { q.delete(k); });
+    gcBoxes().forEach(function (el) { var v = gcVal(el); if (v !== gcDef[el.id]) q.set(el.id, v); });
+    var s = q.toString(), u = location.pathname + (s ? "?" + s : "") + location.hash;
+    if (u !== location.pathname + location.search + location.hash) { try { history.replaceState(history.state, "", u); } catch (x) {} }
+  }
+  if (gcKeep) {
+    gcBoxes().forEach(function (el) { gcDef[el.id] = gcVal(el); });
+    try {
+      var gq = new URLSearchParams(location.search);
+      gcBoxes().forEach(function (el) {
+        var v = gq.get(el.id); if (v === null) return; var id = el.id.slice(3);
+        if (el.type === "checkbox") { if (v === "0" || v === "1") setBox(id, v); }
+        else if (el.tagName === "SELECT") { if (Array.prototype.some.call(el.options, function (o) { return o.value === v; })) setBox(id, v); }
+        else if (/^\d{1,9}(\.\d{1,4})?$/.test(v)) { setBox(id, v); if (id === "pa") share = null; }
+      });
+    } catch (x) {}
+    var gcCalc = calc; calc = function () { gcCalc(); gcSave(); };
+  }
   calc(); setTimeout(calc, 1500);
 }
 function gcJs() { return grFn(GC_SCRIPT, { auctionMin: GC_FEES.auctionMin }); }
@@ -1094,10 +1118,11 @@ function GV_SCRIPT() {
       if (d.error) { say("iv-m1", d.error === "postcode" ? "Please check the postcode." : "Sorry, the sold prices are not loading just now. Please try again in a minute."); return; }
       st.pc = pc; track("Instant estimate started");
       $("iv-teaser").innerHTML = "We work your estimate out from <b>" + TL[st.type] + " homes sold within a quarter of a mile</b> of " + esc(pc) + ", and nothing further away.";
-      $("iv-send").textContent = "Show my estimate"; step(2); ts(); setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
+      $("iv-send").textContent = "Show my estimate"; step(2); try { history.pushState({ aeIv: 2 }, ""); } catch (x) {} ts(); setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
     }).catch(function () { b.disabled = false; b.textContent = "Next"; say("iv-m1", "Sorry, the sold prices are not loading just now. Please try again in a minute."); });
   });
-  $("iv-back").addEventListener("click", function () { step(1); });
+  $("iv-back").addEventListener("click", function () { if (history.state && history.state.aeIv === 2) history.back(); else step(1); });
+  W.addEventListener("popstate", function () { if (!$("iv-2").hidden) step(1); });
   ["iv-name", "iv-phone", "iv-email", "iv-addr", "iv-when", "iv-pc"].forEach(function (i) { $(i).addEventListener("input", function () { this.classList.remove("lb-bad"); }); $(i).addEventListener("change", function () { this.classList.remove("lb-bad"); }); });
   function when(m) { return m === 12 ? "the last 12 months" : m === 24 ? "the last two years" : "the last three years"; }
   function estText() {
