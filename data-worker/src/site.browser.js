@@ -598,6 +598,83 @@
     });
   }
 
+  // ---------- Nurseries and pre-schools (Ofsted) ----------
+  function ccGrade(g) {
+    if (!g) return "Not inspected yet";
+    if (g.t === "o") return g.o + (g.d ? " (" + g.d.slice(0, 4) + ")" : "");
+    return "Report card" + (g.d ? " " + monYr(g.d) : "") + ": " + g.c.join(", ");
+  }
+  function doChildcare() {
+    var holder = areaSlot("childcare");
+    if (!holder) return;
+    getJson("/ae-data/childcare?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.near || !v.near.length) { holder.remove(); return; }
+      function count(n, one, many) { return n === 0 ? "no " + many : n === 1 ? "1 " + one : n0(n) + " " + many; }
+      var h = "<p>There " + (v.n === 1 ? "is" : "are") + " <b>" + count(v.nN, "nursery", "nurseries") + "</b> and <b>" +
+        count(v.nP, "pre-school", "pre-schools") + "</b> registered with Ofsted within " + v.r + " miles of the middle of " + esc(v.name) + ".</p>";
+      function row(x) {
+        var g = esc(ccGrade(x.g));
+        if (x.u) g = '<a href="https://reports.ofsted.gov.uk/provider/16/' + encodeURIComponent(x.u) + '" target="_blank" rel="noopener">' + g + "</a>";
+        return "<tr><td>" + esc(x.n) + "</td><td>" + (x.k === "P" ? "Pre-school" : "Nursery") + "</td><td>" + miText(x.mi) + '</td><td class="ae-of">' + g + "</td></tr>";
+      }
+      var head = '<table class="ae-tb rs-x"><thead><tr><th>Name</th><th>Type</th><th>Distance</th><th>Ofsted</th></tr></thead><tbody>';
+      var first = v.near.slice(0, 5), rest = v.near.slice(5);
+      h += head + first.map(row).join("") + "</tbody></table>";
+      if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
+      h += '<p class="ae-src">Nurseries give full day care; pre-schools run shorter sessions. Since November 2025 Ofsted gives a report card with a grade for each area, shown here as how many areas got each grade; older inspections gave one overall grade. Childminders work from their own homes, so they are not listed here: <a href="https://reports.ofsted.gov.uk/" target="_blank" rel="noopener">search Ofsted for childminders near you</a>.</p>';
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Source: Ofsted, childcare providers and inspections' + (v.asAt ? " (as at " + esc(v.asAt) + ")" : "") + ", Open Government Licence. Updated twice a year.</p>";
+      fillSlot(holder, "childcare", "Nurseries and pre-schools near " + esc(v.name), h);
+    });
+  }
+
+  // ---------- Supermarkets, parks, pharmacies and pubs (OpenStreetMap) ----------
+  var PL = [["s", "supermarket", "supermarkets", "Supermarkets"], ["p", "park", "parks", "Parks"], ["ph", "pharmacy", "pharmacies", "Pharmacies"], ["pub", "pub", "pubs", "Pubs"]];
+  var OSM_SRC = 'Source: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, Open Database Licence.';
+  function miText(mi) { return (mi < 0.1 ? "under 0.1" : mi.toFixed(1)) + (mi === 1 ? " mile" : " miles"); }
+  function placeList(list, label) {
+    return '<ul class="ae-st" aria-label="' + esc(label) + '">' + list.map(function (s) {
+      return "<li><span>" + esc(s.n) + "</span><b>" + miText(s.mi) + "</b></li>";
+    }).join("") + "</ul>";
+  }
+  function doPlaces() {
+    var holder = areaSlot("shops-and-parks");
+    if (!holder) return;
+    getJson("/ae-data/places?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none) { holder.remove(); return; }
+      var parts = PL.filter(function (k) { return v[k[0]]; }).map(function (k) {
+        var n = v[k[0]].n; return (n === 0 ? "no " + k[2] : n === 1 ? "1 " + k[1] : n0(n) + " " + k[2]);
+      });
+      var h = "<p>Within a mile of the middle of " + esc(v.name) + " there are <b>" + parts.slice(0, -1).join("</b>, <b>") + "</b> and <b>" + parts[parts.length - 1] + "</b>.</p>";
+      h += '<div class="ae-nhs">' + PL.map(function (k) {
+        var x = v[k[0]];
+        return x && x.near.length ? '<div><p class="ae-nhs-h">Nearest ' + k[2] + "</p>" + placeList(x.near, "Nearest " + k[2]) + "</div>" : "";
+      }).join("") + "</div>";
+      h += '<p class="ae-src">Distances are in a straight line from the middle of the area, to the middle of each park. ' + OSM_SRC + "</p>";
+      fillSlot(holder, "shops-and-parks", "Shops, parks and pubs near " + esc(v.name), h);
+    });
+  }
+  function doStreetPlaces() {
+    var t = streetSection("__aePlacesDone");
+    if (!t) return;
+    getJson("/ae-data/places/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.near) { t.sec.remove(); return; }
+      css();
+      var nr = v.near, rows = [];
+      var label = { s: "Supermarket", p: "Park", ph: "Pharmacy", pub: "Pub", gp: "GP practice" };
+      ["s", "gp", "ph", "p", "pub"].forEach(function (k) { if (nr[k]) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
+      var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
+      h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
+      h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
+        // A place with no name on the map is shown by its type alone.
+        var same = String(r.n).toLowerCase() === r.k.toLowerCase();
+        return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
+      }).join("") + "</ul>";
+      h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
   // ---------- Census 2021 town profile (ONS built-up areas; travel to work by council) ----------
   function doCensus() {
     var holder = areaSlot("census");
@@ -717,6 +794,41 @@
         h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
       }
       h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Road and rail noise on a street page (Defra strategic noise maps, 2022) ----------
+  function noiseWord(db) {
+    if (!db) return "below 40 dB, the quietest level the maps show";
+    if (db < 50) return "quiet, like a side street with little through traffic";
+    if (db < 55) return "moderate, like a street with steady local traffic";
+    if (db < 60) return "noticeable, like a street close to a busy road";
+    if (db < 65) return "loud, like a home facing a main road";
+    return "very loud, like a home beside a major road or motorway";
+  }
+  function dbText(db) { return db ? db + " dB" : "under 40 dB"; }
+  function doStreetNoise() {
+    var t = streetSection("__aeNoiseDone");
+    if (!t) return;
+    getJson("/ae-data/noise/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.road || !v.rail) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), r = v.road, rl = v.rail;
+      var h = '<h2 id="noise">Road and rail noise on ' + nm + "</h2>";
+      h += "<p>Road traffic noise along " + nm + " is about <b>" + dbText(r.med) + "</b> averaged over the day, evening and night: " + noiseWord(r.med) + ".";
+      if (v.pcs > 1 && r.max >= r.med + 3) h += " The noisiest part of the street reaches about " + dbText(r.max) + ".";
+      h += "</p>";
+      h += rl.max ? "<p>Railway noise reaches about <b>" + dbText(rl.max) + "</b> on the part of the street nearest the line.</p>"
+        : "<p>The maps show no railway noise above 40 dB on " + nm + ".</p>";
+      var pct = function (db) { return Math.max(3, Math.min(100, Math.round(((db || 38) - 35) / 40 * 100))); };
+      var rows = [["Road traffic, typical on the street", pct(r.med), "#2f4558", dbText(r.med)]];
+      if (v.pcs > 1 && r.max > r.med) rows.push(["Road traffic, noisiest part", pct(r.max), "#5b7083", dbText(r.max)]);
+      rows.push(["Railway, noisiest part", pct(rl.max), "#b7a27a", dbText(rl.max)]);
+      h += bars(rows, "Road noise typical " + dbText(r.med) + ", noisiest " + dbText(r.max) + "; railway " + dbText(rl.max));
+      h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
+      h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
       t.sec.innerHTML = h;
       t.sec.hidden = false;
     });
@@ -929,13 +1041,17 @@
       if (on("census")) doCensus();
       if (on("crime")) doCrime();
       if (on("schools")) doSchools();
+      if (on("childcare")) doChildcare();
       if (on("nhs")) doNhs();
+      if (on("places")) doPlaces();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
+      if (on("places")) doStreetPlaces();
+      if (on("noise")) doStreetNoise();
       if (on("transport")) { doStreetTransport(); doTransport(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
       if (on("comrents")) doComRents();

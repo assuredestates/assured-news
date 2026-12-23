@@ -13,11 +13,16 @@
       (Ofsted monthly management information, latest inspections of state-funded schools, Open Government Licence)
   site-data/area/nhs.json                 GP practices and NHS dental practices, with their position
       (NHS Organisation Data Service epraccur/egdpprac, Open Government Licence; postcodes.io, ONS Postcode Directory)
+  site-data/area/childcare.json           nurseries and pre-schools (group settings only, no childminders) with their
+      latest Ofsted result (Ofsted childcare providers and inspections, twice a year, Open Government Licence)
+  site-data/area/places.json              supermarkets, pharmacies, pubs and named parks
+      (OpenStreetMap county extracts from Geofabrik, (c) OpenStreetMap contributors, Open Database Licence; needs
+      `pip install osmium`; see site-data/area/PLACES-LICENCE.md)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places]
 """
-import csv, io, json, os, re, sys, zipfile, datetime, urllib.request
+import csv, io, json, os, re, sys, zipfile, datetime, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "site-data", "area")
@@ -300,7 +305,9 @@ BLANK = ("", "NULL", "Not applicable", "N/A", "Not judged", "-")
 
 def dmy(x):
     m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", (x or "").strip())
-    return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else ""
+    if m: return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", (x or "").strip())
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
 
 
 def ofsted(dset):
@@ -547,6 +554,212 @@ def nhs():
     return True
 
 
+# ---------- Childcare (Ofsted early years register) ----------
+CHILDCARE_PAGE = "https://www.gov.uk/government/statistical-data-sets/childcare-providers-and-inspections-management-information"
+
+
+def childcare_csv():
+    html = get(CHILDCARE_PAGE, timeout=60).decode("utf-8", errors="replace")
+    links = re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+childcare_providers_data[^"]*\.csv)"', html)
+    if not links: print("NO CHILDCARE CSV LINK"); return None, ""
+    print("childcare file", links[0])
+    raw = get(links[0], timeout=600)
+    for enc in ("utf-8-sig", "cp1252"):
+        try: return raw.decode(enc), links[0]
+        except UnicodeDecodeError: pass
+    return raw.decode("cp1252", errors="replace"), links[0]
+
+
+def show_columns(rows, label):
+    """Prints each column with its most common values, but only for columns with few distinct values, so no
+    names, addresses or other free text reach the (public) workflow log."""
+    from collections import Counter
+    head = rows[0]
+    print(label, "rows", len(rows) - 1, "columns", len(head))
+    for i, h in enumerate(head):
+        c = Counter(r[i].strip() for r in rows[1:] if len(r) > i)
+        if len(c) <= 40: print("  [%d] %s -> %s" % (i, h, c.most_common(10)))
+        else: print("  [%d] %s -> %d distinct values" % (i, h, len(c)))
+
+
+def childcare():
+    text, src = childcare_csv()
+    if not text: return False
+    rows = list(csv.reader(io.StringIO(text)))
+    # The file can start with notes: the header is the first row naming a URN column.
+    start = next((i for i, r in enumerate(rows[:30]) if any("URN" in x for x in r)), 0)
+    rows = rows[start:]
+    head = [h.strip() for h in rows[0]]
+    if INSPECT: show_columns(rows, "childcare")
+    col = {h: i for i, h in enumerate(head) if h}
+    need = ["Provider URN", "Provider type", "Provider subtype", "Provider Early Years Register flag", "Provider name",
+            "Provider postcode", "Local authority", "EYR OEIF/CIF: Most recent: Overall effectiveness",
+            "EYR OEIF: Most recent: Full inspection date", "EYR REIF: Most recent: Inspection date"]
+    miss = [h for h in need if h not in col]
+    if miss: print("CHILDCARE COLUMNS MISSING", miss); return False
+    rc = [h for h in head if h.startswith("EYR REIF: Most recent: ") and h.split(": ")[-1] not in
+          ("Inspection visit type", "Inspection number", "Inspection date", "Safeguarding standards met?")]
+    print("childcare report card areas", [h.split(": ")[-1] for h in rc])
+    from collections import Counter
+    cm_pc = Counter()
+    keep = []
+    for r in rows[1:]:
+        if len(r) < len(head): r = r + [""] * (len(head) - len(r))
+        g = lambda h: r[col[h]].strip()
+        typ, sub = g("Provider type"), g("Provider subtype")
+        pc = norm_pc(g("Provider postcode"))
+        area = pc.split(" ")[0].rstrip("0123456789") if pc else ""
+        if typ.startswith("Childminder"):
+            cm_pc["with postcode" if pc else "no postcode"] += 1
+            continue
+        if typ != "Childcare on non-domestic premises" or sub not in ("Full day care", "Sessional day care"): continue
+        if g("Provider Early Years Register flag") != "Y" or not pc or area not in NHS_AREAS: continue
+        name = g("Provider name")
+        if not name or "REDACTED" in name.upper(): continue
+        # Latest inspection: the new report cards (from November 2025) or the older single overall grade.
+        rdate, odate = dmy(g("EYR REIF: Most recent: Inspection date")), dmy(g("EYR OEIF: Most recent: Full inspection date"))
+        grade = ""
+        if rdate:
+            words = [r[col[h]].strip() for h in rc]
+            grade = "r:" + "".join({"Exceptional": "X", "Strong standard": "S", "Expected standard": "E", "Needs attention": "N",
+                                    "Urgent improvement": "U"}.get(w, "-") for w in words) + ":" + rdate[:7]
+        elif odate and g("EYR OEIF/CIF: Most recent: Overall effectiveness") in ("1", "2", "3", "4"):
+            grade = "o:" + g("EYR OEIF/CIF: Most recent: Overall effectiveness") + ":" + odate[:7]
+        keep.append([tidy_name(name) if name.isupper() else re.sub(r"\s+", " ", name), pc, "N" if sub == "Full day care" else "P", grade, g("Provider URN")])
+    print("childcare: childminders", dict(cm_pc), "nurseries and pre-schools kept", len(keep), "with a grade", sum(1 for k in keep if k[3]))
+    where = geocode([k[1] for k in keep])
+    out = []
+    for name, pc, kind, grade, urn in keep:
+        ll = where.get(pc)
+        if not ll or not (BOX[0] <= ll[0] <= BOX[1] and BOX[2] <= ll[1] <= BOX[3]): continue
+        out.append([name, ll[0], ll[1], pc, kind, grade, urn])
+    out.sort(key=lambda x: (x[0], x[3]))
+    print("childcare placed", len(out))
+    if INSPECT:
+        print("  grades", Counter((x[5] or "none")[:2] for x in out).most_common())
+    if len(out) < 300:
+        print("TOO FEW CHILDCARE PROVIDERS, not written"); return False
+    as_at = re.search(r"as_at_(\d+_[A-Za-z]+_\d{4})", src)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "childcare.json"), "w") as f:
+        json.dump({"built": datetime.date.today().isoformat(), "src": "ofsted", "asAt": as_at.group(1).replace("_", " ") if as_at else "",
+                   "rc": [h.split(": ")[-1] for h in rc], "n": out}, f, separators=(",", ":"), ensure_ascii=False)
+    return True
+
+
+# ---------- Shops, parks, pharmacies and pubs (OpenStreetMap) ----------
+PLACES_BOX = (51.95, 53.25, -3.25, -1.15)  # south, north, west, east of the counties we cover, roughly
+# OpenStreetMap county extracts from Geofabrik (made for downloading; updated daily), parsed with pyosmium.
+OSM_MIRRORS = ["https://download.geofabrik.de/europe/united-kingdom/england/%s-latest.osm.pbf",
+               "https://download.openstreetmap.fr/extracts/europe/united_kingdom/england/%s-latest.osm.pbf"]
+PLACE_COUNTIES = ["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire", "derbyshire", "cheshire"]
+
+
+def osm_download(county, f):
+    """Fetch one county file, trying each mirror, over IPv4 if the default route fails."""
+    import socket
+    for url in OSM_MIRRORS:
+        for v4 in (False, True):
+            real = socket.getaddrinfo
+            if v4: socket.getaddrinfo = lambda *a, **k: [x for x in real(*a, **k) if x[0] == socket.AF_INET]
+            try:
+                req = urllib.request.Request(url % county, headers=UA)
+                with urllib.request.urlopen(req, timeout=600) as r, open(f, "wb") as out:
+                    while True:
+                        b = r.read(1 << 20)
+                        if not b: break
+                        out.write(b)
+                return True
+            except Exception as ex:
+                print("osm download retry", url.split("/")[2], "ipv4" if v4 else "", str(ex)[:120])
+            finally:
+                socket.getaddrinfo = real
+    return False
+
+
+def place_name(tags, fallback):
+    n = (tags.get("name") or tags.get("brand") or tags.get("operator") or "").strip()
+    if not n: return fallback
+    return re.sub(r"\s+", " ", n)[:60]
+
+
+def place_kind(t):
+    """Which list an OpenStreetMap object belongs in, with its fallback name, or None."""
+    if t.get("disused") or t.get("abandoned") or t.get("access") in ("private", "no"): return None
+    if t.get("shop") == "supermarket": return ("s", "Supermarket")
+    if t.get("amenity") == "pharmacy": return ("ph", "Pharmacy")
+    if t.get("amenity") == "pub" and t.get("name"): return ("pub", None)
+    if t.get("leisure") == "park" and t.get("name"): return ("p", None)
+    return None
+
+
+def places():
+    """site-data/area/places.json: supermarkets ("s"), pharmacies ("ph"), pubs ("pub") and named parks ("p") in and
+    around the counties we cover, as [name, lat, lng]. Source: OpenStreetMap, (c) OpenStreetMap contributors,
+    Open Database Licence (see site-data/area/PLACES-LICENCE.md)."""
+    try:
+        import osmium
+    except ImportError:
+        print("NO OSMIUM (pip install osmium)"); return False
+    s, n, w, e = PLACES_BOX
+    found = {}
+
+    class Grab(osmium.SimpleHandler):
+        def take(self, oid, tags, lat, lng):
+            if oid in found or not (s <= lat <= n and w <= lng <= e): return
+            t = {x.k: x.v for x in tags}
+            k = place_kind(t)
+            if not k: return
+            nm = place_name(t, k[1])
+            if nm: found[oid] = (k[0], nm, lat, lng)
+
+        def node(self, o):
+            if len(o.tags) and o.location.valid(): self.take("n%d" % o.id, o.tags, o.location.lat, o.location.lon)
+
+        def area(self, a):
+            if not len(a.tags) or not place_kind({x.k: x.v for x in a.tags}): return
+            lat = lng = 0.0; c = 0
+            for ring in a.outer_rings():
+                pts = [(nd.location.lat, nd.location.lon) for nd in ring if nd.location.valid()]
+                if len(pts) > 1 and pts[0] == pts[-1]: pts.pop()  # the ring repeats its first point at the end
+                for la, ln in pts: lat += la; lng += ln; c += 1
+            if c: self.take(("w%d" if a.from_way() else "r%d") % a.orig_id(), a.tags, lat / c, lng / c)
+
+    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "osm")
+    os.makedirs(tmp, exist_ok=True)
+    for county in PLACE_COUNTIES:
+        f = os.path.join(tmp, county + ".osm.pbf")
+        try:
+            if not osm_download(county, f): return False
+            before = len(found)
+            Grab().apply_file(f, locations=True)
+            print("places", county, os.path.getsize(f) // 1000000, "MB, found", len(found) - before)
+        except Exception as ex:
+            print("NO OSM FILE for", county, str(ex)[:160]); return False
+        finally:
+            if os.path.exists(f): os.remove(f)
+    out = {"built": datetime.date.today().isoformat(), "src": "osm"}
+    for key in ("s", "ph", "pub", "p"):
+        seen, lst = set(), []
+        for kind, nm, lat, lng in found.values():
+            if kind != key: continue
+            k = (nm.lower(), round(lat, 3), round(lng, 3))
+            if k in seen: continue
+            seen.add(k)
+            lst.append([nm, round(lat, 5), round(lng, 5)])
+        lst.sort(key=lambda x: (x[1], x[2]))
+        print("places", key, len(lst))
+        if INSPECT:
+            for x in lst[:3]: print("  sample", x)
+        out[key] = lst
+    if len(out["s"]) < 300 or len(out["p"]) < 300:
+        print("TOO FEW PLACES, not written"); return False
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "places.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -557,5 +770,7 @@ if __name__ == "__main__":
     ok4 = ofsted(ds) if not only or "ofsted" in only else False
     ok5 = air() if not only or "air" in only else False
     ok6 = nhs() if not only or "nhs" in only else False
-    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6):
+    ok7 = childcare() if not only or "childcare" in only else False
+    ok8 = places() if not only or "places" in only else False
+    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8):
         sys.exit(1)
