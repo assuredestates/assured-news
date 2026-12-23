@@ -364,7 +364,7 @@ async function render(env, req, title, main, o = {}) {
   const canon = base + (o.path || new URL(req.url).pathname);
   const head = (index ? `<link rel="canonical" href="${esc(canon)}">\n` : '<meta name="robots" content="noindex">\n') +
     (o.desc ? `<meta name="description" content="${esc(o.desc)}">\n<meta property="og:title" content="${esc(o.ogTitle || title)}">\n<meta property="og:description" content="${esc(o.desc)}">\n<meta property="og:type" content="${o.article ? "article" : "website"}">\n<meta property="og:url" content="${esc(canon)}">\n<meta property="og:site_name" content="Assured Estates">\n` : "") +
-    `<meta property="og:image" content="${esc(o.image || base + "/og-share.jpg?v=ae1")}">\n<meta name="twitter:card" content="summary_large_image">\n` +
+    `<meta property="og:image" content="${esc(o.image || base + "/og-share.jpg?v=ae2")}">\n<meta name="twitter:card" content="summary_large_image">\n` +
     `<link rel="alternate" type="application/rss+xml" title="Assured Estates property news" href="/news/feed.xml">\n` +
     (o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, "\\u003c")}</script>\n` : "");
   html = html.replace("</head>", () => head + "</head>");

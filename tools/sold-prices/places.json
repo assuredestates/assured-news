@@ -684,5 +684,27 @@
       "Walmley is a village-style suburb on the south-east side of Sutton Coldfield, with its own shops on Walmley Road.",
       "Plants Brook Local Nature Reserve and Pype Hayes Park are close by, and most homes are semi-detached and detached houses."
     ]
+  },
+  {
+    "slug": "boldmere", "name": "Boldmere", "full": "Boldmere, Sutton Coldfield",
+    "parent": "sutton-coldfield", "inside": true, "agents": "sutton-coldfield", "auction": "sutton-coldfield",
+    "districts": ["B73"], "sectors": {"B73": "5"},
+    "area": "B73 5",
+    "covers": "We count the B73 5 postcode sector. It covers Boldmere, including Boldmere Road, Jockey Road, Station Road, Highbridge Road and the streets off Chester Road. The rest of B73 is Wylde Green and the roads towards Sutton Park.",
+    "about": [
+      "Boldmere is a suburb on the south-west side of Sutton Coldfield, with its own shops, cafes and restaurants along Boldmere Road.",
+      "Sutton Park is on its doorstep, and Wylde Green and Chester Road stations are on the Cross City line to Birmingham."
+    ]
+  },
+  {
+    "slug": "bournville", "name": "Bournville", "full": "Bournville, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B30"], "sectors": {"B30": "12"},
+    "area": "B30 1 and B30 2",
+    "covers": "We count the B30 1 and B30 2 postcode sectors. They cover Bournville and the streets around it, including Bournville Lane, Linden Road, Selly Oak Road, Hay Green Lane and Mary Vale Road. The rest of B30 is Kings Norton and Stirchley towards the Pershore Road.",
+    "about": [
+      "Bournville is a village-style suburb about four miles south-west of Birmingham city centre, built around the Cadbury factory, with a village green, parks and tree-lined streets.",
+      "Bournville station is on the Cross City line to Birmingham, and much of the housing is managed by the Bournville Village Trust."
+    ]
   }
 ]

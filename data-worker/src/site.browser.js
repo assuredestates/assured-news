@@ -42,6 +42,7 @@
     s.id = "ae-d-css";
     s.textContent = [
       ".ae-d{margin:28px 0;font-size:16px;line-height:1.55}",
+      ".ae-d.po2-r{opacity:1!important;translate:none!important;transform:none!important}",
       ".ae-d h2{margin:0 0 10px}",
       ".ae-d .ae-src{font-size:13px;color:#5b6570;margin-top:10px}",
       ".ae-d a{text-decoration:underline}",
@@ -91,7 +92,7 @@
       ".ae-tb td{border:0;border-top:1px solid #e3e8ed;padding:10px 14px;vertical-align:top;background:none}",
       ".ae-tb td:nth-child(3),.ae-tb td:nth-child(4),.ae-tb th:nth-child(3),.ae-tb th:nth-child(4){white-space:nowrap}",
       "@media (max-width:560px){.ae-tb,.ae-tb tbody{display:block}.ae-tb thead{display:none}html body .ae-tb.rs-x tr{display:block;padding:10px 14px!important;border-top:1px solid #e3e8ed}html body .ae-tb.rs-x tr:first-child{border-top:0}html body .ae-tb.rs-x td{display:inline;border:0!important;padding:0 8px 0 0!important;background:none!important}html body .ae-tb.rs-x td:first-child{display:block;font-weight:600;margin-bottom:2px}html body .ae-tb.rs-x td:nth-child(2){display:block;color:#4a545e}.ae-sch td:nth-child(3):not(:empty)::before{content:\"Ages \"}.ae-sch td:nth-child(4):not(:empty)::before{content:\"\\00b7  Pupils \"}html body .ae-tb.rs-x td.ae-of{display:block;margin-top:3px}.ae-tb td.ae-of:not(:empty)::before{content:\"Ofsted: \";color:#4a545e}}",
-      ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45}.ae-tb td.ae-of a{color:#2f4558}",
+      ".ae-tb td.ae-of{font-size:13.5px;line-height:1.45;white-space:normal}.ae-tb td.ae-of a{color:#2f4558}",
       ".ae-st{list-style:none;margin:10px 0 6px;padding:0;max-width:520px;border:1px solid #dde3e9;border-radius:10px;overflow:hidden;background:#fff}",
       ".ae-st li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #e3e8ed;font-size:15px;line-height:1.4}",
       ".ae-st li:first-child{border-top:0}.ae-st b{white-space:nowrap;font-weight:600}",
@@ -233,21 +234,30 @@
     if (getComputedStyle(host).position === "static") host.classList.add("ae-acw");
     var list = D.createElement("ul");
     var lid = "ae-ac-" + Math.random().toString(36).slice(2, 8);
-    list.id = lid; list.className = "ae-ac"; list.setAttribute("role", "listbox"); list.hidden = true;
+    list.id = lid; list.className = "ae-ac"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", "Address suggestions"); list.hidden = true;
     host.appendChild(list);
+    // Read out how many addresses were found (screen readers); visually hidden.
+    var say = D.createElement("span");
+    say.setAttribute("role", "status"); say.setAttribute("aria-live", "polite");
+    say.style.cssText = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";
+    host.appendChild(say);
+    inp.setAttribute("role", "combobox");
     inp.setAttribute("aria-autocomplete", "list");
     inp.setAttribute("aria-controls", lid);
     inp.setAttribute("aria-expanded", "false");
     var hits = [], sel = -1, timer = 0, seq = 0, lastQ = "";
     function place() { list.style.top = (inp.offsetTop + inp.offsetHeight) + "px"; list.style.left = inp.offsetLeft + "px"; list.style.width = inp.offsetWidth + "px"; list.style.right = "auto"; }
-    function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); sel = -1; }
+    function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); say.textContent = ""; sel = -1; }
     function draw() {
-      if (!hits.length) { close(); return; }
+      // Only while the address box has focus: a late answer must not open the list over the next box or the send button.
+      if (!hits.length || D.activeElement !== inp) { close(); return; }
       list.innerHTML = hits.map(function (h, i) { return '<li role="option" id="' + lid + "-" + i + '" aria-selected="' + (i === sel) + '" data-i="' + i + '">' + esc(h.s) + "</li>"; }).join("") +
         '<li class="ae-ac-note" aria-hidden="true">Not listed? Just type your address.</li>';
       place();
+      var wasHidden = list.hidden;
       list.hidden = false;
       inp.setAttribute("aria-expanded", "true");
+      if (wasHidden) say.textContent = hits.length === 1 ? "1 address found." : hits.length + " addresses found. Use the down arrow to choose one.";
       if (sel >= 0) inp.setAttribute("aria-activedescendant", lid + "-" + sel); else inp.removeAttribute("aria-activedescendant");
     }
     function look() {
@@ -272,14 +282,14 @@
         else { inp.value = h.s.split(",").slice(0, -2).join(",").trim() || h.s; }
       });
     }
-    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); timer = setTimeout(look, 220); });
+    inp.addEventListener("input", function (e) { if (!e.isTrusted) return; inp.removeAttribute("data-ae-uprn"); clearTimeout(timer); if (D.activeElement !== inp) return; timer = setTimeout(look, 220); });
     inp.addEventListener("focus", function () { if (!inp.value.trim()) { clearTimeout(timer); timer = setTimeout(look, 150); } });
     inp.addEventListener("keydown", function (e) {
       if (list.hidden) return;
       if (e.key === "ArrowDown") { sel = Math.min(sel + 1, hits.length - 1); draw(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
       else if (e.key === "Enter" && sel >= 0) { pick(sel); e.preventDefault(); }
-      else if (e.key === "Escape") { close(); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(); }
     });
     inp.addEventListener("blur", function () { setTimeout(close, 180); });
     list.addEventListener("mousedown", function (e) { e.preventDefault(); });
@@ -355,7 +365,7 @@
       h += "<p>The most common rating here is <b>" + top + "</b>, and " + good + " of the " + e.n + " homes are rated C or better. Every home needs a valid certificate, less than ten years old, before it goes on the market.</p>";
       h += '<p class="ae-src">Source: Energy Performance of Buildings Register (MHCLG), Open Government Licence. Counts only; we do not show addresses. <a href="https://www.gov.uk/find-energy-certificate" target="_blank" rel="noopener">Look up any home\'s certificate on GOV.UK</a>.</p>';
       sec.innerHTML = h;
-      sec.hidden = false;
+      aeShow(sec);
     });
   }
 
@@ -379,7 +389,8 @@
     var sellFold = !local && !living && selling ? selling.closest("details") || selling : null;
     if (sellFold && sellFold.tagName === "DETAILS") det = sellFold;
     var holder = D.createElement(det ? "details" : "section");
-    if (det) { holder.className = det.className; holder.open = det.open; }
+    // Copy the fold's look, not its one-off reveal-on-scroll classes (po2-*), which would leave the new row invisible.
+    if (det) { holder.className = det.className.replace(/\bpo2-\S+/g, "").replace(/\s+/g, " ").trim(); holder.open = det.open; }
     holder.classList.add("ae-d");
     holder.hidden = true;
     var last = W.__aeSlotLast && W.__aeSlotLast.isConnected ? W.__aeSlotLast : null;
@@ -572,7 +583,10 @@
       }).join("") + "</ul>";
       var others = (v.src || []).filter(function (p) { return p.n && !/open charge map/i.test(p.n); });
       h += '<p class="ae-src">Distances are in a straight line from the middle of the area. Chargers can be out of use, so check the operator\'s app before you set off. Source: <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> and its contributors (CC BY 4.0)' +
-        (others.length ? ", with data from " + others.map(function (p) { return (p.u ? '<a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
+        (others.length ? ", with data from " + others.map(function (p) {
+          // https only; the old National Chargepoint Registry site has closed, so it keeps its credit without a link.
+          var u = p.u && !/chargepoints\.dft\.gov\.uk/i.test(p.u) ? String(p.u).replace(/^http:\/\//i, "https://") : "";
+          return (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n)) + (p.l ? " (" + esc(p.l) + ")" : ""); }).join("; ") : "") + ".</p>";
       fillSlot(holder, "ev-charging", "Electric car charging near " + esc(v.name), h);
     });
   }
@@ -675,7 +689,7 @@
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -737,7 +751,7 @@
         (v.near != null ? " The nearest is " + miText(v.near) + " away." : "") + "</p>";
       h += '<p class="ae-src">' + BF_SRC + "</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -810,7 +824,7 @@
       h += sw + '<p class="ae-src">' + (sw ? "" : "This covers rivers and the sea, not surface water. ") + 'To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\'s long term flood risk service</a>.</p>';
       h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea' + (sw ? ", Risk of Flooding from Surface Water" : "") + ' and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
       sec.innerHTML = h;
-      sec.hidden = false;
+      aeShow(sec);
       if (sw) doStreetSurface(m[1], m[2], sec.querySelector("[data-ae-sw]"));
     });
   }
@@ -824,7 +838,7 @@
       var risk = v.pcs.filter(function (p) { return p.b !== "vl"; }).length, n = v.pcs.length;
       var h = "<h3>Surface water</h3><p>Surface water flooding happens when heavy rain can't drain away fast enough. ";
       if (!risk) h += "Near the middle of " + (n === 1 ? esc(v.name) + "'s postcode" : "each of " + esc(v.name) + "'s " + n + " postcodes") + ", the Environment Agency's surface water map shows a <b>very low</b> risk.</p>";
-      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
+      else h += "On the Environment Agency's surface water map, <b>" + (n === 1 ? esc(v.name) + "'s postcode has" : risk === n ? (n === 2 ? "both" : "all " + n) + " of " + esc(v.name) + "'s postcodes have" : risk + " of " + esc(v.name) + "'s " + n + " postcodes " + (risk === 1 ? "has" : "have")) + " some risk</b> near " + (n === 1 || risk === 1 ? "its" : "their") + " middle. The chance of flooding in any one year:</p>";
       h += '<ul class="ae-st" aria-label="Surface water risk by postcode">' + v.pcs.map(function (p) { return "<li><span>" + esc(p.pc) + "</span><b>" + SW_TXT[p.b] + "</b></li>"; }).join("") + "</ul>";
       h += '<p class="ae-src">The map shows where rainwater could pool or flow, often along roads, not whether a home would flood.</p>';
       slot.innerHTML = h;
@@ -832,6 +846,15 @@
   }
 
   // ---------- Street sections that sit before "Selling on ..." (planning, transport) ----------
+  // Show a street box that arrived late without pushing down the text the visitor is reading:
+  // if the box opens above the middle of the screen on a scrolled page, scroll by the same amount.
+  function aeShow(sec) {
+    var nx = sec.nextElementSibling, y0 = nx ? nx.getBoundingClientRect().top : null;
+    sec.hidden = false;
+    if (y0 === null) return;
+    var d = nx.getBoundingClientRect().top - y0;
+    if (d > 1 && y0 < (W.innerHeight || 0) / 2 && (W.pageYOffset || D.documentElement.scrollTop || 0) > 0) W.scrollBy(0, d);
+  }
   function streetSection(flag) {
     var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
     if (!m || W[flag]) return null;
@@ -864,8 +887,25 @@
       } else {
         h += "<p>The government's planning data shows no conservation area on " + nm + ".</p>";
       }
-      if (p.a4 && p.a4.n) h += "<p>An <b>Article 4 direction</b> covers part of the street" + (p.a4.names.length ? " (" + p.a4.names.map(esc).join("; ") + ")" : "") +
-        ". Some work that normally does not need planning permission, such as changing windows, doors or a front wall, needs it here.</p>";
+      if (p.a4 && p.a4.n) {
+        // Most directions here are about shared houses (HMOs); say what those cover, and keep the general line for the rest.
+        var a4n = p.a4.names || [], isHmo = function (x) { return /\bHMOs?\b|multiple occupation/i.test(x); };
+        var hmo = a4n.filter(isHmo), oth = a4n.filter(function (x) { return !isHmo(x); });
+        var caps = function (x) {
+          if (x !== x.toUpperCase() || !/[A-Z]/.test(x)) return x;
+          return x.toLowerCase().replace(/\b[a-z][a-z']*/g, function (w, i) { return i && /^(of|and|the|in|on|at|to)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1); })
+            .replace(/\bHmos?\b/g, function (w) { return w.toUpperCase().replace("HMOS", "HMOs"); });
+        };
+        if (hmo.length) {
+          var wide = hmo.some(function (x) { return /\b(city|borough|district)\b|\bwide\b/i.test(x); });
+          h += "<p>An <b>Article 4 direction</b> on shared houses covers " + (wide ? "" : "all or part of ") + nm +
+            ". Turning a family home into a small shared house (an HMO, for three to six people who are not one household) needs planning permission here.</p>";
+        }
+        var allWide = oth.length && oth.every(function (x) { return /\bwide\b/i.test(x); });
+        if (oth.length || !hmo.length) h += "<p>" + (hmo.length ? "Another" : "An") + " <b>Article 4 direction</b> covers " +
+          (allWide ? "the whole council area" : "part of the street" + (oth.length ? " (" + oth.map(function (x) { return esc(caps(x)); }).join("; ") + ")" : "")) +
+          ". Some work or changes of use that normally need no planning permission need it here. Ask the council what it covers before you plan any work.</p>";
+      }
       if (p.tpz) h += "<p>Part of the street is in a <b>tree preservation</b> area, so some trees are protected and need the council's consent before work.</p>";
       var lb = p.lb || { n: 0 };
       if (lb.n) {
@@ -879,7 +919,7 @@
       }
       h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -914,7 +954,7 @@
       h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
       h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
@@ -938,7 +978,7 @@
       if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
       if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
   function doTransport() {
@@ -992,8 +1032,9 @@
         btn.insertAdjacentElement("afterend", p1);
       }
     }
-    var cw = D.querySelector(".gf-card .gf-cw");
-    if (cw && !D.getElementById("ae-book-gf")) {
+    // Only under valuation forms (seller, auction appraisal), not under the buyer or "keep me posted" forms.
+    var cw = D.querySelector(".gf-card .gf-cw"), gf = D.getElementById("gf-form"), gfv = gf ? gf.getAttribute("data-v") || "" : "";
+    if (cw && !D.getElementById("ae-book-gf") && (!gfv || gfv === "seller" || gfv === "appraisal")) {
       var p2 = D.createElement("p");
       p2.id = "ae-book-gf";
       p2.className = "ae-book-alt";
@@ -1083,7 +1124,7 @@
     getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
       if (!c || ((c.none || c.pending || !c.n) && !(c.la && c.la.charges))) { t.sec.remove(); return; }
       css();
-      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); t.sec.hidden = false; return; }
+      if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); aeShow(t.sec); return; }
       var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
       var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
       h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
@@ -1094,7 +1135,7 @@
       }).join("") + "</ul>";
       h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
       t.sec.innerHTML = h;
-      t.sec.hidden = false;
+      aeShow(t.sec);
     });
   }
 
