@@ -2015,7 +2015,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       css();
       var nr = v.near, rows = [];
       var label = { s: "Supermarket", p: "Park", ph: "Pharmacy", pub: "Pub", gp: "GP practice", ae: "A&E" };
-      ["s", "gp", "ph", "ae", "p", "pub"].forEach(function (k) { if (nr[k] && (k !== "ae" || on("ae"))) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
+      ["s", "gp", "ph", "p", "pub", "ae"].forEach(function (k) { if (nr[k] && (k !== "ae" || on("ae"))) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
       var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
       h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
       h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
@@ -2029,6 +2029,12 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
+  // NaPTAN stop names end in a short indicator, e.g. "Witley Drive (opp)": spell the common ones out.
+  var BUS_IND = { adj: "beside", opp: "opposite", "o/s": "outside", nr: "near", "o.s.": "outside", "o/s.": "outside" };
+  function busName(n) {
+    return String(n).replace(/\\(([^)]+)\\)$/, function (all, k) { var w = BUS_IND[k.toLowerCase().trim()]; return w ? "(" + w + ")" : all; });
+  }
+
   // ---------- Food hygiene ratings (Food Standards Agency; counts per postcode district, no business names) ----------
   var FHRS = ["urgent improvement necessary", "major improvement necessary", "improvement necessary", "generally satisfactory", "good", "very good"];
   function doFood() {
@@ -2038,12 +2044,13 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (!v || v.none || !v.n) { holder.remove(); return; }
       var r = v.r, n = v.n, max = Math.max.apply(null, r) || 1, low = r[0] + r[1] + r[2];
       var p5 = Math.round(r[5] / n * 100), p45 = Math.round((r[4] + r[5]) / n * 100);
-      var h = "<p>Of the <b>" + n0(n) + " cafes, restaurants, takeaways and pubs</b> in " + esc(v.name) + " with a food hygiene rating, <b>" + p5 + "%</b> are rated 5 (very good) and " + p45 + "% are rated 4 or 5." +
+      var ds = v.ds || [], where = ds.length > 1 && ds.length <= 6 ? "the " + esc(ds.slice(0, -1).join(", ") + " and " + ds[ds.length - 1]) + " postcode areas around " + esc(v.name) : esc(v.name);
+      var h = "<p>Of the <b>" + n0(n) + " cafes, restaurants, takeaways and pubs</b> in " + where + " with a food hygiene rating, <b>" + p5 + "%</b> are rated 5 (very good) and " + p45 + "% are rated 4 or 5." +
         (low ? " " + n0(low) + (low === 1 ? " is" : " are") + " rated 2 or below, which means improvement is needed." : "") + "</p>";
       h += bars([5, 4, 3, 2, 1, 0].map(function (k) {
         return [k + ": " + FHRS[k], r[k] ? Math.max(2, Math.round(r[k] / max * 100)) : 0, "#2f4558", n0(r[k])];
       }), "Food hygiene ratings: " + [5, 4, 3, 2, 1, 0].map(function (k) { return "rated " + k + ", " + r[k]; }).join("; "));
-      h += '<p class="ae-src">Ratings given by council food safety officers, for places in ' + esc(v.name) + '\\'s postcode areas. To check any business, search the <a href="https://ratings.food.gov.uk/" target="_blank" rel="noopener">Food Standards Agency\\'s ratings</a>. Source: Food Standards Agency, Open Government Licence.</p>';
+      h += '<p class="ae-src">Ratings given by council food safety officers, for places in ' + (ds.length === 1 ? "the " + esc(ds[0]) + " postcode area" : esc(v.name) + '\\'s postcode areas') + '. To check any business, search the <a href="https://ratings.food.gov.uk/" target="_blank" rel="noopener">Food Standards Agency\\'s ratings</a>. Source: Food Standards Agency, Open Government Licence.</p>';
       fillSlot(holder, "food-hygiene", "Food hygiene ratings in " + esc(v.name), h);
     });
   }
@@ -2277,7 +2284,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       css();
       var h = '<h2 id="transport">' + (bus ? "Buses, trains and trams near " : "Trains and trams near ") + esc(v.name) + "</h2>";
       if (bus) h += "<p>There " + (bus.n === 1 ? "is <b>1 bus stop</b>" : "are <b>" + bus.n + " bus stops</b>") + " within a 5-minute walk (400 metres) of " + esc(v.name) + ". The nearest:</p>" +
-        '<ul class="ae-st" aria-label="Nearest bus stops">' + bus.near.map(function (b) { return "<li><span>" + esc(b.n) + "</span><b>" + b.m + " metres</b></li>"; }).join("") + "</ul>";
+        '<ul class="ae-st" aria-label="Nearest bus stops">' + bus.near.map(function (b) { return "<li><span>" + esc(busName(b.n)) + "</span><b>" + b.m + " metres</b></li>"; }).join("") + "</ul>";
       if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
       if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
@@ -2742,6 +2749,15 @@ var PLACE_KINDS = ["s", "p", "ph", "pub"];
 var PL_R = 1;
 var PL_MAX = 3;
 var AE_MAX = 25;
+var AE_SHOW = {
+  "County Hospital": "County Hospital, Stafford",
+  "Queen's Hospital": "Queen's Hospital, Burton",
+  "Queen Elizabeth Hospital": "Queen Elizabeth Hospital Birmingham",
+  "Alexandra Hospital": "Alexandra Hospital, Redditch",
+  "Princess Royal Hospital": "Princess Royal Hospital, Telford",
+  "Leighton Hospital": "Leighton Hospital, Crewe"
+};
+var aeList = (list) => list.map((x) => [AE_SHOW[x[0]] || x[0], x[1], x[2]]);
 var mi1 = (m) => Math.round(miles(m) * 10) / 10;
 function nearestPlaces(list, at, n = 3, maxMi = PL_MAX, r = PL_R) {
   const dLat = maxMi / 69, dLng = maxMi / (69 * Math.cos(at.lat * Math.PI / 180));
@@ -2765,7 +2781,7 @@ async function placesFor(env, place, fetchImpl) {
     if (v[k].near.length) any = true;
   }
   if (Array.isArray(data.ae)) {
-    const ae = nearestPlaces(data.ae, c, 2, AE_MAX, 0);
+    const ae = nearestPlaces(aeList(data.ae), c, 2, AE_MAX, 0);
     if (ae.near.length) v.ae = ae.near;
   }
   return any ? v : { none: true };
@@ -2785,7 +2801,7 @@ async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
     if (x.near.length) near[k] = { n: x.near[0].n, mi: x.near[0].mi, c: x.n };
   }
   if (Array.isArray(data.ae)) {
-    const ae = nearestPlaces(data.ae, at, 1, AE_MAX, 0);
+    const ae = nearestPlaces(aeList(data.ae), at, 1, AE_MAX, 0);
     if (ae.near.length) near.ae = { n: ae.near[0].n, mi: ae.near[0].mi };
   }
   if (nhs && Array.isArray(nhs.g)) {
@@ -2803,14 +2819,16 @@ async function foodFor(env, place, fetchImpl) {
   if (place.county) return { none: true };
   const data = await dataJson(env, "area/food.json", fetchImpl);
   if (!data || !data.d) return { none: true };
-  const r = [0, 0, 0, 0, 0, 0];
+  const r = [0, 0, 0, 0, 0, 0], ds = [];
   for (const p of place.parts || []) {
     const x = data.d[p.d];
-    if (Array.isArray(x)) for (let i = 0; i < 6; i++) r[i] += x[i] || 0;
+    if (!Array.isArray(x) || ds.includes(p.d)) continue;
+    ds.push(p.d);
+    for (let i = 0; i < 6; i++) r[i] += x[i] || 0;
   }
   const n = r.reduce((a, b) => a + b, 0);
   if (n < 10) return { none: true };
-  return { name: place.name, n, r, built: data.built || "" };
+  return { name: place.name, ds, n, r, built: data.built || "" };
 }
 
 // src/brownfield.js

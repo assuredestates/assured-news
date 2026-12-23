@@ -46,7 +46,7 @@ test("food: a place adds up its districts; too few ratings = nothing", async () 
   stubFetch([["/area/food.json", () => res(200, { built: "2030-01-06", d: { ZZ1: [0, 1, 2, 3, 10, 40], ZZ2: [1, 0, 0, 1, 2, 3], ZZ3: [0, 0, 0, 0, 1, 2] } })]]);
   const env = { DATA_URL: "https://food.example/site-data" };
   const v = await foodFor(env, { key: "t:x", name: "Sampletown", parts: [{ d: "ZZ1" }, { d: "ZZ2" }] });
-  assert.deepEqual(v.r, [1, 1, 2, 4, 12, 43]); assert.equal(v.n, 63); assert.equal(v.name, "Sampletown");
+  assert.deepEqual(v.r, [1, 1, 2, 4, 12, 43]); assert.equal(v.n, 63); assert.deepEqual(v.ds, ["ZZ1", "ZZ2"]); assert.equal(v.name, "Sampletown");
   assert.deepEqual(await foodFor(env, { key: "d:ZZ3", name: "ZZ3", parts: [{ d: "ZZ3" }] }), { none: true });
 });
 

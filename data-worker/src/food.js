@@ -7,12 +7,14 @@ export async function foodFor(env, place, fetchImpl) {
   if (place.county) return { none: true };
   const data = await dataJson(env, "area/food.json", fetchImpl);
   if (!data || !data.d) return { none: true };
-  const r = [0, 0, 0, 0, 0, 0];
+  const r = [0, 0, 0, 0, 0, 0], ds = [];
   for (const p of place.parts || []) {
     const x = data.d[p.d];
-    if (Array.isArray(x)) for (let i = 0; i < 6; i++) r[i] += x[i] || 0;
+    if (!Array.isArray(x) || ds.includes(p.d)) continue;
+    ds.push(p.d);
+    for (let i = 0; i < 6; i++) r[i] += x[i] || 0;
   }
   const n = r.reduce((a, b) => a + b, 0);
   if (n < 10) return { none: true };
-  return { name: place.name, n, r, built: data.built || "" };
+  return { name: place.name, ds, n, r, built: data.built || "" };
 }
