@@ -210,14 +210,8 @@ function clEgBodyClass(html, cls) {
   return html.replace(m[0], () => tag);
 }
 
-// ---- Three look changes from the site review (owner's yes, 23 Dec 2026 20:40): street photo in place of the gavel on
-// /how-we-market-auction, a pause button on the homepage film, and the fee notes shown under their bars on touch screens.
-const CL_EG_GAVEL = '1769029265788-d7921a103403', CL_EG_STREET = '1584132214649-86e5d5f185c9';
-function clEgPhoto(html) {
-  if (html.indexOf(CL_EG_GAVEL) === -1) return html;
-  return html.split(CL_EG_GAVEL).join(CL_EG_STREET).split('alt="A wooden auction gavel resting on its block"').join('alt="Red-brick terraced houses in Burslem, Stoke-on-Trent"');
-}
-
+// ---- Look changes from the site review (owner's yes, 23 Dec 2026 20:40): a pause button on the homepage film, and the
+// fee notes shown under their bars on touch screens. /how-we-market-auction keeps its gavel photo (owner, 20:59).
 const CL_EG_FILM = '<style id="cleg-film-css">.cleg-film{position:absolute;z-index:6;right:20px;top:84px;width:44px;height:44px;padding:0;margin:0;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(30,35,40,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
   '.cleg-film:hover{background:rgba(30,35,40,.85)}.cleg-film:focus-visible{outline:2px solid #fff;outline-offset:2px}.cleg-film svg{display:block;width:16px;height:16px;fill:currentColor}' +
   '@media (min-width:900px){.cleg-film{right:60px;top:104px}}@media (prefers-reduced-motion:reduce){.cleg-film{display:none}}</style>' +
@@ -255,7 +249,6 @@ CL_PARTS.push(function clEgRun(path, html) {
     let out = clEgCss(html);
     if (out.indexOf('id="gr-rel"') !== -1 && out.indexOf('class="gl-band"') !== -1) out = clEgBodyClass(out, 'cleg-has-rel');
     if (path === '/fees') out = clEgTips(clEgFees(out));
-    else if (path === '/how-we-market-auction') out = clEgPhoto(out);
     else if (path === '/') out = clEgFilm(out);
     else if (path === '/auctions') out = clEgAuctions(out);
     else if (path === '/guides/how-to-sell-your-house-step-by-step') out = clEgGuide(out);
