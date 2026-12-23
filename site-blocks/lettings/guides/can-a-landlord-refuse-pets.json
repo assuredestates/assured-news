@@ -1,0 +1,160 @@
+{
+ "slug": "can-a-landlord-refuse-pets",
+ "title": "Can a landlord refuse pets? The rules since May 2026",
+ "seo_title": "Can a landlord refuse pets? The 2026 rules",
+ "description": "Tenants in England can ask to keep a pet and landlords need a fair reason to refuse. The 28-day deadline, which reasons count, and who pays for damage.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Tenants can now ask to keep a pet, and a landlord has to consider it properly. You have 28 days to answer in writing, and you need a fair reason to say no.",
+ "key_facts": [
+  {
+   "value": "28 days",
+   "label": "To answer in writing"
+  },
+  {
+   "value": "In writing",
+   "label": "How the tenant must ask"
+  },
+  {
+   "value": "A fair reason",
+   "label": "Needed to refuse"
+  },
+  {
+   "value": "No going back",
+   "label": "Consent cannot be withdrawn"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "Yes, but only with a fair reason that you explain in writing. \"No pets\" as a blanket rule no longer works, and disliking animals is not a reason."
+    }
+   ]
+  },
+  {
+   "id": "request",
+   "heading": "What the tenant has to do",
+   "blocks": [
+    {
+     "p": "The tenant must ask in writing and describe the pet, including its type, its size and the space it needs. You can ask for more details. If they do not reply, you do not have to consider the request."
+    },
+    {
+     "p": "When they do reply, you have whatever is left of the 28 days, or seven more days, whichever is later."
+    }
+   ]
+  },
+  {
+   "id": "reasons",
+   "heading": "Which reasons count",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Usually fair",
+       "Usually not fair"
+      ],
+      "rows": [
+       [
+        "Another tenant has an allergy",
+        "You do not like pets"
+       ],
+       [
+        "The property is too small for that animal",
+        "You had trouble with a pet before"
+       ],
+       [
+        "The pet is illegal to keep",
+        "A general worry about damage"
+       ],
+       [
+        "Your own lease bans pets",
+        "A worry about letting the property later"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "If you own a leasehold flat, read your lease first. Where the freeholder does not allow pets, refusing is reasonable."
+    }
+   ]
+  },
+  {
+   "id": "damage",
+   "heading": "Who pays for damage",
+   "blocks": [
+    {
+     "p": "You can use the tenant's deposit for damage a pet causes, or claim on your insurance, but not both for the same damage. The deposit is still capped at five weeks' rent for most homes, so you cannot ask for an extra pet deposit on top."
+    },
+    {
+     "p": "A dated inventory with photographs matters more than ever. Without one it is hard to show what the pet did."
+    }
+   ]
+  },
+  {
+   "id": "agreeing",
+   "heading": "If you agree",
+   "blocks": [
+    {
+     "p": "Put your consent in writing and name the pet it covers. Once given, you cannot withdraw it or change the agreement to undo it. A second pet needs a new request."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What happens if I do not reply to a pet request?",
+   "a": "You must reply in writing within 28 days. A tenant who thinks they have been treated unreasonably can complain or go to court."
+  },
+  {
+   "q": "Can I charge a pet deposit or pet rent?",
+   "a": "You cannot take a deposit above the legal cap, which is five weeks' rent where the yearly rent is under £50,000. Extra fees for keeping a pet are not on the list of permitted payments."
+  },
+  {
+   "q": "Can I advertise a property as \"no pets\"?",
+   "a": "A tenant can still ask once they have a tenancy, and you would need a fair reason to refuse, so a blanket ban has little effect."
+  },
+  {
+   "q": "Can I refuse an assistance dog?",
+   "a": "No, not reasonably. GOV.UK gives refusing an assistance animal as an example of an unreasonable refusal."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: If a tenant wants a pet to live with them",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-a-tenant-wants-a-pet-to-live-with-them"
+  },
+  {
+   "name": "GOV.UK: Rent in advance and deposits",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-in-advance-and-deposits"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

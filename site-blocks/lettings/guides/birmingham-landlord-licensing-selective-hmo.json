@@ -1,0 +1,166 @@
+{
+ "slug": "birmingham-landlord-licensing-selective-hmo",
+ "title": "Birmingham landlord licensing: do you need a licence?",
+ "seo_title": "Birmingham landlord licence: selective and HMO rules",
+ "description": "Birmingham has selective licensing in 25 wards and licensing for small shared houses. Who needs a licence, what each one costs, and the fines for letting without one.",
+ "area": "Birmingham",
+ "category": "Landlords",
+ "summary": "Birmingham has more landlord licensing than most cities. In 25 of its 69 wards almost every private rental needs a licence, and across the city shared houses with three or more people do too.",
+ "key_facts": [
+  {
+   "value": "25 wards",
+   "label": "Covered by selective licensing"
+  },
+  {
+   "value": "£700",
+   "label": "Selective licence"
+  },
+  {
+   "value": "£755",
+   "label": "Licence for a small shared house"
+  },
+  {
+   "value": "Up to £40,000",
+   "label": "Fine for no selective licence"
+  }
+ ],
+ "sections": [
+  {
+   "id": "which",
+   "heading": "Which licence do you need?",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Your property",
+       "Licence",
+       "Fee"
+      ],
+      "rows": [
+       [
+        "A home let to one person or family in one of the 25 wards",
+        "Selective",
+        "£700"
+       ],
+       [
+        "A house shared by 3 or 4 people from two or more households",
+        "Additional HMO",
+        "£755"
+       ],
+       [
+        "A house shared by 5 or more people from two or more households",
+        "Mandatory HMO",
+        "See the council's fee list"
+       ],
+       [
+        "A home let to one family outside the 25 wards",
+        "None at present",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "p": "You need one licence for each property."
+    }
+   ]
+  },
+  {
+   "id": "selective",
+   "heading": "Selective licensing",
+   "blocks": [
+    {
+     "p": "The scheme began on 5 June 2023, and a licence lasts for up to five years. The council has a tool on its website that tells you whether an address is in one of the 25 wards. Check the exact address, because neighbouring streets can fall in different wards."
+    },
+    {
+     "p": "You do not need a selective licence if the property already has an HMO licence, or if it is let by a housing association."
+    }
+   ]
+  },
+  {
+   "id": "shared",
+   "heading": "Shared houses",
+   "blocks": [
+    {
+     "p": "A house in multiple occupation, or HMO, is a home shared by people from two or more households who share a kitchen or bathroom. Since 5 June 2023 Birmingham has licensed the smaller ones too, with three or four people. Some older buildings converted into flats are also covered."
+    }
+   ]
+  },
+  {
+   "id": "fines",
+   "heading": "Letting without a licence",
+   "blocks": [
+    {
+     "list": [
+      "For a missing selective licence, a civil penalty of up to £40,000, or prosecution with an unlimited fine.",
+      "The tenant can apply for a rent repayment order to get rent back.",
+      "A missing HMO licence can also lead to a civil penalty or prosecution."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buying",
+   "heading": "Buying a rental in Birmingham",
+   "blocks": [
+    {
+     "p": "Ask whether the property has a licence before you buy. A licence belongs to its holder and does not pass to you with the house. Allow for the fee, and for any work the council may ask for, when you work out the return."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do all landlords in Birmingham need a licence?",
+   "a": "No. It depends on the ward and on who lives there. Homes in the 25 selective licensing wards and most shared houses need one."
+  },
+  {
+   "q": "How much is a landlord licence in Birmingham?",
+   "a": "£700 for a selective licence and £755 for a small shared house, according to the council's website in December 2026."
+  },
+  {
+   "q": "How long does a licence last?",
+   "a": "A selective licence lasts for up to five years."
+  },
+  {
+   "q": "How do I find out if my property is in a licensing area?",
+   "a": "Use the address checker on Birmingham City Council's selective licensing page."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Birmingham City Council: Selective licensing",
+   "url": "https://www.birmingham.gov.uk/info/20175/private_housing/2649/selective_licensing"
+  },
+  {
+   "name": "Birmingham City Council: Additional licensing",
+   "url": "https://www.birmingham.gov.uk/additionallicence"
+  },
+  {
+   "name": "Legislation.gov.uk: Mandatory HMO licensing and room sizes, explanatory memorandum",
+   "url": "https://www.legislation.gov.uk/uksi/2018/616/pdfs/uksiem_20180616_en.pdf"
+  }
+ ],
+ "related": [
+  {
+   "title": "HMO rules in Stoke-on-Trent: licences, fees and planning",
+   "href": "/lettings/guides/stoke-on-trent-hmo-rules-landlords"
+  },
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

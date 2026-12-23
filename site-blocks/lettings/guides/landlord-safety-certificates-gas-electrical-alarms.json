@@ -1,0 +1,198 @@
+{
+ "slug": "landlord-safety-certificates-gas-electrical-alarms",
+ "title": "Landlord safety certificates: gas, electrics and alarms",
+ "seo_title": "Landlord safety certificates: what you need",
+ "description": "The safety checks a landlord in England needs: yearly gas check, electrical report every five years, smoke and carbon monoxide alarms, and the fines for each.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "A rented home in England needs a gas check every year, an electrical report every five years and working alarms on the day the tenant moves in. This is the full list, with the deadlines.",
+ "key_facts": [
+  {
+   "value": "Every year",
+   "label": "Gas safety check"
+  },
+  {
+   "value": "Every 5 years",
+   "label": "Electrical inspection"
+  },
+  {
+   "value": "Every storey",
+   "label": "Needs a smoke alarm"
+  },
+  {
+   "value": "Up to £40,000",
+   "label": "Fine for electrical breaches"
+  }
+ ],
+ "sections": [
+  {
+   "id": "at-a-glance",
+   "heading": "At a glance",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Check",
+       "How often",
+       "Give it to the tenant"
+      ],
+      "rows": [
+       [
+        "Gas safety record",
+        "Every year",
+        "Before they move in, or within 28 days of the check"
+       ],
+       [
+        "Electrical report (EICR)",
+        "At least every 5 years",
+        "Before they move in, or within 28 days of the inspection"
+       ],
+       [
+        "Smoke alarms",
+        "Tested on the first day",
+        "Record that they worked"
+       ],
+       [
+        "Carbon monoxide alarms",
+        "Tested on the first day",
+        "Record that they worked"
+       ],
+       [
+        "Energy certificate",
+        "Must be valid when you let",
+        "Before they move in"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "heading": "Gas",
+   "blocks": [
+    {
+     "p": "A Gas Safe registered engineer must check every gas appliance and flue you provide, every year. The check covers the boiler, the hob and any gas fire. A property with no gas does not need one."
+    }
+   ]
+  },
+  {
+   "id": "electrics",
+   "heading": "Electrics",
+   "blocks": [
+    {
+     "p": "A qualified person must inspect the wiring, sockets and fittings at least every five years. The result is an Electrical Installation Condition Report."
+    },
+    {
+     "table": {
+      "head": [
+       "Code",
+       "What it means",
+       "Do you have to act?"
+      ],
+      "rows": [
+       [
+        "C1",
+        "Danger present",
+        "Yes, at once"
+       ],
+       [
+        "C2",
+        "Potentially dangerous",
+        "Yes, within 28 days or sooner if the report says so"
+       ],
+       [
+        "C3",
+        "Improvement recommended",
+        "No, the report can still pass"
+       ],
+       [
+        "FI",
+        "Further investigation advised",
+        "Advisory, but sensible to do"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "After any repair, send the tenant and the council the report and written proof of the work within 28 days. If the council asks to see your report, you have seven days. A new or fully rewired home has an Electrical Installation Certificate instead, which covers the first five years."
+    }
+   ]
+  },
+  {
+   "id": "alarms",
+   "heading": "Smoke and carbon monoxide alarms",
+   "blocks": [
+    {
+     "p": "You need at least one smoke alarm on every storey with a room people live in. You need a carbon monoxide alarm in any living space with a fixed appliance that burns fuel, which includes a gas boiler but not a gas cooker."
+    },
+    {
+     "p": "Test every alarm on the day the tenancy begins and keep a record. Asking the tenant to sign for it on the inventory works well. Ignoring a council notice about alarms can cost up to £5,000."
+    }
+   ]
+  },
+  {
+   "id": "database",
+   "heading": "These papers now go on the landlord database",
+   "blocks": [
+    {
+     "p": "When you register a property on the new landlord database, you give details of the gas certificate, the electrical report and the energy certificate. In our area the deadline is 14 March 2027, so check now whether any of them has run out."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How often does a landlord need a gas safety certificate?",
+   "a": "Every year, by a Gas Safe registered engineer."
+  },
+  {
+   "q": "How long does an EICR last for a rental property?",
+   "a": "Up to five years, or less if the report gives an earlier date for the next inspection."
+  },
+  {
+   "q": "Do I need a carbon monoxide alarm for a gas boiler?",
+   "a": "Yes, if the boiler is in a room used as living space. Gas cookers are the exception."
+  },
+  {
+   "q": "Does a landlord have to test electrical appliances?",
+   "a": "Private landlords must make sure any appliance they supply is safe. A regular appliance test is a simple way to show it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Your landlord's safety responsibilities",
+   "url": "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Electrical safety standards in the private and social rented sectors",
+   "url": "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance"
+  },
+  {
+   "name": "GOV.UK: Smoke and carbon monoxide alarms, guidance for landlords",
+   "url": "https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants"
+  }
+ ],
+ "related": [
+  {
+   "title": "EPC rules for landlords: E now, C by October 2030",
+   "href": "/lettings/guides/epc-rules-landlords-2030"
+  },
+  {
+   "title": "Landlord database: how to register your rental property before 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

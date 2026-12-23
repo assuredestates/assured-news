@@ -1,0 +1,150 @@
+{
+ "slug": "how-to-increase-rent-section-13",
+ "title": "How to increase the rent: section 13 and Form 4A",
+ "seo_title": "How to increase rent: section 13 and Form 4A",
+ "description": "How a landlord in England raises the rent since 1 May 2026: once a year, Form 4A, two months' notice, and what happens if the tenant goes to the tribunal.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Since 1 May 2026 there is one way to raise the rent on a private tenancy in England: a section 13 notice on Form 4A, with at least two months' notice, no more than once a year.",
+ "key_facts": [
+  {
+   "value": "Once a year",
+   "label": "The most often rent can rise"
+  },
+  {
+   "value": "2 months",
+   "label": "Minimum notice"
+  },
+  {
+   "value": "Form 4A",
+   "label": "The notice you must use"
+  },
+  {
+   "value": "Not in year one",
+   "label": "No increase in the first 12 months"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "Fill in Form 4A, called \"Landlord's notice proposing a new rent\", and give it to the tenant at least two months before the new rent starts. You cannot raise the rent in the first year of the tenancy, and after that only once a year."
+    },
+    {
+     "p": "You need the form even if the tenant has already agreed to pay more. A chat, a text or a line in the tenancy agreement does not do the job."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "heading": "Step by step",
+   "blocks": [
+    {
+     "steps": [
+      "Check the date the rent last went up, or the date the tenancy began. A full year must pass before the new rent starts.",
+      "Look at what similar homes nearby are let for now. That is the test a tribunal would use.",
+      "Download the current Form 4A from GOV.UK and fill in the present rent, the new rent and the date it starts.",
+      "Give it to the tenant in person or by post. Email counts only if the tenancy agreement allows it.",
+      "Keep a copy and proof of when you gave it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review-clauses",
+   "heading": "Rent review clauses no longer work",
+   "blocks": [
+    {
+     "p": "Many older agreements say the rent will rise by a set amount or in line with inflation each year. Since 1 May 2026 a clause like that cannot be used to raise the rent. Even an increase agreed under a clause before that date does not apply if it was due to start afterwards."
+    }
+   ]
+  },
+  {
+   "id": "tribunal",
+   "heading": "If the tenant challenges it",
+   "blocks": [
+    {
+     "p": "A tenant who thinks the new rent is above the market level can ask the First-tier Tribunal to decide. The tribunal looks at the open market rent, meaning what you could expect if you let the property again today."
+    },
+    {
+     "list": [
+      "The tribunal cannot set a rent higher than the one you proposed.",
+      "The new rent applies from the date of the decision and is not backdated.",
+      "If the rise would cause undue hardship, the start can be put back by up to two more months."
+     ]
+    },
+    {
+     "p": "So an increase that is too ambitious can cost you months. A figure you can support with real local examples is less likely to be challenged and easier to defend."
+    }
+   ]
+  },
+  {
+   "id": "how-much",
+   "heading": "How much to ask for",
+   "blocks": [
+    {
+     "p": "Start with homes of the same type, size and condition within a short distance. Advertised rents are a guide, but a property that has sat empty for weeks is not good evidence."
+    },
+    {
+     "p": "Then weigh the rise against the cost of losing the tenant. One empty month on an £800 rent costs £800, which is more than a £60 a month increase brings in over a year."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I raise the rent if the tenant agrees in writing?",
+   "a": "You still need to use Form 4A. GOV.UK says the section 13 process must be followed for every increase, even if the tenant has already agreed."
+  },
+  {
+   "q": "How much notice do I have to give?",
+   "a": "At least two months before the new rent starts."
+  },
+  {
+   "q": "Is there a limit on how much I can raise the rent?",
+   "a": "There is no fixed percentage. The practical limit is the open market rent, because the tenant can ask the tribunal to decide."
+  },
+  {
+   "q": "I used the old Form 4 before 1 May 2026. Is it still valid?",
+   "a": "Yes. The notice period and increase on that form still apply, and the next increase cannot start until a year after it took effect."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Rent increases, a guide for landlords",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases"
+  },
+  {
+   "name": "GOV.UK: Rent increases, a guide for tenants",
+   "url": "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases"
+  },
+  {
+   "name": "GOV.UK: Guide to the Renters' Rights Act",
+   "url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"
+  }
+ ],
+ "related": [
+  {
+   "title": "How to get your property back now section 21 has ended",
+   "href": "/lettings/guides/how-to-evict-a-tenant-without-section-21"
+  },
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

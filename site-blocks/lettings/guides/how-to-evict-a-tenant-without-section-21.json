@@ -1,0 +1,208 @@
+{
+ "slug": "how-to-evict-a-tenant-without-section-21",
+ "title": "How to get your property back now section 21 has ended",
+ "seo_title": "Evicting a tenant without section 21: the grounds",
+ "description": "Section 21 ended on 1 May 2026. The grounds a landlord can use to get a property back in England, the notice for each, the court fee and the 12-month re-letting ban.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Section 21 ended on 1 May 2026. To get a property back a landlord now needs a legal reason, the right notice period and, if the tenant stays, a court order. This guide covers the grounds most landlords use.",
+ "key_facts": [
+  {
+   "value": "4 months",
+   "label": "Notice to sell or move in"
+  },
+  {
+   "value": "4 weeks",
+   "label": "Notice for rent arrears"
+  },
+  {
+   "value": "£415",
+   "label": "Court fee for a possession claim"
+  },
+  {
+   "value": "12 months",
+   "label": "Ban on re-letting after selling or moving-in grounds"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "You serve a section 8 notice on Form 3A, stating the ground you rely on and giving the right amount of notice. If the tenant does not leave, you apply to the county court. You cannot remove a tenant yourself: illegal eviction is a criminal offence."
+    }
+   ]
+  },
+  {
+   "id": "grounds",
+   "heading": "The grounds most landlords use",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Reason",
+       "Ground",
+       "Notice",
+       "What to know"
+      ],
+      "rows": [
+       [
+        "You or close family will live there",
+        "1",
+        "4 months",
+        "Not in the first 12 months of the tenancy"
+       ],
+       [
+        "You are selling",
+        "1A",
+        "4 months",
+        "Not in the first 12 months of the tenancy"
+       ],
+       [
+        "Serious rent arrears",
+        "8",
+        "4 weeks",
+        "At least 3 months' rent owed at the notice and at the hearing"
+       ],
+       [
+        "Any rent arrears",
+        "10",
+        "4 weeks",
+        "The court decides if eviction is reasonable"
+       ],
+       [
+        "Repeated late rent",
+        "11",
+        "4 weeks",
+        "The court decides if eviction is reasonable"
+       ],
+       [
+        "Another term broken",
+        "12",
+        "2 weeks",
+        "The court decides if eviction is reasonable"
+       ],
+       [
+        "Antisocial behaviour",
+        "14",
+        "None",
+        "No order can be made until 14 days after the notice"
+       ],
+       [
+        "Major redevelopment",
+        "6",
+        "4 months",
+        "Usually not in the first 6 months"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Grounds 1, 1A, 6 and 8 are mandatory: if you prove them, the court must give you possession. For grounds 10, 11, 12 and 14 a judge weighs up whether eviction is reasonable. GOV.UK lists many more grounds, including ones for student lets and for a tenant who has died."
+    }
+   ]
+  },
+  {
+   "id": "arrears",
+   "heading": "Rent arrears in detail",
+   "blocks": [
+    {
+     "p": "For ground 8 the tenant must owe at least three months' rent if they pay monthly, or 13 weeks' rent if they pay weekly or fortnightly. They must owe it both on the day you give notice and on the day of the hearing."
+    },
+    {
+     "p": "Many landlords use grounds 8, 10 and 11 together. If the tenant pays part of the debt before the hearing, ground 8 can fail, and the other two still let the judge decide."
+    },
+    {
+     "note": "Rent that is late only because a benefit payment has not arrived does not count towards the three months.",
+     "title": "Benefits"
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "If you want to sell or move in",
+   "blocks": [
+    {
+     "p": "Give four months' notice, and do not let it run out before the tenancy is 12 months old. After using either ground you cannot let or advertise the property to rent for 12 months, so use it only when you are sure."
+    },
+    {
+     "p": "Selling with the tenant in place is the other choice. It suits a buyer who is an investor, and you keep the rent until completion."
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "heading": "The process and the cost",
+   "blocks": [
+    {
+     "steps": [
+      "Check the deposit is protected in an approved scheme. The court cannot make an order if it is not.",
+      "Serve Form 3A with the ground and the correct notice.",
+      "If the tenant stays, apply to court. The online service is for rent arrears only; other claims are made on paper. The fee is £415.",
+      "The tenant has 14 days to send a defence, and a hearing is set.",
+      "If you win and the tenant still does not leave, apply for a warrant so that bailiffs can act. The fee is £148."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I still use a section 21 notice?",
+   "a": "No. Section 21 ended on 1 May 2026, even if the tenancy agreement still mentions it."
+  },
+  {
+   "q": "How long does it take to evict a tenant?",
+   "a": "The notice alone is between two weeks and four months for most grounds. Court time comes on top and varies from court to court."
+  },
+  {
+   "q": "Can I evict a tenant in the first year?",
+   "a": "Not to sell or to move in. You can still act on rent arrears, broken terms or antisocial behaviour."
+  },
+  {
+   "q": "How much notice does a tenant have to give me?",
+   "a": "Two months, unless you agreed a shorter period."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Grounds for possession, guidance for landlords",
+   "url": "https://www.gov.uk/government/publications/grounds-for-possession-guidance-for-landlords-and-letting-agents/grounds-for-possession-guidance-for-landlords-and-letting-agents"
+  },
+  {
+   "name": "GOV.UK: Repossessing your privately rented property after 1 May 2026",
+   "url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026"
+  },
+  {
+   "name": "GOV.UK: Ending a tenancy",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/ending-a-tenancy"
+  },
+  {
+   "name": "GOV.UK: Guide to the Renters' Rights Act",
+   "url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"
+  }
+ ],
+ "related": [
+  {
+   "title": "How to increase the rent: section 13 and Form 4A",
+   "href": "/lettings/guides/how-to-increase-rent-section-13"
+  },
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

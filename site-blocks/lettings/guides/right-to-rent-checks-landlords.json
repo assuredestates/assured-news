@@ -1,0 +1,179 @@
+{
+ "slug": "right-to-rent-checks-landlords",
+ "title": "Right to Rent checks: a landlord's guide",
+ "seo_title": "Right to Rent checks for landlords",
+ "description": "Who to check, when to check and how: the three types of Right to Rent check in England, follow-up checks, the records to keep and fines of up to £20,000 a person.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Before a tenancy starts, a landlord in England must check that every adult who will live there has the right to rent. There are three ways to do it, and fines of up to £20,000 a person for getting it wrong.",
+ "key_facts": [
+  {
+   "value": "Every adult",
+   "label": "Has to be checked"
+  },
+  {
+   "value": "Before",
+   "label": "The tenancy is agreed"
+  },
+  {
+   "value": "£10,000",
+   "label": "Fine per tenant, first breach"
+  },
+  {
+   "value": "£20,000",
+   "label": "Fine per tenant, repeat breach"
+  }
+ ],
+ "sections": [
+  {
+   "id": "who",
+   "heading": "Who you have to check",
+   "blocks": [
+    {
+     "p": "Check everyone aged 18 or over who will live in the property as their main home, including adults who are not named on the agreement. Check everyone, whatever their nationality. Picking out people by name, accent or appearance is discrimination."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "heading": "The three ways to check",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Method",
+       "When it is used"
+      ],
+      "rows": [
+       [
+        "Online, with a share code",
+        "For anyone with an eVisa. The tenant gives you a code and you check it on GOV.UK with their date of birth"
+       ],
+       [
+        "Original documents",
+        "You look at documents on the official list with the person present, and take copies"
+       ],
+       [
+        "A registered digital service",
+        "For people with a British or Irish passport who are happy to be checked online"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Since 1 October 2026 a digital check has to go through a registered provider. You cannot insist on it: a tenant without a passport must be offered another way."
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "heading": "When to check",
+   "blocks": [
+    {
+     "p": "Do it before the tenancy is agreed. If the person has permission to stay for a limited time, do the check no more than 28 days before."
+    },
+    {
+     "p": "You will need a follow-up check before that permission runs out if they still live there. People with an unlimited right to rent do not need one."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "heading": "What to keep",
+   "blocks": [
+    {
+     "p": "Keep a clear copy of what you checked and the date you checked it. Hold it for the whole tenancy and for at least a year afterwards, then destroy it securely."
+    }
+   ]
+  },
+  {
+   "id": "fines",
+   "heading": "The fines",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "First breach",
+       "Repeat within three years"
+      ],
+      "rows": [
+       [
+        "Tenant",
+        "£10,000",
+        "£20,000"
+       ],
+       [
+        "Lodger",
+        "£5,000",
+        "£10,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The fines are for each person. A first penalty is reduced by 30% if you pay within 21 days. A landlord who did the check properly has a legal defence, even if the person turns out not to have had the right to rent."
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "heading": "Can an agent do it for you?",
+   "blocks": [
+    {
+     "p": "Yes, an agent can carry out the checks. Agree it in writing, because without that the responsibility stays with the landlord."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I have to check British tenants?",
+   "a": "Yes. Every adult is checked, whatever their nationality."
+  },
+  {
+   "q": "Do I need to check children?",
+   "a": "No. Only people aged 18 or over."
+  },
+  {
+   "q": "What is a share code?",
+   "a": "A code the tenant gets from GOV.UK that lets you see their right to rent online. You also need their date of birth."
+  },
+  {
+   "q": "Do Right to Rent checks apply in Wales or Scotland?",
+   "a": "The scheme applies to homes in England."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Landlord's guide to right to rent checks, 1 October 2026",
+   "url": "https://www.gov.uk/government/publications/landlords-guide-to-right-to-rent-checks/landlords-guide-to-right-to-rent-checks-1-october-2026-accessible"
+  },
+  {
+   "name": "GOV.UK: Right to rent code of practice, 1 October 2026",
+   "url": "https://www.gov.uk/government/publications/right-to-rent-landlords-code-of-practice/code-of-practice-for-landlords-and-their-agents-the-right-to-rent-scheme-for-landlords-and-their-agents-1-october-2026"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

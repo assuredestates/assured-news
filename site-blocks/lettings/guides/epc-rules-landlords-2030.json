@@ -1,0 +1,146 @@
+{
+ "slug": "epc-rules-landlords-2030",
+ "title": "EPC rules for landlords: E now, C by October 2030",
+ "seo_title": "EPC rules for landlords: the 2030 deadline",
+ "description": "A rented home in England needs an EPC of E today. The government plans to raise it to C by 1 October 2030, with a £10,000 cost cap. What landlords should do now.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Rented homes need an energy rating of E or better today. The government has decided to raise the standard to C by 1 October 2030, with a limit of £10,000 on what a landlord has to spend. Parliament still has to approve it.",
+ "key_facts": [
+  {
+   "value": "E",
+   "label": "Minimum rating today"
+  },
+  {
+   "value": "C",
+   "label": "Planned standard"
+  },
+  {
+   "value": "1 October 2030",
+   "label": "Planned deadline"
+  },
+  {
+   "value": "£10,000",
+   "label": "Planned spending limit per property"
+  }
+ ],
+ "sections": [
+  {
+   "id": "today",
+   "heading": "The rule today",
+   "blocks": [
+    {
+     "p": "Since 1 April 2020 you cannot let a home rated F or G unless you have registered an exemption. You do not have to spend more than £3,500 including VAT to reach E. The most you can be fined for one property is £5,000."
+    }
+   ]
+  },
+  {
+   "id": "coming",
+   "heading": "What is planned for 2030",
+   "blocks": [
+    {
+     "p": "The government published its decision after a consultation. These are the main points:"
+    },
+    {
+     "list": [
+      "Every private tenancy must meet the new standard by 1 October 2030. New tenancies do not have an earlier date.",
+      "The home must meet a standard for its fabric, meaning walls, roof, floors and windows, and one other: the heating system or smart technology. The landlord chooses which.",
+      "The most a landlord has to spend is £10,000 a property. For a home worth less than £100,000 the limit is 10% of its value.",
+      "Work done since 1 October 2025 counts towards the limit.",
+      "Fines would go up to £30,000 for each breach."
+     ]
+    },
+    {
+     "note": "The new standard needs approval from Parliament. The government aims to have the rules in force in 2027, so details may change.",
+     "title": "Not law yet"
+    }
+   ]
+  },
+  {
+   "id": "early",
+   "heading": "The advantage of an early C",
+   "blocks": [
+    {
+     "p": "A home already rated C or better on the current type of certificate before 1 October 2029 will count as meeting the standard until that certificate runs out. If a property is close to a C, a modest improvement and a new certificate before then could settle the matter for years."
+    }
+   ]
+  },
+  {
+   "id": "terraces",
+   "heading": "What it means for terraced houses",
+   "blocks": [
+    {
+     "p": "Many rented homes in Stoke-on-Trent, Birmingham and the Black Country are older terraces with solid walls. These are often the hardest to bring up to a C. Loft insulation, heating controls and draught-proofing usually come before anything to do with the walls. The plans include an exemption covering solid wall insulation."
+    },
+    {
+     "p": "The lower limit for homes worth under £100,000 matters here too. On an £85,000 terrace the most you would have to spend is £8,500."
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "heading": "What to do now",
+   "blocks": [
+    {
+     "steps": [
+      "Look up the certificate for each property and note the rating and the expiry date.",
+      "Read the recommendations page, which lists the measures and their likely effect.",
+      "Keep receipts for any energy work done since 1 October 2025.",
+      "Fold improvements into work you already plan, such as a new boiler or roof.",
+      "If the sums do not work for a property, compare the cost of the work with what it would sell for."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What EPC rating do I need to rent out a property?",
+   "a": "E or better, unless you have registered an exemption."
+  },
+  {
+   "q": "Is EPC C compulsory for landlords?",
+   "a": "Not yet. The government plans to require it by 1 October 2030, subject to Parliament."
+  },
+  {
+   "q": "Can I let a property with an F rating?",
+   "a": "Only with a valid exemption on the register, for example where the work needed costs more than the £3,500 limit."
+  },
+  {
+   "q": "Does work I have already done count?",
+   "a": "Under the plans, eligible work since 1 October 2025 counts towards the £10,000 limit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Minimum energy efficiency standard, landlord guidance",
+   "url": "https://www.gov.uk/guidance/domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-guidance"
+  },
+  {
+   "name": "GOV.UK: Improving the energy performance of privately rented homes, government response",
+   "url": "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update/outcome/improving-the-energy-performance-of-privately-rented-homes-government-response-html"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Landlord database: how to register your rental property before 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "slug": "stoke-on-trent-hmo-rules-landlords",
+ "title": "HMO rules in Stoke-on-Trent: licences, fees and planning",
+ "seo_title": "Stoke-on-Trent HMO rules: licence, fees, planning",
+ "description": "Shared houses in Stoke-on-Trent: when you need an HMO licence, the fee from £895, minimum room sizes, and the planning rule that began on 23 October 2026.",
+ "area": "Stoke-on-Trent",
+ "category": "Landlords",
+ "summary": "A shared house for five or more people in Stoke-on-Trent needs a licence. Since 23 October 2026, turning a family home into a small shared house needs planning permission as well.",
+ "key_facts": [
+  {
+   "value": "5 or more",
+   "label": "People, and a licence is needed"
+  },
+  {
+   "value": "From £895",
+   "label": "Council licence fee"
+  },
+  {
+   "value": "23 October 2026",
+   "label": "Planning rule for small HMOs began"
+  },
+  {
+   "value": "6.51 sq m",
+   "label": "Smallest bedroom for one adult"
+  }
+ ],
+ "sections": [
+  {
+   "id": "what",
+   "heading": "What counts as an HMO",
+   "blocks": [
+    {
+     "p": "A house in multiple occupation is a home shared by people from two or more households who share a kitchen or bathroom. Three friends renting together usually count. A couple and their children do not, because they are one household."
+    }
+   ]
+  },
+  {
+   "id": "licence",
+   "heading": "When you need a licence",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who lives there",
+       "Licence?"
+      ],
+      "rows": [
+       [
+        "3 or 4 people from two or more households",
+        "No, but the council's amenity standards and fire safety rules still apply"
+       ],
+       [
+        "5 or more people from two or more households",
+        "Yes"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A licence for five or more people is a national rule. Councils can choose to license smaller HMOs as well, as Birmingham does."
+    }
+   ]
+  },
+  {
+   "id": "fees",
+   "heading": "What a licence costs",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Size of property",
+       "Total fee"
+      ],
+      "rows": [
+       [
+        "Up to 6 bedrooms",
+        "£895"
+       ],
+       [
+        "7 to 10 bedrooms",
+        "£922"
+       ],
+       [
+        "11 to 20 bedrooms",
+        "£977.75"
+       ],
+       [
+        "21 to 30 bedrooms",
+        "£1,034"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The fee is paid in two parts, with £428 due when you apply. The council takes £50 off further applications made within three months of the first."
+    }
+   ]
+  },
+  {
+   "id": "rooms",
+   "heading": "Bedroom sizes",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who sleeps there",
+       "Smallest floor area"
+      ],
+      "rows": [
+       [
+        "One person aged 10 or over",
+        "6.51 sq m"
+       ],
+       [
+        "Two people aged 10 or over",
+        "10.22 sq m"
+       ],
+       [
+        "One child under 10",
+        "4.64 sq m"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Floor space where the ceiling is lower than 1.5 metres does not count, which often catches loft rooms. A council can set higher standards, so ask for its amenity guide before you plan the layout."
+    }
+   ]
+  },
+  {
+   "id": "planning",
+   "heading": "The new planning rule",
+   "blocks": [
+    {
+     "p": "Until recently a family house could become a shared house for up to six people without planning permission. On 23 October 2026 the council brought in an Article 4 direction across the whole city, which removed that right. Changing a home into a small HMO now needs planning permission."
+    },
+    {
+     "p": "The council asked for views until 20 November 2026 before deciding whether to confirm the direction. Check the current position on its website, and ask for pre-application advice before you buy a property to convert."
+    }
+   ]
+  },
+  {
+   "id": "selective",
+   "heading": "Selective licensing in Stoke-on-Trent",
+   "blocks": [
+    {
+     "p": "The council's website says its earlier selective licensing schemes, in parts of Fenton and Cobridge, ended on 4 August 2019. We found no current scheme on the council's site in December 2026. New ones can be brought in, so check before you let."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need planning permission for an HMO in Stoke-on-Trent?",
+   "a": "Since 23 October 2026, yes, for turning a home into a small HMO anywhere in the city. Larger HMOs needed it already."
+  },
+  {
+   "q": "How much is an HMO licence in Stoke-on-Trent?",
+   "a": "£895 for a property with up to six bedrooms, according to the council's published fees."
+  },
+  {
+   "q": "Does a house shared by three people need a licence in Stoke-on-Trent?",
+   "a": "No, but it must still meet the council's amenity standards and fire safety rules."
+  },
+  {
+   "q": "What is the smallest bedroom allowed in an HMO?",
+   "a": "6.51 square metres for one person aged 10 or over, in a licensed HMO."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stoke-on-Trent City Council: HMO licence fees",
+   "url": "https://www.stoke.gov.uk/info/20041/private_renting_and_landlords/408/houses_in_multiple_occupation_hmos/5"
+  },
+  {
+   "name": "Stoke-on-Trent City Council: Planning rules for HMOs",
+   "url": "https://www.stoke.gov.uk/info/20041/private_renting_and_landlords/408/houses_in_multiple_occupation_hmos/7"
+  },
+  {
+   "name": "Stoke-on-Trent City Council: What is an HMO?",
+   "url": "https://www.stoke.gov.uk/info/20041/private_renting_and_landlords/408/houses_in_multiple_occupation_hmos"
+  },
+  {
+   "name": "Stoke-on-Trent City Council: Selective licensing",
+   "url": "https://stoke.gov.uk/selectivelicensing"
+  },
+  {
+   "name": "Legislation.gov.uk: Mandatory HMO licensing and room sizes, explanatory memorandum",
+   "url": "https://www.legislation.gov.uk/uksi/2018/616/pdfs/uksiem_20180616_en.pdf"
+  }
+ ],
+ "related": [
+  {
+   "title": "Birmingham landlord licensing: do you need a licence?",
+   "href": "/lettings/guides/birmingham-landlord-licensing-selective-hmo"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -26,7 +26,7 @@ function ltPage(html, path) {
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (m, x, y) => x + url + y)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (m, x, y) => x + url + y)
     .replace('"name":"Contact us","item":"https://assuredestates.co.uk/contact"', () => '"name":' + JSON.stringify(pg.crumb).replace(/</g, "\\u003C") + ',"item":"' + url + '"')
-    .replace("</head>", () => (pg.ld ? '<script type="application/ld+json">' + pg.ld + "</script>" : "") + "</head>");
+    .replace("</head>", () => [pg.ld, pg.art].filter(Boolean).map((x) => '<script type="application/ld+json">' + x + "</script>").join("") + "</head>");
   if (head.indexOf(url + '"') < 0) return null;
   return head + html.slice(a, k + 8) + pg.main + html.slice(b);
 }
