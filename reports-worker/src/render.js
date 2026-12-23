@@ -512,7 +512,7 @@ function recentSection(o, names, place) {
     `<li><time>${monthShort(r.date)}</time><div>${esc(r.street)}${names[r.d] ? ", " + esc(names[r.d]) : ""}<small>${TYPE[r.t] || "Home"} \u00b7 ${r.ten === "L" ? "Leasehold" : "Freehold"} \u00b7 ${r.d}</small></div><b>${gbp(r.price)}</b></li>`).join("") + `</ul>`;
 }
 
-const faqHtml = (faq) => `<h2 id="faq">Questions people ask</h2>` + faq.map(([q, a]) => `<details class="rp-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const faqHtml = (faq) => `<h2 id="faq">Questions people ask</h2>` + faq.map(([q, a], i) => `<details class="rp-faq"${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
 const sourceNote = (built, extra = "") =>
   `<p class="rp-note">Contains HM Land Registry data \u00a9 Crown copyright and database right ${built.slice(0, 4)}. This data is licensed under the Open Government Licence v3.0. Middle price means the median: half of homes sold for more and half for less, so a few very high or low sales do not pull it about. Figures count standard sales of houses and flats at full market value. ${extra}These are recorded sale prices, not valuations.</p>`;
@@ -855,8 +855,8 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
 <p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="${auctionUrl(t.slug)}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
 
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
-  const faq = [[`What is the average house price in ${name}?`,
-    `The middle (median) price of homes sold in ${name} in the 12 months to ${month} was ${gbp(t.med)}, from ${num(t.n)} sales registered so far with HM Land Registry. We use the middle price because a few very expensive or very cheap sales do not pull it about.`]];
+  const faq = [[`How much is the average home in ${name} worth right now?`,
+    `The middle (median) price of homes sold in ${name} in the 12 months to ${month} was ${gbp(t.med)}, from ${num(t.n)} sales registered so far with HM Land Registry. That is the best guide to the average house price in ${name} today. We use the middle price because a few very expensive or very cheap sales do not pull it about. For your own home, get a free valuation.`]];
   if (t.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     t.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(t.med)}.`
       : `The middle sold price is ${t.chg > 0 ? "up" : "down"} ${pctAbs(t.chg)} on the 12 months before: ${gbp(t.prev)} then, ${gbp(t.med)} now.` + (risers.length >= 2 && risers[0].chg > 0 ? ` ${risers[0].d} (${risers[0].name}) rose fastest.` : "")]);
