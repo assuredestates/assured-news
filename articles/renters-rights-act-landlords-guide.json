@@ -1,0 +1,270 @@
+{
+ "slug": "renters-rights-act-landlords-guide",
+ "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+ "seo_title": "Renters' Rights Act for landlords: the key dates",
+ "description": "What the Renters' Rights Act changed for landlords on 1 May 2026, the fines for getting it wrong, and the dates still to come, including the landlord database.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "keyword": "Renters' Rights Act landlords guide",
+ "summary": "The Renters' Rights Act 2025 changed how every private tenancy in England works. Since 1 May 2026 there are no fixed terms and no section 21 evictions, rent can rise once a year, and landlords and agents can be fined up to £7,000 for advertising and letting breaches. The landlord database followed in December 2026, and more is on the way.",
+ "key_facts": [
+  {
+   "value": "1 May 2026",
+   "label": "Main changes came into force",
+   "note": "Section 21 ended and tenancies became periodic"
+  },
+  {
+   "value": "Up to £7,000",
+   "label": "Fine for most letting breaches",
+   "note": "On the landlord or anyone acting for them"
+  },
+  {
+   "value": "Up to £40,000",
+   "label": "Fine for unlawful eviction or harassment",
+   "note": "GOV.UK civil penalties guidance"
+  },
+  {
+   "value": "14 March 2027",
+   "label": "Landlord database deadline in the West Midlands region",
+   "note": "£65 a property"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "If you let a home in England, the rules you learned are out of date. The assured shorthold tenancy has gone. Every tenancy is now an assured periodic tenancy that runs from month to month until the tenant leaves or you have a legal ground to end it."
+    },
+    {
+     "p": "This guide sets out what changed, what it means when you advertise and let a property, and the dates still ahead."
+    }
+   ]
+  },
+  {
+   "id": "what-changed",
+   "heading": "What changed on 1 May 2026",
+   "blocks": [
+    {
+     "list": [
+      "No more fixed terms. Existing tenancies became periodic and new ones start that way.",
+      "Section 21 'no fault' notices were abolished. A landlord now needs one of the section 8 grounds, such as selling, moving in, or rent arrears.",
+      "Rent can be raised once a year, using a section 13 notice.",
+      "Tenants can end the tenancy by giving two months' notice.",
+      "New tenancies need a written statement of terms.",
+      "No more than one month's rent can be asked for in advance.",
+      "Tenants have a right to ask to keep a pet."
+     ]
+    },
+    {
+     "note": "A section 21 notice served before 1 May 2026 had to be taken to court by 31 July 2026. After that it could no longer be used.",
+     "title": "Old notices"
+    }
+   ]
+  },
+  {
+   "id": "advertising",
+   "heading": "Advertising and choosing a tenant",
+   "blocks": [
+    {
+     "p": "The Act also changed how a property is marketed. These rules apply to the landlord and to anyone acting for them, so an agent can be fined as well."
+    },
+    {
+     "table": {
+      "head": [
+       "Rule",
+       "What it means",
+       "Maximum fine"
+      ],
+      "rows": [
+       [
+        "State the rent",
+        "Every advert must give the proposed rent",
+        "£7,000"
+       ],
+       [
+        "No rental bidding",
+        "You cannot invite, encourage or accept an offer above the advertised rent",
+        "£7,000"
+       ],
+       [
+        "No discrimination",
+        "You cannot refuse a tenant because they have children or receive benefits",
+        "£7,000"
+       ],
+       [
+        "Written statement",
+        "The tenant must be given the written terms of the tenancy",
+        "£7,000"
+       ],
+       [
+        "Unlawful eviction or harassment",
+        "A criminal offence that councils can also penalise",
+        "£40,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Councils set each fine using government guidance, which gives a starting point for every breach and then moves it up or down."
+    }
+   ]
+  },
+  {
+   "id": "arrears",
+   "heading": "Rent arrears and getting a property back",
+   "blocks": [
+    {
+     "p": "Without section 21, a landlord who needs a property back has to rely on a section 8 ground and, if the tenant stays, a court order. That makes the paperwork at the start of a tenancy more important than it used to be: the written statement, the deposit protection, the safety certificates and the tenant's references."
+    },
+    {
+     "p": "It is also why more landlords are looking at rent guarantee and legal expenses cover, which pays the rent and the legal costs while a claim goes through the court. Policies have conditions, including proper referencing of the tenant, so read the terms before you rely on one."
+    }
+   ]
+  },
+  {
+   "id": "still-the-law",
+   "heading": "Rules that have not changed",
+   "blocks": [
+    {
+     "list": [
+      "The deposit is capped at five weeks' rent where the yearly rent is under £50,000, and must be protected in an approved scheme within 30 days.",
+      "Tenants cannot be charged fees beyond the short list the Tenant Fees Act 2019 allows.",
+      "Right to Rent checks are needed before a tenancy starts. The fine is up to £10,000 for each tenant, or £20,000 for a repeat breach.",
+      "Gas safety, electrical safety and energy certificates are still required."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "heading": "Dates still to come",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "When",
+       "What happens"
+      ],
+      "rows": [
+       [
+        "15 December 2026",
+        "Landlord database opened in the West Midlands region"
+       ],
+       [
+        "14 March 2027",
+        "Deadline to register rented homes in the West Midlands region"
+       ],
+       [
+        "14 November 2027",
+        "Deadline for the last English region"
+       ],
+       [
+        "2028 (expected)",
+        "A private landlord ombudsman that landlords will have to join"
+       ],
+       [
+        "2035 (planned)",
+        "The Decent Homes Standard applies to private rented homes"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The ombudsman and Decent Homes dates come from the government's published timetable and may move, so check GOV.UK nearer the time."
+    }
+   ]
+  },
+  {
+   "id": "what-to-do",
+   "heading": "What to do now",
+   "blocks": [
+    {
+     "steps": [
+      "Register yourself and each property on the landlord database before your region's deadline.",
+      "Check that every tenancy has a written statement of terms.",
+      "Check your adverts state the rent and do not rule out families or tenants on benefits.",
+      "Put your certificates and deposit paperwork in one place.",
+      "Decide whether each property still works for you. If not, get a valuation before you decide to sell."
+     ]
+    },
+    {
+     "p": "Our own lettings service for Staffordshire and the Midlands is launching soon. We are not taking on rental properties yet, but you can register your interest and we will tell you when we open."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord still use a section 21 notice?",
+   "a": "No. Section 21 was abolished on 1 May 2026. A landlord now needs a section 8 ground, such as selling the property, moving in, or rent arrears."
+  },
+  {
+   "q": "Can I still have a 12-month tenancy agreement?",
+   "a": "No. Since 1 May 2026 tenancies are periodic and new fixed terms cannot be granted. The tenant can leave by giving two months' notice."
+  },
+  {
+   "q": "How often can I put the rent up?",
+   "a": "Once a year, using a section 13 notice."
+  },
+  {
+   "q": "Can I accept a higher offer than the advertised rent?",
+   "a": "No. Inviting, encouraging or accepting an offer above the advertised rent is banned, with a fine of up to £7,000 for the landlord or the agent."
+  },
+  {
+   "q": "Does the Act apply to letting agents too?",
+   "a": "Yes. The advertising, bidding, discrimination and written statement rules apply to the landlord and to anyone acting on their behalf."
+  }
+ ],
+ "related": [
+  {
+   "title": "Lettings for landlords: launching soon",
+   "href": "/lettings"
+  },
+  {
+   "title": "How to register on the landlord database",
+   "href": "/news/landlord-database-register-rental-property"
+  },
+  {
+   "title": "What letting agents charge in Stoke-on-Trent and Birmingham",
+   "href": "/news/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "Landlords and investors",
+   "href": "/landlords-and-investors"
+  },
+  {
+   "title": "Property auctions",
+   "href": "/auctions"
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation",
+   "url": "https://www.gov.uk/government/publications/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation"
+  },
+  {
+   "name": "GOV.UK: Register your rental property",
+   "url": "https://www.gov.uk/register-your-rental-property",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-2019-guidance"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  },
+  {
+   "name": "GOV.UK: Penalties for illegal renting",
+   "url": "https://www.gov.uk/penalties-illegal-renting"
+  },
+  {
+   "name": "The Independent Landlord: Renters' Rights implementation timetable",
+   "url": "https://theindependentlandlord.com/renters-rights-timetable/"
+  }
+ ],
+ "publish_now": true
+}
