@@ -99,7 +99,7 @@ def build(slug, today):
     headline = [
         {"p": "Homes in {name} sold for a typical price of **{med}** in the 12 months to the end of {to}. A year earlier the figure was {prev}, so prices are {chg}. The typical price here is the middle one: half of homes sold for more and half for less, which stops a few very dear or very cheap sales from skewing it.".format(
             name=name, med=gbp(t["med"]), to=to, prev=gbp(t["prev"]), chg=pct(t["chg"]))},
-        {"p": "These figures count every sale that HM Land Registry has recorded in {area}. Our [full {name} house price report]({report}) has the charts, every postcode and the homes for sale right now.".format(
+        {"p": "These figures count every sale that HM Land Registry has recorded in {area}. Our [full {name} house price report]({report}) has the charts, every postcode and how many homes are for sale right now.".format(
             area=", ".join(d["d"] for d in core) if len(core) <= 8 else "the {} postcodes we count as {}".format(len(core), name), name=name, report=report)},
     ]
     sections.append({"id": "headline", "heading": "The headline for " + issue, "blocks": headline})
@@ -111,8 +111,16 @@ def build(slug, today):
     pc_blocks = []
     if len(up) >= 2:
         hi, lo = up[0], up[-1]
-        pc_blocks.append({"p": "The picture is not the same across {name}. **{hd} ({hn})** moved most, {hc} to a typical {hm}. At the other end, **{ld} ({ln})** is {lc} at {lm}.".format(
-            name=name, hd=hi["d"], hn=hi["name"], hc=pct(hi["chg"]), hm=gbp(hi["med"]), ld=lo["d"], ln=lo["name"], lc=pct(lo["chg"]), lm=gbp(lo["med"]))})
+        # Say "rose most" or "fell most" only when that is what happened: in a year
+        # when every postcode fell, the best one "fell least", and the other way round.
+        def moved(d, top):
+            c = d["chg"]
+            if abs(c) < 0.05:
+                return "was level at a typical {}".format(gbp(d["med"])) if top else "was level at {}".format(gbp(d["med"]))
+            verb = ("rose most" if c > 0 else "fell least") if top else ("fell most" if c < 0 else "rose least")
+            return "{}, {} to {}{}".format(verb, pct(c), "a typical " if top else "", gbp(d["med"]))
+        pc_blocks.append({"p": "The picture is not the same across {name}. **{hd} ({hn})** {hv}. At the other end, **{ld} ({ln})** {lv}.".format(
+            name=name, hd=hi["d"], hn=hi["name"], hv=moved(hi, True), ld=lo["d"], ln=lo["name"], lv=moved(lo, False))})
     pc_blocks.append({"table": {"head": ["Postcode", "Typical price", "Change in a year", "Sales"], "rows": rows}})
     if any(abs(d["chg"] or 0) >= 12 for d in shown):
         pc_blocks.append({"note": "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.", "title": "Why some postcodes swing so far"})
@@ -160,7 +168,7 @@ def build(slug, today):
             "Buyers and their lenders look at recent sold prices nearby, so price against those, not against asking prices.",
             "Our [instant valuation](/instant-valuation) gives a first figure from sales within a quarter of a mile. A visit in person is still the accurate way, and ours is free.",
         ]},
-        {"p": "We sell homes in {name} by estate agency and, from our first auction in late June 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route).".format(name=name)},
+        {"p": "We sell homes in {name} by estate agency and, from our first auction around mid 2027, at auction. You can [book a free valuation](/sell#form) or [compare the two routes](/which-route).".format(name=name)},
     ]})
 
     faq = [
