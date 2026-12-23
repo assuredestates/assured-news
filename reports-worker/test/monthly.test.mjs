@@ -30,7 +30,7 @@ test("escapes the name and keeps to the site's wording rules", () => {
   for (const bad of [/honest/i, /genuine/i, /real person/i, /we reply/i, /launching soon/i, /one working day/i, /West Midlands/, /no referral/i, /buyers pay nothing/i])
     assert.doesNotMatch(m.text + m.html, bad, String(bad));
   assert.match(m.text, /within 72 hours/);
-  assert.match(m.text, /late June 2027/);
+  assert.match(m.text, /around mid 2027/);
 });
 
 test("postcode district", () => {

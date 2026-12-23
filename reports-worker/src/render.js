@@ -1,7 +1,7 @@
 // Market report pages: pure page builders. No network and no Worker globals here, so the same code runs in the
 // Worker (src/index.js), in the local preview (dev/build.mjs) and in the tests (test/render.test.mjs).
 //
-// Pages:   /market-reports                 the hub (every report, one table and one list)
+// Pages:   /market-reports                 the hub (a price chart, a card for every town report, every postcode)
 //          /house-prices/<town>            20 town and county reports (stoke-on-trent, staffordshire, ...)
 //          /house-prices/<district>        153 postcode reports (st4, b13, cv34, ...)
 //          /house-valuation-<town>         20 valuation pages
@@ -10,6 +10,8 @@
 // Figures: site-data/reports/*.json, written by tools/sold-prices/reports.py from HM Land Registry Price Paid Data.
 
 import { PX_CSS } from "./px-css.js";
+// Livelier charts (round 3), behind one switch: CHARTS_V2 in charts2.js. Off, every hook below changes nothing.
+import * as C2 from "./charts2.js";
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -33,11 +35,40 @@ const distUrl = (d) => "/house-prices/" + d.toLowerCase();
 const valUrl = (slug) => "/house-valuation-" + slug;
 const fastUrl = (slug) => "/sell-my-house-fast-" + slug;
 export const feesUrl = (slug) => "/estate-agent-fees-" + slug;
+// Solihull has no /estate-agent-fees-solihull page (index.js hands that address to the main site, which has none):
+// its fees are in the main site's hand-written guide, so every "Estate agent fees in Solihull" link goes there.
+export const feesHref = (slug) => (slug === "solihull" ? "/guides/estate-agent-fees-solihull-compared" : feesUrl(slug));
 const placeUrl = (slug) => "/estate-agents-" + slug;
 const streetUrl = (u) => "/house-prices/" + u;                  // u = "<postcode>/<street>", as reports.py writes it
 // "estate agents in Burslem and estate agents in Tunstall", as links
 const placeLinks = (places) => list((places || []).map((x) => `<a href="${placeUrl(x.slug)}">estate agents in ${esc(x.name)}</a>`));
 const clip = (s, max) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(" ", max - 1)).replace(/[,.;:]$/, "") + "\u2026");
+// The most sold type or types of home: every type tied on the highest number of sales, in the order given.
+const mostSold = (rows) => { const mx = Math.max(...rows.map((t) => t.n)); return rows.filter((t) => t.n === mx); };
+const typesWord = (ts) => list(ts.map((t, i) => (i ? TYPE_PL[t.t].toLowerCase() : TYPE_PL[t.t])));     // "Semi-detached homes and flats"
+// "the most sold type" or, when another type sold just as many, "joint most sold with flats".
+const mostWord = (rows, top) => { const tied = mostSold(rows).filter((t) => t.t !== top.t); return tied.length ? `joint most sold with ${list(tied.map((t) => TYPE_PL[t.t].toLowerCase()))}` : "the most sold type"; };
+
+// The homes for sale across a town's postcodes, and how long they have been listed: worked out here once and used on
+// every page that gives them (the town report, its fee, sell-fast and list pages), so they always agree.
+// fs and so (homes for sale and under offer) add up every postcode with a count, as the town report's own table does.
+// dom weights each postcode's middle days on the market by the homes for sale there; it needs both figures, so a
+// postcode with a count but no days figure (ST11) is in fs but not in dom, and dn says how many postcodes dom rests on.
+// null when no postcode has a days figure. list = market summaries.
+export function domAcross(list) {
+  const counted = (list || []).filter((s) => s && s.fs != null);
+  const rows = counted.filter((s) => s.dom != null && s.fs > 0);
+  if (!rows.length) return null;
+  const w = rows.reduce((a, s) => a + s.fs, 0);
+  return {
+    dom: rows.length === 1 ? rows[0].dom : Math.round(rows.reduce((a, s) => a + s.dom * s.fs, 0) / w), dn: rows.length,
+    n: counted.length, fs: counted.reduce((a, s) => a + s.fs, 0), so: counted.reduce((a, s) => a + (s.so || 0), 0),
+  };
+}
+// The market summaries for a town's own postcodes that have a report: the same list on every page about the town.
+const coreLive = (t, index, live) => { const has = new Set(index.districts.map((d) => d.d)); return t.dists.filter((d) => d.core && has.has(d.d)).map((d) => (live || {})[d.d]); };
+// "a middle of 111 days" for one postcode, "a typical 123 days" across several (a weighted figure is not a median).
+const domWords = (a) => `${a.dn === 1 ? "a middle of" : "a typical"} ${plural(a.dom, "day", "days")}`;
 
 // ---------- styles (own "rp-" names; colours come from the site's own variables so a restyle carries over) ----------
 export const CSS = `<style id="rp-css">
@@ -124,7 +155,7 @@ export const CSS = `<style id="rp-css">
 @media(max-width:360px){.rp-tb{font-size:13.5px}.rp-tb th,.rp-tb td{padding:8px 5px}.rp-new{margin-left:4px;padding:1px 6px;font-size:11px}.rp-chart{gap:3px;padding-left:4px;padding-right:4px}.rp-bar b{font-size:9px;letter-spacing:-.02em}.rp-bar span{font-size:9.5px}}
 @media(max-width:900px){.side .box.toc{display:none}}
 .rp-viz{--v-d:#257de0;--v-s:#f47230;--v-t:#00b894;--v-f:#f2a600;--v-up:#257de0;--v-dn:#ec4647;margin:16px 0 14px;padding:18px 18px 16px;background:#fff;border:1px solid var(--line,#D8DDE2)}
-.rp-viz figcaption{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--ink,#191919)}.rp-viz figcaption+.rp-vs{margin-top:-8px}.rp-vs{font-size:13px;color:var(--muted,#5B5E66);margin:0 0 12px}
+.rp-viz figcaption{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--ink,#191919)}.rp-viz figcaption+.rp-vs{margin-top:-8px}.rp-vs{font-size:13px;color:var(--muted,#5B5E66);margin:0 0 12px}.rp .rp-viz p.rp-vs{font-size:13.5px;line-height:1.5;color:#56606A}
 .rp-hb{display:grid;grid-template-columns:118px 1fr 84px;align-items:center;gap:10px;margin:0 0 8px;font-size:14.5px}.rp-hb>b{text-align:right;font-variant-numeric:tabular-nums}.rp-hb>span:first-child{line-height:1.2;overflow-wrap:anywhere}
 .rp-ht{display:block;height:22px;background:linear-gradient(90deg,#F1F3F5,#F1F3F5);position:relative}.rp-ht i{display:block;height:100%;border-radius:0 4px 4px 0;transition:filter .15s}.rp-hb:hover .rp-ht i,.rp-seg i:hover{filter:brightness(.88)}
 .rp-seg{display:flex;gap:2px;height:26px;margin:4px 0 10px}.rp-seg i{display:block;min-width:3px}.rp-seg i:first-child{border-radius:4px 0 0 4px}.rp-seg i:last-child{border-radius:0 4px 4px 0}
@@ -144,6 +175,8 @@ export const CSS = `<style id="rp-css">
 .rp-svr iframe{display:block;width:100%;height:340px;border:1px solid var(--line,#E4DED1);border-radius:10px;background:#fff}
 div.rp-svr{margin:10px 0 18px}
 .rp-svr p{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted,#5B5E66)}
+.rp p.rp-gm{display:flex;align-items:center;gap:6px;margin:10px 0 8px;font-size:13px;line-height:1.5;color:var(--muted,#5B5E66)}
+.rp p.rp-gm svg{flex:none;color:#1E3A6E}
 .rp-st+p{margin-top:14px}
 .rp-risk{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#E7F1E8;color:#1F5130;white-space:nowrap}
 .rp-risk.rp-r2{background:#FBF0D5;color:#6B4A00}.rp-risk.rp-r3{background:#F8E1DD;color:#8A1F11}
@@ -155,7 +188,7 @@ html.rs .rp :is(.rp-st div,.rp-sc,.rp-chart,.rp-list,.rp-faq,.rp-ways div){borde
 html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a){color:var(--pop,#2F4558)}
 /* Tables, 21 Dec 2026: light header, room to breathe, shaded rows, strong prices, price-range bars, cards on phones */
 .rp .rp-sc{border:1px solid #D8DDE2;border-radius:0;background:#fff}
-.rp .rp-tb{font-size:15.5px;font-variant-numeric:tabular-nums}
+.rp .rp-tb{font-size:15.5px}.rp .rp-tb .rp-n,.rp .rp-tb td.rp-p{font-variant-numeric:tabular-nums}
 .rp .rp-tb th{background:#F3F5F7;color:#5B6B7A;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #C9D2DB}
 .rp .rp-tb td{padding:14px 16px;border-top:1px solid #E6E9ED;vertical-align:middle}
 @media(max-width:600px){.rp .rp-tb th,.rp .rp-tb td{padding:11px 7px}.rp .rp-tb{font-size:14.5px}.rp .rp-tb th{font-size:11px;letter-spacing:.03em}}
@@ -167,7 +200,7 @@ html.rs .rp :is(.rp-body p a,.rp-body td a,.rp-body h3 a,.rp-ways a,.rp-pts li a
 .rp .rp-tb td a{font-weight:600}
 .rp .rp-rg{display:block;position:relative;height:6px;background:#E6E9ED;margin:0 0 6px;max-width:160px}
 .rp .rp-rg i{position:absolute;top:0;bottom:0;background:#2F4558}
-.rp .rp-tb td.rp-h{font-size:13.5px;color:#5B6B7A;text-align:left}.rp .rp-tb td.rp-n.rp-h{text-align:right;white-space:nowrap}
+.rp .rp-tb td.rp-h,.rp .rp-tb td.rp-w{font-size:13.5px;color:#5B6B7A;text-align:left}.rp .rp-tb td.rp-n.rp-h{text-align:right;white-space:nowrap}
 .rp .rp-tb td.rp-s .rp-new,.rp .rp-tb td.rp-s .rp-sv{text-indent:0}.rp .rp-tb td.rp-s .rp-new{margin-left:8px;vertical-align:1px}.rp .rp-tb td.rp-s a{color:inherit;font-weight:inherit;text-decoration:none}.rp .rp-tb td.rp-s a::after{content:" ›";color:#8E96A0}.rp .rp-tb td.rp-s a:hover{text-decoration:underline}
 @media(min-width:601px){.rp .rp-tb td.rp-s{min-width:165px}.rp .rp-tb td.rp-s:has(>.rp-sv){padding-left:40px;text-indent:-24px}.rp .rp-tb td{height:52px}.rp .rp-tb.rp-cards th,.rp .rp-tb.rp-cards td{padding-left:12px;padding-right:12px}}
 .rp .rp-sv{display:inline-flex;align-items:center;justify-content:center;width:18px;height:24px;margin:0 6px 0 0;padding:0;border:0;border-radius:0;background:none;color:#8FA5B7;vertical-align:-5px;cursor:pointer}.rp .rp-sv svg{width:16px;height:16px}
@@ -183,14 +216,43 @@ html.rs .rp .rp-sv{border-radius:50%}
 .rp .rp-tb.rp-cards tr.rp-x{display:none}.rp .rp-tb.rp-cards.rp-open tr.rp-x{display:flex}
 .rp .rp-tb.rp-cards tr.rp-svr{display:block;padding:0 14px 14px;border-top:0}
 .rp .rp-tb.rp-cards td{display:block;padding:0;border:0;background:none!important;text-align:left;white-space:normal;font-size:13px;color:#56606A;font-weight:400}
-.rp .rp-tb.rp-cards td[data-l]:before{content:attr(data-l) " ";font-size:13px;color:#8E96A0}
+.rp .rp-tb.rp-cards td[data-l]:before{content:attr(data-l) " ";font-size:13px;color:#6B7580}
 .rp .rp-tb.rp-cards td.rp-s,.rp .rp-tb.rp-cards td:first-child:not(.rp-k){flex:1 1 55%;min-width:0;font-size:16px;font-weight:700;color:#1E2328}
-.rp .rp-tb.rp-cards td.rp-s:before,.rp .rp-tb.rp-cards td:first-child:not(.rp-k):before,.rp .rp-tb.rp-cards td.rp-p:before,.rp .rp-tb.rp-cards td.rp-h:before{display:none}
-.rp .rp-tb.rp-cards td.rp-k:first-child{position:absolute;opacity:0;pointer-events:none}
+.rp .rp-tb.rp-cards td.rp-s:before,.rp .rp-tb.rp-cards td:first-child:not(.rp-k):before,.rp .rp-tb.rp-cards td.rp-p:before,.rp .rp-tb.rp-cards td.rp-h:not(.rp-n):before{display:none}
+.rp .rp-tb.rp-cards td.rp-r:first-child{position:absolute;opacity:0;pointer-events:none}
 .rp .rp-tb.rp-cards td.rp-p{order:-1;margin-left:auto;font-size:16px;font-weight:700;color:#1E2328}
 .rp .rp-tb.rp-cards td.rp-s{order:-2}
 .rp .rp-tb.rp-cards td.rp-h{flex-basis:100%;text-align:left}
+.rp .rp-tb.rp-cards td.rp-n.rp-h{flex-basis:auto}
+.rp .rp-tb.rp-cards td.rp-w{flex-basis:100%;text-align:left;font-size:13.5px;line-height:1.45}
 .rp .rp-tb.rp-cards .rp-rg{display:none}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child{order:-3;flex:0 0 auto;font-size:16px;font-weight:700;color:#1E2328}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child:before{display:none}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child a{color:#1E2328;text-decoration:underline;text-underline-offset:3px}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child a:after{content:"";position:absolute;inset:0}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child+td.rp-h{order:-3;flex:1 1 70%;min-width:0;margin-left:-4px;font-size:16px;font-weight:700;color:#1E2328}
+.rp .rp-tb.rp-cards.rp-pk td.rp-k:first-child+td.rp-h:before{display:inline;content:"\\b7\\a0";color:#6B7580}
+.rp .rp-tb.rp-cards.rp-pk td.rp-p{order:0;margin-left:0;font-size:inherit;color:#1E2328}
+.rp .rp-tb.rp-cards.rp-pk td.rp-p:before{display:inline}
+.rp .rp-tb.rp-cards.rp-pk tbody tr:hover td{background:none}
+.rp .rp-tb.rp-cards#rp-cash-tb td.rp-s{flex-basis:100%}.rp .rp-tb.rp-cards#rp-cash-tb td.rp-p{order:0;margin-left:0;flex-basis:100%;font-size:15px}.rp .rp-tb.rp-cards#rp-cash-tb td.rp-p:before{display:block;font-weight:400}
+}
+/* A narrow table that would otherwise hide a column on a phone (rp-l2) shows that column as a second line in each
+   row instead. The columns of each row line up through --rp-l2, set on the table. */
+@media(max-width:760px){
+.rp .rp-tb.rp-l2,.rp .rp-tb.rp-l2 thead,.rp .rp-tb.rp-l2 tbody{display:block}
+.rp .rp-tb.rp-l2 tr{display:grid;grid-template-columns:var(--rp-l2)}
+.rp .rp-tb.rp-l2 tr.rp-x{display:none}.rp .rp-tb.rp-l2.rp-open tr.rp-x{display:grid}
+.rp .rp-tb.rp-l2 tr.rp-svr{display:block}
+.rp .rp-tb.rp-l2 th.rp-h{display:none}
+.rp .rp-tb.rp-l2 td{border-top:1px solid #E6E9ED}.rp .rp-tb.rp-l2 tbody tr:first-child td{border-top:0}
+.rp .rp-tb.rp-l2 td{height:auto}.rp .rp-tb.rp-l2 th,.rp .rp-tb.rp-l2 td{padding-left:8px;padding-right:8px}
+.rp .rp-tb.rp-l2 td.rp-h{display:block;grid-column:1/-1;margin-top:-7px;padding-top:0;border-top:0;text-align:left;white-space:normal;font-size:13px;color:#56606A}
+.rp .rp-tb.rp-l2 td.rp-h:before{content:attr(data-l) ": ";color:#6B7580}
+.rp .rp-tb.rp-l2 td.rp-h .rp-rg{display:none}
+.rp .rp-tb.rp-l2.rp-l2t td.rp-h{grid-column:3}.rp .rp-tb.rp-l2.rp-l2t td.rp-h:before{content:none}
+.rp .rp-tb.rp-l2 tbody tr:hover td{background:none}
+.rp .rp-tb.rp-l2#rp-sales td:first-child{white-space:nowrap}
 }
 /* Engage v1: postcode box, tap-to-open sections, compare two areas, where next */
 .rp-go{margin:0 0 32px;padding:16px 18px 18px;background:#F3F5F7;border:1px solid var(--line,#D8DDE2)}
@@ -261,7 +323,7 @@ html.rs .rp .rp-sv{border-radius:50%}
 .rp-nv-s span{text-align:center;font-size:13px;line-height:1.3;padding:8px 4px;border-radius:8px;background:#EEF1F4;color:#5B5E66}
 .rp-nv-s span.on{background:var(--blue,#12213F);color:#fff;font-weight:700}
 @media(max-width:860px){.rp-pe-g{grid-template-columns:1fr}}
-</style><noscript><style>.rp-tb tr.rp-x{display:table-row}.rp-show,.rp-find{display:none}</style></noscript>`;
+</style><noscript><style>.rp-tb tr.rp-x{display:table-row}@media(max-width:760px){.rp .rp-tb.rp-l2 tr.rp-x{display:grid}}@media(max-width:600px){.rp .rp-tb.rp-cards tr.rp-x{display:flex}}.rp-show,.rp-find{display:none}</style></noscript>`;
 
 // Compare two areas. One function draws the result: here for the first pair, and in the visitor's browser (its text is
 // put into the page script) when they pick another area. a and b are { l: name, m: middle price, c: change %, n: sales, u: link }.
@@ -306,7 +368,7 @@ export function foldBody(body) {
     const m = /^<h2 id="([^"]+)">[\s\S]*?<\/h2>/.exec(part);
     if (!m) return part;
     n++;
-    if (n <= 2 || OPEN_IDS.has(m[1])) return part;
+    if (n <= 2 || OPEN_IDS.has(m[1]) || (C2.CHARTS_V2 && m[1] === "years")) return part;
     return `<details class="rp-fold"><summary>${m[0]}</summary>${part.slice(m[0].length)}</details>`;
   }).join("");
 }
@@ -317,6 +379,18 @@ export function foldBody(body) {
 const AGENT_TOWNS = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
 // Only these towns and counties have a /property-auction-<place> page on the main site; others link to /auctions.
 const AUCTION_PLACES = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+// Our auction fees for sellers, shown INCLUDING VAT (Thanby 22 Dec 2026 13:47 UK: consumer prices with VAT already in, no
+// "+ VAT"; 13:48 UK rounded figures): a £350 entry fee on every lot, then 1.5% (minimum £2,100) for a traditional auction;
+// a conditional auction is the entry fee only, with no commission (13:26 UK). No entry fee for a home already on the market
+// with our estate agency (13:41 UK). Every amount in AUC includes VAT; aucT and aucC give the seller's total with the entry fee.
+export const AUC = { entry: 350, t: 1.5, tMin: 2100, c: 0, cMin: 0, vat: 0 };
+export const aucT = (p) => Math.round((AUC.entry + Math.max(p * AUC.t / 100, AUC.tMin)) * (1 + AUC.vat));
+export const aucC = (p) => Math.round((AUC.entry + (AUC.c ? Math.max(p * AUC.c / 100, AUC.cMin) : 0)) * (1 + AUC.vat));
+const aucG = (n) => "\u00a3" + n.toLocaleString("en-GB");
+export const AUC_E = aucG(AUC.entry) + " entry fee", AUC_T = `${AUC.t}%`, AUC_TM = `${aucG(AUC.tMin)}`, AUC_C = AUC.c ? `${AUC.c}%` : "0%", AUC_CM = aucG(AUC.cMin);
+export const AUC_CTEXT = AUC.c ? `${AUC_C} (minimum ${AUC_CM})` : "the entry fee only, with no commission,";
+export const AUC_AGENCY = "If your home is already on the market with our estate agency, you don't pay the entry fee.";
+export const AUC_TEXT = `a ${AUC_E}, then ${AUC_T} of the sale price (minimum ${AUC_TM}) for a traditional auction, or ${AUC_CTEXT} for a conditional one, all including VAT`;
 export const auctionUrl = (slug) => (AUCTION_PLACES.has(slug) ? "/property-auction-" + slug : "/auctions");
 export const agentsUrl = (slug) => (AGENT_TOWNS.has(slug) ? "/estate-agents-" + slug : "/estate-agency");
 const CARD_TOWN = { "stoke-on-trent": "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", wolverhampton: "1706608936557-58e29826a511", coventry: "1597585444434-9d80cad08290",
@@ -375,9 +449,14 @@ function labelRows(head, rows) {
     return r.replace(/<td(?=[\s>])/g, () => { const n = names[k++]; return n ? `<td data-l="${n}"` : "<td"; });
   }).join("<tr");
 }
+// A table whose rows start with a postcode (<td class="rp-k">) gets rp-pk: on a phone the postcode and its area are
+// each card's title, and the postcode stays a link. A rank number has its own class (rp-k rp-r) and stays hidden.
+// o.l2 (a grid-template-columns value for the columns left in view) shows the rp-h column of a narrow table as a
+// second line on a phone instead of hiding it; o.l2t tucks that line under the third column, with no label.
 const table = (label, head, rows, o = {}) => {
   const cols = (head.match(/<th[\s>]/g) || []).length;
-  return `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb${cols >= 5 ? " rp-cards" : ""}"${o.id ? ` id="${o.id}"` : ""}><thead><tr>${head}</tr></thead><tbody>${labelRows(head, rows)}</tbody></table></div>`;
+  const cls = (cols >= 5 ? " rp-cards" : "") + (/^<tr[^>]*><td class="rp-k">/.test(rows) ? " rp-pk" : "") + (o.l2 ? " rp-l2" + (o.l2t ? " rp-l2t" : "") : "");
+  return `<div class="rp-sc" role="region" tabindex="0" aria-label="${esc(label)}"><table class="rp-tb${cls}"${o.id ? ` id="${o.id}"` : ""}${o.l2 ? ` style="--rp-l2:${o.l2}"` : ""}><thead><tr>${head}</tr></thead><tbody>${labelRows(head, rows)}</tbody></table></div>`;
 };
 // Lowest to highest price as plain figures (thanby found the little bars odd, 21 Dec 2026).
 const rangeCell = (s) => `<td class="rp-n rp-h">${gbp(s.lo)} to ${gbp(s.hi)}</td>`;
@@ -419,13 +498,16 @@ function plainBox(o, place, peers, kind, liveRows, month) {
   const rows = liveRows.filter((s) => s && s.fs != null && s.spm > 0);
   let c3;
   if (rows.length) {
-    const fs = rows.reduce((a, s) => a + s.fs, 0), spm = rows.reduce((a, s) => a + s.spm, 0), moi = fs / spm;
-    const doms = rows.map((s) => s.dom).filter((x) => x != null).sort((a, b) => a - b), dom = doms.length ? doms[Math.floor(doms.length / 2)] : null;
+    const spm = rows.reduce((a, s) => a + s.spm, 0), moi = rows.reduce((a, s) => a + s.fs, 0) / spm;
+    const da = domAcross(liveRows);          // the same figures the fee, sell-fast and list pages give for this place
+    // The count is every postcode with one (the same as the table below and the other pages); the pace comes from
+    // the postcodes that also have a monthly sales figure.
+    const fs = liveRows.filter((s) => s && s.fs != null).reduce((a, s) => a + s.fs, 0);
     const word = moi <= 5 ? "Selling fast" : moi <= 9 ? "Selling steadily" : "Selling slowly";
     const m = moi < 1.5 ? "about a month" : `about ${Math.round(moi)} months`;
     const at = Math.min(100, Math.round((Math.min(moi, 12) / 12) * 100));
     c3 = `<div class="rp-pe-c"><h3>How fast homes are selling</h3><b>${word}</b><div class="rp-pe-gg" role="img" aria-label="${esc(`${m} to sell the homes for sale now, on a scale of 0 to 12 months`)}"><span></span><span></span><span></span><i style="left:${at}%"></i></div><div class="rp-pe-gl"><span>Fast</span><span>Steady</span><span>Slow</span></div>` +
-      `<p>At today's pace, the ${num(fs)} homes for sale would all sell in ${m}.${dom != null ? ` Homes still listed have been on the market for a middle of ${plural(dom, "day", "days")}.` : ""}</p></div>`;
+      `<p>At today's pace, the ${num(fs)} homes for sale would all sell in ${m}.${da ? ` Homes still listed have been on the market for ${domWords(da)}.` : ""}</p></div>`;
   } else {
     c3 = `<div class="rp-pe-c"><h3>How many homes sell</h3><b>About ${num(Math.max(1, Math.round(o.n / 12)))} a month</b><p>${num(o.n)} sales registered in the 12 months to ${month}, so there is plenty of recent evidence to price from.</p></div>`;
   }
@@ -443,25 +525,27 @@ function tiles(o, month) {
 const V_VAR = { D: "--v-d", S: "--v-s", T: "--v-t", F: "--v-f" };
 // What each type of home sells for (one colour per type, the same on every page) and each type's share of sales.
 function typeChart(rows, place) {
+  if (C2.CHARTS_V2) return C2.typeChart(rows, place);
   if (rows.length < 2) return "";
   const max = Math.max(...rows.map((t) => t.med)), n = rows.reduce((a, t) => a + t.n, 0);
   const pct = (t) => Math.max(1, Math.round((t.n / n) * 100));
   const label = `Middle sold price in ${place} by type of home: ` + rows.map((t) => `${TYPE[t.t]} ${gbp(t.med)}, ${pct(t)}% of sales`).join("; ");
   return `<figure class="rp-viz" role="img" aria-label="${esc(label)}"><figcaption>Middle sold price by type of home</figcaption>` +
-    rows.map((t) => `<div class="rp-hb" title="${TYPE[t.t]}: ${gbp(t.med)} from ${num(t.n)} sales"><span>${TYPE[t.t]}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round((t.med / max) * 100))}%;background:var(${V_VAR[t.t]})"></i></span><b>${gbp(t.med)}</b></div>`).join("") +
+    rows.map((t) => `<div class="rp-hb" title="${TYPE[t.t]}: ${gbp(t.med)} from ${plural(t.n, "sale", "sales")}"><span>${TYPE[t.t]}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round((t.med / max) * 100))}%;background:var(${V_VAR[t.t]})"></i></span><b>${gbp(t.med)}</b></div>`).join("") +
     `<hr><figcaption>Share of the ${num(n)} sales</figcaption><div class="rp-seg">` +
-    rows.map((t) => `<i style="flex:${t.n} 1 0;background:var(${V_VAR[t.t]})" title="${TYPE[t.t]}: ${num(t.n)} sales, ${pct(t)}%"></i>`).join("") + `</div><ul class="rp-leg">` +
+    rows.map((t) => `<i style="flex:${t.n} 1 0;background:var(${V_VAR[t.t]})" title="${TYPE[t.t]}: ${plural(t.n, "sale", "sales")}, ${pct(t)}%"></i>`).join("") + `</div><ul class="rp-leg">` +
     rows.map((t) => `<li><i style="background:var(${V_VAR[t.t]})"></i>${TYPE[t.t]} ${pct(t)}%</li>`).join("") + `</ul></figure>`;
 }
 // One measure across a few groups (bedrooms, kinds of crime): one hue, a bar and its figure for each group.
-function barChart(caption, rows, hue, what) {
+function barChart(caption, rows, hue, what, note) {
   if (rows.length < 2) return "";
   const max = Math.max(...rows.map((r) => r[1]), 1);
-  return `<figure class="rp-viz" role="img" aria-label="${esc(caption + ": " + rows.map((r) => r[0] + " " + r[2]).join(", "))}"><figcaption>${esc(caption)}</figcaption>` +
+  return `<figure class="rp-viz" role="img" aria-label="${esc(caption + ": " + rows.map((r) => r[0] + " " + r[2]).join(", ") + (note ? ". " + note : ""))}"><figcaption>${esc(caption)}</figcaption>${note ? `<p class="rp-vs">${esc(note)}</p>` : ""}` +
     rows.map((r) => `<div class="rp-hb" title="${esc(r[0] + ": " + r[2] + (r[3] ? ", " + r[3] : ""))}"><span>${esc(r[0])}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round((r[1] / max) * 100))}%;background:${hue}"></i></span><b>${esc(r[2])}</b></div>`).join("") + `</figure>`;
 }
 // How far the middle price moved in a year in each postcode: bars to the right rose, bars to the left fell.
 function changeChart(dists, name, link) {
+  if (C2.CHARTS_V2) return C2.changeChart(dists, name, link);
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
   if (rows.length < 3) return "";
   const show = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
@@ -478,7 +562,8 @@ function typeSection(o, place) {
   const share = Math.round((top.n / o.n) * 100);
   return `<h2 id="types">${esc(place)} house prices by type of home</h2>
 <p>${rows.length === 1 ? `All ${num(o.n)} homes sold in ${esc(place)} in the year were ${TYPE_PL[top.t].toLowerCase()}, at a middle price of ${gbp(top.med)}.`
-    : `${TYPE_PL[top.t]} were the most sold type in ${esc(place)}: ${num(top.n)} of ${num(o.n)} sales (${share}%), at a middle price of ${gbp(top.med)}.`}</p>` + typeChart(rows, place) +
+    : mostSold(rows).length > 1 ? `${typesWord(mostSold(rows))} were the joint most sold types in ${esc(place)}, with ${num(top.n)} of the ${num(o.n)} sales each (${share}%).`
+      : `${TYPE_PL[top.t]} were the most sold type in ${esc(place)}: ${num(top.n)} of ${num(o.n)} sales (${share}%), at a middle price of ${gbp(top.med)}.`}</p>` + typeChart(rows, place) +
     table(`House prices in ${place} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
       rows.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")) +
     (rows.some((t) => t.chg == null) ? `<p class="rp-note">A dash means too few sales in one of the two years for a fair comparison.</p>` : "");
@@ -491,16 +576,29 @@ function chartSection(o, place) {
     return `<h2 id="trend">How ${esc(place)} prices have moved</h2>
 <p>Too few homes sell in ${esc(place)} each quarter to draw a reliable trend line, so we compare whole years instead: the middle sold price was ${gbp(o.prev)} in the 12 months before and ${gbp(o.med)} in the latest 12 months.</p>`;
   }
-  const max = Math.max(...qs.map((q) => q.med));
+  // The latest quarter is still filling up: sales take weeks to reach the register, and the first to arrive are not a
+  // fair sample (Lichfield: £440k from 22 sales against full quarters of £325k to £355k from 122 to 296 sales each).
+  // It is shown only once it has at least half the sales of a typical full quarter (and never fewer than 10);
+  // before that it is left out and the text says why. The scale always comes from the full quarters, so a part
+  // quarter never sets it; a part bar that would rise above the scale stops at the top and keeps its real figure.
+  const typical = full.map((q) => q.n).sort((a, b) => a - b)[Math.floor(full.length / 2)];
+  const partMin = Math.max(10, Math.ceil(typical / 2));
+  const thin = qs.filter((q) => q.part && (q.n || 0) < partMin);
+  const shown = qs.filter((q) => !thin.includes(q));
+  const max = Math.max(...full.map((q) => q.med));
   const hi = full.slice().sort((a, b) => b.med - a.med)[0];
-  const bars = qs.map((q) => {
-    const h = Math.max(4, Math.round((q.med / max) * 100));
-    return `<div class="rp-bar${q.part ? " rp-part" : ""}"><i style="height:${h}%"></i><b style="bottom:calc(${h}% + 4px)">${gbpK(q.med)}</b><span>Q${q.q} <small>${q.y}</small></span></div>`;
+  const bars = shown.map((q) => {
+    const h = Math.min(100, Math.max(4, Math.round((q.med / max) * 100)));
+    return `<div class="rp-bar${q.part ? " rp-part" : ""}"${q.part ? ` title="${esc(`Q${q.q} ${q.y} so far: ${gbp(q.med)} from ${plural(q.n, "sale", "sales")}`)}"` : ""}><i style="height:${h}%"></i><b style="bottom:calc(${h}% + 4px)">${gbpK(q.med)}</b><span>Q${q.q} <small>${q.y}</small></span></div>`;
   }).join("");
-  const label = `Middle sold price in ${place} by quarter: ` + qs.map((q) => `Q${q.q} ${q.y} ${gbp(q.med)}${q.part ? " (part)" : ""}`).join(", ");
-  const part = qs.some((q) => q.part);
+  const label = `Middle sold price in ${place} by quarter: ` + shown.map((q) => `Q${q.q} ${q.y} ${gbp(q.med)}${q.part ? ` (so far, ${plural(q.n, "sale", "sales")})` : ""}`).join(", ");
+  const part = shown.find((q) => q.part);
+  const t0 = thin[0], soFar = t0 && (t0.n ? `${num(t0.n)} so far` : "none so far");
+  const note = part ? ` The striped bar is Q${part.q} ${part.y}, which is still filling up because sales take a few weeks to reach the register: ${gbp(part.med)} from ${plural(part.n, "sale", "sales")} so far.`
+    : t0 ? ` Q${t0.q} ${t0.y} is left out until more of its sales reach the register: ${soFar}, against a typical ${num(typical)} in a full quarter, so its middle price would not be a fair guide yet.` : "";
+  if (C2.CHARTS_V2) return C2.trendSection({ o, place, shown, hi, note, label });
   return `<h2 id="trend">How ${esc(place)} prices have moved</h2>
-<p>The middle sold price in each three months. The highest full quarter was Q${hi.q} ${hi.y}, at ${gbp(hi.med)}.${part ? " The striped bar is the latest quarter, which is still filling up because sales take a few weeks to reach the register." : ""}</p>
+<p>The middle sold price in each three months. The highest full quarter was Q${hi.q} ${hi.y}, at ${gbp(hi.med)}.${note}</p>
 <div class="rp-chart" role="img" aria-label="${esc(label)}">${bars}</div>`;
 }
 
@@ -529,6 +627,13 @@ const asAt = (t) => { const d = new Date(t * 1000); return `${d.getUTCDate()} ${
 const BEDS = { 1: "1 bedroom", 2: "2 bedrooms", 3: "3 bedrooms", 4: "4 or more bedrooms" };
 const RATING = { S: "a seller's market, where well-priced homes tend to go quickly", E: "a balanced market, where neither buyers nor sellers have the upper hand", B: "a buyer's market, where pricing well from day one matters most" };
 const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+// PropertyData's rating comes from how many homes are for sale against how many sell each month. It is left out when
+// no home listed is under offer (or the share is unknown): "a seller's market" next to "0% under offer" contradicts
+// itself (B6, 21 Dec 2026).
+const verdict = (s) => (RATING[s.dr] && s.sp > 0 ? RATING[s.dr] : "");
+// The pace sentence under the tiles, which carries the rating's explanation. The card above it then names the rating
+// without repeating that explanation (it showed twice in a row, B31).
+const hasPace = (s) => s.spm != null && s.spm > 0 && s.moi != null && s.fs != null;
 
 // One postcode district. s is the stored summary (market.js summarise); returns "" when there is nothing to show.
 // Pictures under the "market right now" tiles: asking vs sold, price per square foot range, and who has the upper hand.
@@ -548,11 +653,11 @@ function nowViz(s, D, sold) {
       `<div class="rp-pe-ends"><span>\u00a3${num(s.sql)}<br>most from</span><span>\u00a3${num(s.sqh)}<br>most up to</span></div>` +
       `<p>So a typical 900 sq ft three-bedroom house would be around ${gbp(Math.round((s.sqf * 900) / 1000) * 1000)}. Size, condition and street all move it.</p></div>`);
   }
-  if (RATING[s.dr]) {
+  if (verdict(s)) {
     const k = { B: 0, E: 1, S: 2 }[s.dr], lab = ["Buyer's market", "Balanced", "Seller's market"];
     cards.push(`<div class="rp-pe-c"><h3>Who has the upper hand</h3><b>${lab[k]}</b>` +
       `<div class="rp-nv-s" role="img" aria-label="${esc(lab[k])}">${lab.map((l, i) => `<span class="${i === k ? "on" : ""}">${l}</span>`).join("")}</div>` +
-      `<p>From how quickly homes for sale in ${D} are going under offer: ${RATING[s.dr]}.</p></div>`);
+      `<p>${hasPace(s) ? `This rating is based on how many homes are for sale in ${D} against how many sell each month.` : `Going by how many homes are for sale in ${D} against how many sell each month, this is ${verdict(s)}.`}</p></div>`);
   }
   return cards.length >= 2 ? `<div class="rp-pe-g rp-nv">${cards.join("")}</div>` : "";
 }
@@ -562,7 +667,9 @@ function marketNow(s, D, intro, sold) {
   const t = [];
   if (s.fs != null) t.push(`<div><b>${num(s.fs)}</b><span>${s.fs === 1 ? "home" : "homes"} for sale now${s.so ? `, plus ${num(s.so)} under offer` : ""}</span></div>`);
   if (s.sp != null && s.fs != null) t.push(`<div><b>${Math.round(s.sp)}%</b><span>of homes listed are under offer (sold subject to contract)</span></div>`);
-  if (s.ask != null) t.push(`<div><b>${gbp(s.ask)}</b><span>middle asking price of the ${num(s.an)} homes listed</span></div>`);
+  // The asking prices come from a separate sample of listings, not from the count of homes for sale and under offer,
+  // so the two numbers are never presented as the same group (B74: 301 + 29 for sale, 319 asking prices).
+  if (s.ask != null) t.push(`<div><b>${gbp(s.ask)}</b><span>middle asking price, from a separate sample of ${plural(s.an, "listing", "listings")}</span></div>`);
   if (s.dom != null) t.push(`<div><b>${plural(s.dom, "day", "days")}</b><span>middle time on the market for homes still for sale</span></div>`);
   if (s.sqf != null) t.push(`<div><b>\u00a3${num(s.sqf)}</b><span>average sold price per square foot${s.sql != null ? `, most between \u00a3${num(s.sql)} and \u00a3${num(s.sqh)}` : ""}</span></div>`);
   if (s.y != null) t.push(`<div><b>${s.y.toFixed(1)}%</b><span>typical gross rental yield</span></div>`);
@@ -570,15 +677,15 @@ function marketNow(s, D, intro, sold) {
   let h = `<h2 id="now">The ${D} market right now</h2>
 <p><span class="rp-asof">As at ${asAt(s.t)}</span></p>
 <p>${intro || `What is on the market in ${D} today, next to the sold prices in the rest of this report.`}</p>
-<div class="rp-st rp-six">${t.join("")}</div>` + nowViz(s, D, sold);
-  if (s.spm != null && s.spm > 0 && s.moi != null && s.fs != null) {
+<div class="rp-st rp-six">${t.join("")}</div>` + (C2.CHARTS_V2 ? C2.nowCounts(s.fs, s.so, s.sp, "in " + D) : "") + nowViz(s, D, sold);
+  if (hasPace(s)) {
     const m = s.moi < 1.5 ? "about a month" : `about ${Math.round(s.moi)} months`;
-    h += `<p>Around ${plural(Math.round(s.spm), "home", "homes")} a month ${Math.round(s.spm) === 1 ? "sells" : "sell"} in ${D}. At that pace the homes for sale now would take ${m} to sell${RATING[s.dr] ? `, which points to ${RATING[s.dr]}` : ""}.</p>`;
+    h += `<p>Around ${plural(Math.round(s.spm), "home", "homes")} a month ${Math.round(s.spm) === 1 ? "sells" : "sell"} in ${D}. At that pace the homes for sale now would take ${m} to sell${verdict(s) ? `, which points to ${verdict(s)}` : ""}.</p>`;
   }
   if (s.beds && s.beds.length >= 2) {
     h += `<h3 id="asking">Asking prices in ${D} by number of bedrooms</h3>` +
-      barChart("Middle asking price by number of bedrooms", s.beds.map(([b, med, n]) => [BEDS[b], med, gbp(med), num(n) + " homes listed"]), "#6a4ce2") +
-      table(`Asking prices in ${D} by number of bedrooms`, th("Bedrooms") + th("Middle asking price", "rp-n") + th("Homes listed", "rp-n"),
+      (C2.CHARTS_V2 ? C2.bedBars : barChart)("Middle asking price by number of bedrooms", s.beds.map(([b, med, n]) => [BEDS[b], med, gbp(med), num(n) + " listings in the sample"]), "#6a4ce2") +
+      table(`Asking prices in ${D} by number of bedrooms`, th("Bedrooms") + th("Middle asking price", "rp-n") + th("Listings in the sample", "rp-n"),
         s.beds.map(([b, med, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(med)}</td><td class="rp-n">${num(n)}</td></tr>`).join(""));
   }
   if (s.ask != null) h += `<p>Asking prices are what sellers hope for. Sold prices are what buyers paid, often for a different mix of homes, so the gap between the two is not a typical discount. For your own home, <a href="/sell#form">a free valuation</a> weighs up both.</p>`;
@@ -586,12 +693,12 @@ function marketNow(s, D, intro, sold) {
   if (rents) {
     h += `<h3 id="rents">Asking rents in ${D} by number of bedrooms</h3>
 <p>For buyers weighing up a purchase to let: the middle asking rent across the ${num(s.rn)} homes advertised to let in ${D} is ${gbp(s.rt)} a month.</p>` +
-      barChart("Middle asking rent a month by number of bedrooms", s.rb.map(([b, pcm, n]) => [BEDS[b], pcm, gbp(pcm), num(n) + " homes advertised"]), "#008a17") +
+      (C2.CHARTS_V2 ? C2.bedBars : barChart)("Middle asking rent a month by number of bedrooms", s.rb.map(([b, pcm, n]) => [BEDS[b], pcm, gbp(pcm), num(n) + " homes advertised"]), "#008a17") +
       table(`Asking rents in ${D} by number of bedrooms`, th("Bedrooms") + th("Middle asking rent a month", "rp-n") + th("Homes advertised", "rp-n"),
         s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join(""));
   }
   if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " We sell homes and do not let or manage them, so these rents are a guide for buyers, not a service we offer." : ""}</p>`;
-  h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day.` +
+  h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day.${s.ask != null && s.fs != null ? " The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale." : ""}` +
     (s.sqf != null ? ` Price per square foot is from ${num(s.sqn)} Land Registry sales${s.sqm ? ` in the last ${s.sqm} months` : ""}, matched to the floor areas on energy certificates.` : "") + ` We refresh these figures about once a month.</p>`;
   return h;
 }
@@ -617,7 +724,7 @@ function marketByPostcode(dists, live, place, hasReport) {
   const tr = (d, i) => { const s = live[d.d]; return `<tr${split && i >= SHOW ? ' class="rp-x"' : ""}><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}#now">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(s.fs)}</td><td class="rp-n">${s.sp != null ? Math.round(s.sp) + "%" : dash}</td><td class="rp-n">${s.ask != null ? gbp(s.ask) : dash}</td><td class="rp-n rp-h">${s.sqf != null ? "\u00a3" + num(s.sqf) : dash}</td><td class="rp-n rp-h">${s.y != null ? s.y.toFixed(1) + "%" : dash}</td>${anyRent ? `<td class="rp-n rp-h">${s.rv && s.rt ? gbp(s.rt) : dash}</td>` : ""}</tr>`; };
   return `<h2 id="now">The ${esc(place)} market right now</h2>
 <p><span class="rp-asof">As at ${asAt(latest)}</span></p>
-<p>${all ? `Across these ${rows.length === 1 ? "postcode" : rows.length + " postcodes"} there are ${plural(fs, "home", "homes")} for sale now${so ? ` and ${num(so)} under offer` : ""}.` : `What is on the market today in ${rows.length} of the ${dists.length} postcodes. The rest are added as their figures are refreshed.`} Tap a postcode for asking prices by number of bedrooms.</p>` +
+<p>${all ? `Across these ${rows.length === 1 ? "postcode" : rows.length + " postcodes"} there are ${plural(fs, "home", "homes")} for sale now${so ? ` and ${num(so)} under offer` : ""}.` : `What is on the market today in ${rows.length} of the ${dists.length} postcodes. The rest are added as their figures are refreshed.`} Tap a postcode for asking prices by number of bedrooms.</p>` + (C2.CHARTS_V2 && all ? C2.nowCounts(fs, so, null, "in " + place) : "") +
     table(`Homes for sale in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Middle asking price", "rp-n") + th("Sold price per sq ft", "rp-n rp-h") + th("Rental yield", "rp-n rp-h") + (anyRent ? th("Middle rent a month", "rp-n rp-h") : ""), rows.map(tr).join(""), { id: "rp-now" }) +
     (split ? `<button type="button" class="rp-show" data-rp-show="rp-now">Show all ${rows.length} postcodes</button>` : "") +
     `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day. We refresh these figures about once a month.</p>`;
@@ -630,11 +737,17 @@ const mapBox = (key, q, label, sv) => {
   const u = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&amp;q=${encodeURIComponent(q)}`;
   return `<div class="rp-map" data-rp-map data-rp-svkey="${esc(key)}"${sv && sv.pc ? " data-rp-svh" : ""}><div class="rp-mapb"><button type="button" class="rp-show" data-src="${u}" data-t="Map of ${esc(label)}">Show ${esc(label)} on a map</button>` +
     `<button type="button" class="rp-show" data-src="${u}&amp;maptype=satellite" data-t="Satellite view of ${esc(label)}">See ${esc(label)} from above</button>` +
-    (sv && sv.pc ? `<button type="button" class="rp-show" data-rp-sv="${esc(sv.pc)}" data-n="${esc(sv.s)}" aria-expanded="false">Look along ${esc(label)} in Street View</button>` : "") + `</div><div class="rp-mapf"></div><small>Maps and Street View come from Google and only load when you tap.</small></div>`;
+    (sv && sv.pc ? `<button type="button" class="rp-show" data-rp-sv="${esc(sv.pc)}" data-n="${esc(sv.s)}" aria-expanded="false">Look along ${esc(label)} in Street View</button>` : "") + `</div><div class="rp-mapf"></div><small>${GM_NOTE}</small></div>`;
 };
 // A Street View button for one street row; s.pc is the postcode with the most of the street's sales.
 const SV_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const svBtn = (key, s) => (key && s && s.pc ? `<button type="button" class="rp-sv" data-rp-sv="${esc(s.pc)}" data-n="${esc(s.s)}" aria-expanded="false" aria-label="Street View of ${esc(s.s)}" title="Street View of ${esc(s.s)}">${SV_ICON}</button>` : "");
+// Privacy (22 Dec 2026, W21): the approved note beside every set of map and Street View buttons. In the map box it
+// replaces the old "only load when you tap" line (lead's decision D5, 23 Dec). Above a street table whose rows carry
+// Street View buttons it sits with the same pin as the buttons, so it is seen before any of them is tapped. Only
+// where such buttons are drawn (a Maps key is set).
+export const GM_NOTE = "Loads Google Maps, which may set cookies.";
+const svNote = (key, streets) => (key && (streets || []).some((s) => s && s.pc) ? `<p class="rp-gm">${SV_ICON}<span>${GM_NOTE}</span></p>` : "");
 
 // ---------- schools, crime and flood risk (src/local.js keeps the figures) ----------
 const PHASES = { P: "Primary", S: "Secondary", A: "All-through", X: "Special", N: "Nursery", 6: "16 plus", U: "Pupil referral unit" };
@@ -676,7 +789,7 @@ function localSection(o) {
       `<div class="rp-st"><div><b>${num(cr.r)}</b><span>crimes reported for every 1,000 residents in the last 12 months</span></div>` +
       (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas, as rated by PropertyData</span></div>` : "") +
       `<div><b>${num(cr.n)}</b><span>crimes recorded by the police in ${D} in the last 12 months</span></div></div>` +
-      (cr.top && cr.top.length >= 3 ? barChart("Most reported kinds of crime in the last 12 months", cr.top.slice(0, 6).map(([k, n]) => [k, n, num(n)]), "#e24d8b") : "") +
+      (cr.top && cr.top.length >= 3 ? (C2.CHARTS_V2 ? C2.crimeBars : barChart)("Most reported kinds of crime in the last 12 months", cr.top.slice(0, 6).map(([k, n]) => [k, n, num(n)]), "#e24d8b") : "") +
       (cr.top && cr.top.length >= 3 ? `<p>The most reported were ${list(cr.top.slice(0, 4).map(([k, n]) => `${esc(lower1(k))} (${num(n)})`))}.</p>` : "") +
       `<p class="rp-note">Police-recorded crime for the ${D} postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
     faq.push([`What is the crime rate in ${D}?`, `The police recorded ${num(cr.n)} crimes in ${D} in the last 12 months, about ${num(cr.r)} for every 1,000 residents.` + (rating ? ` PropertyData rates that as ${cr.g} compared with other areas.` : "")]);
@@ -762,15 +875,15 @@ export function pxFeedOf(shell) {
 
 function frame(o) {
   // o: crumbs, h1, lede, meta, top (tiles + buttons), body, toc, cta [h, p], px (optional: photo top and sold homes)
-  if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}
+  if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}${C2.C2_HEAD}
 <div class="layout"><article>
 ${goBar(o.index, o.px && o.px.key)}${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
 <div class="rp-body">
 ${foldBody(o.body)}
 </div></article>
 ${aside(o.toc)}
-</div></div><!--px-sold:${o.px.key}-->${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1])}${JS}`;
-  return `<div class="wrap rp">${CSS}
+</div></div><!--px-sold:${o.px.key}-->${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1])}${JS}${C2.C2_TAIL}`;
+  return `<div class="wrap rp">${CSS}${C2.C2_HEAD}
 ${crumbsHtml(o.crumbs)}
 <div class="layout"><article>
 <h1>${esc(o.h1)}</h1>
@@ -781,7 +894,7 @@ ${o.noGo ? "" : goBar(o.index, o.px && o.px.key)}${o.top || ""}
 ${foldBody(o.body)}
 </div></article>
 ${aside(o.toc)}
-</div></div>${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1], o.cta[2], o.cta[3])}${JS}`;
+</div></div>${nextCards(o.next)}${ctaBand(o.cta[0], o.cta[1], o.cta[2], o.cta[3])}${JS}${C2.C2_TAIL}`;
 }
 
 const metaLine = (built, latest) => [`<b>Updated:</b> ${builtMonth(built)}`, `Sales to ${monthOf(latest)}`, "Source: HM Land Registry"];
@@ -828,6 +941,11 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   } else {
     postcodes += `<p>Tap a postcode for its own report, street by street.</p>`;
   }
+  // The lede counts every district the town's figures cover (Birmingham: 41); the table has only those with enough
+  // sales for a figure of their own (38). Say so, so the two numbers do not read as a contradiction. The wording
+  // also holds for a listed district with no sales at all (Birmingham's B22 has none in the Land Registry files).
+  const thinD = (t.core || []).length - core.length;
+  if (thinD > 0 && core.length) postcodes += `<p>The table has ${core.length} of the ${t.core.length} postcode districts this report covers. The other ${thinD === 1 ? "one" : num(thinD)} had fewer than 20 sales in the year, too few for a figure of ${thinD === 1 ? "its" : "their"} own; any sales ${thinD === 1 ? "it" : "they"} had are counted in the figures for ${esc(name)} as a whole.</p>`;
   postcodes += changeChart(core, name, (d) => (hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : `<span>${d.d}</span>`));
   const split = core.length > 14;
   postcodes += table(`House prices in ${name} by postcode`, distHead, core.map((d, i) => (split && i >= 12 ? distRow(d).replace("<tr>", '<tr class="rp-x">') : distRow(d))).join(""), { id: "rp-pc" });
@@ -837,22 +955,22 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   }
 
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
-  const streetRows = (a) => { const mx = Math.max(...a.map((s) => s.hi || 0)); return a.map((s, i) => `<tr><td class="rp-k">${i + 1}</td><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join(""); };
+  const streetRows = (a) => { const mx = Math.max(...a.map((s) => s.hi || 0)); return a.map((s, i) => `<tr><td class="rp-k rp-r">${i + 1}</td><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-k">${hasReport.has(s.d) ? `<a href="${distUrl(s.d)}">${s.d}</a>` : s.d}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, mx)}</tr>`).join(""); };
   let streets = "";
   if (t.top && t.top.length) {
     streets += `<h2 id="top">Most expensive streets in ${esc(name)}</h2>
 <p>Streets with at least five sales in the last two years (${num(t.streets_ranked)} streets), ranked by middle sold price.${t.top.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
-      table(`Most expensive streets in ${name}`, streetHead, streetRows(t.top));
+      svNote(opt.mapKey, t.top) + table(`Most expensive streets in ${name}`, streetHead, streetRows(t.top));
   }
   if (t.low && t.low.length) {
     streets += `<h2 id="low">Most affordable streets in ${esc(name)}</h2>
 <p>The same ${num(t.streets_ranked)} streets from the other end: the lowest middle sold prices over the last two years.</p>` +
-      table(`Most affordable streets in ${name}`, streetHead, streetRows(t.low));
+      svNote(opt.mapKey, t.low) + table(`Most affordable streets in ${name}`, streetHead, streetRows(t.low));
   }
 
   const selling = `<h2 id="selling">What this means if you are selling in ${esc(name)}</h2>
 <p>Area-wide figures hide big gaps between streets, so price from what has sold near you in the last few months, not from the average. We send a free written valuation within 72 hours, built from the same sold prices you see here.</p>
-<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="${auctionUrl(t.slug)}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is in late June 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
+<p>See the three ways to get a <a href="${valUrl(t.slug)}">house valuation in ${esc(name)}</a>, or read more about <a href="${agentsUrl(t.slug)}">selling with our estate agents in ${esc(name)}</a>. If speed matters more than the last few thousand pounds, <a href="${auctionUrl(t.slug)}">selling at auction in ${esc(name)}</a> may suit you better; our first auction is around mid 2027. Not sure which? <a href="/which-route">Answer five questions to see which route fits</a>.</p>`;
 
   const topType = t.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   const faq = [[`How much is the average home in ${name} worth right now?`,
@@ -860,14 +978,14 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
   if (t.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     t.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(t.med)}.`
       : `The middle sold price is ${t.chg > 0 ? "up" : "down"} ${pctAbs(t.chg)} on the 12 months before: ${gbp(t.prev)} then, ${gbp(t.med)} now.` + (risers.length >= 2 && risers[0].chg > 0 ? ` ${risers[0].d} (${risers[0].name}) rose fastest.` : "")]);
-  faq.push([`How much does ${TYPE_A[topType.t]} cost in ${name}?`, `${TYPE_PL[topType.t]} sold for a middle price of ${gbp(topType.med)} in the 12 months to ${month}, from ${num(topType.n)} sales. They are the most sold type of home in ${name}.`]);
+  faq.push([`How much does ${TYPE_A[topType.t]} cost in ${name}?`, `${TYPE_PL[topType.t]} sold for a middle price of ${gbp(topType.med)} in the 12 months to ${month}, from ${num(topType.n)} sales. They are ${mostWord(t.types.filter((x) => x.n > 0), topType).replace(/ type$/, " type of home")} in ${name}.`]);
   if (t.top && t.top.length) faq.push([`Which is the most expensive street in ${name}?`,
     `Of streets with at least five sales in the last two years, ${t.top[0].s} (${t.top[0].d}) had the highest middle price, at ${gbp(t.top[0].med)}.` + (t.top[0].new ? " Most of those sales were brand-new homes." : "")]);
   if (core.length >= 2) faq.push([`Where are the cheapest houses in ${name}?`,
     `${cheap.d} (${cheap.name}) has the lowest middle price of ${where}'s postcodes, at ${gbp(cheap.med)}.` + (t.low && t.low.length ? ` The most affordable street with at least five sales is ${t.low[0].s} (${t.low[0].d}), at ${gbp(t.low[0].med)}.` : "")]);
   faq.push(["How up to date are these figures?", `They include every sale registered with HM Land Registry up to ${month} and are rebuilt each month. Sales take a few weeks to a few months to reach the register, so the latest months rise as more are added.`]);
 
-  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees in ${esc(name)}</a>`}${LIST_TOWNS.has(t.slug) ? `<a href="${listUrl(t.slug)}">List your house for sale in ${esc(name)}</a>` : ""}${CASH_TOWNS.has(t.slug) ? `<a href="${cashUrl(t.slug)}">Cash house buyers in ${esc(name)}</a>` : ""}<a href="/market-reports">All market reports</a></div>`;
+  const near = `<h2 id="nearby">Reports for nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${townUrl(n.slug)}">${esc(n.name)} house prices</a>`).join("") + `<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="${feesHref(t.slug)}">Estate agent fees in ${esc(name)}</a>${LIST_TOWNS.has(t.slug) ? `<a href="${listUrl(t.slug)}">List your house for sale in ${esc(name)}</a>` : ""}${CASH_TOWNS.has(t.slug) ? `<a href="${cashUrl(t.slug)}">Cash house buyers in ${esc(name)}</a>` : ""}<a href="/market-reports">All market reports</a></div>`;
 
   const h1 = `${name} house prices: sold price report`;
   const title0 = `${name} house prices: sold prices to ${month}`;
@@ -896,7 +1014,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     crumbs, h1, px: { key: pxKey(t.slug), kind: "rep", kick: "House price report" },
     lede: `Homes in ${esc(name)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. This report is rebuilt every month from HM Land Registry's record of every sale in ${coreText}.`,
     meta: metaLine(t.built, t.latest),
-    top: plainBox(t, name, index.towns, "towns and counties", core.map((d) => (opt.live || {})[d.d]), month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
+    top: plainBox(t, name, index.towns, "towns and counties", coreLive(t, index, opt.live), month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
       mapBox(opt.mapKey, `${name}, UK`, name),
     next: nextTown ? { area: [townUrl(nextTown.slug), "Nearby", `${nextTown.name} house prices`, nextTown.slug] } : undefined,
     body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
@@ -936,7 +1054,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
     streetSec = `<h2 id="streets">${D} sold prices street by street</h2>
 <p>Every street in ${D} with at least three sales in the last two years (${num(streets.length)} streets), in A to Z order.${streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
       (streets.length > 12 ? `<label class="rp-find"><span>Find your street</span><input type="search" data-rp-find="rp-streets" placeholder="Start typing a street name" autocomplete="off"></label>` : "") +
-      table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets" }) +
+      svNote(opt.mapKey, streets) + table(`Sold prices in ${D} street by street`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"), rows, { id: "rp-streets", l2: "minmax(0,1fr) 7.4em 3.8em" }) +
       `<p id="rp-streets-none" hidden>No street with three or more sales matches that. <a href="/price-guide#${D}">Search every sale in ${D}</a> instead.</p>` +
       (streets.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-streets">Show all ${streets.length} streets</button>` : "");
     if (ranked.length >= 12) {
@@ -959,7 +1077,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
     (few ? ` With ${num(d.n)} sales in the year, the figure moves with the mix of homes sold as well as with prices.` : "")]);
   faq.push([`Which areas does ${D} cover?`, inTown ? `${D} covers ${d.name}. It is part of our ${d.town_name} house price report.`
     : `${D} covers ${d.name}. You will find it in our ${d.town_name} house price report, under the postcodes around ${d.town_name}.`]);
-  faq.push([`How much does ${TYPE_A[topType.t]} cost in ${D}?`, `${TYPE_PL[topType.t]} sold for a middle price of ${gbp(topType.med)} in the 12 months to ${month}, from ${num(topType.n)} sales. They are the most sold type of home in ${D}.`]);
+  faq.push([`How much does ${TYPE_A[topType.t]} cost in ${D}?`, `${TYPE_PL[topType.t]} sold for a middle price of ${gbp(topType.med)} in the 12 months to ${month}, from ${num(topType.n)} sales. They are ${mostWord(d.types.filter((x) => x.n > 0), topType).replace(/ type$/, " type of home")} in ${D}.`]);
   if (ranked.length >= 5) faq.push([`Which is the most expensive street in ${D}?`,
     `Of streets with at least three sales in the last two years, ${ranked[0].s} had the highest middle price, at ${gbp(ranked[0].med)}.` + (ranked[0].new ? " Most of those sales were brand-new homes." : "")]);
   const live = (opt.live || {})[D], nowSec = marketNow(live, D, undefined, d.med);
@@ -1026,13 +1144,14 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
   const salesSec = `<h2 id="sales">Homes sold on ${esc(S)}</h2>
 <p>Every sale on HM Land Registry's records since ${ymOf(first[0])} (${num(sales.length)} sales), newest first. We show the month, the price and the type of home, and leave out house numbers.</p>` +
     table(`Homes sold on ${S}, ${D}`, th("Sold") + th("Price", "rp-n") + th("Type of home") + th("Tenure", "rp-h"),
-      sales.map((r, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""}><td>${ymShort(r[0])}</td><td class="rp-n">${gbp(r[1])}</td><td>${TYPE[r[2]] || "Home"}${r[4] ? '<span class="rp-new">New home</span>' : ""}</td><td class="rp-h">${r[3] === "L" ? "Leasehold" : "Freehold"}</td></tr>`).join(""), { id: "rp-sales" }) +
+      sales.map((r, i) => `<tr${i >= SHOW ? ' class="rp-x"' : ""}><td>${ymShort(r[0])}</td><td class="rp-n">${gbp(r[1])}</td><td>${TYPE[r[2]] || "Home"}${r[4] ? '<span class="rp-new">New home</span>' : ""}</td><td class="rp-h">${r[3] === "L" ? "Leasehold" : "Freehold"}</td></tr>`).join(""), { id: "rp-sales", l2: "6.4em 6.4em minmax(0,1fr)", l2t: true }) +
     (sales.length > SHOW ? `<button type="button" class="rp-show" data-rp-show="rp-sales">Show all ${sales.length} sales</button>` : "");
 
-  const types = s.types.filter((t) => t.n > 0), topType = types.slice().sort((a, b) => b.n - a.n)[0];
+  const types = s.types.filter((t) => t.n > 0), topType = types.slice().sort((a, b) => b.n - a.n)[0], tops = mostSold(types);
   const typeSec = `<h2 id="types">${esc(S)} prices by type of home</h2>` + (types.length === 1
     ? `<p>All ${num(s.n)} homes sold on ${esc(S)} in the two years to ${month} were ${TYPE_PL[topType.t].toLowerCase()}, at a middle price of ${gbp(topType.med)}.</p>`
-    : `<p>${TYPE_PL[topType.t]} were the most sold type on ${esc(S)}: ${num(topType.n)} of the ${num(s.n)} sales in the two years to ${month}.</p>` + typeChart(types, S) +
+    : (tops.length > 1 ? `<p>${typesWord(tops)} were the joint most sold types on ${esc(S)}, with ${num(topType.n)} of the ${num(s.n)} sales each in the two years to ${month}.</p>`
+      : `<p>${TYPE_PL[topType.t]} were the most sold type on ${esc(S)}: ${num(topType.n)} of the ${num(s.n)} sales in the two years to ${month}.</p>`) + typeChart(types, S) +
       table(`Prices on ${S} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Sales", "rp-n"), types.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td><td class="rp-n">${num(t.n)}</td></tr>`).join("")) +
       (types.some((t) => t.n < 3) ? `<p class="rp-note">A type with only one or two sales shows what those homes fetched, not a reliable average.</p>` : ""));
 
@@ -1040,14 +1159,14 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
   const yrs = (s.years || []).filter((y) => y.n >= 3);
   const yearSec = yrs.length < 2 ? "" : `<h2 id="years">${esc(S)} prices year by year</h2>
 <p>The middle sold price in each calendar year with at least three sales. With only a handful of sales a year, the figure moves with which homes happened to sell as well as with prices.</p>` +
-    barChart(`Middle sold price on ${S} by year`, yrs.map((y) => [y.y === ly ? `${y.y} so far` : String(y.y), y.med, gbp(y.med), `${y.n} sales`]), "#257de0") +
+    (C2.CHARTS_V2 ? C2.streetYears : barChart)(`Middle sold price on ${S} by year`, yrs.map((y) => [y.y === ly ? `${y.y} so far` : String(y.y), y.med, gbp(y.med), `${y.n} sales`]), "#257de0") +
     table(`Prices on ${S} by year`, th("Year") + th("Middle price", "rp-n") + th("Sales", "rp-n"), yrs.map((y) => `<tr><td>${y.y}${y.y === ly ? " so far" : ""}</td><td class="rp-n">${gbp(y.med)}</td><td class="rp-n">${num(y.n)}</td></tr>`).join(""));
 
   const cmpRows = [[S, s.med, gbp(s.med), "two years"], [`${D} as a whole`, sd.med, gbp(sd.med), "12 months"]];
   if (town && town.med) cmpRows.push([town.name, town.med, gbp(town.med), "12 months"]);
   const cmpSec = !sd.med ? "" : `<h2 id="compare">${esc(S)} compared with ${D}</h2>
 <p>The middle price on ${esc(S)} over two years was ${gbp(s.med)}. ${cmp} The street figure covers two years so that it rests on enough sales; the wider figures cover the latest 12 months.</p>` +
-    barChart(`Middle sold price: ${S} and the area around it`, cmpRows, "#6a4ce2") +
+    (C2.CHARTS_V2 ? C2.streetVsArea : barChart)(`Middle sold price: ${S} and the area around it`, cmpRows, "#6a4ce2") +
     `<p>See the full <a href="${distUrl(D)}">${D} house price report</a> for every street, the market right now, and schools, crime and flood risk. You can also check the <a href="${FLOOD_URL}" rel="noopener">long-term flood risk for any address</a> on GOV.UK.</p>`;
 
   const selling = `<h2 id="selling">If you are selling on ${esc(S)}</h2>
@@ -1058,7 +1177,8 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
     `The middle (median) price of the ${num(s.n)} homes sold on ${S} in the two years to ${month} was ${gbp(s.med)}. The lowest sale was ${gbp(s.lo)} and the highest was ${gbp(s.hi)}.`],
   [`How many homes have sold on ${S}?`, `${num(s.n)} in the two years to ${month}, and ${num(sales.length)} since ${ymOf(first[0])}, on HM Land Registry's records.`],
   [`What was the most recent sale on ${S}?`, `The latest on record was ${TYPE_A[last[2]] || "a home"} sold for ${gbp(last[1])} in ${ymOf(last[0])}. Sales take a few weeks to a few months to reach the register.`],
-  [`What kind of homes are on ${S}?`, types.length === 1 ? `Every home sold there in the last two years was ${TYPE_A[topType.t]}.` : `Going by the last two years of sales, mostly ${TYPE_PL[topType.t].toLowerCase()}: ${num(topType.n)} of ${num(s.n)} sales.` + (s.new ? " Most of those sales were brand-new homes." : "")],
+  [`What kind of homes are on ${S}?`, types.length === 1 ? `Every home sold there in the last two years was ${TYPE_A[topType.t]}.` : (tops.length > 1 ? `Going by the last two years of sales, a mix: ${typesWord(tops).toLowerCase()} were joint most sold, ${num(topType.n)} each of ${num(s.n)} sales.`
+      : `Going by the last two years of sales, ${topType.n * 2 > s.n ? "mostly" : "most often"} ${TYPE_PL[topType.t].toLowerCase()}: ${num(topType.n)} of ${num(s.n)} sales.`) + (s.new ? " Most of those sales were brand-new homes." : "")],
   [`What is my home on ${S} worth?`, `Sold prices on your own street are the best guide, but size, condition and plot change the figure from one home to the next. We send a free written valuation within 72 hours.`]];
 
   const near = `<h2 id="nearby">Other streets in ${D}</h2><div class="rp-ch">` + (s.near || []).map((n) => `<a href="${streetUrl(D.toLowerCase() + "/" + n.u)}">${esc(n.s)} <small>${gbp(n.med)}</small></a>`).join("") +
@@ -1165,11 +1285,11 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 <p>An estate agent's valuation is a market appraisal: our view of what the home should be marketed for. A mortgage lender, a court, or HMRC where tax is due on an estate may ask for a report by a RICS registered valuer. We do not write those reports, and we will tell you if that is what you need. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const selling = `<h2 id="selling">If you decide to sell</h2>
-<p>Read how we work as <a href="${agentsUrl(t.slug)}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is in late June 2027. In a hurry? See the ways to <a href="${fastUrl(t.slug)}">sell your house fast ${esc(inName)}</a>.</p>` +
+<p>Read how we work as <a href="${agentsUrl(t.slug)}">estate agents ${esc(inName)}</a>, work out <a href="/calculators/cost-of-selling-a-house">what selling will cost you</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. Our first auction is around mid 2027. In a hurry? See the ways to <a href="${fastUrl(t.slug)}">sell your house fast ${esc(inName)}</a>.</p>` +
     (t.places && t.places.length ? `<p>Area by area: our ${placeLinks(t.places)}.</p>` : "");
 
   const faq = [[`How much is my house worth ${inName}?`,
-    `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}. Your own home depends on its type, size, street and condition, so use the instant estimate for a range and a written valuation or a visit for a figure.`],
+    `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. ${TYPE_PL[topType.t]}, ${mostWord(types, topType)}, went for a middle price of ${gbp(topType.med)}. Your own home depends on its type, size, street and condition, so use the instant estimate for a range and a written valuation or a visit for a figure.`],
   [`Is a house valuation ${inName} free?`, `Yes. Our online estimate, written valuation and valuation visit are all free, and there is no obligation to sell with us.`],
   ["How accurate is an online house valuation?", "It is a starting point. It uses sold prices near you, but it cannot see condition, extensions, the layout or which side of the street you are on. We give a range online and confirm a figure in writing or at a visit."],
   ["How long does a written valuation take?", "We send it within 72 hours of your request."]];
@@ -1199,6 +1319,60 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
 
+// ---------- town photos (Page lift, 22 Dec 2026) ----------
+// The photo at the top of the main site's own /estate-agents-<town> page (checked 22 Dec 2026), with its words and
+// crop, so a town looks the same wherever it appears. Worcester and Shrewsbury have no town page there, so they use the
+// photos their reports already show (PX_STATIC); their counties use the same ones. A town without its own photo shows
+// none: it never borrows another place's.
+const TOWN_PHOTO = {
+  birmingham: ["1719669753130-38c2245c014b", "Narrowboats in the canal basin near Brindleyplace, central Birmingham", "50% 50%"],
+  cannock: ["1525892043143-384347a039f3", "A fallow deer on the heath at Cannock Chase", "50% 55%"],
+  coventry: ["1597585444434-9d80cad08290", "The Gothic tower of Coventry Cathedral framed by green leaves", "50% 30%"],
+  dudley: ["1615469309092-35a9530b2da0", "Canal basin and old works at the Black Country Living Museum in Dudley", "50% 50%"],
+  "leamington-spa": ["1771153607888-b144a86a2d8f", "A church spire and red-brick houses above the river in Leamington Spa", "50% 45%"],
+  lichfield: ["1775883513933-c497c933821d", "The three spires of Lichfield Cathedral above a park with spring flowers", "50% 28%"],
+  nuneaton: ["1618255191442-b5e9c217c8a2", "Cyclists on the Coventry Canal towpath in Nuneaton", "50% 50%"],
+  solihull: ["1697055783300-c9b593501aa7", "Solihull town centre from the air, with a church spire among autumn trees", "50% 55%"],
+  stafford: ["1682627251313-647981b6c333", "Shugborough Hall and its formal garden, just outside Stafford", "50% 55%"],
+  staffordshire: ["1629845964841-7e4287c36c71", "Green farmland and hills seen from Thor's Cave in the Staffordshire Moorlands", "50% 60%"],
+  "stoke-on-trent": ["1584132214649-86e5d5f185c9", "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent", "50% 55%"],
+  "sutton-coldfield": ["1642193928196-5d6f07892e53", "Morning haze over rooftops in Sutton Coldfield", "50% 55%"],
+  walsall: ["1653478344992-f6766a5c985f", "Victorian red-brick buildings in Walsall", "50% 60%"],
+  warwickshire: ["1698515497507-31ea92e47607", "The towers of Warwick Castle in Warwickshire", "50% 45%"],
+  "west-bromwich": ["1608856773380-a66c3751934b", "Birds on a jetty on a misty morning at Sandwell Valley, West Bromwich", "50% 50%"],
+  wolverhampton: ["1706608936557-58e29826a511", "A West Midlands Metro tram at Wolverhampton railway station", "50% 55%"],
+  worcester: ["1709830807317-df535f9c7177", "Worcester Cathedral seen across the racecourse", "50% 55%"],
+  worcestershire: ["1709830807317-df535f9c7177", "Worcester Cathedral seen across the racecourse", "50% 55%"],
+  shrewsbury: ["1790412573638-887f2fb8491e", "Timber-framed shops on a street in Shrewsbury", "50% 58%"],
+  shropshire: ["1790412573638-887f2fb8491e", "Timber-framed shops on a street in Shrewsbury", "50% 58%"],
+};
+
+// ---------- estate agent fees: what a seller pays, as bars (Page lift, 22 Dec 2026) ----------
+// Our fee against generic kinds of agent only (never a named firm), on the town's middle price, all including VAT.
+// Where a fee is a range, the solid part runs to the lowest usual fee and the lighter part on to the highest.
+const FEE_CSS = `<style id="rp-fee-css">
+.rp-fc{padding:20px 20px 16px}
+.rp-fc-r{margin:0 0 14px}.rp-fc-r:last-of-type{margin-bottom:6px}
+.rp-fc-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;font-size:15px;line-height:1.35;color:#1E2328}
+.rp-fc-l span{min-width:0}.rp-fc-l small{display:block;font-size:13px;color:#56606A}
+.rp-fc-l b{flex:none;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:right}
+.rp-fc-t{display:flex;height:18px;background:#EEF1F4}
+.rp-fc-t i{display:block;height:100%;background:#858E98}.rp-fc-t i+i{background:#C9D0D7}
+.rp-fc-us .rp-fc-l span,.rp-fc-us .rp-fc-l b{font-weight:700;color:#2F4558}.rp-fc-us .rp-fc-l small{font-weight:400}.rp-fc-us .rp-fc-t i{background:#2F4558}
+.rp-fc-r:hover .rp-fc-t i{filter:brightness(.9)}
+.rp .rp-fc p.rp-vs{margin:-6px 0 16px;font-size:13.5px;line-height:1.5;color:#56606A}
+#rp-fee-tb td.rp-s{overflow-wrap:break-word}
+@media(max-width:600px){.rp-fc{padding:16px 14px 12px}.rp-fc-l{font-size:14.5px}.rp .rp-tb.rp-cards#rp-fee-tb td.rp-s{flex-basis:50%}.rp .rp-tb.rp-cards#rp-fee-tb td[data-l]:before{color:#6B7580}}
+</style>`;
+function feeChart(name, M, rows) {
+  if (C2.CHARTS_V2) return C2.feeChart(name, M, rows);
+  const max = Math.max(...rows.map((r) => r.hi || r.lo), 1), w = (x) => (Math.max(0.5, (x / max) * 100)).toFixed(1) + "%";
+  const amt = (r) => (r.hi ? `${gbp(r.lo)} to ${gbp(r.hi)}` : gbp(r.lo));
+  const label = `What a seller pays on a ${gbp(M)} home ${name}, including VAT: ` + rows.map((r) => `${r.l} ${amt(r)}`).join("; ");
+  return `<figure class="rp-viz rp-fc" role="img" aria-label="${esc(label)}"><figcaption>What a seller pays on a ${gbp(M)} home</figcaption><p class="rp-vs">All figures include VAT. Where fees vary, the lighter part of the bar runs to the top of the usual range.</p>` +
+    rows.map((r) => `<div class="rp-fc-r${r.us ? " rp-fc-us" : ""}" title="${esc(r.l + ": " + amt(r))}"><div class="rp-fc-l"><span>${esc(r.l)}<small>${esc(r.s)}</small></span><b>${amt(r)}</b></div><span class="rp-fc-t"><i style="width:${w(r.lo)}"></i>${r.hi ? `<i style="width:${w(r.hi - r.lo)}"></i>` : ""}</span></div>`).join("") + `</figure>`;
+}
+
 // ---------- sell my house fast in <town>: /sell-my-house-fast-<town> ----------
 // The honest version of a "sell fast" page: the three real routes, how quickly homes are going under offer in each
 // postcode today (opt.live, when we hold it), and what speeds a sale up. No fee figures and no promise of a time.
@@ -1207,23 +1381,28 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
 export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(t.latest), name = t.name, path = feesUrl(t.slug);
   const inName = t.county ? `across ${name}` : `in ${name}`;
-  // Other agents' fees are shown with VAT (they charge it). Ours have no VAT: we are not VAT-registered (22 Dec 2026).
-  const vat = (x) => Math.round(x * 1.2), ours = (p) => Math.round(p * 0.01), round10 = (x) => Math.round(x / 10) * 10;
+  const vat = (x) => Math.round(x * 1.2), ours = (p) => vat(p * 0.01), round10 = (x) => Math.round(x / 10) * 10;
   const M = t.med, types = t.types.filter((x) => x.n >= 10);
-  const auc = (p) => Math.round(Math.max(p * 0.015, 2000));
   const rows = [
-    ["Assured Estates, sole agency", "1%, no sale no fee", gbp(round10(ours(M))), "12-week agreement. Photos, floor plan, EPC and online marketing included."],
-    ["Typical high-street agent", "1% to 1.5% + VAT", `${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))}`, "Check the tie-in period and what costs extra."],
-    ["Multi-agency", "2% to 3% + VAT", `${gbp(round10(vat(M * 0.02)))} to ${gbp(round10(vat(M * 0.03)))}`, "Two or more agents, a higher fee for the winner."],
+    ["Assured Estates, sole agency", "1.2%, no sale no fee", gbp(round10(ours(M))), "12-week agreement. Photos, floor plan, EPC and online marketing included."],
+    ["Typical high-street agent", "1.2% to 1.8% including VAT", `${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))}`, "Check the tie-in period and what costs extra."],
+    ["Multi-agency", "2.4% to 3.6% including VAT", `${gbp(round10(vat(M * 0.02)))} to ${gbp(round10(vat(M * 0.03)))}`, "Two or more agents, a higher fee for the winner."],
     ["Fixed-fee online agent", "\u00a3900 to \u00a31,500 upfront", "\u00a3900 to \u00a31,500", "Usually paid whether or not you sell. Viewings are often extra."],
-    ["Assured Estates auction", "1.5%, minimum \u00a32,000", gbp(round10(auc(M))), "Binding sale on the day, completion usually 28 days later. First auction late June 2027."]];
+    ["Assured Estates auction", `${AUC_E}, then ${AUC_T} (traditional, minimum ${AUC_TM}), or the entry fee only (conditional)`, `${gbp(aucT(M))} or ${gbp(aucC(M))}`, "Traditional: binding on the day, completing about 28 days later. Conditional: the buyer exchanges within 28 days. First auction around mid 2027."]];
+  // The same figures as the table under it (the table is the chart's text version).
+  const bars = feeChart(inName, M, [
+    { l: "Assured Estates", s: "1.2% including VAT", lo: round10(ours(M)), us: true },
+    { l: "Typical high-street agent", s: "1.2% to 1.8% including VAT", lo: round10(vat(M * 0.01)), hi: round10(vat(M * 0.015)) },
+    { l: "Multi-agency", s: "2.4% to 3.6% including VAT", lo: round10(vat(M * 0.02)), hi: round10(vat(M * 0.03)) },
+    { l: "Fixed-fee online agent", s: "\u00a3900 to \u00a31,500, usually paid upfront", lo: 900, hi: 1500 }]);
+  // On a phone each option shows as a card (name, then its fee), so no word is split to fit a narrow column.
   const cmp = `<h2 id="compare">What selling ${esc(inName)} costs, option by option</h2>
-<p>Worked out on a home at ${esc(name)}'s middle sold price of ${gbp(M)} (12 months to ${month}). Other agents' figures include VAT. Ours have no VAT to add.</p>` +
-    table(`Estate agent fees ${inName} on a ${gbp(M)} home`, th("Option") + th("Fee") + th("On a " + gbp(M) + " home", "rp-n") + th("What to check", "rp-h"),
-      rows.map((r) => `<tr><td class="rp-s">${r[0]}</td><td>${r[1]}</td><td class="rp-n rp-p">${r[2]}</td><td class="rp-h">${r[3]}</td></tr>`).join(""));
+<p>Worked out on a home at ${esc(name)}'s middle sold price of ${gbp(M)} (12 months to ${month}). Figures include VAT.</p>` + FEE_CSS + bars +
+    table(`Estate agent fees ${inName} on a ${gbp(M)} home`, th("Option") + th("Fee") + th("On a " + gbp(M) + " home", "rp-n") + th("What to check", "rp-w"),
+      rows.map((r) => `<tr><td class="rp-s">${r[0]}</td><td>${r[1]}</td><td class="rp-n rp-p">${r[2]}</td><td class="rp-w">${r[3]}</td></tr>`).join(""), { id: "rp-fee-tb" }).replace('<table class="rp-tb"', '<table class="rp-tb rp-cards"');
   const byType = types.length ? `<h2 id="by-type">Our fee on a typical home ${esc(inName)}</h2>
-<p>Middle sold prices by type of home, and what our 1% would come to, paid only when the sale completes.</p>` +
-    table(`Our fee by type of home ${inName}`, th("Type of home") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n"),
+<p>Middle sold prices by type of home, and what our 1.2% would come to, paid only when the sale completes.</p>` +
+    table(`Our fee by type of home ${inName}`, th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
       types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")) : "";
   // Town-specific sections, so each fees page carries its own figures (indexing thread, 21 Dec).
   const hasReport = new Set(index.districts.map((d) => d.d));
@@ -1233,66 +1412,73 @@ export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = 
   if (areas.length > 1) {
     const sorted = areas.slice().sort((a, b) => a.med - b.med), lo = sorted[0], top = sorted[sorted.length - 1];
     byArea = `<h2 id="by-area">Fees in each part of ${esc(name)}</h2>
-<p>Prices vary a lot across ${esc(name)}, so the fee does too. In ${esc(lo.name)} (${lo.d}) the middle home sold for ${gbp(lo.med)}, so our fee would be ${gbp(round10(ours(lo.med)))}. In ${esc(top.name)} (${top.d}) it sold for ${gbp(top.med)}, where our fee would be ${gbp(round10(ours(top.med)))} against ${gbp(hi(top.med))} with an agent charging 1.5% + VAT.</p>` +
-      table(`Estate agent fees by postcode ${inName}`, th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Agent at 1.5% + VAT", "rp-n"),
+<p>Prices vary a lot across ${esc(name)}, so the fee does too. In ${esc(lo.name)} (${lo.d}) the middle home sold for ${gbp(lo.med)}, so our fee would be ${gbp(round10(ours(lo.med)))}. In ${esc(top.name)} (${top.d}) it sold for ${gbp(top.med)}, where our fee would be ${gbp(round10(ours(top.med)))} against ${gbp(hi(top.med))} at 1.8% including VAT.</p>` +
+      table(`Estate agent fees by postcode ${inName}`, th("Postcode") + th("Area", "rp-h") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("At 1.8% incl. VAT", "rp-n"),
         areas.map((d) => `<tr><td class="rp-k">${hasReport.has(d.d) ? `<a href="${distUrl(d.d)}">${d.d}</a>` : d.d}</td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${gbp(d.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(d.med)))}</td><td class="rp-n">${gbp(hi(d.med))}</td></tr>`).join(""));
   }
   const rec = (t.recent || []).slice(0, 8);
   let recent = "";
   if (rec.length >= 3) {
-    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - ours(sum));
+    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - vat(sum * 0.01));
     const dt = (ymd) => `${ymd % 100} ${MONTHS[Math.floor(ymd / 100) % 100 - 1].slice(0, 3)}`;
     recent = `<h2 id="recent">Recent sales ${esc(inName)} and the fee on each</h2>
-<p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1% comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales with an agent charging 1.5% + VAT.</p>` +
-      table(`Recent sales ${inName} with the estate agent fee`, th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee", "rp-n"),
+<p>The latest ${rec.length} sales registered ${esc(inName)}. On these ${rec.length} homes together, our 1.2% comes to ${gbp(round10(ours(sum)))}, ${gbp(save)} less than the same sales at 1.8% including VAT.</p>` +
+      table(`Recent sales ${inName} with the estate agent fee`, th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee incl. VAT", "rp-n"),
         rec.map((r) => `<tr><td>${dt(r.date)}</td><td class="rp-s">${esc(r.street)}, ${r.d}</td><td class="rp-h">${TYPE[r.t] || ""}</td><td class="rp-n">${gbp(r.price)}</td><td class="rp-n rp-p">${gbp(round10(ours(r.price)))}</td></tr>`).join(""));
   }
   const tops = (t.top || []).slice(0, 5), lows = (t.low || []).slice(0, 5);
   let ends = "";
   if (tops.length >= 3 && lows.length >= 3) {
     const row = (x) => `<tr><td class="rp-s">${esc(x.s)}, ${x.d}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(round10(ours(x.med)))}</td><td class="rp-n">${num(x.n)}</td></tr>`;
-    const hd = th("Street") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n");
+    const hd = th("Street") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n");
     ends = `<h2 id="streets">Streets at each end of the ${esc(name)} market</h2>
-<p>On ${esc(tops[0].s)} the middle sale was ${gbp(tops[0].med)}, a fee of ${gbp(round10(ours(tops[0].med)))}. On ${esc(lows[0].s)} it was ${gbp(lows[0].med)}, a fee of ${gbp(round10(ours(lows[0].med)))}. Whatever the price, the rate stays 1%.</p>` +
+<p>On ${esc(tops[0].s)} the middle sale was ${gbp(tops[0].med)}, a fee of ${gbp(round10(ours(tops[0].med)))}. On ${esc(lows[0].s)} it was ${gbp(lows[0].med)}, a fee of ${gbp(round10(ours(lows[0].med)))}. Whatever the price, the rate stays 1.2%.</p>` +
       `<h3>Highest-priced streets</h3>` + table(`Highest-priced streets ${inName} and our fee`, hd, tops.map(row).join("")) +
       `<h3>Lowest-priced streets</h3>` + table(`Lowest-priced streets ${inName} and our fee`, hd, lows.map(row).join(""));
   }
-  const live = opt.live || {}, lrows = areas.filter((d) => live[d.d] && live[d.d].dom != null);
+  const live = opt.live || {}, da = domAcross(coreLive(t, index, live));
   let mkt = "";
   if (t.prev) {
-    const up = t.chg >= 0, doms = lrows.map((d) => live[d.d].dom).sort((a, b) => a - b), midDom = doms.length ? doms[Math.floor((doms.length - 1) / 2)] : null;
-    const fs = lrows.reduce((a, d) => a + (live[d.d].fs || 0), 0);
+    // The change as the hub and the town report give it (one decimal place), and plain words when nothing moved.
+    const c = t.chg != null ? t.chg : Math.round((M / t.prev - 1) * 1000) / 10, f0 = round10(ours(t.prev)), f1 = round10(ours(M));
+    const move = M === t.prev ? `was unchanged over the year, at ${gbp(M)}`
+      : Math.abs(c) < 0.05 ? `was almost unchanged over the year, at ${gbp(M)} against ${gbp(t.prev)}`
+        : `${c > 0 ? "rose" : "fell"} ${pctAbs(c)} over the year, from ${gbp(t.prev)} to ${gbp(M)}`;
+    const fee = f0 === f1 ? `so our fee on a middle home is the same as a year ago: ${gbp(f1)}` : `so our fee on a middle home went from ${gbp(f0)} to ${gbp(f1)}`;
     mkt = `<h2 id="market">The ${esc(name)} market and your fee</h2>
-<p>The middle sold price ${esc(inName)} ${up ? "rose" : "fell"} ${Math.abs(t.chg)}% over the year, from ${gbp(t.prev)} to ${gbp(M)}, across ${num(t.n)} sales. A percentage fee moves with the price, so our fee on a middle home went from ${gbp(round10(ours(t.prev)))} to ${gbp(round10(ours(M)))}.${midDom != null ? ` ${fs ? `About ${num(fs)} homes are for sale now, and they` : "Homes for sale now"} have been listed for a middle time of ${plural(midDom, "day", "days")}.` : ""} See the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> for every postcode and street.</p>`;
+<p>The middle sold price ${esc(inName)} ${move}, across ${num(t.n)} sales. A percentage fee moves with the price, ${fee}.${da ? ` About ${num(da.fs)} homes are for sale now, and they have been listed for ${domWords(da)}.` : ""} See the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a> for every postcode and street.</p>`;
   }
-  const incl = `<h2 id="included">What is in our 1% fee</h2><ul class="rp-pts">
+  const incl = `<h2 id="included">What is in our 1.2%</h2><ul class="rp-pts">
 <li><b>A free written valuation within 72 hours,</b> from sold prices on your road, drawn from ${num(t.n)} ${esc(name)} sales in the last year.</li>
 <li><b>Professional photos, a floor plan and the EPC.</b></li>
-<li><b>Online marketing.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket.</li>
+<li><b>Online marketing.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk.</li>
 <li><b>Viewings,</b> accompanied by us or shown by you, offer checks and chasing the sale through to completion.</li>
 <li><b>No sale, no fee.</b> You pay our fee only when the sale completes.</li></ul>
-<p>Our agreement runs for 12 weeks, then two weeks' notice. If you take your home off the market during those 12 weeks, there is a withdrawal fee of \u00a3300. <a href="/fees">Every fee is published on our fees page.</a></p>`;
-  const faq = [[`How much are estate agent fees ${inName}?`, `Most high-street agents charge 1% to 1.5% + VAT. On a ${gbp(M)} home, ${name}'s middle sold price, that is ${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))} including VAT. Our fee is 1% with no VAT added, ${gbp(round10(ours(M)))} on the same home.`],
-    [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \u00a3300.`],
-    [`Is VAT added to estate agent fees ${inName}?`, `Most agents add VAT at 20%. On a ${gbp(M)} sale, 1% is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 0.002))}, so 1% + VAT is ${gbp(round10(vat(M * 0.01)))}. We add no VAT, so our 1% is ${gbp(round10(ours(M)))}.`],
-    [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \u00a31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1%. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
-    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is 1.5%, minimum \u00a32,000, with no entry fee: ${gbp(round10(auc(M)))} on a ${gbp(M)} home. The legal pack, marketing, photos, floor plan and EPC are included.`]];
+<p>Our agreement runs for 12 weeks, then two weeks' notice. If you take your home off the market during those 12 weeks, there is a withdrawal fee of \u00a3360. <a href="/fees">Every fee is published on our fees page.</a></p>`;
+  const faq = [[`How much are estate agent fees ${inName}?`, `Most high-street agents charge 1.2% to 1.8% including VAT, often quoted as 1% to 1.5% before VAT is added. On a ${gbp(M)} home, ${name}'s middle sold price, that is ${gbp(round10(vat(M * 0.01)))} to ${gbp(round10(vat(M * 0.015)))} including VAT. Our fee is 1.2% including VAT, ${gbp(round10(ours(M)))} on the same home.`],
+    [`Do I pay anything if my ${esc(name)} home does not sell?`, `Not to us. Our fee is due only when the sale completes, so on an unsold ${gbp(M)} home you owe us nothing. If you withdraw during the 12-week agreement there is a withdrawal fee of \u00a3360.`],
+    [`Is VAT added to estate agent fees ${inName}?`, `Yes, VAT at 20% is charged on estate agent fees, and many agents quote their fee before it. On a ${gbp(M)} sale, a 1% fee is ${gbp(round10(M * 0.01))} and VAT adds ${gbp(round10(M * 0.002))}. Our 1.2% already includes VAT: ${gbp(round10(ours(M)))} on the same sale, with nothing added.`],
+    [`Is an online estate agent cheaper ${inName}?`, `Sometimes. A \u00a31,200 upfront fee is ${(1200 / M * 100).toFixed(2)}% of a ${gbp(M)} home, against ${gbp(round10(ours(M)))} for our 1.2%. The upfront fee is paid whether or not the home sells, and viewings can cost extra.`],
+    [`What does selling at auction cost ${inName}?`, `Our auction fee for sellers is ${AUC_TEXT}: ${gbp(aucT(M))} or ${gbp(aucC(M))} on a ${gbp(M)} home, including the entry fee and VAT. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells.`]];
   const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="${fastUrl(t.slug)}">Sell my house fast ${esc(inName)}</a><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a><a href="/calculators">Cost of selling calculator</a>` +
-    t.near.map((n) => `<a href="${feesUrl(n.slug)}">Estate agent fees in ${esc(n.name)}</a>`).join("") + `</div>`;
+    t.near.map((n) => `<a href="${feesHref(n.slug)}">Estate agent fees in ${esc(n.name)}</a>`).join("") + `</div>`;
   const h1 = `Estate agent fees ${inName}`;
   const title0 = `Estate agent fees ${inName}: costs compared`;
   const title = title0.length <= 60 ? title0 : `Estate agent fees ${inName}`;
-  const desc = clip(`What it costs to sell ${inName}: our 1% against high-street, online and multi-agency fees, worked out on the local middle price of ${gbp(M)}.`, 158);
+  const desc = clip(`What it costs to sell ${inName}: our 1.2% fee against high-street, online and multi-agency fees, worked out on the local middle price of ${gbp(M)}.`, 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
+  // A photo top with the town's own photo (TOWN_PHOTO). The "fees" key has no photo or sold homes in the main site's
+  // feed, so a town without a photo of its own gets the plain dark top and no sold strip.
+  const ph = TOWN_PHOTO[t.slug];
   const main = frame({
-    index, crumbs, h1,
-    lede: `Our fee is 1%, paid only when your home sells, with no VAT added. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))}. Here is how it compares with the other ways to sell.`,
+    index, crumbs, h1, px: { key: "fees", kind: "top", kick: "Estate agent fees" },
+    lede: `Our fee is 1.2% including VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))}. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
     top: `<div class="rp-cta"><a class="btn" href="${valUrl(t.slug)}">Get a free valuation</a><a class="btn rp-ghost" href="/fees">See all our fees</a></div>`,
     body: cmp + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
     toc: [["compare", "Costs compared"], ...(byType ? [["by-type", "Our fee by type of home"]] : []), ...(byArea ? [["by-area", "Fees by postcode"]] : []), ...(recent ? [["recent", "Recent sales"]] : []), ["included", "What is included"], ["faq", "Questions people ask"]],
     cta: [`Selling ${inName}?`, "Start with a free valuation and a fee you know in advance."],
-  });
+  }).replace('class="px-hero px-k-rep"><!--px-photo:fees:top-->', () => (ph ? 'class="px-hero px-k-rep">' + pxStatic(ph[0], esc(ph[1]), ph[2]) : 'class="px-hero px-k-rep px-nop">'));
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
 
@@ -1302,24 +1488,32 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
   const core = t.dists.filter((d) => d.core && hasReport.has(d.d)).sort(dSort);
   const inName = t.county ? `across ${name}` : `in ${name}`;
   const types = t.types.filter((x) => x.n > 0);
-  const live = opt.live || {}, rows = core.filter((d) => live[d.d] && live[d.d].dom != null);
-  const doms = rows.map((d) => live[d.d].dom).sort((a, b) => a - b), midDom = doms.length ? doms[Math.floor((doms.length - 1) / 2)] : null;
-  const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), so = rows.reduce((a, d) => a + (live[d.d].so || 0), 0);
-  const latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
+  // The chart and the table need both a count of homes for sale and a time on the market (a row with days but no count
+  // read as nonsense, B4). The totals and the town figure come from domAcross, the same as on the town report, the fee
+  // page and the list page, so a postcode with a count but no days figure (ST11) is in the totals, and the text says
+  // it is not in the chart.
+  const live = opt.live || {}, rows = core.filter((d) => live[d.d] && live[d.d].dom != null && live[d.d].fs > 0);
+  const noDays = core.filter((d) => live[d.d] && live[d.d].fs > 0 && live[d.d].dom == null);
+  const da = domAcross(coreLive(t, index, live));
+  const fs = da ? da.fs : 0, so = da ? da.so : 0;
+  const latest = rows.length ? Math.max(...rows.concat(noDays).map((d) => live[d.d].t)) : 0;
 
   const ways = `<div class="rp-ways">
-<div><em>Fastest certain date</em><b>Auction</b><span>The sale is binding when the hammer falls and usually completes 28 days later. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is in late June 2027.</span><a href="${auctionUrl(t.slug)}">Auctions ${esc(inName)}</a></div>
+<div><em>Fastest certain date</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later; a conditional one gives the buyer 28 days to exchange. It suits homes that need work, probate sales and anything a mortgage lender may not like. Our first auction is around mid 2027.</span><a href="${auctionUrl(t.slug)}">Auctions ${esc(inName)}</a></div>
 <div><em>Best price, sensible pace</em><b>Estate agency, priced right</b><span>Most buyers are found in the first few weeks. A price drawn from what has sold near you, with good photos, gets offers sooner than a hopeful one.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 <div><em>Quick, at a cost</em><b>A cash buyer</b><span>Companies that buy homes for cash can move in weeks, but they usually pay well below market value. We do not buy homes ourselves. We put yours in front of cash buyers and investors as well as buyers with a mortgage.</span><a href="/sell#form">Ask us what yours would fetch</a></div>
 </div>`;
 
   let speed = "";
-  if (rows.length) {
-    const fastest = rows.slice().sort((a, b) => live[a.d].dom - live[b.d].dom)[0];
+  if (rows.length && da) {
+    // Quickest first, so the chart shows fast against slow; past 14 postcodes it shows the 14 quickest and says so.
+    const byDom = rows.slice().sort((a, b) => live[a.d].dom - live[b.d].dom || dSort(a, b)), fastest = byDom[0], TOP = 14;
+    const quick = rows.length > 1 && live[fastest.d].dom < da.dom ? `, and the quickest postcode is ${fastest.d} at ${plural(live[fastest.d].dom, "day", "days")}` : "";
     speed = `<h2 id="speed">How quickly homes are selling ${esc(inName)}</h2>
 <p><span class="rp-asof">As at ${asAt(latest)}</span></p>
-<p>${rows.length > 1 ? `Across ${rows.length} postcodes there are ${plural(fs, "home", "homes")} for sale${so ? ` and ${num(so)} under offer` : ""}. ` : ""}The homes still for sale have been on the market for a middle time of ${plural(rows.length > 1 ? midDom : live[rows[0].d].dom, "day", "days")}${rows.length > 1 ? `, and the quickest postcode is ${fastest.d} at ${plural(live[fastest.d].dom, "day", "days")}` : ""}. Homes that sold quickly have already left this count, so a well-priced home can expect to do better.</p>` +
-      barChart(`Middle time on the market for homes still for sale, in days`, rows.slice(0, 14).map((d) => [d.d, live[d.d].dom, plural(live[d.d].dom, "day", "days"), d.name]), "#6a4ce2") +
+<p>${da.n > 1 ? `Across ${da.n} postcodes there are ${plural(fs, "home", "homes")} for sale${so ? ` and ${num(so)} under offer` : ""}. ` : ""}The homes still for sale have been on the market for ${domWords(da)}${quick}.${noDays.length ? ` ${list(noDays.map((d) => d.d))} ${noDays.length === 1 ? "has" : "have"} no time-on-the-market figure yet, so ${noDays.length === 1 ? "it is" : "they are"} left out of the chart and the table.` : ""} Homes that sold quickly have already left this count, so a well-priced home can expect to do better.</p>` +
+      (C2.CHARTS_V2 ? C2.fastBars : barChart)(`Middle time on the market for homes still for sale, in days`, byDom.slice(0, TOP).map((d) => [d.d, live[d.d].dom, plural(live[d.d].dom, "day", "days"), d.name]), "#6a4ce2", "",
+        rows.length > TOP ? `The ${TOP} quickest of the ${rows.length} postcodes, quickest first. The table lists them all.` : "Quickest first.", da, inName) +
       table(`How quickly homes are selling in ${name} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Days on the market", "rp-n"),
         rows.map((d) => { const x = live[d.d]; return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${x.fs != null ? num(x.fs) : "\u2013"}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${num(x.dom)}</td></tr>`; }).join("")) +
       `<p class="rp-note">Gathered from the main property portals by PropertyData and refreshed about once a month. "Under offer" is the share of listed homes that are sold subject to contract.</p>`;
@@ -1341,25 +1535,30 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
 <p>If a quick, certain sale matters more than the last few thousand pounds, compare a cash offer with an auction guide price first. We will give you both figures, with <a href="/fees">every fee published</a>.${CASH_TOWNS.has(t.slug) ? ` See <a href="${cashUrl(t.slug)}">what a cash offer would mean ${esc(inName)}</a>, worked out on local sold prices.` : ""}</p>`;
 
   const faq = [[`How quickly can I sell my house ${inName}?`,
-    (midDom != null ? `Homes for sale ${inName} today have been on the market for a middle time of ${plural(midDom, "day", "days")}. ` : "") + `On the open market, expect a few weeks to find a buyer and usually three months or more for the legal work. At auction the sale is binding on the day and usually completes 28 days later.`],
-  [`What is the fastest way to sell a house ${inName}?`, `A cash buyer or an auction. A cash buying company is quickest but usually pays well below market value. Auction gives a fixed date and competing bidders. Our first auction is in late June 2027.`],
+    (da ? `Homes for sale ${inName} today have been on the market for ${domWords(da)}. ` : "") + `On the open market, expect a few weeks to find a buyer and usually three months or more for the legal work. At auction the sale is binding on the day and usually completes 28 days later.`],
+  [`What is the fastest way to sell a house ${inName}?`, `A cash buyer or an auction. A cash buying company is quickest but usually pays well below market value. Auction gives a fixed date and competing bidders. Our first auction is around mid 2027.`],
   [`Can you buy my house for cash?`, `No. We are estate agents and auctioneers, so we do not buy homes ourselves. We market your home to cash buyers and investors as well as to buyers with a mortgage, and tell you plainly which route we would choose.`],
   [`Will I get less money if I sell fast?`, `Not always. A well-priced home often sells quickly for full value. The price falls when you need a fixed date within weeks, because fewer buyers can move that fast.`],
   [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. Your own home depends on its type, size, street and condition. Our written valuation is free and arrives within 72 hours.`]];
 
-  const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees ${esc(inName)}</a>`}</div>`;
+  const near = `<h2 id="nearby">Selling fast in nearby areas</h2><div class="rp-ch">` + t.near.map((n) => `<a href="${fastUrl(n.slug)}">Sell your house fast in ${esc(n.name)}</a>`).join("") + `<a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="${feesHref(t.slug)}">Estate agent fees ${esc(inName)}</a></div>`;
 
   const h1 = `Sell your house fast in ${name}`;
   const title0 = `Sell my house fast in ${name}: your options compared`;
   const title = title0.length <= 60 ? title0 : `Sell my house fast in ${name}`;
-  const desc = clip(`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ` + (midDom != null ? `Homes here have been for sale a middle time of ${midDom} days.` : `Homes here sold for a middle price of ${gbp(t.med)}.`), 158);
+  // Never cut off in the middle of the figure (it was: "a typical 93…"): the shorter opening is used when the long one
+  // leaves no room for the whole second sentence.
+  const tail = da ? `Homes for sale here have been listed for ${domWords(da)}.` : `Homes here sold for a middle price of ${gbp(t.med)}.`;
+  const desc = [`Three real ways to sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ${tail}`,
+    `Sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer. ${tail}`,
+    `Sell a house fast ${inName}: auction, estate agency or a cash buyer. ${tail}`].find((x) => x.length <= 158) || clip(`Sell a house fast ${inName}: auction, estate agency priced right, or a cash buyer.`, 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
   const toc = [];
   if (speed) toc.push(["speed", "How quickly homes are selling"]);
   toc.push(["worth", "What homes sell for"], ["faster", "What makes a sale faster"], ["cash", "Cash house buyers"], ["faq", "Questions people ask"]);
-  const main = frame({
+  const main = fastFrame({
     index,
-    crumbs, h1,
+    crumbs, h1, worthBand: fastWorth(t, inName, month),
     lede: `There are three real ways to sell a house fast ${esc(inName)}: auction, an estate agent who prices it right, or a cash buyer. Each trades speed against price differently, so here is what each one gives you, and how quickly homes are selling here now.`,
     meta: metaLine(t.built, t.latest),
     top: ways,
@@ -1368,6 +1567,33 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
 }
+
+// "What's my home worth?" band on the sell-fast pages (page lift, 22 Dec 2026). On a phone the first valuation button
+// was 4,700 to 6,900 px down the page, below the whole article; this puts the two free ways to a figure, the phone
+// number and WhatsApp straight after the intro, ahead of the postcode box. White and lined like the route cards under it.
+const FAST_WORTH_CSS = `<style id="rp-worth-css">
+.rp .rp-worth{margin:16px 0 24px;padding:18px 20px 20px;background:#fff;border:1px solid #D8DDE2;border-radius:0}
+.rp .rp-worth h2{margin:0 0 4px;font-size:25px;line-height:1.2;color:#1E2328}
+.rp .rp-worth>p{margin:0;font-size:15.5px;line-height:1.5;color:#56606A}
+.rp-worth-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.rp .rp-worth-b a{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 16px;background:#2F4558;border:1px solid #2F4558;border-radius:0;color:#fff!important;text-decoration:none!important;line-height:1.25;box-sizing:border-box}
+.rp .rp-worth-b a:hover{background:#1E2328;border-color:#1E2328}
+.rp-worth-b b{font-size:15.5px;font-weight:700}
+.rp-worth-b span{font-size:13px;font-weight:500;color:#D8DDE2;margin:3px 0 0}
+.rp .rp-worth .gf-cw{margin:8px 0 0!important}
+.rp .rp-worth .gf-cw a{min-height:44px;border-radius:0}
+@media(max-width:600px){.rp .rp-worth{padding:16px 14px 14px;margin-top:12px}.rp .rp-worth h2{font-size:23px}.rp .rp-worth>p{font-size:15px}.rp .rp-worth-b a{padding:10px 12px}.rp-worth-b b{font-size:15px}}
+@media(max-width:340px){.rp-worth-b{grid-template-columns:1fr}}
+</style>`;
+function fastWorth(t, inName, month) {
+  return `${FAST_WORTH_CSS}<section class="rp-worth" aria-labelledby="rp-worth-h"><h2 id="rp-worth-h">What's my home worth?</h2>
+<p>Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}. Two free ways to find your own figure:</p>
+<div class="rp-worth-b"><a href="/instant-valuation"><b>Instant online estimate</b><span>A price range from nearby sales</span></a><a href="/sell#form"><b>Free written valuation</b><span>Within 72 hours</span></a></div>
+<p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p></section>
+`;
+}
+// frame(), with the band put straight after the intro (the line of facts under the lede).
+const fastFrame = (o) => frame(o).replace(/<div class="meta">[\s\S]*?<\/div>\n/, (m) => m + (o.worthBand || ""));
 
 // ---------- seller pages for searches the sell-fast pages do not answer (21 Dec 2026, from Search Console) ----------
 // /cash-house-buyers-<town>: what a cash offer would cost a seller here, set against auction and estate agency.
@@ -1382,20 +1608,22 @@ export function cashPage(t, index, base = "https://assuredestates.co.uk", opt = 
   const month = monthOf(t.latest), name = t.name, path = cashUrl(t.slug), M = t.med;
   const inName = t.county ? `across ${name}` : `in ${name}`;
   const vat = (x) => Math.round(x * 1.2), r10 = (x) => Math.round(x / 10) * 10, r500 = (x) => Math.round(x / 500) * 500;
-  const agency = (p) => r10(p * 0.01), auc = (p) => r10(Math.max(p * 0.015, 2000));
+  const agency = (p) => r10(vat(p * 0.01)), auc = (p) => aucT(p);
   const lo = (p) => r500(p * 0.75), hi = (p) => r500(p * 0.85);
   const types = t.types.filter((x) => x.n >= 10);
 
   const top = `<div class="rp-ways">
 <div><em>Weeks, at a discount</em><b>A cash buying company</b><span>On a ${gbp(M)} home, an offer at 75% to 85% of market value is ${gbp(lo(M))} to ${gbp(hi(M))}: between ${gbp(M - hi(M))} and ${gbp(M - lo(M))} less than the home is worth. Some offers are cut again after a survey.</span><a href="#before">What to check first</a></div>
-<div><em>A fixed date, open bidding</em><b>Auction</b><span>Binding when the hammer falls, usually completing 28 days later. Our fee is 1.5%, minimum \u00a32,000: ${gbp(auc(M))} on a ${gbp(M)} sale. You agree a reserve, so it cannot sell for less. Our first auction is in late June 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
-<div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1%, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
+<div><em>A fixed date, open bidding</em><b>Auction</b><span>A traditional auction is binding when bidding ends and usually completes 28 days later. Our fee is a ${AUC_E}, then ${AUC_T} (minimum ${AUC_TM}): ${gbp(auc(M))} in all, including VAT, on a ${gbp(M)} sale, or just the ${aucG(AUC.entry)} entry fee with a conditional auction. You agree a reserve, so it cannot sell for less. Our first auction is around mid 2027.</span><a href="/sell-at-auction">How selling at auction works</a></div>
+<div><em>Full market price</em><b>Estate agency</b><span>Our fee is 1.2%, no sale no fee: ${gbp(agency(M))} on a ${gbp(M)} sale. A well-priced home often finds a buyer within weeks, then the legal work usually takes three months or more.</span><a href="${agentsUrl(t.slug)}">Estate agents ${esc(inName)}</a></div>
 </div>`;
 
   const gap = `<h2 id="gap">What a cash offer would mean ${esc(inName)}</h2>
-<p>Consumer groups put typical cash buyer offers at around 75% to 85% of market value. Here is what that range means for each type of home ${esc(inName)}, using middle sold prices for the 12 months to ${month} from ${num(t.n)} sales registered with HM Land Registry, set against our estate agency fee of 1%.</p>` +
+<p>Consumer groups put typical cash buyer offers at around 75% to 85% of market value. Here is what that range means for each type of home ${esc(inName)}, using middle sold prices for the 12 months to ${month} from ${num(t.n)} sales registered with HM Land Registry, set against our estate agency fee of 1.2%, which includes VAT.</p>` +
     table(`Cash offers against our fees ${inName}, by type of home`, th("Type of home") + th("Middle price", "rp-n") + th("Cash offer at 75% to 85%", "rp-n") + th("Our agency fee", "rp-n"),
-      types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(lo(x.med))} to ${gbp(hi(x.med))}</td><td class="rp-n">${gbp(agency(x.med))}</td></tr>`).join(""));
+      types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(lo(x.med))} to ${gbp(hi(x.med))}</td><td class="rp-n">${gbp(agency(x.med))}</td></tr>`).join(""), { id: "rp-cash-tb" })
+      // Cards on a phone: four columns of prices split words letter by letter at 390px and pushed the fee out of view.
+      .replace('<table class="rp-tb"', '<table class="rp-tb rp-cards"');
 
   const hasReport = new Set(index.districts.map((d) => d.d));
   const live = opt.live || {}, areas = t.dists.filter((d) => d.core && d.n >= 10).sort(dSort);
@@ -1423,10 +1651,10 @@ export function cashPage(t, index, base = "https://assuredestates.co.uk", opt = 
   const faq = [[`Do you buy houses for cash?`, `No. We are estate agents and auctioneers, so we do not buy homes ourselves. We market your home to cash buyers and investors as well as to buyers with a mortgage.`],
     [`How much below market value do cash house buyers pay?`, `Consumer groups put typical offers at around 75% to 85% of market value. On a ${gbp(M)} home ${inName}, that is ${gbp(lo(M))} to ${gbp(hi(M))}.`],
     [`Can a cash buyer lower their offer?`, `It happens, often after a survey and close to completion. The Property Ombudsman's code says an offer should not be reduced late on without a valid reason, so ask for the reason and the survey in writing.`],
-    [`Is auction quicker than estate agency?`, `Usually. An auction sale is binding on the day and normally completes 28 days later. Our first auction is in late June 2027.`],
+    [`Is auction quicker than estate agency?`, `Usually. An auction sale is binding on the day and normally completes 28 days later. Our first auction is around mid 2027.`],
     [`How much is my house ${inName} worth?`, `Homes ${inName} sold for a middle price of ${gbp(M)} in the 12 months to ${month}. Our written valuation is free and arrives within 72 hours.`]];
 
-  const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees ${esc(inName)}</a>`}<a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="/guides/beware-of-quick-sale-companies">Quick sale companies: what to watch</a></div>`;
+  const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch"><a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${feesHref(t.slug)}">Estate agent fees ${esc(inName)}</a><a href="${townUrl(t.slug)}">${esc(name)} house prices</a><a href="/guides/beware-of-quick-sale-companies">Quick sale companies: what to watch</a></div>`;
 
   const h1 = `Cash house buyers ${inName}: what you would get`;
   const title = `Cash House Buyers in ${name}: Offers Compared`;
@@ -1458,10 +1686,10 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
 
   const steps = `<h2 id="steps">How your home gets listed</h2><ol class="rp-pts">
 <li><b>A free valuation.</b> We visit, look at what has sold near you and send a written figure within 72 hours.</li>
-<li><b>Our terms, in writing.</b> 1%, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \u00a3300 withdrawal fee.</li>
+<li><b>Our terms, in writing.</b> 1.2%, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \u00a3360 withdrawal fee.</li>
 <li><b>ID checks.</b> Money laundering rules mean we must confirm who you are and that the home is yours to sell before we market it.</li>
 <li><b>EPC, photos and floor plan.</b> A home must have an Energy Performance Certificate before it is marketed. We arrange it, with professional photos and a floor plan, all included in the fee.</li>
-<li><b>Live on the portals.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket. Your listing goes live as soon as the photos, floor plan and EPC are ready.</li></ol>`;
+<li><b>Live on the portals.</b> We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk. Your listing goes live as soon as the photos, floor plan and EPC are ready.</li></ol>`;
 
   const ready = `<h2 id="ready">What the listing must show</h2>
 <p>Trading Standards guidance says a listing must give buyers the material facts up front: the price, the council tax band and the tenure, and for a leasehold the years left on the lease and the charges. We gather these with you before the listing goes live, so a buyer does not pull out over something that could have been said at the start.</p>`;
@@ -1470,7 +1698,7 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
   if (rows.length) {
     comp = `<h2 id="competition">What your listing is up against ${esc(inName)}</h2>
 <p><span class="rp-asof">As at ${asAt(latest)}</span></p>
-<p>${num(fs)} homes are listed for sale ${esc(inName)}, across ${plural(rows.length, "postcode", "postcodes")}. A buyer scrolling the portals compares yours with these, so price and photos decide which ones they book to view.</p>` +
+<p>${plural(fs, "home is", "homes are")} listed for sale ${rows.length === 1 ? `in ${rows[0].d} (${esc(rows[0].name)})` : `in ${rows.length} ${esc(name)} postcodes`}. A buyer scrolling the portals compares yours with these, so price and photos decide which ones they book to view.</p>` +
       table(`Homes listed for sale ${inName} by postcode`, th("Postcode") + th("Area", "rp-h") + th("Listed for sale", "rp-n") + th("Share under offer", "rp-n") + th("Middle sold price", "rp-n"),
         rows.map((d) => { const x = live[d.d]; return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(x.fs)}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${gbp(d.med)}</td></tr>`; }).join("")) +
       `<p class="rp-note">Listings gathered from the main property portals by PropertyData, refreshed about once a month. Sold prices are for the 12 months to ${month}.</p>`;
@@ -1478,19 +1706,19 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
 
   const price = `<h2 id="prices">Set the asking price from sold prices</h2>
 <p>An asking price drawn from what has actually sold near you gets more viewings in the first fortnight, when interest is highest. These are middle sold prices ${esc(inName)} for the 12 months to ${month}, from ${num(t.n)} sales registered with HM Land Registry, and what our fee would be on each.</p>` +
-    table(`Middle sold prices and our fee ${inName}`, th("Type of home") + th("Middle price", "rp-n") + th("Our fee", "rp-n") + th("Sales", "rp-n"),
-      types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(r10(x.med * 0.01))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")) +
+    table(`Middle sold prices and our fee ${inName}`, th("Type of home") + th("Middle price", "rp-n") + th("Our fee incl. VAT", "rp-n") + th("Sales", "rp-n"),
+      types.map((x) => `<tr><td class="rp-s">${TYPE[x.t]}</td><td class="rp-n">${gbp(x.med)}</td><td class="rp-n rp-p">${gbp(r10(vat(x.med * 0.01)))}</td><td class="rp-n">${num(x.n)}</td></tr>`).join("")) +
     `<p>See every postcode and street in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>`;
 
   const faq = [[`Can I list my house on Rightmove myself?`, `No. Rightmove, Zoopla, OnTheMarket and PrimeLocation take listings from estate agents, so a private seller has to go through an agent of some kind.`],
-    [`How much does it cost to list my house ${inName} with you?`, `Nothing upfront. Our fee is 1%, paid only when the sale completes: ${gbp(r10(M * 0.01))} on a ${gbp(M)} home, the middle sold price ${inName}.`],
+    [`How much does it cost to list my house ${inName} with you?`, `Nothing upfront. Our fee is 1.2%, paid only when the sale completes: ${gbp(r10(vat(M * 0.01)))} on a ${gbp(M)} home, the middle sold price ${inName}.`],
     [`Do I need an EPC before I list?`, `Yes. A home must have an Energy Performance Certificate before it is marketed for sale. We arrange it as part of our fee.`],
-    [`How long am I tied in?`, `Our agreement is 12 weeks of sole agency, then two weeks' notice. Taking your home off the market during the 12 weeks costs \u00a3300.`],
+    [`How long am I tied in?`, `Our agreement is 12 weeks of sole agency, then two weeks' notice. Taking your home off the market during the 12 weeks costs \u00a3360.`],
     [`How quickly will my house be listed?`, `As soon as the photos, floor plan and EPC are ready. Book a valuation and we will give you a date.`]];
 
   const others = [...LIST_TOWNS].filter((s) => s !== t.slug).map((s) => index.towns.find((x) => x.slug === s)).filter(Boolean);
   const near = `<h2 id="nearby">More for sellers ${esc(inName)}</h2><div class="rp-ch">` + others.map((o) => `<a href="${listUrl(o.slug)}">List your house in ${esc(o.name)}</a>`).join("") +
-    `<a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a>${t.slug === "solihull" ? "" : `<a href="${feesUrl(t.slug)}">Estate agent fees ${esc(inName)}</a>`}<a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="/how-we-market">How we market homes</a></div>`;
+    `<a href="${valUrl(t.slug)}">House valuation ${esc(inName)}</a><a href="${feesHref(t.slug)}">Estate agent fees ${esc(inName)}</a><a href="${fastUrl(t.slug)}">Sell my house fast in ${esc(name)}</a><a href="/how-we-market">How we market homes</a></div>`;
 
   const h1 = `List your house for sale ${inName}`;
   const title = `List My House for Sale in ${name}`;
@@ -1538,6 +1766,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   const prices = `<h2 id="prices">House prices in ${esc(name)}</h2>
 <p>${esc(p.covers)}</p>
 <p>${types.length === 1 ? `All ${num(p.n)} homes sold here in the 12 months to ${month} were ${TYPE_PL[topType.t].toLowerCase()}, at a middle price of ${gbp(topType.med)}.`
+    : mostSold(types).length > 1 ? `${typesWord(mostSold(types))} were the joint most sold types in the 12 months to ${month}, with ${num(topType.n)} of the ${num(p.n)} sales each (${Math.round((topType.n / p.n) * 100)}%).${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp(dearType.med)}.` : ""}`
     : `${TYPE_PL[topType.t]} were the most sold type in the 12 months to ${month}: ${num(topType.n)} of ${num(p.n)} sales (${Math.round((topType.n / p.n) * 100)}%), at a middle price of ${gbp(topType.med)}.${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp(dearType.med)}.` : ""}`}</p>` +
     typeChart(types, name) +
     table(`House prices in ${name} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
@@ -1550,8 +1779,8 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     const rep = (p.reports || []).filter((d) => hasReport.has(d));
     streets = `<h2 id="streets">Where homes sell in ${esc(name)}</h2>
 <p>The ${p.streets.length} streets with the most sales in the last two years.${p.streets.some((s) => s.new) ? " \u201cNew homes\u201d marks a street where most of those sales were brand-new homes." : ""}</p>` +
-      table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
-        p.streets.map((s, i, a) => `<tr><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""));
+      svNote(opt.mapKey, p.streets) + table(`Streets in ${name} with the most sales`, th("Street") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h"),
+        p.streets.map((s, i, a) => `<tr><td class="rp-s">${svBtn(opt.mapKey, s)}${sName(s)}${newTag(s)}</td><td class="rp-n rp-p">${gbp(s.med)}</td><td class="rp-n">${s.n}</td>${rangeCell(s, Math.max(...a.map((x) => x.hi || 0)))}</tr>`).join(""), { l2: "minmax(0,1fr) 7.4em 3.8em" });
     if (p.top && p.top.length && p.low && p.low.length) {
       const li = (s) => `<li><span>${sName(s)}${newTag(s)}</span><b>${gbp(s.med)}</b></li>`;
       streets += `<div class="rp-two"><div><h3 id="top">Most expensive streets in ${esc(name)}</h3><ol class="rp-rank">${p.top.map(li).join("")}</ol></div>` +
@@ -1571,10 +1800,10 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
-<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when the hammer falls. Our first online auction is in late June 2027. We value your home for both routes and tell you which suits it. Read about <a href="${auctionUrl(p.auction)}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when bidding ends. Our first online auction is around mid 2027. We value your home for both routes and tell you which suits it. Read about <a href="${auctionUrl(p.auction)}">selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
 
   const faq = [[`Do you cover ${name}?`, `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
-    [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, the most sold type, went for a middle price of ${gbp(topType.med)}.`]];
+    [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, ${mostWord(types, topType)}, went for a middle price of ${gbp(topType.med)}.`]];
   if (p.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     (p.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(p.med)}.` : `The middle sold price is ${p.chg > 0 ? "up" : "down"} ${pctAbs(p.chg)} on the 12 months before: ${gbp(p.prev)} then, ${gbp(p.med)} now.`) +
     (few ? ` With ${num(p.n)} sales in the year, the figure moves with the mix of homes sold as well as with prices.` : "")]);
@@ -1654,7 +1883,7 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
 
 <h2 id="selling">Selling an inherited property</h2>
 <p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
-<p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our first online auction is in late June 2027. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our first online auction is around mid 2027. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     ["How much does a probate valuation cost?", "Ours is free, and there is no obligation to sell through us. A formal valuation by a RICS registered valuer is charged for by the valuer."],
     ["Is an estate agent's valuation accepted for probate?", "For an estate where no inheritance tax is due it is commonly used. Where tax is due, or the estate is close to a threshold, HMRC may check the figure with the Valuation Office Agency, so a valuation by a RICS registered valuer is the safer choice."],
@@ -1684,26 +1913,95 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
 
 // ---------- /sell-at-auction: the pillar page for selling at auction (SEO plan, thanby 21 Dec 2026) ----------
 const AUCTION_NAMES = { "birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry", "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield", "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull", "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent", "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire", "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton" };
-const SELL_AUCTION_CHECKED = "2026-12-21";
+const SELL_AUCTION_CHECKED = "2026-12-22";
+// Page lift (22 Dec 2026): the page read like a leaflet, with no photo until the cards at the very end. It now opens with
+// a street photo, has buttons straight under the intro, draws the sale as a timeline and shows the seller fees as cards
+// with a worked example. Styles are kept here so nothing else changes; square corners and the site's navy and greys.
+// The steps and the fee cards also stack when the article column is narrow (a laptop with the side column, about
+// 1000 to 1180 px wide), through container queries; the margins sit on the containers so spacing stays as it was.
+const AUC_CSS = `<style id="rp-auc-css">
+.rp .rp-auc-ph{margin:4px 0 16px;height:clamp(190px,27vw,360px);overflow:hidden;background:#E9ECEF}
+.rp .rp-auc-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.rp-auc-cta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.rp .rp-auc-cta a.btn{flex:1 1 200px;display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:10px 16px;border-radius:0;text-align:center;text-decoration:none;box-sizing:border-box}
+.rp .rp-auc-cta .gf-cw{flex:2 1 320px;margin:0!important}
+.rp .rp-auc-cta .gf-cw a{border-radius:0}
+.rp-tl-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rp-tl-s li{position:relative;margin:0;padding:0}
+.rp-tl-s li:not(:last-child)::after{content:"";position:absolute;top:17px;left:44px;right:-12px;height:2px;background:#C9D2DB}
+.rp-tl-s i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 0 12px;background:#2F4558;color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.rp-tl em,.rp-fee em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#56606A}
+.rp-tl-s b{display:block;font-size:17px;line-height:1.3;color:#1E2328;margin:3px 0 4px}
+.rp-tl span{display:block;font-size:15px;line-height:1.5;color:#3A3D45}
+.rp-body p.rp-tl-then{margin:22px 0 10px;font-size:15px;font-weight:600;color:#2F4558}
+.rp-tl-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.rp-tl-f>div{background:#F6F8FA;border:1px solid #DDE2E7;border-top:3px solid #2F4558;padding:16px 18px}
+.rp-tl-f>div+div{border-top-color:#8FA5B7}
+.rp-body .rp-tl-f h3{margin:0 0 12px;font-size:18px}
+.rp-tl-f ol{list-style:none;margin:0;padding:0}
+.rp-tl-f li{position:relative;margin:0;padding:0 0 14px 26px}
+.rp-tl-f li:last-child{padding-bottom:0}
+.rp-tl-f li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;background:#2F4558}
+.rp-tl-f>div+div li::before{background:#8FA5B7}
+.rp-tl-f li:not(:last-child)::after{content:"";position:absolute;left:5px;top:18px;bottom:2px;width:2px;background:#C9D2DB}
+.rp-tl-f b{display:block;font-size:16px;line-height:1.3;color:#1E2328;margin:2px 0 2px}
+.rp-fee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.rp-fee>div{display:flex;flex-direction:column;background:#fff;border:1px solid #D8DDE2;padding:18px 18px 16px}
+.rp .rp-fee b{display:block;font-family:var(--serif,"Gilda Display",Georgia,serif)!important;font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-.02em;color:#2F4558;margin:8px 0 8px}
+.rp-fee span{display:block;font-size:14.5px;line-height:1.5;color:#3A3D45}
+.rp-body p.rp-fee-n{font-size:14px;color:#56606A;margin:0 0 18px}
+.rp-body h3.rp-fee-h{margin:24px 0 2px}
+@media(max-width:760px){.rp .rp-auc-ph{margin-bottom:0}.rp-tl-s{grid-template-columns:1fr;gap:0}.rp-tl-s li{padding:0 0 18px 50px;min-height:34px}.rp-tl-s li:last-child{padding-bottom:0}.rp-tl-s i{position:absolute;left:0;top:0;margin:0}
+.rp-tl-s li:not(:last-child)::after{top:40px;bottom:4px;left:16px;right:auto;width:2px;height:auto}.rp-tl-s b{margin-top:0}
+.rp-tl-f{grid-template-columns:1fr}.rp-fee{grid-template-columns:1fr;gap:10px}.rp-fee>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:14px 16px}
+.rp-fee em{grid-column:1/-1}.rp .rp-fee b{font-size:40px;margin:4px 0 0;min-width:88px}.rp-fee span{font-size:14px}}
+.rp-tl,.rp-fee-w{container-type:inline-size}.rp-tl{margin:22px 0 18px}.rp-fee-w{margin:18px 0 8px}
+@container (max-width:540px){.rp-tl-s{grid-template-columns:1fr;gap:0}.rp-tl-s li{padding:0 0 18px 50px;min-height:34px}.rp-tl-s li:last-child{padding-bottom:0}.rp-tl-s i{position:absolute;left:0;top:0;margin:0}
+.rp-tl-s li:not(:last-child)::after{top:40px;bottom:4px;left:16px;right:auto;width:2px;height:auto}.rp-tl-s b{margin-top:0}}
+@container (max-width:640px){.rp-fee{grid-template-columns:1fr;gap:10px}.rp-fee>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:14px 16px}
+.rp-fee em{grid-column:1/-1}.rp .rp-fee b{font-size:40px;margin:4px 0 0;min-width:88px}.rp-fee span{font-size:14px}}
+</style>`;
+const AUC_PHOTO = "1562235366-71082ae38803";      // red-brick terraced houses in sunshine (the site's "First auction" menu card)
+const aucImg = (w) => `https://images.unsplash.com/photo-${AUC_PHOTO}?auto=format&amp;fit=crop&amp;w=${w}&amp;q=70`;
+const aucPhoto = () => `<div class="rp-auc-ph"><img src="${aucImg(1400)}" srcset="${[640, 960, 1400, 2000].map((w) => aucImg(w) + " " + w + "w").join(", ")}" sizes="(max-width:760px) 100vw, 1104px" alt="A row of red-brick terraced houses" width="1600" height="520" loading="eager" fetchpriority="high" onerror="this.parentNode.remove()"></div>`;
+// frame(), with the photo band between the breadcrumbs and the page.
+const aucFrame = (o) => frame(o).replace('<div class="layout">', () => AUC_CSS + aucPhoto() + '<div class="layout">');
 export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
   const path = "/sell-at-auction", built = SELL_AUCTION_CHECKED;
-  const steps = `<div class="rp-ways">
-<div><em>Step 1</em><b>Free appraisal</b><span>We look at the property and give you a guide price for auction and a figure for the open market, so you can compare.</span><a href="/auctions/appraisal">Book a free appraisal</a></div>
-<div><em>Step 2</em><b>Legal pack and marketing</b><span>We get the legal pack ready, then list the lot online and show buyers round for about four weeks.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
-<div><em>Step 3</em><b>Sold on the day</b><span>If bidding passes your reserve, contracts exchange when the auction ends. Completion normally follows 28 days later.</span><a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>
-</div>`;
+  const cta = `<div class="rp-auc-cta"><a class="btn" href="/auctions/appraisal">Book a free appraisal</a><p class="gf-cw"><a class="gf-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="gf-wa gf-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p></div>`;
+  const timeline = `<div class="rp-tl"><ol class="rp-tl-s">
+<li><i aria-hidden="true">1</i><em>Free</em><b>Appraisal</b><span>We give you a guide price for auction and a figure for the open market, so you can compare.</span></li>
+<li><i aria-hidden="true">2</i><em>About four weeks</em><b>Catalogue and legal pack</b><span>Your solicitor prepares the legal pack. We list the lot in our online catalogue and show buyers round.</span></li>
+<li><i aria-hidden="true">3</i><em>Timed online</em><b>Online bidding</b><span>Each lot has its own countdown. When it ends, the highest bid above your reserve wins.</span></li>
+</ol>
+<p class="rp-tl-then">Then it depends on the type of auction:</p>
+<div class="rp-tl-f">
+<div><h3>Traditional auction</h3><ol><li><em>When bidding ends</em><b>Binding</b><span>Contracts exchange there and then, and the buyer pays a deposit.</span></li><li><em>About 28 days later</em><b>Completion</b><span>The sale completes.</span></li></ol></div>
+<div><h3>Conditional auction</h3><ol><li><em>When bidding ends</em><b>Reserved for the buyer</b><span>The buyer pays a reservation fee.</span></li><li><em>Within 28 days</em><b>Exchange</b><span>The buyer exchanges contracts. The extra time lets buyers with a mortgage take part.</span></li></ol></div>
+</div></div>`;
+  const fees = `<div class="rp-fee-w"><div class="rp-fee">
+<div><em>Every lot</em><b>${aucG(AUC.entry)}</b><span>Entry fee, paid when your lot is listed. ${AUC_AGENCY}</span></div>
+<div><em>Traditional auction</em><b>${AUC_T}</b><span>Of the sale price, minimum ${AUC_TM}, paid only when the property sells.</span></div>
+<div><em>Conditional auction</em><b>${AUC_C}</b><span>No commission: you pay the entry fee only. The buyer pays a reservation fee of 3.6% (minimum \u00a36,000).</span></div>
+</div></div><p class="rp-fee-n">All our fees include VAT.</p>
+<h3 class="rp-fee-h">What you would pay</h3>` +
+    table("What a seller pays at auction, including VAT", th("Sale price") + th("Traditional", "rp-n") + th("Conditional", "rp-n"),
+      [100000, 150000, 250000].map((v) => `<tr><td>${gbp(v)}</td><td class="rp-n rp-p">${gbp(aucT(v))}</td><td class="rp-n rp-p">${gbp(aucC(v))}</td></tr>`).join(""));
   const g = (u, t) => `<a href="/guides/${u}">${t}</a>`;
   const body = `<h2 id="how">How selling at auction works</h2>
-<p>At auction, buyers do their checks before they bid. When the hammer falls, or the online timer ends, the highest bidder above the reserve is legally committed: contracts exchange there and then, the buyer pays a deposit, and completion normally follows 28 days later. That is why auction suits sellers who want a fixed date and a committed buyer.</p>
+<p>Our auctions are timed and online. Buyers do their checks before they bid, so when the countdown ends you have a committed buyer and a fixed timetable.</p>
+${timeline}
 <ul class="rp-pts">
 <li><b>Guide price and reserve.</b> The guide shows buyers where bidding may start. The reserve is the lowest figure you will accept, agreed with you and kept private. ${g("guide-price-vs-reserve-price", "Guide price and reserve price explained")}.</li>
-<li><b>The legal pack.</b> Title, searches and the special conditions of sale, ready before marketing starts so buyers can bid with confidence. It is included in our fee. ${g("what-is-in-an-auction-legal-pack", "What goes in an auction legal pack")}.</li>
-<li><b>Two ways to run the sale.</b> A traditional auction exchanges on the day. The modern method gives the buyer longer to complete. ${g("traditional-vs-modern-method-auction", "Traditional or modern method")}.</li>
+<li><b>The legal pack.</b> Title, searches and the special conditions of sale, ready before marketing starts so buyers can bid with confidence. Your solicitor prepares it, and the buyer repays its cost when the lot sells. ${g("what-is-in-an-auction-legal-pack", "What goes in an auction legal pack")}.</li>
+<li><b>Two ways to run the sale.</b> A conditional auction is sometimes called the modern method. We recommend traditional or conditional for your property, and the choice is yours. ${g("traditional-vs-modern-method-auction", "Traditional or modern method")}.</li>
 <li><b>Offers before and after.</b> Good offers can come in before the auction, and a lot that does not sell can still be sold straight afterwards. ${g("pre-auction-offers-and-unsold-lots", "Pre-auction offers and unsold lots")}.</li>
 </ul>
 
 <h2 id="cost">What it costs to sell at auction</h2>
-<p>Our auction fee is 1.5% of the sale price, with a minimum of \u00a32,000, and it is only due when the property sells. There is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
+<p>Our auction fee is ${AUC_TEXT}.</p>
+${fees}
+<p>The seller fee is only due when the property sells. The entry fee is paid when your lot is listed and covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. Your solicitor charges separately for handling the sale. We publish every fee before you sign. ${g("auction-seller-fees-compared", "See how our seller fee compares with other auction houses")}, or ${g("auction-buyer-fees-compared", "what buyers pay")}.</p>
 
 <h2 id="auction-suits">Which properties suit auction</h2>
 <ul class="rp-pts">
@@ -1718,24 +2016,24 @@ export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
 <div class="rp-ch">${g("auction-basics", "Auction basics")}${g("tips-for-a-successful-auction-sale", "Tips for a successful sale")}${g("what-happens-on-auction-day", "What happens on auction day")}${g("property-auctions-stoke-on-trent", "Auctions in Stoke-on-Trent")}${g("selling-at-auction-solihull", "Selling at auction in Solihull")}</div>
 
 <h2 id="auction-near">Selling at auction near you</h2>
-<p>We sell across Staffordshire and the Midlands. Our first auction is in late June 2027.</p>
+<p>We sell across Staffordshire and the Midlands. Our first auction is around mid 2027.</p>
 <div class="rp-ch">` + Object.entries(AUCTION_NAMES).map(([slug, name]) => `<a href="/property-auction-${slug}">${esc(name)}</a>`).join("") + `</div>`;
   const faq = [
     ["How long does it take to sell a house at auction?", "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, exchange when the auction ends, and completion normally 28 days later."],
-    ["What does it cost to sell at auction with Assured Estates?", "Our fee is 1.5% of the sale price, with a minimum of \u00a32,000, due only when the property sells. There is no entry fee, and the legal pack, marketing, photos, floor plan and EPC are included. Your solicitor charges separately for handling the sale."],
+    ["What does it cost to sell at auction with Assured Estates?", `Our fee is ${AUC_TEXT}. The seller fee is due only when the property sells. The entry fee covers marketing, photos, the floor plan and the EPC. Your solicitor prepares the legal pack, and the buyer repays its cost when the lot sells. ${AUC_AGENCY} Your solicitor charges separately for handling the sale.`],
     ["What is a reserve price?", "The lowest price you will accept, agreed with us before the auction and kept private. If bidding does not reach it, the property is not sold."],
     ["Can I sell before the auction?", "Yes. If a buyer makes a strong offer before the auction and you accept it, the sale can go ahead on auction terms."],
-    ["When is your first auction?", "Our first auction is in late June 2027. You can book a free appraisal now."],
+    ["When is your first auction?", "Our first auction is around mid 2027. You can book a free appraisal now."],
   ];
   const h1 = "Selling a property at auction";
   const title = "Selling a Property at Auction: How It Works and Costs";
   const desc = "How selling a house at auction works in Staffordshire and the Midlands: guide and reserve prices, the legal pack, our fee and which homes suit auction.";
   const crumbs = [["Home", "/"], ["Auctions", "/auctions"], ["Selling at auction", path]];
-  const main = frame({
+  const main = aucFrame({
     index, crumbs, h1,
     lede: "Auction gives you a fixed date and a buyer who is committed when the bidding ends. This page covers how it works, what it costs and which properties suit it, with links to each of our auction guides.",
-    meta: [`<b>Updated:</b> ${builtMonth(built)}`, "Fee 1.5%, min \u00a32,000", "First auction late June 2027"],
-    top: steps,
+    meta: [`<b>Updated:</b> ${builtMonth(built)}`, `${aucG(AUC.entry)} entry, then ${AUC.t}%, or 0% conditional`, "First auction around mid 2027"],
+    top: cta,
     body: body + faqHtml(faq),
     toc: [["how", "How it works"], ["cost", "What it costs"], ["auction-suits", "Which properties suit auction"], ["auction-guides", "Our auction guides"], ["auction-near", "Near you"], ["faq", "Questions people ask"]],
     noGo: true,
@@ -1747,6 +2045,48 @@ export function sellAuctionPage(index, base = "https://assuredestates.co.uk") {
   return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
 }
 
+// ---------- the hub's top (Page lift, 22 Dec 2026) ----------
+// A bar chart of the middle price in each town, six photo tiles (the busiest towns that have a photo of their own) and
+// a card for every town and county report. The 205 postcode links now sit in one closed section further down.
+// The chart rows are not links (a row is too short to tap on a phone); the photo tiles and cards under it are.
+const HUB_CSS = `<style id="rp-hub-css">
+.rp-tw{padding:20px 20px 14px}
+.rp .rp-tw p.rp-vs{margin:-6px 0 14px;font-size:13.5px;line-height:1.5;color:#56606A}
+.rp-tw-r{display:grid;grid-template-columns:172px minmax(0,1fr) 72px;align-items:center;gap:12px;padding:4px 0;font-size:14.5px;line-height:1.25;color:#1E2328}
+.rp-tw-r>span:first-child{font-weight:600}
+.rp-tw-r>b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rp-tw .rp-ht{height:16px;background:#EEF1F4}.rp-tw .rp-ht i{background:#2F4558;border-radius:0}
+.rp-ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 14px}
+.rp-ps a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#2F4558;color:#fff!important;text-decoration:none!important}
+.rp-ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.rp-ps a:hover img{transform:scale(1.04)}
+.rp-ps a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,30,0) 40%,rgba(22,26,30,.82))}
+.rp-ps span{position:absolute;left:14px;right:12px;bottom:11px;z-index:1;font-size:13.5px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.rp-ps b{display:block;font-family:var(--serif,"Gilda Display",Georgia,serif)!important;font-weight:400;font-size:21px;line-height:1.15;margin:0 0 2px}
+.rp-tc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 10px}
+.rp-tc{display:flex;flex-direction:column;padding:13px 15px 12px;background:#fff;border:1px solid #D8DDE2;color:#1E2328!important;text-decoration:none!important;transition:border-color .15s,background .15s}
+.rp-tc:hover{border-color:#2F4558;background:#F6F8FA}
+.rp-tc b{font-size:15.5px;font-weight:600;line-height:1.3}
+.rp-tc em{font-style:normal;font-family:var(--serif,"Gilda Display",Georgia,serif)!important;font-size:25px;line-height:1.15;margin:6px 0 3px}
+.rp-tc span{font-size:13.5px;line-height:1.4;color:#56606A}
+.rp-tc i{font-style:normal;font-weight:700}
+.rp-body h3.rp-tc-h{margin:22px 0 2px;font-size:17px}
+@media(max-width:760px){.rp-tw{padding:16px 12px 10px}.rp-tw-r{grid-template-columns:112px minmax(0,1fr) auto;gap:8px;padding:6px 0;font-size:13.5px}.rp-ps{grid-template-columns:1fr 1fr}.rp-ps b{font-size:18px}.rp-ps span{left:11px;bottom:9px;font-size:12.5px}.rp-tc-g{grid-template-columns:1fr 1fr;gap:8px}.rp-tc{padding:11px 12px 10px}.rp-tc b{font-size:14.5px}.rp-tc em{font-size:22px}.rp-tc span{font-size:12.5px}}
+@media(max-width:360px){.rp-ps b{font-size:15px}.rp-tc{padding:11px 10px 10px}.rp-tc b{font-size:13px}.rp-tw-r{grid-template-columns:106px minmax(0,1fr) auto;font-size:12.5px}}
+</style>`;
+const chgWords = (c) => (c == null ? "" : c === 0 ? "No change in a year" : `<i class="${pctCls(c)}">${pctSigned(c)}</i> in a year`);
+const tilePic = (ph) => { const u = (w) => `https://images.unsplash.com/photo-${ph[0]}?w=${w}&amp;q=70&amp;auto=format&amp;fit=crop`;
+  return `<img src="${u(400)}" srcset="${u(400)} 400w, ${u(600)} 600w" sizes="(max-width:760px) 46vw, 230px" alt="${esc(ph[1])}" width="400" height="300" loading="lazy" style="object-position:${ph[2]}" onerror="this.remove()">`; };
+function townChart(towns, month) {
+  if (C2.CHARTS_V2) return C2.townChart(towns, month);
+  const rows = towns.filter((t) => !t.county && t.med).sort((a, b) => b.med - a.med || a.name.localeCompare(b.name));
+  if (rows.length < 2) return "";
+  const max = rows[0].med;
+  return `<figure class="rp-viz rp-tw"><figcaption>Middle sold price by town</figcaption><p class="rp-vs">Homes sold in the 12 months to ${month}, highest first.</p>` +
+    rows.map((t) => `<div class="rp-tw-r"><span>${esc(t.name)}</span><span class="rp-ht"><i style="width:${Math.max(3, Math.round((t.med / max) * 100))}%"></i></span><b>${gbp(t.med)}</b></div>`).join("") + `</figure>`;
+}
+const townCard = (t) => `<a class="rp-tc" href="${townUrl(t.slug)}"><b>${esc(t.name)}</b><em>${gbp(t.med)}</em><span>${chgWords(t.chg)}${t.chg != null ? "<br>" : ""}${num(t.n)} sales</span></a>`;
+
 export function hubPage(index, base = "https://assuredestates.co.uk") {
   const month = monthOf(index.latest), path = "/market-reports";
   const towns = index.towns.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -1757,7 +2097,10 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
   const townName = Object.fromEntries(index.towns.map((t) => [t.slug, t.name]));
   const totalSales = ds.reduce((s, d) => s + d.n, 0);
 
-  const townRows = towns.map((t) => `<tr><td><a href="${townUrl(t.slug)}">${esc(t.name)}</a>${t.county ? ' <span class="rp-new">County</span>' : ""}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("");
+  // Six photo tiles: the towns with the most sales that have a photo of their own; then a card for every report.
+  const tiles = towns.filter((t) => !t.county && TOWN_PHOTO[t.slug]).sort((a, b) => b.n - a.n).slice(0, 6);
+  const photoStrip = tiles.length === 6 ? `<div class="rp-ps">` + tiles.map((t) => `<a href="${townUrl(t.slug)}">${tilePic(TOWN_PHOTO[t.slug])}<span><b>${esc(t.name)}</b>${gbp(t.med)}</span></a>`).join("") + `</div>` : "";
+  const counties = towns.filter((t) => t.county);
   const groups = towns.map((t) => {
     const mine = ds.filter((d) => d.town === t.slug).sort(dSort);
     if (!mine.length) return "";
@@ -1775,12 +2118,16 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
     ["Why do you show the middle price and not the average?", "The middle (median) price is the one in the middle when all sales are lined up. A handful of very expensive or very cheap sales can drag a simple average a long way, but they barely move the middle price, so it is a fairer picture of a typical home."],
     ["Can I see what homes on my own street sold for?", "Yes. Each postcode report lists every street with at least three sales in the last two years, and our free price guide shows every individual sale for any postcode."],
   ];
-  const body = `<h2 id="towns">Town and county reports</h2>
-<p>The middle price of homes sold in the 12 months to ${month}, and how it compares with the 12 months before. Tap a place for its full report: prices by postcode, by type of home and by street.</p>` +
-    table("House prices by town and county", th("Report") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"), townRows) +
-    `<h2 id="postcodes">Postcode reports</h2>
+  const body = HUB_CSS + `<h2 id="prices">House prices by town</h2>
+<p>What the middle home sold for in each town we cover, from HM Land Registry's record of every sale.</p>` + townChart(towns, month) +
+    `<h2 id="towns">Town and county reports</h2>
+<p>The middle price of homes sold in the 12 months to ${month}, and how it compares with the 12 months before. Tap a place for its full report: prices by postcode, by type of home and by street.</p>` + photoStrip +
+    `<div class="rp-tc-g">${towns.filter((t) => !t.county).map(townCard).join("")}</div>` +
+    (counties.length ? `<h3 class="rp-tc-h">Counties</h3><div class="rp-tc-g">${counties.map(townCard).join("")}</div>` : "") +
+    `<h2 id="all-postcodes">All postcode reports</h2>
 <p>${ds.length} postcode reports, each with sold prices street by street. Across them, ${dear.d} (${esc(dear.name)}, ${esc(townName[dear.town])}) has the highest middle price at ${gbp(dear.med)} and ${cheap.d} (${esc(cheap.name)}, ${esc(townName[cheap.town])}) the lowest at ${gbp(cheap.med)}.` +
     (riser && riser.chg > 0 ? ` Of the busier postcodes, ${riser.d} (${esc(riser.name)}) rose fastest, ${pctWords(riser.chg)} the year before.` : "") + `</p>
+<p>Each postcode is listed under the town or county report it appears in. Some sit just outside the town itself, and that report lists them as postcodes around it.</p>
 <label class="rp-find"><span>Find a postcode or place</span><input type="search" data-rp-find="rp-pcs" placeholder="For example ST4 or Kings Heath" autocomplete="off"></label>
 <div id="rp-pcs">${groups}</div>
 <p id="rp-pcs-none" hidden>No report matches that yet. <a href="/price-guide">Search sold prices for any postcode</a> instead.</p>
@@ -1794,7 +2141,7 @@ export function hubPage(index, base = "https://assuredestates.co.uk") {
     lede: `What homes really sold for across Staffordshire and the Midlands, from HM Land Registry's record of every sale. ${towns.length} town and county reports and ${ds.length} postcode reports, free to read and rebuilt every month.`,
     meta: metaLine(index.built, index.latest),
     top: `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>`,
-    body, toc: [["towns", "Town and county reports"], ["postcodes", "Postcode reports"], ["how", "How we build these reports"], ["faq", "Questions people ask"]],
+    body, toc: [["prices", "House prices by town"], ["towns", "Town and county reports"], ["all-postcodes", "All postcode reports"], ["how", "How we build these reports"], ["faq", "Questions people ask"]],
     cta: ["Thinking of selling?", "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: index.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: index.built }) };
@@ -1859,10 +2206,23 @@ export function merge(shell, page, base = "https://assuredestates.co.uk") {
   // The enquiry form inside the page: the main site puts one in the side column of the page we borrow the shell
   // from, together with its styles (in the head) and its script (after the main part). We lift that one card, so
   // the form here is always the site's own and a restyle carries over. Without it the plain button box stays.
-  const card = formCard(shell.slice(a, z));
+  const card = formSmallPrint(formCard(shell.slice(a, z)));
   const main = card ? page.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page.main;
   tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
   return head + `<main>${pxFill(main, pxFeedOf(shell))}</main>` + tail;
+}
+
+// Privacy (22 Dec 2026, W20): the borrowed form's small print must never say we never share the details. The main
+// site's privacy block puts the approved line (W1, valuation form) on the page we borrow from; this puts the same line
+// in if a copy of that page from before the change is still in a cache. Small print that doesn't say "never share" is
+// left exactly as the main site has it.
+export const FORM_SMALL = 'We use these details to arrange your valuation and contact you about it. See our <a href="/privacy">privacy notice</a>.';
+const FORM_SMALL_OTHER = 'We use these details to contact you about your enquiry. See our <a href="/privacy">privacy notice</a>.';
+export function formSmallPrint(card) {
+  if (!card) return card;
+  const seller = /data-v="seller"/.test(card) || !/data-v="/.test(card);
+  return card.replace(/<small([^>]*)>([\s\S]*?)<\/small>/g, (m, attrs, inner) =>
+    (/never\s+share/i.test(inner) ? `<small${attrs}>${seller ? FORM_SMALL : FORM_SMALL_OTHER}</small>` : m));
 }
 
 export function formCard(mainHtml) {
