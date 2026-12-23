@@ -61,7 +61,12 @@ const CL_EG_CSS = '<style id="cleg-css">' +
   'html body section.gl.cleg-rel>h2:not(#x):not(#y):not(#z):not(#w)::after{content:"+";font-size:20px;font-weight:400}' +
   'html body section.gl.cleg-rel>h2[aria-expanded="true"]:not(#x)::after{content:"\\2212"}' +
   'html body section.gl.cleg-rel.cleg-shut>.gl-g:not(#x):not(#y):not(#z):not(#w){display:none!important}' +
-  '}</style>';
+  '}' +
+  // Report pages (/house-prices/...): the price and quarter labels on the quarterly bar chart were 9 to 10.5px on phones
+  // (site review round 4, phone-13 and others-24). 11px is the largest that fits at 360 and below.
+  '@media(max-width:600px){html body .rp-chart .rp-bar b,html body .rp-chart .rp-bar span{font-size:12px;letter-spacing:0}}' +
+  '@media(max-width:360px){html body .rp-chart .rp-bar b{font-size:11px;letter-spacing:-.02em}html body .rp-chart .rp-bar span{font-size:11px}}' +
+  '</style>';
 
 // Town pages: phones only. Runs once the page is parsed; a page without JavaScript simply shows everything.
 const CL_EG_TOWN_JS = '<script id="cleg-town-js">(function(){try{' +

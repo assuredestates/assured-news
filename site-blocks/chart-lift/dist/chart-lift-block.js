@@ -1873,7 +1873,12 @@ const CL_EG_CSS = '<style id="cleg-css">' +
   'html body section.gl.cleg-rel>h2:not(#x):not(#y):not(#z):not(#w)::after{content:"+";font-size:20px;font-weight:400}' +
   'html body section.gl.cleg-rel>h2[aria-expanded="true"]:not(#x)::after{content:"\\2212"}' +
   'html body section.gl.cleg-rel.cleg-shut>.gl-g:not(#x):not(#y):not(#z):not(#w){display:none!important}' +
-  '}</style>';
+  '}' +
+  // Report pages (/house-prices/...): the price and quarter labels on the quarterly bar chart were 9 to 10.5px on phones
+  // (site review round 4, phone-13 and others-24). 11px is the largest that fits at 360 and below.
+  '@media(max-width:600px){html body .rp-chart .rp-bar b,html body .rp-chart .rp-bar span{font-size:12px;letter-spacing:0}}' +
+  '@media(max-width:360px){html body .rp-chart .rp-bar b{font-size:11px;letter-spacing:-.02em}html body .rp-chart .rp-bar span{font-size:11px}}' +
+  '</style>';
 
 // Town pages: phones only. Runs once the page is parsed; a page without JavaScript simply shows everything.
 const CL_EG_TOWN_JS = '<script id="cleg-town-js">(function(){try{' +
@@ -2029,13 +2034,15 @@ CL_PARTS.push(function clEgRun(path, html) {
     return out;
   } catch (e) { return html; }
 });
+// A block file asked for with ?v=<hash of its content> never changes under that address, so browsers may keep it for a year.
+function clHasV(u) { try { return new URL(u).searchParams.has("v"); } catch (e) { return false; } }
 async function clFetch(request, env, ctx, inner) {
   if (!CL_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
   let path = "/";
   try { path = new URL(request.url).pathname; } catch (e) { return inner.fetch(request, env, ctx); }
   if (CL_ASSETS[path]) {
     const [type, body] = CL_ASSETS[path];
-    return new Response(request.method === "HEAD" ? null : body, { status: 200, headers: { "content-type": type, "cache-control": "public, max-age=3600" } });
+    return new Response(request.method === "HEAD" ? null : body, { status: 200, headers: { "content-type": type, "cache-control": clHasV(request.url) ? "public, max-age=31536000, immutable" : "public, max-age=3600" } });
   }
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
