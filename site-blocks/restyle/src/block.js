@@ -206,7 +206,7 @@ function rsLoc(h) {
 }
 function rsSoldPage(h) {
   const facts = [["Sold for", "&pound;" + h.price.toLocaleString("en-GB")]].concat(h.facts);
-  const gal = h.alt.map((a, i) => '<figure' + (i === h.alt.length - 1 && h.wideLast ? ' class="cs-wide"' : "") + '><a href="' + rsImg(h.slug, i + 1) + '"><img src="' + rsImg(h.slug, i + 1, true) + '" alt="' + rsEsc(a) + '" loading="lazy"></a></figure>').join("");
+  const gal = h.alt.map((a, i) => (h.skip || []).includes(i + 1) ? "" : '<figure' + (i === h.alt.length - 1 && h.wideLast ? ' class="cs-wide"' : "") + '><a href="' + rsImg(h.slug, i + 1) + '"><img src="' + rsImg(h.slug, i + 1, true) + '" alt="' + rsEsc(a) + '" loading="lazy"></a></figure>').join("");
   const others = RS_SOLD.filter((x) => x.slug !== h.slug).slice(0, 3);
   return '<main class="hx-home hx-pg cs">' +
     '<nav class="cs-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/sold">Sold</a><span>/</span>' + h.street + "</nav>" +

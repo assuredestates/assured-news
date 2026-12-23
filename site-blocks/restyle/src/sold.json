@@ -231,7 +231,7 @@
   "zoom": 16
  },
  {
-  "slug": "century-way-halesowen",
+  "slug": "century-way-halesowen", "skip": [8],
   "street": "Century Way",
   "town": "Halesowen",
   "price": 285000,
