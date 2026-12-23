@@ -1,5 +1,5 @@
 // ---------- Chart lift (23 December 2026) ----------
-// Thanby asked on 23 Dec 2026 (01:14-01:16 UTC, thread "Find next website improvements"): "make all the graphs engaging and
+// The owner asked on 23 Dec 2026 (01:14-01:16 UTC, thread "Find next website improvements"): "make all the graphs engaging and
 // exciting to look at" and "i dont just want pages full of text". Each part in site-blocks/chart-lift/parts/ registers an
 // HTML transform in CL_PARTS (and optional files in CL_ASSETS, served at /_cl/...). Runs on main-site HTML pages (status 200).
 // OFF SWITCH: set CL_ON to false. Nothing else needs undoing.
