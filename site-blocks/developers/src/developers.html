@@ -76,7 +76,7 @@ main section.aec-w.dv-end{padding-top:0}
 </div>
 </div>
 <div class="dv-pd" id="dv-pd" hidden><h3>Price against cost, per square foot</h3><p id="dv-pt"></p><div id="dv-bars"></div></div>
-<p class="dv-src"><span class="dv-c" hidden>Sold prices per square foot are for new homes sold near the town centre in the last three years. Cost to build is a typical figure for building work only, before the land, roads and services, fees and finance. Both come from PropertyData, checked at least every 60 days. </span>Middle prices of new homes sold from January 2024, as registered by __LAST__. A guide to the town, not a valuation: size, finish and the street move the price of each plot. <a href="/developers/new-build-prices">See the prices for every town</a>. Contains HM Land Registry data &copy; Crown copyright and database right 2026, used under the Open Government Licence v3.0.</p>
+<p class="dv-src"><span class="dv-c" hidden>Sold prices per square foot are for new homes sold in and around the town in the last three years. Cost to build is a typical figure for building work only, before the land, roads and services, fees and finance. Both come from PropertyData, checked at least every 60 days. </span>Middle prices of new homes sold from January 2024, as registered by __LAST__. A guide to the town, not a valuation: size, finish and the street move the price of each plot. <a href="/developers/new-build-prices">See the prices for every town</a>. Contains HM Land Registry data &copy; Crown copyright and database right 2026, used under the Open Government Licence v3.0.</p>
 </section>
 
 <section class="aec-w dv-s" id="how" aria-labelledby="dv-ht">
@@ -175,7 +175,7 @@ if(ok)K.forEach(function(k){if(t[k[0]]&&q[k[0]]){var z=size(t,k[0]);if(!z)ok=fal
 each(".dv-c",!ok);if(ok){var c=near(area*cost),l=near(mid)-c;$("dv-cv").textContent=gbp(c);$("dv-ck").textContent="Rough cost to build "+(Math.round(area/50)*50).toLocaleString("en-GB")+"\u00a0sq\u00a0ft";$("dv-l").textContent=l<0?"\u2212"+gbp(-l):gbp(l);}
 var rows=d?K.filter(function(k){return d[k[0]]&&d[k[0]].p;}):[],box2=$("dv-pd");box2.hidden=!(rows.length&&d.medium);if(box2.hidden)return;
 var top=Math.max.apply(null,rows.map(function(k){return d[k[0]].p;}).concat(d.premium||0,d.medium)),bar=function(c,name,v,sub){return '<div class="dv-bar '+c+'"><span>'+name+'</span><i style="width:'+(v/top*100).toFixed(1)+'%"></i><span><b>\u00a3'+v+' a sq ft</b><small>'+sub+"</small></span></div>";};
-$("dv-pt").textContent="What new homes near the centre of "+t.n+" have sold for, next to what homes cost to build there.";
+$("dv-pt").textContent="What new homes in and around "+t.n+" have sold for, next to what homes cost to build there.";
 $("dv-bars").innerHTML=rows.map(function(k){var x=d[k[0]];return bar("","New "+k[1].toLowerCase(),x.p,"middle half \u00a3"+x.lo+" to \u00a3"+x.hi);}).join("")+bar("c","Build, standard",d.medium,"building work only")+(d.premium?bar("c","Build, high finish",d.premium,"building work only"):"");}
 function draw(typing){var t=town(),n=0,lo=0,mid=0,hi=0;K.forEach(function(k){var p=t[k[0]],r=k[3],c=q[k[0]],i=r.querySelector("input"),b=r.querySelectorAll("button");
 r.classList.toggle("off",!p);r.querySelector("small").textContent=p?"Middle price "+gbp(p[1]):"Too few new ones sold here to show";i.disabled=!p;b[0].disabled=!p||c<1;b[1].disabled=!p||c>199;if(i!==typing)i.value=p?c:0;
