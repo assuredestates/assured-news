@@ -185,6 +185,24 @@ const PO2_LIGHT = true;
 const PO2_MIN = 1000, PO2_REF_TTL = 600000, PO2_REF_PATHS = ["/glossary", "/"];
 let po2Ref = null, po2RefBusy = 0;
 const po2Kept = new Set();
+// First page view on a fresh copy of the Worker (site review speed-4, 23 Dec 2026): without the shared-file list the page went out in its
+// heavy form, with every shared style and script pasted in. Now that first view reads a saved copy of the list (or builds it, waiting
+// 1.5 seconds at most) before it answers. OFF SWITCH for this part only: set PO2_FIRST to false (first views answer at once, heavy, as before).
+const PO2_FIRST = true, PO2_REF_SAVE = "/_po2/k/ref-list.json";
+function po2RefPack(r) { return JSON.stringify({ v: 1, at: r.at, e: [...r.byKey.values()].map(e => [e.name, e.ext, e.key, e.body]) }); }
+function po2RefUnpack(t) {
+  let o; try { o = JSON.parse(t); } catch (e) { return null; }
+  if (!o || o.v !== 1 || !Array.isArray(o.e)) return null;
+  const ref = { at: +o.at || 0, byKey: new Map(), byName: new Map(), byLen: new Map(), prev: null };
+  for (const x of o.e) {
+    if (!Array.isArray(x) || typeof x[0] !== "string" || (x[1] !== "css" && x[1] !== "js") || typeof x[2] !== "string" || typeof x[3] !== "string" || x[3].length < PO2_MIN) continue;
+    if (!/^[a-z][a-z0-9-]{0,39}\.[0-9a-f]{12}$/.test(x[2]) || x[2].slice(0, x[2].indexOf(".")) !== x[0]) continue;
+    const e = { body: x[3], ext: x[1], name: x[0], key: x[2] };
+    ref.byKey.set(e.key + "." + e.ext, e); ref.byName.set(e.name + "." + e.ext, e);
+    const l = ref.byLen.get(e.body.length); if (l) l.push(e); else ref.byLen.set(e.body.length, [e]);
+  }
+  return ref.byKey.size ? ref : null;
+}
 function po2Scan(s) {
   const out = [], re = /<(!--|script\b|style\b|noscript\b|textarea\b|template\b|title\b)/gi;
   let m;
@@ -284,6 +302,8 @@ async function po2RefNow(origin, request, env, ctx, inner) {
       todo.forEach(e => po2Kept.add(e.key + "." + e.ext));
       if (todo.length) ctx.waitUntil(Promise.all(todo.map(e => caches.default.put(origin + "/_po2/k/" + e.key + "." + e.ext,
         new Response(e.body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=2592000" } })))).catch(() => {}));
+      if (PO2_FIRST) ctx.waitUntil(caches.default.put(origin + PO2_REF_SAVE,
+        new Response(po2RefPack(r), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } })).catch(() => {}));
     }
     return r;
   } catch (e) { return po2Ref; }
@@ -293,6 +313,23 @@ function po2RefSoon(origin, request, env, ctx, inner) {
   if (po2Ref && now - po2Ref.at < PO2_REF_TTL) return po2Ref;
   if (now - po2RefBusy > 30000) { po2RefBusy = now; ctx.waitUntil(po2RefNow(origin, request, env, ctx, inner).finally(() => { po2RefBusy = 0; })); }
   return po2Ref;   // an older reference is still right: a block only becomes a link when its content matches exactly
+}
+async function po2RefFirst(origin, request, env, ctx, inner) {
+  if (po2Ref) return po2RefSoon(origin, request, env, ctx, inner);
+  try {
+    if (typeof caches !== "undefined" && caches.default) {
+      const c = await caches.default.match(origin + PO2_REF_SAVE);
+      if (c) { const r = po2RefUnpack(await c.text()); if (r && !po2Ref) po2Ref = r; }
+    }
+  } catch (e) {}
+  if (po2Ref) return po2RefSoon(origin, request, env, ctx, inner);   // a saved list older than ten minutes is used now and rebuilt behind the scenes
+  const now = Date.now();
+  if (now - po2RefBusy < 30000) return null;   // another page view on this copy is already building it
+  po2RefBusy = now;
+  const build = po2RefNow(origin, request, env, ctx, inner).finally(() => { po2RefBusy = 0; });
+  ctx.waitUntil(build);
+  let timer = null;
+  try { return await Promise.race([build, new Promise(res => { timer = setTimeout(() => res(null), 1500); })]); } catch (e) { return null; } finally { if (timer) clearTimeout(timer); }
 }
 function po2Light(s, ref) {
   if (!ref || s.indexOf("__bundler/template") !== -1) return s;
@@ -416,7 +453,12 @@ async function po2Fetch(request, env, ctx, inner) {
     try {
       text = await res.text();
       let out = po2Page(text, path);
-      if (PO2_LIGHT) { try { out = po2Light(out, po2RefSoon(url.origin, request, env, ctx, inner)); } catch (e) {} }
+      if (PO2_LIGHT) {
+        try {
+          const first = PO2_FIRST && !po2Ref && out.indexOf("__bundler/template") === -1;
+          out = po2Light(out, first ? await po2RefFirst(url.origin, request, env, ctx, inner) : po2RefSoon(url.origin, request, env, ctx, inner));
+        } catch (e) {}
+      }
       if (PO2_SPEED) { try { out = po2Speed(out); } catch (e) {} }
       const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
       // Let the browser (and Cloudflare's early hints) start on the shared style files before the page arrives.
