@@ -1,7 +1,6 @@
-// ---- Page lift, PENDING part "r4-visual" (plV / PLV_): round 4 changes a visitor would notice (23 Dec 2026) ----
-// These are NOT plain bug fixes: each one changes how a page looks, so each waits for the owner's yes. The file lives
-// in page-lift/parts-pending/, which build.mjs ignores. To put the agreed ones live: set the switches below (true =
-// take it, false = leave it), move this file into page-lift/parts/ and build. Every item works on its own.
+// ---- Page lift part "r4-visual" (plV / PLV_): round 4 changes a visitor would notice (23 Dec 2026) ----
+// Approved: Thanby's card "Put the 12 page changes in the pictures live?" = "Yes, all 12" (23 Dec 2026, 20:31 UTC).
+// Every item has its own switch below and works on its own.
 // One <style id="plr4v-css"> in the head (both copies on the five older "bundler" pages) and small HTML changes on the
 // pages named beside each item. Running the part twice changes nothing; a step that is unsure leaves the page alone.
 // The other Workers (reports, news, auction platform, accounts, local data) copy the main site's head and header, so
