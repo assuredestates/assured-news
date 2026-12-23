@@ -60,7 +60,7 @@ await run("town page", {}, "/estate-agents-stoke-on-trent", async (page, s) => {
   ok("calculator shows the town's middle price worked through", (await text(page, "#gc-out")) === "£161,820", await text(page, "#gc-out"));
   await type(page, "#gc-p", "200000");
   ok("£200,000 leaves £196,400", (await text(page, "#gc-out")) === "£196,400", await text(page, "#gc-out"));
-  ok("uses our fee", /Our fee, 1%/.test(await text(page, "#gc-rows")), await text(page, "#gc-rows"));
+  ok("uses our fee", /Our fee, 1\.2% incl\. VAT/.test(await text(page, "#gc-rows")), await text(page, "#gc-rows"));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.locator('a[href="/sell#form"]:visible').first().click();
   await page.waitForTimeout(1200);
