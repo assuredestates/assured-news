@@ -47,6 +47,7 @@
 <div class="aec-ff full"><label for="aec-msg">Anything else we should know? <i>(optional)</i></label><textarea id="aec-msg" data-notes maxlength="1500"></textarea></div>
 <div class="aec-priv">We will use your details only to tell you about our lettings service. See our <a href="/privacy">privacy notice</a>.</div>
 <div class="aec-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile aec-ts" data-sitekey="0x4AAAAAAGbGdV-0Ls9gjPTq" data-size="flexible"></div>
 <p class="aec-fail" hidden></p>
 <button class="aec-b aec-b1 aec-send" type="submit">Register my interest <span aria-hidden="true" class="aec-ar">&rarr;</span></button>
 </form>
@@ -304,3 +305,17 @@ calc();
 <p>Our estate agency is open now. Start with a free valuation, with no obligation to sell.</p>
 <div class="aec-cta"><a class="aec-b aec-b3" href="/sell#form">Book a free valuation <span aria-hidden="true" class="aec-ar">&rarr;</span></a><a class="aec-b aec-b2" href="#interest">Register for lettings</a></div>
 </div></section>
+<script>(function(){var f=document.getElementById("aec-form"),done=document.getElementById("aec-done");if(!f)return;
+f.addEventListener("submit",function(e){e.preventDefault();var ok=true,first=null;
+f.querySelectorAll("[required]").forEach(function(i){var w=i.closest(".aec-ff"),v=i.value.trim(),bad=!v||(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));w.classList.toggle("bad",bad);if(bad){ok=false;first=first||i;}});
+if(!ok){first.focus();return;}
+var btn=f.querySelector(".aec-send"),fail=f.querySelector(".aec-fail"),fd=new FormData(f),n=f.querySelector("[data-notes]").value.trim();
+var where=String(fd.get("postcode")||""),count=String(fd.get("count")||""),want=String(fd.get("interest")||"");
+fd.delete("count");fd.delete("interest");
+fd.append("address","LETTINGS interest: "+where);fd.append("type","Something else");fd.append("timescale","Lettings, not a sale");
+fd.append("notes","LETTINGS landlord interest, not a sale. Sent from the Lettings page | Lets: "+count+" | Wants: "+want+(n?" | "+n:""));fd.append("form","seller");fail.hidden=true;btn.disabled=true;
+fetch("/register/submit",{method:"POST",body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error||"error");
+f.hidden=true;f.reset();done.hidden=false;done.focus();done.scrollIntoView({block:"center"});
+}).catch(function(err){fail.textContent=String(err.message).indexOf("check")>-1?"Please complete the security check and try again.":"Sorry, something went wrong. Please try again, or call 0121 815 0208.";fail.hidden=false;
+}).finally(function(){btn.disabled=false;if(window.turnstile)try{window.turnstile.reset(f.querySelector(".cf-turnstile"));}catch(x){}});});})();</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
