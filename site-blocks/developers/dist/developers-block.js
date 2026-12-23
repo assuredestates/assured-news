@@ -30,6 +30,21 @@ function dvPage(html, path) {
 function dvLandLink(html) {
   return html.replace(/(<h2[^>]*>\s*Selling the homes you build\s*<\/h2>)/, (m) => m + '<p><a href="/developers"><b>Building now? Get a free price for every home on your scheme</b></a>, and see how we sell off-plan.</p>');
 }
+// The Commercial menu on every page, computer and phone, and a line under "What we sell" on /commercial (Thanby, 23 Dec
+// 2026: "also add it in the commerical bit"). Each goes in once, after the "Developers and land" entry.
+const DV_MENU = '<a class="nv-l" href="/developers" data-b="Price my scheme" data-img="1610650394144-a778795cf585" data-k="New homes" data-t="Sell the homes you are building off-plan"><span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11l5-4 5 4v9M14 13h6v7M2 20h20M8 20v-4h2v4"/></svg></span><span><strong>Sell new homes off-plan</strong><em>A free price for every home you build</em></span></a>';
+const DV_MENU_AFTER = "<em>Sites, plots and development deals</em></span></a>", DV_PHONE_AFTER = '<a href="/developers-and-land">Developers and land</a>';
+function dvAfter(html, mark, add) {
+  const at = html.indexOf(mark);
+  return at < 0 ? html : html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
+}
+function dvMenu(html) {
+  return dvAfter(dvAfter(html, DV_MENU_AFTER, DV_MENU), DV_PHONE_AFTER, '<a href="/developers">Sell new homes off-plan</a>');
+}
+function dvCommercial(html) {
+  const at = html.indexOf("<b>Tenanted investments</b>"), end = at < 0 ? -1 : html.indexOf("</ul>", at);
+  return end < 0 ? html : html.slice(0, end + 5) + '<p class="dv-line" style="margin:28px 0 0;font-size:18px;line-height:1.5"><b>Building new homes?</b> <a href="/developers" style="text-decoration:underline;text-underline-offset:3px">Get a free written price for every home on your scheme</a>, and sell them off-plan.</p>' + html.slice(end + 5);
+}
 function dvSitemap(xml) {
   const end = xml.lastIndexOf("</urlset>");
   if (end < 0) return xml;
@@ -52,13 +67,15 @@ async function dvFetch(request, env, ctx) {
   if (DV_PAGES[path]) {
     const res = await DV_INNER.fetch(new Request(url.origin + "/contact", { headers: request.headers }), env, ctx);
     let made = false;
-    const out = await dvChange(res, "text/html", (t) => { const page = dvPage(t, path); made = !!page; return page; });
+    const out = await dvChange(res, "text/html", (t) => { const page = dvPage(t, path); made = !!page; return page && dvMenu(page); });
     if (!made) return DV_INNER.fetch(request, env, ctx);
     return request.method === "HEAD" ? new Response(null, { status: 200, headers: out.headers }) : out;
   }
-  if (request.method === "GET" && path === "/developers-and-land") return dvChange(await DV_INNER.fetch(request, env, ctx), "text/html", dvLandLink);
-  if (request.method === "GET" && path === "/sitemap.xml") return dvChange(await DV_INNER.fetch(request, env, ctx), "xml", dvSitemap);
-  return DV_INNER.fetch(request, env, ctx);
+  const res = await DV_INNER.fetch(request, env, ctx);
+  if (request.method !== "GET") return res;
+  if (path === "/sitemap.xml") return dvChange(res, "xml", dvSitemap);
+  const own = { "/developers-and-land": dvLandLink, "/commercial": dvCommercial }[path];
+  return dvChange(res, "text/html", (t) => dvMenu(own ? own(t) : t));
 }
 export default Object.assign({}, DV_INNER, { fetch: dvFetch });
 // ---------- end of For developers ----------

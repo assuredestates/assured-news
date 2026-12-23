@@ -13,3 +13,5 @@ line-start `export default ` there has been changed to `const DV_INNER = `. Off 
 
 Wording: fees include VAT, "Staffordshire and the Midlands", and prices promised within 72 hours of getting the plans.
 Do not say we have sold off-plan homes before, or that any are for sale, until that is true.
+
+Links from the rest of the site: the block adds "Sell new homes off-plan" to the Commercial menu on every page (`dvMenu`) and a line under "What we sell" on /commercial (`dvCommercial`). Both look for exact header text, so if the header changes and the link disappears, update `DV_MENU_AFTER` and `DV_PHONE_AFTER`.
