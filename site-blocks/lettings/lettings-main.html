@@ -98,6 +98,197 @@
 <p class="aec-note">Example: on a rent of &pound;800 a month, full management is &pound;134.40 a month, plus &pound;594 when a new tenancy is set up. Safety certificates and the government&rsquo;s landlord database fee are paid at cost.</p>
 </section>
 
+<section class="aec-w lc" id="calculators" aria-labelledby="lc-title">
+<style>
+.lc{padding-top:8px;padding-bottom:8px}.lc-box{background:#fff;border:1px solid #D8DDE2;padding:26px 28px;margin:22px 0 10px;box-sizing:border-box}
+.lc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.lc-tabs button,.lc-ch button{font:inherit;font-size:15px;font-weight:600;color:#1E2328;background:#fff;border:1.5px solid #C6CDD4;border-radius:0;padding:10px 14px;cursor:pointer;line-height:1.2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lc-tabs button:hover,.lc-ch button:hover{border-color:#2F4558}
+.lc-tabs button[aria-selected=true],.lc-ch button[aria-pressed=true]{background:#2F4558;border-color:#2F4558;color:#fff}
+.lc-ch{display:flex;flex-wrap:wrap;gap:7px}.lc-ch button{font-size:14.5px;padding:9px 12px}
+.lc-pane[hidden]{display:none}
+.lc-pane h3{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 6px;color:#1E2328}
+.lc-pane>p{font-size:15.5px;line-height:1.5;color:#56606A;margin:0 0 18px}
+.lc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.lc-f{display:grid;gap:13px;min-width:0}
+.lc-f label,.lc-f fieldset{display:grid;gap:6px;font-weight:600;font-size:14px;line-height:1.3;color:#1E2328;border:0;margin:0;padding:0;min-width:0}
+.lc-f legend{padding:0;margin:0 0 6px;font-weight:600;font-size:14px}
+.lc-f small{font-weight:400;font-size:12.5px;color:#56606A}
+.lc-in{display:flex;align-items:center;border:1.5px solid #C6CDD4;background:#fff;height:46px;box-sizing:border-box;overflow:hidden}
+.lc-in:focus-within{border-color:#2F4558;box-shadow:0 0 0 3px rgba(47,69,88,.18)}
+.lc-in span{padding:0 0 0 12px;color:#56606A;font-weight:600;font-size:16px}.lc-in span.u{padding:0 12px 0 0;font-weight:400;font-size:14px;white-space:nowrap}
+.lc-in input{font:inherit;font-size:16px;font-weight:400;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:transparent;width:100%;min-width:0;padding:0 10px;height:100%;color:#1E2328}
+.lc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.lc-r{background:#F4F6F8;padding:20px;min-width:0}
+.lc-big{margin:0;font-size:14.5px;font-weight:600;color:#56606A}
+.lc-big b{display:block;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.15;color:#1E2328;font-weight:700;margin-top:2px}
+.lc-vs{display:grid;gap:8px}.lc-vs>div{background:#fff;padding:11px 14px;border:2px solid #D8DDE2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.lc-vs>div.win{border-color:#1E2328}.lc-vs span{font-size:13.5px;line-height:1.3;font-weight:600;color:#56606A}.lc-vs b{font-size:22px;color:#1E2328;font-weight:800;white-space:nowrap}
+.lc-rows{list-style:none;margin:14px 0 0;padding:0;font-size:14.5px}
+.lc-rows li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #D8DDE2;margin:0}
+.lc-rows li:before{content:none!important}.lc-rows li.t{font-weight:700}.lc-rows li b{font-weight:600;white-space:nowrap}
+.lc-msg{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:#1E2328}.lc-msg:empty{display:none}
+.lc-go{font-weight:700;font-size:16px;background:#2F4558;color:#fff!important;padding:13px;text-align:center;display:block;text-decoration:none!important;margin-top:16px}
+.lc-small{font-size:12.5px;line-height:1.45;color:#56606A;margin:14px 0 0}
+@media (max-width:760px){.lc-box{padding:20px 16px}.lc-body{grid-template-columns:minmax(0,1fr);gap:18px}.lc-pane h3{font-size:21px}.lc-big b{font-size:30px}.lc-tabs button{flex:1 1 46%;padding:11px 8px;font-size:14.5px}}
+@media (max-width:360px){.lc-two{grid-template-columns:1fr}}
+</style>
+<p class="aec-eyebrow">Landlord calculators</p>
+<h2 id="lc-title">Work out the numbers before you let.</h2>
+<p>Four free calculators for landlords. Change any figure and the answer updates straight away.</p>
+<div class="lc-tabs" role="tablist" aria-label="Landlord calculators">
+<button type="button" role="tab" id="lc-t-fee" aria-controls="lc-p-fee" aria-selected="true">Letting fees</button>
+<button type="button" role="tab" id="lc-t-yld" aria-controls="lc-p-yld" aria-selected="false">Rental yield</button>
+<button type="button" role="tab" id="lc-t-aff" aria-controls="lc-p-aff" aria-selected="false">Tenant affordability</button>
+<button type="button" role="tab" id="lc-t-tax" aria-controls="lc-p-tax" aria-selected="false">Tax on rent</button>
+</div>
+<div class="lc-box">
+
+<div class="lc-pane" id="lc-p-fee" role="tabpanel" aria-labelledby="lc-t-fee">
+<h3>Letting agent fee calculator</h3>
+<p>See what our fees come to over the first year, and compare them with another agent's quote.</p>
+<div class="lc-body"><div class="lc-f">
+<label>Monthly rent<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-fee-rent" value="800" data-m="1"></span></label>
+<fieldset><legend>Service</legend><div class="lc-ch" data-lc="fee-svc"><button type="button" data-v="full" aria-pressed="true">Full management</button><button type="button" data-v="rc" aria-pressed="false">Rent collection</button><button type="button" data-v="find" aria-pressed="false">Tenant find only</button></div></fieldset>
+<fieldset id="lc-fee-other"><legend>Another agent's quote, including VAT <small>(optional)</small></legend><div class="lc-two">
+<label><small>Monthly fee</small><span class="lc-in"><input type="text" inputmode="decimal" id="lc-fee-opct" value=""><span class="u">% of rent</span></span></label>
+<label><small>Set-up fee</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-fee-oset" value="" data-m="1"></span></label>
+</div><small>Quoted "plus VAT"? Add a fifth: 10% plus VAT is 12%.</small></fieldset>
+</div><div class="lc-r" aria-live="polite">
+<p class="lc-big">Our fees in the first year<b id="lc-fee-out">&pound;0</b></p>
+<ul class="lc-rows" id="lc-fee-rows"></ul>
+<p class="lc-msg" id="lc-fee-msg"></p>
+<a class="lc-go" href="#interest">Register your interest</a>
+</div></div>
+<p class="lc-small">A guide, not a quote. Our fees from launch, including VAT. Repairs we arrange add 12% to the contractor's invoice. Landlords with more than one property pay reduced rates.</p>
+</div>
+
+<div class="lc-pane" id="lc-p-yld" role="tabpanel" aria-labelledby="lc-t-yld" hidden>
+<h3>Rental yield calculator</h3>
+<p>Gross yield is the year's rent as a share of the property's value. Net yield takes off your running costs first.</p>
+<div class="lc-body"><div class="lc-f">
+<label>Property value or purchase price<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-yld-price" value="150,000" data-m="1"></span></label>
+<label>Monthly rent<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-yld-rent" value="800" data-m="1"></span></label>
+<div class="lc-two">
+<label>Empty weeks a year<span class="lc-in"><input type="text" inputmode="numeric" id="lc-yld-void" value="2"><span class="u">weeks</span></span></label>
+<label>Yearly running costs <small>insurance, repairs, safety checks</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-yld-cost" value="1,200" data-m="1"></span></label>
+</div>
+<fieldset><legend>Agent's fee</legend><div class="lc-ch" data-lc="yld-fee"><button type="button" data-v="16.8" aria-pressed="true">Full management</button><button type="button" data-v="12" aria-pressed="false">Rent collection</button><button type="button" data-v="0" aria-pressed="false">Self-managed</button></div></fieldset>
+</div><div class="lc-r" aria-live="polite">
+<div class="lc-vs"><div><span>Gross yield</span><b id="lc-yld-g">0%</b></div><div class="win"><span>Net yield</span><b id="lc-yld-n">0%</b></div></div>
+<ul class="lc-rows" id="lc-yld-rows"></ul>
+<a class="lc-go" href="#interest">Register your interest</a>
+</div></div>
+<p class="lc-small">A guide, not advice. Mortgage costs and tax are left out. The agent's fee uses our management fees including VAT, without the set-up fee.</p>
+</div>
+
+<div class="lc-pane" id="lc-p-aff" role="tabpanel" aria-labelledby="lc-t-aff" hidden>
+<h3>Tenant affordability calculator</h3>
+<p>Most tenant referencing looks for household income of at least 30 times the monthly rent, or 36 times for a guarantor.</p>
+<div class="lc-body"><div class="lc-f">
+<label>Monthly rent<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-aff-rent" value="800" data-m="1"></span></label>
+<label>Tenants' joint yearly income, before tax <small>(optional)</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-aff-inc" value="" data-m="1"></span></label>
+</div><div class="lc-r" aria-live="polite">
+<p class="lc-big">Income the tenants usually need<b id="lc-aff-out">&pound;0</b></p>
+<ul class="lc-rows" id="lc-aff-rows"></ul>
+<p class="lc-msg" id="lc-aff-msg"></p>
+<a class="lc-go" href="#interest">Register your interest</a>
+</div></div>
+<p class="lc-small">A guide only. Referencing firms set their own tests, and insurers of rent guarantee policies can ask for more. Since 1 May 2026 a landlord or agent cannot ask for more than one month's rent in advance.</p>
+</div>
+
+<div class="lc-pane" id="lc-p-tax" role="tabpanel" aria-labelledby="lc-t-tax" hidden>
+<h3>Landlord tax calculator (Section 24)</h3>
+<p>Landlords who own in their own name are taxed on rent before mortgage interest, then get a basic rate credit for the interest. See what that leaves you.</p>
+<div class="lc-body"><div class="lc-f">
+<fieldset><legend>Tax year</legend><div class="lc-ch" data-lc="tax-yr"><button type="button" data-v="26" aria-pressed="true">2026 to 2027</button><button type="button" data-v="27" aria-pressed="false">From April 2027</button></div></fieldset>
+<label>Monthly rent<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-tax-rent" value="800" data-m="1"></span></label>
+<div class="lc-two">
+<label>Yearly mortgage interest<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-tax-int" value="4,000" data-m="1"></span></label>
+<label>Other yearly costs <small>agent, insurance, repairs</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-tax-cost" value="2,000" data-m="1"></span></label>
+</div>
+<label>Your other yearly income, before tax <small>salary or pension</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-tax-inc" value="45,000" data-m="1"></span></label>
+</div><div class="lc-r" aria-live="polite">
+<p class="lc-big">Profit left after tax and interest<b id="lc-tax-out">&pound;0</b></p>
+<ul class="lc-rows" id="lc-tax-rows"></ul>
+<p class="lc-msg" id="lc-tax-msg"></p>
+<a class="lc-go" href="#interest">Register your interest</a>
+</div></div>
+<p class="lc-small">A guide, not tax advice. For one landlord in England, Wales or Northern Ireland who owns in their own name, with rent taxed on top of other income. Rates for 2026 to 2027 are 20%, 40% and 45%. From 6 April 2027 the Finance Bill sets property income rates of 24%, 44% and 49%, with the interest credit at 24%; this was not yet law when checked on 23 December 2026. Companies are taxed differently. Speak to an accountant before you act.</p>
+</div>
+
+</div>
+<script>
+(function(){
+var D=document,box=D.getElementById("calculators");if(!box)return;
+var st={"fee-svc":"full","yld-fee":"16.8","tax-yr":"26"};
+function el(id){return D.getElementById("lc-"+id);}
+function num(id){var e=el(id);if(!e)return 0;var v=parseFloat(String(e.value).replace(/[^0-9.]/g,""));return isFinite(v)&&v>0?v:0;}
+function gbp(n){var neg=n<0;n=Math.round(Math.abs(n));return(neg?"-\u00a3":"\u00a3")+n.toLocaleString("en-GB");}
+function pct(n){return(isFinite(n)?n:0).toFixed(1)+"%";}
+function set(id,t){var e=el(id);if(e)e.textContent=t;}
+function rows(id,list){var ul=el(id);if(!ul)return;ul.textContent="";list.forEach(function(r){var li=D.createElement("li"),s=D.createElement("span"),b=D.createElement("b");if(r[2])li.className="t";s.textContent=r[0];b.textContent=r[1];li.appendChild(s);li.appendChild(b);ul.appendChild(li);});}
+function fee(){
+ var rent=num("fee-rent"),svc=st["fee-svc"],year=rent*12,m=0,setup=594,total,list;
+ el("fee-other").style.display=svc==="find"?"none":"";
+ if(svc==="find"){total=year/52*4.8;list=[["One fee of 4.8 weeks' rent",gbp(total)],["Monthly fee","None"],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1]];}
+ else{var p=svc==="full"?16.8:12,min=svc==="full"?84:60;m=rent?Math.max(rent*p/100,min):0;total=m*12+(rent?setup:0);
+  list=[["Monthly fee, "+p+"% of rent"+(rent&&m===min?" (minimum)":""),gbp(m)],["Set-up fee for the new tenancy",gbp(rent?setup:0)],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1],["Our fees in later years",gbp(m*12)]];}
+ set("fee-out",gbp(total));rows("fee-rows",list);
+ var op=num("fee-opct"),os=num("fee-oset"),msg="";
+ if(svc!=="find"&&op&&rent){var ot=rent*op/100*12+os,d=ot-total;msg="The other agent's first year comes to "+gbp(ot)+". "+(Math.round(d)>0?"That is "+gbp(d)+" more than ours.":Math.round(d)<0?"That is "+gbp(-d)+" less than ours. Check what their fee leaves out, such as renewals, inventories and inspections.":"That is the same as ours.");}
+ set("fee-msg",msg);
+}
+function yld(){
+ var p=num("yld-price"),rent=num("yld-rent")*12,v=Math.min(num("yld-void"),52),c=num("yld-cost"),f=parseFloat(st["yld-fee"])||0;
+ var got=rent*(52-v)/52,ag=got*f/100,net=got-ag-c;
+ set("yld-g",p?pct(rent/p*100):"0%");set("yld-n",p?pct(net/p*100):"0%");
+ rows("yld-rows",[["A full year's rent",gbp(rent)],["Lost to empty weeks",gbp(got-rent)],["Agent's fee",gbp(-ag)],["Running costs",gbp(-c)],["Net income a year",gbp(net),1]]);
+}
+function aff(){
+ var rent=num("aff-rent"),inc=num("aff-inc"),need=rent*30;
+ set("aff-out",gbp(need));
+ var list=[["Tenants' joint income, 30 times the rent",gbp(need)],["A guarantor's income, 36 times the rent",gbp(rent*36)],["Most deposit allowed, five weeks' rent",gbp(Math.floor(rent*12/52*5))]];
+ if(inc)list.push(["Highest rent this income supports",gbp(inc/30)+" a month",1]);
+ rows("aff-rows",list);
+ set("aff-msg",inc&&rent?(inc>=need?"This income passes the usual test for this rent.":"This income falls "+gbp(need-inc)+" short of the usual test. A guarantor may be needed."):"");
+}
+function it(t,y){
+ var pa=12570;if(t>100000)pa=Math.max(0,pa-(t-100000)/2);
+ var x=Math.max(0,t-pa),a=Math.min(x,37700),c=Math.max(0,t-125140),b=Math.max(0,x-a-c);
+ return{a:a,b:b,c:c};
+}
+function tax(){
+ var y=st["tax-yr"],R=y==="27"?[.24,.44,.49]:[.20,.40,.45],cr=R[0];
+ var rent=num("tax-rent")*12,int=num("tax-int"),cost=num("tax-cost"),inc=num("tax-inc");
+ var prof=Math.max(0,rent-cost),w=it(inc+prof,y),o=it(inc,y);
+ var pa=Math.max(0,w.a-o.a),pb=Math.max(0,w.b-o.b),pc=Math.max(0,w.c-o.c);
+ var G=[.20,.40,.45];
+ /* rent is taxed at property rates; allowance lost above 100,000 is taxed at the general rate */
+ var t=pa*R[0]+pb*R[1]+pc*R[2];
+ var taxable=w.a+w.b+w.c,ptax=Math.min(prof,taxable);
+ if(pa+pb+pc>prof+0.5){var extra=pa+pb+pc-prof;t=t-extra*(R[pc>0?2:pb>0?1:0]-G[pc>0?2:pb>0?1:0]);}
+ var credit=Math.min(int,prof,ptax)*cr;credit=Math.min(credit,t);
+ var due=Math.max(0,t-credit),left=rent-cost-int-due;
+ set("tax-out",gbp(left));
+ rows("tax-rows",[["Rent for the year",gbp(rent)],["Costs you can deduct",gbp(-cost)],["Taxable rental profit",gbp(prof),1],["Tax on that profit",gbp(-t)],["Credit for mortgage interest at "+Math.round(cr*100)+"%",gbp(credit)],["Tax to pay on the rent",gbp(due),1],["Mortgage interest paid",gbp(-int)],["Left after tax and interest",gbp(left),1]]);
+ var real=rent-cost-int;
+ set("tax-msg",real>0&&due>0?"The tax takes "+pct(due/real*100)+" of your real profit of "+gbp(real)+".":real<=0&&due>0?"You pay "+gbp(due)+" of tax although the property makes no profit after interest.":"");
+}
+function calc(){try{fee();yld();aff();tax();}catch(e){}}
+box.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button"):null;if(!b)return;
+ if(b.getAttribute("role")==="tab"){Array.prototype.forEach.call(box.querySelectorAll("[role=tab]"),function(t){var on=t===b;t.setAttribute("aria-selected",on?"true":"false");var p=D.getElementById(t.getAttribute("aria-controls"));if(p)p.hidden=!on;});return;}
+ var g=b.parentNode.getAttribute("data-lc");if(!g)return;st[g]=b.getAttribute("data-v");
+ Array.prototype.forEach.call(b.parentNode.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});calc();
+});
+box.addEventListener("input",calc);
+box.addEventListener("focusout",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-m"))return;var v=parseFloat(String(t.value).replace(/[^0-9.]/g,""));t.value=isFinite(v)&&v>0?Math.round(v).toLocaleString("en-GB"):"";});
+calc();
+})();
+</script>
+</section>
+
 <section class="aec-w aec-faq">
 <div>
 <p class="aec-eb">Questions</p>
