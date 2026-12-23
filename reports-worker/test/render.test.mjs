@@ -145,6 +145,35 @@ test("estate agent fees pages work out the fees on the local middle price", () =
   assert.doesNotMatch(p.main, /no tie-in|no withdrawal fee|buyers pay nothing/i);
 });
 
+test("estate agent fees pages open with the town's photo and chart our fee against generic options", () => {
+  const r10 = (x) => Math.round(x / 10) * 10;
+  for (const x of index.towns.filter((x) => x.slug !== "solihull")) {
+    const t = read(`town/${x.slug}.json`), p = feesPage(t, index);
+    const fig = p.main.match(/<figure class="rp-viz rp-fc"[\s\S]*?<\/figure>/)[0];
+    // Four bars: ours, then three kinds of agent, never a named firm; every figure includes VAT.
+    assert.deepEqual([...fig.matchAll(/<div class="rp-fc-l"><span>([^<]+)</g)].map((m) => m[1]), ["Assured Estates", "Typical high-street agent", "Multi-agency", "Fixed-fee online agent"], x.slug);
+    assert.ok(fig.includes("All figures include VAT") && !/\+\s*VAT/.test(fig), x.slug + ": including VAT");
+    assert.ok(fig.includes(`<b>${gbp(r10(t.med * 0.012))}</b>`) && fig.includes(`${gbp(r10(t.med * 0.024))} to ${gbp(r10(t.med * 0.036))}`), x.slug + ": the chart matches the table");
+    // On a phone the comparison shows as cards, so no name is split to fit a narrow column.
+    assert.ok(p.main.includes('<table class="rp-tb rp-cards" id="rp-fee-tb">'), x.slug);
+    assert.equal((p.main.match(/class="px-hero /g) || []).length, 1, x.slug + ": one photo top");
+  }
+  assert.ok(feesPage(read("town/stoke-on-trent.json"), index).main.includes('class="px-hero px-k-rep"><img src="https://images.unsplash.com/photo-1584132214649-86e5d5f185c9?'), "Stoke's own photo, as on its town page");
+  assert.ok(feesPage(read("town/burton-upon-trent.json"), index).main.includes('class="px-hero px-k-rep px-nop">'), "no photo where the town has none of its own");
+});
+
+test("the hub opens with a price chart and town cards, with the postcodes in one closed section", () => {
+  const p = hubPage(index), towns = index.towns.filter((t) => !t.county);
+  const chart = p.main.match(/<figure class="rp-viz rp-tw">[\s\S]*?<\/figure>/)[0];
+  assert.equal((chart.match(/<div class="rp-tw-r">/g) || []).length, towns.length, "one bar per town");
+  assert.ok(!chart.includes("<a "), "the bars are not links: the cards under them are");
+  for (const t of index.towns) assert.ok(p.main.includes(`<a class="rp-tc" href="/house-prices/${t.slug}"><b>${esc(t.name)}</b><em>${gbp(t.med)}</em>`), "a card for " + t.slug);
+  assert.equal((p.main.match(/<div class="rp-ps">[\s\S]*?<\/div>/)[0].match(/<img /g) || []).length, 6, "six photo tiles");
+  assert.ok(p.main.includes('<details class="rp-fold"><summary><h2 id="all-postcodes">All postcode reports</h2></summary>'), "postcodes in a closed section");
+  assert.ok(p.main.indexOf('id="all-postcodes"') > p.main.lastIndexOf('class="rp-tc"'), "after the town cards");
+  assert.equal((p.main.match(/<a href="\/house-prices\/[a-z]+\d[a-z\d]*" data-k="/g) || []).length, index.districts.length, "every postcode is still listed");
+});
+
 test("sitemap lists every report once", () => {
   const xml = sitemapXml(index, undefined, streets);
   assert.equal((xml.match(/<loc>/g) || []).length, pages.length);
@@ -264,6 +293,42 @@ test("a sell fast page makes no claim it cannot keep: no fee figure, no promise,
   assert.ok(p.main.includes('id="speed"') && p.main.includes("55 days") && p.main.includes("We do not buy homes ourselves"));
   assert.ok(!/\d(\.\d)?% \+ VAT|guarantee/i.test(p.main));
   assert.ok(!sellFastPage(t, index).main.includes('id="speed"'));
+});
+
+test("every sell fast page has the 'What's my home worth?' band straight after the intro (page lift, 22 Dec 2026)", () => {
+  const fast = pages.filter((p) => p.path.startsWith("/sell-my-house-fast-"));
+  assert.equal(fast.length, index.towns.length);
+  for (const p of fast) {
+    const m = p.main, at = m.indexOf('<section class="rp-worth"'), end = m.indexOf("</section>", at), band = m.slice(at, end);
+    assert.equal((m.match(/<section class="rp-worth"/g) || []).length, 1, p.path + ": one band");
+    assert.ok(at > m.indexOf('<div class="meta">') && at < m.indexOf('<form class="rp-go"') && at < m.indexOf('<div class="rp-ways">'), p.path + ": after the intro, before the postcode box and the route cards");
+    for (const h of ['href="/instant-valuation"', 'href="/sell#form"', 'href="tel:+441218150208"', 'href="https://wa.me/441218150208"']) assert.ok(band.includes(h), p.path + ": band links " + h);
+    assert.ok(band.includes("What's my home worth?") && band.includes("Within 72 hours") && band.includes("Call 0121 815 0208") && band.includes('class="gf-wa') && band.includes(gbp(read(`town/${p.path.slice(20)}.json`).med)), p.path);
+  }
+});
+
+test("/sell-at-auction opens with a photo, draws the sale as a timeline and shows the seller fees as cards (page lift, 22 Dec 2026)", () => {
+  const m = sellAuctionPage(index).main;
+  // a street photo first, with no caption or credit under it
+  const ph = /<div class="rp-auc-ph"><img src="https:\/\/images\.unsplash\.com\/photo-[0-9a-f-]+\?auto=format&amp;fit=crop&amp;w=\d+&amp;q=70"[^>]* alt="[^"]+"[^>]*><\/div>/.exec(m);
+  assert.ok(ph && ph.index < m.indexOf("<h1>"), "photo band above the heading");
+  assert.ok(!/<figcaption|[Pp]hoto(graph)? by|Unsplash<|[Ii]llustrative|\bAI\b/.test(m.replace(/<script>[\s\S]*?<\/script>/g, "")));
+  // buttons under the intro, before the first section
+  const top = m.slice(m.indexOf("<h1>"), m.indexOf('<h2 id="how">'));
+  assert.ok(top.includes('href="/auctions/appraisal"') && top.includes('href="tel:+441218150208"') && top.includes('href="https://wa.me/441218150208"'));
+  // the timeline: three steps, then the two kinds of auction
+  const tl = m.slice(m.indexOf('<div class="rp-tl">'), m.indexOf('<div class="rp-tl">') + 3000);
+  for (const s of ["Appraisal", "Catalogue and legal pack", "Online bidding", "Traditional auction", "Conditional auction", "About 28 days later", "Within 28 days", "Your solicitor prepares the legal pack"]) assert.ok(tl.includes(s), "timeline: " + s);
+  assert.ok(!/We get the legal pack ready|legal pack included|auction room|late June|\bphone bidding|\bproxy/i.test(m));
+  // fee cards with the published figures, and a worked example that fits a phone (three columns)
+  const fee = m.slice(m.indexOf('<div class="rp-fee">'), m.indexOf("</div><p class=\"rp-fee-n\">"));
+  for (const s of ["\u00a3350", "1.5%", "minimum \u00a32,100", "0%", R.AUC_AGENCY]) assert.ok(fee.includes(s), "fee cards: " + s);
+  // the cards and the timeline steps stack when the column is narrow (a phone, or a laptop with the side column)
+  assert.ok(m.includes('<div class="rp-fee-w"><div class="rp-fee">') && /@container \(max-width:640px\)\{\.rp-fee\{grid-template-columns:1fr/.test(m) && /@container \(max-width:540px\)\{\.rp-tl-s\{grid-template-columns:1fr/.test(m));
+  assert.ok(m.includes("All our fees include VAT.") && !/\+ VAT/.test(m));
+  const tb = /<table class="rp-tb">[\s\S]*?<\/table>/.exec(m.slice(m.indexOf('<h2 id="cost">')))[0];
+  assert.equal((tb.match(/<th[\s>]/g) || []).length, 3);
+  for (const [v, tr, co] of [["\u00a3100,000", "\u00a32,450", "\u00a3350"], ["\u00a3150,000", "\u00a32,600", "\u00a3350"], ["\u00a3250,000", "\u00a34,100", "\u00a3350"]]) assert.ok(tb.includes(`<td data-l="Sale price">${v}</td><td data-l="Traditional" class="rp-n rp-p">${tr}</td><td data-l="Conditional" class="rp-n rp-p">${co}</td>`), v);
 });
 
 // ---------- photo top and sold homes (Pictures v1) ----------
