@@ -2002,7 +2002,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         var x = v[k[0]];
         return x && x.near.length ? '<div><p class="ae-nhs-h">Nearest ' + k[2] + "</p>" + placeList(x.near, "Nearest " + k[2]) + "</div>" : "";
       }).join("") + "</div>";
-      if (on("ae") && v.ae && v.ae.length) h += "<p><b>Nearest A&amp;E:</b> " + v.ae.map(function (x) { return esc(x.n) + " (" + miText(x.mi) + ")"; }).join(", then ") + ".</p>";
+      if (on("ae") && v.ae && v.ae.length) h += '<p style="margin-top:16px"><b>Nearest A&amp;E:</b> ' + v.ae.map(function (x) { return esc(x.n) + " (" + miText(x.mi) + ")"; }).join(", then ") + ".</p>";
       h += '<p class="ae-src">Distances are in a straight line from the middle of the area, to the middle of each park. ' + OSM_SRC + "</p>";
       fillSlot(holder, "shops-and-parks", "Shops, parks and pubs near " + esc(v.name), h);
     });
