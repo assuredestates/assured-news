@@ -1,0 +1,49 @@
+/* the page */
+body{margin:0;background:#FFFFFF;color:#1E2328;font-family:DM Sans,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2F4558;text-decoration:none}a:hover{color:#1E2328}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+input,button,select{font:inherit}table{border-collapse:collapse}
+
+@media (max-width:1100px){
+  .ae-page h1{font-size:44px !important}
+  .ae-page section{padding-left:32px !important;padding-right:32px !important}
+  .ae-page section[style*="margin:0 48px"]{margin-left:32px !important;margin-right:32px !important}
+  .ae-page footer{padding-left:32px !important;padding-right:32px !important}
+  .ae-page .ae-hero-art{height:360px !important}
+}
+
+@media (max-width:900px){
+  .ae-page section,.ae-page footer>div:first-child,.ae-page [style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  .ae-page section{padding-left:20px !important;padding-right:20px !important}
+  .ae-page section[style*="margin:0 48px"]{margin-left:20px !important;margin-right:20px !important}
+  .ae-page nav[style*="padding:20px 48px 0"]{padding:16px 20px 0 !important;flex-wrap:wrap}
+  .ae-page footer{padding-left:20px !important;padding-right:20px !important}
+  .ae-page h1{font-size:36px !important}
+  .ae-page h2[style*="font-size:38px"],.ae-page h2[style*="font-size:34px"],.ae-page h2[style*="font-size:32px"]{font-size:26px !important}
+  .ae-page [style*="position:sticky"]{position:static !important}
+  .ae-page [style*="grid-column:span 2"]{grid-column:auto !important}
+  .ae-page table{display:block;overflow-x:auto}
+  .ae-page .ae-hero-art{height:260px !important;margin:40px 24px 24px !important}
+  .ae-mobile-bar{display:grid !important}
+  .ae-page{padding-bottom:84px}
+}
+.ae-page input,.ae-page select{min-width:0;width:100%;box-sizing:border-box}
+.ae-mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#FFFFFF;border-top:1px solid #D8DDE2;padding:10px 12px;grid-template-columns:1fr;gap:8px;box-shadow:0 -8px 24px rgba(30,35,40,.12)}
+/* lines the shared scripts style late: here from the start */
+.ae-book-alt{font-size:14px;line-height:1.5;margin:12px 0 0;text-align:center;color:#4a545e}
+.ae-book-alt a{color:#2f4558;text-decoration:underline;font-weight:600}
+.ae-ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* parts that wait for a click (fees.js) */
+.ae-page [hidden]{display:none!important}
+/* touch screens: the explanation under each bar of the comparison is always shown (from the live page's cleg-tips) */
+@media (hover:none){html body .amfc-row .amfc-tip{display:block;position:static;background:none;color:#56606A;box-shadow:none;padding:4px 0 0;max-width:none}}
+/* fee questions: all eight, tap to open (works without scripts) */
+.ae-page .rb-fqs{border-top:2px solid #1E2328}
+.ae-page .rb-fq{border-bottom:1px solid #D8DDE2;margin:0;padding:0;background:none}
+.ae-page .rb-fq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 0;cursor:pointer;list-style:none}
+.ae-page .rb-fq summary::-webkit-details-marker{display:none}
+.ae-page .rb-fq summary:after{content:"+";flex:none;font-size:16px;font-weight:700;line-height:1.35;color:#1E2328}
+.ae-page .rb-fq[open] summary:after{content:"\2013"}
+.ae-page .rb-fq summary:focus-visible{outline:2px solid #2F4558;outline-offset:2px}
+.ae-page .rb-fq h3{font-size:16px;font-weight:700;line-height:1.35;margin:0;color:#1E2328}
+.ae-page .rb-fq p{font-size:16px;line-height:1.6;color:#56606A;margin:0;padding:0 0 18px;max-width:560px}

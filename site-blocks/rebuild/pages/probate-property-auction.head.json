@@ -1,0 +1,37 @@
+{
+ "path": "/probate-property-auction",
+ "htmlClass": "",
+ "shared": [
+  "lb",
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "ae-foot",
+  "plv-form",
+  "gr-qa"
+ ],
+ "noscriptCss": ".ae-page [data-rb-q]+p[hidden]{display:block!important}",
+ "title": "Probate Property Auction for Inherited Homes",
+ "meta": [
+  "<meta name=\"description\" content=\"How a probate property auction works, selling before the grant, what it costs and the questions executors ask.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/probate-property-auction\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta property=\"og:title\" content=\"Probate Property Auction for Inherited Homes\">",
+  "<meta property=\"og:description\" content=\"How a probate property auction works, selling before the grant, what it costs and the questions executors ask.\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/probate-property-auction\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://assuredestates.co.uk/#org\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://assuredestates.co.uk/icon-512.png\",\"width\":512,\"height\":512},\"description\":\"Estate agency and property auctions in Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Solihull and Coventry. Auction from £350; estate agency 1.2%.\",\"areaServed\":[{\"@type\":\"Place\",\"name\":\"Solihull\"},{\"@type\":\"Place\",\"name\":\"Shirley, Solihull\"},{\"@type\":\"Place\",\"name\":\"Birmingham\"},{\"@type\":\"Place\",\"name\":\"Stoke-on-Trent\"},{\"@type\":\"Place\",\"name\":\"Staffordshire\"},{\"@type\":\"Place\",\"name\":\"Warwickshire\"}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Probate property auction\",\"item\":\"https://assuredestates.co.uk/probate-property-auction\"}]},{\"@type\":\"Service\",\"name\":\"Probate property auction\",\"serviceType\":\"Property auction\",\"provider\":{\"@id\":\"https://assuredestates.co.uk/#org\"},\"areaServed\":[\"Solihull\",\"Birmingham\",\"Stoke-on-Trent\",\"Staffordshire\",\"Warwickshire\"],\"url\":\"https://assuredestates.co.uk/probate-property-auction\"}]}</script>",
+  "<script id=\"gr-qa-ld\" type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is a probate sale?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A probate sale is the sale of a property that belonged to someone who has died, carried out by the executors or administrators of their estate.\"}},{\"@type\":\"Question\",\"name\":\"Can you sell a house before probate is granted?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You can put it on the market and accept an offer, but you normally cannot complete the sale until the grant of probate has been issued, because the buyer's solicitor will ask to see it. Our guide to selling before probate is granted explains the steps.\"}},{\"@type\":\"Question\",\"name\":\"Is auction a good way to handle a probate property sale?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"It often is. The property is sold as it stands, the date is fixed and every executor can see that the price was set by open bidding. In a traditional auction, contracts are exchanged when bidding ends and completion is normally 28 days later. In a conditional auction, the buyer pays a reservation fee and has 28 days to exchange. Our first auction is planned for around mid 2027.\"}}]}</script>"
+ ]
+}

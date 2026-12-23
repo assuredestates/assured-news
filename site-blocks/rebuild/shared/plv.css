@@ -1,0 +1,21 @@
+/* form labels, call and WhatsApp buttons and the 901-1279px layouts: from Page lift's plr4v-css, the rules its frame page does not carry */
+@media (min-width:901px) and (max-width:1100px){html body .ae-page>section[style*='grid-template-columns: 1fr 4'],html body .ae-page>section[style*='grid-template-columns:1fr 4']{grid-template-columns:minmax(0,1fr)!important}}
+@media (min-width:901px) and (max-width:1100px){html body .ae-page>section:has(>.amf-feegrid){grid-template-columns:minmax(0,1fr)!important;gap:28px!important}}
+@media (min-width:1101px) and (max-width:1279px){html body .ae-page article>div[style*='grid-template-columns: 260px 1fr'],html body .ae-page article>div[style*='grid-template-columns:260px 1fr']{grid-template-columns:minmax(0,1fr)!important}}
+html body p.plv-when{margin:18px 0 0;padding:12px 14px;background:#F6F8FA;border-left:3px solid #2F4558;font-size:16px;line-height:1.5;color:#1E2328;max-width:none}
+html body p.plv-when a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html body a.plv-cta{display:none}
+@media (max-width:1100px){html body a.plv-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;margin:16px 0 0;padding:8px 18px;background:#2F4558;color:#fff!important;font-weight:700;font-size:16px;line-height:1.25;text-align:center;text-decoration:none!important;border-radius:0}}
+html body form#plv-form{scroll-margin-top:16px}
+html body p.plv-cw{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;max-width:none}
+html body p.plv-cw+p.lb-ivl{margin-top:14px}
+html body p.plv-cw a:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5){flex:1 1 150px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;margin:0;padding:10px 8px;font-size:15px;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap;text-decoration:none!important;border-radius:0}
+html body p.plv-cw a:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5)::before,html body p.plv-cw a:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5)::after{content:none!important;display:none!important}
+html body p.plv-cw a.plv-call:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5){background:#fff!important;color:#1E2328!important;border:1.5px solid #1E2328!important}
+html body p.plv-cw a.plv-wa:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5){background:#25D366!important;color:#0B2416!important;border:1.5px solid #25D366!important}
+html body p.plv-cw a:not(#plv1):not(#plv2):not(#plv3):not(#plv4):not(#plv5):hover{filter:brightness(.96)}
+html body .plv-f{display:grid;gap:5px;min-width:0}
+html body .plv-f>label.plv-lb{display:block;margin:0;padding:0;font-size:14px;font-weight:600;line-height:1.3;color:#1E2328;text-align:left;cursor:pointer}
+html body .plv-f>input{min-width:0;width:100%;box-sizing:border-box}
+html body .plv-f>input::placeholder{color:transparent!important}
+html body .plv-f>ul.ae-ac:empty{display:none!important}
