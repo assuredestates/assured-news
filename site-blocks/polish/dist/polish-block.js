@@ -132,7 +132,7 @@ function po2Li(s, path) {
   const esc = row.split('"').join('\\"').split('</').join('<\\u002F');
   s = po2All(s, '<\\u002Fdiv><\\u002Fdiv><nav class=\\"aef-cols\\" aria-label=\\"Footer\\">', '<\\u002Fdiv>' + esc + '<\\u002Fdiv><nav class=\\"aef-cols\\" aria-label=\\"Footer\\">', 1);
   if (path === '/contact') s = po2All(s, '<li><span>Opening hours</span>', '<li><span>Follow us</span>' + po2SoRow(' po2-so-d') + '</li> <li><span>Opening hours</span>', 1);
-  if (path === '/about') s = po2All(s, 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p>', 'message us on <a href="https://wa.me/441218150208">WhatsApp</a>. You can also follow us on <a href="' + PO2_LI_URL + '" target="_blank" rel="noopener">LinkedIn</a>.</p>', 1);
+  // /about used to add a LinkedIn text link to its closing line; removed 23 Dec 2026 03:40 UTC (asked: LinkedIn not linked anywhere for now).
   return s;
 }
 function po2Page(s, path) {
