@@ -1,8 +1,9 @@
 // node harness/apply.mjs <saved dir> <out dir> <paths file>: runs ffHtml/ffText over saved pages (file name -> path
 // from the paths file: "<file>\t<path>" lines); prints rule counts, leftovers and idempotency.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+const ffMore = (dirUrl) => { try { return readdirSync(dirUrl).filter((f) => f.endsWith(".js")).sort().map((f) => readFileSync(new URL(f, dirUrl), "utf8").trimEnd()).join("\n"); } catch (e) { return ""; } };
 const [dir, out, list] = process.argv.slice(2);
-const code = readFileSync(new URL("../src/rules.js", import.meta.url), "utf8");
+const code = readFileSync(new URL("../src/rules.js", import.meta.url), "utf8") + "\n" + ffMore(new URL("../src/more/", import.meta.url));
 const { ffText, ffHtml, FF_RULES, FF_PAGE_RULES } = new Function(code + "\nreturn { ffText, ffHtml, FF_RULES, FF_PAGE_RULES };")();
 mkdirSync(out, { recursive: true });
 const rows = readFileSync(list, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t"));

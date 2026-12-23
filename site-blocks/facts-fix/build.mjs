@@ -1,9 +1,10 @@
 // node build.mjs -> dist/facts-fix-block.js (goes at the very END of the main Worker script: the last line-start
 // "export default " before it becomes "const FF_INNER = "). Prints the length and checksum (a = (a * 31 + code) % 1000000007).
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+const ffMore = (dirUrl) => { try { return readdirSync(dirUrl).filter((f) => f.endsWith(".js")).sort().map((f) => readFileSync(new URL(f, dirUrl), "utf8").trimEnd()).join("\n"); } catch (e) { return ""; } };
 const here = new URL(".", import.meta.url);
 const read = (p) => readFileSync(new URL(p, here), "utf8");
-const rules = read("src/rules.js").trimEnd();
+const rules = (read("src/rules.js").trimEnd() + "\n" + ffMore(new URL("src/more/", here))).trimEnd();
 const src = read("src/block.js");
 if (src.split("__RULES__").length !== 2 || src.split("__IMAGES__").length !== 2) throw new Error("placeholder");
 const img = (n) => readFileSync(new URL("img/" + n, here)).toString("base64");
