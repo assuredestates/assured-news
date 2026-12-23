@@ -8,6 +8,7 @@ import { streetPoints, middle, metres, miles } from "./geo.js";
 
 export const PLACE_KINDS = ["s", "p", "ph", "pub"]; // supermarkets, parks, pharmacies, pubs
 export const PL_R = 1, PL_MAX = 3; // count within 1 mile of a town's centre; list nothing over 3 miles away
+export const AE_MAX = 25; // hospitals with A&E ("ae", OpenStreetMap emergency=yes): the nearest within 25 miles
 
 const mi1 = (m) => Math.round(miles(m) * 10) / 10;
 
@@ -31,12 +32,13 @@ export async function placesFor(env, place, fetchImpl) {
   const v = { name: place.name, r: PL_R, built: data.built || "" };
   let any = false;
   for (const k of PLACE_KINDS) { v[k] = nearestPlaces(data[k], c); if (v[k].near.length) any = true; }
+  if (Array.isArray(data.ae)) { const ae = nearestPlaces(data.ae, c, 2, AE_MAX, 0); if (ae.near.length) v.ae = ae.near; }
   return any ? v : { none: true };
 }
 
 // A street page: the single nearest of each, from the middle of the street's postcodes. Kept 30 days.
 export async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const key = "places:" + d + ":" + slug;
+  const key = "places2:" + d + ":" + slug; // 2: nearest A&E added (23 Dec 2026)
   const rec = await kvGet(env, key);
   if (isFresh(rec, 30)) return rec.v;
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
@@ -48,6 +50,10 @@ export async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) 
   for (const k of PLACE_KINDS) {
     const x = nearestPlaces(data[k], at, 1, 5, 0.5);
     if (x.near.length) near[k] = { n: x.near[0].n, mi: x.near[0].mi, c: x.n };
+  }
+  if (Array.isArray(data.ae)) {
+    const ae = nearestPlaces(data.ae, at, 1, AE_MAX, 0);
+    if (ae.near.length) near.ae = { n: ae.near[0].n, mi: ae.near[0].mi };
   }
   if (nhs && Array.isArray(nhs.g)) {
     const g = nearestPlaces(nhs.g, at, 1, 5, 1);

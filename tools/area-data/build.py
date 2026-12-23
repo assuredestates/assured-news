@@ -22,7 +22,7 @@
 Only postcode districts listed in site-data/reports/index.json are written.
   python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places] [bus] [food] [surface]
 """
-import csv, io, json, os, re, sys, zipfile, datetime, urllib.parse, urllib.request
+import csv, io, json, os, re, sys, time, zipfile, datetime, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "site-data", "area")
@@ -808,9 +808,17 @@ FSA_TYPES = {1, 7843, 7844}  # Restaurant/Cafe/Canteen, Pub/bar/nightclub, Takea
 
 
 def fsa(path):
-    req = urllib.request.Request(FSA + path, headers={**UA, "x-api-version": "2", "accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read().decode("utf-8"))
+    # The ratings API answers 429 when asked too quickly: wait and try again, up to five times.
+    for wait in (0, 10, 30, 60, 120):
+        if wait:
+            print("fsa busy, waiting", wait, "s"); time.sleep(wait)
+        req = urllib.request.Request(FSA + path, headers={**UA, "x-api-version": "2", "accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504): raise
+    raise RuntimeError("FSA still busy after five tries")
 
 
 def food(dset):
@@ -840,6 +848,7 @@ def food(dset):
                 out.setdefault(d, [0, 0, 0, 0, 0, 0])[int(rv)] += 1
             page += 1
         print("fsa", a.get("Name"), "pages", pages)
+        time.sleep(2)
     if INSPECT: print("fsa business types:", sorted((k, v) for k, v in seen_types.items() if k)[:30])
     n = sum(sum(v) for v in out.values())
     print("food: districts", len(out), "rated places", n)

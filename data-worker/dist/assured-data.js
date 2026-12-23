@@ -2002,6 +2002,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         var x = v[k[0]];
         return x && x.near.length ? '<div><p class="ae-nhs-h">Nearest ' + k[2] + "</p>" + placeList(x.near, "Nearest " + k[2]) + "</div>" : "";
       }).join("") + "</div>";
+      if (on("ae") && v.ae && v.ae.length) h += "<p><b>Nearest A&amp;E:</b> " + v.ae.map(function (x) { return esc(x.n) + " (" + miText(x.mi) + ")"; }).join(", then ") + ".</p>";
       h += '<p class="ae-src">Distances are in a straight line from the middle of the area, to the middle of each park. ' + OSM_SRC + "</p>";
       fillSlot(holder, "shops-and-parks", "Shops, parks and pubs near " + esc(v.name), h);
     });
@@ -2013,8 +2014,8 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (!v || v.none || v.pending || !v.near) { t.sec.remove(); return; }
       css();
       var nr = v.near, rows = [];
-      var label = { s: "Supermarket", p: "Park", ph: "Pharmacy", pub: "Pub", gp: "GP practice" };
-      ["s", "gp", "ph", "p", "pub"].forEach(function (k) { if (nr[k]) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
+      var label = { s: "Supermarket", p: "Park", ph: "Pharmacy", pub: "Pub", gp: "GP practice", ae: "A&E" };
+      ["s", "gp", "ph", "ae", "p", "pub"].forEach(function (k) { if (nr[k] && (k !== "ae" || on("ae"))) rows.push({ k: label[k], n: nr[k].n, mi: nr[k].mi }); });
       var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
       h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
       h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
@@ -2023,6 +2024,61 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
+      t.sec.innerHTML = h;
+      t.sec.hidden = false;
+    });
+  }
+
+  // ---------- Food hygiene ratings (Food Standards Agency; counts per postcode district, no business names) ----------
+  var FHRS = ["urgent improvement necessary", "major improvement necessary", "improvement necessary", "generally satisfactory", "good", "very good"];
+  function doFood() {
+    var holder = areaSlot("food-hygiene");
+    if (!holder) return;
+    getJson("/ae-data/food?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !v.n) { holder.remove(); return; }
+      var r = v.r, n = v.n, max = Math.max.apply(null, r) || 1, low = r[0] + r[1] + r[2];
+      var p5 = Math.round(r[5] / n * 100), p45 = Math.round((r[4] + r[5]) / n * 100);
+      var h = "<p>Of the <b>" + n0(n) + " cafes, restaurants, takeaways and pubs</b> in " + esc(v.name) + " with a food hygiene rating, <b>" + p5 + "%</b> are rated 5 (very good) and " + p45 + "% are rated 4 or 5." +
+        (low ? " " + n0(low) + (low === 1 ? " is" : " are") + " rated 2 or below, which means improvement is needed." : "") + "</p>";
+      h += bars([5, 4, 3, 2, 1, 0].map(function (k) {
+        return [k + ": " + FHRS[k], r[k] ? Math.max(2, Math.round(r[k] / max * 100)) : 0, "#2f4558", n0(r[k])];
+      }), "Food hygiene ratings: " + [5, 4, 3, 2, 1, 0].map(function (k) { return "rated " + k + ", " + r[k]; }).join("; "));
+      h += '<p class="ae-src">Ratings given by council food safety officers, for places in ' + esc(v.name) + '\\'s postcode areas. To check any business, search the <a href="https://ratings.food.gov.uk/" target="_blank" rel="noopener">Food Standards Agency\\'s ratings</a>. Source: Food Standards Agency, Open Government Licence.</p>';
+      fillSlot(holder, "food-hygiene", "Food hygiene ratings in " + esc(v.name), h);
+    });
+  }
+
+  // ---------- New homes planned nearby (councils' brownfield land registers, planning.data.gov.uk) ----------
+  function homesText(lo, hi) { return (lo === hi ? n0(hi) : n0(lo) + " to " + n0(hi)) + (hi === 1 ? " home" : " homes"); }
+  var BF_SRC = "Brownfield land is land that has been built on before, such as old factories, yards and car parks. Being on a register doesn't mean homes will be built, and the numbers are the council's own estimates. Source: councils' brownfield land registers, via planning.data.gov.uk, Open Government Licence.";
+  function doBrownfield() {
+    var holder = areaSlot("new-homes");
+    if (!holder) return;
+    getJson("/ae-data/brownfield?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || v.pending || !v.n) { holder.remove(); return; }
+      var h = "<p>Within 3 km (about 2 miles) of the middle of " + esc(v.name) + ", councils list <b>" + (v.more ? "at least " : "") + v.n + (v.n === 1 ? " brownfield site" : " brownfield sites") +
+        "</b> as suitable for new homes, with room for <b>" + homesText(v.lo, v.hi) + "</b> in all." +
+        (v.ok ? " " + (v.ok === v.n ? (v.n === 1 ? "It already has" : "All of them already have") : v.ok + " of them already " + (v.ok === 1 ? "has" : "have")) + " planning permission." : "") + "</p>";
+      if (v.top && v.top.length) {
+        h += "<p>The biggest sites:</p>" + '<ul class="ae-st" aria-label="Biggest brownfield sites">' + v.top.map(function (x) {
+          return "<li><span>" + esc(x.n) + ' <small class="ae-kw">' + miText(x.mi) + (x.ok ? ", planning permission" : "") + "</small></span><b>" + homesText(x.lo, x.hi) + "</b></li>";
+        }).join("") + "</ul>";
+      }
+      h += '<p class="ae-src">' + BF_SRC + "</p>";
+      fillSlot(holder, "new-homes", "New homes planned near " + esc(v.name), h);
+    });
+  }
+  function doStreetBrownfield() {
+    var t = streetSection("__aeBfDone");
+    if (!t) return;
+    getJson("/ae-data/brownfield/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || v.pending || !v.n) { t.sec.remove(); return; }
+      css();
+      var h = '<h2 id="new-homes">New homes planned near ' + esc(v.name) + "</h2>";
+      h += "<p>Within 1 km (about 0.6 miles) of " + esc(v.name) + ", councils list <b>" + v.n + (v.n === 1 ? " brownfield site" : " brownfield sites") + "</b> as suitable for new homes, with room for <b>" + homesText(v.lo, v.hi) + "</b> in all." +
+        (v.ok ? " " + (v.ok === v.n ? (v.n === 1 ? "It already has" : "All of them already have") : v.ok + " of them already " + (v.ok === 1 ? "has" : "have")) + " planning permission." : "") +
+        (v.near != null ? " The nearest is " + miText(v.near) + " away." : "") + "</p>";
+      h += '<p class="ae-src">' + BF_SRC + "</p>";
       t.sec.innerHTML = h;
       t.sec.hidden = false;
     });
@@ -2198,11 +2254,14 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     var t = streetSection("__aeTransDone");
     if (!t) return;
     getJson("/ae-data/transport/street?d=" + t.d + "&s=" + t.s).then(function (v) {
-      if (!v || v.none || (!v.rail.length && !v.tram.length)) { t.sec.remove(); return; }
+      var bus = on("bus") && v && v.bus && v.bus.n ? v.bus : null;
+      if (!v || v.none || (!(v.rail || []).length && !(v.tram || []).length && !bus)) { t.sec.remove(); return; }
       css();
-      var h = '<h2 id="transport">Trains and trams near ' + esc(v.name) + "</h2>";
-      if (v.rail.length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
-      if (v.tram.length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      var h = '<h2 id="transport">' + (bus ? "Buses, trains and trams near " : "Trains and trams near ") + esc(v.name) + "</h2>";
+      if (bus) h += "<p>There " + (bus.n === 1 ? "is <b>1 bus stop</b>" : "are <b>" + bus.n + " bus stops</b>") + " within a 5-minute walk (400 metres) of " + esc(v.name) + ". The nearest:</p>" +
+        '<ul class="ae-st" aria-label="Nearest bus stops">' + bus.near.map(function (b) { return "<li><span>" + esc(b.n) + "</span><b>" + b.m + " metres</b></li>"; }).join("") + "</ul>";
+      if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
+      if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
       t.sec.hidden = false;
     });
@@ -2410,12 +2469,15 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("childcare")) doChildcare();
       if (on("nhs")) doNhs();
       if (on("places")) doPlaces();
+      if (on("food")) doFood();
+      if (on("brownfield")) doBrownfield();
       if (on("air")) doAir();
       if (on("connect")) doConnect();
       if (on("ev")) doEv();
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
+      if (on("brownfield")) doStreetBrownfield();
       if (on("places")) doStreetPlaces();
       if (on("noise")) doStreetNoise();
       if (on("transport")) { doStreetTransport(); doTransport(); }
@@ -2609,6 +2671,7 @@ async function noiseForStreet(env, d, slug, name, postcodes, fetchImpl) {
 var PLACE_KINDS = ["s", "p", "ph", "pub"];
 var PL_R = 1;
 var PL_MAX = 3;
+var AE_MAX = 25;
 var mi1 = (m) => Math.round(miles(m) * 10) / 10;
 function nearestPlaces(list, at, n = 3, maxMi = PL_MAX, r = PL_R) {
   const dLat = maxMi / 69, dLng = maxMi / (69 * Math.cos(at.lat * Math.PI / 180));
@@ -2631,10 +2694,14 @@ async function placesFor(env, place, fetchImpl) {
     v[k] = nearestPlaces(data[k], c);
     if (v[k].near.length) any = true;
   }
+  if (Array.isArray(data.ae)) {
+    const ae = nearestPlaces(data.ae, c, 2, AE_MAX, 0);
+    if (ae.near.length) v.ae = ae.near;
+  }
   return any ? v : { none: true };
 }
 async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const key = "places:" + d + ":" + slug;
+  const key = "places2:" + d + ":" + slug;
   const rec = await kvGet(env, key);
   if (isFresh(rec, 30)) return rec.v;
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
@@ -2647,6 +2714,10 @@ async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
     const x = nearestPlaces(data[k], at, 1, 5, 0.5);
     if (x.near.length) near[k] = { n: x.near[0].n, mi: x.near[0].mi, c: x.n };
   }
+  if (Array.isArray(data.ae)) {
+    const ae = nearestPlaces(data.ae, at, 1, AE_MAX, 0);
+    if (ae.near.length) near.ae = { n: ae.near[0].n, mi: ae.near[0].mi };
+  }
   if (nhs && Array.isArray(nhs.g)) {
     const g = nearestPlaces(nhs.g, at, 1, 5, 1);
     if (g.near.length) near.gp = { n: g.near[0].n, mi: g.near[0].mi };
@@ -2655,6 +2726,90 @@ async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const v = { name, near, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
   await kvPut(env, key, v, 45);
   return v;
+}
+
+// src/food.js
+async function foodFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const data = await dataJson(env, "area/food.json", fetchImpl);
+  if (!data || !data.d) return { none: true };
+  const r = [0, 0, 0, 0, 0, 0];
+  for (const p of place.parts || []) {
+    const x = data.d[p.d];
+    if (Array.isArray(x)) for (let i = 0; i < 6; i++) r[i] += x[i] || 0;
+  }
+  const n = r.reduce((a, b) => a + b, 0);
+  if (n < 10) return { none: true };
+  return { name: place.name, n, r, built: data.built || "" };
+}
+
+// src/brownfield.js
+var BF_TOWN_M = 3e3;
+var BF_STREET_M = 1e3;
+var BF_LIMIT = 500;
+var UA6 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+function brownfieldUrl(at, radiusM) {
+  return PDG + "?dataset=brownfield-land&geometry=" + encodeURIComponent(boxWkt([at], radiusM)) + "&geometry_relation=intersects&limit=" + BF_LIMIT;
+}
+var int = (x) => {
+  const n = parseInt(String(x == null ? "" : x).replace(/[^0-9]/g, ""), 10);
+  return isFinite(n) ? n : null;
+};
+function brownfieldSummary(entities, at, radiusM) {
+  const sites = [];
+  for (const e of entities || []) {
+    if (e["end-date"]) continue;
+    const p = wktPoint(e.point || e.geometry);
+    if (!p) continue;
+    const m = metres(at, p);
+    if (m > radiusM) continue;
+    let lo = int(e["minimum-net-dwellings"]), hi = int(e["maximum-net-dwellings"]);
+    if (lo == null) lo = hi;
+    if (hi == null || hi < lo) hi = lo;
+    if (!hi) continue;
+    const raw = String(e["site-address"] || e.name || "").replace(/\s+/g, " ").trim();
+    const name = (raw === raw.toUpperCase() ? titleCase(raw) : raw).slice(0, 90);
+    sites.push({ n: name, lo, hi, ok: String(e["planning-permission-status"] || "") === "permissioned", mi: Math.round(miles(m) * 10) / 10 });
+  }
+  if (!sites.length) return null;
+  const top = sites.slice().sort((a, b) => b.hi - a.hi || a.mi - b.mi).slice(0, 5);
+  return {
+    n: sites.length,
+    lo: sites.reduce((a, s) => a + s.lo, 0),
+    hi: sites.reduce((a, s) => a + s.hi, 0),
+    ok: sites.filter((s) => s.ok).length,
+    more: (entities || []).length >= BF_LIMIT,
+    top
+  };
+}
+async function lookup(env, key, at, radiusM, fetchImpl) {
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 30)) return rec.v;
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(brownfieldUrl(at, radiusM), { headers: UA6 }, 12e3);
+    if (r.ok) j = await r.json();
+  } catch (e) {
+  }
+  if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { pending: true };
+  const s = brownfieldSummary(j.entities, at, radiusM);
+  const v = s ? Object.assign({ r: Math.round(miles(radiusM) * 10) / 10, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, s) : { none: true };
+  await kvPut(env, key, v, 45);
+  return v;
+}
+async function brownfieldFor(env, place, fetchImpl) {
+  if (place.county) return { none: true };
+  const c = await centreFor(env, place, fetchImpl);
+  if (!c) return { none: true };
+  const v = await lookup(env, "bf:" + place.key, c, BF_TOWN_M, fetchImpl);
+  return v.none || v.pending ? v : Object.assign({ name: place.name }, v);
+}
+async function brownfieldForStreet(env, d, slug, name, postcodes, fetchImpl) {
+  const at = middle(await streetPoints(env, d, slug, postcodes, fetchImpl));
+  if (!at) return { none: true };
+  const v = await lookup(env, "bf:st:" + d + ":" + slug, at, BF_STREET_M, fetchImpl);
+  if (v.none || v.pending) return v;
+  return { name, r: v.r, n: v.n, lo: v.lo, hi: v.hi, ok: v.ok, near: v.top.length ? v.top.reduce((a, s) => Math.min(a, s.mi), 99) : null };
 }
 
 // src/childcare.js
@@ -2706,14 +2861,36 @@ function stationsNear(data, at, wide) {
   if (!rail.length && !tram.length) return null;
   return { rail, tram, built: data.built };
 }
+var BUS_M = 400;
+function busTiles(pts, padM) {
+  const keys = /* @__PURE__ */ new Set();
+  for (const p of pts) {
+    const dLat = padM / 111320, dLng = padM / (111320 * Math.cos(p.lat * Math.PI / 180));
+    for (const la of [p.lat - dLat, p.lat + dLat]) for (const ln of [p.lng - dLng, p.lng + dLng]) keys.add(Math.floor(la * 10) + "_" + Math.floor(ln * 10));
+  }
+  return [...keys];
+}
+function busNear(stops, pts, r = BUS_M) {
+  const all = [];
+  for (const s of stops || []) {
+    let best = Infinity;
+    for (const p of pts) best = Math.min(best, metres(p, { lat: s[1], lng: s[2] }));
+    if (best <= r) all.push({ n: s[0], m: Math.max(10, Math.round(best / 10) * 10) });
+  }
+  all.sort((a, b) => a.m - b.m || (a.n < b.n ? -1 : 1));
+  return { n: all.length, near: all.slice(0, 3) };
+}
 async function transportForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const data = await dataJson(env, "area/stations.json", fetchImpl);
-  if (!data || !Array.isArray(data.s)) return { none: true };
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
   const at = middle(pts);
   if (!at) return { none: true };
-  const v = stationsNear(data, at, false);
-  return v ? Object.assign({ name }, v) : { none: true };
+  const v = data && Array.isArray(data.s) ? stationsNear(data, at, false) : null;
+  const tiles = await Promise.all(busTiles(pts, BUS_M).map((k) => dataJson(env, "area/bus/" + k + ".json", fetchImpl)));
+  const stops = [].concat(...tiles.map((t) => t && Array.isArray(t.s) ? t.s : []));
+  const bus = stops.length ? busNear(stops, pts) : null;
+  if (!v && !(bus && bus.n)) return { none: true };
+  return Object.assign({ name, rail: [], tram: [] }, v || {}, bus && bus.n ? { bus } : {});
 }
 async function transportForPlace(env, place, fetchImpl) {
   const data = await dataJson(env, "area/stations.json", fetchImpl);
@@ -2957,7 +3134,7 @@ async function googleReviews(env, fetchImpl) {
 // src/ev.js
 var OCM = "https://api.openchargemap.io/v3/poi";
 var EV_RADIUS = 2;
-var UA6 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
+var UA7 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 var PRIVATE_USE = /* @__PURE__ */ new Set([2, 6]);
 var NOT_WORKING = /* @__PURE__ */ new Set([30, 100, 150, 200, 210]);
 var RAPID_KW = 50;
@@ -3000,7 +3177,7 @@ async function ocmProviders(env, fetchImpl) {
   const rec = await kvGet(env, "ev:prov");
   if (isFresh(rec, 30)) return rec.v;
   try {
-    const r = await (fetchImpl || fetchWithTimeout)("https://api.openchargemap.io/v3/referencedata?key=" + encodeURIComponent(env.OCM_KEY), { headers: UA6 }, 1e4);
+    const r = await (fetchImpl || fetchWithTimeout)("https://api.openchargemap.io/v3/referencedata?key=" + encodeURIComponent(env.OCM_KEY), { headers: UA7 }, 1e4);
     if (!r.ok) return rec ? rec.v : null;
     const j = await r.json();
     const v = {};
@@ -3022,7 +3199,7 @@ async function evFor(env, place, fetchImpl) {
   const c = await centreFor(env, place, fetchImpl);
   if (!c) return { none: true };
   try {
-    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA6 }, 1e4);
+    const r = await (fetchImpl || fetchWithTimeout)(ocmUrl(c, env.OCM_KEY), { headers: UA7 }, 1e4);
     if (!r.ok) return rec ? rec.v : { none: true };
     const v = evSummary(await r.json(), c, place.name);
     if (!v.none) {
@@ -3299,7 +3476,7 @@ async function placeTotals(env, place, budget, fetchImpl) {
 }
 
 // src/index.js
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
@@ -3378,11 +3555,19 @@ async function handle(request, env, ctx) {
     const t = await placeTotals(env, place, 3);
     return json(t, 200, t.pending ? 0 : 21600);
   }
-  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect" || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare") {
+  if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect" || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare" || path === "/ae-data/food" || path === "/ae-data/brownfield") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
-    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/connect" ? await connectFor(env, place) : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place) : path === "/ae-data/places" ? await placesFor(env, place) : path === "/ae-data/childcare" ? await childcareFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
-    return json(v, 200, v.none ? 600 : 21600);
+    const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place) : path === "/ae-data/connect" ? await connectFor(env, place) : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place) : path === "/ae-data/places" ? await placesFor(env, place) : path === "/ae-data/childcare" ? await childcareFor(env, place) : path === "/ae-data/food" ? await foodFor(env, place) : path === "/ae-data/brownfield" ? await brownfieldFor(env, place) : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
+    return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
+  }
+  if (path === "/ae-data/brownfield/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await brownfieldForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none ? 3600 : v.pending ? 60 : 21600);
   }
   if (path === "/ae-data/flood/street") {
     const d = cleanDistrict(q("d")), s = q("s").toLowerCase();

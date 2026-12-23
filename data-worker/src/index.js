@@ -21,7 +21,10 @@
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
 //   /ae-data/noise/street?d=&s=      modelled road and rail noise (Defra 2022 noise maps, Lden) at the street's postcodes
-//   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street
+//   /ae-data/food?p=<page path>      food hygiene ratings of the cafes, restaurants, takeaways and pubs (FSA, food.js)
+//   /ae-data/brownfield?p=           sites on councils' brownfield land registers within 3 km (new homes planned)
+//   /ae-data/brownfield/street?d=&s= the same within 1 km of a street, counts only
+//   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street, and bus stops within 400 m
 //   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
 //   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day),
 //                                    or the council's yearly charges for each band until we have them ("la")
@@ -47,6 +50,8 @@ import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor, nhsFor, censu
 import { planningForStreet } from "./planning.js";
 import { noiseForStreet } from "./noise.js";
 import { placesFor, placesForStreet } from "./places.js";
+import { foodFor } from "./food.js";
+import { brownfieldFor, brownfieldForStreet } from "./brownfield.js";
 import { childcareFor } from "./childcare.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome, councilCtax } from "./ctax.js";
@@ -60,7 +65,7 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -162,15 +167,26 @@ async function handle(request, env, ctx) {
   }
 
   if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect"
-    || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare") {
+    || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare"
+    || path === "/ae-data/food" || path === "/ae-data/brownfield") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place)
       : path === "/ae-data/connect" ? await connectFor(env, place)
       : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place)
       : path === "/ae-data/places" ? await placesFor(env, place) : path === "/ae-data/childcare" ? await childcareFor(env, place)
+      : path === "/ae-data/food" ? await foodFor(env, place) : path === "/ae-data/brownfield" ? await brownfieldFor(env, place)
       : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
-    return json(v, 200, v.none ? 600 : 21600);
+    return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
+  }
+
+  if (path === "/ae-data/brownfield/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await brownfieldForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none ? 3600 : v.pending ? 60 : 21600);
   }
 
   if (path === "/ae-data/flood/street") {
