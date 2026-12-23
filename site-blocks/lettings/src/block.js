@@ -33,6 +33,37 @@ function ltPage(html, path) {
   if (head.indexOf(url + '"') < 0) return null;
   return head + html.slice(a, k + 8) + pg.main + html.slice(b);
 }
+// Asking rents by postcode on the town pages (Thanby, 23 Dec 2026: "use the propoerty data"). The PropertyData figures are
+// kept and refreshed about once a month by the report pages' Worker (service binding REPORTS), so this spends no extra
+// credits and nothing from PropertyData is saved in the repository. With no binding, a slow answer or too few figures, the
+// section is left out and the rest of the page is unchanged.
+const LT_RENTS = new Map();
+async function ltRents(env, slug) {
+  const hit = LT_RENTS.get(slug);
+  if (hit && Date.now() - hit.at < 600000) return hit.v;
+  let v = "";
+  try {
+    if (!env || !env.REPORTS) return "";
+    const res = await Promise.race([env.REPORTS.fetch("https://assuredestates.co.uk/house-prices/frag/invest/" + slug), new Promise((done) => setTimeout(() => done(null), 2500))]);
+    if (!res || (res.status !== 200 && res.status !== 204)) return "";
+    if (res.status === 200) v = ltRentTable(await res.text());
+  } catch (e) { return ""; }
+  LT_RENTS.set(slug, { at: Date.now(), v });
+  return v;
+}
+function ltRentTable(t) {
+  const when = (/gi-asof">As at (\d{1,2} [A-Z][a-z]+ \d{4})</.exec(t) || [])[1], rows = [];
+  const re = /<tr><td><a href="\/house-prices\/([a-z0-9]+)#now">([A-Z0-9]+)<\/a><\/td><td class="gi-h">([^<]*)<\/td><td class="gi-n">([^<]*)<\/td><td class="gi-n">(&pound;|\u00a3)([\d,]+)<\/td><td class="gi-n">([\d.]+%)<\/td><\/tr>/g;
+  let m;
+  while ((m = re.exec(t))) rows.push({ u: m[1], d: m[2], n: m[3], ask: m[4], rent: m[6], y: m[7] });
+  if (!when || !rows.length) return "";
+  const val = (x) => +x.rent.replace(/,/g, ""), hi = rows.slice().sort((a, b) => val(b) - val(a)), lo = hi[hi.length - 1];
+  const say = rows.length > 1 && val(hi[0]) > val(lo) ? "<p>The middle asking rent runs from \u00a3" + lo.rent + " a month in " + lo.d + " (" + lo.n + ") to \u00a3" + hi[0].rent + " in " + hi[0].d + " (" + hi[0].n + ").</p>" : "";
+  return '<h2 id="asking">Asking rents by postcode</h2><p>These are the homes being advertised to let now, as at ' + when + ". Asking rents are often higher than the official averages above, which also count tenants who moved in some time ago.</p>" + say
+    + "<table><thead><tr><th>Postcode</th><th>Middle asking rent a month</th><th>Middle asking price</th><th>Typical yield</th></tr></thead><tbody>"
+    + rows.map((x) => '<tr><td><a href="/house-prices/' + x.u + '">' + x.d + "</a> " + x.n + '</td><td data-l="Middle asking rent a month">\u00a3' + x.rent + '</td><td data-l="Middle asking price">' + x.ask + '</td><td data-l="Typical yield">' + x.y + "</td></tr>").join("")
+    + '</tbody></table><p class="lg-src">Asking rents and prices are gathered from the main property portals by PropertyData and refreshed about once a month. The yield is before costs.</p>';
+}
 async function ltFetch(request, env, ctx, inner) {
   if (!LT_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
   let url;
@@ -43,7 +74,9 @@ async function ltFetch(request, env, ctx, inner) {
     try {
       const res = await inner.fetch(new Request(url.origin + "/contact", { method: "GET", headers: request.headers }), env, ctx);
       if (res && res.status === 200 && !res.headers.get("content-encoding") && (res.headers.get("content-type") || "").includes("text/html")) {
-        const out = ltPage(await res.text(), path);
+        let out = ltPage(await res.text(), path);
+        const ask = out && /<!--RENTS:([a-z-]+)-->/.exec(out);
+        if (ask) { const frag = await ltRents(env, ask[1]); out = out.replace(ask[0], () => frag); }
         if (out) {
           const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("last-modified");
           return new Response(request.method === "HEAD" ? null : out, { status: 200, headers: hd });
