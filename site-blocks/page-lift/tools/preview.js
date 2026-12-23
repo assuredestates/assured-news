@@ -3,6 +3,9 @@
 //   mode: "full" (whole page, default), "top" (first screen), or "text=<some visible text>" (screen scrolled to it)
 // Also applies site-blocks/chart-lift/parts after the page-lift parts (CL=0 skips them).
 // Env: CL_ONLY=<chart-lift part> -> all page-lift parts + only that chart-lift part; CL=0 -> no chart-lift parts.
+// Env: PENDING=1 -> also load page-lift/parts-pending/*.js (visual changes that wait for the owner's yes; build.mjs ignores that folder).
+// Env: SKIP=a,b -> leave out those page-lift / pending / chart-lift parts; FF_SKIP=a,b -> leave out those facts-fix/src/more files.
+// Env: FF_EXTRA=/abs/a.js,... -> extra facts-fix rule files after src/more; PL_EXTRA=/abs/a.js,... -> extra page-lift parts.
 // Env: BEFORE=1 -> only the FF rules (the page as it will be before page-lift); ONLY=<part> -> only that part;
 //      H=<viewport height> (default 900); DSF=<device scale factor> (default 1); EVAL=<js run in the page before the shot>.
 // Prints: scrollWidth/clientWidth (overflow check) and console errors from the page.
@@ -11,11 +14,14 @@ const fs = require('fs');
 const pathMod = require('path');
 const ROOT = pathMod.resolve(__dirname, '..', '..');
 const ffMoreDir = pathMod.join(ROOT, 'facts-fix/src/more');
-const ffCode = fs.readFileSync(pathMod.join(ROOT, 'facts-fix/src/rules.js'), 'utf8') + '\n' + (fs.existsSync(ffMoreDir) ? fs.readdirSync(ffMoreDir).filter((f) => f.endsWith('.js')).sort().map((f) => fs.readFileSync(pathMod.join(ffMoreDir, f), 'utf8')).join('\n') : '');
-const { ffText, ffHtml } = new Function(ffCode + '\nreturn { ffText, ffHtml };')();
+const ffCode = fs.readFileSync(pathMod.join(ROOT, 'facts-fix/src/rules.js'), 'utf8') + '\n' + (fs.existsSync(ffMoreDir) ? fs.readdirSync(ffMoreDir).filter((f) => f.endsWith('.js') && !(process.env.FF_SKIP || '').split(',').includes(f.replace(/\.js$/, ''))).sort().map((f) => fs.readFileSync(pathMod.join(ffMoreDir, f), 'utf8')).join('\n') : '');
+// FF_EXTRA=/abs/a.js,/abs/b.js -> extra facts-fix rule files, loaded after src/more (for work not yet in the repo).
+const ffExtra = (process.env.FF_EXTRA || '').split(',').filter(Boolean).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+const { ffText, ffHtml } = new Function(ffCode + '\n' + ffExtra + '\nreturn { ffText, ffHtml };')();
 function loadParts() {
   // Page lift parts first, then Chart lift parts (site-blocks/chart-lift/parts; skip them with CL=0).
   const dirs = [pathMod.join(ROOT, 'page-lift/parts')];
+  if (process.env.PENDING) dirs.push(pathMod.join(ROOT, 'page-lift/parts-pending')); // PENDING=1: also parts waiting for the owner's yes (not in the build)
   if (process.env.CL !== '0') dirs.push(pathMod.join(ROOT, 'chart-lift/parts'));
   let code = 'const PL_PARTS = [];\nconst PL_ASSETS = {};\nconst CL_PARTS = PL_PARTS;\nconst CL_ASSETS = PL_ASSETS;\n';
   for (const dir of dirs) {
@@ -25,7 +31,10 @@ function loadParts() {
     const isCl = dir.endsWith('chart-lift/parts');
     const want = isCl ? (process.env.CL_ONLY || (process.env.ONLY ? '\u0000' : '')) : process.env.ONLY;
     const pick = want ? files.filter((f) => f.replace(/\.js$/, '') === want) : files;
-    code += pick.map((f) => fs.readFileSync(pathMod.join(dir, f), 'utf8')).join('\n') + '\n';
+    const skip = (process.env.SKIP || '').split(',').filter(Boolean); // SKIP=a,b: leave those parts out (any folder)
+    code += pick.filter((f) => !skip.includes(f.replace(/\.js$/, ''))).map((f) => fs.readFileSync(pathMod.join(dir, f), 'utf8')).join('\n') + '\n';
+    // PL_EXTRA=/abs/a.js,/abs/b.js -> extra page-lift part files, loaded after the page-lift parts (before chart-lift).
+    if (!isCl && dir.endsWith('page-lift/parts')) code += (process.env.PL_EXTRA || '').split(',').filter(Boolean).map((f) => fs.readFileSync(f, 'utf8')).join('\n') + '\n';
   }
   return new Function(code + 'return { PL_PARTS, PL_ASSETS };')();
 }
