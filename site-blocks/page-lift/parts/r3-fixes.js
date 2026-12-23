@@ -319,7 +319,7 @@ function plR3Route(path, html) {
 // our area", the code is not a real district (B60 Bromsgrove, DY10 Kidderminster, WV16 Bridgnorth and the other real
 // districts next to ours are listed, checked against the data service on 23 Dec 2026) and the shorter district has prices
 // (ST3) does the message add "Did you mean ST3 1?" with a button; nothing loads until it is pressed.
-const PL_R3_PG_REAL = " B40 B48 B49 B50 B60 B61 B80 B95 B96 B97 B98 B99 ST55 WV15 WV16 WV98 WV99 DY10 DY11 DY12 DY13 DY14 CV13 CV36 ";
+const PL_R3_PG_REAL = " B40 B48 B49 B50 B60 B61 B80 B95 B96 B97 B98 B99 ST55 WV15 WV16 WV98 WV99 DY10 DY11 DY12 DY13 DY14 CV13 CV36 SY14 SY15 SY16 SY17 SY18 SY19 SY20 SY21 SY22 SY23 SY24 SY25 ";
 const PL_R3_PG_ALT = "/*plr3-pg*/function plr3Alt(box,v){var m=box.querySelector('.eg-msg'),k=/^([A-Z]{1,2}[0-9])([0-9])$/.exec(v),said=m?m.textContent:'';" +
   "if(!m||!k||'" + PL_R3_PG_REAL + "'.indexOf(' '+v+' ')>=0)return;" +
   "fetch('/price-guide/data?postcode='+encodeURIComponent(k[1])).then(function(x){return x.json()}).then(function(d){if(!d||d.error||m.textContent!==said)return;" +

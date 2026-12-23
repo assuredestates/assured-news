@@ -7,6 +7,10 @@
 const PL_ON = true;
 const PL_PARTS = [];
 const PL_ASSETS = {};
+// Round 4 (23 Dec 2026), speed-11: a part may correct one of the site's own small scripts or stylesheets on its way out:
+// PL_TEXT["/file.js"] = function (text) { return correctedText; }. The file is served as it was unless the function
+// returns a different string (see plFetch). Used by parts/r4-speed.js for the older picture script, /ae-media.js.
+const PL_TEXT = {};
 // ---- part: ax-auction-pages.js ----
 // ===== Page lift, part AX: the three auction explainer pages (22 Dec 2026) =====
 // Pages: /traditional-or-conditional-auction, /auction-guides, /auction-help. They are built by the main Worker's
@@ -199,10 +203,10 @@ function plAxTimeline() {
     '</div><div class="plax-fork">Then the two kinds differ</div><div class="plax-routes">' +
     '<div class="plax-rt plax-rt-t"><div class="plax-rt-h plax-serif">Traditional</div><div role="list">' +
     rs("When bidding ends", "The sale is binding", "Contracts are exchanged there and then.") +
-    rs("The same day", "Deposit and fees paid", "The buyer pays a 10% deposit (minimum £5,000) and our fees.") +
+    rs("By noon the next working day", "Deposit and fees paid", "A holding deposit and our fees by card when bidding ends, then the rest of the deposit, usually 10%.") +
     rs("About 28 days later", "Completion", "", true) + "</div>" + wk('<i class="plax-wk-t" style="width:50%"></i>', key("plax-wk-t", "To completion")) + "</div>" +
     '<div class="plax-rt plax-rt-c"><div class="plax-rt-h plax-serif">Conditional</div><div role="list">' +
-    rs("When bidding ends", "Reservation fee paid", "The highest bidder pays a non-refundable reservation fee on top of the price.") +
+    rs("When bidding ends", "Reservation fee paid", "The highest bidder pays a reservation fee on top of the price.") +
     rs("Within 28 days", "The buyer exchanges contracts", "The deposit is paid when contracts are exchanged.") +
     rs("About 8 weeks from the auction", "Completion", "", true) + "</div>" + wk('<i class="plax-wk-x" style="width:50%"></i><i class="plax-wk-s" style="left:50%;width:50%"></i>', key("plax-wk-x", "To exchange") + key("plax-wk-s", "Then to completion")) + "</div>" +
     "</div></div>";
@@ -493,7 +497,6 @@ const PL_PH_MENU = '<div class="plph-mm"><a class="plph-call" href="' + PL_PH_TE
   '<a class="plph-wa" href="' + PL_PH_WA + '">' + PL_PH_ICON_WA + '<span>WhatsApp us</span></a><p>8am to 6pm, Monday to Saturday</p></div>';
 // The :not(#plph…) parts lift these rules above the site's WhatsApp-green and link rules (which use up to four of them).
 const PL_PH_NOT = ":not(#plph1):not(#plph2):not(#plph3):not(#plph4):not(#plph5)";
-const PL_FT_NOT = ":not(#plft1):not(#plft2):not(#plft3):not(#plft4)";
 const PL_PH_CSS = '<style id="plph-css">' +
   ".hx-panel .plph-mm{display:grid;gap:10px;margin:30px 0 0}" +
   ".hx-panel .plph-mm a" + PL_PH_NOT + "{display:flex!important;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:54px;margin:0!important;padding:0 18px!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:var(--sans,Inter,\"Helvetica Neue\",Arial,sans-serif)!important;font-size:16px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;white-space:nowrap}" +
@@ -511,19 +514,7 @@ const PL_PH_CSS = '<style id="plph-css">' +
   // It is the last fact in the hero, so its tap area grows downwards (to 44 px) without reaching the fact above it.
   "html body .px-facts a.plph-tel" + PL_PH_NOT + "{color:inherit!important;font:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;text-decoration-color:currentColor!important;padding:5px 0 19px;margin:-5px 0 -19px;background:none!important}" +
   "@supports (text-decoration-color:color-mix(in srgb,red 50%,transparent)){html body .px-facts a.plph-tel" + PL_PH_NOT + "{text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)!important}}" +
-  // Footer on wide screens (Thanby 23 Dec 01:36 UTC: "look at the footer its touching the right side of the screen"). The four
-  // link columns were wider than the space beside the brand column, so "Areas we cover" ran past the content edge (and
-  // scrolled sideways at 1366 wide). Here the brand column and gaps are a little narrower, and only the Auctions column may
-  // shrink, so its "Around mid 2027" label drops under "Property auctions" when there isn't room beside it.
-  "@media (min-width:1240px){" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-top{grid-template-columns:minmax(0,320px) minmax(0,1fr)!important;gap:clamp(32px,3vw,44px)!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-cols{gap:clamp(18px,1.7vw,24px)!important;min-width:0!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col{flex:0 0 auto!important;min-width:0!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col:nth-child(2){flex:0 1 auto!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col:nth-child(2) a{white-space:normal!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-areas ul{column-gap:20px!important}" +
-  "}" +
-  "@media (min-width:1240px) and (max-width:1339px){html body footer#ae-foot" + PL_FT_NOT + " .aef-top{grid-template-columns:minmax(0,280px) minmax(0,1fr)!important;gap:32px!important}}" +
+  // The wide-screen footer rules that were here (23 Dec 01:48) are gone: the Restyle block now lays the footer out as a grid.
   "</style>";
 
 // Text for the JSON page template of bundler pages: quotes escaped, "</" written as "<\u002F" (as the growth block does).
@@ -923,7 +914,7 @@ function plR3Route(path, html) {
 // our area", the code is not a real district (B60 Bromsgrove, DY10 Kidderminster, WV16 Bridgnorth and the other real
 // districts next to ours are listed, checked against the data service on 23 Dec 2026) and the shorter district has prices
 // (ST3) does the message add "Did you mean ST3 1?" with a button; nothing loads until it is pressed.
-const PL_R3_PG_REAL = " B40 B48 B49 B50 B60 B61 B80 B95 B96 B97 B98 B99 ST55 WV15 WV16 WV98 WV99 DY10 DY11 DY12 DY13 DY14 CV13 CV36 ";
+const PL_R3_PG_REAL = " B40 B48 B49 B50 B60 B61 B80 B95 B96 B97 B98 B99 ST55 WV15 WV16 WV98 WV99 DY10 DY11 DY12 DY13 DY14 CV13 CV36 SY14 SY15 SY16 SY17 SY18 SY19 SY20 SY21 SY22 SY23 SY24 SY25 ";
 const PL_R3_PG_ALT = "/*plr3-pg*/function plr3Alt(box,v){var m=box.querySelector('.eg-msg'),k=/^([A-Z]{1,2}[0-9])([0-9])$/.exec(v),said=m?m.textContent:'';" +
   "if(!m||!k||'" + PL_R3_PG_REAL + "'.indexOf(' '+v+' ')>=0)return;" +
   "fetch('/price-guide/data?postcode='+encodeURIComponent(k[1])).then(function(x){return x.json()}).then(function(d){if(!d||d.error||m.textContent!==said)return;" +
@@ -1135,16 +1126,1674 @@ PL_PARTS.push(function plR3Run(path, html) {
     return headDone ? done : html;
   } catch (e) { return html; }
 });
+// ---- part: r4-calcstate.js ----
+// Page lift part, round 4 (finding forms-8, 23 Dec 2026): the calculators keep their figures in the address.
+// On /calculators and /calculators/* a small script writes every box that differs from its starting value into the
+// address (history.replaceState, for example ?gc-p=425000&gc-t=ftb) and reads the values back on load. So a refresh,
+// and a link made by "Share this result", show the visitor's own figures instead of the starting example. Back at the
+// starting values the address is clean again; anything unexpected in the address is ignored (a number box only takes a number). The canonical link stays
+// the plain address. The other half of the fix is the Facts fix rule in facts-fix/src/more/r4-share.js.
+const PL_R4CS_JS = "(function(){\n  if(!/^\\/calculators(\\/|$)/.test(location.pathname))return;\n  var RE=/^(gc|sd|sc|av|ab|ry|mg)-[a-z-]+$/,def={},fmt={},t,ready=false;\n  function all(){return [].filter.call(document.querySelectorAll('input[id],select[id]'),function(e){return RE.test(e.id)&&!e.readOnly&&!e.disabled&&e.type!=='hidden'})}\n  function val(e){return e.type==='checkbox'?(e.checked?'1':'0'):String(e.value).replace(/[\\u00a3,\\s]/g,'')}\n  function fire(e,n){e.dispatchEvent(new Event(n,{bubbles:true}))}\n  function write(){if(!ready)return;var q=[];all().forEach(function(e){var v=val(e);if(v!==def[e.id])q.push(e.id+'='+encodeURIComponent(v))});\n    var u=location.pathname+(q.length?'?'+q.join('&'):'')+location.hash;\n    if(u!==location.pathname+location.search+location.hash){try{history.replaceState(history.state,'',u)}catch(x){}}}\n  function later(){clearTimeout(t);t=setTimeout(write,400)}\n  function read(){location.search.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i<1)return;var id=kv.slice(0,i),v;try{v=decodeURIComponent(kv.slice(i+1))}catch(x){return}\n    if(!RE.test(id)||!/^[\\w.\\-]{1,12}$/.test(v))return;var e=document.getElementById(id);if(!e||e.readOnly||e.disabled||e.type==='hidden')return;\n    if(e.type==='checkbox'){if(e.checked!==(v==='1')){e.checked=v==='1';fire(e,'input');fire(e,'change')}}\n    else if(e.tagName==='SELECT'){if([].some.call(e.options,function(o){return o.value===v})){e.value=v;fire(e,'input');fire(e,'change')}}\n    else{if(/^\\d*\\.?\\d*$/.test(def[id]||'')&&!/^\\d+(\\.\\d+)?$/.test(v))return;e.value=fmt[id]&&/^\\d+$/.test(v)?Number(v).toLocaleString('en-GB'):v;fire(e,'input');fire(e,'change')}})}\n  function start(){if(ready)return;all().forEach(function(e){def[e.id]=val(e);fmt[e.id]=/\\d,\\d/.test(e.value)});if(location.search)read();ready=true;\n    document.addEventListener('input',later,true);document.addEventListener('change',later,true);document.addEventListener('click',later,true)}\n  if(document.readyState==='complete')setTimeout(start,300);else window.addEventListener('load',function(){setTimeout(start,300)});\n})();\n";
+const PL_R4CS_V = (() => { let h = 5381; for (let i = 0; i < PL_R4CS_JS.length; i++) h = (h * 33 + PL_R4CS_JS.charCodeAt(i)) >>> 0; return h.toString(36); })();
+PL_ASSETS["/_pl/r4-calcstate.js"] = ["text/javascript; charset=utf-8", PL_R4CS_JS];
+PL_PARTS.push(function plR4CSRun(path, html) {
+  try {
+    if (typeof html !== "string" || !/^\/calculators(\/[a-z0-9-]+)?$/.test(path)) return html;
+    if (html.indexOf("/_pl/r4-calcstate.js") >= 0) return html; // already done
+    const b = html.lastIndexOf("</body>");
+    if (b < 0) return html;
+    return html.slice(0, b) + '<script defer src="/_pl/r4-calcstate.js?v=' + PL_R4CS_V + '"></script>' + html.slice(b);
+  } catch (e) { return html; }
+});
+// ---- part: r4-forms.js ----
+// ---- Page lift, part "r4-forms" (plR4f / PL_R4F_): round 4 form and tool behaviour fixes (23 Dec 2026) ----
+// From the 23 Dec improvement search (finding ids in brackets). Each fix is a small script before </body> (one
+// <script id="plr4f-js"> per page, holding only the pieces that page needs; on the five bundler pages the
+// security-check piece is a second script, id="plr4f-js0", in the loading shell), one small <style id="plr4f-css">
+// on the two kinds of page that need it, and one exact swap of the shared "Swipe to see more" script. Running the
+// part twice changes nothing, a step that is unsure leaves the page as it was, and nothing here sends a form.
+//  1. Swipe hint (speed-12, speed-v1), every page. The inline script that puts "Swipe to see more" above wide tables on
+//     phones watched the whole page and measured every table again after every change to the page, and printed the
+//     hint two or three times when another script had added a class to it. The script is swapped for one that reads
+//     all tables first and writes afterwards, measures again only when a table is added, a table changes size, the
+//     window is resized or the page finishes loading, and knows its own hint whatever classes it has been given.
+//     The swap is exact (only the "how many hidden pixels" number may differ): if the script on the page is not the
+//     one known here, it is left alone. The other Workers copy the page frame, so they get it with the frame.
+//  2. Security check that cannot load (gaps-1), every page with the valuation form (#gf-form), the instant
+//     valuation (#iv-2) and the form on /sell and /probate-property-auction (class lb-form). The form waited 10 to
+//     12 seconds and then asked the visitor to complete a check that was not on
+//     the screen. Now, when the check's script has failed to load, the visitor is told at once to call or WhatsApp
+//     (both are links; the WhatsApp link opens the way the r4-menu part makes every WhatsApp link open); when the wait
+//     ends with no check loaded, the same message replaces the old sentence. The old sentence stays for the case it
+//     fits: the check is on the screen and waiting.
+//  3. /which-route (a11y-8, forms-19, journeys-7): the answers are a named group ("Question 2 of 5" and the
+//     question), so a screen reader reads the question when focus lands on the first answer; the keyboard goes to the
+//     result heading when the result appears and to the first answer after "Start again" or "Back"; and "Our online
+//     auctions start around mid 2027." moves from the small print under the buttons to just under the result
+//     heading, in the same small style.
+//  4. /commercial (journeys-v2): a link to /commercial#gf landed above the form, because the rents table is added
+//     after the browser has jumped. The page now settles on the form until the visitor scrolls, taps or types.
+//  5. /contact, /instruct, /register (forms-6, forms-18, forms-v2, forms-20, forms-17 and links-v1): before a send
+//     the postcode must be a full UK postcode (the valuation form's own pattern and words) and is tidied to
+//     "ST4 5AB"; /contact checks the phone as the valuation form does (/register and /instruct keep their own phone
+//     check); a visit day that is a Sunday or outside the days the date box allows stops the send, with the reason
+//     under the box; an error under a box that has been put right is cleared; /register follows #buyer, #seller and
+//     #auction when only that part of the address changes.
+//  6. /fees and /sell (forms-19): the fee box tells screen readers its new answer about a second after the last
+//     change ("Total fee £3,300. You receive £271,700."), through one hidden status line.
+//  7. Town pages (a11y-10): the hidden tick box behind "Show all postcodes" sits at the foot of the chart beside its
+//     visible label, so the browser scrolls the label and its focus ring into view.
+// UNDO: delete this file (nothing else refers to it).
+
+// ---------- 1. swipe hint ----------
+// The script as the site sends it today, cut at the number of hidden pixels that earn a hint (8, or 24 after r3-fixes).
+const PL_R4F_HINT_A = "(function(){if(window.__aeIpf)return;window.__aeIpf=1;try{var m=window.matchMedia('(max-width:600px)'),t=0;function go(){t=0;var c=document.querySelectorAll('elevenlabs-convai'),b=document.querySelectorAll('table'),i,e,p,has,need;for(i=0;i<c.length;i++){e=c[i];if(m.matches){if(e.getAttribute('variant')!=='tiny')e.setAttribute('variant','tiny')}else if(e.getAttribute('variant')==='tiny')e.removeAttribute('variant')}for(i=0;i<b.length;i++){e=b[i];p=e.previousElementSibling;has=!!p&&p.className==='ae-swipe';need=m.matches&&e.scrollWidth>e.clientWidth+";
+const PL_R4F_HINT_B = ";if(need&&!has){p=document.createElement('p');p.className='ae-swipe';p.setAttribute('aria-hidden','true');p.textContent='Swipe to see more \u2192';e.parentNode.insertBefore(p,e)}else if(!need&&has){p.parentNode.removeChild(p)}}}function q(){if(!t)t=setTimeout(go,150)}new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('resize',q);window.addEventListener('load',q);q()}catch(e){}})();";
+// The replacement. No double quote, backslash or closing tag in it, so the same text is right inside the JSON
+// template of a bundler page. go() reads every table before it writes anything; q() asks for one go() 150ms later.
+const PL_R4F_HINT_NEW_A = "(function(){if(window.__aeIpf)return;window.__aeIpf=1;try{var m=window.matchMedia('(max-width:600px)'),t=0,seen=typeof WeakSet==='function'?new WeakSet():null,ro=seen&&typeof ResizeObserver==='function'?new ResizeObserver(q):null;" +
+  "function mine(p){return !!p&&!!p.classList&&p.classList.contains('ae-swipe')}" +
+  "function go(){t=0;var c=document.querySelectorAll('elevenlabs-convai'),b=document.querySelectorAll('table'),i,e,p,has,w=[];" +
+  "for(i=0;i<c.length;i++){e=c[i];if(m.matches){if(e.getAttribute('variant')!=='tiny')e.setAttribute('variant','tiny')}else if(e.getAttribute('variant')==='tiny')e.removeAttribute('variant')}" +
+  "for(i=0;i<b.length;i++){e=b[i];w.push(m.matches&&e.scrollWidth>e.clientWidth+";
+const PL_R4F_HINT_NEW_B = ");if(ro&&!seen.has(e)){seen.add(e);ro.observe(e)}}" +
+  "for(i=0;i<b.length;i++){e=b[i];p=e.previousElementSibling;has=mine(p);while(has&&mine(p.previousElementSibling))p.parentNode.removeChild(p.previousElementSibling);" +
+  "if(w[i]&&!has){p=document.createElement('p');p.className='ae-swipe';p.setAttribute('aria-hidden','true');p.textContent='Swipe to see more \u2192';e.parentNode.insertBefore(p,e)}else if(!w[i]&&has){p.parentNode.removeChild(p)}}}" +
+  "function q(){if(!t)t=setTimeout(go,150)}" +
+  "function hit(r){for(var i=0;i<r.length;i++){var g=r[i].target,k=g?g.nodeName:'',a=r[i].addedNodes,j,n;if(k==='TBODY'||k==='TR'||k==='TABLE'||k==='THEAD'){q();return}" +
+  "for(j=0;j<a.length;j++){n=a[j];if(n.nodeType===1&&(n.nodeName==='TABLE'||n.nodeName==='ELEVENLABS-CONVAI'||(n.firstElementChild&&n.querySelector('table,elevenlabs-convai')))){q();return}}}}" +
+  "new MutationObserver(hit).observe(document,{childList:true,subtree:true});window.addEventListener('resize',q);window.addEventListener('load',q);q()}catch(e){}})();";
+// at: where the script first starts in the page (from indexOf). Every copy is swapped (a bundler page has two).
+function plR4fHint(html, at) {
+  let out = "", pos = 0, n = 0;
+  while (at >= 0) {
+    const s = at + PL_R4F_HINT_A.length;
+    let e = s;
+    while (e < s + 3 && html.charCodeAt(e) >= 48 && html.charCodeAt(e) <= 57) e++;
+    if (e > s && html.startsWith(PL_R4F_HINT_B, e)) {
+      out += html.slice(pos, at) + PL_R4F_HINT_NEW_A + html.slice(s, e) + PL_R4F_HINT_NEW_B;
+      pos = e + PL_R4F_HINT_B.length;
+      n++;
+    } // else: not the script known here, left as it was
+    at = html.indexOf(PL_R4F_HINT_A, s);
+  }
+  return n ? out + html.slice(pos) : html;
+}
+
+// ---------- 2. the security check could not load ----------
+const PL_R4F_TS_JS = String.raw`(function(){var W=window,D=document;if(W.__plr4fTs)return;W.__plr4fTs=1;
+var OLD='Please complete the security check above the button, then press it again.',bad=0;
+function link(m,h,t){var a=D.createElement('a');a.href=h;a.textContent=t;m.appendChild(a)}
+function put(m){var x=D.createDocumentFragment();x.appendChild(D.createTextNode('We could not run the security check in your browser. Call '));link(x,'tel:+441218150208','0121 815 0208');
+x.appendChild(D.createTextNode(' or '));link(x,'https://wa.me/441218150208','WhatsApp us');x.appendChild(D.createTextNode(' and we will take your details.'));m.textContent='';m.appendChild(x);m.hidden=false;
+try{var r=m.getBoundingClientRect();if(r.top<96||r.bottom>W.innerHeight-12)m.scrollIntoView({block:'center'})}catch(e){}}
+function ours(f){return !!f&&(f.id==='gf-form'||f.id==='iv-2'||(!!f.classList&&f.classList.contains('lb-form')))}
+function box(f){return f.id==='iv-2'?D.getElementById('iv-m2'):f.querySelector('.gf-msg,.lb-msg')}
+function watch(m){if(m.__plr4f||!W.MutationObserver)return;m.__plr4f=1;new MutationObserver(function(){if(m.textContent===OLD&&!W.turnstile){bad=1;put(m)}}).observe(m,{childList:true,characterData:true,subtree:true})}
+W.addEventListener('error',function(e){var s=e&&e.target;if(s&&s.tagName==='SCRIPT'&&String(s.src||'').indexOf('challenges.cloudflare.com/turnstile')>-1)bad=1},true);
+W.addEventListener('submit',function(e){try{var f=e.target;if(!ours(f))return;var m=box(f);if(!m)return;
+if(bad&&!W.turnstile){e.preventDefault();e.stopImmediatePropagation();put(m);return}
+watch(m)}catch(x){}},true)})();`;
+
+// ---------- 3. /which-route ----------
+const PL_R4F_EQ_JS = String.raw`(function(){var D=document,b=D.getElementById('eq-body');if(!b||!window.MutationObserver||b.__plr4f)return;b.__plr4f=1;
+var first=1,WHEN='Our online auctions start around mid 2027.';
+function lost(){var a=D.activeElement;return !a||a===D.body||a===D.documentElement||!a.isConnected}
+function foc(x){try{x.focus({preventScroll:true})}catch(e){try{x.focus()}catch(e2){}}}
+var kb=0;D.addEventListener('keydown',function(){kb=1},true);D.addEventListener('pointerdown',function(){kb=0},true);
+function show(x){try{if(!kb)return;var r=x.getBoundingClientRect(),e=D.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!e||!(e===x||x.contains(e)))x.scrollIntoView({block:'center'})}catch(e2){}}
+function f(){try{var q=b.querySelector('.eq-q'),o=b.querySelector('.eq-opts'),r=b.querySelector('.eq-res'),h,s,n,w,x;
+if(q&&o){if(!q.id)q.id='eq-qh';if(!o.getAttribute('role')){o.setAttribute('role','group');o.setAttribute('aria-labelledby','eq-step '+q.id)}
+if(!first&&lost()){x=o.querySelector('button');if(x){foc(x);show(x)}}}
+if(r){h=r.querySelector('h3');if(h&&!h.hasAttribute('tabindex')){h.setAttribute('tabindex','-1');
+s=r.querySelector('p.eq-small');n=s&&s.firstChild;
+if(n&&n.nodeType===3&&n.nodeValue.indexOf(WHEN)===0&&!r.querySelector('.plr4f-when')){w=D.createElement('p');w.className='eq-small plr4f-when';w.textContent=WHEN;h.parentNode.insertBefore(w,h.nextSibling);n.nodeValue=n.nodeValue.slice(WHEN.length).replace(/^\s+/,'')}
+if(!first&&lost())foc(h)}}
+first=0}catch(e){}}
+new MutationObserver(f).observe(b,{childList:true});f()})();`;
+
+// ---------- 4. /commercial#gf ----------
+const PL_R4F_HASH_JS = String.raw`(function(){var W=window,D=document;if(W.__plr4fHash)return;W.__plr4fHash=1;var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+if(!/^[A-Za-z][A-Za-z0-9_-]{0,60}$/.test(h))return;try{var nv=W.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type&&nv.type!=='navigate')return}catch(e){}var moved=0,ro=null;
+function stop(){moved=1;if(ro){try{ro.disconnect()}catch(e){}ro=null}}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){W.addEventListener(t,stop,{passive:true,once:true})});
+function go(){var e=D.getElementById(h);if(moved||!e)return;var m=(parseFloat(getComputedStyle(e).scrollMarginTop)||0)+(parseFloat(getComputedStyle(D.documentElement).scrollPaddingTop)||0),r=e.getBoundingClientRect().top;if(Math.abs(r-m)>24)e.scrollIntoView()}
+setTimeout(go,350);setTimeout(go,1200);W.addEventListener('load',function(){go();setTimeout(go,600)});
+try{if(W.ResizeObserver&&D.body){ro=new ResizeObserver(function(){setTimeout(go,60)});ro.observe(D.body)}}catch(e){}
+setTimeout(stop,10000)})();`;
+
+// ---------- 5. /contact, /instruct, /register ----------
+const PL_R4F_FORM_JS = String.raw`(function(){var W=window,D=document;if(W.__plr4fFm)return;W.__plr4fFm=1;
+var FORMS='form.rg-form,#bj-instruct,#aec-form',WRAP='.rg-f,.bj-ff,.aec-ff',MSG='.rg-err,em',EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/,
+PC=/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/,PCMSG='Please enter the full postcode of the property, for example ST4 5AB.';
+function wrap(i){return i&&i.closest?i.closest(WRAP):null}
+function note(w){return w?w.querySelector(MSG):null}
+[].forEach.call(D.querySelectorAll(FORMS),function(f){[].forEach.call(f.querySelectorAll(MSG),function(m){m.__o=m.textContent})});
+function mark(i,msg){var w=wrap(i),m=note(w);if(w)w.classList.add('bad');if(m&&msg)m.textContent=msg;i.setAttribute('aria-invalid','true')}
+var day=D.getElementById('s-vday'),dw=wrap(day),dm=note(dw),SUN=dm?dm.textContent:'';
+function days(){var n=60;try{var p=day.max.split('-'),t=new Date();n=Math.round((new Date(+p[0],p[1]-1,+p[2])-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)||60}catch(e){}return n}
+function dayBad(){if(!day||!day.value)return '';var p=day.value.split('-');if(p.length!==3)return '';
+if((day.min&&day.value<day.min)||(day.max&&day.value>day.max))return 'out';return new Date(+p[0],p[1]-1,+p[2]).getDay()===0?'sun':''}
+function dayShow(){var b=dayBad();if(dw)dw.classList.toggle('bad',!!b);if(dm){dm.textContent=b==='out'?'Please pick a day within the next '+days()+' days, Monday to Saturday.':SUN;dm.style.display=b?'block':''}
+if(b)day.setAttribute('aria-invalid','true');else day.removeAttribute('aria-invalid');return b}
+if(day&&dw)day.addEventListener('change',dayShow);
+W.addEventListener('submit',function(e){try{var f=e.target;if(!f||!f.matches||!f.matches(FORMS))return;
+if(f.id==='aec-form'){var c=f.querySelector('input[name=topic]:checked');if(c&&c.value==='else')return}
+var stop=false,ph=f.querySelector('input[name=phone]'),pc=f.querySelector('input[name=postcode]'),n,x;
+[].forEach.call(f.querySelectorAll('[required]'),function(i){if(i.disabled)return;var w=wrap(i),m=note(w),v=String(i.value||'').trim();if(!w)return;
+if(m&&m.__o!=null)m.textContent=m.__o;w.classList.toggle('bad',!v||(i.type==='email'&&!EMAIL.test(v)));i.removeAttribute('aria-invalid')});
+if(ph&&!ph.disabled&&ph.value.trim()){n=ph.value.replace(/\D/g,'').length;
+if(f.id==='aec-form'){if(n<10){mark(ph,'Please check your phone number.');stop=true}}
+else if(n<10||n>15){mark(ph,'Please enter a full phone number, including the area code.');stop=true}}
+if(pc&&!pc.disabled&&pc.value.trim()){x=pc.value.trim();
+if(PC.test(x)){x=x.toUpperCase().replace(/\s+/g,'');pc.value=x.slice(0,-3)+' '+x.slice(-3)}else{mark(pc,PCMSG);stop=true}}
+if(day&&dw&&f.contains(day)&&dayShow())stop=true;
+if(stop){e.preventDefault();e.stopImmediatePropagation();var first=f.querySelector('.bad input:not([disabled]),.bad select:not([disabled]),.bad textarea:not([disabled])');if(first)first.focus()}}catch(x){}},true);
+W.addEventListener('hashchange',function(){try{var h=(location.hash||'').slice(1);if(['buyer','seller','auction'].indexOf(h)<0)return;var b=D.querySelector('.rg-tab[data-t='+h+']');if(!b)return;
+if(b.getAttribute('aria-selected')!=='true')b.click();b.scrollIntoView({block:'center'})}catch(e){}})})();`;
+
+// ---------- 6. /fees and /sell: the fee box says its new answer ----------
+const PL_R4F_FEE_JS = String.raw`(function(){var W=window,D=document;if(W.__plr4fFee)return;W.__plr4fFee=1;
+var SEL='input[aria-label="Price in pounds"],input[aria-label="Expected sale price in pounds"]',t=0;
+function sec(){var i=D.querySelector(SEL);return i&&i.closest?i.closest('section'):null}
+function live(s){var l=D.getElementById('plr4f-fee');if(l&&!s.contains(l)){l.parentNode.removeChild(l);l=null}
+if(!l){l=D.createElement('p');l.id='plr4f-fee';l.setAttribute('role','status');l.setAttribute('aria-live','polite');l.style.cssText='position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';s.appendChild(l)}return l}
+function say(){try{var s=sec();if(!s)return;var l=live(s),was=l.textContent,x,a,b,o;x=String(s.innerText||'').replace(/\s+/g,' ');if(was)x=x.split(was).join(' ');
+a=/Total fee\s*(-?\u00a3-?[\d,]+)/.exec(x);b=/You receive\s*(-?\u00a3-?[\d,]+)/.exec(x);o=b?((a?'Total fee '+a[1]+'. ':'')+'You receive '+b[1]+'.'):'';
+if(o!==was)l.textContent=o}catch(e){}}
+function later(e){try{var x=e.target,s=sec();if(!s||!x||!s.contains(x))return;if(e.type==='click'&&!(x.closest&&x.closest('button')))return;live(s);clearTimeout(t);t=setTimeout(say,900)}catch(e2){}}
+D.addEventListener('input',later);D.addEventListener('click',later)})();`;
+
+// ---------- CSS ----------
+// /which-route: no focus ring on the result heading (focus is put there for screen readers; it is not a control: the
+// same as the site does for #po2-main after the skip link), and
+// the spacing of the "mid 2027" line under it. Town pages: the hidden "Show all postcodes" tick box goes to the foot
+// of the chart, where its visible label is.
+const PL_R4F_CSS_EQ = "html .eq .eq-res h3:focus,html .eq .eq-res h3:focus-visible{outline:none!important;box-shadow:none!important}.eq .eq-res p.eq-small.plr4f-when{margin:-6px 0 16px}";
+const PL_R4F_CSS_TOWN = "figure.cltw:has(>input.cltw-tg){position:relative}figure.cltw>input.cltw-tg{top:auto!important;bottom:0!important;left:0!important}";
+
+// Text for the JSON page template of bundler pages: quotes escaped, "</" written as "<\u002F".
+function plR4fTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+// Where the bundler page's JSON template starts and ends ([-1, -1] on every other page).
+function plR4fTplSpan(html) {
+  const open = '<script type="__bundler/template">', a = html.indexOf(open);
+  if (a < 0) return [-1, -1];
+  const z = html.indexOf("</script>", a);
+  return z < 0 ? [-1, -1] : [a + open.length, z];
+}
+// Puts a script before the end of the page. On a bundler page (span = its template) it goes at the end of the JSON
+// template, whose scripts run once the real page has replaced the loading shell; on every other page before the
+// last </body>.
+function plR4fBody(html, add, span) {
+  if (span[0] >= 0) {
+    const b = html.lastIndexOf("<\\u002Fbody>", span[1]);
+    if (b > span[0]) return html.slice(0, b) + plR4fTpl(add) + html.slice(b);
+  }
+  const b = html.lastIndexOf("</body>");
+  return b < 0 ? html : html.slice(0, b) + add + html.slice(b);
+}
+
+// Speed: this runs on every page view, so the page is searched as little as possible. The swipe-hint script sits in
+// the footer; everything this part adds to the body comes after it, so "already done" is looked for from there on,
+// and the form is looked for in the body only. A bundler page is known by the loader named in its first lines.
+PL_PARTS.push(function plR4fRun(path, html) {
+  try {
+    if (typeof html !== "string") return html;
+    const head = html.indexOf("</head>");
+    if (head < 0) return html;
+    let out = html, at = html.indexOf(PL_R4F_HINT_A);
+    if (at >= 0) { try { const o = plR4fHint(html, at); if (typeof o === "string" && o.length > html.length / 2) out = o; } catch (e) { out = html; } }
+    else at = html.indexOf(PL_R4F_HINT_NEW_A);
+    if (html.indexOf("plr4f-js", at < 0 ? 0 : at) >= 0) return out; // already done
+    const p = typeof path === "string" && path.length > 1 ? path.replace(/\/+$/, "") : "/";
+    const bundler = html.lastIndexOf("__bundler", 8192) >= 0;
+    const js = [];
+    let css = "";
+    // The forms that wait for the security check: the valuation form (#gf-form), the instant valuation (#iv-2) and
+    // the form on /sell and the probate auction page (given the class lb-form by its own script).
+    const lb = bundler && (html.lastIndexOf("lb-form", 8192) >= 0 || ((p === "/sell" || p === "/probate-property-auction") && html.indexOf("lb-form", 8192) >= 0));
+    const ts = lb || html.indexOf('id="gf-form"', head) >= 0 || (bundler && html.indexOf('id=\\"gf-form\\"', head) >= 0) || (p === "/instant-valuation" && html.indexOf('id="iv-2"', head) >= 0);
+    if (ts && !bundler) js.push(PL_R4F_TS_JS);
+    if (p === "/which-route" && html.indexOf('id="eq-body"', head) >= 0) { js.push(PL_R4F_EQ_JS); css += PL_R4F_CSS_EQ; }
+    if (p === "/commercial") js.push(PL_R4F_HASH_JS);
+    if (p === "/contact" || p === "/instruct" || p === "/register") js.push(PL_R4F_FORM_JS);
+    if (p === "/fees" || p === "/sell") js.push(PL_R4F_FEE_JS);
+    if (/^\/estate-agents-[a-z-]+$/.test(p)) css += PL_R4F_CSS_TOWN;
+    if (ts && bundler) {
+      // On a bundler page the security-check piece goes in the loading shell, not in the page template: it only
+      // listens on the window (which outlives the swap of the page) and it has to be listening before the form's own
+      // script, which starts inside the template.
+      const b = out.lastIndexOf("</body>");
+      if (b >= 0) out = out.slice(0, b) + '<script id="plr4f-js0">' + PL_R4F_TS_JS + "</script>" + out.slice(b);
+      else js.unshift(PL_R4F_TS_JS);
+    }
+    if (js.length) {
+      const o = plR4fBody(out, '<script id="plr4f-js">' + js.join("\n") + "</script>", bundler ? plR4fTplSpan(out) : [-1, -1]);
+      if (o.length > out.length) out = o;
+    }
+    // the style goes at the end of the head (the head comes before everything changed above, so "head" still points at it)
+    if (css && html.lastIndexOf("plr4f-css", head) < 0 && out.startsWith("</head>", head)) out = out.slice(0, head) + '<style id="plr4f-css">' + css + "</style>" + out.slice(head);
+    return out;
+  } catch (e) { return html; }
+});
+// ---- part: r4-menu.js ----
+// ---- Page lift, part "r4-menu" (plR4m / PL_R4M_): round 4 fixes to the shared header (23 Dec 2026) ----
+// Header menus, phone menu, search overlay and skip links: keyboard and touch behaviour. Nothing here restyles the
+// header. The site's own header script (the one that starts "if(window.__rs)return", inline on most pages and
+// /_po2/b1sdwxs0.*.js on the rest) still opens and closes everything; this part only adds listeners on the document
+// that put right what that script leaves behind. One <style id="plr4m-css"> goes in the head and one
+// <script id="plr4m-js"> before </body>. The other Workers (reports, news, auction platform, accounts, listings) copy
+// the head and the tail of a main-site page (/glossary or /register), so both reach their pages too.
+//  1. wide-9, a11y-2  Computer menus: a menu that the Tab key opened closes when focus moves on (the last one, Contact,
+//               stayed open over the page), and Escape inside an open menu closes it and puts focus on its menu word.
+//  2. wide-10   Large touch screens (1261px and wider): the first tap on a menu word opens its menu, the second tap
+//               follows the link, a tap elsewhere closes it. Mouse and keyboard are left alone.
+//  3. a11y-5    While the search or the phone menu is open the Tab key stays inside it (it used to wander into the
+//               covered page). Escape puts focus back on the Menu or Search button. The search filter buttons say
+//               which one is chosen (aria-pressed). When the round wraps, the item that takes focus is brought into
+//               view by scrolling the menu (#hx-panel) or the search results (.hx-search-in) only, to the middle as
+//               the browser does for the Tab key (show()); the page behind is never scrolled.
+//  4. phone-8   Screens 340px wide or less: the page behind the open phone menu no longer scrolls.
+//  5. phone-9   The five older pages that redraw themselves (/fees, /sell, /probate-property-auction,
+//               /property-auction-solihull, /lot-14-32-lode-lane-solihull): the page behind the open search is locked
+//               like everywhere else. Cause: the header script keeps the first <html> element, which those pages
+//               replace, so its "hx-searching" class never reached the page. The class is now kept in step with the
+//               search (and "hx-open" with the phone menu) on the live <html> element.
+//  6. phone-10  The chat button and its label are hidden while the phone menu or the search is open and come back
+//               when it closes (the same rule the old menu had).
+//  7. gaps-9    Back to a page that was left through the phone menu (browser back cache): the menu is closed.
+//  8. a11y-3, links-3  "Skip to content" on pages of the other Workers: when the link's target is missing, the page's
+//               <main> gets it (id and tabindex="-1").
+//  9. a11y-4    The five older pages had no skip link and no marked main area: both are added, in both copies of
+//               the page (plain HTML and the JSON template it redraws from).
+// 10. journeys-18  Every WhatsApp link opens the same way: in the same tab, which is what most of them did already
+//               (on 30 pages at phone width 110 of the 140 a visitor can reach; the form buttons were the exception).
+//               To make them all open a new tab instead, set PL_R4M_WA_NEW_TAB to true.
+// Bundler pages: the script listens on document and window only, so it keeps working after the page swaps its
+// <html> element. Running the part twice changes nothing. UNDO: delete this file (nothing else refers to it).
+const PL_R4M_WA_NEW_TAB = false;
+const PL_R4M_OLD_PAGES = ["/fees", "/sell", "/probate-property-auction", "/property-auction-solihull", "/lot-14-32-lode-lane-solihull"];
+const PL_R4M_CHAT = ["elevenlabs-convai", ".ae-chat-ph", ".ae-chat-tip", ".ae-chat-fail"];
+const PL_R4M_CSS = '<style id="plr4m-css">' +
+  // 1. a menu closed with Escape stays closed while focus is still on its menu word
+  "html.rs .nv-i.plr4m-esc .nv-p{display:none!important}" +
+  // 2. a menu opened by a tap: the same four rules the site has for its own "on" class (the site script takes "on"
+  //    off again when the browser reports the pointer gone, which on a touch screen can be straight after the tap)
+  "html.rs .nv-i.plr4m-tap .nv-p{display:grid;opacity:1;transform:none}" +
+  "html.rs .nv-i.plr4m-tap .nv-h::after{transform:scaleX(1)}" +
+  "html.rs .nv-i.plr4m-tap .nv-h i{transform:translateY(1px) rotate(225deg)}" +
+  "html.rs .nv-i.plr4m-tap a.nv-h{text-decoration:none!important}" +
+  // 4. small phones: a page rule (html,body{overflow-x:clip} at 340px and less) stopped the menu's own lock reaching the screen
+  "@media (max-width:340px){html.rs.hx-open{overflow:hidden}}" +
+  // 4, 5. a swipe past the end of the menu or of the search results does not move the page behind
+  "html.rs .hx-panel,html.rs .hx-search-in{overscroll-behavior:contain}" +
+  // 6. the chat button sits out while the phone menu or the search covers the page
+  PL_R4M_CHAT.map((s) => "html.hx-open " + s + ",html.hx-searching " + s).join(",") + "{visibility:hidden!important}" +
+  "</style>";
+// The script. Plain ES5, no "</" inside it, listeners on document and window only.
+const PL_R4M_JS = '<script id="plr4m-js">' + `(function(){
+var W=window,D=document;
+if(W.__plR4m)return;
+W.__plR4m=1;
+var NI="#hx-hdr .nv-i",WA=${PL_R4M_WA_NEW_TAB ? 1 : 0},tap=null,tt=0,
+FOC='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+function g(i){return D.getElementById(i)}
+function all(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+function up(t,s){return t&&t.closest?t.closest(s):null}
+function vis(x){return !!x&&!!x.getClientRects().length&&getComputedStyle(x).visibility!=="hidden"}
+function lost(a,box){return !a||a===D.body||a===D.documentElement||box.contains(a)||!vis(a)}
+function go(x){try{x.focus({preventScroll:true})}catch(e){}}
+function show(x){
+var e=up(x,"#hx-panel,#hx-search .hx-search-in"),r,q,a,b;
+if(!e)return;
+r=x.getBoundingClientRect();q=e.getBoundingClientRect();
+a=Math.max(q.top,0);b=Math.min(q.bottom,W.innerHeight);
+if(r.top<a||r.bottom>b)e.scrollTop+=(r.top+r.bottom-a-b)/2;
+}
+function skip(){
+var a=D.querySelector("a.po2-skip"),h=a&&a.getAttribute("href"),m;
+if(!h||h.charAt(0)!=="#"||h.length<2||g(h.slice(1)))return;
+m=D.querySelector("main,[role=main]");
+if(!m)return;
+if(m.id)a.setAttribute("href","#"+m.id);else m.id=h.slice(1);
+if(!m.hasAttribute("tabindex"))m.setAttribute("tabindex","-1");
+}
+function press(){
+all("#hx-search .hx-search-tabs button").forEach(function(b){
+var v=b.classList.contains("on")?"true":"false";
+if(b.getAttribute("aria-pressed")!==v)b.setAttribute("aria-pressed",v);
+});
+}
+function sync(){
+var c=D.documentElement.classList,p=g("hx-panel"),s=g("hx-search");
+if(p&&c.contains("hx-open")===p.hidden)c.toggle("hx-open",!p.hidden);
+if(!s)return;
+if(c.contains("hx-searching")===s.hidden)c.toggle("hx-searching",!s.hidden);
+if(s.hidden)return;
+if(!s.__plR4m&&W.MutationObserver){
+s.__plR4m=1;
+new MutationObserver(press).observe(s,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+}
+press();
+}
+function loop(){
+var s=g("hx-search"),p=g("hx-panel"),h=g("hx-hdr");
+if(s&&!s.hidden&&vis(s))return all(FOC,s).filter(vis);
+if(p&&!p.hidden&&vis(p))return (h?all(FOC,h):[]).concat(all(FOC,p)).filter(vis);
+return null;
+}
+function untap(keep){
+all(NI+".plr4m-tap").forEach(function(x){if(x!==keep)x.classList.remove("plr4m-tap")});
+}
+function esc(it,a){
+var h=it.querySelector(".nv-h");
+it.classList.add("plr4m-esc");
+if(h&&a!==h)go(h);
+it.classList.remove("on");
+}
+D.addEventListener("focusin",function(e){
+var it=up(e.target,NI),from=e.relatedTarget;
+untap(it);
+all(NI+".on,"+NI+".plr4m-esc").forEach(function(x){
+if(x!==it){x.classList.remove("on");x.classList.remove("plr4m-esc")}
+else if(!(from&&x.contains(from)))x.classList.remove("plr4m-esc");
+});
+});
+D.addEventListener("focusout",function(e){
+var it=up(e.target,NI);
+if(it&&!e.relatedTarget)it.classList.remove("on");
+});
+D.addEventListener("mouseover",function(e){
+var it=up(e.target,NI);
+if(!it)return;
+it.classList.remove("plr4m-esc");
+if(Date.now()-tt>800)untap(it);
+});
+D.addEventListener("keydown",function(e){
+var a=D.activeElement,f,i,z,it,p,s,po,so;
+tap=null;
+if(e.key==="Tab"){
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+f=loop();
+if(!f||!f.length)return;
+i=f.indexOf(a);z=f.length-1;
+if(i<0||(e.shiftKey?i===0:i===z)){e.preventDefault();a=f[e.shiftKey?z:0];go(a);try{show(a)}catch(x){}}
+}else if(e.key==="Escape"){
+p=g("hx-panel");s=g("hx-search");po=p&&!p.hidden;so=s&&!s.hidden;
+it=up(a,NI);
+if(it)esc(it,a);
+untap(null);
+setTimeout(function(){
+var b=D.activeElement,m=D.querySelector("#hx-hdr .hx-menu"),k=D.querySelector("#hx-hdr .hx-srch");
+if(po&&p.hidden&&lost(b,p)&&vis(m))go(m);
+else if(so&&s.hidden&&lost(b,s)&&vis(k))go(k);
+sync();
+},0);
+}
+},true);
+D.addEventListener("pointerdown",function(e){
+var it=up(e.target,NI),h,p;
+tap=null;
+untap(it);
+if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
+tt=Date.now();
+if(!it){all(NI+".on").forEach(function(x){x.classList.remove("on")});return}
+h=up(e.target,".nv-h");p=it.querySelector(".nv-p");
+if(h&&p&&h.parentNode===it)tap={it:it,was:getComputedStyle(p).display!=="none"};
+},true);
+D.addEventListener("click",function(e){
+var k=tap,h,a;
+tap=null;
+if(k&&!k.was){
+h=up(e.target,".nv-h");
+if(h&&h.parentNode===k.it){
+e.preventDefault();
+k.it.classList.remove("plr4m-esc");
+k.it.classList.add("plr4m-tap");
+untap(k.it);
+}
+}
+a=up(e.target,'a[href^="https://wa.me/"]');
+if(a){
+if(WA){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}
+else if(a.hasAttribute("target"))a.removeAttribute("target");
+}
+setTimeout(sync,0);
+},true);
+W.addEventListener("pageshow",function(e){
+if(!e.persisted)return;
+var p=g("hx-panel"),m=D.querySelector("#hx-hdr .hx-menu"),a=D.activeElement,it=up(a,NI);
+if(p&&!p.hidden){
+p.hidden=true;
+if(m)m.setAttribute("aria-expanded","false");
+if(lost(a,p)&&vis(m))go(m);
+}
+all(NI+".on").forEach(function(x){x.classList.remove("on")});
+untap(null);
+if(it)esc(it,a);
+sync();
+});
+try{skip()}catch(e){}
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){try{skip()}catch(e){}});
+})();`.replace(/\n\s*/g, "\n") + "</script>";
+
+// Text for the JSON page template of bundler pages: quotes escaped, "</" written as "<\u002F" (as the other parts do).
+function plR4mTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+
+// 9. The older pages: a skip link as the first thing in the body, and the content block marked as the main area.
+// Each anchor text is on the page exactly once per copy (plain HTML before the template, escaped inside it); a copy
+// that does not have both anchors exactly once is left alone, so a skip link never appears without its target.
+const PL_R4M_SKIP = '<a class="po2-skip" href="#po2-main">Skip to content</a>';
+const PL_R4M_MAIN = ' id="po2-main" role="main" tabindex="-1"';
+// [anchor text, how far into it the new text goes, new text]
+const PL_R4M_ANCHORS = [
+  ['<body><header class="hx-hdr', 6, PL_R4M_SKIP],
+  ['<div class="ae-page" style="position:relative;', 20, PL_R4M_MAIN],
+];
+const PL_R4M_ANCHORS_TPL = PL_R4M_ANCHORS.map(([a, n, t]) => [plR4mTpl(a), plR4mTpl(a.slice(0, n)).length, plR4mTpl(t)]);
+// Returns the insertions [[position, text], ...] for one copy: from..to is the part of the page that holds it.
+function plR4mOld(html, anchors, from, to) {
+  const out = [];
+  for (const [a, n, t] of anchors) {
+    const i = html.indexOf(a, from);
+    if (i < 0 || i >= to) return [];
+    const j = html.indexOf(a, i + 1);
+    if (j >= 0 && j < to) return [];
+    out.push([i + n, t]);
+  }
+  return out;
+}
+
+PL_PARTS.push(function plR4mRun(path, html) {
+  try {
+    if (typeof html !== "string") return html;
+    const h = html.indexOf("</head>"), b = html.lastIndexOf("</body>");
+    if (h < 0 || b < h) return html;
+    if (html.lastIndexOf('id="plr4m-css"', h) >= 0) return html; // already done
+    if (html.indexOf('id="hx-hdr"', h) < 0) return html; // not a page with the shared header
+    // every change is an insertion at a place found in the page as it came in; the page is put together once at the end
+    const ins = [[h, PL_R4M_CSS], [b, PL_R4M_JS]];
+    // bundler pages: the same style in the head of the JSON template (the script is not needed there: its listeners
+    // are on document and window, which the redraw keeps)
+    const t = html.indexOf('<script type="__bundler/template">', h);
+    const te = t < 0 ? -1 : html.indexOf("</script>", t);
+    if (t >= 0 && te > t) {
+      const th = html.indexOf("<\\u002Fhead>", t);
+      if (th >= 0 && th < te) ins.push([th, plR4mTpl(PL_R4M_CSS)]);
+    }
+    const p = typeof path === "string" && path.length > 1 ? path.replace(/\/+$/, "") : "/";
+    if (PL_R4M_OLD_PAGES.indexOf(p) >= 0 && t >= 0 && te > t && html.indexOf("<main") < 0 && html.indexOf('class="po2-skip"') < 0 && html.indexOf('class=\\"po2-skip\\"') < 0) {
+      for (const x of plR4mOld(html, PL_R4M_ANCHORS, h, t)) ins.push(x);
+      for (const x of plR4mOld(html, PL_R4M_ANCHORS_TPL, t, te)) ins.push(x);
+    }
+    ins.sort((x, y) => x[0] - y[0]);
+    const parts = [];
+    let last = 0;
+    for (const [at, text] of ins) { parts.push(html.slice(last, at), text); last = at; }
+    parts.push(html.slice(last));
+    return parts.join("");
+  } catch (e) { return html; }
+});
+// ---- part: r4-phone.js ----
+// ---- Page lift, part "r4-phone" (plR4p / PL_R4P_): round 4 phone layout, contrast and small repairs (23 Dec 2026) ----
+// From the 23 Dec search (records in ns/all-verified.json; ids beside each fix). One <style id="plr4p-css"> in the head of
+// every page (both copies of a bundler page). The other Workers copy the main site's head, so the rules marked
+// "all Workers" reach their pages too. Every step is idempotent (marker "plr4p"), never throws (a step that fails leaves
+// the page as it was) and only touches the pages named beside it.
+//  1. a11y-1, phone-1, wide-v1 (all Workers): on about 250 postcode-district price pages and small-place agent pages
+//     the 7 to 11 fold-out sections added by the live-data script (/ae-data/site.js) copied the fade-in start class
+//     "po2-r" from the fold beside them, and nothing ever faded them in: a blank white band 500 to 800px tall. This is
+//     the safety net (the cure is in the data service): a data section that carries the waiting class simply shows.
+//  2. phone-2   /guides/: the "Read the guide" button was a fixed 326px wide and stuck out of its box on phones under
+//     382px (the page slid sideways at 341 to 366px, the button was cut off at 320px). It now fits the box.
+//  3. phone-5, links-11 (all Workers): a link to a #section landed with the heading half under the fixed header when the
+//     section had not faded in yet (direct loads such as /auctions#a2, and the first tap of a contents link).
+//  4. a11y-7    /accessibility (any page with the dark ".cta" band): the phone number linked by the phone part was dark
+//     blue on near-black (1.6 to 1). It takes the colour of the words beside it (9.9 to 1) and an underline.
+//  5. gaps-3 (all Workers) Windows high-contrast mode: chart bars, the calculator sliders, the instant valuation
+//     progress bar, the two lines of the phone menu button and the chat button were painted in the page colour and
+//     vanished; a chosen answer looked like the others; solid buttons lost their box. All inside
+//     @media (forced-colors:active), so no other visitor sees any change.
+//  6. phone-15  Six pages (/auctions and five guides) on 320 to 340px phones: a three-column table was 1 to 18px wider
+//     than its box with no swipe hint, so the last column was cut ("CONDITIONA"). Table text is one step smaller there.
+//  7. phone-16  /lot-14-32-lode-lane-solihull on 320px phones: the guide price ran under the "Buyer fee" box and two
+//     facts touched their answers ("FormatOnline, phone and proxy").
+//  8. phone-18  Four bits of cut text on phones. The search hint (every page; script #plr4p-hint, which the other
+//     Workers copy with the page foot); the email address in the side box of about 15 pages, on /legal and on
+//     /contact; the chosen answer "No, please arrange a valuation" on /instruct, now "No, please arrange one" (the
+//     office sees that wording in the enquiry). The areas hint on /account/create belongs to the accounts Worker.
+//  9. phone-14  Eight kinds of small text link (home page text links, "See all sold homes", "Change the exact
+//     figures", the /guides/ PDF link, the /contact links, two kinds of breadcrumb) get a taller tap area that cannot
+//     be seen. Touch screens and widths up to 860px only.
+// 10. a11y-17 (all Workers) the pale grey "Too few adverts" notes in the /local-data tables are darker.
+// 11. a11y-15 (all Workers) underlines for links that only a slightly different dark colour told apart.
+// 12. a11y-16  the "page not found" page: dark writing on its two green WhatsApp buttons, as on every other page.
+// 13. left-badges (round 3 left-over)  about 28 guides: a number badge beside only one or two section headings.
+// 14. left-faq-twice (round 3 left-over)  /property-auction-stoke-on-trent: its two question blocks become one.
+// 15. left-sold-headings (round 3 left-over)  seven town pages: the sold strip no longer names another town.
+// UNDO: delete this file (nothing else refers to it).
+// one step above the r3-fixes rules for the same tables (its prefix plus one more :not)
+const PL_R4P_X = "html body:not(#plr3a):not(#plr3b):not(#plr3c):not(#plr4p)";
+const PL_R4P_T = PL_R4P_X + " table.plr3-fit:not(.plr3-c4)";
+const PL_R4P_CSS =
+  // 1. data sections (.ae-d is only ever made by the live-data script, so the fade-in script never watches them)
+  ".ae-d.po2-r{opacity:1!important;translate:none!important}" +
+  // 2. /guides/: the button row of the "Our auction buying guide" box may shrink to the box
+  "@media (max-width:700px){html.rs .hb-abg>div.hb-abg-act{max-width:100%;min-width:0}}" +
+  // 3. jumps to a section that has not faded in yet: it sits 24px low and slides up afterwards, so it gets 24px more
+  //    room (zero specificity: every existing scroll-margin rule still wins)
+  //    The section named in the address itself does not slide at all, so the browser's own jump (which may run more
+  //    than once while the page loads) always finds it in its final place. The two rules never both apply.
+  ".po2-r:target{translate:none!important}" +
+  ".po2-r:has(:target){translate:none!important}" +
+  "@media (prefers-reduced-motion:no-preference){:where(html.po2-m) :where(.po2-r:not(.po2-in):not(:target)),:where(html.po2-m) :where(.po2-r:not(.po2-in)) :where([id]:not(:target)){scroll-margin-top:24px}}" +
+  //    Between 861 and 1199px wide the fixed header is 86px tall but the page left only 84px for it (72px header
+  //    below that, 108px left above): 98px there, so a heading rests 12px clear as it does on phones.
+  "@media (min-width:861px) and (max-width:1199px){html:root:not(#plr4p){scroll-padding-top:98px}}" +
+  // 4. the linked phone number in the dark "Need a hand?" band (the phone part's link had no colour for dark bands)
+  "html body .cta a.plph-tel-t{color:#C6CDD4!important;text-decoration:underline!important;text-underline-offset:3px}" +
+  // 6. fitted tables (r3-fixes, item 7) on phones 340px wide or less: one step smaller so the last column is not cut
+  "@media (max-width:340px){" +
+    PL_R4P_T + "{font-size:13px!important}" +
+    PL_R4P_T + " th," + PL_R4P_T + " td{padding:9px 4px!important}" +
+    PL_R4P_T + " th:first-child," + PL_R4P_T + " td:first-child{padding-left:8px!important}" +
+    PL_R4P_T + " th:last-child," + PL_R4P_T + " td:last-child{padding-right:8px!important}" +
+    PL_R4P_T + " thead th," + PL_R4P_T + " tr.plr3-hd>th{letter-spacing:0!important;font-size:11px!important}" +
+  "}" +
+  // 8. the email address broke before its last letters ("...co.u" / "k") on the narrowest phones: a touch smaller there
+  "@media (max-width:340px){html.rs aside.side .box a[href^='mailto:']{font-size:14px}html.rs .prose li>a[href^='mailto:']{font-size:15px}}" +
+  "@media (max-width:359px){html.rs .aec-ways li>a[href^='mailto:']{font-size:4.4vw}}" +
+  // 10. a11y-17 (all Workers): the grey "Too few adverts" notes in the /local-data tables were 3 to 1 on white; 5.8 to 1
+  ".tp-na{color:#5C6773!important}" +
+  // 11. a11y-15 (all Workers): links that differed from the words beside them only by a slightly different dark colour
+  //     get an underline: the breadcrumbs on the auction and listings pages, the phone link on /auctions/appraisal, the
+  //     link in the /local-data warning note and the "privacy notice" link under the main-site forms
+  ".au-crumb a,.au-ap-talk a,.tp-warn a,.ae-page form a[href=\"/privacy\"]{text-decoration:underline!important;text-underline-offset:3px}" +
+  // 9. small stand-alone text links: a taller tap area that cannot be seen (an empty layer 10 or 12px above and below
+  //    the words), on touch screens and phone widths only so a mouse pointer behaves as before
+  "@media (pointer:coarse),(max-width:860px){" +
+    "html.rs :is(.px-head>a,.hx-hero-in>a.hx-cta,p.hx-links>a,a.hb-abg-pdf,.aec-ways li>a,details.gc-fine>summary,.hb-crumbs>a,nav.cs-crumbs>a){position:relative}" +
+    "html.rs :is(.px-head>a,.hx-hero-in>a.hx-cta,p.hx-links>a,a.hb-abg-pdf,.aec-ways li>a,details.gc-fine>summary,.hb-crumbs>a,nav.cs-crumbs>a)::after{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}" +
+    "html.rs:root :is(details.gc-fine>summary,.hb-crumbs>a,nav.cs-crumbs>a)::after{top:-12px;bottom:-12px}" +
+  "}" +
+  // 5. Windows high-contrast mode (forced colours) only: nothing in this block applies in any other mode
+  "@media (forced-colors:active){" +
+    // chart bars, key swatches and the valuation progress bar keep their own colours (the browser painted them in the
+    // page colour) and get a line in the text colour round them, so they show on a light or a dark background
+    ".rp-bar i,.rp-ht i,.rp-seg i,.rp-leg li>i,.rp-dt i,.clch-s,.clch-sw,.amfc-b,.cltw-bar,#iv-bar{forced-color-adjust:none!important;outline:1px solid CanvasText!important;outline-offset:-1px!important}" +
+    // drawn with gradients, which the mode removes: the slider tracks and the up/down chart's centre line
+    ".gc input[type=range],input.cs,.rp-dt{forced-color-adjust:none!important}" +
+    // the on/off switch on /calculators is drawn the same way
+    ".cx-chk input[type=checkbox]{forced-color-adjust:none!important;outline:1px solid CanvasText!important}" +
+    ".iv-prog{outline:1px solid CanvasText!important}" +
+    // the two lines of the round menu button; the header keeps a plain background where it lies over a photo
+    ".hx-burger i{background-color:ButtonText!important}" +
+    "header.hx-hdr{background-color:Canvas!important}" +
+    // the chat button's stand-in (a gradient disc): keeps its picture and gets a ring
+    "html .ae-chat-ph{forced-color-adjust:none!important;border:2px solid ButtonText!important}" +
+    // the chosen answer, tab or chip
+    "[aria-pressed=\"true\"],[aria-selected=\"true\"],.aec-topics label:has(input:checked){forced-color-adjust:none!important;background-color:Highlight!important;color:HighlightText!important}" +
+    "[aria-pressed=\"true\"] *,[aria-selected=\"true\"] *{background-color:transparent!important;color:HighlightText!important}" +
+    // solid buttons lost their box and read as plain text: a line round them (the focus ring still replaces it)
+    ":is(:is(a,button)[class*=\"btn\"],button[type=submit],input[type=submit],a.aef-val,a.gc-go,a.us-go,a.aec-b):not(:focus-visible){outline:1px solid ButtonText!important;outline-offset:-1px!important}" +
+  "}";
+
+// ---------- 12. a11y-16: the "page not found" page only ----------
+// Its two green "WhatsApp us" buttons had white writing on #25D366 (2 to 1): this page does not load the stylesheet
+// that gives the same buttons dark writing everywhere else. The same rule as that stylesheet (8.3 to 1). The round
+// WhatsApp icon in the header and WhatsApp links in sentences are not matched.
+const PL_R4P_WA = "html.rs body :is(a[href*=\"wa.me/\"][class*=btn],a.gf-wa,a.us-wa,a.iv-wabtn,a.lb-wabtn,a.ae-mm-wa):not(.hx-wa):not(#po2n1):not(#po2n2):not(#po2n3):not(#po2n4)";
+const PL_R4P_CSS404 = PL_R4P_WA + "," + PL_R4P_WA + " *{color:#0B2416!important}";
+function plR4pIs404(html) { return html.indexOf("<title>Page not found | Assured Estates</title>") >= 0; }
+
+// ---------- 13. left over from round 3 ("left-badges"): guides only ----------
+// The shared script puts a number badge beside a section heading that is followed by a tile list. Where only one or
+// two of an article's section headings get one ("1 Land and boundaries" among nine plain headings, or "The rates" then
+// "1 Reliefs" and "2 When it is paid"), the number means nothing. Those badges are hidden: an article with a plain
+// section heading beside its numbered ones and no third number. Articles numbered 1, 2, 3 keep their badges.
+// (Browsers without :has(), before 2022 to 2023, ignore the rule and show the badge as before.)
+const PL_R4P_GUIDE_CSS = PL_R4P_X + " .prose:has(>h2:not(.px-stage)):not(:has(>h2.px-stage~h2.px-stage~h2.px-stage))>h2.px-stage>.px-num{display:none!important}";
+
+// ---------- CSS for one page only (added to the same style tag on that page) ----------
+const PL_R4P_PAGE_CSS = {
+  // 7. phone-16: the example lot's side card. Under 344px the "Buyer fee" box goes under the guide price (the price
+  //    ran 39px underneath it at 320px); the facts rows keep a gap between the label and its answer, and an answer
+  //    that wraps lines up on the right. (This page is re-drawn in the browser and its inline styles then have
+  //    spaces, "justify-content: space-between", so the selectors match single words.)
+  "/lot-14-32-lode-lane-solihull":
+    "@media (max-width:343px){html.rs aside.ae-ns div[style*='space-between'][style*='flex-start']{flex-wrap:wrap}}" +
+    "html.rs aside.ae-ns div[style*='grid']>div[style*='space-between']{gap:8px}" +
+    "html.rs aside.ae-ns div[style*='grid']>div[style*='space-between']>b{text-align:right}",
+};
+
+// ---------- 8a. the search box hint on phones (phone-18) ----------
+// "Try a town, a postcode, a street or a topic" needs 326px and the box has 212 to 322px on phones, so it was cut on
+// every phone ("Try a town, a postcode, a"). Under 440px wide the hint reads "Town, postcode or topic" (190px). The
+// words in the page source are left alone; the script only swaps one known hint for the other, when the width crosses
+// 440px, when the page (or a bundler page's second copy) has loaded and at each click.
+const PL_R4P_HINT_JS = '<script id="plr4p-hint">(function(){try{var D=document,S="Town, postcode or topic",L="Try a town, a postcode, a street or a topic",' +
+  'mq=window.matchMedia("(max-width:439px)");function f(){var q=D.getElementById("hx-search-q");if(!q)return;var p=q.getAttribute("placeholder");' +
+  'if(mq.matches){if(p===L)q.setAttribute("placeholder",S)}else if(p===S)q.setAttribute("placeholder",L)}' +
+  'D.addEventListener("DOMContentLoaded",f);addEventListener("load",f);D.addEventListener("click",f,true);' +
+  'if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);f()}catch(e){}})();</script>';
+function plR4pHint(html) {
+  if (html.indexOf('id="hx-search-q"') < 0 && html.indexOf('id=\\"hx-search-q\\"') < 0) return html;
+  if (html.indexOf("plr4p-hint") >= 0) return html;
+  let done = false;
+  // the second copy of a bundler page first (its script runs after the page has been re-drawn)
+  let out = plR4pEach(html, (t, tpl) => {
+    if (!tpl) return t;
+    const b = t.lastIndexOf("<\\u002Fbody>");
+    if (b < 0 || t.indexOf('id=\\"hx-search-q\\"') < 0) return t;
+    return t.slice(0, b) + plR4pTpl(PL_R4P_HINT_JS) + t.slice(b);
+  });
+  const b = out.lastIndexOf("</body>");
+  if (b >= 0 && out.indexOf('id="hx-search-q"') >= 0) { out = out.slice(0, b) + PL_R4P_HINT_JS + out.slice(b); done = true; }
+  return done ? out : html;
+}
+
+// ---------- 8b. /instruct: the chosen answer was cut off at 320px (phone-18) ----------
+// "No, please arrange a valuation" needs 220px and the box has 212px less its arrow: "No, please arrange a valua".
+function plR4pInstruct(path, html) {
+  if (path !== "/instruct") return html;
+  return html.split("<option>No, please arrange a valuation</option>").join("<option>No, please arrange one</option>");
+}
+
+// ---------- 14. left over from round 3 ("left-faq-twice"): /property-auction-stoke-on-trent ----------
+// The page had two question blocks 300px apart: "Questions" (four, the ones in the page's FAQ data) and "Questions
+// people ask" (four different ones, a plain list). Nothing is thrown away: the second four join the first block, under
+// the one "Questions" heading and in its look, the second heading goes, and the page's FAQ data (JSON-LD) lists all
+// eight, so it still says exactly what the page shows. All or nothing: if the page is not built as expected, or the
+// FAQ data cannot be read, the page is left as it was.
+function plR4pPlain(s) {
+  const t = s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&pound;/g, "\u00a3").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  return /&[a-z#0-9]+;/i.test(t) ? null : t;
+}
+function plR4pFaq(path, html) {
+  if (path !== "/property-auction-stoke-on-trent") return html;
+  const H2 = '<h2 id="u7">Questions</h2>';
+  const m = /(?:<!--gr-->)?<section class="gq" id="gr-qa"[^>]*><h2 id="gr-qa-h">Questions people ask<\/h2>([\s\S]*?)<\/section>(?:<!--\/gr-->)?/.exec(html);
+  if (!m || html.indexOf('id="gr-qa"') !== html.lastIndexOf('id="gr-qa"')) return html;
+  // the second block must be nothing but question and answer pairs
+  const pairs = [], re = /<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g;
+  let q, used = 0;
+  while ((q = re.exec(m[1]))) { pairs.push([q[1], q[2]]); used += q[0].length; }
+  if (!pairs.length || used !== m[1].length) return html;
+  // the first block: its heading, then only question boxes, up to the next heading
+  const a = html.indexOf(H2);
+  if (a < 0 || a !== html.lastIndexOf(H2) || a > m.index) return html;
+  const z = html.indexOf("<h2 ", a + H2.length);
+  if (z < 0 || z > m.index) return html;
+  const block = html.slice(a + H2.length, z);
+  if (!/^\s*(?:<div class="bj-q"><h3>(?:(?!<div|<h3)[\s\S])*?<\/h3><p>(?:(?!<div|<h3)[\s\S])*?<\/p><\/div>\s*)+$/.test(block)) return html;
+  const add = pairs.filter((x) => block.indexOf("<h3>" + x[0] + "</h3>") < 0);
+  // the FAQ data: one JSON-LD script with a FAQPage that lists the first block's questions
+  const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  let s, hit = null;
+  while ((s = ld.exec(html))) { if (s[1].indexOf('"FAQPage"') >= 0) { if (hit) return html; hit = s; } }
+  if (!hit || hit.index > a) return html;
+  let data;
+  try { data = JSON.parse(hit[1]); } catch (e) { return html; }
+  const nodes = Array.isArray(data) ? data : data && Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+  const faq = nodes.filter((n) => n && n["@type"] === "FAQPage");
+  if (faq.length !== 1 || !Array.isArray(faq[0].mainEntity)) return html;
+  for (const x of add) {
+    const name = plR4pPlain(x[0]), text = plR4pPlain(x[1]);
+    if (!name || !text) return html;
+    if (faq[0].mainEntity.some((e) => e && e.name === name)) continue;
+    faq[0].mainEntity.push({ "@type": "Question", name: name, acceptedAnswer: { "@type": "Answer", text: text } });
+  }
+  const json = JSON.stringify(data).split("</").join("<\\/");
+  // put it together, from the end of the page backwards so the positions stay right
+  let out = html.slice(0, m.index) + html.slice(m.index + m[0].length);
+  out = out.slice(0, z) + add.map((x) => '<div class="bj-q"><h3>' + x[0] + "</h3><p>" + x[1] + "</p></div>\n").join("") + out.slice(z);
+  const j = hit.index + hit[0].indexOf(">") + 1;
+  return out.slice(0, j) + json + out.slice(j + hit[1].length);
+}
+
+// ---------- 15. left over from round 3 ("left-sold-headings"): seven town pages ----------
+// The sold-homes strip on these pages was headed "Recently sold in Stoke-on-Trent" (homes in Longton and Fenton), on
+// pages about another town 4 to 40 miles away. It now carries the heading the strip has on the pages that are not
+// about one town (/about, the calculators): "Recently sold", "Homes that have sold across Staffordshire and the
+// Midlands." The Stoke-on-Trent pages keep the Stoke heading; the homes shown are not changed. (The same strip on the
+// /house-prices/ town reports is drawn by the Reports Worker and is not touched here.)
+const PL_R4P_SOLD_PAGES = ["/estate-agents-newcastle-under-lyme", "/property-auction-newcastle-under-lyme", "/property-auction-burton-upon-trent",
+  "/property-auction-cannock", "/property-auction-lichfield", "/property-auction-stafford", "/property-auction-tamworth"];
+function plR4pSold(path, html) {
+  if (PL_R4P_SOLD_PAGES.indexOf(path) < 0) return html;
+  // the line under the heading is matched both as the Facts-fix block words it ("Homes that have sold in ...") and as
+  // the inner block writes it ("Homes sold in ..."), so the step does not depend on which of the two blocks runs first
+  const re = /<div class="px-head"><div><h2>Recently sold in Stoke-on-Trent<\/h2><p>Homes (?:that have )?sold in Longton and Fenton\.<\/p><\/div>/g;
+  const to = '<div class="px-head"><div><h2>Recently sold</h2><p>Homes that have sold across Staffordshire and the Midlands.</p></div>';
+  const m = re.exec(html);
+  if (!m || re.exec(html)) return html; // not there, or there more than once
+  const i = m.index, from = m[0];
+  // only inside the sold strip
+  const sec = html.lastIndexOf("<section", i);
+  if (sec < 0 || html.slice(sec, sec + 40).indexOf('class="px-sold') < 0) return html;
+  return html.slice(0, i) + to + html.slice(i + from.length);
+}
+
+function plR4pTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+
+// Runs fn(text, inTemplate) on page markup: everything outside <script> and <style>, plus the inside of a bundler
+// page's JSON template (inTemplate = true). Other scripts and styles are passed through unchanged.
+function plR4pEach(html, fn) {
+  const re = /<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi;
+  let out = "", last = 0, m;
+  while ((m = re.exec(html))) {
+    out += fn(html.slice(last, m.index), false);
+    const blk = m[0];
+    if (blk.startsWith('<script type="__bundler/template">')) {
+      const a = blk.indexOf(">") + 1, z = blk.length - 9;
+      out += blk.slice(0, a) + fn(blk.slice(a, z), true) + blk.slice(z);
+    } else out += blk;
+    last = re.lastIndex;
+  }
+  return out + fn(html.slice(last), false);
+}
+
+PL_PARTS.push(function plR4pRun(path, html) {
+  try {
+    if (typeof html !== "string" || html.indexOf("</head>") < 0) return html;
+    if (html.indexOf('id="plr4p-css"') >= 0) return html; // already done
+    let out = html;
+    const step = (fn) => { try { const o = fn(out); if (typeof o === "string" && o.length > out.length / 2) out = o; } catch (e) { /* this step leaves the page as it was */ } };
+    const p = typeof path === "string" ? path : "";
+    step((h) => plR4pHint(h));
+    step((h) => plR4pInstruct(p, h));
+    step((h) => plR4pFaq(p, h));
+    step((h) => plR4pSold(p, h));
+    const own = Object.prototype.hasOwnProperty.call(PL_R4P_PAGE_CSS, p) ? PL_R4P_PAGE_CSS[p] : "";
+    const guide = p.indexOf("/guides/") === 0 && p.length > 8 ? PL_R4P_GUIDE_CSS : "";
+    const css = '<style id="plr4p-css">' + PL_R4P_CSS + own + guide + (plR4pIs404(out) ? PL_R4P_CSS404 : "") + "</style>";
+    // bundler pages carry a second copy of the page (head included) in their JSON template: the style goes in both
+    let headDone = false, tplDone = false;
+    const done = plR4pEach(out, (t, tpl) => {
+      if (tpl && !tplDone) {
+        const h = t.indexOf("<\\u002Fhead>");
+        if (h >= 0) { tplDone = true; return t.slice(0, h) + plR4pTpl(css) + t.slice(h); }
+      } else if (!tpl && !headDone) {
+        const h = t.indexOf("</head>");
+        if (h >= 0) { headDone = true; return t.slice(0, h) + css + t.slice(h); }
+      }
+      return t;
+    });
+    return headDone ? done : html;
+  } catch (e) { return html; }
+});
+// ---- part: r4-search.js ----
+// ---- Page lift, part "r4-search" (plR4Q / PL_R4Q_): the header search finds the page people mean (23 Dec 2026) ----
+// Round 4 findings journeys-3, journeys-4, forms-10, a11y-v1 and a11y-v2 (gaps-6 is the index: tools/search-index.mjs).
+// The search box in the header is drawn by an older script of the main Worker (it starts "if(window.__rs)return;").
+// That script ranks only by "title starts with / holds the words", shows the groups in a fixed order with "Pages"
+// last, and knows nothing of postcodes, spelling slips or Enter. Its source is not in this repository, so this part
+// does not edit it. It serves one small script, /_pl/r4-search.js, and adds a loader of a few lines before </body>
+// that fetches it the first time someone reaches for the search button (no cost to page views that never search).
+// The script reads the same two files as the old one (/search-index.json and /house-prices/sitemap.xml, both cached
+// by the browser) and redraws the results each time the old script has drawn them, in the same markup and classes:
+//  1. Ranking: an exact title, then a title that starts with the words, then one that holds them, then keywords
+//     ("w" in the index), then the description. A "Best match" group comes first on "All": the pages (three at most)
+//     that list exactly what was typed among their keywords ("fees" -> Our fees, "auction" -> /auctions, "sold
+//     prices" -> price guide, "opening hours" -> contact, "login" -> Log in). The keywords are set in
+//     tools/search-index.mjs. A page is listed once (the old script listed 28 reports twice).
+//  2. Report pages from the sitemap get their real names ("Estate agent fees in Rugby", not "Estate Agent Fees Rugby").
+//  3. A full postcode (ST4 4DT, st44dt) or the start of its second half (B14 7) shows the report for that district
+//     and, when the price guide covers it (one GET to /price-guide/data per district typed), "Sold prices around
+//     ST4 4DT", which opens the price guide with the postcode filled in (/price-guide?pc=...).
+//  4. Nothing found: one wrong, missing, extra or swapped letter in a word of five letters or more, or a missing
+//     space, is put right ("valution", "aucton", "stampduty") and the count line says so in plain words ("Nothing
+//     found for valution. Showing 41 results for valuation"); after that little words are dropped ("how much does it
+//     cost to sell" is looked up as "cost sell"). The words it may be put right to are those of the main pages and
+//     the town and district pages, never street names, and the first letter must already be right, so a town we do
+//     not cover is not swapped for a street that looks like it ("leeds" is not "needs", "bolton" is not "olton").
+//  5. A word that ends in "s" also matches the same word without it (dentists, fees).
+//  6. Enter in the box opens the first result, passing over the "Sold property" group unless nothing else is
+//     listed ("stoke" opens a page about Stoke-on-Trent, not one sold shop). Tab and Shift+Tab stay inside the
+//     open search.
+//  7. Filters: the count line gives the number in the list shown ("4 results in Sold property"), the chosen filter
+//     keeps the keyboard focus (the old script rebuilt the buttons, which threw focus to the page behind), and Escape
+//     returns focus to the search button if it had been lost. "See all" on a list with no filters puts focus on the
+//     first result, not in the text box (on a phone the keyboard would open over the list just asked for).
+// Round 4 repair (23 Dec 2026, after the checker's report): the two rules in 4, the "Sold property" rule in 6, the
+// "See all" focus in 7, "new" is not "news" and an exact keyword comes before its plural in "Best match", and this
+// script draws only once it has BOTH lists (a failed read of the report sitemap is tried once more).
+// If the script, the index or the report sitemap cannot be loaded, the old search carries on as before. The other
+// Workers (/news, /house-prices/*, /auctions/*, /account/*, /local-data) copy the end of a main-site page, so they
+// get the loader too.
+// Bundler pages (/fees, /sell, ...) hold a second copy of the page in a JSON template: the loader goes into both.
+// Names: the constants and functions here start PL_R4Q_ / plR4Q (r4-speed.js has PL_R4S_ / plR4s). The marker id
+// "plr4s" and the page flags __plr4s / __plr4sL are kept as first written (r4-speed's marker is "plr4s-tk").
+// UNDO: delete this file (nothing else refers to it).
+function plR4QClient() {
+  var W = window, D = document;
+  if (W.__plr4s) return;
+  W.__plr4s = 1;
+  var SO = ["Sold property", "Areas", "House prices", "Calculators", "Guides", "Auctions", "News", "Pages"];
+  var NAMES = { "estate-agents": "Estate agents in ", "house-valuation": "House valuation in ", "sell-house-fast": "Sell your house fast in ", "sell-my-house-fast": "Sell your house fast in ", "estate-agent-fees": "Estate agent fees in ", "list-my-house": "List your house for sale in ", "cash-house-buyers": "Cash house buyers in " };
+  var ONE = { "probate-valuation": "Probate valuation of a house or flat", "sell-at-auction": "Selling a property at auction" };
+  var STOP = " a an and any are at be can do does for from get have how i in is it me much my need of on or our should the there this to we what when where which who why will with you your ";
+  var A = null, B = null, ALL = null, VOC = null, VER = 0, STARTED = false;
+  var SK = "", LASTQ = null, SIG = "", DRAWN = -1, TABN = -1, PG = {}, MO = null, MOEL = null, BUSY = false;
+
+  function box() { return D.getElementById("hx-search"); }
+  function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9\u00a3 ]+/g, " ").replace(/ +/g, " ").replace(/^ | $/g, ""); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nice(s) { return s.split("-").map(function (w, i) { return i && /^(on|upon|under|in|le|the|of|and)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
+  function place(s) { return nice(s).replace(/ (on|under) /g, "-$1-"); }
+  function plural(n, k) { return n + (n === 1 ? " result" : " results") + (k || ""); }
+
+  // ---- the two lists ----
+  function prep(x) {
+    x.T = norm(x.t);
+    x.W = x.w ? "|" + norm(String(x.w).replace(/\|/g, " zzsep ")).replace(/ ?zzsep ?/g, "|") + "|" : "";
+    x.s = " " + norm(x.t + " " + (x.d || "") + " " + x.p.replace(/[\/-]/g, " ") + " " + (x.w || "")) + " ";
+    x.deep = x.p.split("/").length > 3 ? 0.5 : 0;
+    return x;
+  }
+  function rep(p) {
+    var a = p.split("/").filter(Boolean), t, k = "House prices", m;
+    if (a[0] === "house-prices" && a[1]) {
+      t = a[2] ? nice(a[2]) + ", " + a[1].toUpperCase() + ": sold prices" : "House prices in " + (/^[a-z]{1,2}\d/.test(a[1]) ? a[1].toUpperCase() : place(a[1]));
+    } else {
+      m = /^(estate-agents|house-valuation|sell-house-fast|sell-my-house-fast|estate-agent-fees|list-my-house|cash-house-buyers)-(.+)$/.exec(a[0] || "");
+      t = m ? NAMES[m[1]] + place(m[2]) : (ONE[a[0]] || nice(a.join(" ")));
+      k = m ? "Areas" : "Pages";
+    }
+    return prep({ p: p, t: t, k: k, d: "" });
+  }
+  function merge() {
+    if (!A || !B) return; // both lists or nothing: with the index alone, districts and streets would vanish from the list
+    var seen = Object.create(null);
+    A.forEach(function (x) { seen[x.p] = 1; });
+    ALL = A.concat((B || []).filter(function (x) { return !seen[x.p]; }));
+    VOC = null; VER++;
+    render();
+  }
+  // The old script asks for the same two files when the search opens. This waits (a second and a half at most) until
+  // its request for a file has finished, so the browser's cache answers this one and nothing is downloaded twice.
+  function grab(url, n) {
+    return new Promise(function (go) {
+      (function wait() {
+        var ready = true;
+        try { ready = ++n > 25 || !W.performance || !performance.getEntriesByName || performance.getEntriesByName(location.origin + url).length > 0; } catch (e) {}
+        if (ready) go(fetch(url)); else setTimeout(wait, 60);
+      })();
+    });
+  }
+  function load() {
+    var b = box();
+    if (STARTED || !b || b.hidden) return;
+    STARTED = true;
+    grab("/search-index.json", 0).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (a) {
+      var out = [];
+      (Array.isArray(a) ? a : []).forEach(function (x) { if (x && typeof x.p === "string" && typeof x.t === "string" && x.p.charAt(0) === "/") out.push(prep({ p: x.p, t: x.t, k: SO.indexOf(x.k) >= 0 ? x.k : "Pages", d: typeof x.d === "string" ? x.d : "", w: typeof x.w === "string" ? x.w : "" })); });
+      if (!out.length) throw 0;
+      A = out; merge();
+    }).catch(function () { /* no index: this script stays out and the old search carries on */ });
+    reports(0);
+  }
+  // The district and street reports. A failed read is tried once more after a second. If that fails too, this script
+  // stays out, as it does without the index: the old list, which has the reports, carries on.
+  function reports(again) {
+    grab("/house-prices/sitemap.xml", 0).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (x) {
+      var out = [];
+      (x.match(/<loc>[^<]+/g) || []).forEach(function (l) { var p = l.slice(5).replace(/^https?:\/\/[^\/]+/, ""); if (p && p.charAt(0) === "/" && p !== "/market-reports") out.push(rep(p)); });
+      return out;
+    }).then(function (out) { B = out; merge(); }, function () { if (!again) setTimeout(function () { reports(1); }, 1000); });
+  }
+
+  // ---- matching ----
+  // s starts and ends with a space. A word that ends in "s" also matches the same word without it ("dentists" finds
+  // "dentist"), as a whole word only, so "news" does not find "Newcastle".
+  // "news" and "mews" are not plurals: without this, "news" would also bring every "New Road" and "New Street".
+  function has(s, w) { return s.indexOf(w) >= 0 || (w.length > 3 && w !== "news" && w !== "mews" && w.charAt(w.length - 1) === "s" && s.indexOf(" " + w.slice(0, -1) + " ") >= 0); }
+  function find(q) {
+    var w = q.split(" ");
+    return ALL.filter(function (x) { for (var i = 0; i < w.length; i++) if (!has(x.s, w[i])) return false; return true; });
+  }
+  function rank(hit, q) {
+    var w = q.split(" ");
+    hit.forEach(function (x) {
+      var T = x.T, i = T.indexOf(q), r, j;
+      if (T === q) r = 0;
+      else if (i === 0) r = 1;
+      else if ((" " + T).indexOf(" " + q) >= 0) r = 2;
+      else if (i > 0) r = 3;
+      else {
+        r = 4;
+        for (j = 0; j < w.length; j++) if (!has(" " + T + " ", w[j])) { r = 6; break; }
+        if (r === 6) { r = 5; for (j = 0; j < w.length; j++) if (!has(" " + T + " " + x.W.replace(/\|/g, " ") + " ", w[j])) { r = 6; break; } }
+      }
+      x.r = r + x.deep;
+    });
+    hit.sort(function (a, b) { return a.r - b.r || a.t.length - b.t.length || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0); });
+    return hit;
+  }
+  // The pages that list exactly what was typed among their keywords ("w" in the index), a final "s" more or less
+  // ("auction" finds the page whose keyword is "auctions"; but "new", on the way to "newcastle", is not "news").
+  // A page that lists the words as typed comes before one that lists them with the "s" changed ("office": Contact,
+  // then Commercial property, whose keyword is "offices"). After that, the earlier the keyword in a page's list, the higher.
+  function best(hit, q) {
+    var v = [q, q.length > 3 && q.charAt(q.length - 1) === "s" ? q.slice(0, -1) : q === "new" ? q : q + "s"], out = [];
+    hit.forEach(function (x, n) {
+      var pos = -1, i, at, alt = 0;
+      for (i = 0; i < 2 && pos < 0; i++) { at = x.W ? x.W.indexOf("|" + v[i] + "|") : -1; if (at >= 0) { pos = x.W.slice(0, at).split("|").length - 1; alt = i; } }
+      if (pos >= 0) out.push({ x: x, pos: pos, n: n, alt: alt });
+    });
+    out.sort(function (a, b) { return a.alt - b.alt || a.pos - b.pos || a.n - b.n; });
+    return out.slice(0, 3).map(function (o) { return o.x; });
+  }
+  // One letter wrong, missing, extra or swapped with its neighbour.
+  function near(a, b) {
+    var la = a.length, lb = b.length, i = 0;
+    if (la - lb > 1 || lb - la > 1) return false;
+    while (i < la && i < lb && a.charAt(i) === b.charAt(i)) i++;
+    if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a.charAt(i) === b.charAt(i + 1) && a.charAt(i + 1) === b.charAt(i) && a.slice(i + 2) === b.slice(i + 2));
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  // The words a slip may be put right to: those in the names and keywords of the main pages and of the town and
+  // district pages. The 1,600 street reports are left out, and the first letter has to be right already: with street
+  // names in the list a town we do not cover was swapped for a street ("manchester" for Lanchester Way, "leeds" for
+  // "needs", "bolton" for Olton).
+  function mend(q) {
+    var k, ch = false, o;
+    if (!VOC) {
+      VOC = Object.create(null);
+      ALL.forEach(function (x) {
+        if (/^\/house-prices\/[^\/]+\/./.test(x.p)) return; // a street report
+        (x.T + " " + x.W.replace(/\|/g, " ")).split(" ").forEach(function (t) { if (t.length > 2 && !/\d/.test(t)) VOC[t] = 1; });
+      });
+    }
+    o = q.split(" ").map(function (x) {
+      var i;
+      if (VOC[x] || x.length < 5 || /\d/.test(x)) return x;
+      for (i = 3; i <= x.length - 3; i++) if (VOC[x.slice(0, i)] && VOC[x.slice(i)]) { ch = true; return x.slice(0, i) + " " + x.slice(i); }
+      for (k in VOC) if (k.length > 4 && k.charAt(0) === x.charAt(0) && near(x, k)) { ch = true; return k; }
+      return x;
+    });
+    return ch ? o.join(" ") : "";
+  }
+  // What to show for the words typed: { hit, best, note, was, wait }. "was" is set when a slip was put right: the
+  // words as typed, for the count line ("Nothing found for buxton. Showing 6 results for burton").
+  function look(q) {
+    var full = /^([a-z]{1,2}\d[a-z\d]?) ?(\d[a-z]{2})$/.exec(q), part = full ? null : /^([a-z]{1,2}\d[a-z\d]?) (\d[a-z]?)$/.exec(q);
+    var m = full || part, hit, top = [], note = "", was = "", wait = false, fix, w2, d, D2, pc;
+    if (m) {
+      d = m[1]; D2 = d.toUpperCase();
+      hit = rank(ALL.filter(function (x) { return x.s.indexOf(" " + d + " ") >= 0; }), d);
+      hit.forEach(function (x) { if (x.p === "/house-prices/" + d) top.push(x); });
+      if (full) {
+        pc = D2 + " " + m[2].toUpperCase();
+        if (PG[d] === undefined) {
+          PG[d] = 0;
+          fetch("/price-guide/data?postcode=" + encodeURIComponent(D2)).then(function (r) { PG[d] = r.ok ? 1 : -1; VER++; render(); }).catch(function () { PG[d] = -1; VER++; render(); });
+        }
+        if (PG[d] === 1) top.push({ p: "/price-guide?pc=" + pc.replace(" ", "+"), t: "Sold prices around " + pc, k: "", d: "What homes near this postcode sold for, from HM Land Registry" });
+        wait = PG[d] === 0;
+      }
+      return { hit: hit, best: top, note: hit.length || top.length ? " for " + D2 : "", was: "", wait: wait };
+    }
+    hit = find(q);
+    if (!hit.length) { fix = mend(q); if (fix) { hit = find(fix); if (hit.length) { note = " for " + fix; was = q; q = fix; } } }
+    if (!hit.length) {
+      w2 = q.split(" ").filter(function (x) { return STOP.indexOf(" " + x + " ") < 0; });
+      if (w2.length && w2.length < q.split(" ").length) {
+        q = w2.join(" "); hit = find(q);
+        if (!hit.length) { fix = mend(q); if (fix) { hit = find(fix); if (hit.length) { note = " for " + fix; was = q; q = fix; } } }
+      }
+    }
+    rank(hit, q);
+    return { hit: hit, best: best(hit, q), note: note, was: was, wait: false };
+  }
+
+  // ---- drawing (the old script's markup and classes) ----
+  function row(x) { return '<a href="' + esc(x.p) + '"><b>' + esc(x.t) + "</b>" + (x.d ? "<span>" + esc(x.d) + "</span>" : "") + "</a>"; }
+  function group(res, label, html) {
+    var g = D.createElement("div");
+    g.className = "hx-search-g"; g.setAttribute("data-r4", "1");
+    g.innerHTML = "<p>" + esc(label) + "</p>" + html;
+    res.appendChild(g);
+  }
+  function watch(res) {
+    if (!W.MutationObserver || MOEL === res) return;
+    if (MO) MO.disconnect();
+    MOEL = res;
+    MO = new MutationObserver(function () { if (!BUSY) render(); });
+    MO.observe(res, { childList: true });
+  }
+  function ours(res, tabs) {
+    return DRAWN >= 0 && !res.querySelector(".hx-search-g:not([data-r4]),.hx-search-0:not([data-r4])") && res.querySelectorAll("[data-r4]").length === DRAWN &&
+      tabs.children.length === TABN && (!TABN || tabs.firstElementChild.hasAttribute("data-r4k"));
+  }
+  function render() {
+    var b = box(), inp, res, tabs, n, pop, q, sig;
+    if (!b || b.hidden || !ALL) return; // not open, or the lists are not here yet: the old script's results stay
+    inp = D.getElementById("hx-search-q"); res = b.querySelector(".hx-search-res"); tabs = b.querySelector(".hx-search-tabs"); n = b.querySelector(".hx-search-n");
+    if (!inp || !res || !tabs || !n) return;
+    pop = res.querySelector(".hx-search-pop");
+    watch(res);
+    q = norm(inp.value);
+    if (q !== LASTQ) { SK = ""; LASTQ = q; } // new words start on "All", as before
+    sig = q + "\n" + SK + "\n" + VER;
+    if (sig === SIG && ours(res, tabs)) return;
+    BUSY = true;
+    try { draw(res, tabs, n, pop, q); SIG = q + "\n" + SK + "\n" + VER; } catch (e) { DRAWN = -1; }
+    BUSY = false;
+    if (MO) MO.takeRecords();
+  }
+  function draw(res, tabs, n, pop, q) {
+    var L, by = {}, ks, total, list, say, focusTab, cur, i, want;
+    [].forEach.call(res.querySelectorAll(".hx-search-g,.hx-search-0"), function (e) { e.remove(); });
+    DRAWN = 0;
+    if (q.length < 2) {
+      if (pop && pop.hidden) pop.hidden = false;
+      if (tabs.firstChild) tabs.innerHTML = "";
+      if (n.textContent) n.textContent = "";
+      TABN = 0;
+      return;
+    }
+    if (pop && !pop.hidden) pop.hidden = true;
+    L = look(q);
+    L.hit.forEach(function (x) { (by[x.k] = by[x.k] || []).push(x); });
+    ks = SO.filter(function (k) { return by[k]; });
+    if (SK && !by[SK]) SK = "";
+    total = L.hit.length + L.best.filter(function (x) { return L.hit.indexOf(x) < 0; }).length;
+    // filter buttons: changed in place when the same ones are wanted, so the one just pressed keeps the focus
+    want = ks.length > 1 ? [["", "All (" + total + ")"]].concat(ks.map(function (k) { return [k, k + " (" + by[k].length + ")"]; })) : [];
+    cur = tabs.querySelectorAll("button[data-r4k]");
+    if (cur.length !== want.length || tabs.children.length !== want.length || want.some(function (t, j) { return cur[j].getAttribute("data-r4k") !== t[0]; })) {
+      focusTab = tabs.contains(D.activeElement);
+      tabs.innerHTML = want.map(function (t) { return '<button type="button" data-r4k="' + esc(t[0]) + '"></button>'; }).join("");
+      cur = tabs.querySelectorAll("button[data-r4k]");
+    }
+    for (i = 0; i < want.length; i++) {
+      if (cur[i].textContent !== want[i][1]) cur[i].textContent = want[i][1];
+      cur[i].classList.toggle("on", want[i][0] === SK);
+      cur[i].setAttribute("aria-pressed", want[i][0] === SK ? "true" : "false");
+    }
+    TABN = want.length;
+    if (focusTab && tabs.querySelector("button.on")) tabs.querySelector("button.on").focus();
+    say = !total ? (L.wait ? "Searching\u2026" : "") : SK ? plural(by[SK].length, " in " + SK) : (L.was ? "Nothing found for " + L.was + ". Showing " : "") + plural(total, L.note);
+    if (n.textContent !== say) n.textContent = say;
+    if (!total) {
+      if (!L.wait) {
+        i = D.createElement("p"); i.className = "hx-search-0"; i.setAttribute("data-r4", "1");
+        i.innerHTML = 'Nothing found for that. Try a town, a postcode such as ST4, or a topic such as probate. Or <a href="/contact">ask us</a>.';
+        res.appendChild(i); DRAWN = 1;
+      }
+      return;
+    }
+    if (!SK && L.best.length) { group(res, "Best match", L.best.map(row).join("")); DRAWN++; }
+    (SK ? [SK] : ks).forEach(function (k) {
+      var lim = SK ? 60 : 6, a = SK ? by[k] : by[k].filter(function (x) { return L.best.indexOf(x) < 0; });
+      if (!a.length) return;
+      group(res, k, a.slice(0, lim).map(row).join("") + (a.length > lim ? '<button type="button" class="hx-search-more" data-r4k="' + esc(k) + '">' + (SK ? "Showing the first " + lim : "See all " + by[k].length) + "</button>" : ""));
+      DRAWN++;
+    });
+  }
+
+  // ---- events ----
+  D.addEventListener("input", function (e) { if (e.target && e.target.id === "hx-search-q") { load(); render(); } });
+  D.addEventListener("click", function (e) {
+    var t = e.target, k = t && t.closest ? t.closest("#hx-search .hx-search-tabs button,#hx-search .hx-search-more") : null, b, bx;
+    if (t && t.closest && t.closest(".hx-srch")) { setTimeout(function () { load(); render(); }, 0); return; }
+    if (!k) return;
+    if (k.hasAttribute("data-r4k")) {
+      if (SK === k.getAttribute("data-r4k") && !k.classList.contains("on")) return; // "Showing the first 60": only a note
+      SK = k.getAttribute("data-r4k"); render();
+      b = box(); bx = b && b.querySelector(".hx-search-in");
+      if (bx) bx.scrollTop = 0;
+    }
+    // a filter or "See all" button that was rebuilt loses the focus: put it on the chosen filter. A list with one
+    // group has no filters: there it goes to the first result (in the text box a phone would open its keyboard over
+    // the list that was just asked for).
+    setTimeout(function () {
+      var s = box(), on;
+      if (!s || s.hidden || (D.activeElement && D.activeElement !== D.body && s.contains(D.activeElement))) return;
+      on = s.querySelector(".hx-search-tabs button.on") || s.querySelector(".hx-search-res .hx-search-g a[href]") || D.getElementById("hx-search-q");
+      if (on) on.focus();
+    }, 0);
+  }, true);
+  D.addEventListener("keydown", function (e) {
+    var b = box(), a, f, i, sb;
+    if (!b || b.hidden || e.defaultPrevented) return;
+    if (e.key === "Enter" && e.target && e.target.id === "hx-search-q" && !e.isComposing) {
+      // the first result, but not one from "Sold property" (the first group) while another group has a result:
+      // "stoke" then opens a page about Stoke-on-Trent, not the one sold shop that happens to be listed first
+      f = [].filter.call(b.querySelectorAll(".hx-search-res .hx-search-g a[href]"), function (x) { return x.getClientRects().length; });
+      a = f.filter(function (x) { var g = x.closest ? x.closest(".hx-search-g") : null, p = g && g.querySelector("p"); return !p || p.textContent !== "Sold property"; })[0] || f[0];
+      if (a) { e.preventDefault(); a.click(); }
+    } else if (e.key === "Tab") {
+      f = [].filter.call(b.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'), function (x) { return x.getClientRects().length; });
+      if (!f.length) return;
+      i = f.indexOf(D.activeElement);
+      if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    } else if (e.key === "Escape") {
+      sb = [].filter.call(D.querySelectorAll(".hx-srch"), function (x) { return x.getClientRects().length; })[0];
+      setTimeout(function () { var s = box(); if (sb && s && s.hidden && (!D.activeElement || D.activeElement === D.body)) sb.focus(); }, 0);
+    }
+  }, true);
+  load();
+  render();
+}
+const PL_R4Q_JS = "(" + plR4QClient.toString() + ")();\n";
+const PL_R4Q_V = (() => { let h = 5381; for (let i = 0; i < PL_R4Q_JS.length; i++) h = (h * 33 + PL_R4Q_JS.charCodeAt(i)) >>> 0; return h.toString(36); })();
+PL_ASSETS["/_pl/r4-search.js"] = ["text/javascript; charset=utf-8", PL_R4Q_JS];
+// The loader: fetches the script the first time the search button (or the open search) is touched, focused or clicked.
+const PL_R4Q_TAG = '<script id="plr4s">(function(){if(window.__plr4sL)return;window.__plr4sL=1;var d=document,ev=["pointerdown","focusin","click"],on=0;' +
+  'function go(e){var t=e.target;if(on||!t||!t.closest||!t.closest(".hx-srch,#hx-search"))return;on=1;ev.forEach(function(n){d.removeEventListener(n,go,true)});' +
+  'var s=d.createElement("script");s.src="/_pl/r4-search.js?v=' + PL_R4Q_V + '";(d.head||d.documentElement).appendChild(s)}' +
+  "ev.forEach(function(n){d.addEventListener(n,go,true)})})();</script>";
+
+PL_PARTS.push(function plR4QRun(path, html) {
+  try {
+    if (typeof html !== "string" || html.indexOf('id="plr4s"') >= 0) return html; // already done
+    if (html.indexOf('id="hx-search"') < 0) return html; // no header search on this page
+    const b = html.lastIndexOf("</body>");
+    if (b < 0) return html;
+    let out = html.slice(0, b) + PL_R4Q_TAG + html.slice(b);
+    // bundler pages: the same loader at the end of the page copy inside the JSON template
+    const open = '<script type="__bundler/template">';
+    const t0 = out.indexOf(open), t1 = t0 < 0 ? -1 : out.indexOf("</script>", t0);
+    if (t1 > t0) {
+      const tb = out.lastIndexOf("<\\u002Fbody>", t1);
+      if (tb > t0 && out.slice(t0, t1).indexOf('id=\\"plr4s\\"') < 0) out = out.slice(0, tb) + JSON.stringify(PL_R4Q_TAG).slice(1, -1).split("</").join("<\\u002F") + out.slice(tb);
+    }
+    return out;
+  } catch (e) { return html; }
+});
+// ---- part: r4-speed.js ----
+// ---- Page lift, part "r4-speed" (plR4s / PL_R4S_): round 4 speed repairs (23 Dec 2026) ----
+// Nothing here changes what a visitor sees: the same photos, the same words, the same layout. Only what the browser
+// fetches, and when, changes. Three steps, each with its own switch in PL_R4S_ON (set one to false to turn it off):
+//   tk    (speed-8)  home page: the eight photos of the "A tricky sale?" card are not fetched while the card is hidden
+//   crop  (speed-10) four tall town photos are asked for as the slice the page shows, not as the whole tall picture
+//   media (speed-11) the older picture script /ae-media.js: no hidden photo downloads, far fewer passes over the page,
+//                    and its first line no longer labels the photos (needs PL_TEXT in src/block.js)
+// Measured and left out because they gave no measurable gain (see the round 4 report): a preload tag for the home
+// page's poster picture (speed-7) and preload tags for the two web fonts (speed-19).
+// Every step runs twice without a second change, never throws (a failing step leaves the page as it was), and works
+// in both forms the site answers in (shared styles and scripts as files, or pasted into the page).
+// UNDO: delete this file (PL_TEXT in block.js is then simply empty and every file goes out as it was).
+// NAMES: parts/r4-search.js also uses the prefix PL_R4S_ / plR4S and the element id "plr4s". No name is shared today
+// (this file: PL_R4S_ON, PL_R4S_TK, PL_R4S_TALL, PL_R4S_TALL_RE, PL_R4S_K_CARD, PL_R4S_MEDIA, plR4s..., id "plr4s-tk").
+// All parts are pasted into one file, so a constant declared twice would stop the whole Worker from loading: check
+// both files before adding a name to either.
+const PL_R4S_ON = { tk: true, crop: true, media: true };
+
+// speed-8: the "A tricky sale?" list on the home page. The shared script fetches eight photos for the photo card as
+// soon as the page opens, also when the card is hidden (screens up to 900px wide). This small script runs before the
+// shared one: when the card is hidden it takes the card's class away for a moment, so the shared block finds no card
+// and stops before fetching. The class goes back when the page has been read, the first row is marked as before, and
+// the rows keep their highlight on hover and focus. If the window is later made wide enough to show the card, the
+// card shows the highlighted row at once and follows the rows again, fetching a photo only when its row is shown.
+const PL_R4S_TK = '<script id="plr4s-tk">(function(){try{var s=document.querySelector(".tk2"),c=s&&s.querySelector(".tk-card");' +
+  'if(!c||getComputedStyle(c).display!=="none")return;c.style.display="none";c.classList.remove("tk-card");' +
+  'var ls=s.querySelectorAll("li a");' +
+  'function go(l){try{[].forEach.call(ls,function(x){x.classList.toggle("on",x===l)});' +
+  'if(getComputedStyle(c).display==="none"||!l.dataset.img||c.getAttribute("href")===l.getAttribute("href"))return;' +
+  'var im=c.querySelector("img"),k=l.querySelector(".tk-n"),a=c.querySelector("small"),b=c.querySelector("strong");if(!im||!k||!a||!b)return;' +
+  'im.src="https://images.unsplash.com/photo-"+l.dataset.img+"?auto=format&fit=crop&w=720&h=480&q=70";' +
+  'c.setAttribute("href",l.getAttribute("href"));a.textContent=k.textContent;b.textContent=l.dataset.t||""}catch(e){}}' +
+  'document.addEventListener("DOMContentLoaded",function(){c.classList.add("tk-card");c.style.display="";' +
+  'if(ls[0]&&!s.querySelector("li a.on"))ls[0].classList.add("on");' +
+  '[].forEach.call(ls,function(l){l.addEventListener("mouseenter",function(){go(l)});l.addEventListener("focus",function(){go(l)})});' +
+  'window.addEventListener("resize",function(){var l=s.querySelector("li a.on");if(l)go(l)})})' +
+  '}catch(e){}})();</script>';
+
+function plR4sHome(html) {
+  let out = html;
+  if (PL_R4S_ON.tk && out.indexOf('id="plr4s-tk"') < 0) {
+    const a = out.indexOf('<section class="hx-tricky tk2"'), b = a < 0 ? -1 : out.indexOf("</section>", a);
+    // straight after the section: the shared script that builds the photo card comes later in the page (as a file, or
+    // pasted into the page when the site answers in its "fat" form), so this one always runs first
+    if (b > 0 && out.slice(a, b).indexOf("<section", 1) < 0 && out.slice(a, b).indexOf('class="tk-card"') > 0) out = out.slice(0, b + 10) + PL_R4S_TK + out.slice(b + 10);
+  }
+  return out;
+}
+
+// speed-10: four town photos are tall pictures (Coventry, Walsall, Lichfield, Shrewsbury). The pages asked the photo
+// host for them by width only, so the whole tall picture came down and most of it was cropped away on the page. The
+// same photo is now asked for as the slice the page shows: the tag says where the page looks (object-position:50% N%)
+// and the photo host cuts that slice (crop=focalpoint). The slice is always a little taller than the box it fills, so
+// the visible part of the photo is exactly what it was (measured on every page that uses these photos, at 24 window
+// sizes from 280 to 2560 px wide, 23 Dec 2026):
+//   top photo of town, auction-town and calculator pages: box at most 16:9 (0.5625 tall) -> slice 0.58 tall
+//   top photo of guides: box up to 0.786 tall on the narrowest phones (it is never under 220 px high) -> slice 0.80
+//   area cards (/areas, town pages, home page): box 4:3 (0.75) -> slice 0.77
+// Only tags that carry the position and one of the known "sizes" values are touched, a top photo only inside a page
+// frame measured above, and its preload link gets the same addresses as the photo itself (or neither is touched).
+// Not touched: /commercial (tall box) and the four older pages that are rebuilt in the browser.
+// value: height / width of the photo as the host holds it
+const PL_R4S_TALL = { "1597585444434": 1.5, "1653478344992": 4 / 3, "1775883513933": 4 / 3, "1790412573638": 1.5 };
+const PL_R4S_TALL_RE = /<(img|link)\b[^>]{0,3000}images\.unsplash\.com\/photo-(1597585444434|1653478344992|1775883513933|1790412573638)-[^>]{0,3000}>/g;
+const PL_R4S_K_CARD = 0.77;
+function plR4sKind(tag) {
+  if (/\b(?:image)?sizes="100vw"/.test(tag)) return "hero";
+  if (/\bsizes="\(max-width: ?900px\) 46vw, (?:300px|22vw)"/.test(tag)) return "card";
+  return "";
+}
+// how tall the slice of a top photo must be, from the page frame the photo sits in (0 = a frame not measured: leave it)
+function plR4sHeroK(before) {
+  const m = /<section class="px-hero((?: px-[a-z0-9-]+)*)">\s*$/.exec(before);
+  if (!m) return 0;
+  const c = " " + m[1].trim() + " ";
+  if (c.indexOf(" px-k-gd ") >= 0) return 0.8;
+  if (c.indexOf(" px-k-town ") >= 0 || c.indexOf(" px-k-auc ") >= 0 || c.indexOf(" px-k-calc ") >= 0) return 0.58;
+  return 0;
+}
+function plR4sPos(tag) { const m = /\bstyle="[^"]*object-position:\s*50% (\d{1,3}(?:\.\d+)?)%/.exec(tag); const p = m ? +m[1] / 100 : -1; return p >= 0 && p <= 1 ? p : -1; }
+function plR4sSlice(tag, id, k, p) {
+  const h0 = PL_R4S_TALL[id];
+  if (!h0 || !(k > 0) || k >= h0 || !(p >= 0 && p <= 1)) return tag;
+  const f = ((p * (h0 - k) + k / 2) / h0).toFixed(4);
+  return tag.replace(/\?w=(\d{2,4})(&(?:amp;)?)q=\d+&(?:amp;)?auto=format&(?:amp;)?fit=crop(?=[ "])/g, (u, w, amp) => u + amp + "h=" + Math.round(+w * k) + amp + "crop=focalpoint" + amp + "fp-x=0.5" + amp + "fp-y=" + f);
+}
+function plR4sCrop(html) {
+  let hit = false;
+  for (const id in PL_R4S_TALL) if (html.indexOf("images.unsplash.com/photo-" + id + "-") >= 0) { hit = true; break; }
+  if (!hit || html.indexOf("__bundler/template") >= 0) return html;
+  // first look: where each top photo is positioned and which frame it sits in (from its img tag), so that the
+  // preload link in the head can follow it. Two top photos of the same picture that disagree: neither is touched.
+  const hero = {};
+  html.replace(PL_R4S_TALL_RE, (tag, el, id, at) => {
+    if (el === "img" && plR4sKind(tag) === "hero") {
+      const v = plR4sPos(tag) + "|" + plR4sHeroK(html.slice(Math.max(0, at - 160), at));
+      hero[id] = id in hero && hero[id] !== v ? "-1|0" : v;
+    }
+    return tag;
+  });
+  return html.replace(PL_R4S_TALL_RE, (tag, el, id) => {
+    if (tag.indexOf("crop=focalpoint") >= 0 || /[?&;]h=\d/.test(tag)) return tag; // already a slice
+    const kind = plR4sKind(tag);
+    if (kind === "hero") {
+      if (!(id in hero)) return tag;
+      const v = hero[id].split("|"), p = +v[0], k = +v[1];
+      return p >= 0 && k > 0 ? plR4sSlice(tag, id, k, p) : tag;
+    }
+    if (kind === "card" && el === "img") return plR4sSlice(tag, id, PL_R4S_K_CARD, plR4sPos(tag));
+    return tag;
+  });
+}
+
+// speed-11: the older picture script (/ae-media.js, loaded by every page; it belongs to the base site, no block serves
+// it). Three exact swaps in its text, made as the file goes out (see PL_TEXT in block.js). Each swap is made only
+// while the script still holds the old words exactly once, so a newer script from the site is never overwritten:
+//  a. its first line called the photos "AI illustrations", which the house rules do not allow in public text;
+//  b. the top photo it adds under a page's heading was always fetched at once, also where newer styling hides it
+//     (/estate-agency, /estate-agents-stoke-on-trent, /auctions) or where it sits far down the page (the seven guide
+//     hubs, e.g. /guides/selling). It is now fetched at once only when it is on show within 1.2 screens of the top,
+//     and otherwise when the visitor comes near it (never, while it is hidden);
+//  c. it went through the whole page every 150 ms for 15 seconds (101 times). For the first 6 seconds it still does
+//     exactly that (41 times: while the page is being drawn nothing about its timing changes, and the photo boxes of
+//     /sell and /probate-property-auction are filled right after those pages rebuild themselves, as before). Only
+//     after that does it stop going round: from then on it goes through the page on a tick after the page has changed
+//     (elements added or removed, text changed, class / style / hidden changed), plus two set times (9 and 15 s).
+//     (Repair round, 23 Dec: the first version watched the page from the start. In the checker's runs the main
+//     picture of /estate-agency then tended to appear about 0.2 s later, cause not found, so the watcher now starts
+//     only after 6 seconds and the first 6 seconds run as they always did.)
+// The script is cached for 10 minutes by browsers, so the change reaches everyone within 10 minutes of going live.
+const PL_R4S_MEDIA = [
+  ["/* Assured Estates site photos and videos. AI illustrations, not real listings. */", "/* Assured Estates site photos and videos. */"],
+  ['\'" width="1280" height="720" loading="eager">\';', '\'" width="1280" height="720" loading="lazy">\';setTimeout(function(){try{var i=f.querySelector("img");if(i&&f.offsetParent&&f.getBoundingClientRect().top<(window.innerHeight||800)*1.2)i.loading="eager"}catch(e){}},0);'],
+  ["var n=0,t=setInterval(function(){run();if(++n>100)clearInterval(t);},150);", 'var n=0,d=1,o=null,t=setInterval(function(){if(n===40){try{o=new MutationObserver(function(){d=1});o.observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","hidden"]})}catch(e){o=null}}if(n<=40||!o||d||n===60||n===100){d=0;run()}if(++n>100){clearInterval(t);if(o)o.disconnect()}},150);'],
+];
+function plR4sMedia(text) {
+  if (!PL_R4S_ON.media || typeof text !== "string" || text.indexOf("__aeMedia") < 0) return text;
+  let out = text;
+  for (const [a, b] of PL_R4S_MEDIA) { const i = out.indexOf(a); if (i >= 0 && out.indexOf(a, i + 1) < 0) out = out.slice(0, i) + b + out.slice(i + a.length); }
+  return out;
+}
+if (typeof PL_TEXT === "object" && PL_TEXT) PL_TEXT["/ae-media.js"] = plR4sMedia;
+
+PL_PARTS.push(function plR4sRun(path, html) {
+  try {
+    if (typeof html !== "string" || html.indexOf("</head>") < 0) return html;
+    let out = html;
+    const step = (fn) => { try { const o = fn(out); if (typeof o === "string" && o.length > out.length / 2) out = o; } catch (e) { /* this step leaves the page as it was */ } };
+    if (path === "/") step(plR4sHome);
+    if (PL_R4S_ON.crop) step(plR4sCrop);
+    return out;
+  } catch (e) { return html; }
+});
+// ---- part: r4-tools.js ----
+// ---- Page lift, part "r4-tools" (plR4T / PL_R4T_): round 4 behaviour fixes in tools (23 Dec 2026) ----
+// From the 23 Dec search for improvements (findings "forms-5", "forms-23", "forms-9"). Each fix is one small inline
+// script before </body> of the page it names; nothing else on the page changes and there is no new style. The sums
+// themselves (deposit minimum, stamp duty) are fixed in site-blocks/facts-fix/src/more/r4-tools.js, not here.
+//  1. forms-5  /fees and /sell, the fee box ("Price in pounds" / "Expected sale price in pounds"). The box kept only
+//              the digits of what was typed, so pence became pounds (250000.75 turned into 25,000,075, a pasted
+//              "£250,000.00" into 25,000,000) and "250k" was read as £250. The script tidies the box before the page
+//              reads it: pence are dropped, "250k" becomes 250,000 and "1.5m" 1,500,000. Plain typing is not touched
+//              (the box is only rewritten when there is a point or a k/m to deal with). After a typed point the next
+//              two digits are the pence and are dropped; a space typed before the unit ("1.2 m") keeps them
+//              pending, so it gives 1,200,000 (repair after the checker's test: it gave 1,000,000). Both pages are
+//              bundler pages: the script is in both copies and listens on window, which the swap to the template
+//              copy keeps.
+//  2. forms-23 /calculators, the monthly payment calculator. A rate over 25% or a term over 40 years was capped in
+//              the sum while the box still showed what was typed, "-3" was worked as 3, and "4,5" as 45 (so 25%).
+//              On leaving the rate or term box, the box now shows the figure the calculator uses; a comma between
+//              digits ("4,5", also "4, 5") is read as a decimal point. The caps (25 and 40) are the calculator's own.
+//  3. forms-9  /price-guide. When the exact postcode has no sales the result opened on the empty tab ("In B1 1AA
+//              (0)") with the nearby sales one tab along: it now opens on the first tab that has sales. And a
+//              refresh (or Back) lost the result: the postcode is now kept in the page's history entry
+//              (history.state, not the address: "The postcode is never put in the address bar", engagement block)
+//              and looked up again when that same entry is loaded again. A new visit to the page starts empty as before.
+// Idempotent (script ids "plr4t-…"), never throws, and only acts on the pages named above.
+// UNDO: delete this file (nothing else refers to it).
+const PL_R4T_FEE_JS = "(function(){if(window.__plr4fee)return;window.__plr4fee=1;var SEL='input[aria-label=\"Price in pounds\"],input[aria-label=\"Expected sale price in pounds" +
+  "\"]';var desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');if(!desc||!desc.set)return;" +
+  "function unit(n,u){return String(Math.round(parseFloat(n)*(u.toLowerCase()==='k'?1e3:1e6)))}window.addEventListener('input',function(e){var i=e.target;" +
+  "if(!i||!i.matches||!i.matches(SEL))return;var raw=String(i.value).replace(/[\\u00a3,\\s]/g,''),st=i.__plr4p,out=null,m,x,t;" +
+  "if(st&&raw===st.d&&/\\s$/.test(i.value))return;if(!st)raw=raw.replace(/^0+(?=\\d)/,'');" +
+  "if(st&&(m=/^(\\d+)([km]?)$/i.exec(raw))&&m[1].indexOf(st.d)===0&&(m[1].length>st.d.length||m[2])){x=m[1].slice(st.d.length);" +
+  "if(m[2]){out=unit(st.d+'.'+(st.f+x||'0'),m[2]);i.__plr4p=null}else if(st.f.length>1&&!st.t)i.__plr4p=null;else{st.f+=x;" +
+  "if(st.t&&st.f.length>2){out=i.__plr4j=st.d+st.f;i.__plr4p=null}else out=st.d}}else if((m=/^(\\d+)\\.(\\d*)$/.exec(raw))){t=/^[1-9]\\d{0,2}$/.test(m[1])||m" +
+  "[1]===i.__plr4j;if(t&&m[2].length===3){i.__plr4p=null;i.__plr4j=m[1]+m[2]}else{out=m[1];" +
+  "i.__plr4p=m[2]?null:{d:m[1],f:'',t:t}}}else{i.__plr4p=i.__plr4j=null;" +
+  "if((m=/^(\\d+(?:\\.\\d+)?)([km])$/i.exec(raw)))out=unit(m[1],m[2])}if(out!==null&&out!==i.value)desc.set.call(i,out);},true);" +
+  "window.addEventListener('blur',function(e){var i=e.target;if(i&&i.matches&&i.matches(SEL))i.__plr4p=i.__plr4j=null},true);})();";
+const PL_R4T_MORT_JS = "(function(){if(window.__plr4mg)return;window.__plr4mg=1;document.addEventListener('change',function(e){var t=e.target,id=t&&t.id;" +
+  "if(id!=='mg-r'&&id!=='mg-y')return;var s=String(t.value).trim();if(s==='')return;s=s.replace(/(\\d),\\s*(\\d)/,'$1.$2');" +
+  "var v=parseFloat(s.replace(/[^0-9.]/g,''));if(!isFinite(v)||v<0)v=0;var max=id==='mg-r'?25:40;if(v>max)v=max;var out=String(+v.toFixed(2));" +
+  "if(out!==t.value)t.value=out;},true);})();";
+const PL_R4T_PG_JS = "(function(){if(window.__plr4pg)return;window.__plr4pg=1;var D=document,box=D.querySelector('.eg-box[data-eg=pg]');if(!box)return;" +
+  "var res=box.querySelector('.eg-res'),inp=box.querySelector('input'),fm=box.querySelector('form'),btn=box.querySelector('button');" +
+  "if(!res||!inp||!fm)return;function keep(v){try{var s=history.state,o={},k;if(s&&typeof s==='object'){for(k in s)o[k]=s[k]}else if(s!=null)return;" +
+  "if(v){if(o.aePg===v)return;o.aePg=v}else{if(!('aePg' in o))return;delete o.aePg;k=null;for(k in o)break;" +
+  "if(k===null)o=null}history.replaceState(o,'')}catch(x){}}function seen(){if(res.hidden){keep('');return}var tl=res.querySelector('.eg-tabs');" +
+  "if(!tl||tl.__plr4)return;tl.__plr4=1;var tb=tl.querySelectorAll('button'),none=/\\(0\\)\\s*$/,i;if(tb.length>1&&none.test(tb[0].textContent)){for(i=1;" +
+  "i<tb.length;i++)if(!none.test(tb[i].textContent)){tb[i].click();break}}keep(String(inp.value).trim().toUpperCase().slice(0,8));" +
+  "}try{new MutationObserver(seen).observe(res,{childList:true,attributes:true,attributeFilter:['hidden']})}catch(x){return}if(!res.hidden)seen();" +
+  "function back(){try{var s=history.state,v=s&&typeof s==='object'&&typeof s.aePg==='string'?s.aePg:'',now=String(inp.value).trim().toUpperCase();" +
+  "if(v&&res.hidden&&(!now||now===v)&&!(btn&&btn.disabled)&&/^[A-Z0-9 ]{2,8}$/.test(v)){inp.value=v;" +
+  "fm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}}catch(x){}}if(D.readyState==='complete')setTimeout(back,0);" +
+  "else window.addEventListener('load',function(){setTimeout(back,0)});})();";
+
+// Text for the JSON page template of bundler pages: quotes escaped, "</" written as "<\u002F".
+function plR4TTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+
+// Puts <script id=…> before </body>; on a bundler page also before the </body> of the copy in its JSON template.
+function plR4TAdd(html, id, js) {
+  if (html.indexOf(id) >= 0) return html; // already there
+  const tag = '<script id="' + id + '">' + js + "</script>";
+  const end = html.lastIndexOf("</body>");
+  if (end < 0) return html;
+  let out = html.slice(0, end) + tag + html.slice(end);
+  const open = '<script type="__bundler/template">', a = out.indexOf(open);
+  if (a >= 0 && a < end) {
+    const z = out.indexOf("</script>", a), b = z < 0 ? -1 : out.lastIndexOf("<\\u002Fbody>", z);
+    if (b > a) out = out.slice(0, b) + plR4TTpl(tag) + out.slice(b);
+  }
+  return out;
+}
+
+PL_PARTS.push(function plR4Tools(path, html) {
+  try {
+    if (typeof html !== "string" || typeof path !== "string") return html;
+    if ((path === "/fees" || path === "/sell") && html.indexOf("rice in pounds") >= 0) return plR4TAdd(html, "plr4t-fee", PL_R4T_FEE_JS);
+    if (path === "/calculators" && html.indexOf('id="mg-r"') >= 0) return plR4TAdd(html, "plr4t-mort", PL_R4T_MORT_JS);
+    if (path === "/price-guide" && html.indexOf('data-eg="pg"') >= 0) return plR4TAdd(html, "plr4t-pg", PL_R4T_PG_JS);
+    return html;
+  } catch (e) { return html; }
+});
+// ---- part: r4-wide.js ----
+// ---- Page lift, part "r4-wide" (plR4w / PL_R4W_): round 4 tablet, laptop, wide-screen, print and Safari repairs (23 Dec 2026) ----
+// From the 23 Dec search (findings wide-N in all-verified.json). One <style id="plr4w-css"> in the head of every
+// main-site page (both copies on bundler pages) and one small script before </body>. The other Workers that borrow the
+// main site's head (reports, auction platform, news, accounts, local data) get the style too; the Reports Worker also
+// borrows the end of the page, so it gets the script. Nothing here changes a page outside the cases listed.
+//  wide-1   /fees, 641 to 900px: the four fee cards stack full width (the "Auction sellers" card was a 142px strip).
+//  wide-5   /contact, 701 to 1263px: the details and the form keep 32px from the screen edges (they touched them, and
+//           the page slid sideways by 8px up to 1000px). From 1264px up nothing changes.
+//  wide-16  /contact on windows under 1100px tall: the left column scrolls with the page instead of sticking with its
+//           lower rows out of reach.
+//  wide-6   Guides, 981 to 1119px: the comparison tables (five guides) get tighter cell padding so they fit the
+//           narrow article column instead of sliding under the side column; one that still does not fit (one guide,
+//           below 1024px) scrolls inside its own box.
+//  wide-7   Header, 1261 to 1379px: "Free valuation" stays on one line, the menu words close up a little so there is
+//           room before the search icon, and the three-column Auctions panel ends inside the window. On Windows the
+//           page is about 17px narrower than the window (scroll bar), which is why the band runs to 1379px.
+//  wide-8   Header menus, 1261px and wider: an invisible bridge over the 14px gap between a menu word and its open
+//           panel, so a slow pointer does not lose the menu. It only exists while that panel is open.
+//  wide-14  Print: the header prints once (logo only) instead of on every sheet over the text, "Skip to content" and
+//           the chat button are not printed, fold-out sections are opened for printing and closed again afterwards,
+//           and the hero title prints dark instead of pale grey. Print rules only: nothing on screen changes.
+//           Repair of 23 Dec (checker): printing no longer sends the town pages' "Local data opened" statistics
+//           (12 false events a print) and no longer removes the phone "Show all N local facts" button.
+//  wide-18  Safari (not run here): hides the play button Safari can draw over the home page video in Low Power Mode.
+//  wide-19  Safari (not run here): switches off automatic text enlarging on the five pages that missed it.
+//  wide-11  Sharper photos on tablets and very wide screens: the home page news cards and the /guides/ "Where to
+//           start" cards tell the browser their real drawn size, so it picks a large enough file.
+// UNDO: delete this file (nothing else refers to it).
+// The comparison tables in guides (class plr3-cards, set by the r3-fixes part). The :not(#…) lifts the cell rule above
+// the site's "main table th, td{padding:15px 20px!important}".
+const PL_R4W_T = "html body:not(#plr4wa) .layout article table.plr3-cards";
+const PL_R4W_CSS =
+  // wide-1: the page's own reset for these cards stops at 640px while the grid stays one column up to 900px
+  "@media (max-width:900px){html body .ae-page .amf-feegrid>div{grid-column:auto!important}}" +
+  // wide-5: side padding that fades out as the 1200px column gains its own margins (0 from 1264px up)
+  "@media (min-width:701px){html body .aec-w.aec-two,html body .aec-w.aec-faq{padding-left:clamp(0px,calc(632px - 50vw),32px);padding-right:clamp(0px,calc(632px - 50vw),32px)}}" +
+  // wide-16
+  "@media (min-width:1001px) and (max-height:1100px){html body .aec-left{position:static}}" +
+  "@media (min-width:1001px) and (max-width:1263px) and (max-height:1180px){html body .aec-left{position:static}}" +
+  // wide-6
+  "@media (min-width:981px) and (max-width:1119px){" +
+    PL_R4W_T + "{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}" +
+    PL_R4W_T + " th," + PL_R4W_T + " td{padding-left:10px!important;padding-right:10px!important}" +
+    PL_R4W_T + " th:first-child," + PL_R4W_T + " td:first-child{padding-left:14px!important}" +
+    PL_R4W_T + " th:last-child," + PL_R4W_T + " td:last-child{padding-right:14px!important}" +
+  "}" +
+  // wide-7 (the nav rule out-ranks the older "header nav{gap:10px/18px!important}" rule on purpose)
+  "@media (min-width:1261px) and (max-width:1379px){" +
+    "html.rs .hx-hdr .hx-val{white-space:nowrap}" +
+    "html.rs .nv .nv-p.three{width:min(1100px,calc(100vw - 230px))}" +
+    "html body header#hx-hdr nav.hx-words:not(#ae-z):not(#ae-y){gap:clamp(2px,calc(2px + (100vw - 1261px)*.135),18px)!important;margin-left:clamp(28px,calc(28px + (100vw - 1261px)*.236),56px)}" +
+  "}" +
+  // wide-8
+  "@media (min-width:1261px){html.rs .nv-p::before{content:\"\";position:absolute;left:0;right:0;top:-15px;height:15px}}" +
+  // wide-18 (two rules, so a browser that does not know one selector still keeps the other)
+  "video.hx-hero-vid::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}" +
+  "video.hx-hero-vid::-webkit-media-controls{display:none!important}" +
+  // wide-19
+  "html{-webkit-text-size-adjust:100%;text-size-adjust:100%}" +
+  // wide-14: print only
+  "@media print{" +
+    "html body header#hx-hdr{position:absolute!important}" +
+    "html body #hx-hdr .hx-tools,html body #hx-hdr .hx-words,html body #hx-panel,html body a.po2-skip,html body elevenlabs-convai{display:none!important}" +
+    "html body .px-hero,html body .px-hero .px-hero-in{background:none!important}" +
+    "html body .px-hero,html body .px-hero *{color:#1E2328!important}" +
+    "html body details>summary{break-after:avoid}" +
+    // town pages loaded on a phone: the local facts list is cut short on screen ("Show all N local facts"). Its
+    // fold-outs are opened for printing, so the whole list is printed (the screen keeps its short list and button)
+    "html body .en-folds.cleg-clamp{max-height:none!important;overflow:visible!important}" +
+    "html body .en-folds.cleg-clamp::after,html body .en-folds.cleg-clamp+button.cleg-more{display:none!important}" +
+  "}" +
+  // wide paper (landscape): the hero photo would sit behind the now dark text, so it is left out there
+  "@media print and (min-width:901px){html body .px-hero>img,html body .px-hero::after{display:none!important}html body .px-hero .px-hero-in{min-height:0!important}}";
+
+const PL_R4W_STYLE = '<style id="plr4w-css">' + PL_R4W_CSS + "</style>";
+
+// wide-14: fold-out sections (details) are opened just before the page is printed and closed again afterwards. The
+// header and phone menus, calculator settings ("Change the exact figures") and "Show N more" list ends stay as they are.
+// Opening a fold-out from a script fires its "toggle" event just as a visitor's click does. Town pages count that
+// event ("Local data opened", one per fold-out) and, on phones, use it to take away the "Show all N local facts"
+// button for good. Neither should happen because of printing, so the toggle events of the fold-outs this script opened
+// (list s) are stopped at the document before they reach the fold-out or the boxes around it. Listeners on the
+// document itself (the site's scroll-in reveal) still run. The list is emptied 300ms after printing ends, so a
+// visitor's own clicks are counted as before.
+const PL_R4W_JS = '<script id="plr4w-js">(function(){if(window.__plR4wP)return;window.__plR4wP=1;var o=[],s=[],t=0;' +
+  'function a(){try{clearTimeout(t);var d=document.querySelectorAll("details:not([open])"),i,e;for(i=0;i<d.length;i++){e=d[i];if(e.closest("header,nav,footer,form,#hx-panel,.gc-fine,.ae-more"))continue;if(s.indexOf(e)<0)s.push(e);e.open=true;o.push(e)}}catch(x){}}' +
+  'function z(){var i;for(i=0;i<o.length;i++){try{o[i].open=false}catch(x){}}o=[];clearTimeout(t);t=setTimeout(function(){s=[]},300)}' +
+  'document.addEventListener("toggle",function(e){if(s.indexOf(e.target)>=0)e.stopPropagation()},true);' +
+  'window.addEventListener("beforeprint",a);window.addEventListener("afterprint",z)})();</script>';
+
+// wide-11. The photo size hint the site's own code writes on the home news cards and the /guides/ hub cards. It is only
+// right on phones: on tablets the photo is drawn almost full width, and on very wide screens wider than 400px.
+const PL_R4W_SZ_OLD = "(max-width:700px) 100vw, 400px";
+// /guides/ "Where to start" cards (in the page source, files of 480, 800 and 1200px): 95% of the screen from 701 to 980px.
+const PL_R4W_SZ_HUB = "(max-width:700px) 100vw, (max-width:980px) 95vw, 300px";
+// Home news cards (built in the browser from the news feed, files of 480 and 800px): this script waits for them,
+// corrects the hint (92% of the screen from 701 to 900px, 31% above 1500px; phones and 901 to 1500px keep today's
+// hint) and, at those two ranges only, adds a 1200px file for the browser to choose. Phones and ordinary laptops
+// load exactly the file they load today. It only touches a photo that still carries the old hint, so it stops by
+// itself if the site's own code is ever corrected.
+const PL_R4W_HOME_JS = '<script id="plr4w-ph">(function(){if(window.__plR4wS)return;window.__plR4wS=1;' +
+  'var O="' + PL_R4W_SZ_OLD + '",N="(max-width:700px) 100vw, (max-width:900px) 92vw, (max-width:1500px) 400px, 31vw";' +
+  'function f(m){try{if(m.getAttribute("sizes")!==O)return;var s=m.getAttribute("src")||"",t=m.getAttribute("srcset")||"",' +
+  'x=/^(https:\\/\\/images\\.unsplash\\.com\\/[^ ,]*[?&]w=)800$/.exec(s);' +
+  'if(x&&/ 800w\\s*$/.test(t)&&t.indexOf(" 1200w")<0&&window.matchMedia&&window.matchMedia("(min-width:701px) and (max-width:900px),(min-width:1501px)").matches)m.setAttribute("srcset",t+", "+x[1]+"1200 1200w");' +
+  'm.setAttribute("sizes",N)}catch(e){}}' +
+  'function g(){var l=document.querySelectorAll("#egh-row img.hx-nph"),i;for(i=0;i<l.length;i++)f(l[i])}' +
+  'g();var r=document.getElementById("egh-row");if(r&&window.MutationObserver)new MutationObserver(g).observe(r,{childList:true,subtree:true})})();</script>';
+function plR4wTpl(s) { return JSON.stringify(s).slice(1, -1).split("</").join("<\\u002F"); }
+
+// Runs fn(text, inTemplate) on page markup: everything outside <script> and <style>, plus the inside of a bundler
+// page's JSON template (inTemplate = true). Other scripts and styles are passed through unchanged.
+function plR4wEach(html, fn) {
+  const re = /<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi;
+  let out = "", last = 0, m;
+  while ((m = re.exec(html))) {
+    out += fn(html.slice(last, m.index), false);
+    const blk = m[0];
+    if (blk.startsWith('<script type="__bundler/template">')) {
+      const a = blk.indexOf(">") + 1, z = blk.length - 9;
+      out += blk.slice(0, a) + fn(blk.slice(a, z), true) + blk.slice(z);
+    } else out += blk;
+    last = re.lastIndex;
+  }
+  return out + fn(html.slice(last), false);
+}
+
+PL_PARTS.push(function plR4wRun(path, html) {
+  try {
+    if (typeof html !== "string" || html.indexOf("</head>") < 0) return html;
+    if (html.indexOf('id="plr4w-css"') >= 0) return html; // already done
+    // the style goes in the head of the page, and in the head of the second copy that bundler pages carry
+    let headDone = false, tplDone = false;
+    const out = plR4wEach(html, (t, tpl) => {
+      if (tpl && !tplDone) {
+        const h = t.indexOf("<\\u002Fhead>");
+        if (h >= 0) { tplDone = true; return t.slice(0, h) + plR4wTpl(PL_R4W_STYLE) + t.slice(h); }
+      } else if (!tpl && !headDone) {
+        const h = t.indexOf("</head>");
+        if (h >= 0) { headDone = true; return t.slice(0, h) + PL_R4W_STYLE + t.slice(h); }
+      }
+      return t;
+    });
+    if (!headDone) return html;
+    // the script goes before the end of the page as it is first sent (its listeners sit on the window, so on bundler
+    // pages they are still there after the page has been rebuilt in the browser)
+    let res = out;
+    const b = res.lastIndexOf("</body>");
+    if (b >= 0 && res.indexOf('id="plr4w-js"') < 0) {
+      const home = path === "/" && res.indexOf('id="egh-row"') >= 0 ? PL_R4W_HOME_JS : "";
+      res = res.slice(0, b) + PL_R4W_JS + home + res.slice(b);
+    }
+    // wide-11, /guides/ only: the four "Where to start" photos get the corrected size hint
+    if (path === "/guides/" || path === "/guides") {
+      res = res.replace(/<img class="hb-ph"[^>]*>/g, (tag) => tag.split('sizes="' + PL_R4W_SZ_OLD + '"').join('sizes="' + PL_R4W_SZ_HUB + '"'));
+    }
+    return res;
+  } catch (e) { return html; }
+});
+// ---- part: search-index.js ----
+// ---- Page lift part: header search index (built 2026-12-23 by tools/search-index.mjs; 254 pages) ----
+// Serves /search-index.json from the Worker so header search shows today's titles, fees and wording (the old static
+// copy had drifted). Rebuild with: node site-blocks/page-lift/tools/search-index.mjs
+PL_ASSETS["/search-index.json"] = ["application/json; charset=utf-8", "[{\"p\":\"/\",\"t\":\"Estate Agents and Property Auctions\",\"k\":\"Pages\",\"d\":\"Estate agents for homes and commercial property, and a property auction house, across…\",\"w\":\"homepage|home page|assured estates\"},{\"p\":\"/about\",\"t\":\"About Assured Estates: Why We Started It\",\"k\":\"Pages\",\"d\":\"Started by three landlords. Between us we have over 30 years of experience in property.…\",\"w\":\"about|about us|who we are|team|our team\"},{\"p\":\"/acceptable-use\",\"t\":\"Acceptable use rules for accounts and bidding\",\"k\":\"Pages\",\"d\":\"The rules for everyone with an account on our website or online auction platform: one…\"},{\"p\":\"/accessibility\",\"t\":\"Accessibility statement\",\"k\":\"Pages\",\"d\":\"Our accessibility statement: how the website is built to be usable by everyone, what we…\",\"w\":\"accessibility\"},{\"p\":\"/account/login\",\"t\":\"Log in\",\"k\":\"Pages\",\"d\":\"Log in to your Assured Estates account.\",\"w\":\"login|log in|sign in|signin|account|my account|password\"},{\"p\":\"/anti-harassment\",\"t\":\"Anti-sexual harassment policy and third-party statement\",\"k\":\"Pages\",\"d\":\"Our anti-sexual harassment policy and third-party statement: zero tolerance, what we…\"},{\"p\":\"/anti-money-laundering\",\"t\":\"Anti-money laundering and ID checks\",\"k\":\"Pages\",\"d\":\"Why we check the identity of sellers and buyers under the Money Laundering Regulations,…\"},{\"p\":\"/bidder-code-of-conduct\",\"t\":\"Bidder code of conduct\",\"k\":\"Pages\",\"d\":\"How Assured Estates expects everyone who registers and bids at its timed online property…\"},{\"p\":\"/book-a-valuation\",\"t\":\"Book a Free Valuation Visit\",\"k\":\"Pages\",\"d\":\"Pick a time for a free valuation visit, Monday to Saturday, 8am to 6pm. We send a written…\",\"w\":\"valuation|free valuation|book a valuation|book valuation|valuation visit|home visit\"},{\"p\":\"/buy\",\"t\":\"Buy a Property in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Register as a buyer and hear first about new homes and auction lots in Staffordshire and…\",\"w\":\"buy|buying|buyers|register as a buyer\"},{\"p\":\"/commercial\",\"t\":\"Commercial property sales in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Sell a shop, office, mixed-use building, land or going concern. A free written appraisal,…\",\"w\":\"commercial|commercial property|shops|offices\"},{\"p\":\"/complaints\",\"t\":\"Complaints procedure\",\"k\":\"Pages\",\"d\":\"Assured Estates complaints procedure: how to complain, our timescales, and how to take…\",\"w\":\"complaints|complain|complaints procedure\"},{\"p\":\"/contact\",\"t\":\"Contact Us: Phone, WhatsApp and Email\",\"k\":\"Pages\",\"d\":\"Phone number 0121 815 0208, WhatsApp or email. Opening hours 8am to 6pm, Monday to Saturday.\",\"w\":\"contact|contact us|phone|phone number|telephone|telephone number|call|call us|opening hours|opening times|hours|email|email address|whatsapp|address|office\"},{\"p\":\"/cookies\",\"t\":\"Cookie notice\",\"k\":\"Pages\",\"d\":\"Cookie notice for the Assured Estates website: no advertising or tracking cookies, the few…\",\"w\":\"cookies|cookie policy\"},{\"p\":\"/developers-and-land\",\"t\":\"Sell Land and Development Sites\",\"k\":\"Pages\",\"d\":\"Sell land, development sites, conversions and new homes across Staffordshire and the…\",\"w\":\"land|developers|development sites|plots\"},{\"p\":\"/estate-agency\",\"t\":\"Estate Agency: Sell on the Open Market, Every Fee Published\",\"k\":\"Pages\",\"d\":\"Sell your home on the open market with every fee published and no sale, no fee. Free…\",\"w\":\"estate agency|estate agents|open market\"},{\"p\":\"/fees\",\"t\":\"Our fees\",\"k\":\"Pages\",\"d\":\"Estate agency 1.2%, no sale no fee. Auction: from £350 for sellers; buyer fees shown on…\",\"w\":\"fees|our fees|estate agent fees|costs|commission|charges|price list|how much|vat|withdrawal fee|buyer fee|admin fee\"},{\"p\":\"/how-we-market\",\"t\":\"How we market your home\",\"k\":\"Pages\",\"d\":\"Photos, a floor plan, viewings and a Friday update. We use the major property portals,…\"},{\"p\":\"/how-we-market-auction\",\"t\":\"How we market your property at auction\",\"k\":\"Pages\",\"d\":\"Photographs, a legal pack, your own page in our online catalogue and viewings for buyers.…\"},{\"p\":\"/how-we-market-commercial\",\"t\":\"How we market your commercial property\",\"k\":\"Pages\",\"d\":\"Professional photographs, details written for commercial buyers and a Friday update. We…\"},{\"p\":\"/instruct\",\"t\":\"Instruct us online: start your sale\",\"k\":\"Pages\",\"d\":\"Ready to sell your home in Staffordshire or the Midlands? Instruct us online in a few…\",\"w\":\"instruct|instruct us|start my sale\"},{\"p\":\"/landlords-and-investors\",\"t\":\"Selling a Rental Property or Portfolio\",\"k\":\"Pages\",\"d\":\"Selling a rental, an HMO or a portfolio, with tenants in place or vacant, in Staffordshire…\",\"w\":\"landlords|investors\"},{\"p\":\"/legal\",\"t\":\"Company information\",\"k\":\"Pages\",\"d\":\"Company information for Assured Estates, a trading name of Assured Estates Group Limited:…\",\"w\":\"company information|company number|registered office\"},{\"p\":\"/local-data\",\"t\":\"Local Area Facts for Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Schools and Ofsted results, stations, crime, council tax, air quality, mortgage rates and…\",\"w\":\"local data|local area|local area facts|area facts\"},{\"p\":\"/local-data/air-quality\",\"t\":\"Air Quality by Council in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West…\",\"w\":\"air quality|pollution\"},{\"p\":\"/local-data/broadband-and-mobile\",\"t\":\"Broadband and Mobile Signal in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"How many homes can get full fibre, gigabit and superfast broadband, and 4G and 5G signal,…\",\"w\":\"broadband|mobile signal|mobile|internet|fibre|5g|4g\"},{\"p\":\"/local-data/census\",\"t\":\"Census 2021 Town Profiles for Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Population, median age, homes by type, owning and renting, qualifications and travel to…\",\"w\":\"census|population\"},{\"p\":\"/local-data/commercial-rents\",\"t\":\"Commercial Rents in Birmingham and the Midlands\",\"k\":\"Pages\",\"d\":\"Typical asking rents per square foot for offices, retail and industrial units in…\",\"w\":\"commercial rents|office rents|shop rents\"},{\"p\":\"/local-data/council-tax\",\"t\":\"Council Tax Bands and Charges in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"This year's council tax for every band, A to H, in 29 council areas across Staffordshire,…\",\"w\":\"council tax|council tax bands\"},{\"p\":\"/local-data/crime\",\"t\":\"Crime by Town in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"Crimes recorded by police within a mile of 24 town centres in Staffordshire and the…\",\"w\":\"crime|crime rates|police\"},{\"p\":\"/local-data/gps-and-dentists\",\"t\":\"GPs and Dentists in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"The nearest GP practices and NHS dental practices to the centre of 24 towns across…\",\"w\":\"dentists|gps|gp|doctors|nhs dentists|gp surgery\"},{\"p\":\"/local-data/mortgage-rates\",\"t\":\"Mortgage Rates Today and the Bank of England Base Rate\",\"k\":\"Pages\",\"d\":\"The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates…\",\"w\":\"mortgage rates|base rate|interest rates\"},{\"p\":\"/local-data/schools\",\"t\":\"Schools and Ofsted Results in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"State secondary and primary schools in 24 towns across Staffordshire and the Midlands,…\",\"w\":\"schools|ofsted\"},{\"p\":\"/local-data/stations\",\"t\":\"Train Stations Near Towns in Staffordshire and the Midlands\",\"k\":\"Pages\",\"d\":\"The nearest train stations and West Midlands Metro tram stops to the centre of 24 towns in…\",\"w\":\"stations|train stations|trains|trams|tram stops\"},{\"p\":\"/our-promise\",\"t\":\"Our Promise: 12 Commitments to Every Seller\",\"k\":\"Pages\",\"d\":\"Twelve commitments to every seller: a written valuation, published fees, no sale no fee, a…\",\"w\":\"promise|our promise|commitments\"},{\"p\":\"/privacy\",\"t\":\"Privacy notice\",\"k\":\"Pages\",\"d\":\"Our privacy notice: the personal data we collect from sellers, buyers, bidders and account…\",\"w\":\"privacy|privacy notice|privacy policy|data protection\"},{\"p\":\"/probate-property-auction\",\"t\":\"Probate Property Auction for Inherited Homes\",\"k\":\"Pages\",\"d\":\"How a probate property auction works, selling before the grant, what it costs and the…\"},{\"p\":\"/properties\",\"t\":\"Homes for sale\",\"k\":\"Pages\",\"d\":\"Houses and flats for sale across Staffordshire and the Midlands, with Assured Estates.\"},{\"p\":\"/properties/commercial\",\"t\":\"Commercial property for sale\",\"k\":\"Pages\",\"d\":\"Shops, offices, industrial units, mixed-use buildings and land for sale across…\"},{\"p\":\"/register\",\"t\":\"Register as a Buyer or Seller\",\"k\":\"Pages\",\"d\":\"Tell us what you want to buy, book a free valuation, or register your interest in our…\",\"w\":\"register|sign up|signup|create an account|create account\"},{\"p\":\"/sell\",\"t\":\"Sell your house in Staffordshire & the Midlands\",\"k\":\"Pages\",\"d\":\"Free valuation within 72 hours of our visit. Estate agency with every fee published and no…\",\"w\":\"sell|selling|sell my house|sell my home|sell house\"},{\"p\":\"/sold\",\"t\":\"Recently sold homes and commercial property\",\"k\":\"Pages\",\"d\":\"Homes that have sold and projects delivered by our founders across Staffordshire and the…\",\"w\":\"sold|recently sold|sold property|sold homes\"},{\"p\":\"/terms\",\"t\":\"Website terms of use\",\"k\":\"Pages\",\"d\":\"Terms of use for the Assured Estates website: who runs it, accounts and online bidding,…\"},{\"p\":\"/terms-of-business\",\"t\":\"Terms of business for sellers\",\"k\":\"Pages\",\"d\":\"Our terms for sellers: 1.2% estate agency on a 12-week agreement, auction from £350, and…\",\"w\":\"terms of business\"},{\"p\":\"/traditional-or-conditional-auction\",\"t\":\"Traditional or conditional auction? Pros and cons\",\"k\":\"Pages\",\"d\":\"How traditional and conditional property auctions differ, what each is good and bad at for…\"},{\"p\":\"/areas\",\"t\":\"Areas we cover: Staffordshire and the Midlands\",\"k\":\"Areas\",\"d\":\"Areas we cover across Staffordshire and the Midlands, with local sold prices and every fee…\",\"w\":\"areas|areas we cover|area|where do you cover\"},{\"p\":\"/estate-agents-birmingham\",\"t\":\"Estate agents in Birmingham: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling a home in Birmingham? We sell on the open market with every fee published and no…\"},{\"p\":\"/estate-agents-burton-upon-trent\",\"t\":\"Estate agents in Burton upon Trent: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Burton upon Trent, Branston and Uttoxeter. Every fee published and a free…\"},{\"p\":\"/estate-agents-cannock\",\"t\":\"Estate agents in Cannock: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Cannock, Hednesford and Rugeley. Sell your home with every fee published…\"},{\"p\":\"/estate-agents-coventry\",\"t\":\"Estate agents in Coventry: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling a home in Coventry? We sell on the open market with every fee published and no…\"},{\"p\":\"/estate-agents-dudley\",\"t\":\"Estate agents in Dudley: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Dudley, Stourbridge, Halesowen and Sedgley. Every fee published and a…\"},{\"p\":\"/estate-agents-leamington-spa\",\"t\":\"Estate agents in Leamington Spa: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Leamington Spa, Warwick and Whitnash. Every fee published and a free…\"},{\"p\":\"/estate-agents-lichfield\",\"t\":\"Estate agents in Lichfield: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Lichfield, Burntwood and the villages. Sell your home with every fee…\"},{\"p\":\"/estate-agents-newcastle-under-lyme\",\"t\":\"Estate agents in Newcastle-under-Lyme: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Newcastle-under-Lyme, Kidsgrove and Keele. Every fee published and a free…\"},{\"p\":\"/estate-agents-nuneaton\",\"t\":\"Estate agents in Nuneaton: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Nuneaton and Bedworth. Sell your home with every fee published and no…\"},{\"p\":\"/estate-agents-rugby\",\"t\":\"Estate agents in Rugby: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Rugby, Bilton, Hillmorton and the villages. Sell your home with every fee…\"},{\"p\":\"/estate-agents-solihull\",\"t\":\"Estate agents in Solihull: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling a home in Solihull? We sell on the open market with every fee published and no…\"},{\"p\":\"/estate-agents-stafford\",\"t\":\"Estate agents in Stafford: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Stafford and Stone. Every fee published, a free written valuation and one…\"},{\"p\":\"/estate-agents-staffordshire\",\"t\":\"Independent estate agents in Staffordshire\",\"k\":\"Areas\",\"d\":\"Independent estate agents across Staffordshire. Every fee published, local sold prices and…\"},{\"p\":\"/estate-agents-stoke-on-trent\",\"t\":\"Independent estate agents in Stoke-on-Trent\",\"k\":\"Areas\",\"d\":\"Selling a home in Stoke-on-Trent or Staffordshire? We sell on the open market with every…\"},{\"p\":\"/estate-agents-sutton-coldfield\",\"t\":\"Estate agents in Sutton Coldfield: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Sutton Coldfield, Four Oaks, Walmley and Boldmere. Sell your home with…\"},{\"p\":\"/estate-agents-tamworth\",\"t\":\"Estate agents in Tamworth: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in Tamworth, Wilnecote and Fazeley. Sell your home with every fee published,…\"},{\"p\":\"/estate-agents-walsall\",\"t\":\"Estate agents in Walsall: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling a home in Walsall? We sell on the open market with every fee published and no…\"},{\"p\":\"/estate-agents-warwickshire\",\"t\":\"Estate agents in Warwickshire: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling in Warwickshire? Every fee published, local sold prices and a free valuation…\"},{\"p\":\"/estate-agents-west-bromwich\",\"t\":\"Estate agents in West Bromwich: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Estate agents in West Bromwich and Sandwell, from Great Barr to Oldbury. Sell your home…\"},{\"p\":\"/estate-agents-wolverhampton\",\"t\":\"Estate agents in Wolverhampton: clear fees, no sale no fee\",\"k\":\"Areas\",\"d\":\"Selling in Wolverhampton? Every fee published, local sold prices and a free valuation…\"},{\"p\":\"/property-auction-birmingham\",\"t\":\"Sell your house at auction in Birmingham\",\"k\":\"Areas\",\"d\":\"Sell your house or flat at auction in Birmingham. Free appraisal, first auction around mid…\"},{\"p\":\"/property-auction-burton-upon-trent\",\"t\":\"Sell your house at auction in Burton upon Trent\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Burton upon Trent or Uttoxeter. Free appraisal, first…\"},{\"p\":\"/property-auction-cannock\",\"t\":\"Sell your house at auction in Cannock\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Cannock, Hednesford or Rugeley. Free appraisal, first…\"},{\"p\":\"/property-auction-coventry\",\"t\":\"Sell your house at auction in Coventry\",\"k\":\"Areas\",\"d\":\"Sell your house, flat or HMO at auction in Coventry. Free appraisal, first auction around…\"},{\"p\":\"/property-auction-dudley\",\"t\":\"Sell your house at auction in Dudley\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Dudley, Stourbridge, Halesowen or Brierley Hill. Free…\"},{\"p\":\"/property-auction-leamington-spa\",\"t\":\"Sell your house at auction in Leamington Spa\",\"k\":\"Areas\",\"d\":\"Sell your flat, house or HMO at auction in Leamington Spa, Warwick or Kenilworth. Free…\"},{\"p\":\"/property-auction-lichfield\",\"t\":\"Sell your house at auction in Lichfield\",\"k\":\"Areas\",\"d\":\"Sell your property at auction in Lichfield, Burntwood or the villages. Free appraisal,…\"},{\"p\":\"/property-auction-newcastle-under-lyme\",\"t\":\"Sell your house at auction in Newcastle-under-Lyme\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Newcastle-under-Lyme, Kidsgrove or near Keele. Free…\"},{\"p\":\"/property-auction-nuneaton\",\"t\":\"Sell your house at auction in Nuneaton\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Nuneaton, Bedworth or Bulkington. Free appraisal, first…\"},{\"p\":\"/property-auction-rugby\",\"t\":\"Sell your house at auction in Rugby\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Rugby, Dunchurch or the villages. Free appraisal, first…\"},{\"p\":\"/property-auction-solihull\",\"t\":\"Sell your house at auction in Solihull\",\"k\":\"Areas\",\"d\":\"Sell or buy at auction in Solihull in about eight to ten weeks, or sell on the open market…\"},{\"p\":\"/property-auction-stafford\",\"t\":\"Sell your house at auction in Stafford\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Stafford, Stone or Eccleshall. Free appraisal, first auction…\"},{\"p\":\"/property-auction-staffordshire\",\"t\":\"Sell your house at auction in Staffordshire\",\"k\":\"Areas\",\"d\":\"Sell your property at auction in Staffordshire: houses, cottages, barns and land. Free…\"},{\"p\":\"/property-auction-stoke-on-trent\",\"t\":\"Sell your house at auction in Stoke-on-Trent\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Stoke-on-Trent. Free appraisal, first auction around mid…\"},{\"p\":\"/property-auction-sutton-coldfield\",\"t\":\"Sell your house at auction in Sutton Coldfield\",\"k\":\"Areas\",\"d\":\"Sell your house, bungalow or retirement flat at auction in Sutton Coldfield. Free…\"},{\"p\":\"/property-auction-tamworth\",\"t\":\"Sell your house at auction in Tamworth\",\"k\":\"Areas\",\"d\":\"Sell your house or maisonette at auction in Tamworth. Free appraisal, first auction around…\"},{\"p\":\"/property-auction-walsall\",\"t\":\"Sell your house at auction in Walsall\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Walsall, Bloxwich, Willenhall or Aldridge. Free appraisal,…\"},{\"p\":\"/property-auction-warwickshire\",\"t\":\"Sell your house at auction in Warwickshire\",\"k\":\"Areas\",\"d\":\"Sell your property at auction in Warwickshire: period homes, cottages and land. Free…\"},{\"p\":\"/property-auction-west-bromwich\",\"t\":\"Sell your house at auction in West Bromwich\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in West Bromwich, Smethwick, Oldbury or Tipton. Free appraisal,…\"},{\"p\":\"/property-auction-wolverhampton\",\"t\":\"Sell your house at auction in Wolverhampton\",\"k\":\"Areas\",\"d\":\"Sell your house at auction in Wolverhampton. Free appraisal, first auction around mid…\"},{\"p\":\"/auction-guides\",\"t\":\"Auction guides: buying and selling at auction\",\"k\":\"Guides\",\"d\":\"Every Assured Estates auction guide in one place: traditional and conditional auctions…\"},{\"p\":\"/auction-help\",\"t\":\"Auction help centre: answers for bidders\",\"k\":\"Guides\",\"d\":\"Quick answers for bidders at our online property auctions: accounts, ID checks, card…\"},{\"p\":\"/faq\",\"t\":\"Frequently asked questions\",\"k\":\"Guides\",\"d\":\"Answers to common questions: our 1.2% fee, no sale no fee, our 12-week agreement,…\",\"w\":\"faq|faqs|questions|frequently asked questions|how long does it take to sell\"},{\"p\":\"/glossary\",\"t\":\"Property Glossary: Selling, Buying and Auction Terms\",\"k\":\"Guides\",\"d\":\"A plain-English glossary of property terms for sellers and buyers, from agreement in…\",\"w\":\"glossary|jargon\"},{\"p\":\"/guides/\",\"t\":\"Property Guides: Selling, Buying and Auctions\",\"k\":\"Guides\",\"d\":\"Free, plain-English guides to selling, buying and property auctions in Staffordshire and…\",\"w\":\"guides|property guides|advice\"},{\"p\":\"/guides/after-the-hammer-falls\",\"t\":\"After Bidding Ends: Deposit, Exchange and Completion\",\"k\":\"Guides\",\"d\":\"What happens after you win or sell at auction: the 10% deposit, exchange of contracts,…\"},{\"p\":\"/guides/auction-basics\",\"t\":\"Auction basics: how property auctions work\",\"k\":\"Guides\",\"d\":\"How a property auction works, from free valuation and legal pack to auction day and…\"},{\"p\":\"/guides/auction-buyer-fees-compared\",\"t\":\"Auction Buyer Fees Compared: Admin Fees and Buyer Premiums\",\"k\":\"Guides\",\"d\":\"What you pay on top of the winning bid: our buyer fees compared with typical admin fees,…\"},{\"p\":\"/guides/auction-id-checks\",\"t\":\"ID checks at auction: who is checked\",\"k\":\"Guides\",\"d\":\"Who is ID-checked at our auctions, what you need, how long it takes and what it costs: we…\"},{\"p\":\"/guides/auction-seller-fees-compared\",\"t\":\"Auction Fees for Sellers: Auctioneer Commission Compared\",\"k\":\"Guides\",\"d\":\"What it costs to sell at auction: our seller fees compared with typical auction houses.\"},{\"p\":\"/guides/beware-of-quick-sale-companies\",\"t\":\"Quick House Sale Companies: Risks and Alternatives\",\"k\":\"Guides\",\"d\":\"Thinking of a \\\"we buy any house\\\" offer? The risks of quick-sale companies, the checks to…\"},{\"p\":\"/guides/bridging-loans-and-auction-finance\",\"t\":\"Bridging Loans and Auction Finance Explained\",\"k\":\"Guides\",\"d\":\"How bridging loans fund auction purchases and unmortgageable homes: common uses, costs,…\"},{\"p\":\"/guides/buying\",\"t\":\"Buying guides: auction and open market\",\"k\":\"Guides\",\"d\":\"Guides for buyers across Staffordshire and the Midlands, at auction and on the open…\"},{\"p\":\"/guides/buying-a-home-in-stoke-on-trent\",\"t\":\"Buying a home in Stoke-on-Trent and North Staffordshire\",\"k\":\"Guides\",\"d\":\"A buyer's guide to Stoke-on-Trent and North Staffordshire: the six towns, nearby areas…\"},{\"p\":\"/guides/buying-a-rural-home-in-staffordshire\",\"t\":\"Buying a rural home in Staffordshire\",\"k\":\"Guides\",\"d\":\"What to check before buying a rural home in Staffordshire: septic tanks, private water,…\"},{\"p\":\"/guides/buying-at-auction-with-a-mortgage\",\"t\":\"Buying at auction with a mortgage\",\"k\":\"Guides\",\"d\":\"Buying at auction with a mortgage: traditional or conditional lots, what to arrange before…\"},{\"p\":\"/guides/buying-commercial-property-use-classes-and-leases\",\"t\":\"Buying Commercial Property: Use Classes and Leases\",\"k\":\"Guides\",\"d\":\"Buying commercial property: planning use classes, what to check in a commercial lease,…\"},{\"p\":\"/guides/capital-gains-tax-when-you-sell\",\"t\":\"Capital Gains Tax When You Sell a Rental or Inherited Home\",\"k\":\"Guides\",\"d\":\"Capital Gains Tax when selling a rental, inherited or second home: the 18% and 24% rates,…\"},{\"p\":\"/guides/choosing-an-estate-agent\",\"t\":\"How to Choose an Estate Agent: Beyond the Fee\",\"k\":\"Guides\",\"d\":\"Choosing an estate agent: what to ask about fees, tie-in periods, sole agency, portals and…\"},{\"p\":\"/guides/choosing-the-right-survey\",\"t\":\"Which House Survey Do I Need? RICS Levels Explained\",\"k\":\"Guides\",\"d\":\"RICS Level 1, 2 and 3 surveys compared, why a lender's valuation is not a survey, and…\"},{\"p\":\"/guides/coal-mining-searches-stoke-on-trent\",\"t\":\"Coal mining searches in Stoke-on-Trent\",\"k\":\"Guides\",\"d\":\"Why coal mining searches are standard in Stoke-on-Trent and North Staffordshire, what the…\"},{\"p\":\"/guides/commercial-land-and-property-types\",\"t\":\"Commercial, land and property types guides\",\"k\":\"Guides\",\"d\":\"Development sites, commercial property, and houses vs flats vs HMOs: plain-English guides…\"},{\"p\":\"/guides/commercial-property-costs-tax-and-checks\",\"t\":\"Commercial Property Costs, Tax and Building Checks\",\"k\":\"Guides\",\"d\":\"The costs and checks when buying commercial property: VAT and TOGC, Stamp Duty, business…\"},{\"p\":\"/guides/conveyancing-costs-and-delays\",\"t\":\"How Much Does Conveyancing Cost and What Causes Delays?\",\"k\":\"Guides\",\"d\":\"What a conveyancing quote should include for a sale or purchase, the common causes of…\"},{\"p\":\"/guides/conveyancing-for-buyers\",\"t\":\"The Conveyancing Process for Buyers Explained Step by Step\",\"k\":\"Guides\",\"d\":\"Conveyancing for buyers: instructing a solicitor, searches, enquiries, mortgage offer,…\"},{\"p\":\"/guides/conveyancing-for-sellers\",\"t\":\"The Conveyancing Process for Sellers Explained Step by Step\",\"k\":\"Guides\",\"d\":\"Conveyancing for sellers: instructing early, the property forms, documents to provide,…\"},{\"p\":\"/guides/cost-of-holding-an-empty-property\",\"t\":\"What Does an Empty House Cost Each Month?\",\"k\":\"Guides\",\"d\":\"The monthly cost of holding an empty inherited or project property: council tax premiums,…\"},{\"p\":\"/guides/divorce-options-for-the-family-home\",\"t\":\"The Family Home in a Divorce: Sell, Buy Out or Delay\",\"k\":\"Guides\",\"d\":\"The four options for the family home when a couple separates: sell and split, buy out,…\"},{\"p\":\"/guides/do-i-have-to-disclose-problems\",\"t\":\"Do I Have to Disclose Problems When Selling a House?\",\"k\":\"Guides\",\"d\":\"What sellers must disclose: the property information form, the agent's duty to share…\"},{\"p\":\"/guides/estate-agent-fees-solihull-compared\",\"t\":\"Estate Agent Fees in Solihull Compared\",\"k\":\"Guides\",\"d\":\"What estate agents charge in Solihull: our 1.2%, no sale no fee rate compared with…\"},{\"p\":\"/guides/exchange-and-completion-explained\",\"t\":\"Exchange and Completion Explained: What Happens and How Long\",\"k\":\"Guides\",\"d\":\"What exchange and completion mean, how long conveyancing takes, why auction sales complete…\"},{\"p\":\"/guides/finance-and-tax\",\"t\":\"Finance and tax guides for property\",\"k\":\"Guides\",\"d\":\"How buyers fund a purchase, from mortgages to bridging loans, and the tax sellers need to…\"},{\"p\":\"/guides/first-time-auction-buyer-mistakes\",\"t\":\"First-time auction buyer mistakes\",\"k\":\"Guides\",\"d\":\"Ten avoidable mistakes first-time property auction buyers make, from skipping the legal…\"},{\"p\":\"/guides/first-time-buyer-guide\",\"t\":\"What Is a First-Time Buyer? A Plain-English Guide\",\"k\":\"Guides\",\"d\":\"A first-time buyer guide for England: deposits, the Lifetime ISA, 95% mortgages, shared…\"},{\"p\":\"/guides/freehold-leasehold-at-auction\",\"t\":\"Freehold and leasehold at auction\",\"k\":\"Guides\",\"d\":\"Freehold, leasehold and share of freehold explained for auction buyers: lease length,…\"},{\"p\":\"/guides/funding-options-at-a-glance\",\"t\":\"Property Finance Compared: Cash, Mortgage or Bridging\",\"k\":\"Guides\",\"d\":\"Seven ways to fund a property purchase compared, from cash and residential mortgages to…\"},{\"p\":\"/guides/guide-price-vs-reserve-price\",\"t\":\"Guide Price vs Reserve Price at Property Auctions Explained\",\"k\":\"Guides\",\"d\":\"What is a guide price and a reserve price at a property auction? How they differ, the 10%…\"},{\"p\":\"/guides/handling-offers\",\"t\":\"How to Handle Offers on Your House\",\"k\":\"Guides\",\"d\":\"How to judge offers on your house: chain position, proof of funds or mortgage in…\"},{\"p\":\"/guides/how-a-property-auction-works-solihull\",\"t\":\"How a Property Auction Works in Solihull\",\"k\":\"Guides\",\"d\":\"The six stages of a property auction in Solihull, from free appraisal and legal pack to…\"},{\"p\":\"/guides/how-to-buy-a-house-step-by-step\",\"t\":\"How to Buy a House in England: Step by Step\",\"k\":\"Guides\",\"d\":\"A plain-English guide to buying a house in England: budget, viewings, offers,…\"},{\"p\":\"/guides/how-to-buy-at-auction-step-by-step\",\"t\":\"Buying at Auction Step by Step: From Catalogue to Keys\",\"k\":\"Guides\",\"d\":\"A practical step-by-step guide to buying property at auction, from the catalogue and legal…\"},{\"p\":\"/guides/how-to-sell-a-property-fast\",\"t\":\"How to Sell Your House Fast: Four Routes Compared\",\"k\":\"Guides\",\"d\":\"Need to sell a house quickly? Traditional auction, conditional auction, a priced-to-sell…\"},{\"p\":\"/guides/how-to-sell-your-house-step-by-step\",\"t\":\"How to Sell Your House: Step by Step\",\"k\":\"Guides\",\"d\":\"The three stages from free valuation to completion, how to choose between estate agency…\"},{\"p\":\"/guides/if-an-auction-sale-falls-through\",\"t\":\"If an auction sale falls through\",\"k\":\"Guides\",\"d\":\"What happens when a buyer or seller pulls out after a property auction, at a traditional…\"},{\"p\":\"/guides/inheriting-with-siblings\",\"t\":\"Selling an Inherited House With Siblings: How to Agree\",\"k\":\"Guides\",\"d\":\"Inherited a house with brothers, sisters or other relatives? How joint owners agree a…\"},{\"p\":\"/guides/is-auction-right-for-my-property\",\"t\":\"Should I Sell at Auction or With an Estate Agent?\",\"k\":\"Guides\",\"d\":\"Which properties sell best at auction and which do better through an estate agent. We…\"},{\"p\":\"/guides/landlords-selling-up-2026\",\"t\":\"Landlords Selling Up: The 2026 Rule Changes\",\"k\":\"Guides\",\"d\":\"Selling a buy-to-let after the Renters' Rights Act: the end of Section 21, the new ground…\"},{\"p\":\"/guides/leasehold-flats-extra-checks\",\"t\":\"Buying a Leasehold Flat: Lease, Ground Rent and Charges\",\"k\":\"Guides\",\"d\":\"The extra checks when buying a leasehold flat: lease length and the 80-year rule, ground…\"},{\"p\":\"/guides/legal-checks\",\"t\":\"Legal checks: legal packs and conveyancing\",\"k\":\"Guides\",\"d\":\"Legal packs, special conditions, disclosure and conveyancing, explained in plain English…\"},{\"p\":\"/guides/legal-pack-checklist-for-buyers\",\"t\":\"Auction Legal Pack Checklist: 10 Checks Before You Bid\",\"k\":\"Guides\",\"d\":\"A ten-point legal pack checklist for auction buyers: title, covenants, access, searches,…\"},{\"p\":\"/guides/paperwork-before-marketing\",\"t\":\"Documents You Need to Sell a House\",\"k\":\"Guides\",\"d\":\"The paperwork to gather before selling a house: EPC, ID, title, planning and building…\"},{\"p\":\"/guides/pre-auction-offers-and-unsold-lots\",\"t\":\"Pre-Auction Offers and Buying Unsold Lots Explained\",\"k\":\"Guides\",\"d\":\"Can you make an offer before an auction, and what happens to lots that do not sell? How…\"},{\"p\":\"/guides/preparing-your-home-for-viewings\",\"t\":\"Preparing Your Home for Viewings\",\"k\":\"Guides\",\"d\":\"How to prepare your home for viewings: declutter, small repairs, light and warmth, photos…\"},{\"p\":\"/guides/probate-sales-steps-for-executors\",\"t\":\"Selling a Probate Property: Steps for Executors\",\"k\":\"Guides\",\"d\":\"A step-by-step guide for executors selling a house: securing it, insurance, the probate…\"},{\"p\":\"/guides/property-auctions-stoke-on-trent\",\"t\":\"Property Auctions in Stoke-on-Trent: Is It Right for You?\",\"k\":\"Guides\",\"d\":\"Property auctions in Stoke-on-Trent: which homes suit auction, local sold prices, how long…\"},{\"p\":\"/guides/questions-to-ask-the-estate-agent\",\"t\":\"Questions to Ask an Estate Agent When Viewing a House\",\"k\":\"Guides\",\"d\":\"The questions to ask an estate agent at a viewing: why the sellers are moving, the chain,…\"},{\"p\":\"/guides/red-flags-when-buying\",\"t\":\"Red Flags When Buying a House: Six Warning Signs\",\"k\":\"Guides\",\"d\":\"Six red flags when buying a home: frequent sales, unapproved extensions, fresh paint on…\"},{\"p\":\"/guides/refurbishment-and-development-finance\",\"t\":\"Refurbishment and Development Finance Explained\",\"k\":\"Guides\",\"d\":\"How refurbishment and development finance work: staged drawdowns, light and heavy…\"},{\"p\":\"/guides/registering-to-bid\",\"t\":\"How to Register to Bid at a Property Auction: ID and Funds\",\"k\":\"Guides\",\"d\":\"What you need to register for a property auction: ID and proof of funds for anti-money…\"},{\"p\":\"/guides/reservation-agreement-explained\",\"t\":\"The reservation agreement explained\",\"k\":\"Guides\",\"d\":\"What the reservation agreement at a conditional auction says, what the reservation fee…\"},{\"p\":\"/guides/residential-and-buy-to-let-mortgages\",\"t\":\"Residential vs Buy-to-Let Mortgages: How Lenders Decide\",\"k\":\"Guides\",\"d\":\"Residential and buy-to-let mortgages explained: what lenders assess, agreement in…\"},{\"p\":\"/guides/selling\",\"t\":\"Selling guides: estate agency and auction\",\"k\":\"Guides\",\"d\":\"Guides for sellers across Staffordshire and the Midlands, with agency and auction fees…\"},{\"p\":\"/guides/selling-a-development-site-with-planning\",\"t\":\"Selling Land With Planning Permission\",\"k\":\"Guides\",\"d\":\"How to sell a development site with planning permission: the documents buyers ask for,…\"},{\"p\":\"/guides/selling-a-house-during-divorce\",\"t\":\"Selling a House in a Divorce: Consent and Equity\",\"k\":\"Guides\",\"d\":\"How to sell a jointly owned home during divorce or separation: consent and home rights,…\"},{\"p\":\"/guides/selling-a-house-flat-or-hmo\",\"t\":\"Selling a House, Flat or HMO: What Each Sale Involves\",\"k\":\"Guides\",\"d\":\"How selling a freehold house, a leasehold flat and an HMO differ: the buyers, documents,…\"},{\"p\":\"/guides/selling-a-house-in-stoke-on-trent\",\"t\":\"Selling a house in Stoke-on-Trent: a local guide\",\"k\":\"Guides\",\"d\":\"Selling a house in Stoke-on-Trent: local prices from the UK House Price Index, the checks…\"},{\"p\":\"/guides/selling-a-house-with-structural-problems\",\"t\":\"Selling a House With Structural Problems\",\"k\":\"Guides\",\"d\":\"Selling a house with subsidence, cracks, damp, wall tie failure or Japanese knotweed: what…\"},{\"p\":\"/guides/selling-a-property-that-needs-refurbishment\",\"t\":\"Selling a House That Needs Renovation\",\"k\":\"Guides\",\"d\":\"How to sell an unmodernised or unmortgageable house: who buys renovation projects, why…\"},{\"p\":\"/guides/selling-a-rental-or-hmo-in-stoke-on-trent\",\"t\":\"Selling a rental property or HMO in Stoke-on-Trent\",\"k\":\"Guides\",\"d\":\"Selling a buy-to-let or HMO in Stoke-on-Trent: the city-wide Article 4 Direction, HMO…\"},{\"p\":\"/guides/selling-an-hmo-birmingham\",\"t\":\"Selling an HMO in Birmingham: Licensing and Article 4\",\"k\":\"Guides\",\"d\":\"How to sell an HMO in Birmingham: licensing, the city-wide Article 4 direction, the…\"},{\"p\":\"/guides/selling-an-inherited-property\",\"t\":\"Selling an Inherited Property: Keep, Let or Sell?\",\"k\":\"Guides\",\"d\":\"Inherited a house? Your three options once it is in your name, the tax position, selling a…\"},{\"p\":\"/guides/selling-at-auction-solihull\",\"t\":\"Selling a Property at Auction in Solihull: How It Works\",\"k\":\"Guides\",\"d\":\"How selling at auction works with us: free appraisal, legal pack, marketing, auction day,…\"},{\"p\":\"/guides/selling-before-probate-is-granted\",\"t\":\"Can I Sell a House Before Probate Is Granted?\",\"k\":\"Guides\",\"d\":\"What executors can do before the grant of probate: valuing, marketing and agreeing a sale,…\"},{\"p\":\"/guides/selling-land-without-planning\",\"t\":\"Selling Land Without Planning: Hope Value and Overage\",\"k\":\"Guides\",\"d\":\"How to sell garden land, plots and sites without planning permission: hope value, selling…\"},{\"p\":\"/guides/selling-situations\",\"t\":\"Selling Situations: Divorce, Probate and More\",\"k\":\"Guides\",\"d\":\"Divorce, probate, inheritance, landlords leaving the market, selling fast and problem…\"},{\"p\":\"/guides/should-i-renovate-before-selling\",\"t\":\"Should I Renovate Before Selling My House?\",\"k\":\"Guides\",\"d\":\"Should you renovate before selling? Which improvements pay for themselves, which do not,…\"},{\"p\":\"/guides/special-conditions-and-hidden-costs\",\"t\":\"Special Conditions and Hidden Auction Costs\",\"k\":\"Guides\",\"d\":\"The hidden costs in auction special conditions: seller's legal fees, search costs, buyer's…\"},{\"p\":\"/guides/stamp-duty-in-england\",\"t\":\"Stamp Duty Rates in England 2026: What Buyers Pay\",\"k\":\"Guides\",\"d\":\"Stamp Duty Land Tax rates in England, first-time buyer relief, the surcharge on additional…\"},{\"p\":\"/guides/stoke-on-trent-house-prices\",\"t\":\"Stoke-on-Trent house prices: what the official figures say\",\"k\":\"Guides\",\"d\":\"Average house prices in Stoke-on-Trent and North Staffordshire from the official UK House…\"},{\"p\":\"/guides/tenants-in-situ-or-vacant-possession\",\"t\":\"Tenants in Situ or Vacant Possession: Which Sells Better?\",\"k\":\"Guides\",\"d\":\"Should you sell a rental with the tenant in place or empty? The trade-offs on price, speed…\"},{\"p\":\"/guides/tips-for-a-successful-auction-sale\",\"t\":\"Five Tips for a Successful Property Auction Sale\",\"k\":\"Guides\",\"d\":\"How to get the best price at auction: setting the guide price, having the legal pack…\"},{\"p\":\"/guides/traditional-vs-modern-method-auction\",\"t\":\"Traditional vs Modern Method of Auction\",\"k\":\"Guides\",\"d\":\"Traditional and modern method auctions compared: when contracts exchange, deposits and…\"},{\"p\":\"/guides/viewing-an-auction-property\",\"t\":\"Viewing an Auction Property: What to Check Before You Bid\",\"k\":\"Guides\",\"d\":\"How to get the most from viewing an auction lot: what to check, who to bring, and when a…\"},{\"p\":\"/guides/what-happens-on-auction-day\",\"t\":\"What Happens on Property Auction Day: Bidding and Winning\",\"k\":\"Guides\",\"d\":\"A buyer&#x27;s guide to auction day: reading the addendum, how bidding works, sticking to…\"},{\"p\":\"/guides/what-is-in-an-auction-legal-pack\",\"t\":\"What Is in an Auction Legal Pack? Every Document Explained\",\"k\":\"Guides\",\"d\":\"What is in an auction legal pack: title, searches, TA6 and TA10 forms, the lease, EPC,…\"},{\"p\":\"/guides/what-to-check-at-a-viewing\",\"t\":\"What to Check at a Viewing: A Checklist for Buyers\",\"k\":\"Guides\",\"d\":\"A viewing checklist for house buyers: what to check outside and inside, local points like…\"},{\"p\":\"/calculators\",\"t\":\"Property calculators: stamp duty, selling costs and yield\",\"k\":\"Calculators\",\"d\":\"Free property calculators for England: stamp duty, what you keep when you sell, auction or…\",\"w\":\"calculators|calculator\"},{\"p\":\"/calculators/auction-buying-costs\",\"t\":\"Auction buying costs calculator: fees, deposit and stamp duty\",\"k\":\"Calculators\",\"d\":\"Work out what you pay when you win and the full cost of buying a property at auction:…\"},{\"p\":\"/calculators/auction-or-estate-agent\",\"t\":\"Auction or estate agent calculator: which leaves you more?\",\"k\":\"Calculators\",\"d\":\"Compare what you would keep selling a house at auction or through an estate agent,…\"},{\"p\":\"/calculators/cost-of-selling-a-house\",\"t\":\"Cost of selling a house calculator: what you walk away with\",\"k\":\"Calculators\",\"d\":\"Work out what it costs to sell a house and what you would walk away with after the estate…\"},{\"p\":\"/calculators/rental-yield-calculator\",\"t\":\"Rental yield calculator: gross and net yield on a buy-to-let\",\"k\":\"Calculators\",\"d\":\"Work out the gross and net rental yield on a buy-to-let, including empty weeks, running…\",\"w\":\"rental yield|yield|yield calculator\"},{\"p\":\"/calculators/stamp-duty-calculator\",\"t\":\"Stamp duty calculator for England: 2026 rates\",\"k\":\"Calculators\",\"d\":\"Work out Stamp Duty Land Tax on a home in England at the current rates, for home movers,…\",\"w\":\"stamp duty|stamp duty calculator|sdlt\"},{\"p\":\"/instant-valuation\",\"t\":\"Instant online valuation: free house price estimate\",\"k\":\"Calculators\",\"d\":\"Free instant online valuation for homes in Staffordshire and the Midlands. An estimate…\",\"w\":\"valuation|instant valuation|online valuation|house valuation|what is my house worth|how much is my house worth|value my house\"},{\"p\":\"/price-guide\",\"t\":\"Instant price guide: what homes in your postcode sold for\",\"k\":\"Calculators\",\"d\":\"Enter a postcode to see what homes on your street and nearby sold for, from HM Land…\",\"w\":\"sold prices|price guide|sold house prices|house prices|what homes sold for\"},{\"p\":\"/which-route\",\"t\":\"Estate agency or auction? A one-minute check\",\"k\":\"Calculators\",\"d\":\"Not sure whether to sell through an estate agent or at auction? Answer five quick…\",\"w\":\"which route|auction or estate agent|estate agency or auction\"},{\"p\":\"/auction-terms\",\"t\":\"Auction terms for buyers and bidders\",\"k\":\"Auctions\",\"d\":\"Assured Estates auction terms for buyers: registering to bid, ID checks, buyer fees, guide…\"},{\"p\":\"/auctions\",\"t\":\"Property Auctions in Staffordshire and the Midlands\",\"k\":\"Auctions\",\"d\":\"Our online property auctions start around mid 2027. Book a free auction appraisal or…\",\"w\":\"auctions|property auctions|online auctions|auction house|next auction|auction date|auction dates\"},{\"p\":\"/auctions/appraisal\",\"t\":\"Free auction appraisal\",\"k\":\"Auctions\",\"d\":\"Free, no-obligation auction appraisal for property in Staffordshire and the Midlands. Find…\",\"w\":\"auction appraisal|appraisal\"},{\"p\":\"/auctions/buying-guide\",\"t\":\"Online auction buying guide: how to buy a property at auction\",\"k\":\"Auctions\",\"d\":\"How to buy a property at an Assured Estates online auction, traditional or conditional:…\",\"w\":\"buying guide|buy at auction|how to bid|bidding|proxy bid|phone bid|telephone bid|holding deposit\"},{\"p\":\"/auctions/commercial\",\"t\":\"Commercial auction lots\",\"k\":\"Auctions\",\"d\":\"Commercial property auction lots across Staffordshire and the Midlands. Shops, offices,…\"},{\"p\":\"/auctions/lots\",\"t\":\"Auction catalogue: current property lots\",\"k\":\"Auctions\",\"d\":\"Bid online on property auctions across Staffordshire and the Midlands. See every cost…\",\"w\":\"lots|auction lots|catalogue|auction catalogue\"},{\"p\":\"/auctions/residential\",\"t\":\"Residential auction lots\",\"k\":\"Auctions\",\"d\":\"Residential property auction lots across Staffordshire and the Midlands. Houses, flats and…\"},{\"p\":\"/auctions/results\",\"t\":\"Auction results\",\"k\":\"Auctions\",\"d\":\"Results of Assured Estates property auctions: what every lot sold for, how many lots sold…\",\"w\":\"auction results|results\"},{\"p\":\"/auctions/selling-guide\",\"t\":\"Online auction selling guide: traditional and conditional auctions for sellers\",\"k\":\"Auctions\",\"d\":\"How selling a property at an Assured Estates online auction works, by traditional or…\",\"w\":\"selling guide|sell at auction\"},{\"p\":\"/house-prices/birmingham\",\"t\":\"Birmingham house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Birmingham sold for a middle price of £232,000 in the year to October 2026, up…\"},{\"p\":\"/house-prices/bromsgrove\",\"t\":\"Bromsgrove house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Bromsgrove sold for a middle price of £325,000 in the year to October 2026, up…\"},{\"p\":\"/house-prices/burton-upon-trent\",\"t\":\"Burton upon Trent house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Burton upon Trent sold for a middle price of £235,000 in the year to October…\"},{\"p\":\"/house-prices/cannock\",\"t\":\"Cannock house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Cannock sold for a middle price of £230,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/coventry\",\"t\":\"Coventry house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Coventry sold for a middle price of £232,000 in the year to October 2026, up…\"},{\"p\":\"/house-prices/dudley\",\"t\":\"Dudley house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Dudley sold for a middle price of £225,000 in the year to October 2026, up 2.3%.…\"},{\"p\":\"/house-prices/kidderminster\",\"t\":\"Kidderminster house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Kidderminster sold for a middle price of £240,000 in the year to October 2026,…\"},{\"p\":\"/house-prices/leamington-spa\",\"t\":\"Leamington Spa house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Leamington Spa sold for a middle price of £330,000 in the year to October 2026,…\"},{\"p\":\"/house-prices/lichfield\",\"t\":\"Lichfield house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Lichfield sold for a middle price of £335,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/newcastle-under-lyme\",\"t\":\"Newcastle-under-Lyme house prices and sold prices\",\"k\":\"House prices\",\"d\":\"Homes in Newcastle-under-Lyme sold for a middle price of £195,000 in the year to October…\"},{\"p\":\"/house-prices/nuneaton\",\"t\":\"Nuneaton house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Nuneaton sold for a middle price of £237,750 in the year to October 2026, down…\"},{\"p\":\"/house-prices/redditch\",\"t\":\"Redditch house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Redditch sold for a middle price of £259,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/rugby\",\"t\":\"Rugby house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Rugby sold for a middle price of £280,250 in the year to October 2026, down 8.1%.…\"},{\"p\":\"/house-prices/shrewsbury\",\"t\":\"Shrewsbury house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Shrewsbury sold for a middle price of £272,200 in the year to October 2026, up…\"},{\"p\":\"/house-prices/shropshire\",\"t\":\"Shropshire house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Shropshire sold for a middle price of £262,000 in the year to October 2026, up…\"},{\"p\":\"/house-prices/solihull\",\"t\":\"Solihull house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Solihull sold for a middle price of £365,000 in the year to October 2026, up…\"},{\"p\":\"/house-prices/stafford\",\"t\":\"Stafford house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Stafford sold for a middle price of £250,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/staffordshire\",\"t\":\"Staffordshire house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Staffordshire sold for a middle price of £242,500 in the year to October 2026,…\"},{\"p\":\"/house-prices/stoke-on-trent\",\"t\":\"Stoke-on-Trent house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Stoke-on-Trent sold for a middle price of £165,000 in the year to October 2026,…\"},{\"p\":\"/house-prices/sutton-coldfield\",\"t\":\"Sutton Coldfield house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Sutton Coldfield sold for a middle price of £377,500 in the year to October 2026,…\"},{\"p\":\"/house-prices/tamworth\",\"t\":\"Tamworth house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Tamworth sold for a middle price of £250,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/telford\",\"t\":\"Telford house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Telford sold for a middle price of £215,100 in the year to October 2026, down…\"},{\"p\":\"/house-prices/walsall\",\"t\":\"Walsall house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Walsall sold for a middle price of £210,000 in the year to October 2026, down…\"},{\"p\":\"/house-prices/warwickshire\",\"t\":\"Warwickshire house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Warwickshire sold for a middle price of £307,000 in the year to October 2026,…\"},{\"p\":\"/house-prices/west-bromwich\",\"t\":\"West Bromwich house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in West Bromwich sold for a middle price of £225,000 in the year to October 2026.…\"},{\"p\":\"/house-prices/wolverhampton\",\"t\":\"Wolverhampton house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Wolverhampton sold for a middle price of £237,750 in the year to October 2026, up…\"},{\"p\":\"/house-prices/worcester\",\"t\":\"Worcester house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Worcester sold for a middle price of £275,000 in the year to October 2026. Sold…\"},{\"p\":\"/house-prices/worcestershire\",\"t\":\"Worcestershire house prices: sold prices to October 2026\",\"k\":\"House prices\",\"d\":\"Homes in Worcestershire sold for a middle price of £285,000 in the year to October 2026,…\"},{\"p\":\"/market-reports\",\"t\":\"House price reports: Staffordshire and the Midlands\",\"k\":\"House prices\",\"d\":\"Free house price reports for 28 towns and counties and 205 postcodes across Staffordshire…\",\"w\":\"house prices|house price reports|market reports|price reports\"},{\"p\":\"/sold/century-way-halesowen\",\"t\":\"Century Way, Halesowen: sold for £285,000\",\"k\":\"Sold property\",\"d\":\"A four-bedroom town house over three floors in Halesowen, sold for £285,000.\"},{\"p\":\"/sold/commercial-building-cradley-heath\",\"t\":\"Cradley Heath, West Midlands: sold for £350,000\",\"k\":\"Sold property\",\"d\":\"A two-storey commercial building in Cradley Heath, sold for £350,000.\"},{\"p\":\"/sold/cradley-park-road-netherton\",\"t\":\"Cradley Park Road, Netherton: sold for £220,000\",\"k\":\"Sold property\",\"d\":\"A well-kept terraced house with a landscaped garden in Netherton, Dudley, sold for £220,000.\"},{\"p\":\"/sold/downing-street-halesowen\",\"t\":\"Downing Street, Halesowen: sold for £285,000\",\"k\":\"Sold property\",\"d\":\"A three-bedroom house in Halesowen, sold for £285,000.\"},{\"p\":\"/sold/drayton-road-longton\",\"t\":\"Drayton Road, Longton: sold for £120,000\",\"k\":\"Sold property\",\"d\":\"A semi-detached bungalow in Longton, Stoke-on-Trent, sold for £120,000.\"},{\"p\":\"/sold/foley-street-fenton\",\"t\":\"Foley Street, Fenton: sold for £85,000\",\"k\":\"Sold property\",\"d\":\"A two-bedroom terraced house in Fenton, Stoke-on-Trent, sold for £85,000.\"},{\"p\":\"/sold/market-street-longton-1-bed\",\"t\":\"Market Street, Longton: sold for £80,000\",\"k\":\"Sold property\",\"d\":\"A bright one-bedroom flat close to Longton town centre, sold for £80,000, the full guide…\"},{\"p\":\"/sold/market-street-longton-3-bed\",\"t\":\"Market Street, Longton: sold for £95,000\",\"k\":\"Sold property\",\"d\":\"A spacious three-bedroom flat in the heart of Longton, sold for £95,000 to a private…\"},{\"p\":\"/sold/mount-pleasant-redditch-hotel\",\"t\":\"Mount Pleasant, Redditch: sold for £985,000\",\"k\":\"Sold property\",\"d\":\"A 12-room hotel business on Mount Pleasant in Redditch, sold for £985,000.\"},{\"p\":\"/sold/pitcairn-road-smethwick\",\"t\":\"Pitcairn Road, Smethwick: sold for £385,000\",\"k\":\"Sold property\",\"d\":\"A fully refurbished and extended three-bedroom semi-detached house in Smethwick, sold for…\"},{\"p\":\"/sold/regent-drive-tividale\",\"t\":\"Regent Drive, Tividale: sold for £360,000\",\"k\":\"Sold property\",\"d\":\"A refurbished and extended four-bedroom semi-detached house in Tividale, sold for £360,000.\"},{\"p\":\"/sold/restaurant-stoke-on-trent\",\"t\":\"Restaurant, Stoke-on-Trent: sold for £750,000\",\"k\":\"Sold property\",\"d\":\"A large, fully fitted restaurant with a double shopfront in Stoke-on-Trent, sold for…\"},{\"p\":\"/sold/shenstone-valley-road-halesowen\",\"t\":\"Shenstone Valley Road, Halesowen: sold for £315,000\",\"k\":\"Sold property\",\"d\":\"A fully refurbished three-bedroom semi-detached house in Halesowen, sold for £315,000.\"},{\"p\":\"/sold/takeaway-unit-basford\",\"t\":\"Basford, Stoke-on-Trent: sold for £80,000\",\"k\":\"Sold property\",\"d\":\"A takeaway unit in Basford, Stoke-on-Trent, with three newly developed rooms upstairs,…\"},{\"p\":\"/news\",\"t\":\"UK property news, updated weekly\",\"k\":\"News\",\"d\":\"Our weekly round-up of UK property news: house prices, mortgage rates, new rules and…\",\"w\":\"news|property news\"},{\"p\":\"/news/2026-12-06\",\"t\":\"Mortgage rates at a three-year high, house prices on pause | Property news\",\"k\":\"News\",\"d\":\"Fixed mortgage rates climbed again in November, but lenders started trimming deals this…\"},{\"p\":\"/news/2026-12-13\",\"t\":\"Buyers hold back as an interest rate decision looms | Property news\",\"k\":\"News\",\"d\":\"House prices edged up in November for the first time since June, but surveyors report…\"},{\"p\":\"/news/2026-12-20\",\"t\":\"Interest rates held at 4% as sellers cut asking prices | Property news\",\"k\":\"News\",\"d\":\"The Bank of England kept interest rates at 4% by a single vote, and inflation held at…\"},{\"p\":\"/news/birmingham-house-prices-december-2026\",\"t\":\"Birmingham house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Birmingham house prices, December 2026: typical sold price £232,000, up 0.9% in a year.…\"},{\"p\":\"/news/coventry-house-prices-december-2026\",\"t\":\"Coventry house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Coventry house prices, December 2026: typical sold price £232,000, up 0.9% in a year.…\"},{\"p\":\"/news/guides\",\"t\":\"Local property guides for Staffordshire and the Midlands\",\"k\":\"News\",\"d\":\"Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and…\"},{\"p\":\"/news/house-valuation-wolverhampton\",\"t\":\"House valuation in Wolverhampton: what’s my home worth?\",\"k\":\"News\",\"d\":\"What is your Wolverhampton home worth? The latest prices by property type, five ways to…\"},{\"p\":\"/news/sell-house-fast-stoke-on-trent\",\"t\":\"Sell your house fast in Stoke-on-Trent: the real options\",\"k\":\"News\",\"d\":\"Need to sell your house fast in Stoke-on-Trent? Compare estate agent, auction and cash…\"},{\"p\":\"/news/solihull-house-prices-december-2026\",\"t\":\"Solihull house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Solihull house prices, December 2026: typical sold price £365,000, up 0.3% in a year.…\"},{\"p\":\"/news/stafford-house-prices-december-2026\",\"t\":\"Stafford house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Stafford house prices, December 2026: typical sold price £250,000, down 2.0% in a year.…\"},{\"p\":\"/news/staffordshire-house-prices-december-2026\",\"t\":\"Staffordshire house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Staffordshire house prices, December 2026: typical sold price £242,500, down 1.0% in a…\"},{\"p\":\"/news/stoke-on-trent-house-prices-december-2026\",\"t\":\"Stoke-on-Trent house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Stoke-on-Trent house prices, December 2026: typical sold price £165,000, up 3.1% in a…\"},{\"p\":\"/news/walsall-house-prices-december-2026\",\"t\":\"Walsall house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Walsall house prices, December 2026: typical sold price £210,000, down 2.3% in a year.…\"},{\"p\":\"/news/wolverhampton-house-prices-december-2026\",\"t\":\"Wolverhampton house prices: December 2026 update\",\"k\":\"News\",\"d\":\"Wolverhampton house prices, December 2026: typical sold price £237,750, up 1.2% in a year.…\"}]"];
+// Round 4 (23 Dec 2026), links-2: one address per page. 54 pages also answered with a slash on the end (/contact/), and a
+// few with a doubled slash (//fees) or a %-coded letter (/f%65es). Those forms missed the later blocks, which match the
+// plain path, so they showed an older copy of the page. They now get a 301 to the plain address (the query string is
+// kept). Left alone: the home page, /guides/ (the only address on the site that really ends in a slash: sitemaps, crawl
+// and link check of 23 Dec) and the other Workers' own addresses (the main Worker sends /news?x and /account?x to
+// /news/?x and /account/?x, which must never be turned back). OFF SWITCH: set PL_CANON_ON to false.
+const PL_CANON_ON = true;
+const PL_SLASH_KEEP = ["/guides/"];
+const PL_SLASH_OTHER = /^\/(?:news|account|market-reports|house-prices|auctions|properties|local-data|book-a-valuation|ae-data|cdn-cgi)\//;
+function plCleanPath(p) {
+  let q = String(p);
+  // %-coded plain letters, digits and - . _ ~ mean the same address (RFC 3986): write them plainly
+  q = q.replace(/%(2[DdEe]|3[0-9]|4[1-9A-Fa-f]|5[0-9AaFf]|6[1-9A-Fa-f]|7[0-9AaEe])/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
+  q = q.replace(/\/{2,}/g, "/");
+  if (q.length > 1 && q.endsWith("/") && PL_SLASH_KEEP.indexOf(q) < 0 && !PL_SLASH_OTHER.test(q)) q = q.slice(0, -1);
+  return q;
+}
+// Returns the 301 for an address that is not in its plain form, or null to carry on as before.
+async function plCanon(request, env, ctx, inner, path) {
+  if (!PL_CANON_ON || path.charAt(0) !== "/") return null;
+  const clean = plCleanPath(path);
+  if (clean === path) return null;
+  const u = new URL(request.url);
+  u.pathname = clean;
+  if (u.pathname === path) return null;
+  // Loop guard: ask the Worker inside for the plain address first. If it would send the visitor straight back to the
+  // address they asked for (as /guides does to /guides/), that address is the real one and is served as before.
+  const probe = await inner.fetch(new Request(u.toString(), request), env, ctx);
+  const loc = probe && probe.status >= 300 && probe.status < 400 ? probe.headers.get("location") : null;
+  try { if (probe && probe.body) await probe.body.cancel(); } catch (e) { /* nothing to free */ }
+  if (loc && new URL(loc, u).pathname === path) return null;
+  // Repair round: a plain address that is simply "not found" is never redirected to (the Worker inside then answers
+  // the asked address itself, as it did before; for not-found slash addresses that is its own 301).
+  if (probe && probe.status === 404) return null;
+  return new Response(null, { status: 301, headers: { location: u.toString(), "cache-control": "public, max-age=3600" } });
+}
+// Round 4, links-9: the auction selling guide (/auctions/selling-guide, in the menu of every page) was in none of the
+// sitemaps. It goes in straight after its twin, the buying guide, in the same shape. Nothing is added when the page is
+// already listed or the buying guide's entry is not found. Its date then follows site-data/sitemap-dates.json like
+// every other page (the daily job reads the pages from the live sitemap, so it picks the page up by itself).
+function plSitemapAdd(x) {
+  if (typeof x !== "string" || /\/auctions\/selling-guide\s*<\/loc>/.test(x)) return x;
+  const m = /<url>\s*<loc>\s*https:\/\/assuredestates\.co\.uk\/auctions\/buying-guide\s*<\/loc>\s*(?:<lastmod>[^<]*<\/lastmod>\s*)?<\/url>/.exec(x);
+  if (!m) return x;
+  const entry = m[0].replace("/auctions/buying-guide", "/auctions/selling-guide").replace(/<lastmod>[^<]*<\/lastmod>/, "<lastmod>2026-12-23</lastmod>");
+  const at = m.index + m[0].length;
+  return x.slice(0, at) + entry + x.slice(at);
+}
 async function plFetch(request, env, ctx, inner) {
   if (!PL_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
   let path = "/";
   try { path = new URL(request.url).pathname; } catch (e) { return inner.fetch(request, env, ctx); }
+  try { const to = await plCanon(request, env, ctx, inner, path); if (to) return to; } catch (e) { /* any doubt: carry on as before */ }
   if (PL_ASSETS[path]) {
     const [type, body] = PL_ASSETS[path];
-    return new Response(request.method === "HEAD" ? null : body, { status: 200, headers: { "content-type": type, "cache-control": "public, max-age=3600" } });
+    return new Response(request.method === "HEAD" ? null : body, { status: 200, headers: { "content-type": type, "cache-control": new URL(request.url).searchParams.has("v") ? "public, max-age=86400" : "public, max-age=3600" } });
   }
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
+  // Round 4, speed-11: a text file that a part corrects (PL_TEXT). Only a plain 200 answer of a script or stylesheet is
+  // looked at, and only an answer the part really changed is replaced; in every other case the code below runs as before.
+  if (Object.prototype.hasOwnProperty.call(PL_TEXT, path)) {
+    try {
+      if (res && res.status === 200 && !res.headers.get("content-encoding") && /javascript|text\/css/.test(res.headers.get("content-type") || "")) {
+        const x = await res.clone().text();
+        const y = PL_TEXT[path](x);
+        if (typeof y === "string" && y !== x && y.length > x.length / 2) {
+          const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag"); hd.delete("last-modified");
+          return new Response(y, { status: 200, statusText: res.statusText, headers: hd });
+        }
+      }
+    } catch (e) { /* served unchanged */ }
+  }
+  // /sitemap.xml: this block sees the finished sitemap (blocks after Growth add pages to it), so the real "last changed"
+  // dates from the Growth block's grDates() are applied here to every page. Any doubt: the sitemap is served as it was.
+  if (path === "/sitemap.xml") {
+    try {
+      if (res && res.status === 200 && !res.headers.get("content-encoding")) {
+        const x = await res.clone().text();
+        let y = x;
+        try { const a = plSitemapAdd(y); if (typeof a === "string") y = a; } catch (e) { /* the page list stays as it was */ }
+        if (typeof grDates === "function") { try { const d = await grDates(y); if (typeof d === "string" && d.includes("</urlset>")) y = d; } catch (e) { /* the dates stay as they were */ } }
+        if (typeof y === "string" && y !== x && y.includes("</urlset>") && y.length > x.length / 2) {
+          const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+          return new Response(y, { status: 200, statusText: res.statusText, headers: hd });
+        }
+      }
+    } catch (e) { /* served unchanged */ }
+    return res;
+  }
   try {
     if (!res || (res.status !== 200 && res.status !== 404) || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
     let text = null;

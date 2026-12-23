@@ -189,10 +189,10 @@ function plAxTimeline() {
     '</div><div class="plax-fork">Then the two kinds differ</div><div class="plax-routes">' +
     '<div class="plax-rt plax-rt-t"><div class="plax-rt-h plax-serif">Traditional</div><div role="list">' +
     rs("When bidding ends", "The sale is binding", "Contracts are exchanged there and then.") +
-    rs("The same day", "Deposit and fees paid", "The buyer pays a 10% deposit (minimum £5,000) and our fees.") +
+    rs("By noon the next working day", "Deposit and fees paid", "A holding deposit and our fees by card when bidding ends, then the rest of the deposit, usually 10%.") +
     rs("About 28 days later", "Completion", "", true) + "</div>" + wk('<i class="plax-wk-t" style="width:50%"></i>', key("plax-wk-t", "To completion")) + "</div>" +
     '<div class="plax-rt plax-rt-c"><div class="plax-rt-h plax-serif">Conditional</div><div role="list">' +
-    rs("When bidding ends", "Reservation fee paid", "The highest bidder pays a non-refundable reservation fee on top of the price.") +
+    rs("When bidding ends", "Reservation fee paid", "The highest bidder pays a reservation fee on top of the price.") +
     rs("Within 28 days", "The buyer exchanges contracts", "The deposit is paid when contracts are exchanged.") +
     rs("About 8 weeks from the auction", "Completion", "", true) + "</div>" + wk('<i class="plax-wk-x" style="width:50%"></i><i class="plax-wk-s" style="left:50%;width:50%"></i>', key("plax-wk-x", "To exchange") + key("plax-wk-s", "Then to completion")) + "</div>" +
     "</div></div>";

@@ -42,7 +42,16 @@ export function monthsBack(ym, n) {
 }
 
 // The middle of a place: a postcode district's centre, or the named settlement (West Midlands region).
+// Two towns whose postcodes.io point is a mile off the real centre (Royal Leamington Spa, Royal Sutton Coldfield).
+const FIXED_CENTRES = {
+  "t:sutton-coldfield": { lat: 52.5636, lng: -1.8224 },  // The Parade
+  "t:leamington-spa": { lat: 52.2890, lng: -1.5356 },    // The Parade, by the town hall
+};
+// Cache key for answers worked out around a place's centre; the two pinned towns get fresh keys so old answers
+// from the wrong centre are not served again.
+export function centreKey(place) { return place.key + (FIXED_CENTRES[place.key] ? "@c2" : ""); }
 export async function centreFor(env, place, fetchImpl) {
+  if (FIXED_CENTRES[place.key]) return FIXED_CENTRES[place.key];
   const key = "ctr:" + place.key;
   const rec = await kvGet(env, key);
   if (isFresh(rec, 180)) return rec.v;
@@ -84,7 +93,7 @@ export async function crimeFor(env, place, fetchImpl) {
   }
   const month = latest && latest.v;
   if (!month) return { none: true };
-  const key = "cr:" + place.key + ":" + month;
+  const key = "cr:" + centreKey(place) + ":" + month;
   const rec = await kvGet(env, key);
   if (rec) return rec.v;
   const c = await centreFor(env, place, fetchImpl);
@@ -219,13 +228,14 @@ export function floodSum(pcsMap, pcs) {
   return { sum, atRisk };
 }
 
+// Short time limits: street pages wait for this, and leaving out "in force now" is safer than a slow page.
 export async function liveWarnings(env, pc, fetchImpl) {
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
   const ck = new Request("https://assuredestates.co.uk/__ad/flood-live/" + encodeURIComponent(pc));
   if (cache) { try { const hit = await cache.match(ck); if (hit) return await hit.json(); } catch (e) {} }
-  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl);
+  const { j: p } = await getJson(PIO + "/postcodes/" + encodeURIComponent(pc), fetchImpl, 1500);
   if (!p || !p.result) return null;
-  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl);
+  const { j } = await getJson(EA + "/id/floods?lat=" + p.result.latitude + "&long=" + p.result.longitude + "&dist=5", fetchImpl, 1500);
   if (!j || !Array.isArray(j.items)) return null;
   const w = j.items.filter((x) => +x.severityLevel >= 1 && +x.severityLevel <= 3)
     .map((x) => ({ s: x.severity || "", l: +x.severityLevel, a: x.description || x.eaAreaName || "" }))

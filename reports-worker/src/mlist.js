@@ -7,7 +7,8 @@
 //       POST /house-prices/ml/signup   -> a confirm email first; on the list only once they press Confirm
 //
 //   GET  /house-prices/ml/confirm?h&s   page with a Confirm button (POST confirms; a link scanner opening the link does not)
-//   GET  /house-prices/ml/stop?h&s      unsubscribe: opening it is enough
+//   GET  /house-prices/ml/stop?h&s      unsubscribe: page with an Unsubscribe button (POST unsubscribes; a link scanner
+//                                       opening the link does not)
 //   GET  /house-prices/ml/area?h&s      change my area (POST saves)
 //   GET  /house-prices/ml/go?m&s        the office's preview link: page with a Send button (POST approves the month)
 //   GET  /house-prices/ml/hold?m&s      the office's Hold link (POST holds the month)
@@ -34,6 +35,7 @@ export const hashOf = async (email) => hex(await crypto.subtle.digest("SHA-256",
 export const WORDING = {
   "news-v1": "Also email me occasional news, market updates and auction dates (optional)",
   "news-v2": "Also email me occasional news and market updates (optional)",
+  "news-v3": "Also email me our monthly house price update for my area and occasional news (optional). Unsubscribe any time.",
   "account-v1": "Also send me occasional news and auction updates by email. You can stop these at any time.",
   "monthly-v1": "Email me a monthly update on house prices in my area (optional). One email a month, unsubscribe any time.",
   "signup-v1": "Get <town> house prices by email each month. One short email a month with the latest sold prices for <town> and your postcode, straight from HM Land Registry. Unsubscribe any time.",
@@ -42,15 +44,25 @@ const SOURCES = ["enquiry", "sell", "instant", "probate", "register", "contact",
 const EMAIL = /^[^@\s<>",;]+@[^@\s<>",;]+\.[a-z]{2,}$/i;
 const DIST = /^[A-Z]{1,2}[0-9][0-9A-Z]?$/, SLUG = /^[a-z0-9-]{2,40}$/;
 
+// The postcode district in what was typed in a postcode box, or "" when it cannot be told.
+// A district typed on its own counts: the sign-up box on a postcode report is filled in with it ("B14 "), and it
+// used to be thrown away, so the monthly email had no B14 part. The half before the gap is the district, so the gap
+// is read before it is taken out: "CV2 2" is CV2 (joined up it reads as CV22, which is Rugby's, not Coventry's).
+// "B14", "B14 7", "B14 7A" and "B14 7AA" all give B14; a whole postcode typed with no gap gives its first half.
+export function districtIn(text) {
+  const parts = String(text || "").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  if (parts.length && parts.length <= 2 && DIST.test(parts[0]) && (parts.length === 1 || /^[0-9][A-Z]{0,2}$/.test(parts[1]))) return parts[0];
+  const dm = /^([A-Z]{1,2}[0-9][0-9A-Z]?)([0-9][A-Z]{2})$/.exec(parts.join(""));
+  return dm ? dm[1] : "";
+}
+
 // Only these fields are kept, each checked. The first name is the only free text, and only letters survive.
 export function clean(x) {
   if (!x || typeof x !== "object") return null;
   const e = String(x.e || "").trim();
   if (e.length > 120 || !EMAIL.test(e)) return null;
   const first = String(x.first || "").trim().split(/\s+/)[0].replace(/[^A-Za-z\u00C0-\u024F'-]/g, "").slice(0, 30);
-  const pc = String(x.pc || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const dm = /^([A-Z]{1,2}[0-9][0-9A-Z]?)([0-9][A-Z]{2})$/.exec(pc);
-  const d = dm ? dm[1] : DIST.test(String(x.d || "")) ? String(x.d) : "";
+  const d = districtIn(x.pc) || (DIST.test(String(x.d || "")) ? String(x.d) : "");
   const t = SLUG.test(String(x.t || "")) ? String(x.t) : "";
   const src = SOURCES.includes(x.src) ? x.src : null, w = WORDING[x.w] ? x.w : null;
   if (!src || !w) return null;
@@ -158,7 +170,19 @@ export async function confirm(env, req, url, now = Date.now()) {
   return { state: "done" };
 }
 
-// The unsubscribe link: opening it is enough. True when the link is genuine.
+// What opening an unsubscribe link (GET) shows. Changes nothing. false = the link is not genuine; "ask" = show the
+// Unsubscribe button; true = this address is already off the list (it pressed the button before and has not asked
+// again since), so the page says so and does not ask a second time. If the store cannot be read just now, a genuine
+// link still gets the button.
+export async function stopState(env, url) {
+  if (!env.PD) return false;
+  const h = await linkOk(env, "stop", url);
+  if (!h) return false;
+  const off = async () => !!(await env.PD.get("mx:" + h)) && !(await env.PD.get("ml:" + h)) && !(await env.PD.get("mp:" + h));
+  return (await off().catch(() => false)) ? true : "ask";
+}
+// The unsubscribe itself: index.js calls it for the press of the button (a POST), which is also what a mail
+// program's own one-click unsubscribe sends. True when the link is genuine.
 export async function stop(env, url) {
   if (!env.PD) return false;
   const h = await linkOk(env, "stop", url);

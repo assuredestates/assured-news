@@ -268,6 +268,30 @@ function GC_SCRIPT(C) {
     var hp = String(h).split("#")[0], fits = (h === "/sell#form" && (v === "seller" || v === "appraisal")) || (hp === "/buy" && v === "buyer") || (hp === "/auctions" && v === "auction");
     if (fits && W.__aeGfGo) { e.preventDefault(); e.stopPropagation(); calc(); W.__aeGfGo(note); }
   }, true);
+  // On the calculator pages, keep the figures in the address, so a refresh or a shared link shows the same result.
+  var gcKeep = /^\/calculators\/[^\/]+$/.test(location.pathname), gcDef = {};
+  function gcBoxes() { var g = D.getElementById("gc"); return g ? Array.prototype.filter.call(g.querySelectorAll("input[id^='gc-'],select[id^='gc-']"), function (el) { return el.type !== "range" && el.type !== "hidden"; }) : []; }
+  function gcVal(el) { var id = el.id.slice(3); return el.type === "checkbox" ? (el.checked ? "1" : "0") : el.tagName === "SELECT" ? String(el.value) : String(num(id)); }
+  function gcSave() {
+    if (!gcKeep || !W.URLSearchParams || !W.history || !history.replaceState) return;
+    var q = new URLSearchParams(location.search), keys = []; q.forEach(function (v, k) { if (k.indexOf("gc-") === 0) keys.push(k); }); keys.forEach(function (k) { q.delete(k); });
+    gcBoxes().forEach(function (el) { var v = gcVal(el); if (v !== gcDef[el.id]) q.set(el.id, v); });
+    var s = q.toString(), u = location.pathname + (s ? "?" + s : "") + location.hash;
+    if (u !== location.pathname + location.search + location.hash) { try { history.replaceState(history.state, "", u); } catch (x) {} }
+  }
+  if (gcKeep) {
+    gcBoxes().forEach(function (el) { gcDef[el.id] = gcVal(el); });
+    try {
+      var gq = new URLSearchParams(location.search);
+      gcBoxes().forEach(function (el) {
+        var v = gq.get(el.id); if (v === null) return; var id = el.id.slice(3);
+        if (el.type === "checkbox") { if (v === "0" || v === "1") setBox(id, v); }
+        else if (el.tagName === "SELECT") { if (Array.prototype.some.call(el.options, function (o) { return o.value === v; })) setBox(id, v); }
+        else if (/^\d{1,9}(\.\d{1,4})?$/.test(v)) { setBox(id, v); if (id === "pa") share = null; }
+      });
+    } catch (x) {}
+    var gcCalc = calc; calc = function () { gcCalc(); gcSave(); };
+  }
   calc(); setTimeout(calc, 1500);
 }
 function gcJs() { return grFn(GC_SCRIPT, { auctionMin: GC_FEES.auctionMin }); }

@@ -58,7 +58,7 @@ function geMail(o, type, beds, follow) {
     + (comps.length ? '<h2 style="margin:22px 0 8px;font-size:18px;color:#12213F">Recent ' + T + ' sales within a quarter of a mile</h2><table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px">' + comps.map((c) => '<tr><td style="padding:9px 0;border-top:1px solid #E4E7EA;font-size:15px;line-height:1.4">' + geEsc(c[0]) + '<br><span style="font-size:13px;color:#5B5E66">' + geEsc(c[1]) + '</span></td><td style="padding:9px 0;border-top:1px solid #E4E7EA;font-size:15px;font-weight:bold;text-align:right;white-space:nowrap">' + c[2] + "</td></tr>").join("") + "</table>" : "")
     + facts.map((f) => p(geEsc(f))).join("")
     + '<p style="margin:22px 0 18px"><a href="' + site + '/sell#form" style="display:inline-block;padding:13px 22px;background:#12213F;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">Book a free valuation visit</a></p>'
-    + p('We look round, compare your home with the sales near it and send a written valuation within one working day of the visit. No obligation. See <a href="' + report + '" style="color:#1E3A6E">sold prices street by street in ' + D + "</a>.")
+    + p('We look round, compare your home with the sales near it and send a written valuation within 72 hours of the visit. No obligation. See <a href="' + report + '" style="color:#1E3A6E">sold prices street by street in ' + D + "</a>.")
     + p(geEsc(foot), ";font-size:13px;color:#5B5E66") + p(geEsc(legal), ";font-size:12px;color:#5B5E66") + "</div>";
   return { subject, text, html };
 }
@@ -112,7 +112,7 @@ function gfuMail(x) {
   const intro = "A week ago you asked us for an instant valuation of your " + home + ". You ticked the box asking us to follow up once, so here we are.";
   const basis = "That figure came from " + x.n + " similar " + (x.n === 1 ? "home" : "homes") + " sold within a quarter of a mile. It is a fair starting point, but it could not see inside your home. The kitchen, an extension, the condition and the exact street can each move the price by thousands, in either direction.";
   const steps = [
-    ["Get an exact figure.", "We visit, look round and send a written valuation within one working day. It is free and you are under no obligation to sell with us.", site + "/sell#form", "Book a free valuation visit"],
+    ["Get an exact figure.", "We visit, look round and send a written valuation within 72 hours. It is free and you are under no obligation to sell with us.", site + "/sell#form", "Book a free valuation visit"],
     ["Check your own street.", "See what homes on your street and in " + D + " have sold for.", report, "Sold prices in " + D],
     ["Compare your options.", "Estate agency or auction? Our two-minute check shows which suits your home and your timescale.", site + "/which-route", "The two-minute check"],
   ];

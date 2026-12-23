@@ -11,6 +11,7 @@
 //   /house-prices/sitemap.xml    sitemap of all of the above
 //   /house-prices/frag/invest/<town>  rents and yields block for the main site's auction pages (HTML piece, noindex)
 //   /house-prices/fu/add, /house-prices/fu/stop  the one-week follow-up email after an instant valuation (followup.js)
+//                                (opening an unsubscribe link shows a button; only the press, a POST, unsubscribes)
 //   /house-prices/sv?pc=<postcode>  where a postcode is, for the Street View buttons (JSON; only with GMAPS_KEY)
 // Everything else that reaches this Worker is handed straight to the main site.
 //
@@ -33,6 +34,15 @@ import * as mlp from "./mlpages.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000, SHELL_EDGE = 600;   // SHELL_EDGE: seconds a borrowed page frame is kept at the edge
+// The main site sends the page we borrow the frame from in two forms: the usual lean one, which links the shared
+// styles and scripts as /_po2/ files, and now and then (about one answer in ten, 23 Dec 2026) a heavy one with all
+// of it pasted into the page. A heavy frame made every report page about 59 KB heavier on the wire for the ten
+// minutes it was kept. So: when the copy we fetched is heavy we ask once more and keep the lean one if it comes,
+// and a heavy copy is kept at the edge for SHELL_HEAVY_EDGE seconds only. Never more than one extra request, so
+// the main site's Worker is not loaded if it ever stops using /_po2/ files altogether.
+const SHELL_HEAVY_EDGE = 60;
+const leanFrame = (h) => h.includes('rel="stylesheet" href="/_po2/');
+const okFrame = (h) => h.includes("<main") && h.includes("</main>") && h.includes("</head>");
 const mem = new Map();
 const PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title><link rel="stylesheet" href="/guides/guides.css?c=3"></head><body><header style="padding:18px 32px;font:800 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#181A1F;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#5B5E66;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
 
@@ -65,23 +75,32 @@ async function shell(env, req) {
   // does not have to run the main site's Worker again (that one is the busiest and has the least CPU to spare).
   const edge = typeof caches !== "undefined" && caches.default ? caches.default : null;
   // The ten-minute bucket in the key means a stale copy can never outlive ten minutes, even if the cache keeps it.
-  const edgeKey = new Request(origin(env, req) + "/house-prices/__frame?a=" + acct + "&b=" + Math.floor(Date.now() / 600000));
+  // (v=2: copies kept by the version before the heavy-frame check are never read.)
+  const edgeKey = new Request(origin(env, req) + "/house-prices/__frame?a=" + acct + "&v=2&b=" + Math.floor(Date.now() / 600000));
   if (edge) {
     try {
       const c = await edge.match(edgeKey), html = c ? await c.text() : "";
-      if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) { mem.set(key, { at: Date.now(), v: html }); return html; }
+      if (okFrame(html)) { mem.set(key, { at: Date.now(), v: html }); return html; }
     } catch (e) { console.log("frame cache read", String(e)); }
   }
   if (env.SITE) {
     try {
-      const r = await env.SITE.fetch(new Request(origin(env, req) + "/glossary", { headers: { "user-agent": "assured-reports", ...(acct === "1" ? { cookie: "ae_in=1" } : {}) } }));
-      const html = r.ok ? await r.text() : "";
-      if (html.includes("<main") && html.includes("</main>") && html.includes("</head>")) {
+      const get = async () => {
+        const r = await env.SITE.fetch(new Request(origin(env, req) + "/glossary", { headers: { "user-agent": "assured-reports", ...(acct === "1" ? { cookie: "ae_in=1" } : {}) } }));
+        const h = r.ok ? await r.text() : "";
+        return { status: r.status, html: okFrame(h) ? h : "" };
+      };
+      const first = await get();
+      let html = first.html;
+      if (html && !leanFrame(html)) {
+        try { const again = await get(); if (again.html && leanFrame(again.html)) html = again.html; } catch (e) { console.log("shell second try", String(e)); }
+      }
+      if (html) {
         mem.set(key, { at: Date.now(), v: html });
-        if (edge) { try { await edge.put(edgeKey, new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${SHELL_EDGE}` } })); } catch (e) { console.log("frame cache write", String(e)); } }
+        if (edge) { try { await edge.put(edgeKey, new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${leanFrame(html) ? SHELL_EDGE : SHELL_HEAVY_EDGE}` } })); } catch (e) { console.log("frame cache write", String(e)); } }
         return html;
       }
-      console.log("shell: unexpected page", r.status);
+      console.log("shell: unexpected page", first.status);
     } catch (e) { console.log("shell fail", String(e)); }
   }
   return hit ? hit.v : PLAIN;
@@ -206,7 +225,10 @@ async function monthlyRoute(env, req, url, p) {
   if (p === "/house-prices/ml/add") return ml.add(env, req, Date.now(), ((await data(env, "index.json").catch(() => ({}))).towns) || []);
   if (p === "/house-prices/ml/signup") return ml.signup(env, req, base, mlSend(env, base));
   if (p === "/house-prices/ml/confirm") return respond(env, req, mlp.confirmPage(await ml.confirm(env, req, url).catch(() => ({ state: "bad" }))));
-  if (p === "/house-prices/ml/stop") return respond(env, req, mlp.stopPage(await ml.stop(env, url).catch(() => false)));
+  // Opening the unsubscribe link only shows a button. The press (a POST) unsubscribes, and so does a mail program's
+  // one-click unsubscribe, which posts to the same address. A link scanner that opens the link changes nothing.
+  // Opening the link again after the press says "unsubscribed" (stopState gives true) and does not ask again.
+  if (p === "/house-prices/ml/stop") return respond(env, req, mlp.stopPage(req.method === "POST" ? await ml.stop(env, url).catch(() => false) : await ml.stopState(env, url).catch(() => false)));
   if (p === "/house-prices/ml/area") {
     const towns = ((await data(env, "index.json").catch(() => ({}))).towns) || [];
     return respond(env, req, mlp.areaPage(await ml.area(env, req, url, towns).catch(() => ({ state: "bad" })), towns));
@@ -234,7 +256,7 @@ export default {
     const p = raw.replace(/\/+$/, "").toLowerCase();
     if (p === "/house-prices/fu/add") return fu.add(env, req);
     if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
-    if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "GET" && (await fu.stop(env, url).catch(() => false))));
+    if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "POST" ? await fu.stop(env, url).catch(() => false) : await fu.stopState(env, url).catch(() => false)));
     if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1000) {
       fuLast = Date.now();
       ctx.waitUntil(followUps(env, origin(env, req), fuLast).catch(() => null));
