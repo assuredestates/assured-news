@@ -15,3 +15,5 @@ Wording: fees include VAT, "Staffordshire and the Midlands", and prices promised
 Do not say we have sold off-plan homes before, or that any are for sale, until that is true.
 
 Links from the rest of the site: the block adds "Sell new homes off-plan" to the Commercial menu on every page (`dvMenu`) and a line under "What we sell" on /commercial (`dvCommercial`). Both look for exact header text, so if the header changes and the link disappears, update `DV_MENU_AFTER` and `DV_PHONE_AFTER`.
+
+PropertyData figures: the calculator reads `/ae-data/newhomes` (data-worker/src/newhomes.js): sold price per sq ft and typical size of new homes, and cost to build, by town. If it does not answer, the build cost lines and the per square foot chart stay hidden and the rest works as before. No PropertyData figures are kept in this repository.
