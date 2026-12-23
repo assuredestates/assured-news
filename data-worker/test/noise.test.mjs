@@ -48,4 +48,25 @@ test("noiseForStreet: typical and loudest along the street, kept, and not kept w
   stubFetch([["/postcodes", () => res(200, { result: [{ query: "ZZ1 1AA", result: { postcode: "ZZ1 1AA", latitude: 52.5, longitude: -1.9 } }] })]]);
   assert.deepEqual(await noiseForStreet(env2, "ZZ1", "other-road", "Other Road", ["ZZ1 1AA"]), { pending: true });
   assert.equal(env2.AD.m.has("noise:ZZ1:other-road"), false);
+  // After a refusal every street waits: no lookups at all until the pause is over.
+  assert.equal(env2.AD.m.has("noise:cool"), true);
+  let asked = 0;
+  stubFetch([["/postcodes", () => res(200, { result: [{ query: "ZZ1 1AA", result: { postcode: "ZZ1 1AA", latitude: 52.5, longitude: -1.9 } }] })],
+    ["noise", () => { asked++; return res(200, { features: [{ properties: { GRAY_INDEX: 50 } }] }); }]]);
+  assert.deepEqual(await noiseForStreet(env2, "ZZ1", "third-road", "Third Road", ["ZZ1 1AA"]), { pending: true });
+  assert.equal(asked, 0);
+});
+
+test("noiseForStreet: a refusal part way along keeps the points already looked up when that is at least half", async () => {
+  let n = 0;
+  stubFetch([
+    ["/postcodes", () => res(200, { result: ["1AA", "1AB", "1AD", "1AE"].map((x, i) => ({ query: "ZZ1 " + x, result: { postcode: "ZZ1 " + x, latitude: 52.5 + i / 1000, longitude: -1.9 } })) })],
+    ["road-noise", () => (n++ < 2 ? res(200, { features: [{ properties: { GRAY_INDEX: 55 } }] }) : res(429, "slow down"))],
+    ["noise-data", () => res(200, { features: [{ properties: { GRAY_INDEX: 0 } }] })],
+  ]);
+  const env = { AD: kv() };
+  const v = await noiseForStreet(env, "ZZ1", "long-road", "Long Road", ["ZZ1 1AA", "ZZ1 1AB", "ZZ1 1AD", "ZZ1 1AE"]);
+  assert.equal(v.pcs, 2);
+  assert.equal(v.part, true);
+  assert.deepEqual(v.road, { med: 55, max: 55, n: 2 });
 });

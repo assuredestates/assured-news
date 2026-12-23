@@ -665,7 +665,9 @@
       var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
       h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
       h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
-        return "<li><span>" + esc(r.n) + ' <small class="ae-kw">' + esc(r.k) + "</small></span><b>" + miText(r.mi) + "</b></li>";
+        // A place with no name on the map is shown by its type alone.
+        var same = String(r.n).toLowerCase() === r.k.toLowerCase();
+        return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
       t.sec.innerHTML = h;

@@ -9,7 +9,10 @@ export const NOISE_WMS = {
   road: ["https://environment.data.gov.uk/spatialdata/road-noise-all-metrics-england-round-4/wms", "Road_Noise_Lden_England_Round_4_All"],
   rail: ["https://environment.data.gov.uk/spatialdata/noise-data/wms", "Rail_Noise_Lden_England_Round_4_All"],
 };
-export const NOISE_PTS = 6; // postcodes looked up per street
+export const NOISE_PTS = 4; // postcodes looked up per street
+// The maps' server turns clients away for a while after a burst of lookups, so points are looked up one at a time,
+// and after a refusal every street waits (NOISE_COOL) before trying again.
+export const NOISE_COOL = "noise:cool", NOISE_COOL_MIN = 20;
 const UA = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 
 export function noiseUrl(kind, p) {
@@ -42,12 +45,20 @@ export function summariseNoise(vals) {
 export async function noiseForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const key = "noise:" + d + ":" + slug;
   const rec = await kvGet(env, key);
-  if (isFresh(rec, 365)) return rec.v;
+  if (isFresh(rec, rec && rec.v && rec.v.part ? 60 : 365)) return rec.v;
   const pts = (await streetPoints(env, d, slug, postcodes, fetchImpl)).slice(0, NOISE_PTS);
   if (!pts.length) return { none: true };
-  const [road, rail] = await Promise.all(["road", "rail"].map((k) => Promise.all(pts.map((p) => noiseAt(k, p, fetchImpl)))));
-  const v = { name, pcs: pts.length, road: summariseNoise(road), rail: summariseNoise(rail), at: new Date().toISOString().slice(0, 10) };
-  if (!v.road || !v.rail) return rec ? rec.v : { pending: true };
-  await kvPut(env, key, v, 400);
+  if (isFresh(await kvGet(env, NOISE_COOL), NOISE_COOL_MIN / 1440)) return rec ? rec.v : { pending: true };
+  const road = [], rail = [];
+  for (const p of pts) {
+    const [a, b] = await Promise.all([noiseAt("road", p, fetchImpl), noiseAt("rail", p, fetchImpl)]);
+    if (a === null || b === null) { await kvPut(env, NOISE_COOL, 1, NOISE_COOL_MIN / 1440); break; }
+    road.push(a); rail.push(b);
+  }
+  // At least half the street's points, or the earlier answer stands. A part answer is kept 60 days, a whole one a year.
+  if (road.length < Math.ceil(pts.length / 2)) return rec ? rec.v : { pending: true };
+  const v = { name, pcs: road.length, road: summariseNoise(road), rail: summariseNoise(rail), at: new Date().toISOString().slice(0, 10) };
+  if (road.length < pts.length) v.part = true;
+  await kvPut(env, key, v, road.length === pts.length ? 400 : 60);
   return v;
 }

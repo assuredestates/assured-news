@@ -678,7 +678,7 @@ def osm_download(county, f):
 
 
 def place_name(tags, fallback):
-    n = (tags.get("name") or tags.get("brand") or "").strip()
+    n = (tags.get("name") or tags.get("brand") or tags.get("operator") or "").strip()
     if not n: return fallback
     return re.sub(r"\s+", " ", n)[:60]
 

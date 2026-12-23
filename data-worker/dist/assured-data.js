@@ -2016,7 +2016,9 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var h = '<h2 id="nearby">Shops, parks and a GP near ' + esc(v.name) + "</h2>";
       h += "<p>The nearest of each to the middle of " + esc(v.name) + ":</p>";
       h += '<ul class="ae-st" aria-label="Nearest places">' + rows.map(function (r) {
-        return "<li><span>" + esc(r.n) + ' <small class="ae-kw">' + esc(r.k) + "</small></span><b>" + miText(r.mi) + "</b></li>";
+        // A place with no name on the map is shown by its type alone.
+        var same = String(r.n).toLowerCase() === r.k.toLowerCase();
+        return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
       t.sec.innerHTML = h;
@@ -2536,7 +2538,9 @@ var NOISE_WMS = {
   road: ["https://environment.data.gov.uk/spatialdata/road-noise-all-metrics-england-round-4/wms", "Road_Noise_Lden_England_Round_4_All"],
   rail: ["https://environment.data.gov.uk/spatialdata/noise-data/wms", "Rail_Noise_Lden_England_Round_4_All"]
 };
-var NOISE_PTS = 6;
+var NOISE_PTS = 4;
+var NOISE_COOL = "noise:cool";
+var NOISE_COOL_MIN = 20;
 var UA5 = { "user-agent": "Mozilla/5.0 (compatible; AssuredEstatesSite/1.0; +https://assuredestates.co.uk)", accept: "application/json" };
 function noiseUrl(kind, p) {
   const [base, layer] = NOISE_WMS[kind];
@@ -2565,13 +2569,24 @@ function summariseNoise(vals) {
 async function noiseForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const key = "noise:" + d + ":" + slug;
   const rec = await kvGet(env, key);
-  if (isFresh(rec, 365)) return rec.v;
+  if (isFresh(rec, rec && rec.v && rec.v.part ? 60 : 365)) return rec.v;
   const pts = (await streetPoints(env, d, slug, postcodes, fetchImpl)).slice(0, NOISE_PTS);
   if (!pts.length) return { none: true };
-  const [road, rail] = await Promise.all(["road", "rail"].map((k) => Promise.all(pts.map((p) => noiseAt(k, p, fetchImpl)))));
-  const v = { name, pcs: pts.length, road: summariseNoise(road), rail: summariseNoise(rail), at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
-  if (!v.road || !v.rail) return rec ? rec.v : { pending: true };
-  await kvPut(env, key, v, 400);
+  if (isFresh(await kvGet(env, NOISE_COOL), NOISE_COOL_MIN / 1440)) return rec ? rec.v : { pending: true };
+  const road = [], rail = [];
+  for (const p of pts) {
+    const [a, b] = await Promise.all([noiseAt("road", p, fetchImpl), noiseAt("rail", p, fetchImpl)]);
+    if (a === null || b === null) {
+      await kvPut(env, NOISE_COOL, 1, NOISE_COOL_MIN / 1440);
+      break;
+    }
+    road.push(a);
+    rail.push(b);
+  }
+  if (road.length < Math.ceil(pts.length / 2)) return rec ? rec.v : { pending: true };
+  const v = { name, pcs: road.length, road: summariseNoise(road), rail: summariseNoise(rail), at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
+  if (road.length < pts.length) v.part = true;
+  await kvPut(env, key, v, road.length === pts.length ? 400 : 60);
   return v;
 }
 
