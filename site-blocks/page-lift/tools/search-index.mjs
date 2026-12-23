@@ -33,12 +33,16 @@ const news = (await get(SITE + "/news")).text;
 for (const m of news.matchAll(/href="(\/news\/[a-z0-9-]+)"/g)) paths.add(m[1]);
 const out = [];
 const skipped = [];
-for (const p of [...paths]) {
+const seen = new Set();
+for (let p of [...paths]) {
   if (/\.(pdf|xml|json|txt)$/.test(p)) continue;
   await sleep(250);
   let r;
   try { r = await get(SITE + p); } catch (e) { skipped.push(p + " (fetch failed)"); continue; }
-  if (r.status !== 200 || new URL(r.url).pathname !== p) { skipped.push(`${p} (${r.status}${new URL(r.url).pathname !== p ? " -> " + new URL(r.url).pathname : ""})`); continue; }
+  const fp = new URL(r.url).pathname;
+  if (r.status !== 200 || (fp !== p && fp !== p + "/")) { skipped.push(`${p} (${r.status}${fp !== p ? " -> " + fp : ""})`); continue; }
+  p = fp; // a hub that lives at /x/ is listed at /x/
+  if (seen.has(p)) continue; seen.add(p);
   const html = ffText(r.text, p);
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) { skipped.push(p + " (noindex)"); continue; }
   const t = dec((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/\s*\|\s*Assured Estates\s*$/, "");

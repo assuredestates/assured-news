@@ -18,6 +18,21 @@ async function plFetch(request, env, ctx, inner) {
   }
   const res = await inner.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
+  // /sitemap.xml: this block sees the finished sitemap (blocks after Growth add pages to it), so the real "last changed"
+  // dates from the Growth block's grDates() are applied here to every page. Any doubt: the sitemap is served as it was.
+  if (path === "/sitemap.xml") {
+    try {
+      if (res && res.status === 200 && typeof grDates === "function" && !res.headers.get("content-encoding")) {
+        const x = await res.clone().text();
+        const y = await grDates(x);
+        if (typeof y === "string" && y !== x && y.includes("</urlset>") && y.length > x.length / 2) {
+          const hd = new Headers(res.headers); hd.delete("content-length"); hd.delete("etag");
+          return new Response(y, { status: 200, statusText: res.statusText, headers: hd });
+        }
+      }
+    } catch (e) { /* served unchanged */ }
+    return res;
+  }
   try {
     if (!res || (res.status !== 200 && res.status !== 404) || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
     let text = null;

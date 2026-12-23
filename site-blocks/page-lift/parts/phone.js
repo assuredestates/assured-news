@@ -18,7 +18,6 @@ const PL_PH_MENU = '<div class="plph-mm"><a class="plph-call" href="' + PL_PH_TE
   '<a class="plph-wa" href="' + PL_PH_WA + '">' + PL_PH_ICON_WA + '<span>WhatsApp us</span></a><p>8am to 6pm, Monday to Saturday</p></div>';
 // The :not(#plph…) parts lift these rules above the site's WhatsApp-green and link rules (which use up to four of them).
 const PL_PH_NOT = ":not(#plph1):not(#plph2):not(#plph3):not(#plph4):not(#plph5)";
-const PL_FT_NOT = ":not(#plft1):not(#plft2):not(#plft3):not(#plft4)";
 const PL_PH_CSS = '<style id="plph-css">' +
   ".hx-panel .plph-mm{display:grid;gap:10px;margin:30px 0 0}" +
   ".hx-panel .plph-mm a" + PL_PH_NOT + "{display:flex!important;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:54px;margin:0!important;padding:0 18px!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:var(--sans,Inter,\"Helvetica Neue\",Arial,sans-serif)!important;font-size:16px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;white-space:nowrap}" +
@@ -36,19 +35,7 @@ const PL_PH_CSS = '<style id="plph-css">' +
   // It is the last fact in the hero, so its tap area grows downwards (to 44 px) without reaching the fact above it.
   "html body .px-facts a.plph-tel" + PL_PH_NOT + "{color:inherit!important;font:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;text-decoration-color:currentColor!important;padding:5px 0 19px;margin:-5px 0 -19px;background:none!important}" +
   "@supports (text-decoration-color:color-mix(in srgb,red 50%,transparent)){html body .px-facts a.plph-tel" + PL_PH_NOT + "{text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)!important}}" +
-  // Footer on wide screens (Thanby 23 Dec 01:36 UTC: "look at the footer its touching the right side of the screen"). The four
-  // link columns were wider than the space beside the brand column, so "Areas we cover" ran past the content edge (and
-  // scrolled sideways at 1366 wide). Here the brand column and gaps are a little narrower, and only the Auctions column may
-  // shrink, so its "Around mid 2027" label drops under "Property auctions" when there isn't room beside it.
-  "@media (min-width:1240px){" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-top{grid-template-columns:minmax(0,320px) minmax(0,1fr)!important;gap:clamp(32px,3vw,44px)!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-cols{gap:clamp(18px,1.7vw,24px)!important;min-width:0!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col{flex:0 0 auto!important;min-width:0!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col:nth-child(2){flex:0 1 auto!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-col:nth-child(2) a{white-space:normal!important}" +
-    "html body footer#ae-foot" + PL_FT_NOT + " .aef-areas ul{column-gap:20px!important}" +
-  "}" +
-  "@media (min-width:1240px) and (max-width:1339px){html body footer#ae-foot" + PL_FT_NOT + " .aef-top{grid-template-columns:minmax(0,280px) minmax(0,1fr)!important;gap:32px!important}}" +
+  // The wide-screen footer rules that were here (23 Dec 01:48) are gone: the Restyle block now lays the footer out as a grid.
   "</style>";
 
 // Text for the JSON page template of bundler pages: quotes escaped, "</" written as "<\u002F" (as the growth block does).

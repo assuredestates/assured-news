@@ -140,11 +140,57 @@ const FF_CSS = '<style id="ff-css">html body:not(#ff-a):not(#ff-b):not(#ff-c):no
 // Round 3 (23 Dec 2026): more rule files in src/more/*.js (pasted after this file, alphabetical) push into FF_RULES
 // and add page rules with ffAddPage(path, [[pattern, replacement], ...]).
 function ffAddPage(p, list) { (FF_PAGE_RULES[p] = FF_PAGE_RULES[p] || []).push(...list); }
+// Speed (23 Dec 2026): a rule only runs its pattern when the page holds the rule's "needle", a run of plain text that
+// every match must contain. ffNeedle() reads it from the pattern's top level (outside groups, classes and anything
+// optional) and gives "" when it cannot be sure, in which case the pattern always runs as before. On a 1 MB page this
+// replaces a full regex scan per rule with a plain text search.
+function ffNeedle(re) {
+  try {
+    if (!(re instanceof RegExp) || re.ignoreCase || re.unicode || re.sticky) return "";
+    const src = re.source;
+    let best = "", cur = "", depth = 0, i = 0;
+    const end = () => { if (cur.length > best.length) best = cur; cur = ""; };
+    while (i < src.length) {
+      const c = src[i];
+      if (c === "\\") {
+        const n = src[i + 1];
+        if (n === undefined || n === "x" || n === "c" || n === "p" || n === "P" || n === "k") return "";
+        if (n === "u") { if (!/^[0-9a-fA-F]{4}$/.test(src.slice(i + 2, i + 6))) return ""; end(); i += 6; continue; }
+        if (/[A-Za-z0-9]/.test(n)) { end(); i += 2; continue; }
+        if (depth === 0) {
+          const q = src[i + 2];
+          if (q === "?" || q === "*" || q === "{") end(); else { cur += n; if (q === "+") end(); }
+        }
+        i += 2;
+        continue;
+      }
+      if (c === "[") { end(); let j = i + 1; if (src[j] === "^") j++; if (src[j] === "]") j++; while (j < src.length && src[j] !== "]") j += src[j] === "\\" ? 2 : 1; i = j + 1; if (depth === 0 && (src[i] === "?" || src[i] === "*" || src[i] === "+")) i++; continue; }
+      if (c === "(") { end(); depth++; i++; continue; }
+      if (c === ")") { end(); depth--; i++; continue; }
+      if (c === "|") { if (depth === 0) return ""; end(); i++; continue; }
+      if (depth > 0) { i++; continue; }
+      if (c === "." || c === "^" || c === "$") { end(); i++; continue; }
+      if (c === "?" || c === "*" || c === "{") { cur = cur.slice(0, -1); end(); if (c === "{") { while (i < src.length && src[i] !== "}") i++; } i++; continue; }
+      if (c === "+") { end(); i++; continue; }
+      cur += c; i++;
+    }
+    end();
+    return best.length >= 6 ? best : "";
+  } catch (e) { return ""; }
+}
+function ffRun(s, list) {
+  for (const r of list) {
+    if (r.length < 3) r.push(ffNeedle(r[0]));
+    if (r[2] && s.indexOf(r[2]) === -1) continue;
+    s = s.replace(r[0], r[1]);
+  }
+  return s;
+}
 function ffText(s, path) {
   if (!s) return s;
-  for (const [re, to] of FF_RULES) s = s.replace(re, to);
+  s = ffRun(s, FF_RULES);
   const page = FF_PAGE_RULES[path];
-  if (page) for (const [re, to] of page) s = s.replace(re, to);
+  if (page) s = ffRun(s, page);
   return s;
 }
 function ffHtml(s, path, v) {
@@ -550,6 +596,12 @@ function ffHtml(s, path, v) {
       "Not sure whether to sell through an estate agent or at auction? Answer five quick questions"],
   ]);
 })();
+;// ---- Facts fix round 3, extra rules (23 Dec 2026): two wrong facts the layout builder found ----
+// /auctions fees table: "Buyer fee by price: a flat £2,400" contradicted itself (the fee is flat).
+FF_RULES.push([/Buyer fee by price: a flat £2,400/g, "Buyer fee: a flat £2,400"]);
+// /fees worked examples: the £50,000 auction row showed "£2,000 minimum", but the figures include the £350 entry fee,
+// so it is the £2,100 minimum plus £350 = £2,450 (the other rows already add it). Both copies (HTML and JSON-escaped).
+ffAddPage("/fees", [[/(£50,000<(?:\/|\\u002F)sc-raw-td><sc-raw-td style=\\?"[^"\\]*\\?">)£2,000 (<span)/g, "$1£2,450 $2"]]);
 // ---- Facts fix, more rules "r3-guides" (23 Dec 2026): the guides, the /guides hubs, /faq and /glossary ----
 // From the 23 Dec readthrough (rt-rows.json, items named <area>#<i>). Page rules only (ffAddPage), so nothing changes
 // on any other address and the shared /_po2 scripts are untouched. Every rule is idempotent: its output never matches
