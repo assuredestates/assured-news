@@ -4,7 +4,7 @@
   if (!('IntersectionObserver' in W) || !W.matchMedia || !H.classList || !D.body || !/(^|\s)rs(\s|$)/.test(H.className)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   W.__po2m = 1;
-  var VH = 0, io = null, EASE = 1600;
+  var VH = 0, io = null, mo = null, EASE = 1600;
   var LEAF = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FIGURE|IMG|PICTURE|BLOCKQUOTE|FORM|DETAILS|PRE|VIDEO|IFRAME|SVG|CANVAS|A|BUTTON|LABEL|HR|DL)$/;
   var NOSPLIT = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FORM|FIGURE|BLOCKQUOTE|PRE|DETAILS|A|BUTTON|LABEL|DL)$/;
   var SKIP = /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE|INPUT|SELECT|TEXTAREA|BR|META|FOOTER|HEADER|ELEVENLABS-CONVAI)$/;
@@ -50,8 +50,9 @@
       var imgs = e.tagName === 'IMG' ? [e] : e.querySelectorAll('img');
       for (var j = 0; j < imgs.length && j < 8; j++) {
         var im = imgs[j], p = im.parentElement;
-        if (p && p !== e.parentElement && /(hidden|clip)/.test(getComputedStyle(p).overflow)) im.classList.add('po2-z');
+        if (p && p !== e.parentElement && /(hidden|clip)/.test(getComputedStyle(p).overflow)) { im.__po2i = 1; im.classList.add('po2-z'); }
         if (!im.complete) {
+          im.__po2i = 1;
           im.classList.add('po2-il', 'po2-ilt');
           var fin = function () { this.classList.remove('po2-il'); var t = this; setTimeout(function () { t.classList.remove('po2-ilt'); }, 1000); };
           im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true });
@@ -67,6 +68,28 @@
     setTimeout(function () {
       g.els.forEach(function (e) { e.classList.remove('po2-r', 'po2-in'); e.style.removeProperty('--po2d'); [].forEach.call(e.querySelectorAll('.po2-z'), function (z) { z.classList.remove('po2-z'); }); if (e.classList.contains('po2-z')) e.classList.remove('po2-z'); });
     }, EASE + 400);
+  }
+  /* Safety net (site review phone-1, 23 Dec 2026): other scripts sometimes copy a fading item's classes on to another element (className copy, cloneNode, innerHTML). A copy is not one we marked, so nothing would ever fade it in and it would stay invisible. Anything carrying our classes that we did not mark ourselves has them taken off at once. */
+  function mine(e) {
+    var c = e.classList; if (!c) return;
+    if (!e.__po2grp && (c.contains('po2-r') || c.contains('po2-in'))) { c.remove('po2-r', 'po2-in'); if (e.style && e.style.removeProperty) e.style.removeProperty('--po2d'); }
+    if (!e.__po2i && (c.contains('po2-il') || c.contains('po2-ilt') || c.contains('po2-z'))) c.remove('po2-il', 'po2-ilt', 'po2-z');
+  }
+  function sweep(root) {
+    if (!root || root.nodeType !== 1) return;
+    mine(root);
+    if (root.firstElementChild) { var q = root.querySelectorAll('.po2-r,.po2-in,.po2-il,.po2-ilt,.po2-z'); for (var i = 0; i < q.length; i++) mine(q[i]); }
+  }
+  function guard() {
+    if (mo || !W.MutationObserver) return;
+    mo = new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === 'attributes') mine(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) sweep(m.addedNodes[j]);
+      }
+    });
+    mo.observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
   function walk(el, depth) {
     var kids = el.children;
@@ -117,6 +140,7 @@
         });
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
       H.classList.add('po2-m');
+      guard(); sweep(D.body);
       hero();
       roots().forEach(function (r) { walk(r, 0); });
     } catch (x) { H.classList.remove('po2-m'); }
