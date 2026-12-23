@@ -573,7 +573,7 @@ function barChart(caption, rows, hue, what, note) {
 const SWING_NOTE = "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.";
 const bigSwing = (d) => d.chg != null && Math.abs(d.chg) >= 10;
 function changeChart(dists, name, link) {
-  if (C2.CHARTS_V2) return C2.changeChart(dists, name, link);
+  if (C2.CHARTS_V2) return C2.changeChart(dists, name, link, SWING_NOTE);
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
   if (rows.length < 3) return "";
   const show = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
