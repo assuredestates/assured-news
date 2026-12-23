@@ -1,0 +1,215 @@
+{
+ "slug": "empty-homes-council-tax-stoke-stafford-birmingham",
+ "title": "Empty homes: council tax in Stoke, Stafford and Birmingham",
+ "seo_title": "Empty homes: council tax charges",
+ "description": "What an empty home costs in council tax in Stoke-on-Trent, Stafford and Birmingham, when the bill doubles, the exceptions, and how to bring it back into use.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Council tax doubles once a home has been empty and unfurnished for a year, in all three areas. After ten years it is four times the normal bill.",
+ "key_facts": [
+  {
+   "value": "1 year",
+   "label": "Empty, then the bill doubles"
+  },
+  {
+   "value": "4 times",
+   "label": "The bill after ten years"
+  },
+  {
+   "value": "12 months",
+   "label": "Possible break while for sale or to let"
+  },
+  {
+   "value": "6 months",
+   "label": "Possible exemption after probate"
+  }
+ ],
+ "sections": [
+  {
+   "id": "rates",
+   "heading": "What you pay",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "How long empty and unfurnished",
+       "Stoke-on-Trent",
+       "Stafford",
+       "Birmingham"
+      ],
+      "rows": [
+       [
+        "First 28 days",
+        "Full bill",
+        "Nothing",
+        "Ask the council"
+       ],
+       [
+        "Up to a year",
+        "Full bill",
+        "Full bill",
+        "Ask the council"
+       ],
+       [
+        "1 to 5 years",
+        "Double",
+        "Double",
+        "Double"
+       ],
+       [
+        "5 to 10 years",
+        "Three times",
+        "Three times",
+        "Three times"
+       ],
+       [
+        "Over 10 years",
+        "Four times",
+        "Four times",
+        "Four times"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A furnished home that nobody lives in is charged as a second home. That is double the normal bill in all three areas. These come from the councils' websites in December 2026."
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "What that adds up to",
+   "blocks": [
+    {
+     "p": "Take a home with a normal bill of £1,600 a year. In its second year empty the bill is £3,200. After five years it is £4,800 a year, and after ten it is £6,400. Insurance, heating to stop pipes freezing and repairs come on top."
+    }
+   ]
+  },
+  {
+   "id": "owner",
+   "heading": "A new owner does not reset the clock",
+   "blocks": [
+    {
+     "p": "Birmingham makes this clear on its website: the extra charge stays with the property when it is sold. If you are buying an empty home, ask how long it has been empty and what the current bill is."
+    }
+   ]
+  },
+  {
+   "id": "exceptions",
+   "heading": "When you may not pay extra",
+   "blocks": [
+    {
+     "list": [
+      "The home is being marketed for sale or to let, for up to 12 months.",
+      "It is having major repairs, for up to 12 months.",
+      "Probate was granted in the last 12 months.",
+      "The owner has moved into a care home or hospital. There may be no bill at all."
+     ]
+    },
+    {
+     "p": "Councils decide how to apply these and will ask for proof, such as an agent's letter or a builder's quote."
+    }
+   ]
+  },
+  {
+   "id": "options",
+   "heading": "Bringing it back into use",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Route",
+       "Suits",
+       "Think about"
+      ],
+      "rows": [
+       [
+        "Repair and let",
+        "A sound house that needs weeks of work, not months",
+        "Energy rating of E or better, and safety certificates"
+       ],
+       [
+        "Sell through an agent",
+        "A home a buyer could get a mortgage on",
+        "Time on the market"
+       ],
+       [
+        "Sell at auction",
+        "A house with no kitchen, structural problems or a short lease",
+        "The price may be lower, in exchange for speed"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "care",
+   "heading": "While it is empty",
+   "blocks": [
+    {
+     "steps": [
+      "Tell the insurer. Many policies cut cover after 30 or 60 days.",
+      "Turn off and drain the water, or keep the heating on low.",
+      "Visit every week or two and write it down.",
+      "Redirect the post and keep the garden tidy."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I pay council tax on an empty house?",
+   "a": "Usually, yes. Stafford gives the first 28 days free if it is unfurnished. Stoke-on-Trent gives no discount."
+  },
+  {
+   "q": "Do I pay council tax on a house I have inherited?",
+   "a": "Not usually while probate is being dealt with, and there may be a further six months after it is granted if the home stays empty and in the name of the person who died."
+  },
+  {
+   "q": "Does putting furniture in avoid the empty home charge?",
+   "a": "No. It is then likely to be charged as a second home, which is also double in all three areas."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Council Tax on second homes and empty properties",
+   "url": "https://www.gov.uk/council-tax/second-homes-and-empty-properties"
+  },
+  {
+   "name": "Stoke-on-Trent City Council: Charges for empty and second homes",
+   "url": "https://www.stoke.gov.uk/info/20001/council_tax_and_benefits/69/paying_council_tax_on_empty_and_second_homes"
+  },
+  {
+   "name": "Stafford Borough Council: Empty and second homes",
+   "url": "https://www.staffordbc.gov.uk/node/162626"
+  },
+  {
+   "name": "Birmingham City Council: Premium charges",
+   "url": "https://www.birmingham.gov.uk/premium_charge"
+  }
+ ],
+ "related": [
+  {
+   "title": "Should you let or sell your house? How to decide",
+   "href": "/lettings/guides/let-or-sell-your-house"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "Rental yields compared: Staffordshire, Birmingham and the Black Country",
+   "href": "/lettings/guides/rental-yields-staffordshire-midlands"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

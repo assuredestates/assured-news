@@ -1,0 +1,213 @@
+{
+ "slug": "stamp-duty-buy-to-let-second-property",
+ "title": "Stamp Duty on a buy to let: rates and worked examples",
+ "seo_title": "Stamp Duty on a buy to let",
+ "description": "The extra 5% Stamp Duty on a rental or second home in England, with the bill worked out from £120,000 to £300,000, and when you can claim it back.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "If you already own a home, you pay 5% more Stamp Duty on a rental. On the average Stoke-on-Trent price of £154,000 that comes to £8,280.",
+ "key_facts": [
+  {
+   "value": "5%",
+   "label": "Extra on every part of the price"
+  },
+  {
+   "value": "£8,280",
+   "label": "On a £154,000 home"
+  },
+  {
+   "value": "14 days",
+   "label": "To file the return"
+  },
+  {
+   "value": "£40,000",
+   "label": "Price below which the extra does not apply"
+  }
+ ],
+ "sections": [
+  {
+   "id": "rates",
+   "heading": "The rates",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part of the price",
+       "If it is your only home",
+       "Buy to let or second home"
+      ],
+      "rows": [
+       [
+        "Up to £125,000",
+        "0%",
+        "5%"
+       ],
+       [
+        "£125,001 to £250,000",
+        "2%",
+        "7%"
+       ],
+       [
+        "£250,001 to £925,000",
+        "5%",
+        "10%"
+       ],
+       [
+        "£925,001 to £1.5 million",
+        "10%",
+        "15%"
+       ],
+       [
+        "Above £1.5 million",
+        "12%",
+        "17%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each rate applies only to the part of the price inside that band."
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "heading": "What you would pay",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Price",
+       "Only home",
+       "Buy to let"
+      ],
+      "rows": [
+       [
+        "£120,000",
+        "£0",
+        "£6,000"
+       ],
+       [
+        "£154,000",
+        "£580",
+        "£8,280"
+       ],
+       [
+        "£200,000",
+        "£1,500",
+        "£11,500"
+       ],
+       [
+        "£235,000",
+        "£2,200",
+        "£13,950"
+       ],
+       [
+        "£300,000",
+        "£5,000",
+        "£20,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "£154,000 and £235,000 are the average house prices in Stoke-on-Trent and Birmingham in October 2026."
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "heading": "Who pays the extra",
+   "blocks": [
+    {
+     "list": [
+      "Anyone who will own two or more homes at the end of the day of purchase, anywhere in the world.",
+      "Married couples and civil partners, who are treated as one. If one of you owns a home, it counts for both.",
+      "Joint buyers, if any one of them owns another home.",
+      "Companies, on almost any home worth £40,000 or more."
+     ]
+    },
+    {
+     "p": "Buyers who live abroad may pay a further 2%."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "heading": "Claiming it back",
+   "blocks": [
+    {
+     "p": "If you buy a new main home before you sell the old one, you pay the extra and can claim it back if the old one sells within three years. That does not help when the property you are buying is a rental."
+    }
+   ]
+  },
+  {
+   "id": "auction",
+   "heading": "Buying at auction",
+   "blocks": [
+    {
+     "p": "Stamp Duty is the same at auction. Completion is often within 28 days, so have the money ready with the rest of the price. The return and the payment are due within 14 days of completion."
+    }
+   ]
+  },
+  {
+   "id": "yield",
+   "heading": "Count it in your yield",
+   "blocks": [
+    {
+     "p": "A £154,000 home that brings in £728 a month has a simple yield of 5.7%. Add £8,280 of Stamp Duty to the cost and it falls to 5.4%, before legal fees and repairs."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do first-time buyers pay the extra on a buy to let?",
+   "a": "Someone who has never owned a home does not normally pay the extra 5%, because it would be their only property. They do not get first-time buyer relief either, as that is for a home they will live in."
+  },
+  {
+   "q": "Can I take Stamp Duty off my rental income?",
+   "a": "No. It is a cost of buying, so it is taken into account when you work out the gain on a sale."
+  },
+  {
+   "q": "Do I pay the extra 5% if I inherited a share of a house?",
+   "a": "Sometimes. The size of the share and the date matter, so ask your solicitor before you exchange."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Stamp Duty Land Tax, residential rates",
+   "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"
+  },
+  {
+   "name": "GOV.UK: Buying an additional residential property",
+   "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property"
+  },
+  {
+   "name": "Office for National Statistics: Housing prices in your area",
+   "url": "https://www.ons.gov.uk/releases/housingpricesinyourarea"
+  }
+ ],
+ "related": [
+  {
+   "title": "Rental yields compared: Staffordshire, Birmingham and the Black Country",
+   "href": "/lettings/guides/rental-yields-staffordshire-midlands"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

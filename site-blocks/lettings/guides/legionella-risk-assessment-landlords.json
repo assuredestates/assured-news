@@ -1,0 +1,144 @@
+{
+ "slug": "legionella-risk-assessment-landlords",
+ "title": "Legionella: what landlords need to do",
+ "seo_title": "Legionella: what landlords must do",
+ "description": "Landlords must assess the risk from Legionella, but most can do it themselves and no certificate is needed. A simple room by room check for rented homes.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You have to think about the risk from Legionella in the water system, but you do not need a certificate. In most ordinary homes it is a short check you can do yourself.",
+ "key_facts": [
+  {
+   "value": "Yes",
+   "label": "A risk check is needed"
+  },
+  {
+   "value": "No",
+   "label": "Certificate needed"
+  },
+  {
+   "value": "60°C",
+   "label": "Hot water cylinder setting"
+  },
+  {
+   "value": "Weekly",
+   "label": "Run taps in an empty home"
+  }
+ ],
+ "sections": [
+  {
+   "id": "what",
+   "heading": "What it is",
+   "blocks": [
+    {
+     "p": "Legionella is a type of bacteria that can grow in water that is lukewarm and standing still. People can become seriously ill by breathing in fine droplets, for example from a shower. In a small home with a combi boiler and water used every day, the risk is usually low."
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "heading": "What the law asks for",
+   "blocks": [
+    {
+     "p": "Landlords have a duty to look at the risk and control it. The Health and Safety Executive says most landlords can do this without training, that regular testing of the water is not usually needed, and that there is no such thing as a required Legionella certificate."
+    },
+    {
+     "p": "You do not have to write it down, but it is wise to. A one-page note with a date is enough for most homes."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "heading": "A simple check",
+   "blocks": [
+    {
+     "steps": [
+      "Is there a cold water tank? Check that it is clean and has a tight lid.",
+      "Is there a hot water cylinder? It should be set to 60°C.",
+      "Does cold water run cold and hot water run hot within a minute or so?",
+      "Are there pipes that go nowhere, such as from an old washing machine? Have them removed.",
+      "Is there a shower that is hardly used? Clean the head and run it.",
+      "Is anyone who will live there at higher risk, for example an older person or someone with lung disease?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "heading": "Between tenancies",
+   "blocks": [
+    {
+     "p": "Water that stands in an empty home is the most common problem. Run every tap and the shower once a week. If the home will be empty for a long time, have the system drained. Flush it through before a new tenant moves in, and keep the spray down when you do."
+    }
+   ]
+  },
+  {
+   "id": "tenant",
+   "heading": "What to tell the tenant",
+   "blocks": [
+    {
+     "list": [
+      "Do not turn down the cylinder temperature.",
+      "Clean the shower head regularly.",
+      "Run the taps after a holiday.",
+      "Say so if the hot water is not hot, or the tank looks dirty."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "heading": "When to look again",
+   "blocks": [
+    {
+     "p": "There is no set time. Look again when you change the boiler or pipes, after a long empty period, and at the start of a tenancy."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is a Legionella certificate a legal requirement for landlords?",
+   "a": "No. A risk check is needed, but not a certificate."
+  },
+  {
+   "q": "How often should a landlord do a Legionella risk assessment?",
+   "a": "No interval is set in law. Do it before a new tenancy and when the water system changes."
+  },
+  {
+   "q": "Can I do my own Legionella risk assessment?",
+   "a": "Yes, in most ordinary homes. Bring in a specialist for a large or complicated system."
+  }
+ ],
+ "sources": [
+  {
+   "name": "HSE: Legionella and landlords' responsibilities",
+   "url": "https://www.hse.gov.uk/legionnaires/legionella-landlords-responsibilities.htm"
+  },
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Landlord repairs, damp and mould: what you must fix",
+   "href": "/lettings/guides/landlord-repairs-damp-mould-responsibilities"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

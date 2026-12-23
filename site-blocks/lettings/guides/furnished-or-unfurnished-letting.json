@@ -1,0 +1,181 @@
+{
+ "slug": "furnished-or-unfurnished-letting",
+ "title": "Furnished or unfurnished: which is better for a landlord?",
+ "seo_title": "Furnished or unfurnished letting?",
+ "description": "How to choose between letting furnished, part furnished or unfurnished: who rents each, the safety rules for furniture, tax relief and the inventory.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Most family homes let unfurnished. Furnished suits students, sharers and people on short work contracts, but you take on the safety and the replacing.",
+ "key_facts": [
+  {
+   "value": "5 weeks",
+   "label": "Deposit limit, furnished or not"
+  },
+  {
+   "value": "Label",
+   "label": "Needed on sofas and mattresses"
+  },
+  {
+   "value": "Replacements",
+   "label": "Can be claimed against tax"
+  },
+  {
+   "value": "First purchase",
+   "label": "Cannot be claimed"
+  }
+ ],
+ "sections": [
+  {
+   "id": "compare",
+   "heading": "Side by side",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "Furnished",
+       "Unfurnished"
+      ],
+      "rows": [
+       [
+        "Often suits",
+        "Students, sharers, new arrivals",
+        "Families and longer stays"
+       ],
+       [
+        "Cost to set up",
+        "Higher",
+        "Lower"
+       ],
+       [
+        "Wear and replacing",
+        "Yours",
+        "The tenant's own things"
+       ],
+       [
+        "Inventory",
+        "Long and detailed",
+        "Shorter"
+       ],
+       [
+        "Moving in",
+        "Easy for the tenant",
+        "They need a van"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Look at what similar homes nearby are offering before you buy anything. In a two-bedroom terrace, a sofa and beds may put off a family who have their own."
+    }
+   ]
+  },
+  {
+   "id": "means",
+   "heading": "What each one usually includes",
+   "blocks": [
+    {
+     "list": [
+      "Unfurnished: carpets or flooring, curtain rails or blinds, kitchen units and often a cooker.",
+      "Part furnished: the same, with a fridge, washing machine and perhaps wardrobes.",
+      "Furnished: beds, sofa, table and chairs, storage and curtains as well."
+     ]
+    },
+    {
+     "p": "There is no legal definition, so list what is included in the advert and the agreement."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "heading": "Safety rules",
+   "blocks": [
+    {
+     "p": "Sofas, armchairs, mattresses, headboards and cushions that you supply have to meet fire safety rules and should carry the permanent label. If the label has gone, do not leave the item in the home. Any appliance you supply has to be safe, so keep the instructions and check plugs and cables between tenancies."
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "heading": "Tax",
+   "blocks": [
+    {
+     "p": "You cannot claim the cost of furnishing a home for the first time. You can claim when you replace an item, whether the home is furnished or not. If the new one is better, you claim what a similar one would have cost. HMRC's example is a £400 sofa replaced by a £550 sofa bed, where the claim is £400."
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "heading": "Deposit and damage",
+   "blocks": [
+    {
+     "p": "The deposit limit is the same for both, so a furnished home has more to go wrong for the same security. Photograph each item, note its age and keep receipts. A claim for damage has to allow for wear."
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "heading": "A quick way to decide",
+   "blocks": [
+    {
+     "steps": [
+      "Who is most likely to rent this home?",
+      "What do similar homes that have let nearby include?",
+      "Would you be happy to replace a mattress every few years?",
+      "Could you store the furniture if a tenant does not want it?"
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do furnished homes get more rent?",
+   "a": "Sometimes, mainly in city centres and for sharers. In many areas the difference is small, so compare local lets before you spend."
+  },
+  {
+   "q": "Do landlords have to provide a cooker or a fridge?",
+   "a": "No, unless you have said that you will. The home does need somewhere safe to cook food."
+  },
+  {
+   "q": "Do I have to repair an appliance I supplied?",
+   "a": "If it is included in the letting, expect to repair or replace it, unless the agreement clearly says otherwise."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  },
+  {
+   "name": "GOV.UK: Fire safety in shared or rented accommodation",
+   "url": "https://www.gov.uk/government/publications/fire-safety-in-shared-or-rented-accommodation/fire-safety-in-shared-or-rented-accommodation-accessible"
+  },
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  }
+ ],
+ "related": [
+  {
+   "title": "Deposit deductions: fair wear and tear for landlords",
+   "href": "/lettings/guides/deposit-deductions-fair-wear-and-tear"
+  },
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "Letting to students: ground 4A and the academic year",
+   "href": "/lettings/guides/letting-to-students-ground-4a"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}
