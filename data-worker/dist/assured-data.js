@@ -73,7 +73,7 @@ function median(v) {
 
 // src/sitedata.js
 var MEM = /* @__PURE__ */ new Map();
-var DATA_CACHE_V = "2";
+var DATA_CACHE_V = "3";
 async function dataJson(env, path, fetchImpl) {
   const root = path.startsWith("area/") && env.AREA_URL ? env.AREA_URL : env.DATA_URL;
   const base = (root || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
@@ -2787,7 +2787,7 @@ async function placesFor(env, place, fetchImpl) {
   return any ? v : { none: true };
 }
 async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const key = "places2:" + d + ":" + slug;
+  const key = "places3:" + d + ":" + slug;
   const rec = await kvGet(env, key);
   if (isFresh(rec, 30)) return rec.v;
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);

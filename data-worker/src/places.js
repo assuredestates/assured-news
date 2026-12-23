@@ -44,7 +44,7 @@ export async function placesFor(env, place, fetchImpl) {
 
 // A street page: the single nearest of each, from the middle of the street's postcodes. Kept 30 days.
 export async function placesForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const key = "places2:" + d + ":" + slug; // 2: nearest A&E added (23 Dec 2026)
+  const key = "places3:" + d + ":" + slug; // 3: nearest A&E added (23 Dec 2026; places2 was written from the old cached file)
   const rec = await kvGet(env, key);
   if (isFresh(rec, 30)) return rec.v;
   const pts = await streetPoints(env, d, slug, postcodes, fetchImpl);
