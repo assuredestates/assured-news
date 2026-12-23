@@ -1949,7 +1949,7 @@ const GK_CSS = '<style id="gk-css">.gk{margin:30px 0;padding:22px 22px 18px;back
   ".gk-h{margin:0 0 10px!important;font-size:14px;color:#5B6B7A}.gk-row{display:grid;grid-template-columns:120px 1fr 92px;gap:10px;align-items:center;margin:6px 0}" +
   ".gk-l{font-size:15px}.gk-t{height:10px;background:#E6EBF0;border-radius:5px;overflow:hidden}.gk-t i{display:block;height:100%;background:#2F4558;border-radius:5px}" +
   ".gk-row b{text-align:right;font-variant-numeric:tabular-nums}.gk-src{font-size:14px;color:#5B6B7A;margin:0!important}.gk-faq h3{margin:18px 0 6px!important;font-size:18px}.gk-faq p{margin:0 0 8px}" +
-  ".gk-wrap{max-width:1224px;margin:32px auto 0;padding:0 20px}.gk-wrap .gk{margin:0}" +
+  ".gk-wrap{max-width:1224px;margin:32px 0 24px}.gk-wrap .gk{margin:0}" +
   "@media(max-width:700px){.gk{padding:18px 16px 14px}.gk-g{grid-template-columns:1fr}.gk-row{grid-template-columns:96px 1fr 80px}}</style>";
 
 async function gkAfter(h, path) {
@@ -1967,10 +1967,10 @@ async function gkAfter(h, path) {
     const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
     if (at > 0) h = h.slice(0, at) + wrap(faq) + h.slice(at);
   } else {
-    // After the hero (and the short pointer box gsAfter adds there), before the first section of the page.
-    const g = h.indexOf('<div class="gs-wrap">');
-    let at = g >= 0 ? h.indexOf("</div>", g) + 6 : -1; // the pointer box holds no other div
-    if (at < 6) { const l = h.indexOf('<p class="px-lede">'), s = l >= 0 ? h.indexOf("</section>", l) : -1; at = s >= 0 ? s + 10 : -1; }
+    // Near the top: before the selling calculator (gcAfter), else after the hero, else at the start of the text.
+    let at = h.indexOf('<!--gr--><section class="gc"');
+    if (at < 0) { const l = h.indexOf('<p class="px-lede">'), s = l >= 0 ? h.indexOf("</section>", l) : -1; at = s >= 0 ? s + 10 : -1; }
+    if (at < 0) { const p = h.indexOf('<div class="prose">'); at = p >= 0 ? p + 19 : -1; }
     if (at < 0) return h;
     h = h.slice(0, at) + wrap('<div class="gk-wrap">' + gkAgent(t, cfg) + "</div>") + h.slice(at);
   }
