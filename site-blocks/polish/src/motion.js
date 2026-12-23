@@ -4,7 +4,7 @@
   if (!('IntersectionObserver' in W) || !W.matchMedia || !H.classList || !D.body || !/(^|\s)rs(\s|$)/.test(H.className)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   W.__po2m = 1;
-  var VH = 0, io = null, EASE = 1600;
+  var VH = 0, io = null, EASE = 2000, vy = 0, ly = W.pageYOffset || 0, lt = 0;
   var LEAF = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FIGURE|IMG|PICTURE|BLOCKQUOTE|FORM|DETAILS|PRE|VIDEO|IFRAME|SVG|CANVAS|A|BUTTON|LABEL|HR|DL)$/;
   var NOSPLIT = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FORM|FIGURE|BLOCKQUOTE|PRE|DETAILS|A|BUTTON|LABEL|DL)$/;
   var SKIP = /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE|INPUT|SELECT|TEXTAREA|BR|META|FOOTER|HEADER|ELEVENLABS-CONVAI)$/;
@@ -61,13 +61,21 @@
     (target.__po2g = target.__po2g || []).push(g);
     io.observe(target);
   }
-  function show(g) {
-    if (g.on) return; g.on = 1;
-    g.els.forEach(function (e) { e.classList.add('po2-in'); });
-    setTimeout(function () {
-      g.els.forEach(function (e) { e.classList.remove('po2-r', 'po2-in'); e.style.removeProperty('--po2d'); [].forEach.call(e.querySelectorAll('.po2-z'), function (z) { z.classList.remove('po2-z'); }); if (e.classList.contains('po2-z')) e.classList.remove('po2-z'); });
-    }, EASE + 400);
+  function clean(g) {
+    g.els.forEach(function (e) { e.classList.remove('po2-r', 'po2-in'); e.style.removeProperty('--po2d'); [].forEach.call(e.querySelectorAll('.po2-z'), function (z) { z.classList.remove('po2-z'); }); if (e.classList.contains('po2-z')) e.classList.remove('po2-z'); });
   }
+  function fast() { return vy > VH * 2.4 && performance.now() - lt < 140; }
+  function show(g, now) {
+    if (g.on) return; g.on = 1;
+    if (now) { clean(g); return; }
+    g.els.forEach(function (e) { e.classList.add('po2-in'); });
+    setTimeout(function () { clean(g); }, EASE + 400);
+  }
+  function speed() {
+    var n = performance.now(), y = W.pageYOffset || 0, dt = n - lt;
+    if (dt > 4) { vy = Math.abs(y - ly) / dt * 1000; ly = y; lt = n; }
+  }
+  W.__po2fast = fast;
   function walk(el, depth) {
     var kids = el.children;
     for (var i = 0; i < kids.length; i++) {
@@ -113,15 +121,61 @@
       if (!io) io = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
           var br = en.boundingClientRect;
-          if (en.isIntersecting || br.bottom < 0 || (!br.width && !br.height)) { io.unobserve(en.target); (en.target.__po2g || []).forEach(show); }
+          if (en.isIntersecting || br.bottom < 0 || (!br.width && !br.height)) { io.unobserve(en.target); var f = fast() || br.bottom < 0; (en.target.__po2g || []).forEach(function (g) { show(g, f); }); }
         });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      }, { rootMargin: '0px 0px 0px 0px', threshold: 0 });
       H.classList.add('po2-m');
       hero();
       roots().forEach(function (r) { walk(r, 0); });
     } catch (x) { H.classList.remove('po2-m'); }
   }
+  function wheel() {
+    /* Gliding wheel scroll on computers (PO2_GLIDE in block.js sets __po2g). The page follows the wheel or trackpad with a short, soft ease instead of moving in steps. It never changes how far the page scrolls, leaves touch, keyboard, the scrollbar, zoom, sideways swipes and inner scrolling boxes (menus, chat, text boxes) alone, and stops the moment anything else moves the page. */
+    if (!W.__po2g || !matchMedia('(hover: hover) and (pointer: fine)').matches || !W.requestAnimationFrame) return;
+    var SE = D.scrollingElement || H, target = null, cur = 0, set = 0, raf = 0, last = 0, k = 8;
+    function max() { return Math.max(0, SE.scrollHeight - W.innerHeight); }
+    function inner(e, dy) {
+      var path = e.composedPath ? e.composedPath() : [], n = path.length ? null : e.target, i = 0, el;
+      for (;;) {
+        el = path.length ? path[i++] : n;
+        if (!el || el === D.body || el === H || el === D || el === W) return false;
+        if (el.nodeType === 1) {
+          if (/^(ELEVENLABS-CONVAI|TEXTAREA|SELECT|IFRAME|DIALOG)$/.test(el.tagName)) return true;
+          var c = getComputedStyle(el);
+          if (/(auto|scroll)/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 1) return true;
+        }
+        if (!path.length) n = el.parentNode;
+      }
+    }
+    function stop() { target = null; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function tick(t) {
+      raf = 0;
+      if (target === null) return;
+      if (Math.abs((W.pageYOffset || 0) - set) > 3) { stop(); return; }
+      var dt = Math.min(50, Math.max(1, t - last)) / 1000; last = t;
+      cur += (target - cur) * (1 - Math.exp(-dt * k));
+      if (Math.abs(target - cur) < 0.5) cur = target;
+      W.scrollTo({ top: cur, left: W.pageXOffset || 0, behavior: 'instant' });
+      set = W.pageYOffset || 0;
+      if (cur === target) { target = null; return; }
+      raf = requestAnimationFrame(tick);
+    }
+    W.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (/(hidden|clip)/.test(getComputedStyle(H).overflowY) || /(hidden|clip)/.test(getComputedStyle(D.body).overflowY) || getComputedStyle(D.body).position === 'fixed') { stop(); return; }
+      if (inner(e, e.deltaY)) { stop(); return; }
+      var dy = e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? W.innerHeight * 0.9 : 1), y = W.pageYOffset || 0, m = max();
+      if (target === null) { if ((dy < 0 && y <= 0) || (dy > 0 && y >= m - 1)) return; cur = y; set = y; target = y; }
+      e.preventDefault();
+      target = Math.max(0, Math.min(m, target + dy));
+      k = Math.abs(dy) >= 50 ? 8 : 12;
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }, { passive: false });
+    ['keydown', 'mousedown', 'touchstart'].forEach(function (n) { W.addEventListener(n, stop, { passive: true, capture: true }); });
+  }
   run();
+  W.addEventListener('scroll', speed, { passive: true });
+  if (D.readyState === 'complete') wheel(); else W.addEventListener('load', wheel);
   D.addEventListener('click', glide);
   D.addEventListener('toggle', function (e) { var t = e.target; if (t && t.open && t.querySelectorAll) [].forEach.call(t.querySelectorAll('.po2-r'), function (x) { if (x.__po2grp) show(x.__po2grp); }); }, true);
   W.addEventListener('beforeprint', function () { [].forEach.call(D.querySelectorAll('.po2-r'), function (x) { if (x.__po2grp) show(x.__po2grp); }); });

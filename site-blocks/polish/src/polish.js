@@ -48,7 +48,7 @@
   if(!('IntersectionObserver' in W))return;
   function early(){
     var els=D.querySelectorAll('.hx-rv:not(.hx-in-v)'); if(!els.length)return;
-    if(!W.__po2io)W.__po2io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hx-in-v');W.__po2io.unobserve(e.target);}});},{rootMargin:W.__po2m?'0px 0px -6% 0px':'0px 0px 35% 0px'});
+    if(!W.__po2io)W.__po2io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;if(W.__po2fast&&W.__po2fast()){t.style.transition='none';setTimeout(function(){t.style.transition='';},80);}t.classList.add('hx-in-v');W.__po2io.unobserve(t);}});},{rootMargin:W.__po2m?'0px 0px 0px 0px':'0px 0px 35% 0px'});
     [].forEach.call(els,function(x){W.__po2io.observe(x);});
   }
   function vid(){
