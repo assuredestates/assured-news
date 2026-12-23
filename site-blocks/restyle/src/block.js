@@ -173,8 +173,14 @@ function rsSoldCard(h) {
   return '<li class="hx-ours-card"><a href="/sold/' + h.slug + '"><div class="hx-ours-img"><img src="' + rsImg(h.slug, 1, true) + '" alt="' + rsEsc(h.alt[0]) + '" loading="lazy" width="800" height="600"><span class="hx-ours-tag">Sold</span></div><p class="hx-sold-price">&pound;' + h.price.toLocaleString("en-GB") + '</p><p class="hx-sold-st">' + h.street + ", " + h.town + '</p><p class="hx-sold-meta">' + h.kind + (h.ours ? " &middot; Sold by Assured Estates" : "") + '</p><p class="hx-ours-g">' + h.note + "</p></a></li>";
 }
 function rsSoldGrid(list) { return '<ul class="hx-ours-grid hx-ours-3">' + list.map(rsSoldCard).join("") + "</ul>"; }
+// homepage: three houses on the top row, the flats below them (Thanby 23 Dec 2026)
+function rsHomeOrder() {
+  const flat = (x) => /\bflat\b/i.test(x.kind);
+  const homes = RS_SOLD.filter((x) => !flat(x));
+  return homes.slice(0, 3).concat(RS_SOLD.filter(flat), homes.slice(3));
+}
 function rsOurs() {
-  return '<section class="hx-ours" id="recently-sold"><div class="hx-sold-head"><p class="hx-eyebrow">Sold</p><h2>Recently sold</h2><p>Homes and commercial property we have sold, and projects our founders have delivered.</p></div>' + rsSoldGrid(RS_SHORT ? RS_SOLD.slice(0, 6) : RS_SOLD) + '<p class="hx-ours-more"><a class="hx-btn" href="/sold"><span>See all sold homes</span>' + RS_ARROW + "</a></p></section>";
+  return '<section class="hx-ours" id="recently-sold"><div class="hx-sold-head"><p class="hx-eyebrow">Sold</p><h2>Recently sold</h2><p>Homes and commercial property we have sold, and projects our founders have delivered.</p></div>' + rsSoldGrid(RS_SHORT ? rsHomeOrder().slice(0, 6) : rsHomeOrder()) + '<p class="hx-ours-more"><a class="hx-btn" href="/sold"><span>See all sold homes</span>' + RS_ARROW + "</a></p></section>";
 }
 const RS_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
 function rsMapBox(h) {
