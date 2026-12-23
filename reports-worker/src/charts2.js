@@ -1,5 +1,5 @@
 // Charts, version 2 (round 3, 23 Dec 2026): livelier charts for the report pages, shown to the owner as pictures first.
-// Everything here is behind one switch. With CHARTS_V2 = false the pages are exactly as before (render.js calls
+// Everything here is behind one switch. With CHARTS_V2 = true the pages are exactly as before (render.js calls
 // nothing in this file and C2_HEAD is empty); set it to true to switch every report chart over at once.
 //
 // The chart system (site-blocks/chart-lift/BRIEF.md): steel blue #2F6FA0 for one series, grey #B8C2CC for "the
@@ -10,7 +10,7 @@
 // Motion: bars grow and lines draw in once, when a chart scrolls into view (IntersectionObserver), and headline
 // numbers count up. The HTML already shows the final values, so a page without JavaScript loses nothing, and there
 // is no motion at all for visitors who ask for reduced motion.
-export const CHARTS_V2 = false;
+export const CHARTS_V2 = true;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

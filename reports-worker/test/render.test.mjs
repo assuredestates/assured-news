@@ -9,6 +9,9 @@ import { fileURLToPath } from "node:url";
 import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, editorialPage, siteMapPage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import * as R from "../src/render.js";
 import worker from "../src/index.js";
+import { CHARTS_V2 } from "../src/charts2.js";
+// These tests read the markup of the old charts; test/charts2.test.mjs and test/charts2-pages.test.mjs cover the new ones.
+const OLD_CHARTS = { skip: CHARTS_V2 && "the new charts are on" };
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "..", "..", "site-data", "reports");
@@ -145,7 +148,7 @@ test("estate agent fees pages work out the fees on the local middle price", () =
   assert.doesNotMatch(p.main, /no tie-in|no withdrawal fee|buyers pay nothing/i);
 });
 
-test("estate agent fees pages open with the town's photo and chart our fee against generic options", () => {
+test("estate agent fees pages open with the town's photo and chart our fee against generic options", OLD_CHARTS, () => {
   const r10 = (x) => Math.round(x / 10) * 10;
   for (const x of index.towns.filter((x) => x.slug !== "solihull")) {
     const t = read(`town/${x.slug}.json`), p = feesPage(t, index);
@@ -162,7 +165,7 @@ test("estate agent fees pages open with the town's photo and chart our fee again
   assert.ok(feesPage(read("town/burton-upon-trent.json"), index).main.includes('class="px-hero px-k-rep px-nop">'), "no photo where the town has none of its own");
 });
 
-test("the hub opens with a price chart and town cards, with the postcodes in one closed section", () => {
+test("the hub opens with a price chart and town cards, with the postcodes in one closed section", OLD_CHARTS, () => {
   const p = hubPage(index), towns = index.towns.filter((t) => !t.county);
   const chart = p.main.match(/<figure class="rp-viz rp-tw">[\s\S]*?<\/figure>/)[0];
   assert.equal((chart.match(/<div class="rp-tw-r">/g) || []).length, towns.length, "one bar per town");
