@@ -3,6 +3,7 @@
 // replies live in KV for 55 days and never go in the public repository. Street pages keep only counts per band.
 // Credits are shared with the report pages, so new lookups stop at CTAX_DAY a day (default 20).
 import { fetchWithTimeout, kvGet, kvPut, isFresh, cleanPostcode } from "./util.js";
+import { dataJson } from "./sitedata.js";
 
 export const PD = "https://api.propertydata.co.uk/council-tax";
 export const BANDS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -82,6 +83,36 @@ export async function ctaxForStreet(env, d, slug, name, postcodes, fetchImpl) {
   const out = { name, council: first.council, year: first.year, n: homes.length, bands, charges, pcs: asked };
   await kvPut(env, key, out, KEEP);
   return out;
+}
+
+// Streets whose own bands we don't have (today's lookups are used up, or the register lists none under the street's
+// name) still show the council's average yearly charge for every band, from the free government figures in
+// site-data/topics/ctax.json (the council tax topic page uses the same file). The council comes from postcodes.io
+// for one of the street's postcodes, kept a year.
+export async function councilCtax(env, d, slug, postcodes, fetchImpl) {
+  const key = "ctax:la:" + d + ":" + slug;
+  const rec = await kvGet(env, key);
+  let council = isFresh(rec, 365) ? rec.v : "";
+  if (!council) {
+    for (const raw of postcodes.slice(0, 2)) {
+      const pc = cleanPostcode(raw);
+      if (!pc) continue;
+      try {
+        const r = await (fetchImpl || fetchWithTimeout)("https://api.postcodes.io/postcodes/" + encodeURIComponent(pc), {}, 8000);
+        const j = await r.json();
+        council = String((j && j.result && j.result.admin_district) || "");
+      } catch (e) {}
+      if (council) break;
+    }
+    if (council) await kvPut(env, key, council, 365);
+  }
+  if (!council) return null;
+  const t = await dataJson(env, "topics/ctax.json", fetchImpl);
+  const la = t && t.la && t.la[council];
+  if (!la || !Array.isArray(la.b) || la.b.length !== BANDS.length) return null;
+  const charges = {};
+  BANDS.forEach((b, i) => { const v = money(la.b[i]); if (v) charges[b] = v; });
+  return { council, year: String(t.year || ""), charges };
 }
 
 // "12 High Street" / "Flat 2, 10 High Street" -> "12 HIGH STREET" / "FLAT 2 10 HIGH STREET"

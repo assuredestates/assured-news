@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCtax, firstLine, ctaxForStreet, ctaxForHome, spend } from "../src/ctax.js";
+import { parseCtax, firstLine, ctaxForStreet, ctaxForHome, spend, councilCtax } from "../src/ctax.js";
 import { kv, res, stubFetch } from "./helpers.mjs";
 
 // Made-up streets, homes and charges only.
@@ -58,4 +58,20 @@ test("home: band for the matching home only; whole-number match", async () => {
   assert.equal(none.band, undefined);
   assert.deepEqual(none.bands, { C: 1, E: 1, D: 1 });
   assert.equal((await ctaxForHome(env, "nonsense", "1 Test Street")).none, true);
+});
+
+test("street with no bands yet: the council's yearly charges from the government file, council kept a year", async () => {
+  const env = { AD: kv(), DATA_URL: "https://ctax.example/site-data" };
+  const log = stubFetch([
+    ["api.postcodes.io/postcodes/ZZ9%209ZZ", () => res(200, { status: 200, result: { admin_district: "Middleton" } })],
+    ["ctax.example/site-data/topics/ctax.json", () => res(200, { year: "2026 to 2027", la: { Middleton: { b: [1000, 1166.67, 1333.33, 1500, 1833.33, 2166.67, 2500, 3000], prev: 1450 } } })],
+  ]);
+  const v = await councilCtax(env, "ZZ9", "test-lane", ["ZZ9 9ZZ"]);
+  assert.equal(v.council, "Middleton"); assert.equal(v.year, "2026 to 2027");
+  assert.deepEqual(Object.keys(v.charges), ["A", "B", "C", "D", "E", "F", "G", "H"]);
+  assert.equal(v.charges.D, 1500);
+  const n = log.filter((x) => x.url.includes("postcodes.io")).length;
+  await councilCtax(env, "ZZ9", "test-lane", ["ZZ9 9ZZ"]);
+  assert.equal(log.filter((x) => x.url.includes("postcodes.io")).length, n, "council comes from KV the second time");
+  assert.equal(await councilCtax({ AD: kv(), DATA_URL: "https://ctax.example/site-data" }, "ZZ9", "x", []), null);
 });
