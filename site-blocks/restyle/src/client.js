@@ -126,7 +126,7 @@
 (function(){
 var nav=document.querySelector('.hx-words.nv');if(!nav)return;
 var t=null;
-function U(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=640&h=760&q=70';}
+function U(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=640'+(id=='1725379448168-e33c5e09d47e'?'':'&h=760')+'&q=70';}
 function txt(f,q){var e=f.querySelector(q);return e?e.textContent:'';}
 function setd(f){var i=f.querySelector('img');f.__d={src:i?i.getAttribute('src'):'',k:txt(f,'small'),t:txt(f,'strong'),b:txt(f,'b'),h:f.getAttribute('href'),key:'def'};}
 function ofl(l){return {src:U(l.dataset.img),k:l.dataset.k||'',t:l.dataset.t||'',b:l.dataset.b?l.dataset.b+' \u2192':null,h:l.getAttribute('href'),key:l.dataset.img+'|'+(l.dataset.t||'')};}

@@ -377,3 +377,5 @@ html.rs footer#ae-foot .aef-cols>.aef-col a{white-space:normal!important}@media 
 @media (min-width:1000px){html body footer#ae-foot:not(#rsf1):not(#rsf2):not(#rsf3):not(#rsf4):not(#rsf5) .aef-cols{display:grid!important;grid-template-columns:repeat(4,auto)!important;column-gap:24px!important;justify-content:space-between!important}
 html body footer#ae-foot:not(#rsf1):not(#rsf2):not(#rsf3):not(#rsf4):not(#rsf5) .aef-cols>.aef-col{max-width:none!important}}
 html body footer#ae-foot:not(#rsf1):not(#rsf2):not(#rsf3):not(#rsf4):not(#rsf5) .aef-soon{display:none!important}
+/* "Sell your home" card: the For Sale board photo is landscape, so show it whole (readable) on graphite rather than cropping the words */
+html.rs .nv .nv-f img[src*="1725379448168-e33c5e09d47e"]{object-fit:contain!important;object-position:50% 28%!important;background:#1E2328}
