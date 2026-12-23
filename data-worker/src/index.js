@@ -14,9 +14,13 @@
 //   /ae-data/connect?p=<page>        broadband and mobile signal for the place's council (Ofcom Connected Nations)
 //   /ae-data/nhs?p=<page>            nearest GP practices and NHS dental practices (NHS Organisation Data Service)
 //   /ae-data/census?p=<page>         a town's Census 2021 profile and how people in its council travel to work
+//   /ae-data/places?p=<page>         supermarkets, parks, pharmacies and pubs near a town or area (OpenStreetMap)
+//   /ae-data/places/street?d=&s=     the nearest of each, and the nearest GP practice, to a street
+//   /ae-data/childcare?p=<page>      nurseries and pre-schools near a town or area, with their latest Ofsted result
 //   /ae-data/ev?p=<page>             public electric car charging within 2 miles of the place (Open Charge Map)
 //   /ae-data/flood/street?d=&s=      flood risk (rivers and sea) for a street's postcodes + live warnings nearby
 //   /ae-data/planning/street?d=&s=   conservation areas, Article 4, tree preservation zones, listed buildings nearby
+//   /ae-data/noise/street?d=&s=      modelled road and rail noise (Defra 2022 noise maps, Lden) at the street's postcodes
 //   /ae-data/transport/street?d=&s=  nearest train stations and tram stops to a street
 //   /ae-data/transport?p=<page path> train stations and tram stops near the middle of a town, neighbourhood or district
 //   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day)
@@ -40,6 +44,9 @@ import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor, nhsFor, censusFor } from "./area.js";
 import { planningForStreet } from "./planning.js";
+import { noiseForStreet } from "./noise.js";
+import { placesFor, placesForStreet } from "./places.js";
+import { childcareFor } from "./childcare.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome } from "./ctax.js";
 import { commercialRents } from "./comrents.js";
@@ -52,7 +59,7 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -154,12 +161,13 @@ async function handle(request, env, ctx) {
   }
 
   if (path === "/ae-data/crime" || path === "/ae-data/schools" || path === "/ae-data/air" || path === "/ae-data/ev" || path === "/ae-data/connect"
-    || path === "/ae-data/nhs" || path === "/ae-data/census") {
+    || path === "/ae-data/nhs" || path === "/ae-data/census" || path === "/ae-data/places" || path === "/ae-data/childcare") {
     const place = await placeForPath(env, q("p"));
     if (!place) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/crime" ? await crimeFor(env, place) : path === "/ae-data/air" ? await airFor(env, place)
       : path === "/ae-data/connect" ? await connectFor(env, place)
       : path === "/ae-data/nhs" ? await nhsFor(env, place) : path === "/ae-data/census" ? await censusFor(env, place)
+      : path === "/ae-data/places" ? await placesFor(env, place) : path === "/ae-data/childcare" ? await childcareFor(env, place)
       : path === "/ae-data/ev" ? await evFor(env, place) : await schoolsFor(env, place);
     return json(v, 200, v.none ? 600 : 21600);
   }
@@ -182,6 +190,24 @@ async function handle(request, env, ctx) {
       ? await planningForStreet(env, d, s, info.name, info.postcodes)
       : await transportForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/places/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await placesForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 21600);
+  }
+
+  if (path === "/ae-data/noise/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await noiseForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.none || v.pending ? 600 : 86400);
   }
 
   if (path === "/ae-data/ctax/street") {
