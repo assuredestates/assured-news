@@ -47,8 +47,17 @@ pages["/lettings/guides"] = { title: "Landlord Guides for Staffordshire and the 
 { const listed = GROUPS.flatMap((g) => g[1]); for (const g of guides) if (!listed.includes(g.slug)) throw new Error("guide not in a hub group: " + g.slug); }
 // --no-rent leaves out the rental valuation page and its button (dist/lettings-block-no-rent.js) until it is approved.
 const NO_RENT = process.argv.includes("--no-rent");
-const rent = readFileSync(new URL("rent-main.html", here), "utf8");
-pages["/lettings/rental-valuation"] = { title: "Free Rental Valuation: What Rent Could I Get? | Assured Estates", desc: "Find out what rent your property could get. Free rental valuations for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands.", crumb: "Rental valuation", main: rent, ld: faqLd([...rent.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])])) };
+// The areas we cover, listed literally (Thanby, 23 Dec 2026). One list for /lettings and the rental valuation page.
+const COVER = [
+  ["Staffordshire", "Stoke-on-Trent, Newcastle-under-Lyme, Stafford, Lichfield, Tamworth, Burton upon Trent and Cannock"],
+  ["West Midlands", "Birmingham, Sutton Coldfield, Solihull, Coventry, Wolverhampton, Walsall, Dudley and West Bromwich"],
+  ["Warwickshire", "Warwick, Leamington Spa, Rugby and Nuneaton"],
+  ["Worcestershire", "Across the county"],
+  ["Shropshire", "Across the county"],
+];
+const coverList = `<style>.lcv{list-style:none!important;margin:18px 0 0!important;padding:0!important;border-top:1px solid #DDE2E7}.lcv li{display:grid;grid-template-columns:190px 1fr;gap:6px 24px;margin:0!important;padding:14px 0!important;border-bottom:1px solid #DDE2E7;font-size:16.5px;line-height:1.55;color:#2B3138}.lcv li:before{content:none!important}.lcv b{color:#1E2328}@media(max-width:640px){.lcv li{grid-template-columns:1fr}}</style><ul class="lcv">${COVER.map(([c, t]) => `<li><b>${c}</b><span>${t}</span></li>`).join("")}</ul>`;
+const rent = readFileSync(new URL("rent-main.html", here), "utf8").replace("__AREAS__", () => `<section class="aec-w" id="areas"><h2>Areas we cover</h2>${coverList}</section>`);
+pages["/lettings/rental-valuation"] = { title: "Free Rental Valuation: What Rent Could I Get? | Assured Estates", desc: "Find out what rent your property could get. Free rental valuations across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire.", crumb: "Rental valuation", main: rent, ld: faqLd([...rent.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])])) };
 if (NO_RENT) { delete pages["/lettings/rental-valuation"]; pages["/lettings"].main = pages["/lettings"].main.replace(/<a class="aec-b aec-b1" href="\/lettings\/rental-valuation">[\s\S]*?<\/a>\n<a class="aec-b aec-b2" href="#interest">Register your interest<\/a>/, '<a class="aec-b aec-b1" href="#interest">Register your interest <span aria-hidden="true" class="aec-ar">&rarr;</span></a>'); if (JSON.stringify(pages).includes("rental-valuation")) throw new Error("rent link left"); }
 for (const g of guides) pages["/lettings/guides/" + g.slug] = guidePage(g);
 // Town pages: towns.json -> /lettings/letting-agents-<slug>. Rents and prices are ONS figures (rents Nov 2026, prices Oct 2026).
@@ -87,7 +96,7 @@ function townPage(t) {
 }
 for (const t of towns) pages[townUrl(t)] = townPage(t);
 { const m = pages["/lettings"].main, i = m.indexOf(' id="guides"'), k = m.lastIndexOf("<section", i); if (i < 0) throw new Error("guides section");
-  pages["/lettings"].main = m.slice(0, k) + `<section class="aec-w lg" id="areas">${TCSS}<h2>Where we will let homes</h2><p>See average rents, local licence rules and what to expect in each area.</p><ul class="lt-near">${towns.map((t) => `<li><a href="${townUrl(t)}">Letting agents in ${h(t.name)}</a></li>`).join("")}</ul></section>\n` + m.slice(k); }
+  pages["/lettings"].main = m.slice(0, k) + `<section class="aec-w lg" id="areas">${TCSS}<h2>Areas we cover</h2>${coverList}<p style="margin-top:26px">Average rents and local licence rules, town by town:</p><ul class="lt-near">${towns.map((t) => `<li><a href="${townUrl(t)}">Letting agents in ${h(t.name)}</a></li>`).join("")}</ul></section>\n` + m.slice(k); }
 const esc = (s) => JSON.stringify(s, null, 0).replace(/<\/script/gi, "<\\/script").replace(/\u2028|\u2029/g, "");
 const src = readFileSync(new URL("src/block.js", here), "utf8");
 const text = src.replace("__PAGES__", () => esc(pages)).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
