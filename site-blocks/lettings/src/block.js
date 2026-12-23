@@ -64,12 +64,57 @@ function ltRentTable(t) {
     + rows.map((x) => '<tr><td><a href="/house-prices/' + x.u + '">' + x.d + "</a> " + x.n + '</td><td data-l="Middle asking rent a month">\u00a3' + x.rent + '</td><td data-l="Middle asking price">' + x.ask + '</td><td data-l="Typical yield">' + x.y + "</td></tr>").join("")
     + '</tbody></table><p class="lg-src">Asking rents and prices are gathered from the main property portals by PropertyData and refreshed about once a month. The yield is before costs.</p>';
 }
+// The local rent guide on /lettings/rental-valuation: what similar homes near a postcode are advertised to let for
+// (PropertyData, through gvPd in the Growth block, which holds the key and caches). Each lookup needs a passed security
+// check, so robots cannot use up the monthly allowance. PropertyData gives rents by the week.
+const LT_KINDS = { T: "terraced_house", S: "semi-detached_house", D: "detached_house", F: "flat" }, LT_MIN = 5, LT_MILES = 3;
+// The postcode districts of the five counties we cover (SY15 and above are in Wales).
+const LT_AREA = /^(?:(?:ST|WS|WV|B|DY|CV|TF|WR)\d{1,2}|SY(?:\d|1[0-4])|DE1[345])$/;
+function ltRentGuide(j) {
+  const raw = j && j.data && j.data.long_let && j.data.long_let.raw_data;
+  if (!Array.isArray(raw)) return null;
+  const seen = new Set(), homes = [];
+  for (const h of raw) {
+    const week = +h.price, miles = parseFloat(h.distance);
+    if (!(week >= 40 && week <= 2500) || !(miles <= LT_MILES)) continue;
+    // The same home is often on two portals: same postcode and same rent counts once.
+    const pc = (/[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.exec(String(h.address || "").toUpperCase()) || [])[0], key = pc ? pc + "|" + week : "";
+    if (key && seen.has(key)) continue;
+    if (key) seen.add(key);
+    homes.push({ month: week * 52 / 12, miles });
+  }
+  if (homes.length < LT_MIN) return null;
+  const v = homes.map((h) => h.month).sort((a, b) => a - b), five = (n) => Math.round(n / 5) * 5;
+  const q = (f) => { const i = (v.length - 1) * f, lo = Math.floor(i); return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo); };
+  return { lo: five(q(0.15)), mid: five(q(0.5)), hi: five(q(0.85)), n: homes.length, miles: Math.max(...homes.map((h) => h.miles)) };
+}
+async function ltGuideRoute(request, env, url) {
+  const reply = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  try {
+    if (typeof gvPd !== "function" || typeof RG_TS_SECRET !== "string") return reply({ error: "off" }, 503);
+    const m = ENG_PC_RE.exec(String(url.searchParams.get("postcode") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+    const kind = LT_KINDS[url.searchParams.get("type")], beds = url.searchParams.get("beds");
+    if (!m || !kind || !/^[0-5]$/.test(beds || "")) return reply({ error: "postcode" }, 400);
+    if (!LT_AREA.test(m[1])) return reply({ error: "area" }, 400);
+    const tok = request.headers.get("x-ts") || "";
+    if (!tok) return reply({ error: "check" }, 400);
+    const tv = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST",
+      body: new URLSearchParams({ secret: RG_TS_SECRET, response: tok, remoteip: request.headers.get("CF-Connecting-IP") || "" }) });
+    if (!(await tv.json()).success) return reply({ error: "check" }, 400);
+    if (!GR_ENV) GR_ENV = env;            // this route answers before the Growth block has seen the request
+    const pc = m[1] + " " + m[2], ask = async (type) => ltRentGuide(await gvPd("rents", { postcode: pc, type, bedrooms: beds, points: 20 }, 14));
+    let guide = await ask(kind), any = false;
+    if (!guide && kind !== "flat") { guide = await ask("house"); any = !!guide; }
+    return reply({ ok: true, pc, guide, any });
+  } catch (e) { return reply({ error: "server" }, 500); }
+}
 async function ltFetch(request, env, ctx, inner) {
   if (!LT_ON || (request.method !== "GET" && request.method !== "HEAD")) return inner.fetch(request, env, ctx);
   let url;
   try { url = new URL(request.url); } catch (e) { return inner.fetch(request, env, ctx); }
   const path = url.pathname;
   if (path.length > 1 && path.endsWith("/") && LT_PAGES[path.slice(0, -1)]) return Response.redirect(url.origin + path.slice(0, -1), 301);
+  if (path === "/lettings/rent-guide" && request.method === "GET") return ltGuideRoute(request, env, url);
   if (LT_PAGES[path]) {
     try {
       const res = await inner.fetch(new Request(url.origin + "/contact", { method: "GET", headers: request.headers }), env, ctx);

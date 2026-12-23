@@ -10,6 +10,39 @@
 </ul>
 </div></section>
 
+<section class="aec-w lrg" aria-labelledby="lrg-t">
+<style>
+.lrg{margin-top:44px;margin-bottom:12px}
+.lrg h2 span{display:inline}
+.lrg-in{background:#F3F5F7;border:1px solid #DDE2E7;padding:34px}
+.lrg h2{margin:0 0 8px}
+.lrg-in>p{margin:0 0 20px;max-width:640px}
+.lrg form{display:grid;grid-template-columns:1.1fr 1.2fr 1fr auto;gap:16px;align-items:end}
+.lrg .aec-b{white-space:nowrap}
+.lrg-m{margin:14px 0 0;color:#B3261E;font-weight:600}
+.lrg-out{margin-top:24px;padding-top:24px;border-top:1px solid #CBD2D9;outline:0}
+.lrg-out .lrg-big{font-family:Fraunces,Georgia,serif;font-size:42px;line-height:1.1;color:#1E2328;margin:4px 0 8px}
+.lrg-out p{margin:0 0 10px;max-width:700px}
+.lrg-out .lrg-s{font-size:14px;color:#5B6570}
+.lrg-out .aec-b{margin-top:8px}
+@media(max-width:900px){.lrg form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.lrg-in{padding:24px 18px}.lrg form{grid-template-columns:minmax(0,1fr)}.lrg-out .lrg-big{font-size:32px}.lrg .aec-b{width:100%;white-space:normal}}
+</style>
+<div class="lrg-in">
+<h2 id="lrg-t">See local asking rents <span>now.</span></h2>
+<p>What similar homes near a postcode are being advertised to let for. No name or phone number needed.</p>
+<form id="lrg-f" novalidate>
+<div class="aec-ff"><label for="lrg-pc">Postcode</label><input id="lrg-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9"></div>
+<div class="aec-ff"><label for="lrg-type">Type of home</label><select id="lrg-type"><option value="T">Terraced house</option><option value="S">Semi-detached house</option><option value="D">Detached house</option><option value="F">Flat</option></select></div>
+<div class="aec-ff"><label for="lrg-beds">Bedrooms</label><select id="lrg-beds"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+<button class="aec-b aec-b1" type="submit">Show local rents</button>
+</form>
+<div id="lrg-ts"></div>
+<p class="lrg-m" id="lrg-m" role="alert" hidden></p>
+<div class="lrg-out" id="lrg-out" tabindex="-1" hidden></div>
+</div>
+</section>
+
 <section class="aec-w aec-two">
 <div class="aec-left">
 <p class="aec-eb">How it works</p>
@@ -78,4 +111,30 @@ fetch("/register/submit",{method:"POST",body:fd}).then(function(r){return r.json
 f.hidden=true;f.reset();done.hidden=false;done.focus();done.scrollIntoView({block:"center"});
 }).catch(function(err){fail.textContent=String(err.message).indexOf("check")>-1?"Please complete the security check and try again.":"Sorry, something went wrong. Please try again, or call 0121 815 0208.";fail.hidden=false;
 }).finally(function(){btn.disabled=false;if(window.turnstile)try{window.turnstile.reset(f.querySelector(".cf-turnstile"));}catch(x){}});});})();</script>
+<script>(function(){var D=document,W=window,$=function(i){return D.getElementById(i);},f=$("lrg-f");if(!f)return;
+var out=$("lrg-out"),msg=$("lrg-m"),btn=f.querySelector("button"),wid=null,tok="",sk=D.querySelector("#aec-form .cf-turnstile").getAttribute("data-sitekey");
+var names={T:"terraced house",S:"semi-detached house",D:"detached house",F:"flat"},full={T:"Terraced house",S:"Semi-detached house",D:"Detached house",F:"Flat or maisonette"};
+function say(t){msg.textContent=t||"";msg.hidden=!t;}
+function gbp(n){return "\u00a3"+n.toLocaleString("en-GB");}
+function el(tag,cls,t){var e=D.createElement(tag);if(cls)e.className=cls;e.textContent=t;out.appendChild(e);return e;}
+function widget(){if(wid!==null||!W.turnstile||!W.turnstile.render)return;try{wid=W.turnstile.render($("lrg-ts"),{sitekey:sk,size:"flexible",appearance:"interaction-only",callback:function(t){tok=t;},"expired-callback":function(){tok="";W.turnstile.reset(wid);},"error-callback":function(){tok="";}});}catch(e){}}
+f.addEventListener("focusin",widget);
+function token(cb){var t0=Date.now();(function look(){widget();if(tok){var t=tok;tok="";return cb(t);}if(Date.now()-t0>12000)return cb("");setTimeout(look,250);})();}
+function busy(on){btn.disabled=on;btn.textContent=on?"Looking nearby...":"Show local rents";}
+f.addEventListener("submit",function(e){e.preventDefault();if(btn.disabled)return;
+var pc=$("lrg-pc").value.trim().toUpperCase(),type=$("lrg-type").value,beds=$("lrg-beds").value;out.hidden=true;say("");
+if(!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)){say("Please enter a full postcode, for example ST4 5AB.");$("lrg-pc").focus();return;}
+busy(true);token(function(t){if(!t){busy(false);say("Please complete the security check, then press the button again.");return;}
+fetch("/lettings/rent-guide?postcode="+encodeURIComponent(pc)+"&type="+type+"&beds="+beds,{headers:{"x-ts":t}}).then(function(r){return r.json();}).then(function(j){
+if(j.error){say(j.error==="area"?"That postcode is outside the areas we cover. Call us on 0121 815 0208 if you are not sure.":j.error==="postcode"?"Please check the postcode.":j.error==="check"?"Please complete the security check, then press the button again.":"Sorry, the rents are not loading just now. Please try again in a minute.");return;}
+show(j,type,beds);}).catch(function(){say("Sorry, the rents are not loading just now. Please try again in a minute.");}).then(function(){busy(false);try{W.turnstile.reset(wid);}catch(x){}});});});
+function show(j,type,beds){out.textContent="";var g=j.guide,size=["","one","two","three","four","five"][beds]+"-bedroom ",what=size+names[type];
+if(g){el("p","lrg-s","Asking rents near "+j.pc+" for a "+what);el("p","lrg-big",g.lo===g.hi?gbp(g.mid)+" a month":gbp(g.lo)+" to "+gbp(g.hi)+" a month");
+el("p","","The middle asking rent is "+gbp(g.mid)+" a month, from "+g.n+" "+(j.any?size+"houses of all types":what+"s")+" advertised to let within "+(g.miles<=0.25?"a quarter of a mile":g.miles<=0.5?"half a mile":g.miles<=1?"a mile":Math.ceil(g.miles)+" miles")+".");
+el("p","lrg-s","These are advertised rents gathered from the main property portals by PropertyData, and most of the homes fall in this range. They are a guide to the area and not a valuation of your property.");}
+else{el("p","","There are not enough similar homes advertised to let near "+j.pc+" to show a fair range. Send us the details and we will work it out by hand.");}
+var a=el("a","aec-b aec-b1","Get our view for your property");a.href="#rent-form";
+$("aec-pc").value=j.pc;$("aec-type").value=full[type];$("aec-beds").value=beds==="5"?"5 or more":beds;
+out.hidden=false;out.focus({preventScroll:true});var y=out.getBoundingClientRect();if(y.bottom>W.innerHeight)out.scrollIntoView({block:"center"});try{if(W.umami)W.umami.track("Rent guide shown",{page:location.pathname});}catch(x){}}
+})();</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
