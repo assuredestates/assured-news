@@ -32,8 +32,10 @@ const PO2_SOCIAL_LIST = [
 ];
 // Light link band above the footer (21 Dec 2026, 22:35 UTC ask). OFF SWITCH for this part only: set PO2_BOTTOM to false.
 const PO2_BOTTOM = true;
-const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '') + (PO2_SOCIAL ? __LICSS__ : '') + (PO2_BOTTOM ? __BTCSS__ : '');
-const PO2_JS = __JS__;
+// Luxurious scrolling (23 Dec 2026 11:36 UTC ask): gentle fade-ups, photo settle, hero drift, gliding in-page links. OFF SWITCH for this part only: set PO2_MOTION to false.
+const PO2_MOTION = true;
+const PO2_CSS = __CSS__ + (PO2_UX ? __UXCSS__ : '') + (PO2_SOCIAL ? __LICSS__ : '') + (PO2_BOTTOM ? __BTCSS__ : '') + (PO2_MOTION ? __MOCSS__ : '');
+const PO2_JS = (PO2_MOTION ? __MOJS__ + '\n' : '') + __JS__;
 const PO2_ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const PO2_SELL_IMG = 'https://images.unsplash.com/photo-1771153607888-b144a86a2d8f?';
 const PO2_SELL_BIG = PO2_SELL_IMG + 'w=1400&amp;q=72&amp;auto=format&amp;fit=crop';

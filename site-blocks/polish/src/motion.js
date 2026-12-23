@@ -1,0 +1,130 @@
+/* Polish v2, luxurious scrolling (PO2_MOTION in block.js). Below the first screen, sections, cards and photos fade up gently as they come into view (cards in a row one after another), photos settle, full-width hero photos and the homepage video drift slowly as you scroll away, and in-page links glide. Nothing is hidden without JavaScript or before the code has run, nothing on the first screen is hidden, and nothing moves for people who ask for reduced motion. No scroll-jacking: the page always scrolls at the visitor's own speed. */
+(function () {
+  var W = window, D = document, H = D.documentElement;
+  if (!('IntersectionObserver' in W) || !W.matchMedia || !H.classList || !D.body || !/(^|\s)rs(\s|$)/.test(H.className)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  W.__po2m = 1;
+  var VH = 0, io = null, EASE = 1600;
+  var LEAF = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FIGURE|IMG|PICTURE|BLOCKQUOTE|FORM|DETAILS|PRE|VIDEO|IFRAME|SVG|CANVAS|A|BUTTON|LABEL|HR|DL)$/;
+  var NOSPLIT = /^(P|H1|H2|H3|H4|H5|H6|TABLE|FORM|FIGURE|BLOCKQUOTE|PRE|DETAILS|A|BUTTON|LABEL|DL)$/;
+  var SKIP = /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE|INPUT|SELECT|TEXTAREA|BR|META|FOOTER|HEADER|ELEVENLABS-CONVAI)$/;
+  function bad(k, c) {
+    if (SKIP.test(k.tagName) || k.hasAttribute('hidden') || k.__po2) return true;
+    var cl = k.classList;
+    if (cl.contains('hx-rv') || cl.contains('gl-band') || cl.contains('aef') || cl.contains('po2-skip')) return true;
+    return c.display === 'none' || c.display === 'contents' || c.visibility === 'hidden' || +c.opacity < 0.1 || c.position === 'fixed' || c.position === 'sticky' || c.position === 'absolute';
+  }
+  function roots() {
+    var r = [], m = D.querySelector('main');
+    if (m) r.push(m);
+    else [].forEach.call(D.body.children, function (k) { if (k.tagName === 'DIV' && k.querySelector('h1')) r.push(k); });
+    [].forEach.call(D.querySelectorAll('body > section.gf-band, body > section.pt-band-portals, body > section.cg'), function (s) { r.push(s); });
+    return r;
+  }
+  function rows(k) {
+    var c = getComputedStyle(k);
+    if (/(auto|scroll)/.test(c.overflowX) && k.scrollWidth > k.clientWidth + 8) return null;
+    var kids = [], out = [], cur = null, top = null, i, e, r, side = false;
+    for (i = 0; i < k.children.length; i++) {
+      e = k.children[i];
+      var ec = getComputedStyle(e);
+      if (e.__po2 || e.querySelector('.po2-r')) return null;
+      if (SKIP.test(e.tagName) || ec.display === 'none' || ec.position === 'absolute' || ec.position === 'fixed') continue;
+      r = e.getBoundingClientRect();
+      if (r.height < 4) continue;
+      kids.push([e, Math.round(r.top)]);
+    }
+    if (kids.length < 2) return null;
+    for (i = 0; i < kids.length; i++) {
+      if (top === null || Math.abs(kids[i][1] - top) > 6) { cur = []; out.push(cur); top = kids[i][1]; } else side = true;
+      cur.push(kids[i][0]);
+    }
+    return side ? out : null;
+  }
+  function mark(els, target) {
+    var g = { els: els };
+    els.forEach(function (e, i) {
+      e.__po2 = 1; e.__po2grp = g;
+      e.classList.add('po2-r');
+      if (i) e.style.setProperty('--po2d', Math.min(i, 4) * 0.09 + 's');
+      var imgs = e.tagName === 'IMG' ? [e] : e.querySelectorAll('img');
+      for (var j = 0; j < imgs.length && j < 8; j++) {
+        var im = imgs[j], p = im.parentElement;
+        if (p && p !== e.parentElement && /(hidden|clip)/.test(getComputedStyle(p).overflow)) im.classList.add('po2-z');
+        if (!im.complete) {
+          im.classList.add('po2-il', 'po2-ilt');
+          var fin = function () { this.classList.remove('po2-il'); var t = this; setTimeout(function () { t.classList.remove('po2-ilt'); }, 1000); };
+          im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true });
+        }
+      }
+    });
+    (target.__po2g = target.__po2g || []).push(g);
+    io.observe(target);
+  }
+  function show(g) {
+    if (g.on) return; g.on = 1;
+    g.els.forEach(function (e) { e.classList.add('po2-in'); });
+    setTimeout(function () {
+      g.els.forEach(function (e) { e.classList.remove('po2-r', 'po2-in'); e.style.removeProperty('--po2d'); [].forEach.call(e.querySelectorAll('.po2-z'), function (z) { z.classList.remove('po2-z'); }); if (e.classList.contains('po2-z')) e.classList.remove('po2-z'); });
+    }, EASE + 400);
+  }
+  function walk(el, depth) {
+    var kids = el.children;
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i], c = getComputedStyle(k);
+      if (bad(k, c)) continue;
+      var r = k.getBoundingClientRect();
+      if (r.height < 4 || r.width < 4) continue;
+      if (r.top < VH) { if (r.bottom > VH + 40 && !LEAF.test(k.tagName) && depth < 10) walk(k, depth + 1); continue; }
+      if (k.querySelector('.hx-rv, .po2-r')) { if (depth < 10) walk(k, depth + 1); continue; }
+      var rw = NOSPLIT.test(k.tagName) ? null : rows(k);
+      if (rw) { rw.forEach(function (row) { mark(row, row[0]); }); continue; }
+      if (LEAF.test(k.tagName) || r.height <= VH * 0.8 || depth >= 10) { mark([k], k); continue; }
+      walk(k, depth + 1);
+    }
+  }
+  function hero() {
+    var h = D.querySelector('.hx-hero, .px-hero, .px-sellhero');
+    if (!h || h.__po2h) return; h.__po2h = 1;
+    var hr = h.getBoundingClientRect();
+    if (hr.top > 200 || hr.height > VH * 1.15) return;
+    var m = h.querySelector(':scope > img, :scope > video, :scope > picture > img');
+    if (!m) return;
+    var mr = m.getBoundingClientRect();
+    if (mr.height < hr.height * 0.9) return;
+    m.classList.add('po2-hs', 'po2-px');
+  }
+  function glide(e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.classList.contains('po2-skip') || a.hasAttribute('aria-controls') || a.getAttribute('role') === 'button') return;
+    var id = a.getAttribute('href').slice(1); if (!id) return;
+    var t; try { t = D.getElementById(decodeURIComponent(id)); } catch (x) { return; }
+    if (!t || !t.getClientRects().length || (t.closest && t.closest('details:not([open])'))) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t.tagName) && !t.hasAttribute('tabindex')) { t.setAttribute('tabindex', '-1'); t.addEventListener('blur', function () { t.removeAttribute('tabindex'); }, { once: true }); }
+    try { t.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function run() {
+    try {
+      VH = W.innerHeight || H.clientHeight || 800;
+      if (!io) io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          var br = en.boundingClientRect;
+          if (en.isIntersecting || br.bottom < 0 || (!br.width && !br.height)) { io.unobserve(en.target); (en.target.__po2g || []).forEach(show); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      H.classList.add('po2-m');
+      hero();
+      roots().forEach(function (r) { walk(r, 0); });
+    } catch (x) { H.classList.remove('po2-m'); }
+  }
+  run();
+  D.addEventListener('click', glide);
+  D.addEventListener('toggle', function (e) { var t = e.target; if (t && t.open && t.querySelectorAll) [].forEach.call(t.querySelectorAll('.po2-r'), function (x) { if (x.__po2grp) show(x.__po2grp); }); }, true);
+  W.addEventListener('beforeprint', function () { [].forEach.call(D.querySelectorAll('.po2-r'), function (x) { if (x.__po2grp) show(x.__po2grp); }); });
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run);
+  W.addEventListener('load', function () { setTimeout(run, 60); });
+})();
