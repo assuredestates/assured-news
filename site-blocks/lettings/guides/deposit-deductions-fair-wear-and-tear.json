@@ -1,0 +1,187 @@
+{
+ "slug": "deposit-deductions-fair-wear-and-tear",
+ "title": "Deposit deductions: fair wear and tear for landlords",
+ "seo_title": "Deposit deductions: fair wear and tear",
+ "description": "What a landlord can take from a deposit, what counts as fair wear and tear, how to work out a fair amount, and the evidence a deposit scheme looks for.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You can claim for damage, missing items, cleaning and unpaid rent, but not for ordinary wear. Without a proper inventory, even a fair claim can fail.",
+ "key_facts": [
+  {
+   "value": "Damage",
+   "label": "Can be claimed"
+  },
+  {
+   "value": "Wear",
+   "label": "Cannot be claimed"
+  },
+  {
+   "value": "Like for like",
+   "label": "Never new for old"
+  },
+  {
+   "value": "Inventory",
+   "label": "Decides most arguments"
+  }
+ ],
+ "sections": [
+  {
+   "id": "wear",
+   "heading": "Wear or damage?",
+   "blocks": [
+    {
+     "p": "Fair wear and tear is what happens from ordinary use and the passing of time. Damage is more than that."
+    },
+    {
+     "table": {
+      "head": [
+       "Fair wear and tear",
+       "Damage"
+      ],
+      "rows": [
+       [
+        "Carpet worn thin in the hall",
+        "A burn or a large stain"
+       ],
+       [
+        "Paint faded or lightly marked",
+        "Holes, or a wall painted without asking"
+       ],
+       [
+        "Loose door handle",
+        "A broken door"
+       ],
+       [
+        "Faded curtains",
+        "Torn or missing curtains"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "heading": "Working out a fair amount",
+   "blocks": [
+    {
+     "p": "You cannot end up better off than you were. If a carpet was halfway through its life when it was ruined, you claim about half the cost of a similar one, not the whole price of a new one."
+    },
+    {
+     "p": "For example, a carpet that cost £400 and could be expected to last ten years is ruined after six. Four years were left, so a fair claim is about £160."
+    },
+    {
+     "p": "The length of the tenancy, the number of people living there and the quality of the item all matter."
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "heading": "The evidence that counts",
+   "blocks": [
+    {
+     "list": [
+      "An inventory from the first day, with dated photos, signed by the tenant.",
+      "A check-out report that follows the same order as the inventory.",
+      "Receipts showing the age and cost of the item.",
+      "An invoice or quote that splits the work into parts.",
+      "The tenancy agreement, showing what the tenant agreed to."
+     ]
+    },
+    {
+     "p": "A schedule that says 'good condition' and nothing else is weak. Describe each item and mark."
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "heading": "What to do at the end of a tenancy",
+   "blocks": [
+    {
+     "steps": [
+      "Go through the inventory with the tenant there, if you can.",
+      "Send the tenant a list of deductions with the reason, the amount and a photo for each.",
+      "Agree what you can, and return the part that is not in dispute.",
+      "If you cannot agree, use the scheme's free dispute service. Someone independent decides from the evidence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "heading": "Cleaning",
+   "blocks": [
+    {
+     "p": "You can ask for the home to be as clean as it was at the start, not cleaner. If the inventory did not record how clean it was, it is hard to claim. You cannot make a tenant pay for a professional clean as a set fee."
+    }
+   ]
+  },
+  {
+   "id": "protected",
+   "heading": "Check the deposit was protected",
+   "blocks": [
+    {
+     "p": "A deposit has to be in an approved scheme within 30 days of being paid, and the tenant given the details. If it was not, you could owe the tenant up to three times the deposit."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord charge for repainting after a tenant leaves?",
+   "a": "Not for ordinary fading or light marks. You can claim part of the cost if walls are damaged or painted without permission, allowing for how old the paint was."
+  },
+  {
+   "q": "Can a landlord keep the deposit without an inventory?",
+   "a": "You can ask, but with no record of the condition at the start, a scheme is likely to side with the tenant."
+  },
+  {
+   "q": "Who decides a deposit dispute?",
+   "a": "An independent adjudicator from the deposit scheme, if both sides agree to use it. Otherwise a court."
+  },
+  {
+   "q": "Can I claim for a new carpet?",
+   "a": "Only for the part of its life that was lost. Paying for a full replacement would leave you better off."
+  }
+ ],
+ "sources": [
+  {
+   "name": "mydeposits: Rules of claiming for deposit deductions",
+   "url": "https://www.mydeposits.co.uk/content-hub/rules-of-claiming-for-deposit-deductions/"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  },
+  {
+   "name": "GOV.UK: If you do not protect your tenants' deposit",
+   "url": "https://www.gov.uk/deposit-protection-schemes-and-landlords/if-you-dont-protect-your-tenants-deposit"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "Tenant fees: what a landlord can and cannot charge",
+   "href": "/lettings/guides/tenant-fees-what-landlords-can-charge"
+  },
+  {
+   "title": "Tenant find, rent collection or full management: which do you need?",
+   "href": "/lettings/guides/letting-agent-services-compared"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "slug": "letting-agent-services-compared",
+ "title": "Tenant find, rent collection or full management: which do you need?",
+ "seo_title": "Tenant find or full management?",
+ "description": "What each letting agent service includes, who does which job, what each will cost with us, and how to choose between them.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Tenant find suits a landlord with time who lives close by. Full management suits one who does not. Rent collection sits in the middle.",
+ "key_facts": [
+  {
+   "value": "3",
+   "label": "Levels of service"
+  },
+  {
+   "value": "First month's rent",
+   "label": "Our tenant find fee, VAT included"
+  },
+  {
+   "value": "12%",
+   "label": "Our rent collection fee"
+  },
+  {
+   "value": "16.8%",
+   "label": "Our full management fee"
+  }
+ ],
+ "sections": [
+  {
+   "id": "table",
+   "heading": "Who does what",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Job",
+       "Tenant find",
+       "Rent collection",
+       "Full management"
+      ],
+      "rows": [
+       [
+        "Advert and viewings",
+        "Agent",
+        "Agent",
+        "Agent"
+       ],
+       [
+        "Checks and tenancy agreement",
+        "Agent",
+        "Agent",
+        "Agent"
+       ],
+       [
+        "Collecting rent and chasing arrears",
+        "You",
+        "Agent",
+        "Agent"
+       ],
+       [
+        "Repairs",
+        "You",
+        "You",
+        "Agent"
+       ],
+       [
+        "Property visit",
+        "You",
+        "You",
+        "Agent, one included"
+       ],
+       [
+        "Day-to-day contact with the tenant",
+        "You",
+        "You",
+        "Agent"
+       ],
+       [
+        "Negotiating the deposit at the end",
+        "You",
+        "You",
+        "Agent"
+       ],
+       [
+        "Legal duties as landlord",
+        "You",
+        "You",
+        "You, with the agent's help"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "heading": "What each costs with us",
+   "blocks": [
+    {
+     "p": "These are the fees we will charge when our lettings service opens, with VAT included. The example is a home let at £800 a month."
+    },
+    {
+     "table": {
+      "head": [
+       "Service",
+       "Fee",
+       "On an £800 rent"
+      ],
+      "rows": [
+       [
+        "Tenant find",
+        "The first month's rent, with VAT included",
+        "£960, once"
+       ],
+       [
+        "Rent collection",
+        "12% of the rent, plus £714 set-up",
+        "£96 a month"
+       ],
+       [
+        "Full management",
+        "16.8% of the rent, plus £714 set-up",
+        "£134.40 a month"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "An inventory is £150 for each tenancy. The full list is on our lettings page."
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "heading": "When tenant find is enough",
+   "blocks": [
+    {
+     "list": [
+      "You live near the property.",
+      "You have a plumber, an electrician and a gas engineer you trust.",
+      "You know the rules, or have time to keep up with them.",
+      "You are happy to take a call on a Sunday."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "heading": "When full management earns its fee",
+   "blocks": [
+    {
+     "list": [
+      "You live more than an hour away, or abroad.",
+      "You have more than one property and a full-time job.",
+      "You would rather not deal with arrears or complaints yourself.",
+      "The property is older and needs regular repairs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "heading": "What to ask any agent",
+   "blocks": [
+    {
+     "steps": [
+      "Is every fee on your list shown with VAT?",
+      "What do you add to a contractor's bill?",
+      "How many visits do you make, and do I get a written report?",
+      "What happens in the first week that rent is late?",
+      "What does it cost to leave?"
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I change from tenant find to full management later?",
+   "a": "Usually, yes. We will charge £300 to take over a property where a tenant is already in place."
+  },
+  {
+   "q": "Does an agent take on my legal duties?",
+   "a": "An agent can carry out many of the tasks, but the landlord stays legally responsible for most of them, including registering on the landlord database."
+  },
+  {
+   "q": "Are letting agent fees tax deductible?",
+   "a": "Yes. Letting and management fees are an allowable expense against rent."
+  },
+  {
+   "q": "Are you taking on properties now?",
+   "a": "Not yet. Our lettings service is launching soon. You can register your interest or ask for a free rental valuation."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  }
+ ],
+ "related": [
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

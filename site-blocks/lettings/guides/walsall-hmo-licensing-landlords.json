@@ -1,0 +1,164 @@
+{
+ "slug": "walsall-hmo-licensing-landlords",
+ "title": "Walsall HMO rules: licences and planning permission",
+ "seo_title": "Walsall HMO licence and planning rules",
+ "description": "Which shared houses in Walsall need a licence, the four wards with extra rules until August 2027, and the planning rule that covers the whole borough.",
+ "area": "Walsall",
+ "category": "Landlords",
+ "summary": "Every shared house for five or more people in Walsall needs a licence. In four wards, three people is enough. A new shared house of any size needs planning permission.",
+ "key_facts": [
+  {
+   "value": "5 or more",
+   "label": "People, licence across the borough"
+  },
+  {
+   "value": "3 or more",
+   "label": "People, licence in four wards"
+  },
+  {
+   "value": "31 August 2027",
+   "label": "Extra licensing runs until"
+  },
+  {
+   "value": "1 October 2025",
+   "label": "Planning rule began"
+  }
+ ],
+ "sections": [
+  {
+   "id": "licence",
+   "heading": "Which homes need a licence",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who lives there",
+       "Where",
+       "Licence?"
+      ],
+      "rows": [
+       [
+        "5 or more people, two or more households",
+        "Anywhere in the borough",
+        "Yes, mandatory licence"
+       ],
+       [
+        "3 or 4 people, more than one household",
+        "Palfrey, Paddock, Pleck and St Matthews wards",
+        "Yes, additional licence"
+       ],
+       [
+        "3 or 4 people, more than one household",
+        "Rest of the borough",
+        "No, but safety rules still apply"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The extra scheme for the four wards began on 1 September 2022 and runs until 31 August 2027. The council publishes a map and a list of streets, so check the exact address. It can choose to replace the scheme when it ends."
+    }
+   ]
+  },
+  {
+   "id": "planning",
+   "heading": "Planning permission",
+   "blocks": [
+    {
+     "p": "Since 1 October 2025, changing a home into a shared house needs planning permission anywhere in the borough, whatever its size. You must have it before the work starts. A licence and planning permission are separate, and having one does not give you the other."
+    }
+   ]
+  },
+  {
+   "id": "buying",
+   "heading": "Buying a shared house in Walsall",
+   "blocks": [
+    {
+     "steps": [
+      "Ask for the current licence and check who holds it. It does not pass to you.",
+      "Ask for proof of planning permission, or proof that the house was already shared before October 2025.",
+      "Measure the bedrooms. One adult needs at least 6.51 square metres in a licensed house.",
+      "Ask for the fire alarm, gas and electrical certificates.",
+      "Allow for the licence fee, which the council publishes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "heading": "What homes let for in Walsall",
+   "blocks": [
+    {
+     "p": "The average rent across the borough was £942 a month in November 2026, up 7.2% in a year. Homes with four or more bedrooms averaged £1,352. A shared house let by the room can bring in more, with higher bills, more wear and more management."
+    }
+   ]
+  },
+  {
+   "id": "fines",
+   "heading": "Letting without a licence",
+   "blocks": [
+    {
+     "p": "A missing licence can mean a large civil penalty or a prosecution, and the tenants can ask a tribunal for up to two years' rent back."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need a licence to rent out a normal house in Walsall?",
+   "a": "We found no licensing scheme for ordinary single-family rentals on the council pages we checked in December 2026. Check with the council before you let."
+  },
+  {
+   "q": "Do I need planning permission for a small HMO in Walsall?",
+   "a": "Yes. Since 1 October 2025 it covers shared houses of any size across the borough."
+  },
+  {
+   "q": "Which Walsall wards have additional HMO licensing?",
+   "a": "Palfrey, Paddock, Pleck and St Matthews."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Walsall Council: Additional HMO licensing",
+   "url": "https://go.walsall.gov.uk/housing/information-landlords/houses-multiple-occupation-hmo/additional-hmo-licensing"
+  },
+  {
+   "name": "Walsall Council: New planning controls for HMOs",
+   "url": "https://go.walsall.gov.uk/newsroom/new-planning-controls-introduced-houses-multiple-occupation-across-walsall"
+  },
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for landlords",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-an-overview-for-landlords"
+  },
+  {
+   "name": "Legislation.gov.uk: Mandatory HMO licensing and room sizes, explanatory memorandum",
+   "url": "https://www.legislation.gov.uk/uksi/2018/616/pdfs/uksiem_20180616_en.pdf"
+  },
+  {
+   "name": "Office for National Statistics: Housing prices in your area",
+   "url": "https://www.ons.gov.uk/releases/housingpricesinyourarea"
+  }
+ ],
+ "related": [
+  {
+   "title": "Birmingham landlord licensing: do you need a licence?",
+   "href": "/lettings/guides/birmingham-landlord-licensing-selective-hmo"
+  },
+  {
+   "title": "Wolverhampton HMO rules: licence, fees and planning",
+   "href": "/lettings/guides/wolverhampton-hmo-rules-landlords"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}
