@@ -37,6 +37,7 @@
 //   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
 //   /ae-data/reviews                 our Google review score, once there are enough reviews (Places API, reviews.js)
 //   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
+//   /ae-data/newhomes                new homes: sold price and cost to build per sq ft in 22 towns (PropertyData; about 70 credits a month)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //   /local-data, /local-data/<topic> topic pages: schools, stations, crime, air quality, mortgage rates, commercial
@@ -66,6 +67,7 @@ import { childcareFor } from "./childcare.js";
 import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome, councilCtax } from "./ctax.js";
 import { commercialRents } from "./comrents.js";
+import { newHomes } from "./newhomes.js";
 import { searchCompanies, companyCheck } from "./company.js";
 import { googleReviews } from "./reviews.js";
 import { getRates } from "./rates.js";
@@ -304,6 +306,11 @@ async function handle(request, env, ctx) {
   if (path === "/ae-data/comrents") {
     const v = await commercialRents(env);
     return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
+  }
+
+  if (path === "/ae-data/newhomes") {
+    const v = await newHomes(env);
+    return json(v, 200, v.none ? 600 : v.pending ? 15 : 21600);
   }
 
   if (path === "/ae-data/reviews") {

@@ -3606,6 +3606,92 @@ async function ctaxForHome(env, pcIn, typed, fetchImpl) {
   return out;
 }
 
+// src/newhomes.js
+var PD2 = "https://api.propertydata.co.uk/";
+var NH_TYPES = { D: "detached_house", S: "semi-detached_house", T: "terraced_house", F: "flat" };
+var NH_TOWNS = {
+  birmingham: ["B1", "DSTF"],
+  bromsgrove: ["B61", "DS"],
+  "burton-upon-trent": ["DE14", "DST"],
+  cannock: ["WS11", "DS"],
+  coventry: ["CV1", "DSTF"],
+  dudley: ["DY1", "D"],
+  kidderminster: ["DY10", "DS"],
+  lichfield: ["WS13", "DSTF"],
+  "newcastle-under-lyme": ["ST5", "DST"],
+  nuneaton: ["CV11", "DST"],
+  redditch: ["B97", "DS"],
+  rugby: ["CV21", "DST"],
+  shrewsbury: ["SY1", "DST"],
+  solihull: ["B91", "DSTF"],
+  stafford: ["ST16", "DSTF"],
+  "stoke-on-trent": ["ST4", "DST"],
+  "sutton-coldfield": ["B75", "DS"],
+  tamworth: ["B79", "DST"],
+  telford: ["TF3", "DST"],
+  walsall: ["WS1", "DST"],
+  wolverhampton: ["WV1", "DST"],
+  worcester: ["WR1", "DSTF"]
+};
+var KEY = "nh:all";
+var FRESH = 45;
+var KEEP3 = 58;
+var DAY = 864e5;
+var MIN_SALES = 10;
+var MAX_MILES = 8;
+var PER_FILL = 4;
+var GAP = 12e3;
+var NH_LOOKUPS = Object.entries(NH_TOWNS).flatMap(([slug, [pc, types]]) => [
+  ...types.split("").map((t) => ({ id: slug + ":" + t, url: PD2 + "sold-prices-per-sqf?postcode=" + pc + "&class=new_build&type=" + NH_TYPES[t] + "&max_age=36&points=60", parse: (j) => parseNew(j, NH_TYPES[t]) })),
+  ...["medium", "premium"].map((f) => ({ id: slug + ":" + f, url: PD2 + "build-cost?postcode=" + pc + "&internal_area=1000&finish_quality=" + f + "&project_type=new_build", parse: parseBuild }))
+]);
+var quant = (xs, f) => {
+  const s = xs.slice().sort((a, b) => a - b), i = (s.length - 1) * f, lo = Math.floor(i);
+  return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo);
+};
+var miles2 = (a, b) => Math.hypot((a[0] - b[0]) * 69, (a[1] - b[1]) * 69 * Math.cos(a[0] * Math.PI / 180));
+function parseNew(j, type) {
+  const raw = j && j.status === "success" && j.data && Array.isArray(j.data.raw_data) ? j.data.raw_data : [];
+  const rows = raw.filter((r) => r && r.class === "new_build" && r.type === type && Number(r.price_per_sqf) > 0 && Number(r.sqf) >= 300);
+  if (rows.length < MIN_SALES) return { n: rows.length };
+  const mid = [median(rows.map((r) => Number(r.lat))), median(rows.map((r) => Number(r.lng)))];
+  if (!(quant(rows.map((r) => miles2([Number(r.lat), Number(r.lng)], mid)), 0.9) <= MAX_MILES)) return { n: rows.length, far: 1 };
+  const p = rows.map((r) => Number(r.price_per_sqf));
+  return { p: Math.round(median(p)), lo: Math.round(quant(p, 0.25)), hi: Math.round(quant(p, 0.75)), s: Math.round(median(rows.map((r) => Number(r.sqf)))), n: rows.length, to: rows.map((r) => String(r.date)).sort().pop().slice(0, 7) };
+}
+function parseBuild(j) {
+  const c = j && j.status === "success" && j.data ? Number(j.data.cost_per_sqf) : 0;
+  return c > 50 && c < 1e3 ? { c: Math.round(c) } : { n: 0 };
+}
+async function newHomes(env, fetchImpl, now = Date.now()) {
+  if (!env.PROPERTYDATA_KEY) return { none: true };
+  const rec = (await kvGet(env, KEY) || {}).v || { last: 0, d: {} };
+  const age = (id) => rec.d[id] ? (now - rec.d[id].at) / DAY : Infinity;
+  const due = NH_LOOKUPS.filter((l) => age(l.id) >= FRESH);
+  if (due.length && now - rec.last >= GAP) {
+    rec.last = now;
+    await kvPut(env, KEY, rec, KEEP3);
+    const got = await Promise.all(due.slice(0, PER_FILL).map(async (l) => {
+      try {
+        const r = await (fetchImpl || fetchWithTimeout)(l.url, { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } }, 9e3);
+        const j = await r.json();
+        return j && (j.status === "success" || j.code === "X08") ? [l.id, l.parse(j)] : null;
+      } catch (e) {
+        return null;
+      }
+    }));
+    for (const g of got) if (g) rec.d[g[0]] = { at: now, v: g[1] };
+    for (const id of Object.keys(rec.d)) if (age(id) >= KEEP3) delete rec.d[id];
+    await kvPut(env, KEY, rec, KEEP3);
+  }
+  const towns = {};
+  for (const l of NH_LOOKUPS) {
+    const [slug, k] = l.id.split(":"), v = age(l.id) < KEEP3 ? rec.d[l.id].v : null;
+    if (v && (v.p || v.c)) (towns[slug] = towns[slug] || {})[k] = v.c || v;
+  }
+  return { towns, pending: NH_LOOKUPS.filter((l) => age(l.id) >= FRESH).length };
+}
+
 // src/company.js
 var CH = "https://api.company-information.service.gov.uk";
 function chHeaders(env) {
@@ -4238,6 +4324,10 @@ async function handle(request, env, ctx) {
   if (path === "/ae-data/comrents") {
     const v = await commercialRents(env);
     return json(v, 200, v.none ? 600 : v.pending ? 60 : 21600);
+  }
+  if (path === "/ae-data/newhomes") {
+    const v = await newHomes(env);
+    return json(v, 200, v.none ? 600 : v.pending ? 15 : 21600);
   }
   if (path === "/ae-data/reviews") {
     const v = await googleReviews(env);
