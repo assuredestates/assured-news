@@ -5,9 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 const here = new URL(".", import.meta.url);
 const src = readFileSync(new URL("src/block.js", here), "utf8");
 if (src.split("__PARTS__").length !== 2) throw new Error("placeholder");
-// SKIP=content leaves a part out (23 Dec 2026: content.js waits for its own pictures and the owner's yes).
-const skip = (process.env.SKIP || "").split(",").filter(Boolean);
-const files = readdirSync(new URL("parts/", here)).filter((f) => f.endsWith(".js") && !skip.includes(f.replace(/\.js$/, ""))).sort();
+const files = readdirSync(new URL("parts/", here)).filter((f) => f.endsWith(".js")).sort();
 const parts = files.map((f) => "// ---- part: " + f + " ----\n" + readFileSync(new URL("parts/" + f, here), "utf8").trimEnd()).join("\n");
 mkdirSync(new URL("dist/", here), { recursive: true });
 const sum = (s) => { let a = 0; for (let i = 0; i < s.length; i++) a = (a * 31 + s.charCodeAt(i)) % 1000000007; return a; };

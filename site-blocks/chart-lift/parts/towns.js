@@ -654,38 +654,29 @@ function clTwTplHead(html) {
   return html.slice(0, tplOpen) + tpl.slice(0, b) + clTwTpl(CL_TW_CSS + CL_TW_JS) + tpl.slice(b) + html.slice(tplEnd);
 }
 
-// The probate page's week list is changing (owner's answers, 23 Dec 2026: eight to ten weeks; "Typical open-market sale"; about 1 in 4
-// agreed sales fall through). Either wording is drawn as it stands on the page, so this block and the wording rules can go live in any order.
 const CL_TW_PROBATE_LIST = ["<li>Week 0: appraisal and instruction</li>", "<li>Weeks 1 to 2: legal pack prepared</li>", "<li>Weeks 2 to 5: marketing and two viewings</li>",
   "<li>Week 5: auction, exchange on the day</li>", "<li>Week 9: completion, funds to the estate</li>", "<li>Weeks 0 to 8: listing and individual viewings</li>",
   "<li>Weeks 8 to 12: an offer, often after a price reduction</li>", "<li>Weeks 12 to 20: survey and renegotiation</li>", "<li>Weeks 20 to 28: ",
   "<li>About 1 in 3 sales fall through, and you start again</li>"];
-const CL_TW_PROBATE_NEW = ["<li>Week 0: appraisal and instruction</li>", "<li>Weeks 1 to 2: legal pack prepared</li>", "<li>Weeks 2 to 6: marketing and two viewings</li>",
-  "<li>Week 6: auction, exchange on the day</li>", "<li>Week 10: completion, funds to the estate</li>", "<li>Weeks 0 to 8: listing and individual viewings</li>",
-  "<li>Weeks 8 to 12: an offer, often after a price reduction</li>", "<li>Weeks 12 to 20: survey and renegotiation</li>", "<li>Weeks 20 to 28: ",
-  "<li>About 1 in 4 agreed sales fall through, and you start again"];
 function clTwProbate(html) {
   const outerEnd = html.indexOf('<script type="__bundler/template">');
   const outer = outerEnd > 0 ? html.slice(0, outerEnd) : html;
-  const has = (list) => list.every((li) => outer.indexOf(li) >= 0), nw = has(CL_TW_PROBATE_NEW);
-  if (!nw && !has(CL_TW_PROBATE_LIST)) return null;
-  const sale = nw ? 6 : 5, done = nw ? 10 : 9;
-  const other = outer.indexOf("Typical open-market sale") >= 0 ? "Typical open-market sale" : "Typical estate agent route";
+  if (!CL_TW_PROBATE_LIST.every((li) => outer.indexOf(li) >= 0)) return null;
   const fig = clTwWeeks({
     k: "Timeline, in weeks from instruction",
-    pair: [["", "Week " + done, "Auction with us: completion, funds to the estate"], ["cltw-pg", "Weeks 20 to 28", other + ": conveyancing while a chain forms"]],
+    pair: [["", "Week 9", "Auction with us: completion, funds to the estate"], ["cltw-pg", "Weeks 20 to 28", "Typical estate agent route: conveyancing while a chain forms"]],
     weeks: 28, grid: 1,
     ticks: [[0, "Week 0"], [4, "4", 1], [8, "8"], [12, "12", 1], [16, "16", 1], [20, "20"], [24, "24", 1], [28, "28"]],
-    key: [["cltw-c1", "Auction with us"], ["cltw-cg", other], ["cltw-dot", "Key moment"]],
+    key: [["cltw-c1", "Auction with us"], ["cltw-cg", "Typical estate agent route"], ["cltw-dot", "Key moment"]],
     rows: [
-      { t: "Auction with us", tr: "funds at week " + done,
-        segs: [[1, 2, "cltw-c1x", "Weeks 1 to 2: legal pack prepared"], [2, sale, "cltw-c1m", "Weeks 2 to " + sale + ": marketing and two viewings"],
-          [sale, done, "cltw-c1", "Week " + sale + ": auction, exchange on the day. Week " + done + ": completion, funds to the estate"]],
-        mks: [0, sale, done], lbl: [[sale, "Auction, week " + sale], [done, "Completion, week " + done, 2]] },
-      { t: other, tr: "weeks 20 to 28",
+      { t: "Auction with us", tr: "funds at week 9",
+        segs: [[1, 2, "cltw-c1x", "Weeks 1 to 2: legal pack prepared"], [2, 5, "cltw-c1m", "Weeks 2 to 5: marketing and two viewings"],
+          [5, 9, "cltw-c1", "Week 5: auction, exchange on the day. Week 9: completion, funds to the estate"]],
+        mks: [0, 5, 9], lbl: [[5, "Auction, week 5"], [9, "Completion, week 9", 2]] },
+      { t: "Typical estate agent route", tr: "weeks 20 to 28",
         segs: [[0, 8, "cltw-cg2", "Weeks 0 to 8: listing and individual viewings"], [8, 12, "cltw-cg", "Weeks 8 to 12: an offer, often after a price reduction"],
           [12, 20, "cltw-cg", "Weeks 12 to 20: survey and renegotiation"], [20, 28, "cltw-cg3", "Weeks 20 to 28: conveyancing while a chain forms"]],
-        mks: [8, 20], lbl: [[8, "Offer"], [20, "Conveyancing"]], note: nw ? "↻ About 1 in 4 agreed sales fall through, and you start again." : "↻ About 1 in 3 sales fall through, and you start again." },
+        mks: [8, 20], lbl: [[8, "Offer"], [20, "Conveyancing"]], note: "↻ About 1 in 3 sales fall through, and you start again." },
     ],
     aria: "Probate auction compared with an estate agent, weeks 0 to 28",
     cap: "Drawn to scale: each faint line is one week. Tap or hover over a bar for that stage; every stage is also listed below.",
@@ -746,22 +737,10 @@ function clTwSolihull(html) {
   const outerEnd = html.indexOf('<script type="__bundler/template">');
   const outer = outerEnd > 0 ? html.slice(0, outerEnd) : html;
   let out = html, n = 0;
-  // the timeline: the page's old wording (five weeks to exchange) or its new one (eight to ten weeks in all)
-  const slow = /A traditional auction sale usually takes eight to ten weeks from instruction to money in the bank: four to six weeks of marketing, then completion about 28 days after the auction\./.test(outer);
+  // the five-week timeline
   const fast = /From instruction to exchange is typically (five) weeks for a traditional auction, with completion (28) days later\./.exec(outer);
-  if (slow || fast) {
-    const fig = clTwWeeks(slow ? {
-      k: "Drawn to scale: a traditional auction sale in Solihull",
-      pair: [["", "8 to 10 weeks", "From instruction to money in the bank, usually"], ["cltw-pg", "About 28 days", "From the auction to completion"]],
-      weeks: 10, grid: 1, ticks: [[0, "Week 0"], [4, "4"], [6, "6"], [10, "10 weeks"]],
-      key: [["cltw-c1m", "Marketing"], ["cltw-cgh", "Up to two more weeks"], ["cltw-c1", "Auction to completion"]],
-      rows: [{ t: "Traditional auction",
-        segs: [[0, 4, "cltw-c1m", "Marketing: four to six weeks"], [4, 6, "cltw-cgh", "Weeks five and six of marketing, when they are needed"],
-          [6, 10, "cltw-c1", "Completion about 28 days after the auction"]],
-        mks: [0, 6, 10], lbl: [[0, "Instruction"], [6, "Auction"], [10, "Completion"]] }],
-      aria: "Traditional auction in Solihull: usually eight to ten weeks from instruction to money in the bank; four to six weeks of marketing, then completion about 28 days after the auction",
-      cap: "Drawn to scale in weeks from instruction, with six weeks of marketing. With four weeks (without the striped part) the sale completes at about week eight. 28 days is drawn as 4 weeks.",
-    } : {
+  if (fast) {
+    const fig = clTwWeeks({
       k: "Drawn to scale: a traditional auction sale in Solihull",
       pair: [["", "5 weeks", "From instruction to exchange, typically"], ["cltw-pg", "28 days", "From exchange to completion"]],
       weeks: 9, grid: 1, ticks: [[0, "Week 0"], [5, "5 weeks"], [9, "9 weeks"]],
