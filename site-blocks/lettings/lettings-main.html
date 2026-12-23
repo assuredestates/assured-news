@@ -147,18 +147,13 @@
 
 <div class="lc-pane" id="lc-p-fee" role="tabpanel" aria-labelledby="lc-t-fee">
 <h3>Letting agent fee calculator</h3>
-<p>See what our fees come to over the first year, and compare them with another agent's quote.</p>
+<p>See what our fees come to over the first year, and what you keep.</p>
 <div class="lc-body"><div class="lc-f">
 <label>Monthly rent<span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-fee-rent" value="800" data-m="1"></span></label>
 <fieldset><legend>Service</legend><div class="lc-ch" data-lc="fee-svc"><button type="button" data-v="full" aria-pressed="true">Full management</button><button type="button" data-v="rc" aria-pressed="false">Rent collection</button><button type="button" data-v="find" aria-pressed="false">Tenant find only</button></div></fieldset>
-<fieldset id="lc-fee-other"><legend>Another agent's quote, including VAT <small>(optional)</small></legend><div class="lc-two">
-<label><small>Monthly fee</small><span class="lc-in"><input type="text" inputmode="decimal" id="lc-fee-opct" value=""><span class="u">% of rent</span></span></label>
-<label><small>Set-up fee</small><span class="lc-in"><span>&pound;</span><input type="text" inputmode="numeric" id="lc-fee-oset" value="" data-m="1"></span></label>
-</div><small>Quoted "plus VAT"? Add a fifth: 10% plus VAT is 12%.</small></fieldset>
 </div><div class="lc-r" aria-live="polite">
 <p class="lc-big">Our fees in the first year<b id="lc-fee-out">&pound;0</b></p>
 <ul class="lc-rows" id="lc-fee-rows"></ul>
-<p class="lc-msg" id="lc-fee-msg"></p>
 <a class="lc-go" href="#interest">Register your interest</a>
 </div></div>
 <p class="lc-small">A guide, not a quote. Our fees from launch, including VAT. Repairs we arrange add 12% to the contractor's invoice. Landlords with more than one property pay reduced rates.</p>
@@ -231,14 +226,10 @@ function set(id,t){var e=el(id);if(e)e.textContent=t;}
 function rows(id,list){var ul=el(id);if(!ul)return;ul.textContent="";list.forEach(function(r){var li=D.createElement("li"),s=D.createElement("span"),b=D.createElement("b");if(r[2])li.className="t";s.textContent=r[0];b.textContent=r[1];li.appendChild(s);li.appendChild(b);ul.appendChild(li);});}
 function fee(){
  var rent=num("fee-rent"),svc=st["fee-svc"],year=rent*12,m=0,setup=594,total,list;
- el("fee-other").style.display=svc==="find"?"none":"";
  if(svc==="find"){total=year/52*4.8;list=[["One fee of 4.8 weeks' rent",gbp(total)],["Monthly fee","None"],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1]];}
  else{var p=svc==="full"?16.8:12,min=svc==="full"?84:60;m=rent?Math.max(rent*p/100,min):0;total=m*12+(rent?setup:0);
   list=[["Monthly fee, "+p+"% of rent"+(rent&&m===min?" (minimum)":""),gbp(m)],["Set-up fee for the new tenancy",gbp(rent?setup:0)],["Total in the first year",gbp(total),1],["Rent you keep in the first year",gbp(year-total),1],["Our fees in later years",gbp(m*12)]];}
  set("fee-out",gbp(total));rows("fee-rows",list);
- var op=num("fee-opct"),os=num("fee-oset"),msg="";
- if(svc!=="find"&&op&&rent){var ot=rent*op/100*12+os,d=ot-total;msg="The other agent's first year comes to "+gbp(ot)+". "+(Math.round(d)>0?"That is "+gbp(d)+" more than ours.":Math.round(d)<0?"That is "+gbp(-d)+" less than ours. Check what their fee leaves out, such as renewals, inventories and inspections.":"That is the same as ours.");}
- set("fee-msg",msg);
 }
 function yld(){
  var p=num("yld-price"),rent=num("yld-rent")*12,v=Math.min(num("yld-void"),52),c=num("yld-cost"),f=parseFloat(st["yld-fee"])||0;
@@ -305,20 +296,6 @@ calc();
 <details><summary>Do you offer a discount for more than one property?</summary><p>Yes. Landlords who place two or more properties with us pay a reduced management fee, and the rate falls as the portfolio grows. Tell us how many properties you let when you register and we will prepare a portfolio quote.</p></details>
 <details><summary>Which areas will you cover?</summary><p>The same area as our estate agency: <a href="/areas">Staffordshire and the Midlands</a>, including Stoke-on-Trent and Birmingham.</p></details>
 <details><summary>I would rather sell my rental property. Can you help now?</summary><p>Yes. Our estate agency is open now, and we can sell a property with a tenant in place or empty. Start with a <a href="/sell#form">free valuation</a>, or read about <a href="/auctions">selling at auction</a>.</p></details>
-</div>
-</section>
-
-<section class="aec-w aec-faq">
-<div>
-<p class="aec-eb">Guides for landlords</p>
-<h2>Read before you let</h2>
-<p class="aec-lead">Plain-English guides to the rules and costs that matter to landlords in our area.</p>
-</div>
-<div class="aec-qs">
-<p><a href="/news/landlord-database-register-rental-property"><b>How to register on the landlord database</b></a><br>Who must register, what you need, the &pound;65 fee and the 14 March 2027 deadline.</p>
-<p><a href="/news/renters-rights-act-landlords-guide"><b>The Renters&rsquo; Rights Act for landlords</b></a><br>What changed on 1 May 2026 and what is still to come.</p>
-<p><a href="/news/letting-agent-fees-stoke-on-trent-birmingham"><b>What letting agents charge in Stoke-on-Trent and Birmingham</b></a><br>Typical management, set-up and tenant find fees, and the extras to look for.</p>
-<p><a href="/landlords-and-investors"><b>Selling a rental property</b></a><br>Selling with a tenant in place, at auction or on the open market.</p>
 </div>
 </section>
 
