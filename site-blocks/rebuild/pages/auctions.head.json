@@ -1,0 +1,41 @@
+{
+ "path": "/auctions",
+ "htmlClass": "",
+ "shared": [],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "gf-from",
+  "a1",
+  "a2",
+  "a3",
+  "a-near"
+ ],
+ "drop": [],
+ "title": "Property Auctions in Staffordshire and the Midlands",
+ "meta": [
+  "<meta name=\"description\" content=\"Our online property auctions start around mid 2027. Book a free auction appraisal or register your interest. Seller fees from £350.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/auctions\">",
+  "<meta property=\"og:title\" content=\"Property Auctions in Staffordshire and the Midlands\">",
+  "<meta property=\"og:description\" content=\"Our online property auctions start around mid 2027. Book a free auction appraisal or register your interest. Seller fees from £350.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/auctions\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Property auctions: first sale around mid 2027\",\"url\":\"https://assuredestates.co.uk/auctions\",\"description\":\"Assured Estates online property auctions start around mid 2027. Book a free auction appraisal, register your interest to hear about our first lots, and see our published fees: from £350 for sellers, and every buyer fee.\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"email\":\"enquiries@assuredestates.co.uk\",\"telephone\":\"+441218150208\"}}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auctions\",\"item\":\"https://assuredestates.co.uk/auctions\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
