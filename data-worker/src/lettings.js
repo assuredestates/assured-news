@@ -4,9 +4,9 @@
 //     (Valuation Office Agency / DWP, published 30 January 2026, Open Government Licence). They are the same rates as
 //     April 2024: the government kept them frozen. Update LHA and LHA_YEAR when new rates are published (each January).
 //   How quickly homes let: PropertyData /demand-rent for each lettings town (1 credit, kept 55 days in KV; daily cap
-//     LT_DAY, default 25). Only the figures are kept, nothing goes in the public repository.
+//     LT_DAY, default 2). Only the figures are kept, nothing goes in the public repository.
 //   HMO licence check for a visitor's own address: PropertyData /national-hmo-register for the postcode (1 credit,
-//     kept 55 days in KV; daily cap LT_HMO_DAY, default 25). The visitor learns only whether their own address is on
+//     kept 55 days in KV; daily cap LT_HMO_DAY, default 2). The visitor learns only whether their own address is on
 //     the register (with its end date and the most people allowed) and how many licensed HMOs are nearby. Licence
 //     holders' names and other addresses never leave this Worker.
 import { kvGet, kvPut, isFresh, cleanPostcode, fetchWithTimeout } from "./util.js";
@@ -93,7 +93,16 @@ async function pdGet(env, path, fetchImpl) {
 }
 
 // One lettings town: its rate area and, when we have it, how quickly homes let there.
-export async function ltTown(env, slug, fetchImpl) {
+export async function ltTown(env, slug, fetchImpl, wantAll) {
+  const out = await ltTownBase(env, slug, fetchImpl);
+  if (!out) return out;
+  const on = String(env.AD_ON || "").split(",").map((x) => x.trim());
+  if (!on.includes("rooms") && !wantAll) return out;
+  const r = await roomsFor(env, TOWNS[slug][3], fetchImpl);
+  if (r && !r.none) out.rooms = r;
+  return out;
+}
+async function ltTownBase(env, slug, fetchImpl) {
   const t = TOWNS[slug];
   if (!t) return null;
   const out = { name: t[0], area: t[1], lha: LHA[t[1]], year: LHA_YEAR, since: LHA_FROZEN_SINCE };
@@ -102,7 +111,7 @@ export async function ltTown(env, slug, fetchImpl) {
   if (isFresh(rec, KEEP)) { if (rec.v && !rec.v.none) out.demand = rec.v; return out; }
   if (!env.PROPERTYDATA_KEY) return out;
   for (const ask of ["town=" + encodeURIComponent(t[2]), "postcode=" + encodeURIComponent(t[3])]) {
-    if (!(await spendDay(env, "lt", "LT_DAY"))) { if (rec && rec.v && !rec.v.none) out.demand = rec.v; return out; }
+    if (!(await spendDay(env, "lt", "LT_DAY", 2))) { if (rec && rec.v && !rec.v.none) out.demand = rec.v; return out; }
     const j = await pdGet(env, "demand-rent?" + ask, fetchImpl);
     if (!j) break;
     const v = parseDemand(j);
@@ -177,7 +186,7 @@ export async function hmoForHome(env, pcIn, typed, fetchImpl) {
   let slim = isFresh(rec, KEEP) ? rec.v : null;
   if (!slim) {
     if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-    if (!(await spendDay(env, "lthmo", "LT_HMO_DAY"))) return { none: true, why: "later" };
+    if (!(await spendDay(env, "lthmo", "LT_HMO_DAY", 2))) return { none: true, why: "later" };
     const j = await pdGet(env, "national-hmo-register?postcode=" + encodeURIComponent(pc) + "&results=10", fetchImpl);
     if (j && j.status === "error" && /X07/.test(String(j.code || ""))) return { none: true, why: "postcode" };
     slim = slimHmo(j);
@@ -251,4 +260,98 @@ export async function lhaForPostcode(env, pcIn, fetchImpl) {
   }
   const a = areaAt(pt.lat, pt.lng);
   return a ? Object.assign({ pc, year: LHA_YEAR, since: LHA_FROZEN_SINCE }, a) : { none: true, why: "outside", pc };
+}
+
+// ---------- Room rents in shared houses (PropertyData /rents-hmo), by postcode district ----------
+// Only averages, ranges and counts are kept and shown: never the adverts or their addresses.
+const ROOM_KINDS = [["double-ensuite", "de"], ["double-shared-bath", "ds"], ["single-ensuite", "se"], ["single-shared-bath", "ss"]];
+export function parseRooms(j) {
+  const d = j && j.status === "success" && j.data;
+  if (!d) return null;
+  const out = { rooms: {} };
+  for (const [k, s] of ROOM_KINDS) {
+    const r = d[k];
+    const n = r && typeof r.points_analysed === "number" ? r.points_analysed : 0;
+    if (n >= 5 && isFinite(r.average)) {
+      const rng = Array.isArray(r["70pc_range"]) ? r["70pc_range"] : [];
+      out.rooms[s] = [Math.round(r.average), Math.round(rng[0] || r.average), Math.round(rng[1] || r.average), n];
+    }
+  }
+  const a = d.attributes || {};
+  if (isFinite(a.bills_inc)) out.bills = Math.round(a.bills_inc);
+  return Object.keys(out.rooms).length ? out : null;
+}
+export const districtOf = (s) => {
+  const t = String(s || "").toUpperCase().replace(/\s+/g, " ").trim();
+  const m = t.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\s*\d[A-Z]{2})?$/);
+  return m ? m[1] : "";
+};
+// Our five counties' postcode areas (a district outside them gets no lookup).
+const OUR_AREAS = /^(B|CV|DY|ST|WS|WV|WR|TF|SY|DE1[3-5]|CW3)\d/;
+export async function roomsFor(env, district, fetchImpl) {
+  const d = districtOf(district);
+  if (!d || !OUR_AREAS.test(d)) return { none: true, why: "outside" };
+  const key = "lt:rooms:" + d;
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, KEEP)) return rec.v;
+  if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
+  if (!(await spendDay(env, "ltrooms", "LT_ROOMS_DAY", 2))) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
+  const j = await pdGet(env, "rents-hmo?postcode=" + encodeURIComponent(d), fetchImpl);
+  const v = parseRooms(j);
+  if (v) { v.d = d; v.at = new Date().toISOString().slice(0, 10); await kvPut(env, key, v, KEEP); return v; }
+  if (j && j.status === "error" && /X14|X04/.test(String(j.code || ""))) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
+  const none = { none: true, why: "few", d };
+  await kvPut(env, key, none, 14);
+  return none;
+}
+
+// ---------- Instant rent estimate for a landlord's own property (PropertyData /valuation-rent) ----------
+// Inputs come from the rental valuation form; floor area and age come from the home's energy certificate when we find it.
+const RV_TYPE = { T: "terraced_house", S: "semi-detached_house", D: "detached_house", B: "detached_house", F: "flat" };
+const RV_COND = { R: "high", G: "average", D: "below_average", N: "unmodernised" };
+// Typical floor areas (sq ft) when there is no certificate: ONS/EHS medians by type and bedrooms, rounded.
+const RV_TYPICAL = { F: [400, 500, 700, 850, 950, 1050], T: [500, 600, 750, 900, 1100, 1300], S: [550, 650, 800, 950, 1200, 1450], D: [600, 750, 950, 1150, 1450, 1800], B: [550, 650, 800, 1000, 1200, 1400] };
+export function ageBand(s) {
+  const y = String(s || "").match(/(1[5-9]\d\d|20\d\d)/g);
+  if (!y) return /before 1900|pre[- ]?19/i.test(String(s || "")) ? "pre_1914" : "";
+  const last = Math.max(...y.map(Number));
+  const first = Math.min(...y.map(Number));
+  if (last < 1914 || (first < 1914 && last <= 1929)) return "pre_1914";
+  return (first + last) / 2 >= 2000 ? "2000_onwards" : "1914_2000";
+}
+export function rvParams(q, epc) {
+  const t = String(q.type || "").toUpperCase();
+  const pt = RV_TYPE[t];
+  if (!pt) return null;
+  const beds = Math.max(0, Math.min(5, parseInt(q.beds, 10) || 0));
+  const fin = RV_COND[String(q.cond || "G").toUpperCase()] || "average";
+  const flat = pt === "flat";
+  let area = epc && epc.area ? Math.round(epc.area * 10.764) : 0, areaFrom = "epc";
+  if (!area) { area = RV_TYPICAL[t][beds]; areaFrom = "typical"; }
+  area = Math.max(300, Math.min(5000, area));
+  const age = (epc && ageBand(epc.age)) || "1914_2000";
+  return {
+    p: { property_type: pt, bedrooms: beds, bathrooms: beds >= 4 ? 2 : 1, internal_area: area, construction_date: age, finish_quality: fin, outdoor_space: flat ? "none" : "garden", off_street_parking: flat || t === "T" ? 0 : 1 },
+    areaFrom, ageFrom: epc && ageBand(epc.age) ? "epc" : "assumed",
+  };
+}
+export async function rentEstimate(env, q, epcLookup, fetchImpl) {
+  const pc = cleanPostcode(q.pc);
+  if (!pc || !RV_TYPE[String(q.type || "").toUpperCase()]) return { none: true, why: "input" };
+  if (!OUR_AREAS.test(pc.replace(/\s/g, ""))) return { none: true, why: "outside" };
+  let epc = null;
+  if (q.a) { try { const e = await epcLookup(); if (e && !e.none) epc = e; } catch (e) {} }
+  const r = rvParams(q, epc);
+  const key = "lt:rv:" + [pc, r.p.property_type, r.p.bedrooms, r.p.internal_area, r.p.construction_date, r.p.finish_quality].join("|").replace(/\s/g, "");
+  const rec = await kvGet(env, key);
+  const out = (est) => ({ pc, week: est, month: Math.round((est * 52) / 12), used: r.p, areaFrom: r.areaFrom, ageFrom: r.ageFrom, band: epc && epc.band ? epc.band : "" });
+  if (isFresh(rec, KEEP) && rec.v && rec.v.est) return out(rec.v.est);
+  if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
+  if (!(await spendDay(env, "ltrv", "LT_RV_DAY", 2))) return { none: true, why: "later" };
+  const qs = Object.entries(Object.assign({ postcode: pc }, r.p)).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  const j = await pdGet(env, "valuation-rent?" + qs, fetchImpl);
+  const est = j && j.status === "success" && j.result && isFinite(j.result.estimate) ? Math.round(j.result.estimate) : 0;
+  if (!est) return { none: true, why: "later" };
+  await kvPut(env, key, { est }, KEEP);
+  return out(est);
 }

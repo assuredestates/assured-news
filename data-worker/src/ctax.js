@@ -1,7 +1,7 @@
 // Council tax bands from PropertyData (/council-tax, 1 credit per full postcode; the bands come from the Valuation
 // Office Agency, the yearly charges from each council). PropertyData's terms let us keep a reply at most 60 days, so
 // replies live in KV for 55 days and never go in the public repository. Street pages keep only counts per band.
-// Credits are shared with the report pages, so new lookups stop at CTAX_DAY a day (default 20).
+// Credits are shared with the report pages, so new lookups stop at CTAX_DAY a day (default 4 until the credits renew on 20 January 2027).
 import { fetchWithTimeout, kvGet, kvPut, isFresh, cleanPostcode } from "./util.js";
 import { dataJson } from "./sitedata.js";
 
@@ -26,7 +26,7 @@ export function parseCtax(j) {
 
 // One more lookup today? Counted in KV (close enough: KV is not instant across data centres).
 export async function spend(env) {
-  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "20" : env.CTAX_DAY, 10) || 0);
+  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "4" : env.CTAX_DAY, 10) || 0);
   const key = "ctax:day:" + new Date().toISOString().slice(0, 10);
   const rec = await kvGet(env, key);
   const n = rec && typeof rec.v === "number" ? rec.v : 0;

@@ -5,6 +5,7 @@ Used when Search Console can't be checked, in this order. Search figures: Google
 
 - done | sell house fast stoke-on-trent (3 / 17) | sell-house-fast-stoke-on-trent
 - done | house valuation wolverhampton (6 / 73) | house-valuation-wolverhampton
+- done | sell flat at auction birmingham (5 / 40), cost to sell an apartment birmingham (3 / 39) | sell-flat-birmingham
 - todo | selling an inherited house in Birmingham | probate timings (GOV.UK probate statistics), empty-home council tax, HMO rules
 - todo | Birmingham house prices by area | UK HPI for Birmingham, link the Birmingham area page
 - todo | Coventry house prices and selling in Coventry | whole-city additional HMO licensing to May 2030
