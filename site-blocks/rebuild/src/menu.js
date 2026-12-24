@@ -45,6 +45,15 @@ const rbmLink = (x) => '<a class="nv-l" href="' + x[0] + '" data-b="' + x[3] + '
 // The files are src/menu-*.jpg, kept inside the block; build.mjs (MENU_PICTURES) says which file goes with which link. The price chart shows
 // HM Land Registry's UK House Price Index for Staffordshire, December of 2015 (160,312) to 2025 (246,089): whole years, so it does not go out of date.
 const RBM_SIGNS = __SIGNS__;
+// Photos changed because the old one did not fit its link. "Who we are" is a home the founders redeveloped; the rest are UK library photos.
+const RBM_PHOTOS = {
+  "/about": "/sold-media/regent-drive-tividale/01.jpg",
+  "/guides/selling-a-property-that-needs-refurbishment": "1547638600-6a225c984679",
+  "/guides/is-auction-right-for-my-property": "1606312253676-05aa1d174c1a",
+  "/guides/tenants-in-situ-or-vacant-possession": "1588846367931-6fd391c119d8",
+  "/guides/commercial-land-and-property-types": "1676679879918-700f13372796",
+};
+const rbmPic = (html) => html.replace(/<a class="nv-l[^"]*" href="([^"]+)"[^>]*>/g, (tag, href) => { const pic = RBM_SIGNS[href] ? RBM_SIGNS[href][0] : RBM_PHOTOS[href]; return pic ? tag.replace(/data-img="[^"]*"/, () => 'data-img="' + pic + '"') : tag; });
 function rbSign(request, path) {
   const one = Object.values(RBM_SIGNS).find((x) => x[0] === path); if (!one) return null;
   const u8 = Uint8Array.from(atob(one[1]), (c) => c.charCodeAt(0));
@@ -72,7 +81,6 @@ function rbMenu(s) {
       for (const l of groups[g][1]) {
         const [href, t, e] = Array.isArray(l) ? l : [l, "", ""]; let one = links[href]; if (!one) return s;
         if (t) one = one.replace(/<strong>[^<]*<\/strong>/, () => "<strong>" + t + "</strong>");
-        if (RBM_SIGNS[href]) one = one.replace(/data-img="[^"]*"/, () => 'data-img="' + RBM_SIGNS[href][0] + '"');
         if (e) one = one.replace(/<em>[^<]*<\/em>/, () => "<em>" + e + "</em>");
         html += one;
       }
@@ -83,7 +91,7 @@ function rbMenu(s) {
     // Resources opens on the selling costs calculator: show the calculator photo, not a street
     const cp = word === "Resources" && (links["/calculators"].match(/data-img="(\d[\w-]+)"/) || [])[1];
     if (cp) q = q.replace(/(<a class="nv-f"[^>]*>\s*<img src="https:\/\/images\.unsplash\.com\/photo-)[\w-]+/, (m, x) => x + cp);
-    by[word] = q;
+    by[word] = rbmPic(q);
   }
   by.Lettings = '<div class="nv-i c12-let"><a class="nv-h" href="/lettings">Lettings<i></i></a><div class="nv-p"><div class="nv-ls">' + RBM_LET.map((x) => rbmLink(RBM_SIGNS[x[0]] ? x.slice(0, 4).concat(RBM_SIGNS[x[0]][0], x.slice(5)) : x)).join("") + '</div><a class="nv-f" href="/lettings"><img src="' + RBM_SIGNS["/lettings"][0] + '" alt="" loading="lazy"><span><small>Lettings</small><strong>Have a property to let?</strong><b>Register your interest \u2192</b></span></a></div></div>';
   if (!by.News) return s;

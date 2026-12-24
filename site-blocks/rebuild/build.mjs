@@ -28,7 +28,7 @@ for (const f of readdirSync(new URL("pages/", here)).filter((x) => x.endsWith(".
 if (!pages.length) throw new Error("no pages");
 const font = readFileSync(new URL("shared/text-font.woff2", here)), src = rd("src/block.js");
 // link in the header menu: picture in src/ (address on the site: /_rb/<file name>-<hash>.jpg)
-const MENU_PICTURES = { "/sell": "for-sale-sign", "/sold": "sold-sign", "/lettings": "to-let-sign", "/how-we-market-auction": "auction-sign", "/price-guide": "price-guide", "/local-data": "local-area-facts", "/faq": "faqs", "/glossary": "glossary" };
+const MENU_PICTURES = { "/sell": "for-sale-sign", "/sold": "sold-sign", "/lettings": "to-let-sign", "/how-we-market-auction": "auction-sign", "/price-guide": "price-guide", "/local-data": "local-area-facts", "/faq": "faqs", "/glossary": "glossary", "/fees": "fees", "/estate-agency": "how-it-works", "/how-we-market": "your-advert", "/auctions/buying-guide": "auction-buying", "/account/create?for=auctions": "auction-bidding", "https://wa.me/441218150208": "whatsapp", "/guides/how-to-sell-a-property-fast": "fixed-date" };
 const h8 = (b) => createHash("sha1").update(b).digest("hex").slice(0, 8);
 const signs = Object.fromEntries(Object.entries(MENU_PICTURES).map(([to, f]) => { const b = readFileSync(new URL("src/menu-" + f + ".jpg", here)); return [to, ["/_rb/" + f + "-" + h8(b) + ".jpg", b.toString("base64")]]; }));
 const menu = rd("src/menu.js").trim().replace("__SIGNS__", () => JSON.stringify(signs));
