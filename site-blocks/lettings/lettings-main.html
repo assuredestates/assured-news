@@ -24,10 +24,11 @@
 <ol class="aec-steps">
 <li><i>01</i><span><b>Who must register.</b> Every landlord letting a home in England, including companies and landlords who live abroad. The landlord starts the registration, even when an agent manages the property.</span></li>
 <li><i>02</i><span><b>What you need.</b> The address and details of each property, the rent, and your gas safety certificate, electrical report and energy certificate.</span></li>
-<li><i>03</i><span><b>What it costs.</b> The government charges &pound;65 for each property, and &pound;65 a year to renew.</span></li>
+<li><i>03</i><span><b>What it costs.</b> &pound;65 a year for each property, paid to the government. The first payment is smaller: &pound;5.34 to &pound;21.31 here, and less the sooner you register.</span></li>
 <li><i>04</i><span><b>If you miss it.</b> The council can fine a landlord up to &pound;7,000 for not registering.</span></li>
 </ol>
-<p class="aec-note">You register on GOV.UK at <a href="https://www.gov.uk/register-your-rental-property" target="_blank" rel="noopener">Register your rental property</a>. Details checked on GOV.UK on 23 December 2026. This is general information, not legal advice.</p>
+<p class="aec-note">You register on GOV.UK at <a href="https://www.gov.uk/register-your-rental-property" target="_blank" rel="noopener">Register your rental property</a>. Details checked on GOV.UK on 24 December 2026. This is general information, not legal advice.</p>
+<p style="margin-top:22px"><a class="aec-b aec-b2" href="/lettings/guides/landlord-database-register-rental-property">Read the guide and work out your fee</a></p>
 </div>
 
 <div class="aec-card" id="interest">
@@ -145,11 +146,12 @@ main .lt-end.aec-w{padding-top:72px;padding-bottom:40px}main .lt-end .aec-band{p
 <tr><td>Furnishing the property<span>Buying part or all of the furniture for you</span></td><td><b>12%</b><span>of the total cost</span></td><td>When the items are bought</td></tr>
 <tr><td>Key cutting</td><td><b>&pound;30</b><span>plus the cost of the keys</span></td><td>When it is done</td></tr>
 </tbody></table></details>
-<details class="fg"><summary><span><b>Safety and licensing</b><small>Gas, electrical, energy and licences</small></span></summary>
+<details class="fg"><summary><span><b>Safety and licensing</b><small>Certificates, licences and the landlord database</small></span></summary>
 <table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Gas safety certificate<span>Arranged with a Gas Safe engineer, inspection included</span></td><td><b>&pound;126</b></td><td>When the check is done</td></tr>
 <tr><td>Electrical safety report<span>The five-yearly EICR, arranged with a qualified electrician</span></td><td><b>&pound;270</b></td><td>When the check is done</td></tr>
 <tr><td>Energy performance certificate<span>Arranged when the property needs a new one</span></td><td><b>&pound;120</b></td><td>When the check is done</td></tr>
+<tr><td>Landlord database help<span>We check your documents, guide you through starting it and add the tenancy and safety details. The government fee is separate and paid by you</span></td><td><b>&pound;120</b><span>first property, then &pound;60 each</span></td><td>When the registration is complete</td></tr>
 <tr><td>Licence application<span>For an HMO, additional or selective licence. You remain the licence holder</span></td><td><b>&pound;450</b></td><td>When we apply</td></tr>
 </tbody></table></details>
 <details class="fg"><summary><span><b>Statements and tax</b><small>Tax statements and overseas landlords</small></span></summary>
@@ -402,6 +404,7 @@ __GUIDE_LINKS__
 <div class="aec-cta"><a class="aec-b aec-b3" href="/sell#form">Book a free valuation <span aria-hidden="true" class="aec-ar">&rarr;</span></a><a class="aec-b aec-b2" href="#interest">Register for lettings</a></div>
 </div></section>
 <script>(function(){var f=document.getElementById("aec-form"),done=document.getElementById("aec-done");if(!f)return;
+if(/[?&]help=database/.test(location.search))document.getElementById("aec-want").value="Help with the landlord database";
 f.addEventListener("submit",function(e){e.preventDefault();var ok=true,first=null;
 f.querySelectorAll("[required]").forEach(function(i){var w=i.closest(".aec-ff"),v=i.value.trim(),bad=!v||(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));w.classList.toggle("bad",bad);if(bad){ok=false;first=first||i;}});
 if(!ok){first.focus();return;}
