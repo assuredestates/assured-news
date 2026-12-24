@@ -1,0 +1,53 @@
+{
+ "path": "/our-promise",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "p1",
+  "p2",
+  "p3",
+  "promise-1",
+  "promise-2",
+  "promise-3",
+  "promise-4",
+  "promise-5",
+  "promise-6",
+  "promise-7",
+  "promise-8",
+  "promise-9",
+  "promise-10",
+  "promise-11",
+  "promise-12"
+ ],
+ "drop": [],
+ "title": "Our Promise: 12 Commitments to Every Seller",
+ "meta": [
+  "<meta name=\"description\" content=\"Twelve commitments to every seller: a written valuation, published fees, no sale no fee, a clear 12-week agreement, viewing feedback, Friday updates and more.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/our-promise\">",
+  "<meta property=\"og:title\" content=\"Our Promise: 12 Commitments to Every Seller\">",
+  "<meta property=\"og:description\" content=\"Twelve commitments to every seller: a written valuation, published fees, no sale no fee, a clear 12-week agreement, viewing feedback, Friday updates and more.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/our-promise\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Our promise: twelve commitments to every seller\",\"description\":\"Twelve commitments to every seller: a written valuation, published fees, no sale no fee, a clear 12-week agreement, viewing feedback, Friday updates and more.\",\"url\":\"https://assuredestates.co.uk/our-promise\",\"dateModified\":\"2026-12-17\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\"}}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our promise\",\"item\":\"https://assuredestates.co.uk/our-promise\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
