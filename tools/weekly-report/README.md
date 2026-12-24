@@ -20,6 +20,8 @@ Written on Thursdays, emailed to the office with Publish now / Hold, live by its
 6. `python3 tools/weekly-report/weekly.py <file> --publish`, then `node tools/validate.mjs articles/<slug>.json`.
 7. `node tools/weekly-report/pack.mjs <file> /mnt/project-files/weekly-market-report/<date>` makes the one-page PDF, five social
    pictures (1080x1350) and caption.txt. Look at every picture and the PDF before sending them.
+8. Copy the PDF to `reports/<slug>.pdf` in this repository, in the same pull request as the article. The site's header button
+   (/news/market-report.pdf) and the report page serve it from there once the report is published.
 
 The charts are drawn by the news site from `bars` and `stats` in the article; each also carries a plain list or sentence saying the same.
 The script compares with last week's totals in `site-data/weekly/` when they are 5 to 9 days old. Those files hold only our own
