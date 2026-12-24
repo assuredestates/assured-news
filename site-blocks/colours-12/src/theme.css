@@ -18,5 +18,5 @@ N .hx-val{white-space:nowrap!important}}
 /* footer: Lettings sits under Auctions */
 @media (min-width:1000px){N .c12-two{display:block}N .c12-two>.aef-col+.aef-col{margin-top:34px!important}}
 @media (min-width:700px) and (max-width:999px){N .c12-two>.aef-col+.aef-col{margin-top:34px!important}}
-/* chat button before the chat itself loads: the same orange ball as the chat */
-html .ae-chat-ph::before{background:radial-gradient(closest-side,rgba(255,255,255,0) 80%,rgba(255,255,255,.2) 93%,rgba(255,255,255,.32)),conic-gradient(#FFD3A8 0deg,#FFB878 10deg,#FFF1E2 15deg,#fff 20deg,#FFC48F 35deg,#FFB672 45deg,#F79648 65deg,#F47B20 85deg,#FFAE69 95deg,#FFE9D3 115deg,#FFE9D3 131deg,#DD6A12 133deg,#E26F16 140deg,#F78C3A 170deg,#E8721A 200deg,#E8721A 206deg,#FFC592 208deg,#FFDDBE 215deg,#FFBE87 230deg,#F58B3B 250deg,#D9650C 290deg,#E8721A 320deg,#F79A50 345deg,#FFD3A8 360deg)!important}
+/* chat button before the chat itself loads: the same black and orange ball as the chat */
+html .ae-chat-ph::before{background:radial-gradient(closest-side,rgba(255,255,255,0) 80%,rgba(255,255,255,.2) 93%,rgba(255,255,255,.32)),conic-gradient(#F47B20 0deg,#FF9A4A 10deg,#FFD3A8 15deg,#FFF1E2 20deg,#FFB672 35deg,#F58B3B 45deg,#A04E12 65deg,#23262B 85deg,#8A4615 95deg,#F47B20 115deg,#F47B20 131deg,#17191D 133deg,#17191D 140deg,#3A3F47 170deg,#17191D 200deg,#17191D 206deg,#F58B3B 208deg,#FFAE69 215deg,#F47B20 230deg,#5A3015 250deg,#0B0C0E 290deg,#17191D 320deg,#3A3F47 345deg,#F47B20 360deg)!important}
