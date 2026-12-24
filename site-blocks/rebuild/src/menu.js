@@ -41,10 +41,10 @@ const RBM_PHONE = [
 ];
 const RBM_CSS = '<style id="rbm-css">header .nv-ls:has(.rbm-h){align-content:start}header .nv-sh.rbm-h{grid-column:1/-1;margin:0 10px 4px!important;font-size:11px!important;line-height:1.4!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#5F646B!important;font-weight:500!important}header .nv-sh.rbm-2{margin-top:8px!important;padding-top:16px;border-top:1px solid #E4DED6}</style>';
 const rbmLink = (x) => '<a class="nv-l" href="' + x[0] + '" data-b="' + x[3] + '" data-img="' + x[4] + '" data-k="' + x[1] + '" data-t="' + x[2] + '"><span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + RBM_IC[x[5]] + "</svg></span><span><strong>" + x[6] + "</strong><em>" + x[7] + "</em></span></a>";
-// Our own signs as the pictures for "Sell your home", "Homes that have sold" and Lettings (the owner's request, 24 December 2026). They are
-// drawings of the signs against a blurred background, not photos of a sale. The files are src/menu-*-sign.jpg, kept inside the block.
-const RBM_SIGNS = { "/sell": ["/_rb/for-sale-sign-__SALEHASH__.jpg", "__SALESIGN__"], "/sold": ["/_rb/sold-sign-__SIGNHASH__.jpg", "__SIGN__"],
-  "/lettings": ["/_rb/to-let-sign-__LETHASH__.jpg", "__LETSIGN__"] };
+// Our own pictures for these menu links (the owner's requests, 24 December 2026): drawings, never photos of a sale. link: [address, file].
+// The files are src/menu-*.jpg, kept inside the block; build.mjs (MENU_PICTURES) says which file goes with which link. The price chart shows
+// HM Land Registry's UK House Price Index for Staffordshire, December of 2015 (160,312) to 2025 (246,089): whole years, so it does not go out of date.
+const RBM_SIGNS = __SIGNS__;
 function rbSign(request, path) {
   const one = Object.values(RBM_SIGNS).find((x) => x[0] === path); if (!one) return null;
   const u8 = Uint8Array.from(atob(one[1]), (c) => c.charCodeAt(0));
@@ -80,6 +80,9 @@ function rbMenu(s) {
     const i = p.indexOf('<div class="nv-ls">'), j = p.indexOf("</div>", i); if (i < 0 || j < 0) return s;
     let q = p.slice(0, i) + '<div class="nv-ls">' + html + p.slice(j);
     if (two && !/<div class="nv-p two"/.test(q)) q = q.replace('<div class="nv-p"', '<div class="nv-p two"');
+    // Resources opens on the selling costs calculator: show the calculator photo, not a street
+    const cp = word === "Resources" && (links["/calculators"].match(/data-img="(\d[\w-]+)"/) || [])[1];
+    if (cp) q = q.replace(/(<a class="nv-f"[^>]*>\s*<img src="https:\/\/images\.unsplash\.com\/photo-)[\w-]+/, (m, x) => x + cp);
     by[word] = q;
   }
   by.Lettings = '<div class="nv-i c12-let"><a class="nv-h" href="/lettings">Lettings<i></i></a><div class="nv-p"><div class="nv-ls">' + RBM_LET.map((x) => rbmLink(RBM_SIGNS[x[0]] ? x.slice(0, 4).concat(RBM_SIGNS[x[0]][0], x.slice(5)) : x)).join("") + '</div><a class="nv-f" href="/lettings"><img src="' + RBM_SIGNS["/lettings"][0] + '" alt="" loading="lazy"><span><small>Lettings</small><strong>Have a property to let?</strong><b>Register your interest \u2192</b></span></a></div></div>';

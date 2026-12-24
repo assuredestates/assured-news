@@ -27,9 +27,11 @@ for (const f of readdirSync(new URL("pages/", here)).filter((x) => x.endsWith(".
 }
 if (!pages.length) throw new Error("no pages");
 const font = readFileSync(new URL("shared/text-font.woff2", here)), src = rd("src/block.js");
-const sign = readFileSync(new URL("src/menu-sold-sign.jpg", here)), sale = readFileSync(new URL("src/menu-for-sale-sign.jpg", here)), toLet = readFileSync(new URL("src/menu-to-let-sign.jpg", here));
+// link in the header menu: picture in src/ (address on the site: /_rb/<file name>-<hash>.jpg)
+const MENU_PICTURES = { "/sell": "for-sale-sign", "/sold": "sold-sign", "/lettings": "to-let-sign", "/how-we-market-auction": "auction-sign", "/price-guide": "price-guide", "/local-data": "local-area-facts", "/faq": "faqs", "/glossary": "glossary" };
 const h8 = (b) => createHash("sha1").update(b).digest("hex").slice(0, 8);
-const menu = rd("src/menu.js").trim().replace("__SIGNHASH__", h8(sign)).replace("__SIGN__", () => sign.toString("base64")).replace("__SALEHASH__", h8(sale)).replace("__SALESIGN__", () => sale.toString("base64")).replace("__LETHASH__", h8(toLet)).replace("__LETSIGN__", () => toLet.toString("base64"));
+const signs = Object.fromEntries(Object.entries(MENU_PICTURES).map(([to, f]) => { const b = readFileSync(new URL("src/menu-" + f + ".jpg", here)); return [to, ["/_rb/" + f + "-" + h8(b) + ".jpg", b.toString("base64")]]; }));
+const menu = rd("src/menu.js").trim().replace("__SIGNS__", () => JSON.stringify(signs));
 const fill = { __MENU__: menu, __SWITCHES__: switches.join("\n"), __PAGES__: pages.join(",\n"), __FONTHASH__: createHash("sha1").update(font).digest("hex").slice(0, 8), __FONT__: font.toString("base64") };
 let text = src; for (const k in fill) { if (src.split(k).length !== 2) throw new Error("placeholder " + k); text = text.replace(k, () => fill[k]); }
 if ((text.match(/^export default /gm) || []).length !== 1) throw new Error("export default");
