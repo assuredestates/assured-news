@@ -78,88 +78,98 @@ def build(week):
     fast = min(towns, key=lambda s: towns[s]["months"])
     slow = max(towns, key=lambda s: towns[s]["months"])
     m = week["mortgage"]
+    head = week["headings"]
 
-    change = ""
+    def bar(label, value, text, href=None, hi=False, note=None):
+        r = {"label": label, "value": value, "text": text}
+        if href:
+            r["href"] = href
+        if hi:
+            r["hi"] = True
+        if note:
+            r["note"] = note
+        return r
+
+    # Each chart carries a plain list as well: the site draws the chart, anything older shows the list.
+    def chart(rows, title=None, note=None):
+        c = {"rows": rows}
+        if title:
+            c["title"] = title
+        if note:
+            c["note"] = note
+        return c
+    as_list = lambda c: [(("[{}]({})".format(r["label"], r["href"])) if "href" in r else r["label"]) + ": " + r["text"]
+                         + (" ({})".format(r["note"]) if "note" in r else "") for r in c["rows"]]
+
+    lead = "**{:,} homes** are for sale in the {} postcodes we follow. Another {:,} have a buyer.".format(
+        everything["for_sale"], N_CODES, everything["under_offer"])
     if old:
-        change = " Compared with last week, homes for sale: {}. Homes under offer: {}.".format(
+        lead += " Compared with last week, homes for sale: {}. Homes with a buyer: {}.".format(
             moved(everything["for_sale"], old["all"]["for_sale"]), moved(everything["under_offer"], old["all"]["under_offer"]))
-    head = ["Town", "For sale", "Share under offer", "Months of stock"]
-    if old:
-        head.insert(2, "On last week")
-    rows = []
-    for s in rank:
-        t = towns[s]
-        r = ["[{}](/house-prices/{})".format(name(s), s), "{:,}".format(t["for_sale"]),
-             "{}%".format(t["offer_pct"]), "{:.1f}".format(t["months"])]
-        if old:
-            r.insert(2, moved(t["for_sale"], old["towns"][s]["for_sale"]).capitalize())
-        rows.append(r)
+
+    town_chart = chart([bar(name(s), towns[s]["offer_pct"], "{}%".format(towns[s]["offer_pct"]), "/house-prices/" + s, s == top) for s in rank],
+                       note="Share of homes on the market that are under offer. Birmingham is its eight busiest postcodes.")
 
     ranked_codes = sorted((c for c in codes if codes[c][0] + codes[c][1] >= 100),
                           key=lambda c: -codes[c][1] / (codes[c][0] + codes[c][1]))
     share = lambda c: round(100 * codes[c][1] / (codes[c][0] + codes[c][1]))
     places = {d["d"]: d["name"] for s in TOWNS for d in json.loads((news.REPORTS / "town" / (s + ".json")).read_text())["dists"]}
-    line = lambda c: "[{}, {}](/house-prices/{}): {}%".format(c, places[c], c.lower(), share(c))
+    code_bar = lambda c, hi: bar("{} {}".format(c, places[c]), share(c), "{}%".format(share(c)), "/house-prices/" + c.lower(), hi)
+    hot = chart([code_bar(c, True) for c in ranked_codes[:3]], "Busiest")
+    cold = chart([code_bar(c, False) for c in ranked_codes[::-1][:3]], "Quietest")
+    scale = max(r["value"] for r in hot["rows"])
+    hot["max"] = cold["max"] = scale
 
-    sections = [{"id": "week", "heading": "The market this week", "blocks": [
-        {"p": "On {} we counted **{:,} homes for sale** across the {} postcodes we follow in eight towns and cities, with another {:,} under offer. So {}% of the homes on the market have a buyer.{}".format(
-            long_date(day), everything["for_sale"], N_CODES, everything["under_offer"], everything["offer_pct"], change)},
-        {"p": "**{}** has the largest share under offer at {}%, and {} the smallest at {}%. At the current pace it would take {:.1f} months to sell every home now for sale in {}, against {:.1f} months in {}.".format(
-            name(top), towns[top]["offer_pct"], name(low), towns[low]["offer_pct"], towns[fast]["months"], name(fast), towns[slow]["months"], name(slow))},
-        {"table": {"head": head, "rows": rows}},
-        {"note": "Under offer means a sale has been agreed but not completed. Months of stock is the number of homes for sale divided by the average number sold each month: the lower it is, the faster homes are selling. The Birmingham figures cover its eight busiest postcodes, not the whole city.", "title": "How to read the table"},
-    ]}]
-    sections.append({"id": "postcodes", "heading": "Where homes are finding buyers", "blocks": [
-        {"p": "Towns hide big differences. These are the five postcodes with the largest share of homes under offer this week, and the five with the smallest, counting only postcodes with at least 100 homes on the market."},
-        {"p": "**Largest share under offer**"},
-        {"list": [line(c) for c in ranked_codes[:5]]},
-        {"p": "**Smallest share under offer**"},
-        {"list": [line(c) for c in ranked_codes[::-1][:5]]},
-    ]})
-    mrow = lambda label, k: [label, "{:.2f}%".format(m[k][0]), signed2(m[k][1]), signed2(m[k][2])]
-    sections.append({"id": "mortgages", "heading": "Mortgage rates this week", "blocks": [
-        {"p": week["mortgage_text"]},
-        {"table": {"head": ["Average fixed rate", long_date(dt.date.fromisoformat(m["date"])), "Change on the week", "Change on the year"],
-                   "rows": [mrow("Two-year", "two"), mrow("Five-year", "five"),
-                            mrow("Two-year, 10% deposit", "two_90"), mrow("Two-year, 40% deposit", "two_60")]}},
-    ]})
+    # What the average two-year fix costs a month on a 200,000 repayment loan over 25 years, now and a year ago.
+    def monthly(rate, loan=200000, years=25):
+        i = rate / 1200
+        return loan * i / (1 - (1 + i) ** (-12 * years))
+    now_pay, then_pay = monthly(m["two"][0]), monthly(round(m["two"][0] - m["two"][2], 2))
 
     f = json.loads((news.REPORTS / "town" / (week["focus"] + ".json")).read_text())
     y, mo, _ = news.ymd(f["latest"])
     upto = "{} {}".format(news.MONTHS[mo - 1], y)
-    types = [x for x in f["types"] if x["n"] >= 20]
-    sections.append({"id": "focus", "heading": "Town in focus: " + f["name"], "blocks": [
-        {"p": "Homes in {n} sold for a typical price of **{p}** in the 12 months to the end of {u}, {c} on the year before, across {k:,} sales recorded by HM Land Registry.".format(
-            n=f["name"], p=gbp(f["med"]), u=upto, c=pct(f["chg"]), k=f["n"])},
-        {"table": {"head": ["Type of home", "Typical sold price", "Change in a year", "Sales"],
-                   "rows": [[news.TYPE[x["t"]], gbp(x["med"]), signed(x["chg"]), "{:,}".format(x["n"])] for x in types]}},
-        {"p": week["focus_text"] + " The [full {} report](/house-prices/{}) has the charts and street prices.".format(f["name"], week["focus"])},
-    ]})
-    sections.append({"id": "selling", "heading": "What it means if you are selling", "blocks": [
-        {"list": week["selling"]},
-        {"p": "Start with an [instant valuation](/instant-valuation), or [book a free visit](/sell#form) and we will give you a figure based on what has sold near you."},
-    ]})
+    types = sorted((x for x in f["types"] if x["n"] >= 20), key=lambda x: -x["med"])
+    focus = chart([bar(news.TYPE[x["t"]], x["med"], gbp(x["med"]), None, False, signed(x["chg"]) + " in a year") for x in types],
+                  note="Typical sold prices, 12 months to the end of {}, HM Land Registry.{}".format(
+                      upto, " " + week["focus_note"] if week.get("focus_note") else ""))
+
+    sections = [
+        {"id": "week", "heading": head["towns"], "blocks": [
+            {"p": lead}, {"list": as_list(town_chart), "bars": [town_chart]}]},
+        {"id": "speed", "heading": head["speed"], "blocks": [
+            {"p": "**{}** is quickest: about {:.1f} months to sell everything now for sale. **{}** is slowest, at {:.1f} months.".format(
+                name(fast), towns[fast]["months"], name(slow), towns[slow]["months"]),
+             "stats": [{"value": "{:.1f}".format(towns[fast]["months"]), "label": "months in {}, the quickest".format(name(fast)), "hi": True},
+                       {"value": "{:.1f}".format(towns[slow]["months"]), "label": "months in {}, the slowest".format(name(slow))}],
+             "note_text": "How long it would take to sell every home now for sale at the current pace."}]},
+        {"id": "postcodes", "heading": head["postcodes"], "blocks": [
+            {"list": ["Busiest: " + ", ".join(as_list(hot)), "Quietest: " + ", ".join(as_list(cold))], "bars": [hot, cold]}]},
+        {"id": "mortgages", "heading": head["mortgages"].replace("{gap}", gbp(round(now_pay) - round(then_pay))), "blocks": [
+            {"p": "A £200,000 mortgage at the average two-year fixed rate costs about **{} a month**, against {} a year ago.".format(gbp(now_pay), gbp(then_pay)),
+             "stats": [{"value": gbp(now_pay), "label": "a month now, at {:.2f}%".format(m["two"][0]), "hi": True},
+                       {"value": gbp(then_pay), "label": "a month a year ago, at {:.2f}%".format(m["two"][0] - m["two"][2])}],
+             "note_text": "£200,000 repayment mortgage over 25 years, at the average two-year fixed rate."},
+            {"p": week["mortgage_text"]}]},
+        {"id": "focus", "heading": head["focus"], "blocks": [
+            {"p": "**Town in focus.** The typical home sold for **{}**, {} in a year. [See the full report](/house-prices/{}).".format(gbp(f["med"]), pct(f["chg"]), week["focus"])},
+            {"list": as_list(focus), "bars": [focus]}]},
+        {"id": "selling", "heading": head["selling"], "blocks": [
+            {"list": week["selling"]},
+            {"p": "[Get an instant valuation](/instant-valuation) or [book a free visit](/sell#form)."}]},
+    ]
 
     slug = "midlands-property-market-report-{}-{}-{}".format(day.day, news.MONTHS[day.month - 1].lower(), day.year)
     art = {
         "slug": slug,
-        "title": "Midlands property market report: " + long_date(day),
+        "report": True,
+        "title": week["headline"],
         "seo_title": "Midlands property market report: " + long_date(day),
         "description": "Homes for sale, share under offer and mortgage rates in Stoke-on-Trent, Birmingham, Wolverhampton and five more towns. Week of {}.".format(long_date(day)),
         "area": "Staffordshire and the Midlands", "category": "Weekly market report",
         "keyword": "Midlands property market report",
         "summary": week["summary"],
-        "key_facts": [
-            {"value": "{:,}".format(everything["for_sale"]), "label": "Homes for sale", "note": "{} postcodes, {}".format(N_CODES, long_date(day))},
-            {"value": "{}%".format(everything["offer_pct"]), "label": "Homes under offer", "note": "Share of homes on the market"},
-            {"value": name(top), "label": "Largest share under offer", "note": "{}% have a buyer".format(towns[top]["offer_pct"])},
-            {"value": "{:.2f}%".format(m["two"][0]), "label": "Average two-year fixed mortgage", "note": long_date(dt.date.fromisoformat(m["date"]))},
-        ],
         "sections": sections,
-        "faq": [
-            {"q": "Where do these figures come from?", "a": "We look up each postcode on the day shown and add the results up by town. Homes for sale, under offer and monthly sales come from PropertyData. Sold prices come from HM Land Registry, and mortgage averages from Rightmove."},
-            {"q": "How often is this report published?", "a": "Every week. Each report keeps its date and is not changed afterwards, so you can compare one week with another."},
-        ],
         "related": [{"title": "House prices by town and postcode", "href": "/market-reports"},
                     {"title": "{} house price report".format(f["name"]), "href": "/house-prices/" + week["focus"]},
                     {"title": "Instant valuation", "href": "/instant-valuation"},
@@ -175,10 +185,6 @@ def build(week):
         pid, alt = news.PHOTO[top]
         art["image"] = {"url": "https://images.unsplash.com/photo-{}?w=1600&q=75&auto=format&fit=crop".format(pid), "alt": alt}
     return art, snap
-
-
-def signed2(c):
-    return "No change" if c == 0 else ("+" if c > 0 else "-") + "{:.2f} points".format(abs(c))
 
 
 if __name__ == "__main__":
