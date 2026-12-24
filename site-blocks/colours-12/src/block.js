@@ -71,8 +71,12 @@ const C12_FOLLOW = [
   ["YouTube", "https://www.youtube.com/@AssuredEstates", '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>'],
   ["X", "https://x.com/assuredestates1", '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>']
 ];
-const c12Follow = s => s.replace(/(<div class="po2-so[^"]*" aria-label="Follow us")>(?:<(span|a) class="po2-so-i(?: [^"]*)?"[^>]*><svg[\s\S]*?<\/svg><\/\2>)+<\/div>/g, (m, a) => a.replace(' aria-label', ' role="group" aria-label') + ">" +
-  C12_FOLLOW.map(([n, u, d]) => '<a class="po2-so-i" href="' + u + '" target="_blank" rel="noopener" aria-label="Assured Estates on ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + "</svg></a>").join("") + "</div>");
+const C12_FOLLOWS = C12_FOLLOW.map(([n, u, d]) => '<a class="po2-so-i" href="' + u + '" target="_blank" rel="noopener" aria-label="Assured Estates on ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + "</svg></a>").join("") + "</div>";
+function c12Follow(s) {
+  const end = '</div></div><nav class="aef-cols" aria-label="Footer">'; // the "page not found" page has no row yet
+  if (!s.includes('<div class="po2-so"')) return s.replace(end, () => '</div><div class="po2-so" role="group" aria-label="Follow us">' + C12_FOLLOWS + end.slice(6));
+  return s.replace(/(<div class="po2-so[^"]*" )(aria-label="Follow us">)(?:<(span|a) class="po2-so-i(?: [^"]*)?"[^>]*><svg[\s\S]*?<\/svg><\/\3>)+<\/div>/g, (m, a, l) => a + 'role="group" ' + l + C12_FOLLOWS);
+}
 function c12Page(s, p, ua) {
   s = c12Gavel(c12Menu(c12(s))).replace(/<(?:link|script)\b[^>]*>/g, t => t.replace(/((?:href|src)=")(\/[^"]+)"/, (m, a, u) => a + c12Bust(u) + '"'))
     .replace(/(\.src=")(\/_[^"]+\.js[^"]*)"/g, (m, a, u) => a + c12Bust(u) + '"');

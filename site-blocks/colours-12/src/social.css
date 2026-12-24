@@ -16,7 +16,7 @@ N .c12-soc-g a:hover img{transform:scale(1.03)}
 N .c12-soc-v:after{content:"";position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#23262B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.8v10.4l8.4-5.2z'/%3E%3C/svg%3E") center/20px no-repeat}
 N .c12-soc-g small{display:block;margin-top:10px;font-size:14px;color:#5C6067}
 @media (max-width:960px){N .c12-soc{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:44px;padding-top:34px}}
-@media (max-width:600px){N .c12-soc-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 6px;scroll-padding-left:24px;scrollbar-width:none}
+@media (max-width:600px){N .c12-soc-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding-left:18px;scrollbar-width:none}
 N .c12-soc-g::-webkit-scrollbar{display:none}
 N .c12-soc-g li{scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){N .c12-soc-i img{transition:none}N .c12-soc-g a:hover img{transform:none}}
