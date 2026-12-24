@@ -1,0 +1,53 @@
+{
+ "path": "/guides/",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "gq",
+  "gr",
+  "gd-res",
+  "gd-find",
+  "gd-three",
+  "gd-sum",
+  "gd-top",
+  "sx-bar",
+  "sx-end",
+  "auction-basics",
+  "buying",
+  "selling",
+  "selling-situations",
+  "legal-checks",
+  "finance-and-tax",
+  "commercial-land-and-property-types"
+ ],
+ "drop": ["plr3-css"],
+ "title": "Property Guides: Selling, Buying and Auctions",
+ "meta": [
+  "<meta name=\"description\" content=\"Free, plain-English guides to selling, buying and property auctions in Staffordshire and the Midlands.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/guides/\">",
+  "<meta property=\"og:title\" content=\"Property Guides: Selling, Buying and Auctions\">",
+  "<meta property=\"og:description\" content=\"Free, plain-English guides to selling, buying and property auctions in Staffordshire and the Midlands.\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/guides/\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og/guides.jpg?v=1\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og/guides.jpg?v=1\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https://assuredestates.co.uk/guides/#page\",\"url\":\"https://assuredestates.co.uk/guides/\",\"name\":\"Property guides: selling, buying and auctions | Assured Estates\",\"description\":\"Free, plain-English guides to selling, buying and property auctions in Staffordshire and the Midlands.\",\"inLanguage\":\"en-GB\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Guides\",\"item\":\"https://assuredestates.co.uk/guides/\"}]}]}</script>"
+ ],
+ "noscriptCss": ""
+}
