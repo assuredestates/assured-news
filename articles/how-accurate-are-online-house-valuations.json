@@ -1,0 +1,350 @@
+{
+  "slug": "how-accurate-are-online-house-valuations",
+  "title": "How accurate are online house valuations? We tested 49,442 sales",
+  "seo_title": "How accurate are online house valuations? 49,442 sales tested",
+  "description": "We compared 49,442 Midlands home sales with the middle price of similar homes nearby. Only one in three sold within 10% of it. Results for 20 areas.",
+  "area": "Staffordshire and the Midlands",
+  "category": "Selling",
+  "keyword": "how accurate are online house valuations",
+  "summary": "Many quick valuations start from what similar homes nearby have sold for. We tested that starting point on 49,442 homes sold across Staffordshire and the Midlands in the 12 months to October 2026. Only one in three sold within 10% of it, and the typical gap was £39,500.",
+  "key_facts": [
+    {
+      "value": "33.9%",
+      "label": "Sold within 10% of the local middle price",
+      "note": "49,442 resales, 12 months to October 2026"
+    },
+    {
+      "value": "£39,500",
+      "label": "Typical gap between the two",
+      "note": "Half of homes were further out than this"
+    },
+    {
+      "value": "40.0%",
+      "label": "Were more than 20% out",
+      "note": "Too high or too low"
+    },
+    {
+      "value": "44.2%",
+      "label": "Within 10% when we used the same street",
+      "note": "18,125 homes with enough sales on the street"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "A figure based only on your postcode and type of home is a starting point, not a valuation. Across Staffordshire and the Midlands, 33.9% of homes sold within 10% of the middle price of the same type of home nearby. Another 40.0% sold for a price that was more than 20% away from it."
+        },
+        {
+          "p": "The typical gap was £39,500. That is enough to put a home in front of the wrong buyers, or to sell it for less than it could have fetched."
+        }
+      ]
+    },
+    {
+      "id": "by-type",
+      "heading": "Which homes are hardest to estimate",
+      "blocks": [
+        {
+          "p": "Semi-detached homes were the easiest to estimate from a postcode, because neighbouring semis tend to be alike. Detached homes were the hardest. They vary most in size, plot and age, and the typical gap was £74,000."
+        },
+        {
+          "table": {
+            "head": [
+              "Type of home",
+              "Sold within 10%",
+              "More than 20% out",
+              "Typical gap",
+              "Homes tested"
+            ],
+            "rows": [
+              [
+                "Semi-detached",
+                "37.4%",
+                "34.4%",
+                "£35,000",
+                "18,447"
+              ],
+              [
+                "Terraced",
+                "35.8%",
+                "37.6%",
+                "£30,000",
+                "13,387"
+              ],
+              [
+                "Flat or maisonette",
+                "30.2%",
+                "47.2%",
+                "£26,000",
+                "4,446"
+              ],
+              [
+                "Detached",
+                "28.3%",
+                "47.8%",
+                "£74,000",
+                "13,162"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "by-area",
+      "heading": "Results for 20 council areas",
+      "blocks": [
+        {
+          "p": "Redditch came out as the most predictable of these 20 areas, with 41.3% of homes selling within 10% of the local middle price, followed by Tamworth at 40.9%. Shropshire was the least predictable, at 28.9%. Areas with many villages and one-off homes are harder to estimate than towns with streets of similar houses."
+        },
+        {
+          "table": {
+            "head": [
+              "Council area",
+              "Sold within 10%",
+              "Typical gap",
+              "Homes tested"
+            ],
+            "rows": [
+              [
+                "Redditch",
+                "41.3%",
+                "£31,500",
+                "824"
+              ],
+              [
+                "Tamworth",
+                "40.9%",
+                "£30,500",
+                "866"
+              ],
+              [
+                "Nuneaton and Bedworth",
+                "39.1%",
+                "£30,000",
+                "1,237"
+              ],
+              [
+                "Worcester",
+                "37.9%",
+                "£35,000",
+                "1,133"
+              ],
+              [
+                "Walsall",
+                "37.5%",
+                "£33,000",
+                "2,013"
+              ],
+              [
+                "Cannock Chase",
+                "37.0%",
+                "£32,500",
+                "1,043"
+              ],
+              [
+                "Sandwell",
+                "36.9%",
+                "£30,000",
+                "1,803"
+              ],
+              [
+                "Dudley",
+                "36.9%",
+                "£33,750",
+                "2,746"
+              ],
+              [
+                "Wolverhampton",
+                "36.2%",
+                "£32,500",
+                "1,621"
+              ],
+              [
+                "Coventry",
+                "36.1%",
+                "£32,500",
+                "2,504"
+              ],
+              [
+                "Telford and Wrekin",
+                "35.9%",
+                "£35,000",
+                "1,676"
+              ],
+              [
+                "Rugby",
+                "35.0%",
+                "£42,500",
+                "1,213"
+              ],
+              [
+                "Stafford",
+                "34.4%",
+                "£42,000",
+                "1,505"
+              ],
+              [
+                "Birmingham",
+                "34.4%",
+                "£37,000",
+                "6,785"
+              ],
+              [
+                "Newcastle-under-Lyme",
+                "34.2%",
+                "£32,000",
+                "1,270"
+              ],
+              [
+                "Solihull",
+                "33.8%",
+                "£50,000",
+                "2,275"
+              ],
+              [
+                "Stoke-on-Trent",
+                "32.4%",
+                "£27,000",
+                "2,149"
+              ],
+              [
+                "Lichfield",
+                "30.2%",
+                "£55,000",
+                "1,204"
+              ],
+              [
+                "Bromsgrove",
+                "29.8%",
+                "£57,500",
+                "1,045"
+              ],
+              [
+                "Shropshire",
+                "28.9%",
+                "£51,500",
+                "3,593"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-street",
+      "heading": "Does looking at the same street help?",
+      "blocks": [
+        {
+          "p": "Yes, but less than you might expect. For 18,125 homes there were at least three earlier sales of the same type on the same street within two years. Using those, 44.2% sold within 10% of the middle price, and the typical gap fell to £28,000."
+        },
+        {
+          "p": "So more than half of homes still sold for a price over 10% away from the middle price on their own street. The rest of the difference comes from things sold prices do not show."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What a postcode cannot see",
+      "blocks": [
+        {
+          "list": [
+            "Size. Two semis on one road can differ by a loft room and a rear extension.",
+            "Condition. A new kitchen, a damp wall or an old boiler all change what buyers offer.",
+            "The plot. Parking, garden size and which way the garden faces.",
+            "The lease. A short lease on a flat can take a large amount off the price.",
+            "The exact position. A main road, a school gate or a view can matter more than the postcode."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "heading": "How to use an online estimate well",
+      "blocks": [
+        {
+          "steps": [
+            "Treat the figure as a range, and look at the top and bottom of it as well as the middle.",
+            "Check the sold prices behind it. Look for homes of the same type and a similar size, sold in the last year.",
+            "Adjust for what makes yours different, such as an extension or work that needs doing.",
+            "Have the home valued in person before you set an asking price."
+          ]
+        },
+        {
+          "p": "Our own [instant online valuation](/instant-valuation) also works from nearby sold prices, so the same limits apply to it. That is why it shows a range, and why we follow it with a free visit and a [written valuation](/book-a-valuation) within 72 hours of that visit."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "How we did the test",
+      "blocks": [
+        {
+          "p": "We used HM Land Registry Price Paid Data for Staffordshire, Stoke-on-Trent, the West Midlands county, Warwickshire, Worcestershire, Shropshire and Telford and Wrekin. We took every standard sale of an existing house or flat from 1 November 2025 to 30 October 2026, leaving out new builds."
+        },
+        {
+          "p": "For each sale we worked out the middle price of the same type of home in the same postcode sector (for example ST4 5) over the 12 months before it sold. We left new builds out of those too, and needed at least five earlier sales, which gave 49,442 homes out of 50,615. We then compared that middle price with what the home sold for. The typical gap is the median difference, ignoring whether it was too high or too low."
+        },
+        {
+          "p": "This tests a simple postcode figure. It is not a test of any named website or valuation tool, and tools that also use floor area or a home's own sale history may do better. Recent months will change a little as more sales are registered."
+        },
+        {
+          "p": "You are welcome to use these figures. Please credit Assured Estates with a link to this page. For your own town or postcode, email enquiries@assuredestates.co.uk."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How accurate is an online house valuation?",
+      "a": "It depends on the data behind it. In our test of 49,442 Midlands sales, a figure based only on postcode sector and type of home was within 10% of the sold price for 33.9% of homes."
+    },
+    {
+      "q": "Is an online valuation good enough to set an asking price?",
+      "a": "No. It is a useful first look, but it cannot see size, condition or the plot. Have the home valued in person before you choose an asking price."
+    },
+    {
+      "q": "Can I use an online estimate for probate?",
+      "a": "It is better not to. Probate needs the open market value on the date of death, and the executors are responsible for the figure. Ask for a written valuation, or a RICS valuer where inheritance tax is likely to be due."
+    }
+  ],
+  "related": [
+    {
+      "title": "Instant online valuation",
+      "href": "/instant-valuation"
+    },
+    {
+      "title": "Book a free valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Probate valuation of a house",
+      "href": "/probate-valuation"
+    },
+    {
+      "title": "House price reports by town and postcode",
+      "href": "/market-reports"
+    },
+    {
+      "title": "Sold prices on your street",
+      "href": "/price-guide"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data, sales registered to the end of October 2026 (contains HM Land Registry data, Crown copyright, Open Government Licence v3.0)",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+    },
+    {
+      "name": "HM Land Registry: about the Price Paid Data",
+      "url": "https://www.gov.uk/guidance/about-the-price-paid-data"
+    },
+    {
+      "name": "GOV.UK: Open Government Licence v3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "publish_now": true
+}
