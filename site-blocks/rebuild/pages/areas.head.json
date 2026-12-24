@@ -1,0 +1,44 @@
+{
+ "path": "/areas",
+ "htmlClass": "",
+ "shared": [],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "ar-ws",
+  "atp-towns",
+  "aap-areas",
+  "ar-q",
+  "ar-res"
+ ],
+ "drop": [
+  "cleg-css",
+  "plr3-css"
+ ],
+ "title": "Areas we cover: Staffordshire and the Midlands",
+ "meta": [
+  "<meta name=\"description\" content=\"Areas we cover across Staffordshire and the Midlands, with local sold prices and every fee published.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/areas\">",
+  "<meta property=\"og:title\" content=\"Areas we cover: Staffordshire and the Midlands\">",
+  "<meta property=\"og:description\" content=\"Areas we cover across Staffordshire and the Midlands, with local sold prices and every fee published.\">",
+  "<meta property=\"og:type\" content=\"article\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/areas\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"RealEstateAgent\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"telephone\":\"+441218150208\",\"email\":\"enquiries@assuredestates.co.uk\",\"description\":\"Assured Estates sells homes across Stoke-on-Trent, Birmingham, Solihull, Coventry, Wolverhampton, Walsall, Staffordshire and Warwickshire for 1.2%, no sale no fee.\",\"areaServed\":[\"Stoke-on-Trent\",\"Birmingham\",\"Solihull\",\"Coventry\",\"Wolverhampton\",\"Walsall\",\"Staffordshire\",\"Warwickshire\",{\"@type\":\"AdministrativeArea\",\"name\":\"Worcestershire\"},{\"@type\":\"AdministrativeArea\",\"name\":\"Shropshire\"}],\"@id\":\"https://assuredestates.co.uk/#org\",\"sameAs\":[\"https://www.instagram.com/assured.estates/\",\"https://www.tiktok.com/@assured.estates\",\"https://www.linkedin.com/company/147104509/\",\"https://www.facebook.com/profile.php?id=61597239700481\"]}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Areas we cover\",\"item\":\"https://assuredestates.co.uk/areas\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
