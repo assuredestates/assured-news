@@ -46,6 +46,12 @@
 //   /ae-data/reviews                 our Google review score, once there are enough reviews (Places API, reviews.js)
 //   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
 //   /ae-data/newhomes                new homes: sold price and cost to build per sq ft in 22 towns (PropertyData; about 70 credits a month)
+//   /ae-data/bb/street?d=&s=         broadband at each of a street's postcodes (Ofcom Connected Nations 2026, bbpc.js)
+//   /ae-data/bb/pc?pc=               broadband at one postcode, with its district's average
+//   /ae-data/bb/place?p=<page>       broadband across a district or place (the postcodes where homes have sold)
+//   /ae-data/planapps/street?d=&s=   the 10 nearest planning applications to a street in the last two years (PropertyData;
+//                                    asked only when a visitor presses the button; PLAN_DAY lookups a day, default 2)
+//   /ae-data/planapps/pc?pc=         the same for a postcode we cover (planning applications topic page)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
 //   /book-a-valuation                the valuation visit booking page (Google Calendar embed, see booking.js)
 //   /local-data, /local-data/<topic> topic pages: schools, stations, crime, air quality, mortgage rates, commercial
@@ -60,7 +66,7 @@
 import { topicRoute, primaryHtml, TOPIC_ROOT } from "./topics.js";
 import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
-import { json, fromOurSite, allowance } from "./util.js";
+import { json, fromOurSite, allowance, cleanPostcode } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor, nhsFor, censusFor } from "./area.js";
 import { planningForStreet } from "./planning.js";
 import { noiseForStreet } from "./noise.js";
@@ -85,7 +91,9 @@ import { home, streetCounts, cleanDistrict } from "./epc.js";
 import { lhaAll, ltTown, hmoForHome, lhaForPostcode, roomsFor, rentEstimate } from "./lettings.js";
 import { soldForHome } from "./soldhome.js";
 import { areaCheck } from "./areacheck.js";
-import { placeForPath, streetInfo } from "./sitedata.js";
+import { placeForPath, streetInfo, dataJson } from "./sitedata.js";
+import { bbForStreet, bbForPostcode, bbForPlace, bbDistrict } from "./bbpc.js";
+import { planForStreet, planForPostcode } from "./planapps.js";
 
 // /ae-data/site.js version tag (worked out once per running copy; the file only changes with settings or a deploy).
 let siteTag = null;
@@ -96,7 +104,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor", "bbpc", "planapps", "glance", "buycalc"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -156,7 +164,7 @@ async function handle(request, env, ctx) {
   }
 
   if (path === "/ae-data/health") {
-    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, ocm: !!env.OCM_KEY, kv: !!env.AD });
+    return json({ on: partsOn(env), epc: !!env.EPC_TOKEN, ofcom: !!env.OFCOM_KEY, ideal: !!env.IDEAL_KEY, pd: !!env.PROPERTYDATA_KEY, ch: !!env.CH_KEY, places: !!env.PLACES_KEY, ocm: !!env.OCM_KEY, kv: !!env.AD, bbpc: !!(env.AD && (await bbDistrict(env, "B1"))) });
   }
 
   if (path === "/ae-data/rates.json") {
@@ -292,6 +300,47 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = path === "/ae-data/sqf/street" ? await sqfForStreet(env, d, s, info.name, info.postcodes) : await hmoForStreet(env, d, s, info.name, info.postcodes);
     return json(v, 200, v.none ? 3600 : v.pending ? 600 : 21600);
+  }
+
+  // Broadband for a street's postcodes, one postcode, or a district / place (Ofcom Connected Nations, bbpc.js; free).
+  if (path === "/ae-data/bb/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await bbForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 3600 : 86400);
+  }
+  if (path === "/ae-data/bb/pc") {
+    const v = await bbForPostcode(env, q("pc"));
+    return json(v, v.why === "pc" ? 400 : 200, v.why === "pc" ? 0 : 86400);
+  }
+  if (path === "/ae-data/bb/place") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await bbForPlace(env, place);
+    return json(v, 200, v.none ? 3600 : 86400);
+  }
+
+  // Planning applications near a street or a postcode (our data supplier, planapps.js; 1 credit a lookup, PLAN_DAY).
+  if (path === "/ae-data/planapps/street" || path === "/ae-data/planapps/pc") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (path === "/ae-data/planapps/pc") {
+      const pc = cleanPostcode(q("pc"));
+      if (!pc) return json({ none: true, why: "pc" }, 400);
+      const idx = await dataJson(env, "reports/index.json");
+      if (!idx || !(idx.districts || []).some((x) => x.d === pc.split(" ")[0])) return json({ none: true, why: "area", pc });
+      if (!(await allowance(request, "plan", 12))) return json({ none: true, why: "limit" }, 429);
+      const v = await planForPostcode(env, pc);
+      return json(v, 200, v.pending ? 0 : 3600);
+    }
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    if (!(await allowance(request, "plan", 12))) return json({ none: true, why: "limit" }, 429);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await planForStreet(env, d, s, info.name, info.postcodes);
+    return json(v, 200, v.pending ? 0 : 3600);
   }
 
   if (path === "/ae-data/ctax/street") {
