@@ -172,12 +172,12 @@ html:not(.sx-js) .sx-t{pointer-events:none}
 }
 /* /auctions only: everything below starts with ax- */
 #rb-page .sx :is(h1,h2,h3,.ax-date b,.ax-no,.ax-gp b,.ax-r1 b,.ax-r2 b,.ax-out b,.ax-f>b,.ax-f>b small,.sx-net b,.sx-pound,.sx-pound span,.sx-pound input){font-family:var(--serif,Fraunces,Georgia,serif)!important}
-.ax-sub{border-bottom:1px solid #D8DDE2}
-.aup-bar{display:flex;align-items:center;gap:6px;padding:8px 0;background:#fff}
-#rb-page .aup-bar b{background:#1E2328;color:#fff;font:600 12px/1 DM Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px 12px;margin-right:8px}
-#rb-page .aup-bar a{font:600 14.5px/1 DM Sans,sans-serif;color:#1E2328;padding:15px 12px;white-space:nowrap}
-#rb-page .aup-bar a:hover{background:#EEF1F4}
-#rb-page .aup-bar a.on{background:#1E2328;color:#fff}
+.ax-sub{border-bottom:1px solid #D8DDE2;background:#fff}
+.aup-bar{display:flex;align-items:stretch;gap:0 28px}
+#rb-page .aup-bar b{align-self:center;font:400 23px/1 var(--serif,Fraunces,Georgia,serif)!important;letter-spacing:-.01em;color:#1E2328;padding-right:28px;border-right:1px solid #D8DDE2}
+#rb-page .aup-bar a{display:flex;align-items:center;min-height:60px;font:500 15px/1 DM Sans,sans-serif;color:#56606A;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+#rb-page .aup-bar a:hover{color:#1E2328;border-bottom-color:#D8DDE2}
+#rb-page .aup-bar a.on{color:#1E2328;font-weight:700;border-bottom-color:#F47B20}
 .aup-bar .sp{flex:1}
 #rb-page .sx a.ax-b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;padding:8px 28px;background:#fff;border:1px solid #1E2328;color:#1E2328;font-size:16px;font-weight:700;line-height:1.2;text-align:center;transition:background .2s,color .2s}
 #rb-page .sx a.ax-b:hover{background:#1E2328;color:#fff}
@@ -357,7 +357,7 @@ html:not(.sx-js) .sx-t{pointer-events:none}
 #rb-page .sx .ax-nl a:hover{border-color:#1E2328}
 .sx-end{border-top:0}.sx-acts{flex-wrap:wrap}
 @media (max-width:1240px) and (min-width:901px){
-#rb-page .aup-bar a{padding:15px 9px;font-size:14px}
+.aup-bar{gap:0 20px}#rb-page .aup-bar b{padding-right:20px}#rb-page .aup-bar a{font-size:14.5px}
 .sx-hero .sx-say{flex:0 1 540px}
 .sx .ax-date{min-width:290px;padding:24px;margin-right:80px}.sx .sx-end .sx-acts{padding-right:80px}.ax-date b{font-size:56px}
 .ax-way ol{gap:0 20px}
@@ -367,11 +367,12 @@ html:not(.sx-js) .sx-t{pointer-events:none}
 }
 @media (max-width:900px){
 .ax-sub .sx-in{padding:0}
-.aup-bar{overflow-x:auto;scrollbar-width:none;padding:6px 20px;gap:2px}
+.ax-sub{position:relative}
+.ax-sub:after{content:"";position:absolute;right:0;top:0;bottom:1px;width:44px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}
+.aup-bar{overflow-x:auto;scrollbar-width:none;padding:0 44px 0 20px;gap:0 24px}
 .aup-bar::-webkit-scrollbar{display:none}
-.aup-bar .sp{display:none}
-#rb-page .aup-bar b{flex:none;padding:16px 10px;margin-right:4px;font-size:11.5px}
-#rb-page .aup-bar a{flex:none;font-size:15px;padding:15px 12px}
+.aup-bar .sp,#rb-page .aup-bar b{display:none}
+#rb-page .aup-bar a{flex:none;min-height:52px;font-size:15px;margin:0}
 .sx-hero .sx-bg{height:clamp(150px,25vh,240px);object-position:50% 50%}
 .sx-hero h1{font-size:clamp(29px,8.8vw,56px);line-height:1.06;margin:22px 0 0}
 .sx-hero-in{display:flex;padding-bottom:28px}

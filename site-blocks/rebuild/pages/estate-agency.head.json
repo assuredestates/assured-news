@@ -1,0 +1,39 @@
+{
+ "path": "/estate-agency",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "px-how"
+ ],
+ "drop": [],
+ "title": "Estate Agency: Sell on the Open Market, Every Fee Published",
+ "meta": [
+  "<meta name=\"description\" content=\"Sell your home on the open market with every fee published and no sale, no fee. Free written valuation within 72 hours of our visit.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/estate-agency\">",
+  "<meta property=\"og:title\" content=\"Estate Agency: Sell on the Open Market, Every Fee Published\">",
+  "<meta property=\"og:description\" content=\"Sell your home on the open market with every fee published and no sale, no fee. Free written valuation within 72 hours of our visit.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/estate-agency\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Estate agency\",\"url\":\"https://assuredestates.co.uk/estate-agency\",\"description\":\"Sell your home on the open market with Assured Estates for 1.2%, no sale no fee. Free written valuation within 72 hours of our visit, across Staffordshire and the Midlands.\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"email\":\"enquiries@assuredestates.co.uk\",\"telephone\":\"+441218150208\"}}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Estate agency\",\"item\":\"https://assuredestates.co.uk/estate-agency\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
