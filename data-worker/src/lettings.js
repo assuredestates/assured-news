@@ -4,9 +4,9 @@
 //     (Valuation Office Agency / DWP, published 30 January 2026, Open Government Licence). They are the same rates as
 //     April 2024: the government kept them frozen. Update LHA and LHA_YEAR when new rates are published (each January).
 //   How quickly homes let: PropertyData /demand-rent for each lettings town (1 credit, kept 55 days in KV; daily cap
-//     LT_DAY, default 25). Only the figures are kept, nothing goes in the public repository.
+//     LT_DAY, default 2). Only the figures are kept, nothing goes in the public repository.
 //   HMO licence check for a visitor's own address: PropertyData /national-hmo-register for the postcode (1 credit,
-//     kept 55 days in KV; daily cap LT_HMO_DAY, default 25). The visitor learns only whether their own address is on
+//     kept 55 days in KV; daily cap LT_HMO_DAY, default 2). The visitor learns only whether their own address is on
 //     the register (with its end date and the most people allowed) and how many licensed HMOs are nearby. Licence
 //     holders' names and other addresses never leave this Worker.
 import { kvGet, kvPut, isFresh, cleanPostcode, fetchWithTimeout } from "./util.js";
@@ -111,7 +111,7 @@ async function ltTownBase(env, slug, fetchImpl) {
   if (isFresh(rec, KEEP)) { if (rec.v && !rec.v.none) out.demand = rec.v; return out; }
   if (!env.PROPERTYDATA_KEY) return out;
   for (const ask of ["town=" + encodeURIComponent(t[2]), "postcode=" + encodeURIComponent(t[3])]) {
-    if (!(await spendDay(env, "lt", "LT_DAY"))) { if (rec && rec.v && !rec.v.none) out.demand = rec.v; return out; }
+    if (!(await spendDay(env, "lt", "LT_DAY", 2))) { if (rec && rec.v && !rec.v.none) out.demand = rec.v; return out; }
     const j = await pdGet(env, "demand-rent?" + ask, fetchImpl);
     if (!j) break;
     const v = parseDemand(j);
@@ -186,7 +186,7 @@ export async function hmoForHome(env, pcIn, typed, fetchImpl) {
   let slim = isFresh(rec, KEEP) ? rec.v : null;
   if (!slim) {
     if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-    if (!(await spendDay(env, "lthmo", "LT_HMO_DAY"))) return { none: true, why: "later" };
+    if (!(await spendDay(env, "lthmo", "LT_HMO_DAY", 2))) return { none: true, why: "later" };
     const j = await pdGet(env, "national-hmo-register?postcode=" + encodeURIComponent(pc) + "&results=10", fetchImpl);
     if (j && j.status === "error" && /X07/.test(String(j.code || ""))) return { none: true, why: "postcode" };
     slim = slimHmo(j);
@@ -295,7 +295,7 @@ export async function roomsFor(env, district, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, KEEP)) return rec.v;
   if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-  if (!(await spendDay(env, "ltrooms", "LT_ROOMS_DAY", 3))) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
+  if (!(await spendDay(env, "ltrooms", "LT_ROOMS_DAY", 2))) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
   const j = await pdGet(env, "rents-hmo?postcode=" + encodeURIComponent(d), fetchImpl);
   const v = parseRooms(j);
   if (v) { v.d = d; v.at = new Date().toISOString().slice(0, 10); await kvPut(env, key, v, KEEP); return v; }
@@ -347,7 +347,7 @@ export async function rentEstimate(env, q, epcLookup, fetchImpl) {
   const out = (est) => ({ pc, week: est, month: Math.round((est * 52) / 12), used: r.p, areaFrom: r.areaFrom, ageFrom: r.ageFrom, band: epc && epc.band ? epc.band : "" });
   if (isFresh(rec, KEEP) && rec.v && rec.v.est) return out(rec.v.est);
   if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-  if (!(await spendDay(env, "ltrv", "LT_RV_DAY", 5))) return { none: true, why: "later" };
+  if (!(await spendDay(env, "ltrv", "LT_RV_DAY", 2))) return { none: true, why: "later" };
   const qs = Object.entries(Object.assign({ postcode: pc }, r.p)).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
   const j = await pdGet(env, "valuation-rent?" + qs, fetchImpl);
   const est = j && j.status === "success" && j.result && isFinite(j.result.estimate) ? Math.round(j.result.estimate) : 0;

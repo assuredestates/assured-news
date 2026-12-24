@@ -3749,7 +3749,7 @@ async function forStreet(env, kind, capVar, key, postcodes, ask, parse, fetchImp
   const pcs2 = (postcodes || []).map(cleanPostcode).filter(Boolean).slice(0, 2);
   if (!pcs2.length) return { none: true };
   for (const pc of pcs2) {
-    if (!await spendDay(env, kind, capVar)) return { pending: true };
+    if (!await spendDay(env, kind, capVar, 2)) return { pending: true };
     const j = await pdGet(env, ask(pc), fetchImpl);
     if (j && j.status === "error" && /X07/.test(String(j.code || ""))) continue;
     if (!j || j.status !== "success") return { pending: true };
@@ -3938,7 +3938,7 @@ function parseCtax(j) {
   return { council: String(j.council || ""), year: String(j.year || ""), charges, homes };
 }
 async function spend(env) {
-  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "20" : env.CTAX_DAY, 10) || 0);
+  const cap = Math.max(0, parseInt(env.CTAX_DAY == null ? "4" : env.CTAX_DAY, 10) || 0);
   const key = "ctax:day:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
   const rec = await kvGet(env, key);
   const n = rec && typeof rec.v === "number" ? rec.v : 0;
@@ -4609,7 +4609,7 @@ async function ltTownBase(env, slug, fetchImpl) {
   }
   if (!env.PROPERTYDATA_KEY) return out;
   for (const ask of ["town=" + encodeURIComponent(t[2]), "postcode=" + encodeURIComponent(t[3])]) {
-    if (!await spendDay(env, "lt", "LT_DAY")) {
+    if (!await spendDay(env, "lt", "LT_DAY", 2)) {
       if (rec && rec.v && !rec.v.none) out.demand = rec.v;
       return out;
     }
@@ -4683,7 +4683,7 @@ async function hmoForHome(env, pcIn, typed, fetchImpl) {
   let slim = isFresh(rec, KEEP4) ? rec.v : null;
   if (!slim) {
     if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-    if (!await spendDay(env, "lthmo", "LT_HMO_DAY")) return { none: true, why: "later" };
+    if (!await spendDay(env, "lthmo", "LT_HMO_DAY", 2)) return { none: true, why: "later" };
     const j = await pdGet2(env, "national-hmo-register?postcode=" + encodeURIComponent(pc) + "&results=10", fetchImpl);
     if (j && j.status === "error" && /X07/.test(String(j.code || ""))) return { none: true, why: "postcode" };
     slim = slimHmo(j);
@@ -4792,7 +4792,7 @@ async function roomsFor(env, district, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, KEEP4)) return rec.v;
   if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-  if (!await spendDay(env, "ltrooms", "LT_ROOMS_DAY", 3)) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
+  if (!await spendDay(env, "ltrooms", "LT_ROOMS_DAY", 2)) return rec && rec.v && !rec.v.none ? rec.v : { none: true, why: "later" };
   const j = await pdGet2(env, "rents-hmo?postcode=" + encodeURIComponent(d), fetchImpl);
   const v = parseRooms(j);
   if (v) {
@@ -4855,7 +4855,7 @@ async function rentEstimate(env, q, epcLookup, fetchImpl) {
   const out = (est2) => ({ pc, week: est2, month: Math.round(est2 * 52 / 12), used: r.p, areaFrom: r.areaFrom, ageFrom: r.ageFrom, band: epc && epc.band ? epc.band : "" });
   if (isFresh(rec, KEEP4) && rec.v && rec.v.est) return out(rec.v.est);
   if (!env.PROPERTYDATA_KEY) return { none: true, why: "off" };
-  if (!await spendDay(env, "ltrv", "LT_RV_DAY", 5)) return { none: true, why: "later" };
+  if (!await spendDay(env, "ltrv", "LT_RV_DAY", 2)) return { none: true, why: "later" };
   const qs = Object.entries(Object.assign({ postcode: pc }, r.p)).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
   const j = await pdGet2(env, "valuation-rent?" + qs, fetchImpl);
   const est = j && j.status === "success" && j.result && isFinite(j.result.estimate) ? Math.round(j.result.estimate) : 0;

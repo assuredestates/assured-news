@@ -4,7 +4,7 @@
 //   shared houses: /national-hmo-register for the same postcode (the 10 nearest homes on councils' HMO licence registers).
 // PropertyData's terms let us keep a reply at most 60 days and not republish it as a dataset, so only a small summary
 // (no addresses, no names) is kept in KV for 55 days, and nothing goes in the public repository. Credits are shared
-// with the report pages and council tax, so each kind stops at a daily cap (SQF_DAY, HMO_DAY; default 10 each).
+// with the report pages and council tax, so each kind stops at a daily cap (SQF_DAY, HMO_DAY; default 2 each since 24 Dec 2026, to make the 2,000 monthly credits last).
 import { fetchWithTimeout, kvGet, kvPut, isFresh, cleanPostcode, median } from "./util.js";
 
 export const PD_BASE = "https://api.propertydata.co.uk/";
@@ -98,7 +98,7 @@ async function forStreet(env, kind, capVar, key, postcodes, ask, parse, fetchImp
   const pcs = (postcodes || []).map(cleanPostcode).filter(Boolean).slice(0, 2);
   if (!pcs.length) return { none: true };
   for (const pc of pcs) {
-    if (!(await spendDay(env, kind, capVar))) return { pending: true };
+    if (!(await spendDay(env, kind, capVar, 2))) return { pending: true };
     const j = await pdGet(env, ask(pc), fetchImpl);
     if (j && j.status === "error" && /X07/.test(String(j.code || ""))) continue; // postcode not known: try the next
     if (!j || j.status !== "success") return { pending: true }; // rate limit or a hiccup: try again another day
