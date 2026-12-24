@@ -261,6 +261,7 @@ html{scroll-padding-bottom:90px}
 .kx-homes div{height:104px}
 .kx-homes i{height:58px;left:26%;width:56%}
 .kx-homes span{left:0;width:100%;top:calc(100% + 18px);font-size:14px}
+.kx-homes .kx-hol small{white-space:normal;width:min-content}
 .kx-str u{height:96px;top:8px}
 .kx .kx-next{display:block;margin:66px 0 0}
 .kx-next li{padding:16px 0 18px}
