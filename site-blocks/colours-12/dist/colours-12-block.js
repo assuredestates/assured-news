@@ -86,14 +86,14 @@ const C12_IC = {
   book: '<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h8M8 11h6"/>', calc: '<rect x="5" y="3" width="14" height="18"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5"/>', pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>' };
 // address, small title, line on the photo, button, photo, icon, heading, line under it
 const C12_LET = [
-  ["/lettings", "Lettings", "Our lettings service is launching soon", "Register your interest", "1689867373120-355ce130d485", "key", "Lettings", "Launching soon. Register your interest"],
+  ["/lettings", "Lettings", "Our lettings service is launching soon", "Register your interest", "1744782351841-9cc6b86a5add", "key", "Lettings", "Launching soon. Register your interest"],
   ["/lettings/rental-valuation", "Rental valuation", "What rent could your property get?", "Find out", "1633505899118-4ca6bd143043", "pound", "What rent could I get?", "Local rents and a free rental valuation"],
-  ["/lettings#calculators", "Landlord calculators", "Letting fees, yield and tax on rent", "Open the calculators", "1732721176814-c0bc82db3971", "calc", "Landlord calculators", "Letting fees, yield and tax on rent"],
-  ["/lettings/guides", "Landlord guides", "Rules, licences and tax, explained", "Read the guides", "1592405747869-6da5c742b1ab", "book", "Landlord guides", "Rules, licences and tax, explained"],
-  ["/lettings#areas", "Areas", "The towns our lettings service will cover", "See the areas", "1584132214649-86e5d5f185c9", "pin", "Areas we'll cover", "Local rents and rules, town by town"],
+  ["/lettings#calculators", "Landlord calculators", "Yield, tenant income and tax", "Open the calculators", "1668930185267-1f3c19851b5b", "calc", "Landlord calculators", "Yield, tenant income and tax"],
+  ["/lettings/guides", "Landlord guides", "Rules, licences and tax, explained", "Read the guides", "1642522029691-029b5a432954", "book", "Landlord guides", "Rules, licences and tax, explained"],
+  ["/lettings#areas", "Areas", "The towns our lettings service will cover", "See the areas", "1774156720905-11b4f15b284d", "pin", "Areas we'll cover", "Local rents and rules, town by town"],
 ];
 const c12Desk = () => '<div class="nv-i c12-let"><a class="nv-h" href="/lettings">Lettings<i></i></a><div class="nv-p"><div class="nv-ls">' + C12_LET.map(x => '<a class="nv-l" href="' + x[0] + '" data-b="' + x[3] + '" data-img="' + x[4] + '" data-k="' + x[1] + '" data-t="' + x[2] + '"><span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + C12_IC[x[5]] + '</svg></span><span><strong>' + x[6] + '</strong><em>' + x[7] + '</em></span></a>').join("") +
-  '</div><a class="nv-f" href="/lettings"><img src="https://images.unsplash.com/photo-1689867373120-355ce130d485?auto=format&fit=crop&w=640&h=760&q=70" alt="" loading="lazy"><span><small>Lettings</small><strong>Have a property to let?</strong><b>Register your interest \u2192</b></span></a></div></div>';
+  '</div><a class="nv-f" href="/lettings"><img src="https://images.unsplash.com/photo-1744782351841-9cc6b86a5add?auto=format&fit=crop&w=640&h=760&q=70" alt="" loading="lazy"><span><small>Lettings</small><strong>Have a property to let?</strong><b>Register your interest \u2192</b></span></a></div></div>';
 const c12Phone = () => '<li><details><summary><small>03</small>Lettings<b aria-hidden="true"></b></summary><div>' + C12_LET.map(x => '<a href="' + x[0] + '">' + (x[0] === "/lettings" ? "Lettings, launching soon" : x[6]) + '</a>').join("") + '</div></details></li>';
 function c12Menu(s) {
   // desktop
