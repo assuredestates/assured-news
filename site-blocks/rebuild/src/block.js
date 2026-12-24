@@ -70,6 +70,27 @@ function rbBuild(frame, pg) {
   if (rbCount(out, "<h1") !== 1 || rbCount(head, "<title>") !== 1 || rbCount(out, 'rel="canonical"') !== 1) throw new Error("one of each");
   return out;
 }
+// UK photographs on /how-we-market-commercial (the owner's request, 24 December 2026) until that page is rebuilt here.
+// Each line: [old photo, new photo, old description, new description]. A photo that is not found stays as it is.
+const RB_PHOTOS = {
+  "/how-we-market-commercial": [
+    ["1542081403278-ba5973c25c7a", "1716754556574-c91856d1d2f3", "An empty office floor with windows along two sides", "A modern office building with rounded corners at sunset"],
+    ["1785308269633-d4df5e40f942", "1698961969406-ef3eeda488fa", "A bright, empty office with white walls and a row of windows", "A glass office building behind a row of trees"],
+    ["1775163024488-e88e4a71179f", "1732984641029-1f3a0a68a4a6", "Two people going through paperwork at a table", "A long red-brick building with four floors of white windows"],
+    ["1713947503717-b5b1deec8a0d", "1692641995732-1dd3dabbcd31", "A man checking paperwork at a laptop in an office", "The corner of a modern stone and brick building under a blue sky"],
+    ["1758304481643-6fdd6864b895", "1721503440838-6a3a96d21084", "Industrial units with flat roofs seen from above", "A row of colourful shops with flats above, seen from the air"],
+  ],
+};
+async function rbPhotos(request, env, ctx, inner, list) {
+  const res = await inner.fetch(request, env, ctx);
+  if (!res || res.status !== 200 || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  let t = await res.text();
+  for (const [o, n, oa, na] of list) if (t.includes(o) && t.includes('alt="' + oa + '"')) t = t.split(o).join(n).split('alt="' + oa + '"').join('alt="' + na + '"');
+  const hd = new Headers(res.headers), lk = hd.get("link");
+  ["content-length", "etag"].forEach((k) => hd.delete(k));
+  if (lk) hd.set("link", list.reduce((x, [o, n]) => x.split(o).join(n), lk));
+  return new Response(t, { status: 200, headers: hd });
+}
 async function rbFetch(request, env, ctx, inner) {
   let path = "";
   try { path = new URL(request.url).pathname; } catch (e) { return inner.fetch(request, env, ctx); }
@@ -79,6 +100,7 @@ async function rbFetch(request, env, ctx, inner) {
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return new Response(request.method === "HEAD" ? null : u8, { status: 200, headers: { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
   }
+  if (request.method === "GET" && Object.prototype.hasOwnProperty.call(RB_PHOTOS, path)) return rbPhotos(request, env, ctx, inner, RB_PHOTOS[path]);
   if (request.method !== "GET" || !Object.prototype.hasOwnProperty.call(RB_PAGES, path) || RB_SWITCH[path] !== true) return inner.fetch(request, env, ctx);
   try {
     const u = new URL(request.url); u.pathname = RB_FRAME; u.search = "";
