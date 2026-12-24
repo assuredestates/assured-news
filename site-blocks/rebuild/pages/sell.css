@@ -90,7 +90,7 @@ html.sx-js body #rb-page .sx #form.sx-on2 p.plv-cw{display:none}
 .sx-ph{flex:0 0 100%;display:block;position:relative;height:clamp(290px,31vw,450px);overflow:hidden;margin:0 0 18px}
 .sx-ph img{transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
 .sx-sold a:hover img{transform:scale(1.03)}
-.sx-w6 .sx-ph{height:clamp(240px,21vw,300px)}
+.sx-w6 .sx-ph{height:auto;aspect-ratio:4/3}
 .sx-w5 img{object-position:35% 50%}
 .sx-sky img{object-position:50% 0}
 .sx .sx-ph em{position:absolute;left:0;bottom:0;background:#fff;color:#1E2328;font-style:normal;font-size:14px;font-weight:700;line-height:1.15;padding:12px 20px 2px 0}
@@ -104,10 +104,10 @@ html.sx-js body #rb-page .sx #form.sx-on2 p.plv-cw{display:none}
 .sx-mos>div{min-width:0;min-height:0;overflow:hidden;position:relative}
 .sx-mos img{position:absolute;inset:0}
 .sx-m1{grid-row:span 2;aspect-ratio:3/2}
-.sx-m1 img{transform:scale(1.06);transform-origin:100% 60%}
+.sx-m1 img{object-position:50% 45%}
 .sx-m3{background:#EEF1F4}
 /* the plan, close enough to read the rooms */
-.sx .sx-m3 img{object-fit:contain;mix-blend-mode:multiply;background:none;transform:scale(1.17);transform-origin:46% 57%}
+.sx .sx-m3 img{object-fit:contain;mix-blend-mode:multiply;background:none;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);filter:brightness(1.07)}
 .sx-inc{display:grid;grid-template-columns:1fr 1.1fr 1.3fr 1.6fr;gap:32px;padding:36px 0 0!important}
 .sx-inc dt{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
 .sx-inc dd{font-size:16px;line-height:1.5;color:#56606A}
@@ -269,7 +269,7 @@ html:has(#form.sx-on2) .ae-chat-tip{display:none!important}
 .sx-sold ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scroll-padding:0 20px;scrollbar-width:none}
 .sx-sold ul::-webkit-scrollbar{display:none}
 .sx-sold li{flex:0 0 86%;scroll-snap-align:start}
-.sx-ph,.sx-w6 .sx-ph{height:auto;aspect-ratio:5/4;margin-bottom:14px}
+.sx-ph,.sx-w6 .sx-ph{height:auto;aspect-ratio:4/3;margin-bottom:14px}
 .sx-sold b{font-size:32px}
 .sx-sold li a{column-gap:16px}
 .sx-sold strong{font-size:16px}
