@@ -35,6 +35,10 @@
 //   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day),
 //                                    or the council's yearly charges for each band until we have them ("la")
 //   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
+//   /ae-data/lt/lha[?pc=]            Local Housing Allowance rates for the rate areas in our five counties, or the rate
+//                                    area of one postcode (official outlines, lha.gen.js; lettings.js)
+//   /ae-data/lt/town?t=<slug>        a lettings town page's rate area + how quickly homes let there (PropertyData; LT_DAY)
+//   /ae-data/hmo/home?pc=&a=         is a visitor's own address on the council's HMO licence register (PropertyData; LT_HMO_DAY)
 //   /ae-data/reviews                 our Google review score, once there are enough reviews (Places API, reviews.js)
 //   /ae-data/comrents                typical commercial asking rents in 8 towns (PropertyData; 24 credits a month)
 //   /ae-data/health                  which keys are set (true/false only) and which parts are switched on
@@ -72,6 +76,7 @@ import { getRates } from "./rates.js";
 import { evFor } from "./ev.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
+import { lhaAll, ltTown, hmoForHome, lhaForPostcode } from "./lettings.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 
 // /ae-data/site.js version tag (worked out once per running copy; the file only changes with settings or a deploy).
@@ -83,7 +88,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -299,6 +304,23 @@ async function handle(request, env, ctx) {
     if (!fromOurSite(request)) return json({ none: true }, 403);
     if (!(await allowance(request, "ctax", 10))) return json({ none: true, why: "limit" }, 429);
     return json(await ctaxForHome(env, q("pc"), q("a")));
+  }
+
+  if (path === "/ae-data/lt/lha") {
+    if (!url.searchParams.get("pc")) return json(lhaAll(), 200, 86400);
+    if (!(await allowance(request, "ltlha", 200))) return json({ none: true, why: "limit" }, 429);
+    const v = await lhaForPostcode(env, q("pc"));
+    return json(v, 200, v.why === "input" ? 0 : 86400);
+  }
+  if (path === "/ae-data/lt/town") {
+    const v = await ltTown(env, q("t").toLowerCase());
+    if (!v) return json({ none: true }, 404, 3600);
+    return json(v, 200, v.demand ? 21600 : 900);
+  }
+  if (path === "/ae-data/hmo/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "lthmo", 15))) return json({ none: true, why: "limit" }, 429);
+    return json(await hmoForHome(env, q("pc"), q("a")));
   }
 
   if (path === "/ae-data/comrents") {

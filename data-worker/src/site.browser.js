@@ -130,6 +130,28 @@
       ".ae-ac li.ae-ac-note{cursor:default;font-size:12.5px;color:#5b6570;background:none}",
       ".ae-acw{position:relative}",
       "@media (max-width:560px){.ae-home:not(#ae-x){grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px}.ae-home .ae-badge:not(#ae-x){width:48px;height:48px;font-size:28px}}",
+      // Landlord tools (lettings pages): the page's own form fields and buttons (aec-) inside a soft box.
+      ".ae-ltc{padding-top:8px}section.ae-ltc{margin:64px auto 0;padding:0 32px}",
+      ".ae-ltc-in{background:#FBF7F2;border:1px solid #E2DDD6;padding:34px}",
+      ".ae-ltc-in h2:not(#ae-x){margin:0 0 8px}.ae-ltc-in>p:not(#ae-x){margin:0 0 20px;max-width:660px}",
+      ".ae-ltf{display:grid;grid-template-columns:1fr 1.6fr auto;gap:16px;align-items:end}.ae-ltf .aec-b{white-space:nowrap}",
+      ".ae-ltf .aec-ff{position:relative}",
+      "p.ae-ltm:not(#ae-x){margin:14px 0 0;color:#B3261E;font-weight:600}",
+      ".ae-ltr{margin-top:24px;padding-top:24px;border-top:1px solid #E1D4C3;outline:0}p.ae-ltw:not(#ae-x){margin:0;color:#5C6067}",
+      ".ae-ltg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      ".ae-ltk{background:#fff;border:1px solid #E2DDD6;padding:18px 18px 14px;position:relative}",
+      ".ae-ltk-h{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5C6067;margin:0 0 8px}",
+      ".ae-ltk-v{font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;color:#23262B;margin:0 0 10px;padding-right:56px}",
+      ".ae-ltk p:not(#ae-x){margin:0 0 8px;font-size:14.5px;line-height:1.5}",
+      ".ae-ltb{position:absolute;top:16px;right:16px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}",
+      ".ae-ltb-c{background:#FBF7F2;color:#23262B;border:1px solid #E2DDD6}",
+      ".ae-lhf{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0 4px}.ae-lhf .aec-ff{flex:1 1 200px;max-width:260px}.ae-lhf .aec-b{white-space:nowrap}",
+      ".ae-lhrow{display:flex;gap:24px;align-items:end;flex-wrap:wrap}.ae-lhrow .ae-lhf{margin:6px 0 4px}.ae-ltl .ae-lhs{flex:1 1 220px;max-width:300px;margin:6px 0 4px}.ae-ltl .ae-lhs select{width:100%}",
+      ".ae-lhl{margin-top:12px}.ae-lhl p:not(#ae-x){margin:0 0 6px}",
+      "@media(max-width:640px){.ae-lhf .aec-ff,.ae-ltl .ae-lhs{max-width:none;flex-basis:100%}.ae-lhf .aec-b{width:100%}}",
+      "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
+      "@media (max-width:640px){section.ae-ltc{margin-top:44px;padding:0 18px}}",
+      "@media (max-width:560px){.ae-ltc-in{padding:24px 18px}.ae-ltf{grid-template-columns:minmax(0,1fr)}.ae-ltf .aec-b{width:100%;white-space:normal}}",
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -1290,6 +1312,219 @@
     });
   }
 
+  // ---------- Landlord tools on the lettings pages ----------
+  // Each tool fills a placeholder the page provides (<div data-ae-lt="check|lha|town"></div>), or, on the pages
+  // below, puts itself in a fixed place. Nothing else on the page changes.
+  var LT_CHECK_AT = {
+    "/lettings": ["after", "main section#calculators"],
+    "/lettings/rental-valuation": ["after", "main section.lrg"],
+    "/lettings/guides/epc-rules-landlords-2030": ["before", "main h2#questions"],
+    "/lettings/guides/birmingham-landlord-licensing-selective-hmo": ["before", "main h2#questions"],
+    "/lettings/guides/stafford-newcastle-under-lyme-hmo-rules": ["before", "main h2#questions"],
+  };
+  var LT_LHA_AT = { "/lettings/guides/renting-to-tenants-benefits-children": ["before", "main h2#questions"] };
+  function ltSpot(kind, table) {
+    var ph = D.querySelector('[data-ae-lt="' + kind + '"]:not([data-ae-done])');
+    if (ph) { ph.setAttribute("data-ae-done", "1"); W["__aeLt" + kind] = 1; return { ph: ph }; }
+    var at = table[PATH];
+    if (!at || W["__aeLt" + kind]) return null;
+    var el = D.querySelector(at[1]);
+    if (!el) return null;
+    W["__aeLt" + kind] = 1;
+    return { el: el, how: at[0] };
+  }
+  // Put a finished block in its place: a whole section after another section, or a block inside a guide's column.
+  function ltPlace(spot, inner, cls) {
+    var box;
+    if (spot.ph) { box = D.createElement("div"); box.className = "ae-d " + cls; spot.ph.appendChild(box); }
+    else if (spot.how === "after") { box = D.createElement("section"); box.className = "aec-w ae-d " + cls; spot.el.parentNode.insertBefore(box, spot.el.nextSibling); }
+    else { box = D.createElement("div"); box.className = "ae-d " + cls; spot.el.parentNode.insertBefore(box, spot.el); }
+    box.innerHTML = inner;
+    return box;
+  }
+  function ltMoney(v) { return "£" + (v % 1 ? v.toFixed(2) : n0(v)); }
+  var LT_BEDS = ["Room in a shared house", "1 bedroom", "2 bedrooms", "3 bedrooms", "4 bedrooms"];
+  function lhaList(r) {
+    return '<ul class="ae-st" aria-label="Most Universal Credit counts towards rent each month">' + r.map(function (v, i) {
+      return "<li><span>" + LT_BEDS[i] + "</span><b>" + ltMoney(v) + " a month</b></li>";
+    }).join("") + "</ul>";
+  }
+  function lhaSrc(year) {
+    return '<p class="ae-src">Local Housing Allowance, the monthly Universal Credit rates for ' + esc(year) + ". Housing benefit uses the same rates worked out by the week. " +
+      "The shared room rate applies to most single tenants under 35, and a tenant's own award can be lower. Rate areas don't always follow town or council boundaries: " +
+      '<a href="https://lha-direct.voa.gov.uk/search.aspx" rel="noopener" target="_blank">check an address on LHA Direct</a>. Source: Valuation Office Agency and DWP. Open Government Licence.</p>';
+  }
+
+  // The rate-area answer for a postcode, drawn into a holder: the area, any neighbour within 150 m, the rates.
+  function lhaForm(id) {
+    return '<form class="ae-lhf" novalidate><div class="aec-ff"><label for="' + id + '-pc">Check a postcode</label><input id="' + id + '-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example WS13 6EU"></div>' +
+      '<button class="aec-b aec-b1" type="submit">Show its rates</button></form><p class="ae-ltm" role="alert" hidden></p>';
+  }
+  function lhaWire(box, show) {
+    var f = box.querySelector(".ae-lhf"), msg = box.querySelector(".ae-lhf + .ae-ltm");
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = f.querySelector("input").value.trim().toUpperCase();
+      msg.hidden = true;
+      if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { msg.textContent = "Please enter the full postcode, for example WS13 6EU."; msg.hidden = false; return; }
+      getJson("/ae-data/lt/lha?pc=" + encodeURIComponent(pc)).then(function (v) {
+        if (!v || v.none) {
+          msg.textContent = v && v.why === "outside" ? "That postcode is outside the area these rates cover. You can check it on LHA Direct." : "We couldn't find that postcode. Please check it and try again.";
+          msg.hidden = false; return;
+        }
+        show("<p><b>" + esc(v.pc) + "</b> is in the <b>" + esc(v.area) + "</b> rate area." + (v.edge ? " It is close to the edge of " + v.edge.map(esc).join(" and ") + ", so check the exact address on LHA Direct." : "") + "</p>" + lhaList(v.r), v);
+        track("LHA postcode");
+      });
+    });
+  }
+
+  function doLtCheck() {
+    var spot = ltSpot("check", LT_CHECK_AT);
+    if (!spot) return;
+    var id = "ae-lt" + Math.random().toString(36).slice(2, 7);
+    var h = '<div class="ae-ltc-in"><h2 id="' + id + '-t">Check a property you let</h2>' +
+      "<p>Its energy rating against the letting rules, its council tax band, and whether it is on the council's licence register for shared houses (HMOs). Free, and no name needed.</p>" +
+      '<form class="ae-ltf" novalidate aria-labelledby="' + id + '-t">' +
+      '<div class="aec-ff"><label for="' + id + '-pc">Postcode</label><input id="' + id + '-pc" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="9"></div>' +
+      '<div class="aec-ff"><label for="' + id + '-a">House number and street</label><input id="' + id + '-a" name="address" autocomplete="address-line1" placeholder="For example 12 High Street"></div>' +
+      '<button class="aec-b aec-b1" type="submit">Check this property</button></form>' +
+      '<p class="ae-ltm" role="alert" hidden></p><div class="ae-ltr" tabindex="-1" hidden></div></div>';
+    var box = ltPlace(spot, h, "ae-ltc");
+    var f = box.querySelector("form"), msg = box.querySelector(".ae-ltm"), out = box.querySelector(".ae-ltr");
+    soon(); // lets the address finder attach to the new box
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = f.querySelector('input[name="postcode"]').value.trim().toUpperCase(), ai = f.querySelector('input[name="address"]');
+      var a = ai.value.trim(), u = ai.getAttribute("data-ae-uprn") || "";
+      msg.hidden = true;
+      if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { msg.textContent = "Please enter the full postcode, for example WS13 6EU."; msg.hidden = false; return; }
+      if (!/\d/.test(a) && !u) { msg.textContent = "Please add the house or flat number and the street, or pick the address from the list."; msg.hidden = false; return; }
+      out.hidden = false;
+      out.innerHTML = '<p class="ae-ltw">Checking the registers…</p>';
+      var qs = "pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(a);
+      Promise.all([
+        getJson("/ae-data/epc/home?" + qs + "&u=" + encodeURIComponent(u)),
+        getJson("/ae-data/ctax/home?" + qs),
+        getJson("/ae-data/hmo/home?" + qs),
+      ]).then(function (r) {
+        out.innerHTML = '<div class="ae-ltg">' + ltEpc(r[0]) + ltCtax(r[1]) + ltHmo(r[2]) + "</div>" +
+          '<p class="ae-src">Energy ratings from the government\'s EPC register. Council tax bands from the Valuation Office Agency, with council charges for two adults, via PropertyData. HMO licences from councils\' registers, via PropertyData, which can be a few months behind. We don\'t keep the address you type. A guide, not legal advice.</p>';
+        try { out.focus({ preventScroll: true }); } catch (x) {}
+        track("Landlord check");
+      });
+    });
+  }
+  function ltCard(head, big, lines, badge) {
+    return '<div class="ae-ltk"><div class="ae-ltk-h">' + head + "</div>" + (badge || "") + '<div class="ae-ltk-v">' + big + "</div>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") + "</div>";
+  }
+  function ltEpc(e) {
+    var gov = '<a href="https://www.gov.uk/find-energy-certificate" rel="noopener" target="_blank">find it on GOV.UK</a>';
+    if (!e || (!e.band && e.why !== "notfound" && e.why !== "several")) return ltCard("Energy rating", "Not checked", ["We couldn't reach the register just now. You can " + gov + "."]);
+    if (e.why === "several") return ltCard("Energy rating", "More than one match", ["Several certificates fit that address. Pick it from the list as you type, or " + gov + "."]);
+    if (!e.band) return ltCard("Energy rating", "No certificate found", ["We couldn't match a certificate to this address. You need a valid one, rated E or better, before you advertise the home or start a tenancy. If it has one, " + gov + "."]);
+    var b = e.band, L = [];
+    L.push(e.expired ? "<b>The certificate ran out in " + monthYear(e.until) + ".</b> You need a valid one before you advertise the home or start a new tenancy." : "Certificate valid until " + monthYear(e.until) + ".");
+    if (b === "F" || b === "G") L.push("<b>Below the legal minimum.</b> Since April 2020 a home rated F or G can't be let, to a new or an existing tenant, unless an exemption is registered.");
+    else if (b === "D" || b === "E") L.push("<b>Meets today's minimum of E.</b> Under the government's plan, every rented home must reach C by 1 October 2030, with spending capped at £10,000 a home.");
+    else L.push("<b>Meets today's minimum, and the C planned for 2030.</b> Under the plan, a C or better on a certificate made before 1 October 2029 counts until that certificate runs out." + (e.until && e.until < "2030-10-01" && !e.expired ? " This one runs out in " + monthYear(e.until) + "." : ""));
+    if (e.potential && e.potential !== b && "ABCDEFG".indexOf(e.potential) < "ABCDEFG".indexOf(b)) L.push("The certificate says it could reach " + e.potential + " with the improvements it lists.");
+    if (e.cert) L.push('<a href="https://find-energy-certificate.service.gov.uk/energy-certificate/' + encodeURIComponent(e.cert) + '" target="_blank" rel="noopener">See the certificate on GOV.UK</a>');
+    var badge = '<div class="ae-ltb" style="background:' + BAND_COL[b] + ";color:" + BAND_INK[b] + '" aria-hidden="true">' + b + "</div>";
+    return ltCard("Energy rating", "Rated " + b, L, badge);
+  }
+  function ltCtax(c) {
+    var gov = '<a href="https://www.gov.uk/council-tax-bands" rel="noopener" target="_blank">check the band on GOV.UK</a>';
+    var tail = "Tenants usually pay it. You pay while the home is empty, and for most shared houses let room by room.";
+    if (!c || c.none) return ltCard("Council tax", "Not checked", ["We couldn't look this up just now. You can " + gov + "."]);
+    var keys = Object.keys(c.bands || {}).sort(), band = c.band || (keys.length === 1 ? keys[0] : "");
+    if (band) {
+      var L = [];
+      if (!c.band) L.push("Every home we found at this postcode is in band " + esc(band) + ".");
+      if (c.charges && c.charges[band]) L.push("About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.");
+      L.push(tail);
+      return ltCard("Council tax", "Band " + esc(band), L, '<div class="ae-ltb ae-ltb-c" aria-hidden="true">' + esc(band) + "</div>");
+    }
+    if (!keys.length) return ltCard("Council tax", "Not found", ["We couldn't find bands for this postcode. You can " + gov + "."]);
+    return ltCard("Council tax", "Band " + esc(keys[0]) + (keys.length > 1 ? " to " + esc(keys[keys.length - 1]) : ""), ["We couldn't match the exact address, but homes at this postcode are in these bands. You can " + gov + ".", tail]);
+  }
+  function ltHmo(h) {
+    var why = "A licence is needed when five or more people from two or more households share a home. Some councils also license smaller shared houses, or every rented home in certain streets.";
+    if (!h || h.none) return ltCard("HMO licence", "Not checked", ["We couldn't check the register just now. Your council's website has its register."]);
+    var near = h.near ? (h.more ? "At least " : "") + h.near + " licensed shared " + (h.near === 1 ? "house is" : "houses are") + " within a quarter of a mile." : "No licensed shared houses within a quarter of a mile.";
+    if (h.listed === true) {
+      var L = [];
+      if (h.occ) L.push("Licensed for up to <b>" + h.occ + " people</b>.");
+      if (h.until) L.push(h.ended ? "The register shows the licence ended on " + longDate(h.until) + ". Registers are often slow to show renewals, so check with the council." : "Licence runs until " + longDate(h.until) + ".");
+      L.push(near);
+      return ltCard("HMO licence", "On the register", L);
+    }
+    if (h.listed === false) return ltCard("HMO licence", "Not on the register", [why, near]);
+    return ltCard("HMO licence", "Couldn't tell", [h.many ? "There are more than ten licensed shared houses within a few doors, so check the council's own register." : "Add the house number to check the register.", why]);
+  }
+
+  function doLtTown() {
+    var m = /^\/lettings\/letting-agents-([a-z-]+)$/.exec(PATH);
+    var ph = D.querySelector('[data-ae-lt="town"]:not([data-ae-done])');
+    if ((!m && !ph) || (!ph && W.__aeLttown)) return;
+    var before = ph ? null : D.querySelector("main h2#licence") || D.querySelector("main h2#service");
+    if (!ph && !before) return;
+    if (ph) ph.setAttribute("data-ae-done", "1");
+    W.__aeLttown = 1;
+    var slug = ph ? ph.getAttribute("data-town") || (m && m[1]) : m[1];
+    getJson("/ae-data/lt/town?t=" + encodeURIComponent(slug || "")).then(function (t) {
+      if (!t || !t.lha) return;
+      var nm = esc(t.name), h = '<h2 id="housing-benefit">Housing benefit rates in ' + nm + "</h2>";
+      h += "<p>" + nm + " is in the <b>" + esc(t.area) + "</b> rate area. These are the most that Universal Credit counts towards a tenant's rent each month, by the size of home they are allowed. They have been frozen at " + esc(t.since) + " levels, so in many streets they fall short of the asking rent.</p>";
+      h += '<div class="ae-lhl">' + lhaList(t.lha) + "</div>" + lhaForm("ae-lht") + lhaSrc(t.year);
+      var d = t.demand;
+      if (d) {
+        h += '<h2 id="demand">How quickly homes let in ' + nm + "</h2>";
+        h += '<div class="ae-tiles">' +
+          '<div class="ae-tile"><b>' + n0(d.days) + " days</b><span>typical time a home stays advertised</span></div>" +
+          (d.letPct != null && d.forRent ? '<div class="ae-tile"><b>' + n0(d.letPct) + "%</b><span>of the " + n0(d.forRent) + " homes advertised are already let agreed</span></div>" : "") +
+          (d.perMonth ? '<div class="ae-tile"><b>' + n0(d.perMonth) + "</b><span>homes let a month, roughly</span></div>" : "") +
+          (d.months ? '<div class="ae-tile"><b>' + (+d.months).toFixed(1) + " months</b><span>to let every advertised home at that pace</span></div>" : "") + "</div>";
+        var rt = String(d.rating || "").toLowerCase();
+        var word = /landlord/.test(rt) ? "Homes are letting quickly: more tenants are looking than there are homes to rent." :
+          /tenant/.test(rt) ? "Tenants have plenty of choice at the moment, so price and presentation matter." :
+          /balanced/.test(rt) ? "Supply and demand are fairly balanced at the moment." : "";
+        if (word) h += "<p>" + word + "</p>";
+        h += '<p class="ae-src">From homes advertised to let on the main property portals ' + (d.by === "town" ? "around the centre of " + nm : "in " + esc(d.by)) + ", " + esc(monthYear(d.at)) + ". Source: PropertyData.</p>";
+      }
+      var box = D.createElement("div");
+      box.className = "ae-d ae-ltt";
+      box.innerHTML = h;
+      if (ph) ph.appendChild(box); else before.parentNode.insertBefore(box, before);
+      lhaWire(box, function (html) { box.querySelector(".ae-lhl").innerHTML = html; });
+      track("Lettings town data");
+    });
+  }
+
+  function doLtLha() {
+    var spot = ltSpot("lha", LT_LHA_AT);
+    if (!spot) return;
+    getJson("/ae-data/lt/lha").then(function (v) {
+      if (!v || !v.groups) return;
+      var id = "ae-lha" + Math.random().toString(36).slice(2, 7), first = v.groups[0].areas[0];
+      var opts = v.groups.map(function (g) {
+        return '<optgroup label="' + esc(g.county) + '">' + g.areas.map(function (a) { return "<option>" + esc(a.name) + "</option>"; }).join("") + "</optgroup>";
+      }).join("");
+      var h = '<h2 id="housing-benefit-rates">Housing benefit rates near you</h2><p>The most that Universal Credit counts towards a tenant\'s rent each month depends on the rate area the home is in. Enter a postcode, or pick an area. The rates have been frozen at ' + esc(v.since) + " levels.</p>" +
+        '<div class="ae-lhrow">' + lhaForm(id) + '<div class="aec-ff ae-lhs"><label for="' + id + '">Or pick a rate area</label><select id="' + id + '">' + opts + "</select></div></div>" +
+        '<div class="ae-lhl"><p>The <b>' + esc(first.name) + "</b> rate area.</p>" + lhaList(first.r) + "</div>" + lhaSrc(v.year);
+      var box = ltPlace(spot, h, "ae-ltl");
+      lhaWire(box, function (html, a) {
+        box.querySelector(".ae-lhl").innerHTML = html;
+        var sel = box.querySelector("select");
+        if ([].some.call(sel.options, function (o) { return o.text === a.area; })) sel.value = a.area;
+      });
+      var all = {};
+      v.groups.forEach(function (g) { g.areas.forEach(function (a) { all[a.name] = a.r; }); });
+      box.querySelector("select").addEventListener("change", function (e) { box.querySelector(".ae-lhl").innerHTML = "<p>The <b>" + esc(e.target.value) + "</b> rate area.</p>" + lhaList(all[e.target.value] || first.r); });
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -1327,6 +1562,7 @@
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
       if (on("comrents")) doComRents();
       if (on("reviews")) doReviews();
+      if (on("lettings")) { doLtCheck(); doLtTown(); doLtLha(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
