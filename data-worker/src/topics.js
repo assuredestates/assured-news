@@ -393,7 +393,7 @@ function comRentsMain(v) {
     const cell = (x) => (x ? "£" + x.toFixed(2) : "<span class=\"tp-na\">Too few adverts</span>");
     h += "<h2>Asking rents" + (v.month ? ", " + esc(monthYear(v.month + "-01")) : "") + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Offices</th><th>Retail</th><th>Industrial</th></tr></thead><tbody>' +
       rows.map((r) => "<tr><td>" + esc(r.town) + "</td><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>").join("") + "</tbody></table></div>";
-    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Source: PropertyData. Refreshed monthly.</p>';
+    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Refreshed monthly.</p>';
   } else {
     h += "<p>The latest figures are being gathered. Please check back shortly.</p>";
   }
