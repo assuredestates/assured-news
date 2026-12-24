@@ -89,6 +89,20 @@
     new MutationObserver(function () { var d = p.querySelector(".gf-done"); if (d && !d.__fh) { d.__fh = 1; setTimeout(function () { show(d); }, 60); setTimeout(function () { show(d); }, 400); } }).observe(p, { childList: true });
   }, true);
 
+  // ---- While sending: a send can take six seconds or more, so a greyed-out button alone looks stuck. The button is
+  // watched from the first press, because some forms only grey it out once the security check answers. Forms that write
+  // their own "Sending..." are left as they are. Only the words change, so an arrow in the button stays.
+  D.addEventListener("submit", function (e) {
+    var f = e.target, b = e.submitter || (f && f.querySelector ? f.querySelector('button[type="submit"]') : null);
+    if (!b || b.tagName !== "BUTTON" || b.fhWatch || !W.MutationObserver) return;
+    var t = [].filter.call(b.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })[0]; if (!t) return;
+    var was = t.nodeValue; b.fhWatch = 1;
+    new MutationObserver(function () {
+      if (!b.contains(t)) return;
+      if (b.disabled) { if (t.nodeValue === was) t.nodeValue = "Sending... "; } else if (t.nodeValue === "Sending... ") t.nodeValue = was;
+    }).observe(b, { attributes: true, attributeFilter: ["disabled"] });
+  }, true);
+
   // ---- Address suggestions: the last line closes the list, so it never stands between a typed address and the button.
   D.addEventListener("click", function (e) {
     var n = e.target && e.target.closest ? e.target.closest(".ae-ac-note") : null; if (!n) return;
