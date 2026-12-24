@@ -3,7 +3,7 @@ const rd = f => fs.readFileSync(new URL('src/' + f, import.meta.url), 'utf8');
 const re = rd('recolour.js').replace(/^\s*\/\/.*\n/gm, '').trim();
 const N = 'html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5)';
 const min = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\bN (?=[.:#a])/g, N + ' ').trim();
-const css = min(rd('theme.css') + '\n' + rd('hero.css')), home = min(rd('home.css'));
+const css = min(rd('theme.css') + '\n' + rd('hero.css') + '\n' + rd('social.css')), home = min(rd('home.css'));
 const js = (re.replace(/^\s+/gm, '') + '\n' + rd('page.js').replace(/\/\*[\s\S]*?\*\//g, '').trim()).replace(/^function c12/, '(function(){function c12') + '})();';
 new Function(js); // stops the build if the page script has a typing mistake
 if (/<\/(style|script)/i.test(css + js + home)) throw new Error('closing tag inside css or js');

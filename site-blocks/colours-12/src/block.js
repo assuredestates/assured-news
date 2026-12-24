@@ -28,6 +28,22 @@ const c12New = (request, p) => {
   const text = !/^image\/(jpeg|png|x-icon)/.test(f[0]), body = text ? f[1] : Uint8Array.from(atob(f[1]), c => c.charCodeAt(0));
   return new Response(request.method === "HEAD" ? null : body, { headers: { "content-type": f[0], "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
 };
+// The "From our social media" row on /news: /social-posts.json is the latest posts already out, /social-posts/<id>.jpg their
+// pictures. Both come from social/site-row/ in the GitHub repo, so a new post needs no Worker deploy: add it to posts.json
+// on main with the time it goes out. Until that folder is on main, the copy at the commit below is used.
+const C12_SOC = ["main", "acce6d2bfbc16b491ac83ed8053bb97c273fc402"].map(r => "https://raw.githubusercontent.com/assuredestates/assured-news/" + r + "/social/site-row/");
+async function c12Social(request, p) {
+  const m = /^\/social-posts(?:\/([a-z0-9]{2,12})\.jpg|\.json)$/.exec(p); if (!m || !/^(GET|HEAD)$/.test(request.method)) return null;
+  const reply = (body, type, age) => new Response(request.method === "HEAD" ? null : body, { headers: { "content-type": type, "cache-control": "public, max-age=" + age, "x-content-type-options": "nosniff" } });
+  for (const base of m[1] ? C12_SOC.slice().reverse() : C12_SOC) try {
+    const r = await fetch(base + (m[1] ? m[1] + ".jpg" : "posts.json"), { headers: { "user-agent": "assuredestates-site" }, cf: { cacheTtl: 600, cacheEverything: true } });
+    if (!r.ok) continue;
+    if (m[1]) return reply(await r.arrayBuffer(), "image/jpeg", 604800);
+    const now = Date.now(), out = (await r.json()).filter(e => Date.parse(e.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 6);
+    return reply(JSON.stringify(out), "application/json; charset=utf-8", 300);
+  } catch (e) { console.log(String(e)); }
+  return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+}
 // Which preview picture a page shows when its link is shared. Pages with a picture of their own (news stories) keep it.
 const c12Share = p => "/og/" + (/^\/lettings/.test(p) ? "lettings" :
   /^\/(auctions|auction-|property-auction|probate-property-auction|traditional-or-cond|bidder-code|how-we-market-auction|guides\/.*(auction|legal-pack|hammer|reserve-price|registering-to-bid|unsold-lots))/.test(p) ? "auctions" :
@@ -54,7 +70,7 @@ function c12Page(s, p, ua) {
 }
 export default Object.assign({}, CO12_INNER, {
   async fetch(request, env, ctx) {
-    const own = C12_ON && c12New(request, new URL(request.url).pathname); if (own) return own;
+    const at = new URL(request.url).pathname, own = C12_ON && (c12New(request, at) || await c12Social(request, at)); if (own) return own;
     const r = await CO12_INNER.fetch(request, env, ctx);
     if (!C12_ON || !r.body || request.method === "HEAD" || r.status === 206) return r;
     const file = c12File(r, new URL(request.url).pathname); if (file) return file;
