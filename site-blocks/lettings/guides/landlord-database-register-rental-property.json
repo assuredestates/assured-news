@@ -244,7 +244,7 @@
   },
   {
    "id": "help",
-   "heading": "Would you like us to do the paperwork?",
+   "heading": "Would you like help with it?",
    "blocks": [
     {
      "service": true
