@@ -98,7 +98,7 @@ const PI_PRIVACY = {
 <li>Stripe, about your card holds and payments;</li>
 <li>property portals such as Rightmove, Zoopla, OnTheMarket, PrimeLocation and home.co.uk, when you enquire through them or they introduce you to us;</li>
 <li>the other side's solicitor or agent, and your own solicitor, broker or lender, during a sale;</li>
-<li>public and property data sources: HM Land Registry, Companies House, the energy performance certificate register, PropertyData (sold prices and council tax bands) and Ideal Postcodes (Royal Mail addresses);</li>
+<li>public and property data sources: HM Land Registry, Companies House, the energy performance certificate register, a property data provider (sold prices and council tax bands) and Ideal Postcodes (Royal Mail addresses);</li>
 <li>anyone who refers you to us, with your agreement.</li>
 </ul>
 <h2 id="l4">Why we use it, and our legal basis</h2>
@@ -172,7 +172,7 @@ const PI_PRIVACY = {
 <li><b>ElevenLabs:</b> website chat. The chat software loads only when you open the chat, and an AI model that ElevenLabs runs for us writes the answers;</li>
 <li><b>WhatsApp (Meta):</b> if you message us there, or we message you about your sale, a property that may suit you, or a review request;</li>
 <li><b>Umami:</b> visit statistics;</li>
-<li><b>PropertyData and Ideal Postcodes:</b> valuation estimates, council tax bands and the address finder. They receive the postcode, address, property type or bedrooms you enter, not your name or contact details;</li>
+<li><b>A property data provider and Ideal Postcodes:</b> valuation estimates, council tax bands and the address finder. They receive the postcode, address, property type or bedrooms you enter, not your name or contact details;</li>
 <li><b>unpkg and Unsplash:</b> they deliver the chat software (when you open the chat) and some of our photos, so they see your internet (IP) address;</li>
 </ul>
 </li>

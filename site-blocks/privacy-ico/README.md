@@ -19,6 +19,9 @@ It makes the new privacy notice and cookie notice true on every page the main Wo
 Switches: `PI_ON` (whole block), `PI_PARTS` (each part), `PF_W8_ID_ON`. Each part fails safe: unknown markup is left
 alone and counted.
 
+Wording rule (Thanby, 24 Dec 2026): the site never names PropertyData; the notice says "a property data provider".
+If `src/legal.js` is ever regenerated, keep that.
+
 ## Build and test
 
     node build.mjs                                   # dist/privacy-ico-block.js (+ length and checksum)
