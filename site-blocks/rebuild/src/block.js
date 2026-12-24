@@ -100,7 +100,7 @@ async function rbPage(request, env, ctx, inner) {
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return new Response(request.method === "HEAD" ? null : u8, { status: 200, headers: { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
   }
-  if (path === RBM_SIGN_PATH && (request.method === "GET" || request.method === "HEAD")) return rbSign(request);
+  if (path.startsWith("/_rb/") && (request.method === "GET" || request.method === "HEAD")) { const sign = rbSign(request, path); if (sign) return sign; }
   if (request.method === "GET" && Object.prototype.hasOwnProperty.call(RB_PHOTOS, path)) { const old = inner; inner = { fetch: (r, e, c) => (r.method === "GET" && new URL(r.url).pathname === path ? rbPhotos(r, e, c, old, RB_PHOTOS[path]) : old.fetch(r, e, c)) }; }
   if (request.method !== "GET" || !Object.prototype.hasOwnProperty.call(RB_PAGES, path) || RB_SWITCH[path] !== true) return inner.fetch(request, env, ctx);
   try {
