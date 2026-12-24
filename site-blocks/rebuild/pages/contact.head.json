@@ -1,0 +1,36 @@
+{
+ "path": "/contact",
+ "htmlClass": "",
+ "shared": [],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "ae-foot",
+  "enquiry",
+  "aec-form",
+  "aec-done"
+ ],
+ "drop": [],
+ "title": "Contact Us: Phone, WhatsApp and Email | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Call us on 0121 815 0208, WhatsApp or email. Open Monday to Saturday, 8am to 6pm. Estate agents covering Staffordshire and the Midlands.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/contact\">",
+  "<meta property=\"og:title\" content=\"Contact Us: Phone, WhatsApp and Email | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Call us on 0121 815 0208, WhatsApp or email. Open Monday to Saturday, 8am to 6pm. Estate agents covering Staffordshire and the Midlands.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/contact\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"RealEstateAgent\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"telephone\":\"+441218150208\",\"email\":\"enquiries@assuredestates.co.uk\",\"openingHoursSpecification\":[{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\"opens\":\"08:00\",\"closes\":\"18:00\"}],\"@id\":\"https://assuredestates.co.uk/#org\",\"sameAs\":[\"https://www.instagram.com/assured.estates/\",\"https://www.tiktok.com/@assured.estates\",\"https://www.linkedin.com/company/147104509/\",\"https://www.facebook.com/profile.php?id=61597239700481\"]}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Contact us\",\"item\":\"https://assuredestates.co.uk/contact\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
