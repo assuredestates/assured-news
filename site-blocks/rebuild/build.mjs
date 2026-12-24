@@ -27,7 +27,9 @@ for (const f of readdirSync(new URL("pages/", here)).filter((x) => x.endsWith(".
 }
 if (!pages.length) throw new Error("no pages");
 const font = readFileSync(new URL("shared/text-font.woff2", here)), src = rd("src/block.js");
-const fill = { __MENU__: rd("src/menu.js").trim(), __SWITCHES__: switches.join("\n"), __PAGES__: pages.join(",\n"), __FONTHASH__: createHash("sha1").update(font).digest("hex").slice(0, 8), __FONT__: font.toString("base64") };
+const sign = readFileSync(new URL("src/menu-sold-sign.jpg", here));
+const menu = rd("src/menu.js").trim().replace("__SIGNHASH__", createHash("sha1").update(sign).digest("hex").slice(0, 8)).replace("__SIGN__", () => sign.toString("base64"));
+const fill = { __MENU__: menu, __SWITCHES__: switches.join("\n"), __PAGES__: pages.join(",\n"), __FONTHASH__: createHash("sha1").update(font).digest("hex").slice(0, 8), __FONT__: font.toString("base64") };
 let text = src; for (const k in fill) { if (src.split(k).length !== 2) throw new Error("placeholder " + k); text = text.replace(k, () => fill[k]); }
 if ((text.match(/^export default /gm) || []).length !== 1) throw new Error("export default");
 mkdirSync(new URL("dist/", here), { recursive: true });
