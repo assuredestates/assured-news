@@ -1521,7 +1521,7 @@ function clCoYieldFig() {
     '<details class="clco-yall"><summary>All ' + n + " postcodes, town by town</summary>" + '<div class="clco-ylist">' + all + "</div></details>";
   return clCoFig("ll-yield", "For investors", "Gross rental yields, postcode by postcode", "Each dot is one postcode: hover or tap for its figure. A year\u2019s rent as a share of the price, before costs. Tap a town for its prices and rents.",
     clCoLegend([["#2F6FA0", "The highest in each town", "clco-swdot"], ["#77A2C8", "Other postcodes", "clco-swdot"], ["#D6E3EF", "From the lowest to the highest"]]) + chart,
-    "Gross yields by postcode from our house price pages, December 2026 (asking prices and rents gathered by PropertyData), " + n + " postcodes in all: " + say.join("; ") +
+    "Gross yields by postcode from our house price pages, December 2026 (asking prices and rents from online property listings), " + n + " postcodes in all: " + say.join("; ") +
     ". Yields vary street by street, so test a property with our <a href=\"/calculators/rental-yield-calculator\">rental yield calculator</a>.");
 }
 

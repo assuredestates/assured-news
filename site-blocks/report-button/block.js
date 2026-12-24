@@ -26,11 +26,58 @@ const RPB_CSS = (() => {
     + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc *{background-color:transparent!important;transition:none!important}"
     + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc:hover{background-color:#E8690F!important}" + N + ".rpb:focus-visible{outline:2px solid #23262B;outline-offset:3px}"
     + N + ".rpb svg{flex:none}"
-    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:14px!important}" + N + ".hx-tools .rpb{padding:0 14px}" + N + ".hx-tools .rpb svg{display:none}}"
+    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:10px!important}" + N + ".hx-tools .rpb{padding:0 12px;gap:6px}}"
     + "@media(max-width:699px){" + N + ".hx-tools .rpb{display:none!important}}"
     + N + ".rpb-m{height:54px;width:100%;box-sizing:border-box;font-size:16px!important;margin-bottom:10px}"
+    // Footer corner (Thanby, 24 Dec 2026: "says free everywhere", "free valuations needs to be the shiny thing"): no report
+    // button there; Free valuation is the one big button, with a soft warm glint across it every few seconds.
+    + N + ".aef-cta{display:grid!important;grid-template-columns:1fr;gap:10px;max-width:300px}" + N + ".aef-cta>a{width:auto!important;margin:0!important;justify-content:center;text-align:center;white-space:nowrap}"
+    + N + ".aef-cta .aef-val{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;height:60px!important;min-height:60px;box-sizing:border-box;font-size:19px!important;font-weight:700!important;background:linear-gradient(100deg,#F47B20,#FF9A45 50%,#F47B20)!important;box-shadow:0 6px 22px rgba(244,123,32,.32)}"
+    + N + ".aef-cta .aef-val:hover{background:#E8690F!important}"
+    + N + ".aef-cta .aef-val::after{content:'';position:absolute;top:0;bottom:0;left:0;z-index:-1;width:32%;background:linear-gradient(100deg,transparent,rgba(255,236,214,.75),transparent);transform:translateX(-120%);animation:rpbShine 5s ease-in-out infinite;pointer-events:none}"
+    + "@keyframes rpbShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(340%)}}"
+    + "@media(max-width:699px){" + N + ".aef-cta{max-width:none}}"
+    + "@media(prefers-reduced-motion:reduce){" + N + ".aef-cta .aef-val::after{animation:none;display:none}}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
 })();
+// Report banner on chosen pages (Thanby, 24 Dec 2026: "in other places", "updated weekly", "available to download anytime").
+// Placed in the browser because the news, house price and data pages come from other Workers and share only this <head>.
+// Never in the footer, and not on /book-a-valuation or /instant-valuation, where the form is the point. RPB_BAND = false takes the banners off.
+const RPB_BAND = true;
+const RPB_BAND_CSS = (() => {
+  const N = "html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5) .rpbb";
+  return N + "{box-sizing:border-box;width:100%;max-width:1232px;margin:0 auto;padding:40px 24px;container-type:inline-size;font-family:'DM Sans',sans-serif}" + N + " *{box-sizing:border-box}"
+    + N + ".rpbb-in{padding-left:0;padding-right:0}"
+    + N + "-c{display:flex;align-items:center;gap:36px;background:#23262B!important;color:#fff!important;padding:34px 40px}"
+    + N + "-p{flex:none;width:92px;height:124px;background:#FBF7F2!important;padding:12px 11px;transform:rotate(-5deg);box-shadow:0 10px 26px rgba(0,0,0,.45)}"
+    + N + "-p i{display:block;width:26px;height:4px;background:#F47B20!important;margin-bottom:9px}"
+    + N + "-p b{display:block;font:600 14px/1.12 Fraunces,serif!important;color:#23262B!important}"
+    + N + "-p u{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:13px;text-decoration:none}" + N + "-p s{flex:1;background:#A9ABAE!important}" + N + "-p s:last-child{background:#F47B20!important}"
+    + N + "-t{flex:1;min-width:0}"
+    + N + "-t h2{margin:0 0 8px!important;padding:0!important;font:500 30px/1.15 Fraunces,serif!important;color:#fff!important;text-align:left!important;letter-spacing:-.01em}"
+    + N + "-t p{margin:0!important;font:400 16px/1.5 'DM Sans',sans-serif!important;color:#DEDFE1!important;text-align:left!important;max-width:66ch}"
+    + N + "-t p+p{margin-top:8px!important;color:#FF9A45!important;font-weight:600!important}"
+    + N + " .rpb{height:52px;padding:0 24px;font-size:16px!important}"
+    + "@container (max-width:760px){" + N + "-c{flex-wrap:wrap;gap:22px;padding:28px 24px}" + N + "-p{width:74px;height:102px;padding:10px 9px}" + N + "-p b{font-size:11.5px!important}" + N + "-p u{height:26px;margin-top:9px}" + N + "-t h2{font-size:25px!important}" + N + " .rpb{width:100%}}"
+    + "@container (max-width:420px){" + N + "-p{display:none}}"
+    + "@media(max-width:699px){" + N + "{padding:28px 20px}" + N + ".rpbb-in{padding-left:0;padding-right:0}}";
+})();
+const RPB_BAND_JS = '(function(){var P=location.pathname.replace(/\\/+$/,"")||"/";function H(t){var a=document.querySelectorAll("h2"),i;for(i=0;i<a.length;i++)if(a[i].textContent.indexOf(t)===0)return a[i].closest("section");}'
+  + 'function Q(s){return document.querySelector(s)}'
+  + 'function go(){if(Q(".rpbb"))return;var e=null,n="";'
+  + 'if(P==="/")e=Q("#latest");'
+  + 'else if(P==="/news"){e=Q(".nw-w>.nw-sechd");n=" rpbb-in"}'
+  + 'else if(P==="/price-guide"){e=Q("#gr-qa");n=" rpbb-in"}'
+  + 'else if(P.indexOf("/house-prices/")===0)e=Q("nav.rp-next");'
+  + 'else if(P.indexOf("/estate-agents-")===0){e=Q("main .layout");e=e&&e.parentNode}'
+  + 'else if(P==="/guides")e=Q("section.feeband");'
+  + 'else if(P==="/areas")e=H("What is your home worth");'
+  + 'else if(P==="/sell")e=H("Questions people ask");'
+  + 'if(!e||!e.parentNode)return;var d=document.createElement("aside");d.className="rpbb"+n;d.setAttribute("aria-label","Market report");d.innerHTML=RPBH;e.parentNode.insertBefore(d,e)}'
+  + 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})()';
+const rpbBand = () => '<div class="rpbb-c"><div class="rpbb-p" aria-hidden="true"><i></i><b>Midlands Property Report</b><u><s style="height:45%"></s><s style="height:62%"></s><s style="height:80%"></s><s style="height:100%"></s></u></div>'
+  + '<div class="rpbb-t"><h2>The Midlands Property Report</h2><p>House prices, demand and mortgage costs in eight towns, on ten easy pages.</p><p>Updated every week. Free to download any time.</p></div>'
+  + rpbLink("", "Download the report").replace('data-umami-event="Market report download"', 'data-umami-event="Market report download" data-umami-event-place="banner"') + "</div>";
 const rpbLink = (c, t) => '<a class="rpb' + c + '" href="' + RPB_URL + '" rel="nofollow" title="Download our market report (PDF)" aria-label="' + t + ' (PDF)" data-umami-event="Market report download">' + RPB_IC + "<span>" + t + "</span></a>";
 function rpbPage(s) {
   if (s.includes('class="rpb')) return s;
@@ -40,7 +87,7 @@ function rpbPage(s) {
   if (e < 0 || out === head) return s;
   s = s.slice(0, a) + out + s.slice(e);
   s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Free market report"));
-  return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + "</style>" + s.slice(h);
+  return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + (RPB_BAND ? RPB_BAND_CSS : "") + "</style>" + (RPB_BAND ? '<script id="rpb-band">' + RPB_BAND_JS.replace("RPBH", () => JSON.stringify(rpbBand()).replace(/</g, "\\u003c")) + "</script>" : "") + s.slice(h);
 }
 const RPB_OUT = Object.assign({}, RPB_INNER, {
   async fetch(request, env, ctx) {

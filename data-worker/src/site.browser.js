@@ -168,7 +168,7 @@
       ".ae-rts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.ae-rt{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:16px}.ae-rt .ae-ic{margin:0 0 8px}.ae-rt-k{font-size:13px;font-weight:700;letter-spacing:.04em;color:#5C6067;margin:0 0 2px}",
       ".ae-rg{position:relative;height:10px;border-radius:5px;background:#EEE9E2;margin:10px 0 6px}.ae-rg-s{position:absolute;top:0;bottom:0;border-radius:5px;background:#F9C9A1}.ae-rg-d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E06A10;border:2px solid #fff;box-sizing:border-box}.ae-rg-l{font-size:13px;color:#5C6067}",
       ".ae-rv .ae-vc-h{margin-bottom:4px}",
-      ".ae-invw{margin:28px auto}.ae-inv{display:flex;gap:18px;align-items:flex-start;background:#FBF7F2;border:1px solid #E2DDD6;border-radius:16px;padding:24px;max-width:960px;margin:0 auto}.ae-inv .ae-ic{width:48px;height:48px;flex-basis:48px}.ae-inv-b{flex:1;min-width:0}.ae-inv h2{margin:0 0 8px}.ae-inv p:not(#ae-x){margin:0 0 14px;font-size:16px;line-height:1.55}",
+      ".ae-invw{margin:28px auto}.ae-inv{display:flex;gap:18px;align-items:flex-start;text-align:left;background:#FBF7F2;border:1px solid #E2DDD6;border-radius:16px;padding:24px;max-width:960px;margin:0 auto}.ae-inv .ae-ic{width:48px;height:48px;flex-basis:48px}.ae-inv-b{flex:1;min-width:0}.ae-inv h2:not(#ae-x){margin:0 0 8px;padding:0;border:0}.ae-inv p:not(#ae-x){margin:0 0 14px;font-size:16px;line-height:1.55}",
       ".ae-invform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.ae-invf label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}.ae-invf input,.ae-invf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}",
       ".ae-invhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.ae-inv p.ae-invc:not(#ae-x){grid-column:1/-1;font-size:13.5px;color:#5C6067;margin:2px 0 0}.ae-invform .ae-ts,.ae-invform .ae-ltm{grid-column:1/-1}.ae-invform button{grid-column:1/-1;justify-self:start;font:inherit;font-size:16px;font-weight:600;padding:13px 24px;border:0;border-radius:8px;background:#F47B20;color:#23262B;cursor:pointer}.ae-invform button:hover{background:#E06A10}.ae-invf input:focus-visible,.ae-invf select:focus-visible,.ae-invform button:focus-visible{outline:3px solid #23262B;outline-offset:2px}",
       ".ae-inv p.ae-invdone:not(#ae-x){font-size:16px;background:#fff;border:1px solid #E2DDD6;border-radius:10px;padding:14px 16px}",
@@ -1806,7 +1806,7 @@
     W.__aeLbTs = function () { var q = W.__aeLbQ || []; W.__aeLbQ = []; q.forEach(function (x) { try { x(); } catch (e) {} }); };
     var sc = D.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__aeLbTs"; sc.async = true; D.head.appendChild(sc);
   }
-  var INV_AT = { "/lettings": ["after", "main section#guides"], "/auctions": ["before", "main h2#a3"] };
+  var INV_AT = { "/lettings": ["after", "main section#guides"], "/landlords-and-investors": ["before", "main h2#l7"] };
   var INV_BUDGETS = ["Up to £100,000", "Up to £150,000", "Up to £200,000", "Up to £250,000", "Up to £300,000", "Up to £400,000", "Up to £500,000", "Up to £750,000", "£750,000+"];
   function doInvestor() {
     var spot = ltSpot("investor", INV_AT);
@@ -1816,7 +1816,7 @@
     var h = '<div class="ae-inv">' + icon("home") + '<div class="ae-inv-b"><h2 id="tenanted-homes">Tenanted homes for investors</h2>' +
       "<p>Want a home that comes with a tenant already paying rent? Leave your details and we'll email you when we list or auction one in the areas you choose. We've just opened, so there aren't any yet.</p>" +
       '<form class="ae-invform" novalidate>' + fld("name", "Full name", "text", "name") + fld("email", "Email", "email", "email") + fld("phone", "Phone", "tel", "tel") +
-      fld("areas", "Areas you're interested in", "text", "off", ' placeholder="For example Stoke-on-Trent, Walsall"') +
+      fld("areas", "Areas you're interested in", "text", "off", ' placeholder="For example Stoke, Walsall"') +
       '<div class="ae-invf"><label for="' + id + 'budget">Budget</label><select id="' + id + 'budget" name="budget"><option value="">Choose</option>' + INV_BUDGETS.map(function (x) { return "<option>" + x + "</option>"; }).join("") + "</select></div>" +
       '<div class="ae-invhp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="ae-invc">We\'ll use your details to email you tenanted homes we list or auction, and you can ask us to stop at any time. See our <a href="/privacy">privacy notice</a>.</p>' +
