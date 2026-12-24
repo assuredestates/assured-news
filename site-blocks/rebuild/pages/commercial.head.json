@@ -1,0 +1,38 @@
+{
+ "path": "/commercial",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "px-guides"
+ ],
+ "drop": [],
+ "title": "Commercial property sales in Staffordshire and the Midlands",
+ "meta": [
+  "<meta name=\"description\" content=\"Sell a shop, office, mixed-use building, land or going concern. A free written appraisal, advice on open market or auction, and every cost before you sign.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/commercial\">",
+  "<meta property=\"og:title\" content=\"Commercial property sales in Staffordshire and the Midlands\">",
+  "<meta property=\"og:description\" content=\"Sell a shop, office, mixed-use building, land or going concern. A free written appraisal, advice on open market or auction, and every cost before you sign.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/commercial\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=ae2\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Commercial\",\"item\":\"https://assuredestates.co.uk/commercial\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}
