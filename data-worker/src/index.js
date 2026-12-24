@@ -35,6 +35,10 @@
 //   /ae-data/ctax/street?d=&s=       council tax bands on a street (PropertyData; counts only; CTAX_DAY lookups a day),
 //                                    or the council's yearly charges for each band until we have them ("la")
 //   /ae-data/ctax/home?pc=&a=        a visitor's own home's council tax band (instant valuation)
+//   /ae-data/sold/home?pc=&a=        what a visitor's own home has sold for since 1995 (Land Registry, soldhome.js)
+//   /ae-data/area/check?pc=          area check for one postcode: flood risk, nearest schools + Ofsted, crime (areacheck.js)
+//   /ae-data/lt/rooms?pc=            room rents in shared houses for a postcode district (PropertyData, 55-day cache, LT_ROOMS_DAY)
+//   /ae-data/lt/rent?pc=&a=&type=&beds=&cond=  instant rent estimate for a landlord's own property (PropertyData, LT_RV_DAY)
 //   /ae-data/lt/lha[?pc=]            Local Housing Allowance rates for the rate areas in our five counties, or the rate
 //                                    area of one postcode (official outlines, lha.gen.js; lettings.js)
 //   /ae-data/lt/town?t=<slug>        a lettings town page's rate area + how quickly homes let there (PropertyData; LT_DAY)
@@ -78,7 +82,9 @@ import { getRates } from "./rates.js";
 import { evFor } from "./ev.js";
 import { suggest, resolve } from "./address.js";
 import { home, streetCounts, cleanDistrict } from "./epc.js";
-import { lhaAll, ltTown, hmoForHome, lhaForPostcode } from "./lettings.js";
+import { lhaAll, ltTown, hmoForHome, lhaForPostcode, roomsFor, rentEstimate } from "./lettings.js";
+import { soldForHome } from "./soldhome.js";
+import { areaCheck } from "./areacheck.js";
 import { placeForPath, streetInfo } from "./sitedata.js";
 
 // /ae-data/site.js version tag (worked out once per running copy; the file only changes with settings or a deploy).
@@ -90,7 +96,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -306,6 +312,33 @@ async function handle(request, env, ctx) {
     if (!fromOurSite(request)) return json({ none: true }, 403);
     if (!(await allowance(request, "ctax", 10))) return json({ none: true, why: "limit" }, 429);
     return json(await ctaxForHome(env, q("pc"), q("a")));
+  }
+
+  if (path === "/ae-data/lt/rooms") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "ltrooms", 30))) return json({ none: true, why: "limit" }, 429);
+    return json(await roomsFor(env, q("pc")));
+  }
+
+  if (path === "/ae-data/lt/rent") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "ltrent", 4))) return json({ none: true, why: "limit" }, 429);
+    const pc = q("pc"), a = q("a");
+    const epcLookup = () => (env.EPC_TOKEN ? home(env, { pc, a }) : null);
+    return json(await rentEstimate(env, { pc, a, type: q("type"), beds: q("beds"), cond: q("cond") }, epcLookup));
+  }
+
+  if (path === "/ae-data/area/check") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "areacheck", 40))) return json({ none: true, why: "limit" }, 429);
+    const v = await areaCheck(env, q("pc"));
+    return json(v, 200, v.none ? 0 : 3600);
+  }
+
+  if (path === "/ae-data/sold/home") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "soldhome", 60))) return json({ none: true, why: "limit" }, 429);
+    return json(await soldForHome(env, q("pc"), q("a")));
   }
 
   if (path === "/ae-data/lt/lha") {

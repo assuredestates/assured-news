@@ -82,6 +82,7 @@ export function extras(cert) {
       else if (!out.area && /^totalfloorarea$/.test(kl) && isFinite(parseFloat(v)) && parseFloat(v) > 10) out.area = Math.round(parseFloat(v));
       else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
       else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
+      else if (!out.age && /^constructionageband$|^constructionage$/.test(kl) && (typeof v === "string" || typeof v === "number") && String(v).length < 60) out.age = String(v);
       if (v && typeof v === "object") walk(v, depth + 1);
     }
   };
