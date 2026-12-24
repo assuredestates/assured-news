@@ -26,9 +26,10 @@ const RPB_CSS = (() => {
     + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc *{background-color:transparent!important;transition:none!important}"
     + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc:hover{background-color:#E8690F!important}" + N + ".rpb:focus-visible{outline:2px solid #23262B;outline-offset:3px}"
     + N + ".rpb svg{flex:none}"
-    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:14px!important}" + N + ".hx-tools .rpb{padding:0 14px}" + N + ".hx-tools .rpb svg{display:none}}"
+    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:10px!important}" + N + ".hx-tools .rpb{padding:0 12px;gap:6px}}"
     + "@media(max-width:699px){" + N + ".hx-tools .rpb{display:none!important}}"
     + N + ".rpb-m{height:54px;width:100%;box-sizing:border-box;font-size:16px!important;margin-bottom:10px}"
+    + N + ".aef-cta{flex-wrap:wrap}" + N + ".rpb-f{flex:none!important;width:100%!important;height:48px;box-sizing:border-box}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
 })();
 const rpbLink = (c, t) => '<a class="rpb' + c + '" href="' + RPB_URL + '" rel="nofollow" title="Download our market report (PDF)" aria-label="' + t + ' (PDF)" data-umami-event="Market report download">' + RPB_IC + "<span>" + t + "</span></a>";
@@ -40,6 +41,8 @@ function rpbPage(s) {
   if (e < 0 || out === head) return s;
   s = s.slice(0, a) + out + s.slice(e);
   s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Free market report"));
+  // Footer: a full-width button above "Free valuation" and "WhatsApp us" (Thanby, 24 Dec 2026: "put it in the footer aswell?")
+  s = s.replace('<div class="aef-cta">', m => m + rpbLink(" rpb-f", "Free market report"));
   return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + "</style>" + s.slice(h);
 }
 const RPB_OUT = Object.assign({}, RPB_INNER, {
