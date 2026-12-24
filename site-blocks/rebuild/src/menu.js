@@ -45,9 +45,8 @@ const rbmLink = (x) => '<a class="nv-l" href="' + x[0] + '" data-b="' + x[3] + '
 // The files are src/menu-*.jpg, kept inside the block; build.mjs (MENU_PICTURES) says which file goes with which link. The price chart shows
 // HM Land Registry's UK House Price Index for Staffordshire, December of 2015 (160,312) to 2025 (246,089): whole years, so it does not go out of date.
 const RBM_SIGNS = __SIGNS__;
-// Photos changed because the old one did not fit its link. "Who we are" is a home the founders redeveloped; the rest are UK library photos.
+// Photos changed because the old one did not fit its link. They are UK library photos.
 const RBM_PHOTOS = {
-  "/about": "/sold-media/regent-drive-tividale/01.jpg",
   "/guides/selling-a-property-that-needs-refurbishment": "1547638600-6a225c984679",
   "/guides/is-auction-right-for-my-property": "1606312253676-05aa1d174c1a",
   "/guides/tenants-in-situ-or-vacant-possession": "1588846367931-6fd391c119d8",
