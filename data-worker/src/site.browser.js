@@ -178,6 +178,33 @@
       "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
       "@media (max-width:640px){section.ae-ltc{margin-top:44px;padding:0 18px}}",
       "@media (max-width:560px){.ae-ltc-in{padding:24px 18px}.ae-ltf{grid-template-columns:minmax(0,1fr)}.ae-ltf .aec-b{width:100%;white-space:normal}}",
+      ".ae-gl{background:#23262B;color:#fff;border-radius:16px;padding:22px 22px 16px;margin:0 0 34px}.ae-gl-k{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F7A35C;margin:0 0 14px}",
+      ".ae-gl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}.ae-gl-t:not(#ae-x){display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-content:start;background:#2F343B;border:1px solid #3A4048;border-radius:12px;padding:14px;color:#fff;text-decoration:none;transition:background .15s,transform .15s}.ae-gl-t[hidden]{display:none!important}",
+      ".ae-gl-t:not(#ae-x):hover{background:#383E46;transform:translateY(-2px)}.ae-gl-t:focus-visible{outline:3px solid #F47B20;outline-offset:2px}.ae-gl-t .ae-ic{background:rgba(244,123,32,.16);color:#F7A35C;width:28px;height:28px;flex-basis:28px;margin:0}.ae-gl-t .ae-ic svg{width:17px;height:17px}",
+      ".ae-gl-l{font-size:12.5px;color:#C9CDD3;line-height:1.25;align-self:center}.ae-gl-t b{grid-column:1/-1;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;line-height:1.15;color:#fff;margin:10px 0 2px}.ae-gl-t b small{font-size:14px;color:#C9CDD3}.ae-gl-t>small{grid-column:1/-1;font-size:12.5px;color:#C9CDD3;line-height:1.35}",
+      ".ae-gl-band{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font-family:'DM Sans',Arial,sans-serif;font-weight:800;font-size:22px}p.ae-gl-f:not(#ae-x){margin:12px 0 0;font-size:12.5px;color:#9EA3AA}",
+      "@media (max-width:560px){.ae-gl{padding:18px 14px 12px;margin-left:-4px;margin-right:-4px}.ae-gl-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.ae-gl-t:not(#ae-x){padding:12px}.ae-gl-t b{font-size:19px}}",
+      ".ae-bbl{display:grid;gap:10px;margin:12px 0 6px}.ae-bbr{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;background:#fff;border:1px solid #E2DDD6;border-radius:12px;padding:12px 14px}",
+      ".ae-bbn b{display:block;font-size:15px}.ae-bbn span{display:block;font-size:12.5px;color:#5C6067}.ae-bbm i{display:block;height:12px;border-radius:6px;background:#EEE9E2;overflow:hidden}.ae-bbm em{display:block;height:100%;border-radius:6px;background:#E06A10}.ae-bbm small{display:block;font-size:12.5px;color:#5C6067;margin-top:5px}",
+      ".ae-bbp{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;text-align:right;color:#23262B}@media (max-width:560px){.ae-bbr{grid-template-columns:minmax(0,1fr) 64px}.ae-bbm{grid-column:1/-1;grid-row:2}}",
+      "p.ae-bbk:not(#ae-x){font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5C6067;margin:16px 0 8px}.ae-bbc p.ae-src:not(#ae-x),.ae-pa-o p.ae-src:not(#ae-x),section p.ae-src.ae-bbs:not(#ae-x){font-size:13px;line-height:1.5;color:#5b6570}.ae-pa-o .ae-pa-s{margin-top:14px}.ae-bbch{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.ae-bbch li{font-size:13.5px;background:#fff;border:1px solid #E2DDD6;border-radius:999px;padding:5px 11px}.ae-bbch b{font-weight:600}",
+      ".ae-bbc{margin:18px 0 8px;padding:16px 18px;background:#FBF7F2;border:1px solid #E2DDD6;border-radius:14px}.ae-bbc h3:not(#ae-x){margin:0 0 2px;font-size:18px}.ae-bbx{margin-top:14px}.ae-bbx>p:not(#ae-x){font-size:15px;margin:0 0 6px}",
+      ".ae-pa-s{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ae-pa{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}.ae-pa li{background:#fff;border:1px solid #E2DDD6;border-radius:12px;padding:14px 16px}",
+      ".ae-pa-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}.ae-pa-c{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5C6067}.ae-pa p.ae-pa-p:not(#ae-x){margin:0 0 4px;font-size:15px;line-height:1.45}.ae-pa p.ae-pa-m:not(#ae-x){margin:0;font-size:13px;color:#5C6067}",
+      ".ae-pa-b{font:inherit;font-size:16px;font-weight:600;padding:12px 22px;border:0;border-radius:8px;background:#F47B20;color:#23262B;cursor:pointer;margin:6px 0 4px}.ae-pa-b:hover{background:#E06A10}.ae-pa-b:disabled{opacity:.7;cursor:wait}.ae-pa-b:focus-visible{outline:3px solid #23262B;outline-offset:2px}.ae-pat{margin:10px 0 18px}",
+      ".ae-buyc{background:#FBF7F2;padding:64px 24px}.ae-bc-in{max-width:1120px;margin:0 auto}.ae-bc-k{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B4500B;margin:0 0 6px}.ae-buyc h2:not(#ae-x){font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 8px;color:#23262B}",
+      ".ae-buyc p.ae-bc-lede:not(#ae-x){font-size:17px;color:#3A3E44;margin:0 0 26px;max-width:640px}.ae-bc-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}",
+      ".ae-bc-ctl{background:#fff;border:1px solid #E2DDD6;border-radius:16px;padding:20px 22px;display:grid;gap:16px}.ae-bc-q>span{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5C6067;margin:0 0 8px}",
+      ".ae-bc-pr b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:#23262B;margin:0 0 6px}.ae-bc-pr input{width:100%;accent-color:#E06A10}",
+      ".ae-bc-seg{display:flex;flex-wrap:wrap;gap:6px}.ae-bc-seg button{font:inherit;font-size:14.5px;font-weight:600;padding:9px 14px;border:1px solid #C9C4BC;border-radius:999px;background:#fff;color:#23262B;cursor:pointer}.ae-bc-seg button:hover{border-color:#23262B}.ae-bc-seg button[aria-pressed=true]{background:#23262B;border-color:#23262B;color:#fff}.ae-bc-seg button:focus-visible,.ae-bc-rt input:focus-visible{outline:3px solid #F47B20;outline-offset:2px}",
+      ".ae-bc-rt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ae-bc-rt input{width:84px;font:inherit;font-size:18px;font-weight:600;padding:8px 10px;border:1px solid #C9C4BC;border-radius:8px}.ae-bc-rt em{font-style:normal;font-weight:600}.ae-bc-rt small{flex:1 1 100%;font-size:13px;color:#5C6067}",
+      ".ae-bc-out{background:#23262B;color:#fff;border-radius:16px;padding:22px;display:grid;gap:16px}.ae-bc-m span,.ae-bc-cash>span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F7A35C}",
+      ".ae-bc-m b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(40px,5vw,54px);line-height:1.05;font-weight:600;margin:4px 0}.ae-bc-m small{display:block;font-size:13.5px;color:#C9CDD3}.ae-bc-st{font-size:14px;color:#E4E6E9;background:#2F343B;border-radius:10px;padding:10px 12px}.ae-bc-st b{color:#fff}",
+      ".ae-bc-cash b{display:block;font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:600;margin:4px 0 8px}.ae-bc-cash ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.ae-bc-cash li{display:grid;grid-template-columns:minmax(0,1fr) 70px 82px;gap:10px;align-items:center;font-size:13.5px;color:#E4E6E9}",
+      ".ae-bc-cash li i{display:block;height:8px;border-radius:4px;background:#3A4048;overflow:hidden}.ae-bc-cash li em{display:block;height:100%;background:#F47B20;border-radius:4px}.ae-bc-cash li b{font-family:'DM Sans',Arial,sans-serif;font-size:14px;margin:0;text-align:right}",
+      ".ae-bc-cta:not(#ae-x){display:inline-block;justify-self:start;font-weight:600;font-size:16px;padding:12px 22px;border-radius:8px;background:#F47B20;color:#23262B;text-decoration:none}.ae-bc-cta:not(#ae-x):hover{background:#E06A10}",
+      ".ae-buyc p.ae-bc-f:not(#ae-x){font-size:13px;color:#5C6067;margin:18px 0 0;max-width:900px;line-height:1.5}",
+      "@media (max-width:900px){.ae-bc-g{grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.ae-buyc{padding:44px 16px}.ae-bc-ctl,.ae-bc-out{padding:18px 16px}.ae-bc-cash li{grid-template-columns:minmax(0,1fr) 40px 74px}}",
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -412,6 +439,7 @@
       h += "</div>";
       h += "<p>The most common rating here is <b>" + top + "</b>, and " + good + " of the " + e.n + " homes are rated C or better. Every home needs a valid certificate, less than ten years old, before it goes on the market.</p>";
       h += '<p class="ae-src">Source: Energy Performance of Buildings Register (MHCLG), Open Government Licence. Counts only; we do not show addresses. <a href="https://www.gov.uk/find-energy-certificate" target="_blank" rel="noopener">Look up any home\'s certificate on GOV.UK</a>.</p>';
+      glance("energy", "bolt", "Typical energy rating", '<span class="ae-gl-band" style="background:' + BAND_COL[top] + ";color:" + BAND_INK[top] + '">' + top + "</span>", good + " of " + e.n + " homes rated C or better", "energy");
       sec.innerHTML = h;
       aeShow(sec);
     });
@@ -594,6 +622,7 @@
         "Mobile signal: 4G indoors from all four networks " + pcs(v.g4all) + ", from at least one " + pcs(v.g4any) + ", 5G outdoors " + pcs(v.g5any));
       h += '<p class="ae-src">Figures are for the whole council area' + (when ? ", at " + esc(when) : "") + ', so a single street can be better or worse. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband and mobile checker</a>. Source: Ofcom Connected Nations, Open Government Licence. See <a href="/local-data/broadband-and-mobile">every council area we cover</a>.</p>';
       fillSlot(holder, "broadband-and-mobile", "Broadband and mobile signal in " + esc(c.name), h);
+      if (on("bbpc")) bbChecker(holder, "Check broadband for your postcode");
     });
   }
 
@@ -736,6 +765,7 @@
         return "<li><span>" + esc(r.n) + (same ? "" : ' <small class="ae-kw">' + esc(r.k) + "</small>") + "</span><b>" + miText(r.mi) + "</b></li>";
       }).join("") + "</ul>";
       h += '<p class="ae-src">Distances are in a straight line, so the walk is a little longer. ' + OSM_SRC + " GP practices: NHS Organisation Data Service, Open Government Licence.</p>";
+      if (nr.s) glance("nearby", "cart", "Nearest supermarket", miText(nr.s.mi), esc(nr.s.n), "nearby");
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -874,6 +904,7 @@
       h += '<div class="ae-tiles">' + tiles.slice(0, 4).map(function (x) { return '<div class="ae-tile"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
       h += "<p>As a rough guide, " + (v.house ? "a 1,000 sq ft house at the average rate for houses here" : "1,000 sq ft at the average rate") + " is about <b>" + gbp((v.house ? v.house.avg : v.avg) * 1000) + "</b>. Condition, layout, parking and the garden can move a home's price well away from the average, so ask us to value yours.</p>";
       h += '<p class="ae-src">Floor areas come from the homes\' energy performance certificates and prices from HM Land Registry.</p>';
+      glance("sqf", "pound", "Price per sq ft", gbp(v.avg), "from the " + v.n + " nearest sales", "price-per-sq-ft");
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -900,6 +931,8 @@
       if (v.housesL) h += "<p><b>" + v.housesL + (v.housesL === 1 ? " house" : " houses") + "</b> sold here " + (v.housesL === 1 ? "was" : "were") + " leasehold" + (v.newL ? ", including " + v.newL + " new " + (v.newL === 1 ? "build" : "builds") : "") +
         ", which is less usual. Before you buy a leasehold house, ask your solicitor about the years left on the lease, the ground rent and any estate charges.</p>";
       h += '<p class="ae-src">Home sales registered with HM Land Registry' + (v.from && v.to && v.to > v.from ? " from " + v.from + " to " + v.to : since) + '. Contains HM Land Registry data &copy; Crown copyright and database right 2026, Open Government Licence.</p>';
+      var lh = v.l > fr, k2 = lh ? v.l : fr;
+      glance("tenure", "key", lh ? "Leasehold" : "Freehold", Math.round(k2 / v.n * 100) + "%", k2 + " of " + homes(v.n) + " sold" + since, "tenure");
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -993,6 +1026,7 @@
       var sw = on("surface") ? "<div data-ae-sw></div>" : "";
       h += sw + '<p class="ae-src">' + (sw ? "" : "This covers rivers and the sea, not surface water. ") + 'To check one address, use <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">GOV.UK\'s long term flood risk service</a>.</p>';
       h += '<p class="ae-src">Source: Environment Agency, Risk of Flooding from Rivers and Sea' + (sw ? ", Risk of Flooding from Surface Water" : "") + ' and flood warnings, Open Government Licence. Contains OS data &copy; Crown copyright and database right and Royal Mail data &copy; Royal Mail copyright and database right.</p>';
+      glance("flood", "drop", "Homes at flood risk", tot ? n0(tot) : "None", tot ? "from rivers or the sea; see the bands" : "in a river or sea flood area", "flood");
       sec.innerHTML = h;
       aeShow(sec);
       if (sw) doStreetSurface(m[1], m[2], sec.querySelector("[data-ae-sw]"));
@@ -1088,6 +1122,9 @@
         h += "<p>There are no listed buildings within 100 metres of " + nm + "'s postcodes.</p>";
       }
       h += '<p class="ae-src">Source: <a href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener">Planning Data</a> (Ministry of Housing, Communities and Local Government), with conservation areas and listed buildings from councils and Historic England, Open Government Licence. Not every council has published all of its planning data yet, so check with the council before you plan any work.</p>';
+      var lbn = lb.n ? lb.n + " listed " + (lb.n === 1 ? "building" : "buildings") + " close by" : "no listed buildings close by";
+      if (ins.length || !(p.a4 && p.a4.n)) glance("planning", "doc", "Conservation area", ins.length ? "Yes" : "No", lbn, "planning");
+      else glance("planning", "doc", "Planning rules", "Article 4", lbn, "planning");
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -1123,6 +1160,7 @@
       h += bars(rows, "Road noise typical " + dbText(r.med) + ", noisiest " + dbText(r.max) + "; railway " + dbText(rl.max));
       h += '<p class="ae-src" style="margin-top:4px">For comparison, the World Health Organization recommends keeping road traffic noise below 53 dB and railway noise below 54 dB on this measure.</p>';
       h += '<p class="ae-src">These are computer models of the yearly average 4 metres above the ground, not measurements. A home set back from the road, or with its bedrooms at the back, can be much quieter. Source: Defra strategic noise mapping 2022, &copy; Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2023, Open Government Licence. Contains OS data &copy; Crown copyright and database right.</p>';
+      glance("noise", "sound", "Road noise", dbText(r.med), capFirst(noiseWord(r.med).split(",")[0]), "noise");
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -1147,6 +1185,9 @@
         '<ul class="ae-st" aria-label="Nearest bus stops">' + bus.near.map(function (b) { return "<li><span>" + esc(busName(b.n)) + "</span><b>" + b.m + " metres</b></li>"; }).join("") + "</ul>";
       if ((v.rail || []).length) h += "<p>The nearest train stations:</p>" + stationList(v.rail, "Nearest train stations");
       if ((v.tram || []).length) h += "<p>The nearest tram stops (West Midlands Metro):</p>" + stationList(v.tram, "Nearest tram stops");
+      if ((v.rail || []).length) glance("transport", "train", "Nearest station", (v.rail[0].mi < 0.1 ? "0.1" : v.rail[0].mi.toFixed(1)) + "<small> mi</small>", esc(v.rail[0].n), "transport");
+      else if ((v.tram || []).length) glance("transport", "train", "Nearest tram stop", (v.tram[0].mi < 0.1 ? "0.1" : v.tram[0].mi.toFixed(1)) + "<small> mi</small>", esc(v.tram[0].n), "transport");
+      else if (bus) glance("transport", "train", "Bus stops nearby", String(bus.n), "within a 5-minute walk", "transport");
       t.sec.innerHTML = h + ST_SRC.replace("the middle of the area", "the middle of the street");
       aeShow(t.sec);
     });
@@ -1285,7 +1326,15 @@
     shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
     bed: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
-    pound: '<path d="M16 6.5A4 4 0 0 0 9 9v9"/><path d="M6 13h7"/><path d="M6 18h11"/>'
+    pound: '<path d="M16 6.5A4 4 0 0 0 9 9v9"/><path d="M6 13h7"/><path d="M6 18h11"/>',
+    wifi: '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+    train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M8 20l2-4"/><path d="M16 20l-2-4"/>',
+    sound: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/>',
+    pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6"/><path d="M10 17h6"/>',
+    cart: '<path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>'
   };
   function icon(n) { return '<span class="ae-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + "</svg></span>"; }
   function badge(txt, lvl) { return '<span class="ae-bdg ae-bdg-' + (lvl || "n") + '">' + txt + "</span>"; }
@@ -1473,8 +1522,10 @@
     getJson("/ae-data/ctax/street?d=" + t.d + "&s=" + t.s).then(function (c) {
       if (!c || ((c.none || c.pending || !c.n) && !(c.la && c.la.charges))) { t.sec.remove(); return; }
       css();
+      if (!c.n && c.la.charges.D) glance("ctax", "home", "Council tax, band D", pounds(c.la.charges.D), "a year in " + esc(c.la.council), "council-tax");
       if (!c.n) { t.sec.innerHTML = councilCtaxHtml(c); aeShow(t.sec); return; }
       var order = Object.keys(c.bands).sort(), top = order.slice().sort(function (x, y) { return c.bands[y] - c.bands[x]; })[0];
+      glance("ctax", "home", "Council tax", "Band " + esc(top), c.charges && c.charges[top] ? pounds(c.charges[top]) + " a year" : "the most common band here", "council-tax");
       var h = '<h2 id="council-tax">Council tax on ' + esc(c.name) + "</h2>";
       h += "<p>" + (c.bands[top] === c.n ? "All " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>." :
         "Most of the " + c.n + " homes we checked on " + esc(c.name) + " are in <b>band " + esc(top) + "</b>.") +
@@ -1887,6 +1938,280 @@
     });
   }
 
+  // ---------- Street "at a glance" panel (part "glance") ----------
+  // A dark band of tiles near the top of a street page, one per data box, each linking down to its box. Tiles fill in
+  // as each box's data arrives, always in the same order; the band shows once three tiles are in.
+  var GL_ORDER = ["sqf", "bb", "energy", "flood", "transport", "ctax", "noise", "tenure", "planning", "nearby"];
+  function glancePanel() {
+    if (W.__aeGlance !== undefined) return;
+    W.__aeGlance = null;
+    var m = /^\/house-prices\/([a-z0-9]+)\/([a-z0-9-]+)$/i.exec(PATH);
+    var at = m && D.getElementById("sales");
+    if (!at || !D.getElementById("selling")) return;
+    var h1 = D.querySelector("h1"), name = h1 ? String(h1.textContent).split(",")[0].trim() : "";
+    if (!name || name.length > 60) name = "This street";
+    var box = D.createElement("section");
+    box.className = "ae-gl";
+    box.hidden = true;
+    box.setAttribute("aria-label", name + " at a glance");
+    box.innerHTML = '<div class="ae-gl-k">' + esc(name) + ' at a glance</div><div class="ae-gl-g">' +
+      GL_ORDER.map(function (k) { return '<a class="ae-gl-t" data-k="' + k + '" hidden></a>'; }).join("") +
+      '</div><p class="ae-gl-f">Tap a tile for the details further down this page.</p>';
+    at.parentNode.insertBefore(box, at);
+    W.__aeGlance = box;
+  }
+  function glance(k, ic, label, big, note, id) {
+    var box = W.__aeGlance;
+    if (!box || !on("glance")) return;
+    var t = box.querySelector('[data-k="' + k + '"]');
+    if (!t) return;
+    t.href = "#" + id;
+    t.innerHTML = icon(ic) + '<span class="ae-gl-l">' + label + "</span><b>" + big + "</b>" + (note ? "<small>" + note + "</small>" : "");
+    t.hidden = false;
+    if (box.hidden && box.querySelectorAll(".ae-gl-t:not([hidden])").length >= 3) aeShow(box);
+  }
+  function capFirst(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ---------- Broadband for every postcode (Ofcom Connected Nations 2026; part "bbpc") ----------
+  // An HD film is about 5 GB: how long it takes at each speed, to make the numbers mean something.
+  var BB_ROWS = [["gig", "Gigabit", "1,000 Mbps", "an HD film downloads in under a minute"],
+    ["u300", "Ultrafast", "300 Mbps or more", "an HD film in about 2 minutes"],
+    ["sf", "Superfast", "30 Mbps or more", "an HD film in about 20 minutes"]];
+  function bbLevel(v) { return v.gig >= 50 ? ["g", "Gigabit"] : v.u300 >= 50 ? ["g", "Ultrafast"] : v.sf >= 50 ? ["w", "Superfast"] : ["b", "Slower than superfast"]; }
+  function bbLadder(v) {
+    return '<div class="ae-bbl">' + BB_ROWS.map(function (r) {
+      var p = Math.max(0, Math.min(100, v[r[0]]));
+      return '<div class="ae-bbr"><div class="ae-bbn"><b>' + r[1] + "</b><span>" + r[2] + '</span></div><div class="ae-bbm"><i><em style="width:' + p + '%"></em></i><small>' + capFirst(r[3]) + '</small></div><div class="ae-bbp">' + p + "%</div></div>";
+    }).join("") + "</div>";
+  }
+  var BB_SRC = '<p class="ae-src">The share of addresses at each postcode that can get each speed, from Ofcom Connected Nations 2026 (coverage at July 2026), Open Government Licence. What you actually get depends on the package you buy. To check one address, use <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband checker</a>.</p>';
+  function bbResult(v) {
+    var l = bbLevel(v.v);
+    var h = '<div class="ae-bbx"><div class="ae-vc-h">' + icon("wifi") + "<span>" + esc(v.pc) + "</span>" + badge(l[1], l[0]) + "</div>";
+    h += "<p>" + (v.v.gig >= 99.5 ? "Every address at " + esc(v.pc) + " can get gigabit broadband." :
+      v.v.gig > 0 ? v.v.gig + "% of addresses at " + esc(v.pc) + " can get gigabit broadband." :
+      "Gigabit broadband hasn't reached " + esc(v.pc) + " yet. " + (v.v.sf >= 99.5 ? "Every address can get superfast." : v.v.sf + "% of addresses can get superfast.")) +
+      (v.v.nod > 0 ? " " + v.v.nod + "% can't get a decent 10 Mbps service from a fixed line." : "") + "</p>";
+    h += bbLadder(v.v);
+    if (v.area) h += '<p class="ae-src" style="margin-top:6px">Across ' + esc(v.d) + ", gigabit reaches " + v.area.gig + "% of addresses on average.</p>";
+    return h + "</div>";
+  }
+  function bbChecker(host, title) {
+    if (!host || host.querySelector(".ae-bbc")) return;
+    var w = D.createElement("div");
+    w.className = "ae-bbc";
+    var id = "ae-bbpc-" + Math.random().toString(36).slice(2, 7);
+    w.innerHTML = (title ? "<h3>" + title + "</h3>" : "") + '<form class="ae-acf" novalidate><div><label for="' + id + '">Postcode</label><input id="' + id + '" autocomplete="postal-code" placeholder="For example WS13 6EU" maxlength="9"></div><button type="submit">Check broadband</button></form><div class="ae-bbo" aria-live="polite"></div>';
+    host.appendChild(w);
+    var out = w.querySelector(".ae-bbo");
+    w.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = w.querySelector("input").value.trim();
+      if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(pc)) { out.innerHTML = '<p class="ae-ltm">Please type a full postcode, like WS13 6EU.</p>'; return; }
+      out.innerHTML = '<p class="ae-ltw">Checking…</p>';
+      getJson("/ae-data/bb/pc?pc=" + encodeURIComponent(pc)).then(function (v) {
+        if (v && v.v) { out.innerHTML = bbResult(v); track("Broadband checked"); return; }
+        var why = v && v.why;
+        out.innerHTML = '<p class="ae-ltw">' + (why === "area" ? "That postcode is outside the areas we cover. " : why === "unknown" ? "We don't have Ofcom figures for that postcode. It may be new or business only. " : "Sorry, that didn't work. ") +
+          'You can check any address on <a href="https://checker.ofcom.org.uk/" target="_blank" rel="noopener">Ofcom\'s broadband checker</a>.</p>';
+      });
+    });
+  }
+  function doStreetBB() {
+    var t = streetSection("__aeBBDone");
+    if (!t) return;
+    getJson("/ae-data/bb/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || !v.all) { t.sec.remove(); return; }
+      css();
+      var nm = esc(v.name), a = v.all;
+      var h = '<h2 id="broadband">Broadband on ' + nm + "</h2>";
+      h += "<p>" + (a.gig >= 99.5 ? "<b>Every address</b> on " + nm + " can get gigabit broadband, the fastest kind." :
+        a.gig >= 1 ? "<b>" + a.gig + "% of addresses</b> on " + nm + " can get gigabit broadband, the fastest kind." :
+        "Gigabit broadband hasn't reached " + nm + " yet, but " + (a.sf >= 99.5 ? "every address" : a.sf + "% of addresses") + " can get superfast broadband of 30 Mbps or more.") +
+        (v.area ? " Across " + esc(v.d) + " it's " + v.area.gig + "%." : "") + "</p>";
+      h += bbLadder(a);
+      if (v.pcs.length > 1) {
+        h += '<p class="ae-bbk">By postcode</p><ul class="ae-bbch">' + v.pcs.map(function (p) {
+          var l = bbLevel(p);
+          return "<li>" + dot(l[0]) + "<b>" + esc(p.pc) + "</b> " + l[1] + "</li>";
+        }).join("") + "</ul>";
+        if (v.more) h += '<p class="ae-src" style="margin-top:4px">And ' + v.more + " more postcodes.</p>";
+      }
+      h += "<div data-ae-bbc></div>" + BB_SRC;
+      t.sec.innerHTML = h;
+      bbChecker(t.sec.querySelector("[data-ae-bbc]"), "Check another postcode");
+      aeShow(t.sec);
+      glance("bb", "wifi", "Gigabit broadband", a.gig + "%", "of addresses can get it", "broadband");
+    });
+  }
+  function doBBTools() {
+    var spot = D.querySelector("[data-ae-bb-tool]");
+    if (spot && !spot.getAttribute("data-ae-done")) { spot.setAttribute("data-ae-done", "1"); css(); bbChecker(spot, "Check broadband for any postcode"); }
+  }
+
+  // ---------- Planning applications near a street or postcode (part "planapps") ----------
+  var PA_WORD = { a: ["Approved", "g"], r: ["Refused", "b"], w: ["Withdrawn", "n"], p: ["Waiting for a decision", "w"], o: ["Decided", "n"] };
+  function monShort(iso) { var p = String(iso || "").split("-"); return p.length >= 2 ? MONTHS[+p[1] - 1].slice(0, 3) + " " + p[0] : ""; }
+  function planHtml(v, where) {
+    if (!v || v.pending) return '<p class="ae-ltw">We\'ve had a lot of lookups today. Please try again tomorrow, or <a href="https://wa.me/441218150208" class="ae-wa-btn" target="_blank" rel="noopener">WhatsApp us</a> and we\'ll look it up for you.</p>';
+    if (v.why === "area") return '<p class="ae-ltw">That postcode is outside the areas we cover.</p>';
+    if (v.none || !v.items || !v.items.length) return '<p class="ae-ltw">No planning applications were found within a quarter of a mile of ' + esc(where) + " in the last two years.</p>";
+    var chips = [];
+    if (v.a) chips.push(badge(v.a + " approved", "g"));
+    if (v.r) chips.push(badge(v.r + " refused", "b"));
+    if (v.p) chips.push(badge(v.p + " waiting", "w"));
+    if (v.w) chips.push(badge(v.w + " withdrawn", "n"));
+    var h = '<div class="ae-pa-s">' + chips.join(" ") + "</div>";
+    if (v.homes) h += "<p>" + (v.homes === v.n ? "All " + v.n : v.homes + " of the " + v.n) + " were home improvements, such as extensions, lofts and porches." + (v.a && v.homes ? " A good sign of what the council is likely to accept nearby." : "") + "</p>";
+    h += '<ol class="ae-pa">' + v.items.map(function (x) {
+      var w = PA_WORD[x.o] || PA_WORD.o, word = x.o === "o" && x.dec ? x.dec : w[0];
+      var when = x.decided ? "Decided " + monShort(x.decided) : x.recv ? "Applied " + monShort(x.recv) : "";
+      return '<li><div class="ae-pa-h">' + badge(esc(word), w[1]) + (x.cat ? '<span class="ae-pa-c">' + esc(x.cat) + "</span>" : "") + "</div>" +
+        '<p class="ae-pa-p">' + esc(x.prop) + "</p>" +
+        '<p class="ae-pa-m">' + [esc(x.addr), x.mi != null ? (x.mi < 0.1 ? "under 0.1 miles" : x.mi.toFixed(1) + " miles") + " away" : "", when].filter(Boolean).join(" · ") +
+        (x.url ? ' · <a href="' + esc(x.url) + '" target="_blank" rel="noopener">See it on the council\'s website</a>' : "") + "</p></li>";
+    }).join("") + "</ol>";
+    h += '<p class="ae-src">The ' + v.n + " nearest applications within a quarter of a mile of " + esc(v.pc || where) + " in the last two years, from councils' planning registers" + (v.at ? ", checked " + longDate(v.at) : "") + ". New applications can take a few weeks to appear. Always check the council's website before you rely on one.</p>";
+    return h;
+  }
+  function doStreetPlanApps() {
+    var t = streetSection("__aePlanAppsDone");
+    if (!t) return;
+    css();
+    var nm = esc((D.querySelector("h1") || {}).textContent ? String(D.querySelector("h1").textContent).split(",")[0].trim() : "this street");
+    t.sec.innerHTML = '<h2 id="planning-applications">Planning applications near ' + nm + "</h2>" +
+      "<p>See what neighbours have asked to build within a quarter of a mile over the last two years, and what the council decided. Useful before you buy, and a good guide to what you might be allowed to build yourself.</p>" +
+      '<button type="button" class="ae-pa-b">Show planning applications</button><div class="ae-pa-o" aria-live="polite"></div>';
+    var btn = t.sec.querySelector(".ae-pa-b"), out = t.sec.querySelector(".ae-pa-o");
+    btn.addEventListener("click", function () {
+      btn.disabled = true; btn.textContent = "Looking up…";
+      getJson("/ae-data/planapps/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+        btn.remove();
+        out.innerHTML = planHtml(v, (v && v.name) || nm);
+        track("Planning applications shown");
+      });
+    });
+    t.sec.hidden = false;
+  }
+  function doPlanTool() {
+    var spot = D.querySelector("[data-ae-plan-tool]");
+    if (!spot || spot.getAttribute("data-ae-done")) return;
+    spot.setAttribute("data-ae-done", "1");
+    css();
+    var id = "ae-papc";
+    spot.innerHTML = '<div class="ae-pat"><form class="ae-acf" novalidate><div><label for="' + id + '">Postcode</label><input id="' + id + '" autocomplete="postal-code" placeholder="For example WS13 6EU" maxlength="9"></div><button type="submit">Show planning applications</button></form><div class="ae-pa-o" aria-live="polite"></div></div>';
+    var out = spot.querySelector(".ae-pa-o");
+    spot.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = spot.querySelector("input").value.trim();
+      if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(pc)) { out.innerHTML = '<p class="ae-ltm">Please type a full postcode, like WS13 6EU.</p>'; return; }
+      out.innerHTML = '<p class="ae-ltw">Looking up…</p>';
+      getJson("/ae-data/planapps/pc?pc=" + encodeURIComponent(pc)).then(function (v) {
+        out.innerHTML = planHtml(v, pc.toUpperCase());
+        track("Planning applications shown");
+      });
+    });
+  }
+
+  // ---------- Monthly cost and cash needed to buy, on /buy (part "buycalc"; Bank of England typical rates) ----------
+  // Stamp duty for England from 1 April 2025: [band top, rate]. First-time buyers pay nothing to £300,000 and 5% to
+  // £500,000 (above £500,000 the normal rates apply); a second home or buy-to-let pays 5% more on the whole price.
+  var SD_BANDS = [[125000, 0], [250000, 2], [925000, 5], [1500000, 10], [Infinity, 12]];
+  function sdBands(p, bands) { var t = 0, lo = 0; bands.forEach(function (b) { if (p > lo) t += (Math.min(p, b[0]) - lo) * b[1] / 100; lo = b[0]; }); return Math.round(t); }
+  function stampDuty(p, who) {
+    if (who === "ftb" && p <= 500000) return sdBands(p, [[300000, 0], [500000, 5]]);
+    return sdBands(p, SD_BANDS) + (who === "second" && p >= 40000 ? Math.round(p * 0.05) : 0);
+  }
+  function monthly(loan, ratePct, years) {
+    var r = ratePct / 1200, n = years * 12;
+    return r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
+  }
+  function doBuyCalc() {
+    if (PATH !== "/buy" || D.getElementById("ae-buyc")) return;
+    var sd = D.getElementById("stamp-duty");
+    if (!sd || !sd.parentNode) return;
+    css();
+    var sec = D.createElement("section");
+    sec.id = "ae-buyc";
+    sec.className = "ae-buyc";
+    sec.hidden = true;
+    sd.parentNode.insertBefore(sec, sd.nextSibling);
+    rates().then(function (r) {
+      if (!r || !r.fix2 || !r.fix5 || !r.fix2s) { sec.remove(); return; }
+      var st = { price: 250000, dep: 10, years: 30, fix: 5, who: "ftb", rate: null, edited: false };
+      var src = D.getElementById("bx-price");
+      function readSrc() { var v = src ? parseInt(String(src.value).replace(/[^0-9]/g, ""), 10) : NaN; return v >= 50000 && v <= 5000000 ? v : null; }
+      if (readSrc()) st.price = readSrc();
+      function seg(name, opts, cur) {
+        return '<div class="ae-bc-q" role="group" aria-label="' + esc(name) + '"><span>' + esc(name) + '</span><div class="ae-bc-seg">' + opts.map(function (o) {
+          return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(cur) ? "true" : "false") + '">' + o[1] + "</button>";
+        }).join("") + "</div></div>";
+      }
+      function typical() {
+        // Bank of England averages: 2- and 5-year fixed for a 25% deposit; 2-year fixed for a 5% deposit.
+        if (st.dep >= 25) return st.fix === 2 ? [r.fix2.rate, "the typical 2-year fixed rate for a 25% deposit"] : [r.fix5.rate, "the typical 5-year fixed rate for a 25% deposit"];
+        return [r.fix2s.rate, st.dep < 10 ? "the typical 2-year fixed rate for a 5% deposit" : "the typical rate for a 5% deposit (lenders don't publish one for " + st.dep + "%, so yours may well be lower)"];
+      }
+      var when = monthYear(r.fix5.month + "-01");
+      sec.innerHTML = '<div class="ae-bc-in"><div class="ae-bc-top"><p class="ae-bc-k">Live rates, ' + esc(when) + '</p><h2 id="monthly-cost">What it costs you each month</h2><p class="ae-bc-lede">Your mortgage payment and the cash you need on day one, using the typical rates lenders are charging right now.</p></div>' +
+        '<div class="ae-bc-g"><div class="ae-bc-ctl">' +
+        '<div class="ae-bc-q"><span>Price</span><div class="ae-bc-pr"><b data-o="price"></b><input type="range" min="50000" max="1000000" step="5000" aria-label="Purchase price" data-i="price"></div></div>' +
+        seg("Your deposit", [[5, "5%"], [10, "10%"], [15, "15%"], [25, "25%"], [40, "40%"]], st.dep) +
+        seg("Mortgage term", [[25, "25 years"], [30, "30 years"], [35, "35 years"]], st.years) +
+        seg("Fixed for", [[2, "2 years"], [5, "5 years"]], st.fix) +
+        seg("You are", [["ftb", "A first-time buyer"], ["move", "Moving home"], ["second", "Buying a second home"]], st.who) +
+        '<div class="ae-bc-q"><span>Interest rate</span><div class="ae-bc-rt"><input inputmode="decimal" aria-label="Interest rate, per cent" data-i="rate"><em>%</em><small data-o="ratewhy"></small></div></div>' +
+        '</div><div class="ae-bc-out"><div class="ae-bc-m"><span>Each month</span><b data-o="pm"></b><small data-o="pmwhy"></small></div><div class="ae-bc-st" data-o="stress"></div>' +
+        '<div class="ae-bc-cash"><span>Cash you need on day one</span><b data-o="cash"></b><ul data-o="cashlist"></ul></div>' +
+        '<a class="ae-bc-cta" href="/register">Tell us your budget</a></div></div>' +
+        '<p class="ae-bc-f">A guide, not advice. Rates are Bank of England averages across lenders, updated automatically; your own rate depends on your deposit, income and credit history, and many deals have fees. Repayment mortgage. Solicitor and survey figures are typical, so ask for quotes. Stamp duty is for England, for UK residents. Your home may be repossessed if you do not keep up repayments on your mortgage.</p></div>';
+      var range = sec.querySelector('[data-i="price"]'), rateIn = sec.querySelector('[data-i="rate"]');
+      function o(k) { return sec.querySelector('[data-o="' + k + '"]'); }
+      function gbp(x) { return "£" + n0(x); }
+      function draw() {
+        var t = typical();
+        if (!st.edited) { st.rate = +(+t[0]).toFixed(2); rateIn.value = String(st.rate); }
+        o("ratewhy").textContent = st.edited ? "Your own rate. Clear it to go back to the typical rate." : "That's " + t[1] + ". Change it if you've been quoted a rate.";
+        range.value = String(Math.min(1000000, st.price));
+        o("price").textContent = gbp(st.price);
+        var dep = Math.round(st.price * st.dep / 100), loan = st.price - dep, pm = monthly(loan, st.rate, st.years), pm1 = monthly(loan, st.rate + 1, st.years);
+        o("pm").textContent = gbp(pm);
+        o("pmwhy").textContent = "On a " + gbp(loan) + " mortgage over " + st.years + " years at " + st.rate + "%, fixed for " + st.fix + " years.";
+        o("stress").innerHTML = "If rates were 1% higher when your fixed rate ends, it would be about <b>" + gbp(pm1) + "</b> a month.";
+        var sdt = stampDuty(st.price, st.who), sol = 1800, surv = 600, id = 60;
+        var rows = [["Deposit", dep], ["Stamp duty", sdt], ["Solicitor and searches (typical)", sol], ["Survey (typical)", surv], ["Our ID checks", id]];
+        var tot = rows.reduce(function (a, x) { return a + x[1]; }, 0);
+        o("cash").textContent = gbp(tot);
+        o("cashlist").innerHTML = rows.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><i><em style="width:' + Math.max(1, Math.round(x[1] / tot * 100)) + '%"></em></i><b>' + gbp(x[1]) + "</b></li>"; }).join("");
+        sec.querySelectorAll(".ae-bc-seg button").forEach(function (b) {
+          var g = b.closest(".ae-bc-q").getAttribute("aria-label"), v = b.getAttribute("data-v");
+          var cur = g === "Your deposit" ? st.dep : g === "Mortgage term" ? st.years : g === "Fixed for" ? st.fix : st.who;
+          b.setAttribute("aria-pressed", String(v) === String(cur) ? "true" : "false");
+        });
+      }
+      sec.addEventListener("click", function (e) {
+        var b = e.target.closest(".ae-bc-seg button");
+        if (!b) return;
+        var g = b.closest(".ae-bc-q").getAttribute("aria-label"), v = b.getAttribute("data-v");
+        if (g === "Your deposit") st.dep = +v; else if (g === "Mortgage term") st.years = +v; else if (g === "Fixed for") st.fix = +v; else st.who = v;
+        draw();
+      });
+      range.addEventListener("input", function () { st.price = +range.value; draw(); });
+      rateIn.addEventListener("input", function () {
+        var v = parseFloat(String(rateIn.value).replace(",", "."));
+        if (rateIn.value.trim() === "") { st.edited = false; draw(); return; }
+        if (v > 0 && v < 20) { st.edited = true; st.rate = v; var keep = rateIn.value; draw(); rateIn.value = keep; }
+      });
+      // Follow the stamp duty calculator's price above.
+      function follow() { var v = readSrc(); if (v && v !== st.price) { st.price = v; draw(); } }
+      if (src) { src.addEventListener("input", follow); src.addEventListener("change", follow); }
+      var sl = sd.querySelector('input[type="range"]');
+      if (sl) sl.addEventListener("input", function () { setTimeout(follow, 0); });
+      draw();
+      sec.hidden = false;
+    });
+  }
+
   var busy = false;
   function scan() {
     busy = false;
@@ -1895,10 +2220,12 @@
       if (on("rates")) doRates();
       if (on("address")) doAddress();
       if (on("epc")) doHomeEpc();
+      if (on("glance")) glancePanel();
       if (on("sqf")) doStreetSqf();
       if (on("tenure")) doStreetTenure();
       if (on("street")) doStreetEpc();
       if (on("flood")) doStreetFlood();
+      if (on("bbpc")) { doStreetBB(); doBBTools(); }
       if (on("broadband")) doBroadband();
       if (on("census")) doCensus();
       if (on("crime")) doCrime();
@@ -1915,6 +2242,7 @@
       if (on("mcrates")) { css(); doMortgageTable(); }
       if (on("book")) doBooking();
       if (on("planning")) doStreetPlanning();
+      if (on("planapps")) { doStreetPlanApps(); doPlanTool(); }
       if (on("greenbelt")) doStreetCountryside();
       if (on("hmo")) doStreetHmo();
       if (on("brownfield")) doStreetBrownfield();
@@ -1929,6 +2257,7 @@
       if (on("lettings")) { doLtCheck(); doLtTown(); doLtLha(); }
       if (on("rooms")) { doLtRooms(); doLtRent(); }
       if (on("investor")) doInvestor();
+      if (on("buycalc")) doBuyCalc();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }

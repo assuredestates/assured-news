@@ -14,7 +14,7 @@ import { commercialRents } from "./comrents.js";
 import { WHO_PM25, centreFor, practicesNear, NHS_R } from "./area.js";
 
 export const TOPIC_ROOT = "/local-data";
-const PAGE_CACHE_V = "5"; // 5: school totals, station counts, college results (23 Dec 2026)
+const PAGE_CACHE_V = "6"; // 6: broadband postcode checker, planning applications page (24 Dec 2026)
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const n0 = (x) => Number(x).toLocaleString("en-GB");
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -234,6 +234,7 @@ function connectMain(c) {
   const e = c.england, when = c.date ? monthName(c.date) : "";
   const byFf = rows.slice().sort((a, b) => b.v.ff - a.v.ff), by4 = rows.slice().sort((a, b) => b.v.g4all - a.v.g4all);
   let h = '<p class="lede">How many homes can get full fibre, gigabit and superfast broadband, and how good the mobile signal is, in every council area we cover' + (when ? ", from Ofcom's figures for " + esc(when) : "") + ".</p>";
+  h += '<div data-ae-bb-tool></div>';
   h += "<p>Most full fibre: <b>" + esc(byFf[0].v.n) + "</b> (" + pcs(byFf[0].v.ff) + " of homes). Least: <b>" + esc(byFf[byFf.length - 1].v.n) + "</b> (" + pcs(byFf[byFf.length - 1].v.ff) + "). Best 4G indoors from all four networks: <b>" + esc(by4[0].v.n) + "</b> (" + pcs(by4[0].v.g4all) + "). Across England, " + pcs(e.ff) + " of homes can get full fibre and " + pcs(e.g4all) + " get 4G indoors from all four networks.</p>";
   h += jump(AIR_COUNCILS.map(([county]) => ({ slug: county.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: county })));
   const cols = [["ff", "Full fibre"], ["gig", "Gigabit-capable"], ["sf", "Superfast, 30 Mbps+"], ["g4all", "4G indoors, all networks"], ["g5any", "5G outdoors"]];
@@ -401,6 +402,22 @@ function comRentsMain(v) {
   return h;
 }
 
+// Planning applications near a postcode: the tool itself is drawn by the page script (part "planapps").
+function planMain() {
+  let h = '<p class="lede">See the planning applications made near any home in Staffordshire and the Midlands over the last two years, and what the council decided. Type a postcode to see the ten nearest within a quarter of a mile.</p>';
+  h += '<div data-ae-plan-tool><noscript><p>This tool needs JavaScript. You can also search your council\'s planning website.</p></noscript></div>';
+  h += '<h2>Why check planning applications nearby?</h2>';
+  h += '<p><b>Buying?</b> A plan for new homes, a shop or a big extension next door can change a street. It is worth knowing before you make an offer, and your solicitor\'s local search usually covers only the home you are buying, not the plans next door.</p>';
+  h += '<p><b>Selling or improving?</b> What your neighbours were allowed to build is a good guide to what the council might accept from you. If similar extensions were approved on your street, buyers will see the same potential in your home.</p>';
+  h += '<h2>What the results show</h2>';
+  h += '<p>For each application: what was asked for, the address, when it was made, whether the council approved or refused it (or is still deciding), how far away it is, and a link to the full application on the council\'s planning website, where you can read the drawings and any comments.</p>';
+  h += '<h2>Do I need planning permission?</h2>';
+  h += '<p>Many smaller changes to a house, such as some single-storey rear extensions, loft conversions and porches, can be built without a planning application under what are called permitted development rights. Those rights are narrower in conservation areas and where the council has an Article 4 direction, and flats and maisonettes do not have them. The government\'s <a href="https://www.planningportal.co.uk/permission" target="_blank" rel="noopener">Planning Portal</a> explains what needs permission. If in doubt, ask your council before you start.</p>';
+  h += '<p>Each of our <a href="/market-reports">street pages</a> also shows conservation areas, listed buildings and Article 4 directions for that street.</p>';
+  h += '<p class="tp-src">Applications come from councils\' planning registers and can take a few weeks to appear. Distances are in a straight line from the middle of the postcode. Always check the council\'s own website before you rely on an application.</p>';
+  return h;
+}
+
 // ---------- The pages ----------
 export const TOPICS = [
   { slug: "schools", name: "Schools and Ofsted results", blurb: "Every state secondary school in each town with its latest Ofsted result, and the primary schools on request.",
@@ -427,6 +444,9 @@ export const TOPICS = [
   { slug: "broadband-and-mobile", part: "connect", name: "Broadband and mobile signal", blurb: "Full fibre, gigabit and superfast broadband, and 4G and 5G signal, in each council area we cover.",
     title: "Broadband and Mobile Signal in Staffordshire and the Midlands | Assured Estates", h1: "Broadband and mobile signal by council area",
     desc: "How many homes can get full fibre, gigabit and superfast broadband, and 4G and 5G signal, in 29 council areas across Staffordshire and the Midlands. Ofcom figures." },
+  { slug: "planning-applications", part: "planapps", name: "Planning applications near you", blurb: "The ten nearest planning applications to any postcode we cover, from the last two years, and what the council decided.",
+    title: "Planning Applications Near Me: Staffordshire and the Midlands | Assured Estates", h1: "Planning applications near you",
+    desc: "Type a postcode to see the nearest planning applications from the last two years, what was asked for and what the council decided, across Staffordshire and the Midlands." },
   { slug: "mortgage-rates", name: "Mortgage rates today", blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
     title: "Mortgage Rates Today and the Bank of England Base Rate | Assured Estates", h1: "Mortgage rates today",
     desc: "The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates across lenders, updated automatically." },
@@ -548,6 +568,7 @@ export async function topicPage(env, ctx, path, fetchImpl) {
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
     facts["broadband-and-mobile"] = "29 council areas";
+    facts["planning-applications"] = "Any postcode we cover";
     if (towns) { facts["gps-and-dentists"] = towns.towns.length + " towns"; facts.census = towns.towns.length + " towns"; }
     body = hubMain(facts, shownTopics(env));
   } else {
@@ -563,6 +584,7 @@ export async function topicPage(env, ctx, path, fetchImpl) {
     else if (slug === "gps-and-dentists") { const d = await nhsTowns(env, fetchImpl); if (!d || !d.towns.length) return { status: 503 }; body = nhsMain(d); }
     else if (slug === "census") { const d = await dataJson(env, "area/census.json", fetchImpl); if (!d || !d.towns || !d.eng) return { status: 503 }; body = censusMain(d); }
     else if (slug === "commercial-rents") { body = comRentsMain(await commercialRents(env, fetchImpl)); }
+    else if (slug === "planning-applications") { body = planMain(); }
   }
   return { status: 200, title, desc, crumbs, main: shell(crumbs, h1, body, slug, shownTopics(env)), path };
 }
@@ -574,7 +596,7 @@ export function sitemapXml(built, topics = TOPICS) {
 }
 
 // For previews and tests.
-export const _mains = { nhsMain, censusMain, connectMain, ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
+export const _mains = { planMain, nhsMain, censusMain, connectMain, ctaxMain, schoolsMain, stationsMain, crimeMain, airMain, mortgageMain, comRentsMain, hubMain, shell };
 
 // The request handler for /local-data and everything under it.
 export async function topicRoute(request, env, ctx, path, fetchImpl) {
