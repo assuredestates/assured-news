@@ -7,6 +7,7 @@ const C12_ON = true;
 const C12_V = "cc=12a";
 __RECOLOUR__
 __MENU__
+__HOME__
 const C12_CSS = __CSS__;
 const C12_JS = __JS__;
 // Files redrawn in the new colours: [size of the old file, type, base64]. If the old file has since been replaced by
@@ -39,7 +40,8 @@ export default Object.assign({}, CO12_INNER, {
     if (!html && !/^text\/css|javascript/i.test(type)) return r;
     if (r.headers.get("content-encoding")) return r;
     const t = await r.text(), h = new Headers(r.headers); let out = t;
-    try { out = html ? c12Page(t) : c12Menus(c12(t)); } catch (e) { return new Response(t, { status: r.status, statusText: r.statusText, headers: h }); }
+    const home = html && C12_HOME && r.status === 200 && new URL(request.url).pathname === "/";
+    try { out = html ? c12Page(t) : c12Menus(c12(t)); if (home) try { out = c12Home(out); } catch (e) { console.log(String(e)); } } catch (e) { return new Response(t, { status: r.status, statusText: r.statusText, headers: h }); }
     h.delete("content-length"); h.delete("etag");
     const l = h.get("link"); if (l) h.set("link", l.replace(/<([^>]+)>/g, (m, u) => "<" + c12Bust(u) + ">"));
     return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
