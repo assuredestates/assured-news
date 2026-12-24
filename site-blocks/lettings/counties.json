@@ -20,7 +20,15 @@
 "name": "Luton",
 "code": "E06000032",
 "price": 287000,
-"ch": 0.5
+"ch": 0.5,
+"rent": 1254,
+"prev": 1197,
+"beds": [
+929,
+1143,
+1375,
+1862
+]
 }
 ],
 "near": [
@@ -28,7 +36,9 @@
 "Cambridgeshire",
 "Hertfordshire",
 "Northamptonshire"
-]
+],
+"photo": "1711098256664-d2ea62e6e376",
+"alt": "A modern brick house"
 },
 {
 "name": "Berkshire",
@@ -45,7 +55,15 @@
 "name": "Reading",
 "code": "E06000038",
 "price": 351000,
-"ch": -1.3
+"ch": -1.3,
+"rent": 1586,
+"prev": 1581,
+"beds": [
+1122,
+1403,
+1687,
+2372
+]
 },
 {
 "name": "Slough",
@@ -79,7 +97,9 @@
 "Oxfordshire",
 "Surrey",
 "Wiltshire"
-]
+],
+"photo": "1630188397757-15ddada2772b",
+"alt": "Windsor Castle at the end of the Long Walk"
 },
 {
 "name": "Bristol",
@@ -90,13 +110,23 @@
 "name": "Bristol",
 "code": "E06000023",
 "price": 351000,
-"ch": 0.2
+"ch": 0.2,
+"rent": 1916,
+"prev": 1858,
+"beds": [
+1244,
+1570,
+1792,
+2589
+]
 }
 ],
 "near": [
 "Gloucestershire",
 "Somerset"
-]
+],
+"photo": "1784471397628-944644323565",
+"alt": "Clifton Suspension Bridge in Bristol"
 },
 {
 "name": "Buckinghamshire",
@@ -113,7 +143,15 @@
 "name": "Milton Keynes",
 "code": "E06000042",
 "price": 324000,
-"ch": -0.2
+"ch": -0.2,
+"rent": 1353,
+"prev": 1304,
+"beds": [
+984,
+1226,
+1464,
+2104
+]
 }
 ],
 "near": [
@@ -123,7 +161,9 @@
 "Hertfordshire",
 "Northamptonshire",
 "Oxfordshire"
-]
+],
+"photo": "1597834894456-faf2bb6a1162",
+"alt": "Milton Keynes from above"
 },
 {
 "name": "Cambridgeshire",
@@ -132,10 +172,18 @@
 "councils": [
 {
 "name": "Cambridge",
-"code": "",
+"code": "E07000008",
 "price": 474000,
 "ch": -2.7,
-"district": true
+"district": true,
+"rent": 1808,
+"prev": 1783,
+"beds": [
+1255,
+1615,
+1913,
+2660
+]
 },
 {
 "name": "East Cambridgeshire",
@@ -162,7 +210,15 @@
 "name": "Peterborough",
 "code": "E06000031",
 "price": 236000,
-"ch": 0.2
+"ch": 0.2,
+"rent": 1019,
+"prev": 971,
+"beds": [
+713,
+901,
+1088,
+1565
+]
 },
 {
 "name": "South Cambridgeshire",
@@ -180,7 +236,9 @@
 "Norfolk",
 "Northamptonshire",
 "Suffolk"
-]
+],
+"photo": "1623632306901-e509641e7191",
+"alt": "King's College Chapel in Cambridge"
 },
 {
 "name": "Cheshire",
@@ -191,7 +249,15 @@
 "name": "Cheshire East",
 "code": "E06000049",
 "price": 309000,
-"ch": 3.0
+"ch": 3.0,
+"rent": 1006,
+"prev": 944,
+"beds": [
+710,
+918,
+1132,
+1644
+]
 },
 {
 "name": "Cheshire West and Chester",
@@ -218,7 +284,9 @@
 "Merseyside",
 "Shropshire",
 "Staffordshire"
-]
+],
+"photo": "1633704949011-474e3e52170d",
+"alt": "Black and white timbered buildings in Chester"
 },
 {
 "name": "Cornwall",
@@ -229,12 +297,22 @@
 "name": "Cornwall",
 "code": "E06000052",
 "price": 274000,
-"ch": -2.6
+"ch": -2.6,
+"rent": 997,
+"prev": 994,
+"beds": [
+686,
+879,
+1076,
+1498
+]
 }
 ],
 "near": [
 "Devon"
-]
+],
+"photo": "1645099815150-ec1633635a3e",
+"alt": "The harbour at St Ives"
 },
 {
 "name": "County Durham",
@@ -243,9 +321,17 @@
 "councils": [
 {
 "name": "County Durham",
-"code": "",
+"code": "E06000047",
 "price": 142000,
-"ch": 4.7
+"ch": 4.7,
+"rent": 659,
+"prev": 620,
+"beds": [
+463,
+589,
+705,
+1014
+]
 },
 {
 "name": "Darlington",
@@ -271,7 +357,9 @@
 "North Yorkshire",
 "Northumberland",
 "Tyne and Wear"
-]
+],
+"photo": "1699465924373-131dc878dab7",
+"alt": "Durham Cathedral above the city"
 },
 {
 "name": "Cumbria",
@@ -280,9 +368,17 @@
 "councils": [
 {
 "name": "Cumberland",
-"code": "",
+"code": "E06000063",
 "price": 178000,
-"ch": 7.2
+"ch": 7.2,
+"rent": 696,
+"prev": 648,
+"beds": [
+518,
+657,
+803,
+1117
+]
 },
 {
 "name": "Westmorland and Furness",
@@ -296,7 +392,9 @@
 "Lancashire",
 "North Yorkshire",
 "Northumberland"
-]
+],
+"photo": "1678297405582-791097c75339",
+"alt": "Derwentwater from the fells near Keswick"
 },
 {
 "name": "Derbyshire",
@@ -398,7 +496,9 @@
 "South Yorkshire",
 "Staffordshire",
 "West Yorkshire"
-]
+],
+"photo": "1702422577598-dcdec4373438",
+"alt": "Chatsworth House"
 },
 {
 "name": "Devon",
@@ -414,10 +514,18 @@
 },
 {
 "name": "Exeter",
-"code": "",
+"code": "E07000041",
 "price": 284000,
 "ch": -2.5,
-"district": true
+"district": true,
+"rent": 1315,
+"prev": 1321,
+"beds": [
+911,
+1128,
+1360,
+1914
+]
 },
 {
 "name": "Mid Devon",
@@ -437,7 +545,15 @@
 "name": "Plymouth",
 "code": "E06000026",
 "price": 220000,
-"ch": 2.6
+"ch": 2.6,
+"rent": 1021,
+"prev": 982,
+"beds": [
+715,
+900,
+1083,
+1517
+]
 },
 {
 "name": "South Hams",
@@ -478,7 +594,9 @@
 "Cornwall",
 "Dorset",
 "Somerset"
-]
+],
+"photo": "1547624122-f18cd230e5bf",
+"alt": "Exeter Cathedral"
 },
 {
 "name": "Dorset",
@@ -487,9 +605,17 @@
 "councils": [
 {
 "name": "Bournemouth, Christchurch and Poole",
-"code": "",
+"code": "E06000058",
 "price": 309000,
-"ch": -0.4
+"ch": -0.4,
+"rent": 1403,
+"prev": 1389,
+"beds": [
+919,
+1172,
+1463,
+2088
+]
 },
 {
 "name": "Dorset",
@@ -503,7 +629,9 @@
 "Hampshire",
 "Somerset",
 "Wiltshire"
-]
+],
+"photo": "1592853338606-6df619d6fadd",
+"alt": "Gold Hill in Shaftesbury"
 },
 {
 "name": "East Sussex",
@@ -514,7 +642,15 @@
 "name": "Brighton and Hove",
 "code": "E06000043",
 "price": 407000,
-"ch": -2.4
+"ch": -2.4,
+"rent": 1832,
+"prev": 1835,
+"beds": [
+1204,
+1539,
+1824,
+2510
+]
 },
 {
 "name": "Eastbourne",
@@ -556,7 +692,9 @@
 "Kent",
 "Surrey",
 "West Sussex"
-]
+],
+"photo": "1614355539549-7260eccf1263",
+"alt": "The Royal Pavilion in Brighton"
 },
 {
 "name": "East Yorkshire",
@@ -573,14 +711,24 @@
 "name": "Hull",
 "code": "E06000010",
 "price": 134000,
-"ch": 2.0
+"ch": 2.0,
+"rent": 700,
+"prev": 659,
+"beds": [
+504,
+628,
+751,
+994
+]
 }
 ],
 "near": [
 "Lincolnshire",
 "North Yorkshire",
 "South Yorkshire"
-]
+],
+"photo": "1683227978632-8db4a1f03dc3",
+"alt": "The Humber Bridge"
 },
 {
 "name": "Essex",
@@ -624,10 +772,18 @@
 },
 {
 "name": "Colchester",
-"code": "",
+"code": "E07000071",
 "price": 294000,
 "ch": -0.5,
-"district": true
+"district": true,
+"rent": 1211,
+"prev": 1200,
+"beds": [
+827,
+1075,
+1318,
+1817
+]
 },
 {
 "name": "Epping Forest",
@@ -689,7 +845,9 @@
 "Greater London",
 "Hertfordshire",
 "Suffolk"
-]
+],
+"photo": "1583515997393-4284cf95a6ca",
+"alt": "Southend Pier"
 },
 {
 "name": "Gloucestershire",
@@ -719,10 +877,18 @@
 },
 {
 "name": "Gloucester",
-"code": "",
+"code": "E07000081",
 "price": 237000,
 "ch": 1.8,
-"district": true
+"district": true,
+"rent": 1132,
+"prev": 1066,
+"beds": [
+754,
+985,
+1231,
+1678
+]
 },
 {
 "name": "South Gloucestershire",
@@ -753,7 +919,9 @@
 "Warwickshire",
 "Wiltshire",
 "Worcestershire"
-]
+],
+"photo": "1568144510602-c4082cb85d43",
+"alt": "Stone cottages in Bibury"
 },
 {
 "name": "Greater London",
@@ -806,7 +974,15 @@
 "name": "Croydon",
 "code": "E09000008",
 "price": 391000,
-"ch": -1.6
+"ch": -1.6,
+"rent": 1601,
+"prev": 1542,
+"beds": [
+1278,
+1592,
+1884,
+2703
+]
 },
 {
 "name": "Ealing",
@@ -908,7 +1084,15 @@
 "name": "Newham",
 "code": "E09000025",
 "price": 389000,
-"ch": -4.1
+"ch": -4.1,
+"rent": 1953,
+"prev": 1892,
+"beds": [
+1649,
+2020,
+2244,
+2709
+]
 },
 {
 "name": "Redbridge",
@@ -966,7 +1150,9 @@
 "Hertfordshire",
 "Kent",
 "Surrey"
-]
+],
+"photo": "1719941857483-f6789ad7200f",
+"alt": "Painted terraced houses in Notting Hill"
 },
 {
 "name": "Greater Manchester",
@@ -989,7 +1175,15 @@
 "name": "Manchester",
 "code": "E08000003",
 "price": 252000,
-"ch": 0.8
+"ch": 0.8,
+"rent": 1393,
+"prev": 1330,
+"beds": [
+1015,
+1250,
+1455,
+2041
+]
 },
 {
 "name": "Oldham",
@@ -1040,7 +1234,9 @@
 "Lancashire",
 "Merseyside",
 "West Yorkshire"
-]
+],
+"photo": "1724135869739-6055627ba5df",
+"alt": "The Manchester skyline"
 },
 {
 "name": "Hampshire",
@@ -1120,7 +1316,15 @@
 "name": "Southampton",
 "code": "E06000045",
 "price": 233000,
-"ch": -0.8
+"ch": -0.8,
+"rent": 1287,
+"prev": 1225,
+"beds": [
+900,
+1140,
+1392,
+1934
+]
 },
 {
 "name": "Test Valley",
@@ -1143,7 +1347,9 @@
 "Surrey",
 "West Sussex",
 "Wiltshire"
-]
+],
+"photo": "1621432059131-56fcc354245b",
+"alt": "Portsmouth Harbour and the Spinnaker Tower"
 },
 {
 "name": "Herefordshire",
@@ -1154,14 +1360,24 @@
 "name": "Herefordshire",
 "code": "E06000019",
 "price": 292000,
-"ch": 0.7
+"ch": 0.7,
+"rent": 838,
+"prev": 825,
+"beds": [
+608,
+789,
+976,
+1372
+]
 }
 ],
 "near": [
 "Gloucestershire",
 "Shropshire",
 "Worcestershire"
-]
+],
+"photo": "1628334704327-77eb0b22fe26",
+"alt": "Hereford Cathedral"
 },
 {
 "name": "Hertfordshire",
@@ -1205,10 +1421,18 @@
 },
 {
 "name": "St Albans",
-"code": "",
+"code": "E07000240",
 "price": 667000,
 "ch": 6.4,
-"district": true
+"district": true,
+"rent": 1946,
+"prev": 1895,
+"beds": [
+1278,
+1644,
+2037,
+2925
+]
 },
 {
 "name": "Stevenage",
@@ -1245,7 +1469,9 @@
 "Cambridgeshire",
 "Essex",
 "Greater London"
-]
+],
+"photo": "1708087341340-96ca57243c7f",
+"alt": "St Albans Cathedral"
 },
 {
 "name": "Isle of Wight",
@@ -1256,10 +1482,20 @@
 "name": "Isle of Wight",
 "code": "E06000046",
 "price": 236000,
-"ch": -4.9
+"ch": -4.9,
+"rent": 958,
+"prev": 900,
+"beds": [
+667,
+879,
+1099,
+1528
+]
 }
 ],
-"near": []
+"near": [],
+"photo": "1650317898628-30bf72b3fc4e",
+"alt": "The Needles"
 },
 {
 "name": "Kent",
@@ -1319,7 +1555,15 @@
 "name": "Medway",
 "code": "E06000035",
 "price": 298000,
-"ch": 1.2
+"ch": 1.2,
+"rent": 1240,
+"prev": 1224,
+"beds": [
+900,
+1145,
+1347,
+1834
+]
 },
 {
 "name": "Sevenoaks",
@@ -1361,7 +1605,9 @@
 "East Sussex",
 "Greater London",
 "Surrey"
-]
+],
+"photo": "1720991042647-d7a75ed5d178",
+"alt": "The river in Canterbury"
 },
 {
 "name": "Lancashire",
@@ -1424,10 +1670,18 @@
 },
 {
 "name": "Preston",
-"code": "",
+"code": "E07000123",
 "price": 190000,
 "ch": 2.8,
-"district": true
+"district": true,
+"rent": 802,
+"prev": 759,
+"beds": [
+586,
+741,
+872,
+1266
+]
 },
 {
 "name": "Ribble Valley",
@@ -1471,7 +1725,9 @@
 "Merseyside",
 "North Yorkshire",
 "West Yorkshire"
-]
+],
+"photo": "1659895703837-dd13679942a0",
+"alt": "Blackpool beach and tower"
 },
 {
 "name": "Leicestershire",
@@ -1510,7 +1766,15 @@
 "name": "Leicester",
 "code": "E06000016",
 "price": 231000,
-"ch": 0.2
+"ch": 0.2,
+"rent": 1019,
+"prev": 1021,
+"beds": [
+712,
+889,
+1043,
+1449
+]
 },
 {
 "name": "Melton",
@@ -1542,7 +1806,9 @@
 "Rutland",
 "Staffordshire",
 "Warwickshire"
-]
+],
+"photo": "1595882907524-0a42fa4096a5",
+"alt": "Old John Tower in Bradgate Park"
 },
 {
 "name": "Lincolnshire",
@@ -1565,10 +1831,18 @@
 },
 {
 "name": "Lincoln",
-"code": "",
+"code": "E07000138",
 "price": 185000,
 "ch": 0.4,
-"district": true
+"district": true,
+"rent": 955,
+"prev": 935,
+"beds": [
+667,
+839,
+1005,
+1375
+]
 },
 {
 "name": "North East Lincolnshire",
@@ -1622,7 +1896,9 @@
 "Nottinghamshire",
 "Rutland",
 "South Yorkshire"
-]
+],
+"photo": "1634585899403-fe40bf44f6ea",
+"alt": "A street below Lincoln Cathedral"
 },
 {
 "name": "Merseyside",
@@ -1639,7 +1915,15 @@
 "name": "Liverpool",
 "code": "E08000012",
 "price": 189000,
-"ch": 4.5
+"ch": 4.5,
+"rent": 922,
+"prev": 878,
+"beds": [
+692,
+846,
+975,
+1307
+]
 },
 {
 "name": "Sefton",
@@ -1664,7 +1948,9 @@
 "Cheshire",
 "Greater Manchester",
 "Lancashire"
-]
+],
+"photo": "1715523535314-df6e42385a87",
+"alt": "The docks in Liverpool"
 },
 {
 "name": "Norfolk",
@@ -1708,10 +1994,18 @@
 },
 {
 "name": "Norwich",
-"code": "",
+"code": "E07000148",
 "price": 230000,
 "ch": 2.6,
-"district": true
+"district": true,
+"rent": 1165,
+"prev": 1140,
+"beds": [
+792,
+991,
+1162,
+1608
+]
 },
 {
 "name": "South Norfolk",
@@ -1725,7 +2019,9 @@
 "Cambridgeshire",
 "Lincolnshire",
 "Suffolk"
-]
+],
+"photo": "1772969737694-871675200a59",
+"alt": "Norwich and its cathedral"
 },
 {
 "name": "North Yorkshire",
@@ -1756,7 +2052,15 @@
 "name": "York",
 "code": "E06000014",
 "price": 303000,
-"ch": -0.8
+"ch": -0.8,
+"rent": 1216,
+"prev": 1145,
+"beds": [
+886,
+1097,
+1298,
+1771
+]
 }
 ],
 "near": [
@@ -1766,7 +2070,9 @@
 "Lancashire",
 "South Yorkshire",
 "West Yorkshire"
-]
+],
+"photo": "1760024231792-96a5c4d5d965",
+"alt": "York Minster above the rooftops"
 },
 {
 "name": "Northamptonshire",
@@ -1781,9 +2087,17 @@
 },
 {
 "name": "West Northamptonshire",
-"code": "",
+"code": "E06000062",
 "price": 293000,
-"ch": 1.1
+"ch": 1.1,
+"rent": 1093,
+"prev": 1061,
+"beds": [
+757,
+962,
+1178,
+1694
+]
 }
 ],
 "near": [
@@ -1795,7 +2109,9 @@
 "Oxfordshire",
 "Rutland",
 "Warwickshire"
-]
+],
+"photo": "1639088653566-0434c047faed",
+"alt": "Rows of homes from above"
 },
 {
 "name": "Northumberland",
@@ -1804,16 +2120,26 @@
 "councils": [
 {
 "name": "Northumberland",
-"code": "E06000048",
+"code": "E06000057",
 "price": 214000,
-"ch": 4.3
+"ch": 4.3,
+"rent": 700,
+"prev": 656,
+"beds": [
+498,
+634,
+773,
+1140
+]
 }
 ],
 "near": [
 "County Durham",
 "Cumbria",
 "Tyne and Wear"
-]
+],
+"photo": "1596403891307-bf67b58233ff",
+"alt": "Bamburgh Castle"
 },
 {
 "name": "Nottinghamshire",
@@ -1866,7 +2192,15 @@
 "name": "Nottingham",
 "code": "E06000018",
 "price": 193000,
-"ch": -0.9
+"ch": -0.9,
+"rent": 1018,
+"prev": 1001,
+"beds": [
+736,
+918,
+1058,
+1466
+]
 },
 {
 "name": "Rushcliffe",
@@ -1881,7 +2215,9 @@
 "Leicestershire",
 "Lincolnshire",
 "South Yorkshire"
-]
+],
+"photo": "1630344353375-2f744504def3",
+"alt": "Nottingham city centre"
 },
 {
 "name": "Oxfordshire",
@@ -1897,10 +2233,18 @@
 },
 {
 "name": "Oxford",
-"code": "",
+"code": "E07000178",
 "price": 483000,
 "ch": -3.1,
-"district": true
+"district": true,
+"rent": 1965,
+"prev": 1915,
+"beds": [
+1351,
+1670,
+2040,
+2861
+]
 },
 {
 "name": "South Oxfordshire",
@@ -1931,7 +2275,9 @@
 "Northamptonshire",
 "Warwickshire",
 "Wiltshire"
-]
+],
+"photo": "1612563958093-2c3bcfbd8760",
+"alt": "The Radcliffe Camera in Oxford"
 },
 {
 "name": "Rutland",
@@ -1942,14 +2288,24 @@
 "name": "Rutland",
 "code": "E06000017",
 "price": 308000,
-"ch": -3.2
+"ch": -3.2,
+"rent": 980,
+"prev": 956,
+"beds": [
+688,
+856,
+1014,
+1543
+]
 }
 ],
 "near": [
 "Leicestershire",
 "Lincolnshire",
 "Northamptonshire"
-]
+],
+"photo": "1722284994882-0214dcd7b4e6",
+"alt": "Normanton Church on Rutland Water"
 },
 {
 "name": "Shropshire",
@@ -1960,13 +2316,29 @@
 "name": "Shropshire",
 "code": "E06000051",
 "price": 284000,
-"ch": 2.5
+"ch": 2.5,
+"rent": 839,
+"prev": 794,
+"beds": [
+619,
+784,
+973,
+1425
+]
 },
 {
 "name": "Telford and Wrekin",
-"code": "",
+"code": "E06000020",
 "price": 223000,
-"ch": 1.3
+"ch": 1.3,
+"rent": 863,
+"prev": 823,
+"beds": [
+599,
+773,
+957,
+1358
+]
 }
 ],
 "near": [
@@ -1974,7 +2346,9 @@
 "Herefordshire",
 "Staffordshire",
 "Worcestershire"
-]
+],
+"photo": "1666557648114-ba1f9975f0c5",
+"alt": "A church tower in Shrewsbury"
 },
 {
 "name": "Somerset",
@@ -1995,9 +2369,17 @@
 },
 {
 "name": "Somerset",
-"code": "E10000027",
+"code": "E06000066",
 "price": 280000,
-"ch": 0.3
+"ch": 0.3,
+"rent": 1026,
+"prev": 968,
+"beds": [
+697,
+923,
+1149,
+1637
+]
 }
 ],
 "near": [
@@ -2006,7 +2388,9 @@
 "Dorset",
 "Gloucestershire",
 "Wiltshire"
-]
+],
+"photo": "1696114587310-e7528c9f499c",
+"alt": "Pulteney Bridge in Bath"
 },
 {
 "name": "South Yorkshire",
@@ -2033,9 +2417,17 @@
 },
 {
 "name": "Sheffield",
-"code": "E08000019",
+"code": "E08000039",
 "price": 222000,
-"ch": 2.3
+"ch": 2.3,
+"rent": 944,
+"prev": 914,
+"beds": [
+697,
+851,
+981,
+1356
+]
 }
 ],
 "near": [
@@ -2045,7 +2437,9 @@
 "North Yorkshire",
 "Nottinghamshire",
 "West Yorkshire"
-]
+],
+"photo": "1642169956862-39fbb6b0baf2",
+"alt": "Sheffield city centre"
 },
 {
 "name": "Staffordshire",
@@ -2068,10 +2462,18 @@
 },
 {
 "name": "Lichfield",
-"code": "",
+"code": "E07000194",
 "price": 334000,
 "ch": 1.1,
-"district": true
+"district": true,
+"rent": 1047,
+"prev": 1041,
+"beds": [
+701,
+918,
+1100,
+1611
+]
 },
 {
 "name": "Newcastle-under-Lyme",
@@ -2089,10 +2491,18 @@
 },
 {
 "name": "Stafford",
-"code": "",
+"code": "E07000197",
 "price": 258000,
 "ch": 1.1,
-"district": true
+"district": true,
+"rent": 907,
+"prev": 858,
+"beds": [
+634,
+796,
+985,
+1361
+]
 },
 {
 "name": "Staffordshire Moorlands",
@@ -2105,7 +2515,15 @@
 "name": "Stoke-on-Trent",
 "code": "E06000021",
 "price": 154000,
-"ch": 1.0
+"ch": 1.0,
+"rent": 728,
+"prev": 693,
+"beds": [
+527,
+675,
+812,
+1099
+]
 },
 {
 "name": "Tamworth",
@@ -2123,7 +2541,9 @@
 "Warwickshire",
 "West Midlands county",
 "Worcestershire"
-]
+],
+"photo": "1775883513933-c497c933821d",
+"alt": "Lichfield Cathedral from the park"
 },
 {
 "name": "Suffolk",
@@ -2146,10 +2566,18 @@
 },
 {
 "name": "Ipswich",
-"code": "",
+"code": "E07000202",
 "price": 228000,
 "ch": 2.3,
-"district": true
+"district": true,
+"rent": 1008,
+"prev": 974,
+"beds": [
+752,
+927,
+1062,
+1491
+]
 },
 {
 "name": "Mid Suffolk",
@@ -2170,7 +2598,9 @@
 "Cambridgeshire",
 "Essex",
 "Norfolk"
-]
+],
+"photo": "1606494568921-dba82a4c08af",
+"alt": "Timbered houses in Lavenham"
 },
 {
 "name": "Surrey",
@@ -2193,10 +2623,18 @@
 },
 {
 "name": "Guildford",
-"code": "",
+"code": "E07000209",
 "price": 537000,
 "ch": 0.6,
-"district": true
+"district": true,
+"rent": 1779,
+"prev": 1687,
+"beds": [
+1213,
+1580,
+1917,
+2589
+]
 },
 {
 "name": "Mole Valley",
@@ -2262,7 +2700,9 @@
 "Hampshire",
 "Kent",
 "West Sussex"
-]
+],
+"photo": "1749108833767-f2b7b9445e40",
+"alt": "Guildford High Street"
 },
 {
 "name": "Tyne and Wear",
@@ -2279,7 +2719,15 @@
 "name": "Newcastle upon Tyne",
 "code": "E08000021",
 "price": 214000,
-"ch": 7.9
+"ch": 7.9,
+"rent": 1231,
+"prev": 1169,
+"beds": [
+823,
+1019,
+1211,
+1860
+]
 },
 {
 "name": "North Tyneside",
@@ -2303,7 +2751,9 @@
 "near": [
 "County Durham",
 "Northumberland"
-]
+],
+"photo": "1660042866417-1963a3cf5ab6",
+"alt": "The Tyne Bridge"
 },
 {
 "name": "Warwickshire",
@@ -2319,17 +2769,33 @@
 },
 {
 "name": "Nuneaton and Bedworth",
-"code": "",
+"code": "E07000219",
 "price": 224000,
 "ch": -1.0,
-"district": true
+"district": true,
+"rent": 898,
+"prev": 906,
+"beds": [
+634,
+812,
+984,
+1419
+]
 },
 {
 "name": "Rugby",
-"code": "",
+"code": "E07000220",
 "price": 283000,
 "ch": 1.3,
-"district": true
+"district": true,
+"rent": 1054,
+"prev": 1012,
+"beds": [
+757,
+937,
+1129,
+1661
+]
 },
 {
 "name": "Stratford-on-Avon",
@@ -2340,10 +2806,18 @@
 },
 {
 "name": "Warwick",
-"code": "",
+"code": "E07000222",
 "price": 374000,
 "ch": 2.4,
-"district": true
+"district": true,
+"rent": 1253,
+"prev": 1229,
+"beds": [
+890,
+1116,
+1345,
+1925
+]
 }
 ],
 "near": [
@@ -2354,7 +2828,9 @@
 "Staffordshire",
 "West Midlands county",
 "Worcestershire"
-]
+],
+"photo": "1657623837627-11bec2aa17d6",
+"alt": "Warwick Castle above the river"
 },
 {
 "name": "West Midlands county",
@@ -2365,13 +2841,29 @@
 "name": "Birmingham",
 "code": "E08000025",
 "price": 235000,
-"ch": -0.7
+"ch": -0.7,
+"rent": 1117,
+"prev": 1080,
+"beds": [
+841,
+1019,
+1154,
+1603
+]
 },
 {
 "name": "Coventry",
 "code": "E08000026",
 "price": 228000,
-"ch": 3.9
+"ch": 3.9,
+"rent": 1024,
+"prev": 1008,
+"beds": [
+760,
+916,
+1072,
+1456
+]
 },
 {
 "name": "Dudley",
@@ -2401,14 +2893,24 @@
 "name": "Wolverhampton",
 "code": "E08000031",
 "price": 218000,
-"ch": 2.8
+"ch": 2.8,
+"rent": 952,
+"prev": 888,
+"beds": [
+677,
+848,
+1020,
+1453
+]
 }
 ],
 "near": [
 "Staffordshire",
 "Warwickshire",
 "Worcestershire"
-]
+],
+"photo": "1602230986242-b0e2b80e1ce5",
+"alt": "A canal in the middle of Birmingham"
 },
 {
 "name": "West Sussex",
@@ -2438,10 +2940,18 @@
 },
 {
 "name": "Crawley",
-"code": "",
+"code": "E07000226",
 "price": 335000,
 "ch": -0.1,
-"district": true
+"district": true,
+"rent": 1514,
+"prev": 1453,
+"beds": [
+1084,
+1410,
+1675,
+2301
+]
 },
 {
 "name": "Horsham",
@@ -2469,7 +2979,9 @@
 "East Sussex",
 "Hampshire",
 "Surrey"
-]
+],
+"photo": "1615640980748-93d14c60ec5b",
+"alt": "Arundel Castle"
 },
 {
 "name": "West Yorkshire",
@@ -2498,7 +3010,15 @@
 "name": "Leeds",
 "code": "E08000035",
 "price": 248000,
-"ch": 2.7
+"ch": 2.7,
+"rent": 1154,
+"prev": 1111,
+"beds": [
+786,
+982,
+1149,
+1701
+]
 },
 {
 "name": "Wakefield",
@@ -2513,7 +3033,9 @@
 "Lancashire",
 "North Yorkshire",
 "South Yorkshire"
-]
+],
+"photo": "1519144905-e2eee299f508",
+"alt": "The river in Leeds"
 },
 {
 "name": "Wiltshire",
@@ -2524,13 +3046,29 @@
 "name": "Swindon",
 "code": "E06000030",
 "price": 258000,
-"ch": 0.5
+"ch": 0.5,
+"rent": 1115,
+"prev": 1067,
+"beds": [
+832,
+1004,
+1241,
+1686
+]
 },
 {
 "name": "Wiltshire",
 "code": "E06000054",
 "price": 328000,
-"ch": 0.8
+"ch": 0.8,
+"rent": 1101,
+"prev": 1052,
+"beds": [
+761,
+990,
+1243,
+1770
+]
 }
 ],
 "near": [
@@ -2540,7 +3078,9 @@
 "Hampshire",
 "Oxfordshire",
 "Somerset"
-]
+],
+"photo": "1725795019251-5a54bdbb529b",
+"alt": "The village of Castle Combe"
 },
 {
 "name": "Worcestershire",
@@ -2570,10 +3110,18 @@
 },
 {
 "name": "Worcester",
-"code": "",
+"code": "E07000237",
 "price": 255000,
 "ch": 1.0,
-"district": true
+"district": true,
+"rent": 997,
+"prev": 933,
+"beds": [
+725,
+928,
+1112,
+1573
+]
 },
 {
 "name": "Wychavon",
@@ -2597,6 +3145,8 @@
 "Staffordshire",
 "Warwickshire",
 "West Midlands county"
-]
+],
+"photo": "1615469309004-c264c6b0f4d9",
+"alt": "Worcester Cathedral above the rooftops"
 }
 ]

@@ -32,6 +32,7 @@ export function countyGuide(c) {
   const who = n === 1 ? `${c.councils[0].name} has one council that deals with private renting.`
     : two.length ? `${name} has two layers of council. Private renting is dealt with by the ${two.length} district and borough councils${one.length ? `, and by ${list(one.map((x) => x.name))}, which ${one.length > 1 ? "run their" : "runs its"} own services` : ""}.`
     : `Private renting in ${inN} is dealt with by ${n} separate councils${n > 12 ? "" : `: ${list(c.councils.map((x) => x.name))}`}.`;
+  const late = odd.length && utc(REGIONS[oddR][1]) > utc(end) ? REGIONS[oddR][1] : end;
   const S = [];
   S.push({ id: "short-answer", heading: "The short answer", blocks: [
     { p: `If you let a home in ${inN}, you must register yourself and the property on the government's landlord database by midnight on ${say(end)}. ${isWM || name === "Greater London" ? "The county is" : name + " is"} in ${reg(c.region)}, where registration runs from ${say(open)}.` },
@@ -40,13 +41,15 @@ export function countyGuide(c) {
   ] });
   S.push({ id: "download", heading: "Free guide to download", blocks: [{ service: true }] });
   S.push({ id: "fee", heading: `What you will pay in ${name}`, blocks: [
-    { p: `The government fee is £65 a year for each property. The first payment is smaller, because GOV.UK does not charge for the days before 15 November 2027. In ${inN} it runs from ${fromTo}, and it goes up a little each day.` },
-    { table: { head: ["Day you register", "First payment for each property"], rows: [...mid, end].map((d) => [say(d), firstPayment(d)]) } },
-    { p: `Two rented homes registered on the last day would cost ${gbpP(2 * +firstPayment(end).slice(1))} for the first year, then £130 a year. All your properties renew on the same date.` },
+    { p: `The fee is £65 a year for each property, but the first payment is smaller. In ${inN} it runs from ${fromTo}, and goes up a little each day.` },
+    { steps4: [...mid, end].map((d) => ({ day: say(d), pay: firstPayment(d) })) },
+    { calc: { open, end: late, first: firstPayment(open), name: inN } },
+    { p: `All your properties renew on the same date, at £65 each.` },
   ] });
   S.push({ id: "councils", heading: `Which council enforces it in ${name}`, blocks: [
     { p: who + (two.length ? " Your district council is the one with the duty to enforce the rules. The county council can also issue penalties." : "") + ` The council can fine a landlord up to £7,000 for not registering, and up to £40,000 for false information or repeated breaches.` },
-    { table: { head: ["Council", "Average house price", "Change in a year", ...(odd.length ? ["Deadline"] : [])], rows: c.councils.map((x) => [x.name, gbp(x.price), (x.ch > 0 ? "up " : x.ch < 0 ? "down " : "") + (x.ch ? Math.abs(x.ch).toFixed(1) + "%" : "no change"), ...(odd.length ? [say(REGIONS[x.region || c.region][1])] : [])]) } },
+    ...(n > 3 ? [{ picker: c.councils.map((x) => ({ name: x.name, price: gbp(x.price), ch: x.ch ? (x.ch > 0 ? "up " : "down ") + Math.abs(x.ch).toFixed(1) + "% in a year" : "no change in a year", rent: x.rent ? gbp(x.rent) : "", end: say(REGIONS[x.region || c.region][1]) })) }] : []),
+    { fold: n > 3 ? `See all ${n} councils` : "", table: { head: ["Council", "Average house price", "Change in a year", ...(odd.length ? ["Deadline"] : [])], rows: c.councils.map((x) => [x.name, gbp(x.price), (x.ch > 0 ? "up " : x.ch < 0 ? "down " : "") + (x.ch ? Math.abs(x.ch).toFixed(1) + "%" : "no change"), ...(odd.length ? [say(REGIONS[x.region || c.region][1])] : [])]) } },
     ...(n > 1 ? [{ p: `Prices are for October 2026. ${lo.name} is the lowest of the ${n} at ${gbp(lo.price)}, and ${hi.name} the highest at ${gbp(hi.price)}.` + (n > 2 ? ` If you let homes in more than one of these areas, each council deals with the homes in its own area, but you only register yourself once.` : "") }] : [{ p: "Prices are for October 2026." }]),
   ] });
   if (c.slug === "surrey") S[S.length - 1].blocks.push({ title: "Surrey's councils change on 1 April 2027", note: "The district and borough councils and the county council are due to be replaced by two new councils, East Surrey and West Surrey, on 1 April 2027. That is before Surrey's deadline, so from then on it is one of the new councils that deals with private renting." });
@@ -54,12 +57,12 @@ export function countyGuide(c) {
     const y = (x) => (x.rent * 1200 / x.price).toFixed(1) + "%";
     S.push({ id: "rents", heading: `Rents in ${name}`, blocks: [
       { p: `You will be asked for the rent when you register. ${rents.map((x) => `In ${x.name} the average private rent was ${gbp(x.rent)} a month in November 2026, ${x.rent < x.prev ? "down" : "up"} from ${gbp(x.prev)} a year earlier.`).join(" ")}` },
-      { table: { head: ["Average monthly rent", ...rents.map((x) => x.name)], rows: [...["1 bedroom", "2 bedrooms", "3 bedrooms", "4 or more"].map((b, i) => [b, ...rents.map((x) => gbp(x.beds[i]))]), ["Simple yearly return", ...rents.map(y)]] } },
+      { bars: rents.map((x) => ({ name: x.name, beds: x.beds, ret: y(x) })) },
       { p: "The simple return is a year of the average rent set against the average house price, before any costs. It is a guide to the area, not to one property." },
     ] });
   }
   S.push({ id: "ready", heading: "What to have ready", blocks: [
-    { list: ["Your contact details, date of birth and proof of identity.", "The address, type, number of bedrooms and tenure of each property.", "The rent, and the number of tenants and households.", "The gas safety certificate, electrical safety report and energy certificate.", `Any licence from ${n === 1 ? "the council" : "your council"}. Check its website for HMO and selective licensing in your street.`] },
+    { ticks: ["Your contact details, date of birth and proof of identity.", "The address, type, number of bedrooms and tenure of each property.", "The rent, and the number of tenants and households.", "The gas safety certificate, electrical safety report and energy certificate.", `Any licence from ${n === 1 ? "the council" : "your council"}. Check its website for HMO and selective licensing in your street.`] },
     { p: "Certificates and tenancy details can follow within 28 days. Joint landlords must each register. A licensed HMO needs one registration, not one for each room." },
   ] });
   if (diff.length || same.length) S.push({ id: "border", heading: `If you also let homes near ${name}`, blocks: [
@@ -77,7 +80,7 @@ export function countyGuide(c) {
     ...(diff.length ? [{ q: `I live in ${name} but my rental is in ${plain(diff[0].name)}. Which date applies?`, a: `The one for ${plain(diff[0].name)}, which is ${say(REGIONS[diff[0].region][1])}. The deadline follows the property, not the landlord.` }] : []),
   ];
   const g = (s) => "/lettings/guides/" + s;
-  return { slug: countySlug(c), title: `Landlord database in ${name}: register by ${say(end)}`, seo_title: `Landlord Database ${name}: Deadline ${say(end).replace(/ (\w{3})\w* /, " $1 ")}`,
+  return { slug: countySlug(c), photo: c.photo, alt: c.alt, open, end, place: inN, title: `Landlord database in ${name}: register by ${say(end)}`, seo_title: `Landlord Database ${name}: Deadline ${say(end).replace(/ (\w{3})\w* /, " $1 ")}`,
     description: `Landlords in ${name} must register by ${say(end)}. See the first payment (${fromTo}), which council enforces it, and download a free guide.`,
     area: name, published: "2026-12-24", updated: "2026-12-24",
     summary: `Every landlord letting a home in ${inN} must register it with the government. Here are the dates, the real first payment and the council that checks, with a free guide to download.`,
@@ -86,4 +89,3 @@ export function countyGuide(c) {
     related: [{ title: "How to register on the landlord database, step by step", href: g("landlord-database-register-rental-property") }, ...same.concat(diff).slice(0, 4).map((x) => ({ title: `Landlord database in ${plain(x.name)}`, href: g(countySlug(x)) })), { title: "The Renters' Rights Act for landlords", href: g("renters-rights-act-landlords-guide") }, { title: "Landlord safety certificates: gas, electrics and alarms", href: g("landlord-safety-certificates-gas-electrical-alarms") }],
     sources: [{ name: "GOV.UK: Register your rental property", url: "https://www.gov.uk/register-your-rental-property" }, { name: "GOV.UK: Guidance for landlords, with the regional dates and fee", url: "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords" }, { name: "GOV.UK: Regions of England and their local councils", url: "https://assets.publishing.service.gov.uk/media/6adb3b992263175ac2aca36b/Regions_of_England_and_their_local_councils.pdf" }, { name: "HM Land Registry: UK House Price Index, October 2026", url: "https://landregistry.data.gov.uk/app/ukhpi" }, ...(c.slug === "surrey" ? [{ name: "GOV.UK: Surrey local government reorganisation", url: "https://www.gov.uk/government/collections/surrey-local-government-reorganisation" }] : []), ...rents.map((x) => ({ name: `Office for National Statistics: Housing prices in ${x.name}`, url: `https://www.ons.gov.uk/visualisations/housingpriceslocal/${x.code}/` }))] };
 }
-function gbpP(n) { return "£" + n.toFixed(2); }
