@@ -91,7 +91,7 @@ async function rbPhotos(request, env, ctx, inner, list) {
   if (lk) hd.set("link", list.reduce((x, [o, n]) => x.split(o).join(n), lk));
   return new Response(t, { status: 200, headers: hd });
 }
-async function rbFetch(request, env, ctx, inner) {
+async function rbPage(request, env, ctx, inner) {
   let path = "";
   try { path = new URL(request.url).pathname; } catch (e) { return inner.fetch(request, env, ctx); }
   if (!RB_ON) return inner.fetch(request, env, ctx);
@@ -100,7 +100,7 @@ async function rbFetch(request, env, ctx, inner) {
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return new Response(request.method === "HEAD" ? null : u8, { status: 200, headers: { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
   }
-  if (request.method === "GET" && Object.prototype.hasOwnProperty.call(RB_PHOTOS, path)) return rbPhotos(request, env, ctx, inner, RB_PHOTOS[path]);
+  if (request.method === "GET" && Object.prototype.hasOwnProperty.call(RB_PHOTOS, path)) { const old = inner; inner = { fetch: (r, e, c) => (r.method === "GET" && new URL(r.url).pathname === path ? rbPhotos(r, e, c, old, RB_PHOTOS[path]) : old.fetch(r, e, c)) }; }
   if (request.method !== "GET" || !Object.prototype.hasOwnProperty.call(RB_PAGES, path) || RB_SWITCH[path] !== true) return inner.fetch(request, env, ctx);
   try {
     const u = new URL(request.url); u.pathname = RB_FRAME; u.search = "";
@@ -120,5 +120,8 @@ async function rbFetch(request, env, ctx, inner) {
     return inner.fetch(request, env, ctx);
   }
 }
+__MENU__
+// the last line of the block must stay as it is: the live script holds its own copy of it (renamed for the next block)
+async function rbFetch(request, env, ctx, inner) { return rbMenus(await rbPage(request, env, ctx, inner), request); }
 export default Object.assign({}, RB_INNER, { fetch(request, env, ctx) { return rbFetch(request, env, ctx, RB_INNER); } });
 // ---------- end of Rebuild ----------

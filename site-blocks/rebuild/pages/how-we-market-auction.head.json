@@ -1,0 +1,47 @@
+{
+ "path": "/how-we-market-auction",
+ "htmlClass": "",
+ "shared": [],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "s3",
+  "mk-inc",
+  "clq-p",
+  "clq-pay-h",
+  "countdown",
+  "gf-from"
+ ],
+ "drop": [
+  "cleg-css",
+  "plr3-css",
+  "pl-css",
+  "plr4p-css",
+  "plr4w-css"
+ ],
+ "title": "How we market your property at auction | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Photographs, a legal pack, your own page in our online catalogue and viewings for buyers. Homes and commercial property, with our first auction around mid 2027.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/how-we-market-auction\">",
+  "<meta property=\"og:title\" content=\"How we market your property at auction | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Photographs, a legal pack, your own page in our online catalogue and viewings for buyers. Homes and commercial property, with our first auction around mid 2027.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/how-we-market-auction\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og/auctions.jpg?v=1\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og/auctions.jpg?v=1\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"name\":\"How we market your property at auction\",\"description\":\"Photographs, a legal pack, your own page in our online catalogue and viewings for buyers. Homes and commercial property, with our first auction around mid 2027.\",\"url\":\"https://assuredestates.co.uk/how-we-market-auction\",\"dateModified\":\"2026-12-21\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auctions\",\"item\":\"https://assuredestates.co.uk/auctions\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How we market your property at auction\",\"item\":\"https://assuredestates.co.uk/how-we-market-auction\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do I pay anything up front?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Only the £350 entry fee, which covers photographs and marketing. Our seller fee is paid from the sale money on completion, and if the lot does not sell there is no seller fee.\"}},{\"@type\":\"Question\",\"name\":\"Do you sell commercial property at auction?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Alongside houses and flats, we sell shops, offices, industrial units, mixed-use buildings, land and garages at auction, across Staffordshire and the Midlands.\"}},{\"@type\":\"Question\",\"name\":\"When is your first auction?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our first auction is around mid 2027, with online bidding. We are taking entries now, and the catalogue is published four to six weeks before auction day.\"}},{\"@type\":\"Question\",\"name\":\"What does the legal pack cost me?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your solicitor prepares it and buyers download it free. When the lot sells, the buyer repays its cost at exchange, through the special conditions. If the lot doesn't sell, you pay your solicitor's invoice. If you withdraw the lot after it goes live, there is also a £600 withdrawal fee, and we tell you every figure before you sign anything.\"}},{\"@type\":\"Question\",\"name\":\"How do buyers view my property?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Viewings are arranged for every lot, and the times are on its lot page. Buyers book a viewing by calling us or messaging us on WhatsApp.\"}},{\"@type\":\"Question\",\"name\":\"What happens on auction day?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bidding is online. If it passes your reserve, the highest bidder wins. On a traditional lot contracts are exchanged there and then, so the sale is binding for both sides, and the buyer completes on the date in the legal pack, usually 28 days later. On a conditional lot the buyer pays a reservation fee and has 28 days to exchange contracts.\"}},{\"@type\":\"Question\",\"name\":\"Should my property go to a traditional or a conditional auction?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our free appraisal recommends one. A traditional auction suits property that needs work, is hard to mortgage or is tenanted, and gives you a sale that is binding on the day. A conditional auction suits homes in good order, because buyers with a mortgage can bid too. Sellers pay us less for a conditional sale, because the buyer pays a reservation fee. Our selling guide and buying guide explain how each works.\"}},{\"@type\":\"Question\",\"name\":\"Who can bid on my property?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Anyone who registers and passes the identity checks on our online auction platform, from anywhere in England and Wales. Bidders can read the legal pack and see every cost before they bid.\"}},{\"@type\":\"Question\",\"name\":\"Should my property go to auction or the open market?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our free appraisal values it for both and tells you which route suits it. If we think it would do better on the open market, we will say so.\"}}]}]}</script>"
+ ],
+ "noscriptCss": ""
+}
