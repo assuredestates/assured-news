@@ -44,7 +44,7 @@
 <fieldset><legend>Your rental property</legend><div class="aec-fr">
 <div class="aec-ff"><label for="aec-pc">Postcode or town</label><input id="aec-pc" name="postcode" required maxlength="60"><em>Please tell us where it is.</em></div>
 <div class="aec-ff"><label for="aec-num">How many do you let?</label><select id="aec-num" name="count"><option>One property</option><option>Two to four</option><option>Five to ten</option><option>More than ten</option><option>None yet, I am planning to</option></select></div>
-<div class="aec-ff full"><label for="aec-want">What would help you most?</label><select id="aec-want" name="interest"><option>Finding a tenant</option><option>Full management</option><option>Rent collection</option><option>The landlord database guide</option><option>Not sure yet</option></select></div>
+<div class="aec-ff full"><label for="aec-want">What would help you most?</label><select id="aec-want" name="interest"><option>Finding a tenant</option><option>Full management</option><option>Rent collection</option><option>Help with the landlord database</option><option>Not sure yet</option></select></div>
 </div></fieldset>
 <div class="aec-ff full" style="margin-top:18px"><label for="aec-msg">Anything else we should know? <i>(optional)</i></label><textarea id="aec-msg" data-notes maxlength="1500"></textarea></div>
 <div class="aec-priv">We will use your details only to tell you about our lettings service. See our <a href="/privacy">privacy notice</a>.</div>
@@ -146,12 +146,11 @@ main .lt-end.aec-w{padding-top:72px;padding-bottom:40px}main .lt-end .aec-band{p
 <tr><td>Furnishing the property<span>Buying part or all of the furniture for you</span></td><td><b>12%</b><span>of the total cost</span></td><td>When the items are bought</td></tr>
 <tr><td>Key cutting</td><td><b>&pound;30</b><span>plus the cost of the keys</span></td><td>When it is done</td></tr>
 </tbody></table></details>
-<details class="fg"><summary><span><b>Safety and licensing</b><small>Certificates, licences and the landlord database</small></span></summary>
+<details class="fg"><summary><span><b>Safety and licensing</b><small>Gas, electrical, energy and licences</small></span></summary>
 <table class="rs-x"><thead><tr><th>Service</th><th>Fee</th><th>When you pay</th></tr></thead><tbody>
 <tr><td>Gas safety certificate<span>Arranged with a Gas Safe engineer, inspection included</span></td><td><b>&pound;126</b></td><td>When the check is done</td></tr>
 <tr><td>Electrical safety report<span>The five-yearly EICR, arranged with a qualified electrician</span></td><td><b>&pound;270</b></td><td>When the check is done</td></tr>
 <tr><td>Energy performance certificate<span>Arranged when the property needs a new one</span></td><td><b>&pound;120</b></td><td>When the check is done</td></tr>
-<tr><td>Landlord database guide<span>A step-by-step guide that helps you through registering, sent by email</span></td><td><b>&pound;100</b></td><td>When you order it</td></tr>
 <tr><td>Licence application<span>For an HMO, additional or selective licence. You remain the licence holder</span></td><td><b>&pound;450</b></td><td>When we apply</td></tr>
 </tbody></table></details>
 <details class="fg"><summary><span><b>Statements and tax</b><small>Tax statements and overseas landlords</small></span></summary>
@@ -404,7 +403,7 @@ __GUIDE_LINKS__
 <div class="aec-cta"><a class="aec-b aec-b3" href="/sell#form">Book a free valuation <span aria-hidden="true" class="aec-ar">&rarr;</span></a><a class="aec-b aec-b2" href="#interest">Register for lettings</a></div>
 </div></section>
 <script>(function(){var f=document.getElementById("aec-form"),done=document.getElementById("aec-done");if(!f)return;
-if(/[?&]help=database/.test(location.search)){document.getElementById("aec-want").value="The landlord database guide";var k=document.getElementById("interest");k.querySelector("h2").textContent="Ask for the landlord database guide";k.querySelector("h2+p").textContent="The guide is \u00a3100. Send us your details and we will contact you to arrange payment, then email it to you.";k.querySelector(".aec-priv").firstChild.data="We will use your details to send you the guide and tell you about our lettings service. See our ";k.querySelector(".aec-send").firstChild.data="Ask for the guide ";done.querySelector("h3").textContent="Thank you, we have your request";done.querySelector("p").textContent="We will contact you to arrange payment, then email you the guide.";}
+
 f.addEventListener("submit",function(e){e.preventDefault();var ok=true,first=null;
 f.querySelectorAll("[required]").forEach(function(i){var w=i.closest(".aec-ff"),v=i.value.trim(),bad=!v||(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));w.classList.toggle("bad",bad);if(bad){ok=false;first=first||i;}});
 if(!ok){first.focus();return;}

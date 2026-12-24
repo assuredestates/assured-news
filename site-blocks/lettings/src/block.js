@@ -9,6 +9,8 @@ const LT_ON = true;
 const LT_ORIGIN = "https://assuredestates.co.uk";
 // path -> { title, desc, crumb, main, ld }
 const LT_PAGES = __PAGES__;
+// The free landlord database guide (files/landlord-database-guide.html, printed to PDF).
+const LT_PDF = "__PDF__";
 const ltEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 function ltPage(html, path) {
   const pg = LT_PAGES[path];
@@ -114,6 +116,10 @@ async function ltFetch(request, env, ctx, inner) {
   try { url = new URL(request.url); } catch (e) { return inner.fetch(request, env, ctx); }
   const path = url.pathname;
   if (path.length > 1 && path.endsWith("/") && LT_PAGES[path.slice(0, -1)]) return Response.redirect(url.origin + path.slice(0, -1), 301);
+  if (path === "/lettings/landlord-database-guide.pdf") {
+    return new Response(request.method === "HEAD" ? null : Uint8Array.from(atob(LT_PDF), (c) => c.charCodeAt(0)), { headers: {
+      "content-type": "application/pdf", "content-disposition": 'inline; filename="landlord-database-guide.pdf"', "cache-control": "public, max-age=3600" } });
+  }
   if (path === "/lettings/rent-guide" && request.method === "GET") return ltGuideRoute(request, env, url);
   if (LT_PAGES[path]) {
     try {
