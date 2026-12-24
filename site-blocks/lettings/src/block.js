@@ -12,6 +12,7 @@ const LT_PAGES = __PAGES__;
 // The free landlord database guide (files/landlord-database-guide.html, printed to PDF).
 const LT_PDF = "__PDF__", LT_PDF_ENG = "__PDFENG__";
 const ltEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+__AREAMAP__
 function ltPage(html, path) {
   const pg = LT_PAGES[path];
   const a = html.indexOf("<main tabindex"), b = html.indexOf('<section class="rs-mapband"');
@@ -33,7 +34,9 @@ function ltPage(html, path) {
     })
     .replace("</head>", () => [pg.ld, pg.art].filter(Boolean).map((x) => '<script type="application/ld+json">' + x + "</script>").join("") + "</head>");
   if (head.indexOf(url + '"') < 0) return null;
-  return head + html.slice(a, k + 8) + pg.main + html.slice(b);
+  // The frame's own map box goes: /lettings and the rental valuation page carry the drawn map where their areas belong.
+  const out = head + html.slice(a, k + 8) + pg.main.replace("<!--AREAMAP-->", () => ltAreaMap("l", "")) + html.slice(b).replace(LT_BAND_RE, "");
+  return out;
 }
 // Asking rents by postcode on the town pages (Thanby, 23 Dec 2026: "use the propoerty data"). The PropertyData figures are
 // kept and refreshed about once a month by the report pages' Worker (service binding REPORTS), so this spends no extra
@@ -152,7 +155,13 @@ async function ltFetch(request, env, ctx, inner) {
       return new Response(text.slice(0, end) + add + text.slice(end), { status: 200, headers: hd });
     } catch (e) { return text !== null ? new Response(text, { status: 200, headers: res.headers }) : res; }
   }
-  return inner.fetch(request, env, ctx);
+  const res = await inner.fetch(request, env, ctx);
+  if (request.method !== "GET" || !LT_BAND_PATH.test(path) || !res || res.status !== 200 || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const text = await res.text(), hd = new Headers(res.headers);
+  let out = text;
+  try { out = ltBand(text); } catch (e) { /* keep the page as it was */ }
+  hd.delete("content-length"); hd.delete("etag");
+  return new Response(out, { status: 200, headers: hd });
 }
 export default Object.assign({}, LT_INNER, { fetch(request, env, ctx) { return ltFetch(request, env, ctx, LT_INNER); } });
 // ---------- end of Lettings page ----------
