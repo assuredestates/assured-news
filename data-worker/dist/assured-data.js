@@ -1088,7 +1088,7 @@ function comRentsMain(v) {
   if (rows.length) {
     const cell = (x) => x ? "\xA3" + x.toFixed(2) : '<span class="tp-na">Too few adverts</span>';
     h += "<h2>Asking rents" + (v.month ? ", " + esc(monthYear(v.month + "-01")) : "") + '</h2><div class="tp-scroll"><table class="tp-tb tp-cmp"><thead><tr><th>Town</th><th>Offices</th><th>Retail</th><th>Industrial</th></tr></thead><tbody>' + rows.map((r) => "<tr><td>" + esc(r.town) + "</td><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>").join("") + "</tbody></table></div>";
-    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Source: PropertyData. Refreshed monthly.</p>';
+    h += '<p class="tp-src">Average quoting rents from current adverts near each town centre, per square foot a year, before service charges and business rates. A figure needs at least five adverts. Refreshed monthly.</p>';
   } else {
     h += "<p>The latest figures are being gathered. Please check back shortly.</p>";
   }
@@ -1539,6 +1539,11 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-rts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.ae-rt{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:16px}.ae-rt .ae-ic{margin:0 0 8px}.ae-rt-k{font-size:13px;font-weight:700;letter-spacing:.04em;color:#5C6067;margin:0 0 2px}",
       ".ae-rg{position:relative;height:10px;border-radius:5px;background:#EEE9E2;margin:10px 0 6px}.ae-rg-s{position:absolute;top:0;bottom:0;border-radius:5px;background:#F9C9A1}.ae-rg-d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E06A10;border:2px solid #fff;box-sizing:border-box}.ae-rg-l{font-size:13px;color:#5C6067}",
       ".ae-rv .ae-vc-h{margin-bottom:4px}",
+      ".ae-invw{margin:28px auto}.ae-inv{display:flex;gap:18px;align-items:flex-start;background:#FBF7F2;border:1px solid #E2DDD6;border-radius:16px;padding:24px;max-width:960px;margin:0 auto}.ae-inv .ae-ic{width:48px;height:48px;flex-basis:48px}.ae-inv-b{flex:1;min-width:0}.ae-inv h2{margin:0 0 8px}.ae-inv p:not(#ae-x){margin:0 0 14px;font-size:16px;line-height:1.55}",
+      ".ae-invform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.ae-invf label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}.ae-invf input,.ae-invf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}",
+      ".ae-invhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.ae-inv p.ae-invc:not(#ae-x){grid-column:1/-1;font-size:13.5px;color:#5C6067;margin:2px 0 0}.ae-invform .ae-ts,.ae-invform .ae-ltm{grid-column:1/-1}.ae-invform button{grid-column:1/-1;justify-self:start;font:inherit;font-size:16px;font-weight:600;padding:13px 24px;border:0;border-radius:8px;background:#F47B20;color:#23262B;cursor:pointer}.ae-invform button:hover{background:#E06A10}.ae-invf input:focus-visible,.ae-invf select:focus-visible,.ae-invform button:focus-visible{outline:3px solid #23262B;outline-offset:2px}",
+      ".ae-inv p.ae-invdone:not(#ae-x){font-size:16px;background:#fff;border:1px solid #E2DDD6;border-radius:10px;padding:14px 16px}",
+      "@media(max-width:640px){.ae-inv{flex-direction:column;padding:18px}.ae-invform{grid-template-columns:minmax(0,1fr)}.ae-invform button{justify-self:stretch}}",
       ".ae-rv{text-align:left;max-width:640px;margin:16px auto 4px;padding:16px 18px;background:#fff;border:1px solid #E2DDD6;border-radius:10px}.ae-rv h4{margin:0 0 6px;font-size:17px}.ae-rv p:not(#ae-x){margin:0 0 8px;font-size:15px;line-height:1.5}.ae-rv p.ae-rv-big:not(#ae-x){font-family:Fraunces,Georgia,serif;font-size:24px;margin:4px 0 10px}.ae-rv-big span{font-family:inherit;font-size:16px;color:#5C6067}",
       "@media(max-width:640px){.ae-lhf .aec-ff,.ae-ltl .ae-lhs{max-width:none;flex-basis:100%}.ae-lhf .aec-b{width:100%}}",
       "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
@@ -2221,7 +2226,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
-  // ---------- Price per square foot near a street (PropertyData: nearest sales with energy certificate floor areas) ----------
+  // ---------- Price per square foot near a street (our data supplier: nearest sales with energy certificate floor areas) ----------
   function doStreetSqf() {
     var t = streetSection("__aeSqfDone");
     if (!t) return;
@@ -2239,7 +2244,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         (v.from && v.to ? " between " + monthYear(v.from + "-01") + " and " + monthYear(v.to + "-01") : "") + (v.mi ? ", all within " + (v.mi < 0.1 ? "0.1" : v.mi.toFixed(2).replace(/0$/, "")) + " miles" : "") + ".</p>";
       h += '<div class="ae-tiles">' + tiles.slice(0, 4).map(function (x) { return '<div class="ae-tile"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
       h += "<p>As a rough guide, " + (v.house ? "a 1,000 sq ft house at the average rate for houses here" : "1,000 sq ft at the average rate") + " is about <b>" + gbp((v.house ? v.house.avg : v.avg) * 1000) + "</b>. Condition, layout, parking and the garden can move a home's price well away from the average, so ask us to value yours.</p>";
-      h += '<p class="ae-src">Floor areas come from the homes\\' energy performance certificates and prices from HM Land Registry. Source: PropertyData.</p>';
+      h += '<p class="ae-src">Floor areas come from the homes\\' energy performance certificates and prices from HM Land Registry.</p>';
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -2271,7 +2276,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
-  // ---------- Licensed shared houses (HMOs) near a street (councils' registers, via PropertyData; counts only) ----------
+  // ---------- Licensed shared houses (HMOs) near a street (councils' registers, via our data supplier; counts only) ----------
   function doStreetHmo() {
     var t = streetSection("__aeHmoDone");
     if (!t) return;
@@ -2285,7 +2290,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       else h += "<p>Councils' licence registers list <b>no licensed HMOs</b> on " + nm + " or within a quarter of a mile." + (v.next != null ? " The nearest is " + (v.next === 1 ? "1 mile" : v.next.toFixed(1) + " miles") + " away." : "");
       if (v.occ && (v.on || v.near)) h += " Most are for " + (v.occ[0] === v.occ[1] ? v.occ[0] : v.occ[0] + " to " + v.occ[1]) + " tenants.";
       h += "</p><p>An HMO (house in multiple occupation) is a home shared by three or more people who are not one household. Larger ones, for five or more people, need a licence from the council; smaller shared houses often don't, so there may be more than the registers show.</p>";
-      h += '<p class="ae-src">From the ' + v.got + " registered HMOs nearest to " + esc(v.pc || nm) + ". Registers can be a few months behind with renewals. Counts only; we do not show addresses. Source: councils' HMO licence registers, via PropertyData.</p>";
+      h += '<p class="ae-src">From the ' + v.got + " registered HMOs nearest to " + esc(v.pc || nm) + ". Registers can be a few months behind with renewals. Counts only; we do not show addresses. Source: councils' HMO licence registers.</p>";
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -2615,7 +2620,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     });
   }
 
-  // ---------- Council tax (Valuation Office bands and council charges, via PropertyData) ----------
+  // ---------- Council tax (Valuation Office bands and council charges, via our data supplier) ----------
   function pounds(v) { return "\xA3" + n0(v); }
   function ctaxYear(y) { return y ? " in " + esc(y) : ""; }
   function doHomeCtax() {
@@ -2634,7 +2639,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var h = '<div class="ae-badge ae-ctb" aria-hidden="true">' + esc(band) + "</div><div>";
       h += "<h3>" + (c.band ? "Your home's council tax band: " : "Council tax band for homes at this postcode: ") + esc(band) + "</h3>";
       if (c.charges && c.charges[band]) h += "<p>About <b>" + pounds(c.charges[band]) + " a year</b> with " + esc(c.council) + ctaxYear(c.year) + ", before any discounts.</p>";
-      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults. Source: PropertyData.</p>';
+      h += '<p class="ae-src">Bands from the Valuation Office Agency; charges are averages for two adults.</p>';
       box.innerHTML = h + "</div>";
       var epc = res.querySelector(".ae-home:not(.ae-ctax)"), after = epc || res.querySelector(".iv-facts") || res.querySelector(".iv-res");
       if (after) after.parentNode.insertBefore(box, after.nextSibling);
@@ -2848,7 +2853,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       h += '<ul class="ae-st" aria-label="Council tax bands">' + order.map(function (b) {
         return "<li><span>Band " + esc(b) + ": " + c.bands[b] + (c.bands[b] === 1 ? " home" : " homes") + "</span><b>" + (c.charges && c.charges[b] ? pounds(c.charges[b]) + " a year" : "") + "</b></li>";
       }).join("") + "</ul>";
-      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes. Source: PropertyData.</p>";
+      h += '<p class="ae-src">Yearly charges' + ctaxYear(c.year) + " are averages for two adults, before any discounts. Bands from the Valuation Office Agency, for up to two of the street's postcodes.</p>";
       t.sec.innerHTML = h;
       aeShow(t.sec);
     });
@@ -2867,7 +2872,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       var t = '<p class="ae-crcap">Average asking rent per square foot a year</p><table class="ae-cr rs-x"><thead><tr><th scope="col">Town centre</th><th scope="col">Offices</th><th scope="col">Shops</th><th scope="col">Industrial</th></tr></thead><tbody>' +
         v.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.town) + "</th><td>" + cell(r.offices) + "</td><td>" + cell(r.retail) + "</td><td>" + cell(r.industrial) + "</td></tr>"; }).join("") + "</tbody></table>";
       var h = '<h2 id="commercial-rents">Commercial rents across our area</h2><p>What landlords are asking for offices, shops and industrial units near each town centre. Rents for a single unit depend on its size, condition and lease terms, so ask us for a figure on yours.</p>' + t +
-        '<p class="ae-src">Averages of current asking rents in adverts, ' + esc(monthYear(v.month + "-01")) + '. A dash means there were too few adverts. Source: PropertyData.</p>';
+        '<p class="ae-src">Averages of current asking rents in adverts, ' + esc(monthYear(v.month + "-01")) + '. A dash means there were too few adverts.</p>';
       var box;
       if (PATH === "/commercial") {
         box = D.createElement("section");
@@ -2980,7 +2985,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         getJson("/ae-data/hmo/home?" + qs),
       ]).then(function (r) {
         out.innerHTML = '<div class="ae-ltg">' + ltEpc(r[0]) + ltCtax(r[1]) + ltHmo(r[2]) + "</div>" +
-          '<p class="ae-src">Energy ratings from the government\\'s EPC register. Council tax bands from the Valuation Office Agency, with council charges for two adults, via PropertyData. HMO licences from councils\\' registers, via PropertyData, which can be a few months behind. We don\\'t keep the address you type. A guide, not legal advice.</p>';
+          '<p class="ae-src">Energy ratings from the government\\'s EPC register. Council tax bands from the Valuation Office Agency, with council charges for two adults. HMO licences from councils\\' registers, which can be a few months behind. We don\\'t keep the address you type. A guide, not legal advice.</p>';
         try { out.focus({ preventScroll: true }); } catch (x) {}
         track("Landlord check");
       });
@@ -3061,7 +3066,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
           /tenant/.test(rt) ? "Tenants have plenty of choice at the moment, so price and presentation matter." :
           /balanced/.test(rt) ? "Supply and demand are fairly balanced at the moment." : "";
         if (word) h += "<p>" + word + "</p>";
-        h += '<p class="ae-src">From homes advertised to let on the main property portals ' + (d.by === "town" ? "around the centre of " + nm : "in " + esc(d.by)) + ", " + esc(monthYear(d.at)) + ". Source: PropertyData.</p>";
+        h += '<p class="ae-src">From homes advertised to let on the main property portals ' + (d.by === "town" ? "around the centre of " + nm : "in " + esc(d.by)) + ", " + esc(monthYear(d.at)) + ".</p>";
       }
       if (on("rooms") && t.rooms && t.rooms.rooms) h += '<h2 id="room-rents">Room rents in shared houses in ' + nm + "</h2>" + roomsHtml(t.rooms, nm);
       var box = D.createElement("div");
@@ -3088,7 +3093,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
     var n = ks.reduce(function (a, k) { return a + v.rooms[k][3]; }, 0);
     return '<div class="ae-rts">' + tiles + "</div>" +
       (v.bills != null ? '<p class="ae-vc-b">' + badge(n0(v.bills) + "% include bills", "o") + " so compare like with like when you set a rent.</p>" : "") +
-      '<p class="ae-src">Average asking rents from ' + n0(n) + " rooms advertised to let in " + esc(v.d || place) + ", " + esc(monthYear(v.at)) + ". Room types with too few adverts are left out. Source: PropertyData.</p>";
+      '<p class="ae-src">Average asking rents from ' + n0(n) + " rooms advertised to let in " + esc(v.d || place) + ", " + esc(monthYear(v.at)) + ". Room types with too few adverts are left out.</p>";
   }
   var LT_ROOMS_AT = {
     "/lettings/guides/birmingham-landlord-licensing-selective-hmo": ["before", "main h2#questions"],
@@ -3158,8 +3163,74 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       show("<div class=\\"ae-vc-h\\">" + icon("pound") + "<span>Your instant estimate</span></div><p class=\\"ae-rv-big\\">About <b>\xA3" + n0(v.month) + " a month</b> <span>(\xA3" + n0(v.week) + " a week)</span></p><p class=\\"ae-vc-b\\">" + badge("Computer estimate", "o") + "</p>" +
         "<p>For a " + esc(home) + " in " + esc(v.pc) + ". It assumes " + used.slice(0, -1).join(", ") + " and " + used[used.length - 1] + ".</p>" +
         "<p>We'll still look at the property's details and send you our own view, which takes in what a computer model can't see.</p>" +
-        '<p class="ae-src">A computer estimate from PropertyData\\'s rent model, based on homes advertised to let nearby. It is not a valuation or a guarantee of rent.</p>');
+        '<p class="ae-src">A computer estimate based on homes advertised to let nearby. It is not a valuation or a guarantee of rent.</p>');
       track("Rent estimate shown");
+    });
+  }
+
+  // ---------- Investor sign-up: email me tenanted homes we list or auction (a buyer entry, same route as /register) ----------
+  var TS_KEY = "0x4AAAAAAGbGdV-0Ls9gjPTq";
+  function whenTs(g) {
+    if (W.turnstile && W.turnstile.render) return g();
+    (W.__aeLbQ = W.__aeLbQ || []).push(g);
+    if (W.__aeLbTsJs) return; W.__aeLbTsJs = 1;
+    W.__aeLbTs = function () { var q = W.__aeLbQ || []; W.__aeLbQ = []; q.forEach(function (x) { try { x(); } catch (e) {} }); };
+    var sc = D.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__aeLbTs"; sc.async = true; D.head.appendChild(sc);
+  }
+  var INV_AT = { "/lettings": ["after", "main section#guides"], "/auctions": ["before", "main h2#a3"] };
+  var INV_BUDGETS = ["Up to \xA3100,000", "Up to \xA3150,000", "Up to \xA3200,000", "Up to \xA3250,000", "Up to \xA3300,000", "Up to \xA3400,000", "Up to \xA3500,000", "Up to \xA3750,000", "\xA3750,000+"];
+  function doInvestor() {
+    var spot = ltSpot("investor", INV_AT);
+    if (!spot) return;
+    var id = "ae-inv" + Math.random().toString(36).slice(2, 6);
+    function fld(n, label, type, ac, extra) { return '<div class="ae-invf"><label for="' + id + n + '">' + label + '</label><input id="' + id + n + '" name="' + n + '" type="' + type + '" autocomplete="' + ac + '"' + (extra || "") + "></div>"; }
+    var h = '<div class="ae-inv">' + icon("home") + '<div class="ae-inv-b"><h2 id="tenanted-homes">Tenanted homes for investors</h2>' +
+      "<p>Want a home that comes with a tenant already paying rent? Leave your details and we'll email you when we list or auction one in the areas you choose. We've just opened, so there aren't any yet.</p>" +
+      '<form class="ae-invform" novalidate>' + fld("name", "Full name", "text", "name") + fld("email", "Email", "email", "email") + fld("phone", "Phone", "tel", "tel") +
+      fld("areas", "Areas you're interested in", "text", "off", ' placeholder="For example Stoke-on-Trent, Walsall"') +
+      '<div class="ae-invf"><label for="' + id + 'budget">Budget</label><select id="' + id + 'budget" name="budget"><option value="">Choose</option>' + INV_BUDGETS.map(function (x) { return "<option>" + x + "</option>"; }).join("") + "</select></div>" +
+      '<div class="ae-invhp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="ae-invc">We\\'ll use your details to email you tenanted homes we list or auction, and you can ask us to stop at any time. See our <a href="/privacy">privacy notice</a>.</p>' +
+      '<div class="ae-ts"></div><p class="ae-ltm" role="alert" hidden></p><button type="submit">Email me tenanted homes</button></form></div></div>';
+    var box = ltPlace(spot, h, "ae-invw");
+    var f = box.querySelector("form"), msg = box.querySelector(".ae-ltm"), tsb = box.querySelector(".ae-ts");
+    function renderTs() {
+      if (tsb.__w != null || tsb.__q) return; tsb.__q = 1;
+      whenTs(function () { try { tsb.__w = W.turnstile.render(tsb, { sitekey: TS_KEY, size: "flexible", appearance: "interaction-only", callback: function (t) { f.__tok = t; }, "expired-callback": function () { f.__tok = ""; }, "error-callback": function () { f.__tok = ""; } }); } catch (e) {} });
+    }
+    f.addEventListener("focusin", renderTs);
+    function v(n) { return String((f.elements[n] || {}).value || "").trim(); }
+    function say(t) { msg.textContent = t; msg.hidden = !t; }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (f.__busy) return;
+      if (!v("name") || !v("areas")) return say("Please give your name and at least one area.");
+      if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v("email"))) return say("Please check your email address.");
+      if (v("phone").replace(/\\D/g, "").length < 10) return say("Please check your phone number.");
+      say(""); renderTs(); f.__busy = 1;
+      var btn = f.querySelector("button"), lab = btn.textContent; btn.disabled = true; btn.textContent = "Sending...";
+      function fail(t) { f.__busy = 0; btn.disabled = false; btn.textContent = lab; say(t); }
+      var t0 = Date.now();
+      (function wait() {
+        var tok = f.__tok;
+        if (!tok && W.turnstile && tsb.__w != null) { try { tok = W.turnstile.getResponse(tsb.__w); } catch (x) {} }
+        if (!tok) { if (Date.now() - t0 > 12000) return fail("Please complete the security check above the button, then press it again."); return setTimeout(wait, 150); }
+        var fd = new FormData();
+        fd.append("form", "buyer");
+        ["name", "phone", "email", "areas", "budget", "website"].forEach(function (n) { fd.append(n, v(n)); });
+        fd.append("type", "Investment"); fd.append("position", "Landlord or investor"); fd.append("route", "Both");
+        fd.append("notes", "INVESTOR ALERTS: email tenanted homes we list or auction. Sent from the form on " + PATH);
+        fd.append("cf-turnstile-response", tok);
+        fetch("/register/submit", { method: "POST", body: fd }).then(function (x) { return x.json(); }).then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || "error");
+          var first = v("name").split(/\\s+/)[0];
+          f.outerHTML = '<p class="ae-invdone" role="status" tabindex="-1"><b>Thank you' + (first ? ", " + esc(first) : "") + ".</b> We'll email you when we have a tenanted home in the areas you chose.</p>";
+          track("Investor alerts sign-up");
+        }).catch(function (err) {
+          f.__tok = ""; try { W.turnstile.reset(tsb.__w); } catch (x) {}
+          fail(String(err && err.message).indexOf("check") > -1 ? "Please complete the security check and try again." : "Sorry, that did not send. Please try again, or call us on 0121 815 0208.");
+        });
+      })();
     });
   }
 
@@ -3228,6 +3299,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       if (on("reviews")) doReviews();
       if (on("lettings")) { doLtCheck(); doLtTown(); doLtLha(); }
       if (on("rooms")) { doLtRooms(); doLtRent(); }
+      if (on("investor")) doInvestor();
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
@@ -5205,7 +5277,7 @@ function hashText(t) {
   }
   return (h1 >>> 0).toString(36) + "-" + (h2 >>> 0).toString(36) + "-" + t.length.toString(36);
 }
-var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms"];
+var PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor"];
 function bookUrl(env) {
   if (bookEmbed(env)) return BOOK_PATH;
   const u = String(env.BOOK_URL || "").trim();
