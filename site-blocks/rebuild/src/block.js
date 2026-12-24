@@ -91,7 +91,7 @@ async function rbPhotos(request, env, ctx, inner, list) {
   if (lk) hd.set("link", list.reduce((x, [o, n]) => x.split(o).join(n), lk));
   return new Response(t, { status: 200, headers: hd });
 }
-async function rbFetch(request, env, ctx, inner) {
+async function rbPage(request, env, ctx, inner) {
   let path = "";
   try { path = new URL(request.url).pathname; } catch (e) { return inner.fetch(request, env, ctx); }
   if (!RB_ON) return inner.fetch(request, env, ctx);
@@ -121,5 +121,7 @@ async function rbFetch(request, env, ctx, inner) {
   }
 }
 __MENU__
-export default Object.assign({}, RB_INNER, { async fetch(request, env, ctx) { return rbMenus(await rbFetch(request, env, ctx, RB_INNER), request); } });
+// the last line of the block must stay as it is: the live script holds its own copy of it (renamed for the next block)
+async function rbFetch(request, env, ctx, inner) { return rbMenus(await rbPage(request, env, ctx, inner), request); }
+export default Object.assign({}, RB_INNER, { fetch(request, env, ctx) { return rbFetch(request, env, ctx, RB_INNER); } });
 // ---------- end of Rebuild ----------
