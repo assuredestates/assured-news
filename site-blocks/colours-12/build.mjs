@@ -2,7 +2,7 @@ import fs from 'fs';
 const rd = f => fs.readFileSync(new URL('src/' + f, import.meta.url), 'utf8');
 const re = rd('recolour.js').replace(/^\s*\/\/.*\n/gm, '').trim();
 const N = 'html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5)';
-const css = rd('theme.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\bN (?=[.:#a])/g, N + ' ').trim();
+const css = (rd('theme.css') + '\n' + rd('hero.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\bN (?=[.:#a])/g, N + ' ').trim();
 const js = (re.replace(/^\s+/gm, '') + '\n' + rd('page.js').replace(/\/\*[\s\S]*?\*\//g, '').trim()).replace(/^function c12/, '(function(){function c12') + '})();';
 if (/<\/(style|script)/i.test(css + js)) throw new Error('closing tag inside css or js');
 const old = { '/og-share.jpg': 130726, '/sold-media/auction-examples/ex1.jpg': 72479, '/sold-media/auction-examples/ex2-ff.jpg': 56603, '/sold-media/auction-examples/ex3-ff.jpg': 69770, '/complaints.pdf': 41532, '/bidder-code-of-conduct.pdf': 64614 };
