@@ -1,0 +1,307 @@
+{
+ "slug": "midlands-property-market-report-24-december-2026",
+ "title": "Midlands property market report: 24 December 2026",
+ "seo_title": "Midlands property market report: 24 December 2026",
+ "description": "Homes for sale, share under offer and mortgage rates in Stoke-on-Trent, Birmingham, Wolverhampton and five more towns. Week of 24 December 2026.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Weekly market report",
+ "keyword": "Midlands property market report",
+ "summary": "About one in four homes on the market across our eight towns and cities has a buyer going into Christmas. Stoke-on-Trent leads, with 29% under offer, and mortgage rates edged down again this week. Here are the local figures, a closer look at Newcastle-under-Lyme, and what it all means if you plan to sell in the new year.",
+ "key_facts": [
+  {
+   "value": "7,865",
+   "label": "Homes for sale",
+   "note": "41 postcodes, 24 December 2026"
+  },
+  {
+   "value": "24%",
+   "label": "Homes under offer",
+   "note": "Share of homes on the market"
+  },
+  {
+   "value": "Stoke-on-Trent",
+   "label": "Largest share under offer",
+   "note": "29% have a buyer"
+  },
+  {
+   "value": "5.42%",
+   "label": "Average two-year fixed mortgage",
+   "note": "23 December 2026"
+  }
+ ],
+ "sections": [
+  {
+   "id": "week",
+   "heading": "The market this week",
+   "blocks": [
+    {
+     "p": "On 24 December 2026 we counted **7,865 homes for sale** across the 41 postcodes we follow in eight towns and cities, with another 2,522 under offer. So 24% of the homes on the market have a buyer."
+    },
+    {
+     "p": "**Stoke-on-Trent** has the largest share under offer at 29%, and Coventry the smallest at 20%. At the current pace it would take 5.6 months to sell every home now for sale in Stoke-on-Trent, against 8.2 months in Coventry."
+    },
+    {
+     "table": {
+      "head": [
+       "Town",
+       "For sale",
+       "Share under offer",
+       "Months of stock"
+      ],
+      "rows": [
+       [
+        "[Stoke-on-Trent](/house-prices/stoke-on-trent)",
+        "986",
+        "29%",
+        "5.6"
+       ],
+       [
+        "[Birmingham](/house-prices/birmingham)",
+        "1,300",
+        "27%",
+        "6.0"
+       ],
+       [
+        "[Solihull](/house-prices/solihull)",
+        "994",
+        "27%",
+        "7.3"
+       ],
+       [
+        "[Newcastle-under-Lyme](/house-prices/newcastle-under-lyme)",
+        "408",
+        "25%",
+        "6.5"
+       ],
+       [
+        "[Wolverhampton](/house-prices/wolverhampton)",
+        "1,080",
+        "24%",
+        "8.0"
+       ],
+       [
+        "[Stafford](/house-prices/stafford)",
+        "655",
+        "21%",
+        "6.5"
+       ],
+       [
+        "[Walsall](/house-prices/walsall)",
+        "593",
+        "21%",
+        "7.4"
+       ],
+       [
+        "[Coventry](/house-prices/coventry)",
+        "1,849",
+        "20%",
+        "8.2"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Under offer means a sale has been agreed but not completed. Months of stock is the number of homes for sale divided by the average number sold each month: the lower it is, the faster homes are selling. The Birmingham figures cover its eight busiest postcodes, not the whole city.",
+     "title": "How to read the table"
+    }
+   ]
+  },
+  {
+   "id": "postcodes",
+   "heading": "Where homes are finding buyers",
+   "blocks": [
+    {
+     "p": "Towns hide big differences. These are the five postcodes with the largest share of homes under offer this week, and the five with the smallest, counting only postcodes with at least 100 homes on the market."
+    },
+    {
+     "p": "**Largest share under offer**"
+    },
+    {
+     "list": [
+      "[ST1, Hanley](/house-prices/st1): 36%",
+      "[ST6, Burslem and Tunstall](/house-prices/st6): 35%",
+      "[B36, Castle Bromwich](/house-prices/b36): 33%",
+      "[ST2, Bucknall and Abbey Hulton](/house-prices/st2): 32%",
+      "[B90, Shirley](/house-prices/b90): 31%"
+     ]
+    },
+    {
+     "p": "**Smallest share under offer**"
+    },
+    {
+     "list": [
+      "[CV1, Coventry city centre](/house-prices/cv1): 10%",
+      "[WS1, Walsall town](/house-prices/ws1): 15%",
+      "[CV4, Tile Hill and Canley](/house-prices/cv4): 15%",
+      "[ST18, Villages around Stafford](/house-prices/st18): 15%",
+      "[WS4, Rushall](/house-prices/ws4): 17%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mortgages",
+   "heading": "Mortgage rates this week",
+   "blocks": [
+    {
+     "p": "Average fixed rates slipped a little again this week. The average two-year fix is now **5.42%** and the five-year fix is **5.38%**, according to Rightmove. Both are still about a percentage point higher than a year ago, so buyers' budgets are tighter than they were last Christmas. A bigger deposit makes a clear difference: the average two-year rate is 4.99% with a 40% deposit and 5.54% with a 10% deposit."
+    },
+    {
+     "table": {
+      "head": [
+       "Average fixed rate",
+       "23 December 2026",
+       "Change on the week",
+       "Change on the year"
+      ],
+      "rows": [
+       [
+        "Two-year",
+        "5.42%",
+        "-0.02 points",
+        "+1.11 points"
+       ],
+       [
+        "Five-year",
+        "5.38%",
+        "-0.01 points",
+        "+0.99 points"
+       ],
+       [
+        "Two-year, 10% deposit",
+        "5.54%",
+        "-0.02 points",
+        "+1.07 points"
+       ],
+       [
+        "Two-year, 40% deposit",
+        "4.99%",
+        "-0.02 points",
+        "+1.26 points"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "heading": "Town in focus: Newcastle-under-Lyme",
+   "blocks": [
+    {
+     "p": "Homes in Newcastle-under-Lyme sold for a typical price of **£195,000** in the 12 months to the end of October 2026, down 4.9% on the year before, across 850 sales recorded by HM Land Registry."
+    },
+    {
+     "table": {
+      "head": [
+       "Type of home",
+       "Typical sold price",
+       "Change in a year",
+       "Sales"
+      ],
+      "rows": [
+       [
+        "Detached",
+        "£306,750",
+        "-2.6%",
+        "218"
+       ],
+       [
+        "Semi-detached",
+        "£195,000",
+        "-3.6%",
+        "389"
+       ],
+       [
+        "Terraced",
+        "£139,000",
+        "-0.7%",
+        "201"
+       ],
+       [
+        "Flats",
+        "£91,750",
+        "-16.6%",
+        "42"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Terraced homes held their price best, down 0.7%, while detached homes slipped 2.6%. The drop for flats looks steep, but it rests on only 42 sales, so one or two unusual ones can move it. This week 25% of the homes on the market in ST5 are under offer, close to the average for the places we follow. The [full Newcastle-under-Lyme report](/house-prices/newcastle-under-lyme) has the charts and street prices."
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "What it means if you are selling",
+   "blocks": [
+    {
+     "list": [
+      "**Boxing Day matters.** Last year visits to Rightmove jumped 93% from Christmas Day to Boxing Day, and buyer enquiries rose 67% in the five days after Christmas compared with the five days before.",
+      "**You will have company.** New listings more than doubled over the same five days last year. Good photos and a realistic price help a home stand out.",
+      "**Price for your postcode, not your town.** In Coventry, 25% of homes in CV6 are under offer but only 10% in CV1.",
+      "**Check how your buyer is paying.** With rates about a point higher than last year, ask for a mortgage agreed in principle before you accept an offer."
+     ]
+    },
+    {
+     "p": "Start with an [instant valuation](/instant-valuation), or [book a free visit](/sell#form) and we will give you a figure based on what has sold near you."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where do these figures come from?",
+   "a": "We look up each postcode on the day shown and add the results up by town. Homes for sale, under offer and monthly sales come from PropertyData. Sold prices come from HM Land Registry, and mortgage averages from Rightmove."
+  },
+  {
+   "q": "How often is this report published?",
+   "a": "Every week. Each report keeps its date and is not changed afterwards, so you can compare one week with another."
+  }
+ ],
+ "related": [
+  {
+   "title": "House prices by town and postcode",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Newcastle-under-Lyme house price report",
+   "href": "/house-prices/newcastle-under-lyme"
+  },
+  {
+   "title": "Instant valuation",
+   "href": "/instant-valuation"
+  },
+  {
+   "title": "This week's property news",
+   "href": "/news"
+  }
+ ],
+ "sources": [
+  {
+   "name": "PropertyData: homes for sale, under offer and monthly sales by postcode, looked up 24 December 2026",
+   "url": "https://propertydata.co.uk/",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Rightmove: current UK mortgage rates",
+   "url": "https://www.rightmove.co.uk/mortgages/guides/mortgage-rates/current-uk-mortgage-rates/",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "HM Land Registry: Price Paid Data to the end of October 2026 (Crown copyright, Open Government Licence v3.0)",
+   "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  },
+  {
+   "name": "Rightmove: record-breaking Boxing Day bounce",
+   "url": "https://www.rightmove.co.uk/news/articles/property-news/record-breaking-boxing-day-bounce-jan26/",
+   "date": "2026-01-08"
+  }
+ ],
+ "publish_at": "2026-12-25T07:00:00+00:00",
+ "image": {
+  "url": "https://images.unsplash.com/photo-1584132214649-86e5d5f185c9?w=1600&q=75&auto=format&fit=crop",
+  "alt": "Red-brick terraced houses on Tunstall Road, Burslem, Stoke-on-Trent"
+ }
+}
