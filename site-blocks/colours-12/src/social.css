@@ -22,3 +22,9 @@ N .c12-soc-g li{scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){N .c12-soc-i img{transition:none}N .c12-soc-g a:hover img{transform:none}}
 /* six social logos on one line on the Contact page of very small phones */
 @media (max-width:360px){N .po2-so.po2-so-d{gap:0!important}N .po2-so.po2-so-d .po2-so-i{width:35px!important}}
+/* the logo row on the "page not found" page, which does not load the usual styling for it */
+N .c12-so{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;margin:26px 0 0 -8px!important;padding:0!important}
+N .c12-so a{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;color:#fff!important;background:none!important;border:0!important;transition:opacity .2s}
+N .c12-so svg{display:block!important;width:22px!important;height:22px!important;fill:currentColor!important}
+N .c12-so a:hover{opacity:.7}
+N .c12-so a:focus-visible{outline:2px solid #fff!important;outline-offset:2px}

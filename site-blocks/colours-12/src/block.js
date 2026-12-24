@@ -74,7 +74,7 @@ const C12_FOLLOW = [
 const C12_FOLLOWS = C12_FOLLOW.map(([n, u, d]) => '<a class="po2-so-i" href="' + u + '" target="_blank" rel="noopener" aria-label="Assured Estates on ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + "</svg></a>").join("") + "</div>";
 function c12Follow(s) {
   const end = '</div></div><nav class="aef-cols" aria-label="Footer">'; // the "page not found" page has no row yet
-  if (!s.includes('<div class="po2-so"')) return s.replace(end, () => '</div><div class="po2-so" role="group" aria-label="Follow us">' + C12_FOLLOWS + end.slice(6));
+  if (!s.includes('<div class="po2-so"')) return s.replace(end, () => '</div><div class="po2-so c12-so" role="group" aria-label="Follow us">' + C12_FOLLOWS + end.slice(6));
   return s.replace(/(<div class="po2-so[^"]*" )(aria-label="Follow us">)(?:<(span|a) class="po2-so-i(?: [^"]*)?"[^>]*><svg[\s\S]*?<\/svg><\/\3>)+<\/div>/g, (m, a, l) => a + 'role="group" ' + l + C12_FOLLOWS);
 }
 function c12Page(s, p, ua) {
