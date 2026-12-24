@@ -29,7 +29,15 @@ const RPB_CSS = (() => {
     + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:10px!important}" + N + ".hx-tools .rpb{padding:0 12px;gap:6px}}"
     + "@media(max-width:699px){" + N + ".hx-tools .rpb{display:none!important}}"
     + N + ".rpb-m{height:54px;width:100%;box-sizing:border-box;font-size:16px!important;margin-bottom:10px}"
-    + N + ".aef-cta{flex-wrap:wrap}" + N + ".rpb-f{flex:none!important;width:100%!important;height:48px;box-sizing:border-box}"
+    // Footer corner (Thanby, 24 Dec 2026: "says free everywhere", "free valuations needs to be the shiny thing"): no report
+    // button there; Free valuation is the one big button, with a soft warm glint across it every few seconds.
+    + N + ".aef-cta{display:grid!important;grid-template-columns:1fr;gap:10px;max-width:300px}" + N + ".aef-cta>a{width:auto!important;margin:0!important;justify-content:center;text-align:center;white-space:nowrap}"
+    + N + ".aef-cta .aef-val{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;height:60px!important;min-height:60px;box-sizing:border-box;font-size:19px!important;font-weight:700!important;background:linear-gradient(100deg,#F47B20,#FF9A45 50%,#F47B20)!important;box-shadow:0 6px 22px rgba(244,123,32,.32)}"
+    + N + ".aef-cta .aef-val:hover{background:#E8690F!important}"
+    + N + ".aef-cta .aef-val::after{content:'';position:absolute;top:0;bottom:0;left:0;z-index:-1;width:32%;background:linear-gradient(100deg,transparent,rgba(255,236,214,.75),transparent);transform:translateX(-120%);animation:rpbShine 5s ease-in-out infinite;pointer-events:none}"
+    + "@keyframes rpbShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(340%)}}"
+    + "@media(max-width:699px){" + N + ".aef-cta{max-width:none}}"
+    + "@media(prefers-reduced-motion:reduce){" + N + ".aef-cta .aef-val::after{animation:none;display:none}}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
 })();
 const rpbLink = (c, t) => '<a class="rpb' + c + '" href="' + RPB_URL + '" rel="nofollow" title="Download our market report (PDF)" aria-label="' + t + ' (PDF)" data-umami-event="Market report download">' + RPB_IC + "<span>" + t + "</span></a>";
@@ -41,8 +49,6 @@ function rpbPage(s) {
   if (e < 0 || out === head) return s;
   s = s.slice(0, a) + out + s.slice(e);
   s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Free market report"));
-  // Footer: a full-width button above "Free valuation" and "WhatsApp us" (Thanby, 24 Dec 2026: "put it in the footer aswell?")
-  s = s.replace('<div class="aef-cta">', m => m + rpbLink(" rpb-f", "Free market report"));
   return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + "</style>" + s.slice(h);
 }
 const RPB_OUT = Object.assign({}, RPB_INNER, {
