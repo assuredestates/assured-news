@@ -44,6 +44,9 @@ N .hx-home .hx-full{height:clamp(440px,66vh,640px)}
 /* a still photo behind a moving page: the section is a window onto a photo fixed to the screen */
 N .c12-still{position:relative;clip-path:inset(0);transform:none!important;opacity:1!important;transition:none!important}
 N .c12-still img{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100vh!important;height:100lvh!important;max-width:none!important;object-fit:cover!important;transform:none!important;pointer-events:none}
+/* the next section laps 2px over a still photo: Safari and Firefox otherwise show a hairline where the clipped edge lands between pixels */
+N .c12-still{margin-bottom:-2px!important}
+N .c12-still+.hx-band,N .c12-still~#ae-foot{position:relative;z-index:1}
 N .c12-sky{display:grid;place-items:center;min-height:clamp(480px,78vh,720px);padding:90px var(--pad,24px);background:#17191D;color:#fff;text-align:center}
 N .c12-sky img{object-position:12% 50%}
 N .c12-sky::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,rgba(15,17,20,.4) 0%,rgba(15,17,20,.5) 55%,#23262B 99%)}
