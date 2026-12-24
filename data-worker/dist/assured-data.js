@@ -1525,6 +1525,20 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
       ".ae-acf input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}",
       ".ae-acf button{font:inherit;font-size:16px;font-weight:600;padding:12px 22px;border:0;border-radius:8px;background:#F47B20;color:#23262B;cursor:pointer}.ae-acf button:hover{background:#E06A10}.ae-acf input:focus-visible,.ae-acf button:focus-visible{outline:3px solid #23262B;outline-offset:2px}",
       "@media(max-width:640px){.ae-acf div{flex-basis:100%}.ae-acf button{width:100%}}",
+      ".ae-ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#FFF1E4;color:#B4500B;flex:0 0 38px}",
+      ".ae-bdg{display:inline-block;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:999px;white-space:normal}.ae-bdg-g{background:#E5F3EA;color:#1D6B3F}.ae-bdg-w{background:#FFF1D6;color:#8A5A00}.ae-bdg-b{background:#FBE3E1;color:#A1261B}.ae-bdg-n{background:#F1EEE9;color:#3A3E44}.ae-bdg-o{background:#FFF1E4;color:#B4500B}",
+      ".ae-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#C9C4BC}.ae-dot-g{background:#2E8B57}.ae-dot-w{background:#D99A00}.ae-dot-b{background:#C0392B}",
+      ".ae-vcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px}.ae-area{container-type:inline-size}@container (max-width:700px){.ae-area .ae-vcg{grid-template-columns:minmax(0,1fr)}}@media (max-width:900px){.ae-vcg{grid-template-columns:minmax(0,1fr)}}",
+      ".ae-vc{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:18px}.ae-vc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5C6067;margin:0 0 10px}.ae-vc-h .ae-bdg{margin-left:auto;letter-spacing:0;text-transform:none}",
+      ".ae-vc-big{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1;color:#23262B;margin:2px 0 2px}.ae-vc-big small{font-family:inherit;font-size:16px;color:#5C6067}.ae-vc-sub{font-size:14.5px;color:#5C6067;margin:0 0 12px}",
+      ".ae-vc p:not(#ae-x){margin:0 0 8px;font-size:14.5px;line-height:1.5}.ae-vc p.ae-vc-k:not(#ae-x){font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5C6067;margin:14px 0 6px}p.ae-vc-b:not(#ae-x){margin:4px 0 10px}",
+      ".ae-mtr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 14px}.ae-mtr span{display:block;text-align:center}.ae-mtr i{display:block;height:10px;border-radius:5px;background:#EEE9E2}.ae-mtr em{display:block;font-style:normal;font-size:11.5px;white-space:nowrap;color:#5C6067;margin-top:5px}.ae-mtr .on em{color:#23262B;font-weight:700}.ae-mtr-g i{background:#2E8B57}.ae-mtr-w i{background:#D99A00}.ae-mtr-b i{background:#C0392B}",
+      ".ae-sch{list-style:none;margin:0;padding:0}.ae-sch li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid #EEE9E2;font-size:14.5px;line-height:1.4}.ae-sch li:first-child{border-top:0}.ae-sch b{display:block;font-weight:600}.ae-sch-o{display:block;font-size:13px;color:#5C6067;margin-top:2px}.ae-sch-o a{color:inherit}.ae-sch .ae-bdg{flex:0 0 auto}",
+      ".ae-hb-r{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:10px;align-items:center;margin:0 0 7px;font-size:13.5px}.ae-hb-l{color:#23262B;line-height:1.25}.ae-hb-t{display:flex;align-items:center;gap:8px}.ae-hb-t i{display:block;height:12px;background:#E06A10;border-radius:0 4px 4px 0}.ae-hb-t b{font-weight:600;color:#23262B}",
+      ".ae-sold-top{display:flex;gap:14px;align-items:flex-start;margin:4px 0 6px}.ae-sold-top .ae-vc-sub{margin:2px 0 8px}.ae-pc{display:block;width:100%;height:auto;max-width:620px;margin:6px 0 12px;overflow:visible}.ae-pc-ax{stroke:#E2DDD6;stroke-width:1}.ae-pc-a{fill:#F47B20;opacity:.1}.ae-pc-l{fill:none;stroke:#E06A10;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ae-pc-d{fill:#E06A10;stroke:#fff;stroke-width:2}.ae-pc-d:hover{r:7}.ae-pc-v{font-size:14px;font-weight:600;fill:#23262B}.ae-pc-y{font-size:12.5px;fill:#5C6067}",
+      ".ae-rts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.ae-rt{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:16px}.ae-rt .ae-ic{margin:0 0 8px}.ae-rt-k{font-size:13px;font-weight:700;letter-spacing:.04em;color:#5C6067;margin:0 0 2px}",
+      ".ae-rg{position:relative;height:10px;border-radius:5px;background:#EEE9E2;margin:10px 0 6px}.ae-rg-s{position:absolute;top:0;bottom:0;border-radius:5px;background:#F9C9A1}.ae-rg-d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E06A10;border:2px solid #fff;box-sizing:border-box}.ae-rg-l{font-size:13px;color:#5C6067}",
+      ".ae-rv .ae-vc-h{margin-bottom:4px}",
       ".ae-rv{text-align:left;max-width:640px;margin:16px auto 4px;padding:16px 18px;background:#fff;border:1px solid #E2DDD6;border-radius:10px}.ae-rv h4{margin:0 0 6px;font-size:17px}.ae-rv p:not(#ae-x){margin:0 0 8px;font-size:15px;line-height:1.5}.ae-rv p.ae-rv-big:not(#ae-x){font-family:Fraunces,Georgia,serif;font-size:24px;margin:4px 0 10px}.ae-rv-big span{font-family:inherit;font-size:16px;color:#5C6067}",
       "@media(max-width:640px){.ae-lhf .aec-ff,.ae-ltl .ae-lhs{max-width:none;flex-basis:100%}.ae-lhf .aec-b{width:100%}}",
       "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
@@ -2630,6 +2644,67 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   }
   // ---------- What the visitor's home has sold for (instant valuation) ----------
   var TYPE_WORD = { D: "detached house", S: "semi-detached house", T: "terraced house", F: "flat", O: "home" };
+  // ---------- Visual helpers for the data boxes: icons, badges, gauges, charts (charcoal + orange) ----------
+  var ICONS = {
+    drop: '<path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/>',
+    school: '<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+    bed: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+    pound: '<path d="M16 6.5A4 4 0 0 0 9 9v9"/><path d="M6 13h7"/><path d="M6 18h11"/>'
+  };
+  function icon(n) { return '<span class="ae-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + "</svg></span>"; }
+  function badge(txt, lvl) { return '<span class="ae-bdg ae-bdg-' + (lvl || "n") + '">' + txt + "</span>"; }
+  function dot(lvl) { return '<i class="ae-dot ae-dot-' + (lvl || "n") + '" aria-hidden="true"></i>'; }
+  function vcard(ic, head, big, sub, bdg, body) {
+    return '<div class="ae-vc"><div class="ae-vc-h">' + icon(ic) + "<span>" + head + "</span>" + (bdg || "") + '</div><div class="ae-vc-big">' + big + "</div>" + (sub ? '<div class="ae-vc-sub">' + sub + "</div>" : "") + body + "</div>";
+  }
+  // Ofsted result -> good / warn / bad, for the coloured dot beside the words.
+  function ofLevel(s) {
+    var o = s.o; if (!o) return "n";
+    if (o.rc && (!o.od || o.rc >= o.od)) {
+      var g = Object.keys(o.g || {}).map(function (k) { return o.g[k]; });
+      if (o.sg === "Not met" || g.indexOf("Urgent improvement") >= 0) return "b";
+      return g.indexOf("Needs attention") >= 0 ? "w" : "g";
+    }
+    var t = String((o.ud && o.uo) || o.oe || o.qe || "");
+    if (/inadequate|special measures|serious weakness/i.test(t)) return "b";
+    if (/requires improvement|concern/i.test(t)) return "w";
+    return /outstanding|good|maintained/i.test(t) ? "g" : "n";
+  }
+  // Four-step meter: very low, low, medium, high.
+  function meter(level, word) {
+    var steps = ["vl", "l", "m", "h"], names = ["Very low", "Low", "Medium", "High"], at = steps.indexOf(level), cls = ["g", "g", "w", "b"];
+    return '<div class="ae-mtr" role="img" aria-label="' + esc(word) + '">' + steps.map(function (x, i) {
+      return '<span class="' + (i === at ? "on ae-mtr-" + cls[i] : "") + '"><i></i><em>' + names[i] + "</em></span>";
+    }).join("") + "</div>";
+  }
+  // Horizontal bars: rows [[label, value]]; value at the bar tip.
+  function hbars(rows, label) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1;
+    return '<div class="ae-hb" role="list" aria-label="' + esc(label) + '">' + rows.map(function (r) {
+      return '<div class="ae-hb-r" role="listitem"><span class="ae-hb-l">' + esc(r[0]) + '</span><span class="ae-hb-t"><i style="width:' + Math.max(3, Math.round((r[1] / max) * 100)) + '%"></i><b>' + n0(r[1]) + "</b></span></div>";
+    }).join("") + "</div>";
+  }
+  // Price over time: sales [{ym, price}] newest first -> a small line chart with the first and last sale labelled.
+  function priceChart(sales) {
+    var pts = sales.slice().reverse(), W2 = 560, H2 = 170, L2 = 14, R2 = 14, T2 = 34, B2 = 30;
+    var t = function (ym) { return Math.floor(ym / 100) + ((ym % 100) - 1) / 12; };
+    var x0 = t(pts[0].ym), x1 = t(pts[pts.length - 1].ym); if (x1 - x0 < 1) { x0 -= 0.5; x1 += 0.5; }
+    var lo = Math.min.apply(null, pts.map(function (p) { return p.price; })), hi = Math.max.apply(null, pts.map(function (p) { return p.price; }));
+    var pad = (hi - lo) * 0.15 || hi * 0.1; lo = Math.max(0, lo - pad); hi += pad;
+    var X = function (p) { return L2 + ((t(p.ym) - x0) / (x1 - x0)) * (W2 - L2 - R2); }, Y = function (p) { return T2 + (1 - (p.price - lo) / (hi - lo)) * (H2 - T2 - B2); };
+    var path = pts.map(function (p, i) { return (i ? "L" : "M") + X(p).toFixed(1) + " " + Y(p).toFixed(1); }).join(" ");
+    var first = pts[0], last = pts[pts.length - 1];
+    var lab = function (p, anchor) { return '<text x="' + X(p).toFixed(1) + '" y="' + (Y(p) - 14).toFixed(1) + '" text-anchor="' + anchor + '" class="ae-pc-v">' + pounds(p.price) + "</text>"; };
+    var yr = function (p, anchor) { return '<text x="' + X(p).toFixed(1) + '" y="' + (H2 - 8) + '" text-anchor="' + anchor + '" class="ae-pc-y">' + Math.floor(p.ym / 100) + "</text>"; };
+    return '<svg class="ae-pc" viewBox="0 0 ' + W2 + " " + H2 + '" role="img" aria-label="Sale prices of this home over time, from ' + pounds(first.price) + " in " + Math.floor(first.ym / 100) + " to " + pounds(last.price) + " in " + Math.floor(last.ym / 100) + '">' +
+      '<line x1="' + L2 + '" x2="' + (W2 - R2) + '" y1="' + (H2 - B2) + '" y2="' + (H2 - B2) + '" class="ae-pc-ax"/>' +
+      '<path d="' + path + " L" + X(last).toFixed(1) + " " + (H2 - B2) + " L" + X(first).toFixed(1) + " " + (H2 - B2) + ' Z" class="ae-pc-a"/>' +
+      '<path d="' + path + '" class="ae-pc-l"/>' +
+      pts.map(function (p) { return '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="5" class="ae-pc-d"><title>' + monthYear(ymIso(p.ym)) + ": " + pounds(p.price) + "</title></circle>"; }).join("") +
+      lab(first, pts.length > 1 ? "start" : "middle") + (pts.length > 1 ? lab(last, "end") : "") + yr(first, pts.length > 1 ? "start" : "middle") + (pts.length > 1 ? yr(last, "end") : "") + "</svg>";
+  }
   function doHomeSold() {
     var res = D.getElementById("iv-3");
     if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-sold")) return;
@@ -2646,11 +2721,13 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         h += "<p>We couldn't find a sale of this address in the Land Registry's records since " + v.from + ". Homes that haven't changed hands since then, or were passed on rather than sold, don't appear.</p>";
       } else {
         var s = v.sales, last = s[0];
-        h += "<p><b>" + esc(v.home) + "</b> last sold in " + monthYear(ymIso(last.ym)) + " for <b>" + pounds(last.price) + "</b>.</p>";
+        var dlt = "";
         if (s.length > 1) {
-          var prev = s[1], diff = last.price - prev.price;
-          h += "<p>That was " + (diff >= 0 ? pounds(diff) + " more" : pounds(-diff) + " less") + " than it sold for in " + monthYear(ymIso(prev.ym)) + ".</p>";
+          var prev = s[1], diff = last.price - prev.price, pct = Math.round((diff / prev.price) * 100);
+          dlt = badge((diff >= 0 ? "&#9650; " + pounds(diff) + " more" : "&#9660; " + pounds(-diff) + " less") + " than in " + monthYear(ymIso(prev.ym)) + " (" + (pct >= 0 ? "+" : "") + pct + "%)", diff >= 0 ? "g" : "w");
         }
+        h += '<div class="ae-sold-top">' + icon("home") + '<div><div class="ae-vc-big">' + pounds(last.price) + '</div><div class="ae-vc-sub"><b>' + esc(v.home) + "</b> last sold in " + monthYear(ymIso(last.ym)) + "</div>" + dlt + "</div></div>";
+        if (s.length > 1) h += priceChart(s);
         h += '<ul class="ae-st ae-sold-l" aria-label="Sales of this home">' + s.map(function (x) {
           return "<li><span>" + monthYear(ymIso(x.ym)) + " &middot; " + (TYPE_WORD[x.type] || "home") + (x.tenure === "L" ? ", leasehold" : x.tenure === "F" ? ", freehold" : "") + (x.newBuild ? ", new build" : "") + "</span><b>" + pounds(x.price) + "</b></li>";
         }).join("") + "</ul>";
@@ -2670,29 +2747,33 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   function areaCards(v) {
     var gov = '<a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">Check the address on GOV.UK</a>';
     var r = v.rivers || [0, 0, 0, 0], tot = r[0] + r[1] + r[2] + r[3], worst = r[0] ? "h" : r[1] ? "m" : r[2] ? "l" : r[3] ? "vl" : "";
-    var sw = v.surface, rank = { h: 3, m: 2, l: 1, vl: 0 };
-    var top = Math.max(worst ? rank[worst] : -1, sw ? rank[sw] : -1);
-    var FL = [];
-    FL.push(v.rivers ? (tot ? "<b>Rivers and the sea:</b> " + n0(tot) + (tot === 1 ? " home" : " homes") + " in this postcode " + (tot === 1 ? "is" : "are") + " in an area at " + FL_WORD[worst] + " risk or below." : "<b>Rivers and the sea:</b> no homes in this postcode are in an area at risk.") : "");
-    if (sw) FL.push("<b>Surface water</b> (heavy rain): " + FL_WORD[sw] + " risk at the postcode's centre.");
-    FL.push(gov);
-    var flood = ltCard("Flood risk", top >= 2 ? "Some risk" : top === 1 ? "Low risk" : "Very low risk", FL.filter(Boolean));
-    var sc = v.schools || {}, SL = [];
-    function list(arr, label) {
-      if (!arr || !arr.length) return "<b>" + label + ":</b> none within 3 miles.";
-      return "<b>" + label + "</b><br>" + arr.map(function (s) { var o = ofstedCell(s); return esc(s.n) + " (" + miles1(s.m) + ")" + (o ? '<br><span class="ae-src">' + o + "</span>" : ""); }).join("<br>");
+    var sw = v.surface, rank = { h: 3, m: 2, l: 1, vl: 0 }, keyOf = ["vl", "l", "m", "h"];
+    var top = Math.max(worst ? rank[worst] : 0, sw ? rank[sw] : 0), lvl = keyOf[top];
+    var word = { vl: "Very low risk", l: "Low risk", m: "Medium risk", h: "High risk" }[lvl];
+    var FL = '<p>' + (v.rivers ? (tot ? "<b>Rivers and the sea:</b> " + n0(tot) + (tot === 1 ? " home" : " homes") + " here " + (tot === 1 ? "is" : "are") + " in an area at " + FL_WORD[worst] + " risk or below." : "<b>Rivers and the sea:</b> no homes here are in an area at risk.") : "") + "</p>" +
+      (sw ? "<p><b>Surface water</b> (heavy rain): " + FL_WORD[sw] + " risk at the postcode's centre.</p>" : "") + "<p>" + gov + "</p>";
+    var flood = vcard("drop", "Flood risk", word, "", "", meter(lvl, word) + FL);
+    var sc = v.schools || {};
+    function rows(arr, label) {
+      if (!arr || !arr.length) return '<p class="ae-vc-k">' + label + "</p><p>None within 3 miles.</p>";
+      return '<p class="ae-vc-k">' + label + '</p><ul class="ae-sch">' + arr.map(function (x) {
+        var o = ofstedCell(x);
+        return "<li><div><b>" + esc(x.n) + "</b>" + (o ? '<span class="ae-sch-o">' + dot(ofLevel(x)) + o + "</span>" : "") + "</div>" + badge(miles1(x.m).replace(" miles", " mi"), "n") + "</li>";
+      }).join("") + "</ul>";
     }
-    SL.push(list(sc.primary, "Nearest primary schools"));
-    SL.push(list(sc.secondary, "Nearest secondary schools"));
     var near = sc.primary && sc.primary[0];
-    var schools = ltCard("Schools", near ? "Nearest primary " + miles1(near.m) : "Schools", SL);
+    var schools = vcard("school", "Schools", near ? miles1(near.m) : "None nearby", near ? "to the nearest state primary" : "", "", rows(sc.primary, "Nearest primary") + rows(sc.secondary, "Nearest secondary"));
     var c = v.crime, crime;
     if (c && c.n != null) {
-      var CL = ["Recorded by the police within about a mile in " + monthYear(c.month + "-01") + (c.prev != null ? ", against " + n0(c.prev) + " in " + monthYear(c.prevMonth + "-01") : "") + "."];
-      if (c.cats && c.cats.length) CL.push("Most common: " + c.cats.slice(0, 3).map(function (x) { return esc(x[0]).toLowerCase() + " (" + x[1] + ")"; }).join(", ") + ".");
-      crime = ltCard("Crime", n0(c.n) + " crimes in a month", CL);
-    } else crime = ltCard("Crime", "Not checked", ["The police figures didn't load just now. Please try again later."]);
-    return '<div class="ae-ltg">' + flood + schools + crime + "</div>" +
+      var bd = "";
+      if (c.prev != null && c.prev > 0) {
+        var ch = Math.round(((c.n - c.prev) / c.prev) * 100);
+        bd = badge(ch === 0 ? "Same as a year ago" : (ch < 0 ? "&#9660; " + -ch + "% fewer" : "&#9650; " + ch + "% more") + " than " + monthYear(c.prevMonth + "-01"), ch <= 0 ? "g" : "w");
+      }
+      var cats = (c.cats || []).slice(0, 5).map(function (x) { return [x[0], x[1]]; });
+      crime = vcard("shield", "Crime", n0(c.n), "crimes recorded within about a mile in " + monthYear(c.month + "-01"), "", (bd ? '<p class="ae-vc-b">' + bd + "</p>" : "") + (cats.length ? '<p class="ae-vc-k">Most common</p>' + hbars(cats, "Most common crimes") : ""));
+    } else crime = vcard("shield", "Crime", "Not checked", "", "", "<p>The police figures didn't load just now. Please try again later.</p>");
+    return '<div class="ae-vcg">' + flood + schools + crime + "</div>" +
       '<p class="ae-src">Flood risk from the Environment Agency, schools from the Department for Education with their latest Ofsted result, and street crime from data.police.uk. Open Government Licence. A guide only: check the details for a particular home.</p>';
   }
   function doAreaIv() {
@@ -2995,13 +3076,18 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
   // ---------- Room rents in shared houses, and the instant rent estimate ----------
   var ROOM_WORD = { de: "Double room with en suite", ds: "Double room, shared bathroom", se: "Single room with en suite", ss: "Single room, shared bathroom" };
   function roomsHtml(v, place) {
-    var tiles = ["de", "ds", "se", "ss"].filter(function (k) { return v.rooms[k]; }).map(function (k) {
+    var ks = ["de", "ds", "se", "ss"].filter(function (k) { return v.rooms[k]; });
+    var lo = Math.min.apply(null, ks.map(function (k) { return v.rooms[k][1]; })), hi = Math.max.apply(null, ks.map(function (k) { return v.rooms[k][2]; }));
+    var span = Math.max(1, hi - lo), pos = function (x) { return Math.round(((x - lo) / span) * 100); };
+    var tiles = ks.map(function (k) {
       var r = v.rooms[k];
-      return '<div class="ae-tile"><b>\xA3' + n0(r[0]) + " a week</b><span>" + ROOM_WORD[k] + ", about \xA3" + n0(Math.round(r[0] * 52 / 12)) + " a month. Most between \xA3" + n0(r[1]) + " and \xA3" + n0(r[2]) + " a week.</span></div>";
+      return '<div class="ae-rt">' + icon("bed") + '<div class="ae-rt-k">' + ROOM_WORD[k] + '</div><div class="ae-vc-big">\xA3' + n0(r[0]) + '<small> a week</small></div><div class="ae-vc-sub">about \xA3' + n0(Math.round(r[0] * 52 / 12)) + " a month</div>" +
+        '<div class="ae-rg" role="img" aria-label="Most between \xA3' + r[1] + " and \xA3" + r[2] + ' a week"><span class="ae-rg-s" style="left:' + pos(r[1]) + "%;width:" + Math.max(2, pos(r[2]) - pos(r[1])) + '%"></span><span class="ae-rg-d" style="left:' + pos(r[0]) + '%"></span></div>' +
+        '<div class="ae-rg-l">Most rooms \xA3' + n0(r[1]) + " to \xA3" + n0(r[2]) + " a week</div></div>";
     }).join("");
-    var n = ["de", "ds", "se", "ss"].reduce(function (a, k) { return a + (v.rooms[k] ? v.rooms[k][3] : 0); }, 0);
-    return '<div class="ae-tiles">' + tiles + "</div>" +
-      (v.bills != null ? "<p>" + n0(v.bills) + "% of the rooms advertised include bills, so compare like with like when you set a rent.</p>" : "") +
+    var n = ks.reduce(function (a, k) { return a + v.rooms[k][3]; }, 0);
+    return '<div class="ae-rts">' + tiles + "</div>" +
+      (v.bills != null ? '<p class="ae-vc-b">' + badge(n0(v.bills) + "% include bills", "o") + " so compare like with like when you set a rent.</p>" : "") +
       '<p class="ae-src">Average asking rents from ' + n0(n) + " rooms advertised to let in " + esc(v.d || place) + ", " + esc(monthYear(v.at)) + ". Room types with too few adverts are left out. Source: PropertyData.</p>";
   }
   var LT_ROOMS_AT = {
@@ -3069,7 +3155,7 @@ var site_js_gen_default = `/* Assured Estates live data: base rate, address find
         u.outdoor_space === "garden" ? "a garden" : "no garden",
         u.off_street_parking ? u.off_street_parking + " parking space" : "no off-road parking",
       ];
-      show("<h4>Your instant estimate</h4><p class=\\"ae-rv-big\\">About <b>\xA3" + n0(v.month) + " a month</b> <span>(\xA3" + n0(v.week) + " a week)</span></p>" +
+      show("<div class=\\"ae-vc-h\\">" + icon("pound") + "<span>Your instant estimate</span></div><p class=\\"ae-rv-big\\">About <b>\xA3" + n0(v.month) + " a month</b> <span>(\xA3" + n0(v.week) + " a week)</span></p><p class=\\"ae-vc-b\\">" + badge("Computer estimate", "o") + "</p>" +
         "<p>For a " + esc(home) + " in " + esc(v.pc) + ". It assumes " + used.slice(0, -1).join(", ") + " and " + used[used.length - 1] + ".</p>" +
         "<p>We'll still look at the property's details and send you our own view, which takes in what a computer model can't see.</p>" +
         '<p class="ae-src">A computer estimate from PropertyData\\'s rent model, based on homes advertised to let nearby. It is not a valuation or a guarantee of rent.</p>');
