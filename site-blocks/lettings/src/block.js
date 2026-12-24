@@ -67,7 +67,7 @@ function ltRentTable(t) {
   return '<h2 id="asking">Asking rents by postcode</h2><p>These are the homes being advertised to let now, as at ' + when + ". Asking rents are often higher than the official averages above, which also count tenants who moved in some time ago.</p>" + say
     + "<table><thead><tr><th>Postcode</th><th>Middle asking rent a month</th><th>Middle asking price</th><th>Typical yield</th></tr></thead><tbody>"
     + rows.map((x) => '<tr><td><a href="/house-prices/' + x.u + '">' + x.d + "</a> " + x.n + '</td><td data-l="Middle asking rent a month">\u00a3' + x.rent + '</td><td data-l="Middle asking price">' + x.ask + '</td><td data-l="Typical yield">' + x.y + "</td></tr>").join("")
-    + '</tbody></table><p class="lg-src">Asking rents and prices are gathered from the main property portals by PropertyData and refreshed about once a month. The yield is before costs.</p>';
+    + '</tbody></table><p class="lg-src">Asking rents and prices are gathered from the main property portals and refreshed about once a month. The yield is before costs.</p>';
 }
 // The local rent guide on /lettings/rental-valuation: what similar homes near a postcode are advertised to let for
 // (PropertyData, through gvPd in the Growth block, which holds the key and caches). Each lookup needs a passed security

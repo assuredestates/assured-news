@@ -135,7 +135,7 @@ show(j,type,beds);}).catch(function(){say("Sorry, the rents are not loading just
 function show(j,type,beds){out.textContent="";var g=j.guide,size=["","one","two","three","four","five"][beds]+"-bedroom ",what=size+names[type];
 if(g){el("p","lrg-s","Asking rents near "+j.pc+" for a "+what);el("p","lrg-big",g.lo===g.hi?gbp(g.mid)+" a month":gbp(g.lo)+" to "+gbp(g.hi)+" a month");
 el("p","","The middle asking rent is "+gbp(g.mid)+" a month, from "+g.n+" "+(j.any?size+"houses of all types":what+"s")+" advertised to let within "+(g.miles<=0.25?"a quarter of a mile":g.miles<=0.5?"half a mile":g.miles<=1?"a mile":Math.ceil(g.miles)+" miles")+".");
-el("p","lrg-s","These are advertised rents gathered from the main property portals by PropertyData, and most of the homes fall in this range. They are a guide to the area and not a valuation of your property.");}
+el("p","lrg-s","These are advertised rents gathered from the main property portals, and most of the homes fall in this range. They are a guide to the area and not a valuation of your property.");}
 else{el("p","","There are not enough similar homes advertised to let near "+j.pc+" to show a fair range. Send us the details and we will work it out by hand.");}
 var a=el("a","aec-b aec-b1","Get our view for your property");a.href="#rent-form";
 $("aec-pc").value=j.pc;$("aec-type").value=full[type];$("aec-beds").value=beds==="5"?"5 or more":beds;
