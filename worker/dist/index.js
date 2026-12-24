@@ -1,0 +1,1130 @@
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+
+// src/index.js
+var WA = "https://wa.me/441218150208?text=" + encodeURIComponent("Hello, I'd like a free valuation please.");
+var LON = { timeZone: "Europe/London" };
+var DAY = 864e5;
+var REVIEW_MIN = 12 * 36e5;
+var ID_RE = /^\d{4}-\d{2}-\d{2}$/;
+var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/;
+var RESERVED = /* @__PURE__ */ new Set(["guides", "api", "review", "feed", "sitemap", "news", "admin", "preview"]);
+var okSlug = /* @__PURE__ */ __name((s) => typeof s === "string" && s.length <= 90 && SLUG_RE.test(s) && !RESERVED.has(s) && !ID_RE.test(s), "okSlug");
+var esc = /* @__PURE__ */ __name((s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "esc");
+var dayOf = /* @__PURE__ */ __name((iso) => /* @__PURE__ */ new Date(iso + "T12:00:00Z"), "dayOf");
+var longDate = /* @__PURE__ */ __name((iso) => dayOf(iso).toLocaleDateString("en-GB", { ...LON, day: "numeric", month: "long", year: "numeric" }), "longDate");
+var shortDate = /* @__PURE__ */ __name((iso) => dayOf(iso).toLocaleDateString("en-GB", { ...LON, day: "numeric", month: "short", year: "numeric" }), "shortDate");
+var msDay = /* @__PURE__ */ __name((ms) => new Date(ms).toLocaleDateString("en-CA", LON), "msDay");
+var when = /* @__PURE__ */ __name((ms) => new Date(ms).toLocaleString("en-GB", { ...LON, weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true }).replace(" at ", ", "), "when");
+var origin = /* @__PURE__ */ __name((env, req) => env.SITE_ORIGIN || new URL(req.url).origin, "origin");
+var ready = false;
+async function ensure(env) {
+  if (ready) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_editions (
+    id TEXT PRIMARY KEY, data TEXT NOT NULL, src_updated TEXT, status TEXT NOT NULL DEFAULT 'pending',
+    publish_at INTEGER, published_at INTEGER, notified_at INTEGER, created_at INTEGER, updated_at INTEGER)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_articles (
+    slug TEXT PRIMARY KEY, data TEXT NOT NULL, src_updated TEXT, status TEXT NOT NULL DEFAULT 'pending',
+    publish_at INTEGER, published_at INTEGER, notified_at INTEGER, created_at INTEGER, updated_at INTEGER)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_log (at INTEGER, edition TEXT, what TEXT)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_subs (
+    email TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER, mail_at INTEGER,
+    confirmed_at INTEGER, off_at INTEGER, last_sent TEXT)`).run();
+  ready = true;
+}
+__name(ensure, "ensure");
+var log = /* @__PURE__ */ __name((env, id, what) => env.DB.prepare("INSERT INTO nw_log (at, edition, what) VALUES (?, ?, ?)").bind(Date.now(), id, what).run(), "log");
+var parse = /* @__PURE__ */ __name((row) => row ? { ...row, ed: JSON.parse(row.data) } : null, "parse");
+var parseA = /* @__PURE__ */ __name((row) => row ? { ...row, art: JSON.parse(row.data) } : null, "parseA");
+var getEd = /* @__PURE__ */ __name(async (env, id) => parse(await env.DB.prepare("SELECT * FROM nw_editions WHERE id = ?").bind(id).first()), "getEd");
+var getArt = /* @__PURE__ */ __name(async (env, slug) => parseA(await env.DB.prepare("SELECT * FROM nw_articles WHERE slug = ?").bind(slug).first()), "getArt");
+var published = /* @__PURE__ */ __name(async (env) => ((await env.DB.prepare("SELECT * FROM nw_editions WHERE status = 'published' ORDER BY id DESC LIMIT 200").all()).results || []).map(parse), "published");
+var publishedArts = /* @__PURE__ */ __name(async (env) => ((await env.DB.prepare("SELECT * FROM nw_articles WHERE status = 'published' ORDER BY published_at DESC LIMIT 500").all()).results || []).map(parseA), "publishedArts");
+var modified = /* @__PURE__ */ __name((row) => Math.max(row.published_at || 0, row.updated_at || 0), "modified");
+var isUrl = /* @__PURE__ */ __name((u) => typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u), "isUrl");
+function validate(ed) {
+  const bad = /* @__PURE__ */ __name((m) => {
+    throw new Error(m);
+  }, "bad");
+  if (!ed || typeof ed !== "object") bad("not an object");
+  if (!ID_RE.test(ed.id || "")) bad("id must be YYYY-MM-DD");
+  if (!ID_RE.test(ed.week_ending || "")) bad("week_ending must be YYYY-MM-DD");
+  for (const k of ["title", "summary"]) if (typeof ed[k] !== "string" || !ed[k].trim()) bad(`missing ${k}`);
+  if (!Array.isArray(ed.stories) || !ed.stories.length) bad("no stories");
+  const slugs = /* @__PURE__ */ new Set();
+  ed.stories.forEach((s, i) => {
+    if (!/^[a-z0-9-]{2,60}$/.test(s.slug || "") || slugs.has(s.slug)) bad(`story ${i + 1}: bad or repeated slug`);
+    slugs.add(s.slug);
+    for (const k of ["category", "headline", "for_you"]) if (typeof s[k] !== "string" || !s[k].trim()) bad(`story ${i + 1}: missing ${k}`);
+    if (!Array.isArray(s.paras) || !s.paras.length || s.paras.some((p) => typeof p !== "string" || !p.trim())) bad(`story ${i + 1}: missing paras`);
+    if (!Array.isArray(s.sources) || !s.sources.length) bad(`story ${i + 1}: every story needs at least one source`);
+    s.sources.forEach((src) => {
+      if (!src || typeof src.name !== "string" || !isUrl(src.url)) bad(`story ${i + 1}: bad source`);
+    });
+  });
+  if (ed.coming_up && !Array.isArray(ed.coming_up)) bad("coming_up must be a list");
+  if (ed.publish_at && isNaN(Date.parse(ed.publish_at))) bad("bad publish_at");
+  return ed;
+}
+__name(validate, "validate");
+var str = /* @__PURE__ */ __name((v, min = 1, max = 4e3) => typeof v === "string" && v.trim().length >= min && v.length <= max, "str");
+var strList = /* @__PURE__ */ __name((v, min = 1) => Array.isArray(v) && v.length >= min && v.every((x) => str(x)), "strList");
+function validateArticle(a) {
+  const bad = /* @__PURE__ */ __name((m) => {
+    throw new Error(m);
+  }, "bad");
+  if (!a || typeof a !== "object") bad("not an object");
+  if (!okSlug(a.slug)) bad("slug must be lower-case words joined by hyphens, and not a reserved word or a date");
+  if (!str(a.title, 10, 110)) bad("title must be 10 to 110 characters");
+  if (a.seo_title != null && !str(a.seo_title, 10, 70)) bad("seo_title must be 10 to 70 characters");
+  if (!str(a.description, 50, 170)) bad("description must be 50 to 170 characters");
+  if (!str(a.summary, 40, 600)) bad("summary must be 40 to 600 characters");
+  for (const k of ["area", "category", "keyword"]) if (a[k] != null && !str(a[k], 2, 80)) bad(`bad ${k}`);
+  if (a.image != null && (!a.image || !isUrl(a.image.url) || !str(a.image.alt, 3, 200))) bad("image needs an https url and alt text");
+  if (a.key_facts != null) {
+    if (!Array.isArray(a.key_facts) || a.key_facts.length > 6) bad("key_facts: up to 6");
+    a.key_facts.forEach((f, i) => {
+      if (!f || !str(f.label, 2, 90) || !str(f.value, 1, 40) || f.note != null && !str(f.note, 2, 90)) bad(`key fact ${i + 1}: needs label and value`);
+    });
+  }
+  if (!Array.isArray(a.sections) || a.sections.length < 3 || a.sections.length > 16) bad("3 to 16 sections");
+  const ids = /* @__PURE__ */ new Set();
+  a.sections.forEach((s, i) => {
+    const at = `section ${i + 1}`;
+    if (!s || !str(s.heading, 3, 120)) bad(`${at}: missing heading`);
+    if (s.id != null && (!/^[a-z0-9-]{2,60}$/.test(s.id) || ids.has(s.id))) bad(`${at}: bad or repeated id`);
+    if (s.id) ids.add(s.id);
+    if (!Array.isArray(s.blocks) || !s.blocks.length) bad(`${at}: no blocks`);
+    s.blocks.forEach((b, j) => {
+      const bt = `${at} block ${j + 1}`;
+      if (!b || typeof b !== "object") bad(`${bt}: not an object`);
+      const kinds = ["p", "list", "steps", "table", "note"].filter((k2) => k2 in b);
+      if (kinds.length !== 1) bad(`${bt}: use exactly one of p, list, steps, table, note`);
+      const k = kinds[0];
+      if ((k === "p" || k === "note") && !str(b[k])) bad(`${bt}: empty text`);
+      if ((k === "list" || k === "steps") && !strList(b[k])) bad(`${bt}: empty list`);
+      if (k === "note" && b.title != null && !str(b.title, 2, 80)) bad(`${bt}: bad note title`);
+      if (k === "table") {
+        const t = b.table;
+        if (!t || !strList(t.head, 2) || !Array.isArray(t.rows) || !t.rows.length) bad(`${bt}: table needs head and rows`);
+        t.rows.forEach((r) => {
+          if (!Array.isArray(r) || r.length !== t.head.length || !r.every((c) => typeof c === "string")) bad(`${bt}: every row needs ${t.head.length} cells`);
+        });
+      }
+    });
+  });
+  if (a.faq != null) {
+    if (!Array.isArray(a.faq) || a.faq.length > 10) bad("faq: up to 10");
+    a.faq.forEach((f, i) => {
+      if (!f || !str(f.q, 5, 200) || !str(f.a, 5, 1500)) bad(`faq ${i + 1}: needs q and a`);
+    });
+  }
+  if (a.related != null) {
+    if (!Array.isArray(a.related) || a.related.length > 8) bad("related: up to 8");
+    a.related.forEach((r, i) => {
+      if (!r || !str(r.title, 3, 120) || typeof r.href !== "string" || !/^\/(?!\/)[a-z0-9\-/]*$/.test(r.href)) bad(`related ${i + 1}: needs a title and a site path`);
+    });
+  }
+  if (!Array.isArray(a.sources) || !a.sources.length) bad("every guide needs at least one source");
+  a.sources.forEach((s, i) => {
+    if (!s || !str(s.name, 2, 160) || !isUrl(s.url) || s.date != null && !ID_RE.test(s.date)) bad(`source ${i + 1}: needs a name, an https url and an optional YYYY-MM-DD date`);
+  });
+  if (a.publish_at != null && isNaN(Date.parse(a.publish_at))) bad("bad publish_at");
+  if (a.auto_publish != null && typeof a.auto_publish !== "boolean") bad("auto_publish must be true or false");
+  return a;
+}
+__name(validateArticle, "validateArticle");
+function articlePublishAt(a, now) {
+  if (a.publish_now) return now;
+  if (a.auto_publish === false) return null;
+  const want = a.publish_at ? Date.parse(a.publish_at) : now + DAY;
+  return Math.max(want, now + REVIEW_MIN);
+}
+__name(articlePublishAt, "articlePublishAt");
+async function sign(env, what) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.NEWS_KEY || ""), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(what)));
+  return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "").slice(0, 32);
+}
+__name(sign, "sign");
+async function okSig(env, what, given) {
+  if (!env.NEWS_KEY || !given) return false;
+  const want = await sign(env, what);
+  if (want.length !== given.length) return false;
+  let d = 0;
+  for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ given.charCodeAt(i);
+  return d === 0;
+}
+__name(okSig, "okSig");
+var sigName = /* @__PURE__ */ __name((id) => ID_RE.test(id) ? id : "art:" + id, "sigName");
+var previewUrl = /* @__PURE__ */ __name(async (env, base, id) => `${base}/news/${id}?k=${await sign(env, "preview:" + sigName(id))}`, "previewUrl");
+var actionUrl = /* @__PURE__ */ __name(async (env, base, id, a) => `${base}/news/review/${id}?a=${a}&k=${await sign(env, a + ":" + sigName(id))}`, "actionUrl");
+async function sendMail(env, m) {
+  if (!env.SCRIPT_URL) {
+    console.log("mail (dev)", m.to, "|", m.subject);
+    return true;
+  }
+  try {
+    const r = await fetch(env.SCRIPT_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: env.SCRIPT_KEY, action: "mail", to: m.to, subject: m.subject, text: m.text, html: m.html })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) console.log("mail error", JSON.stringify(j));
+    return !!j.ok;
+  } catch (e) {
+    console.log("mail fail", String(e));
+    return false;
+  }
+}
+__name(sendMail, "sendMail");
+var mailBtn = /* @__PURE__ */ __name((t, h, bg) => `<a href="${h}" style="background:${bg};color:${bg === "#F47B20" ? "#17191D" : "#fff"};text-decoration:none;font-weight:bold;padding:13px 20px;display:inline-block;margin:0 8px 10px 0">${t}</a>`, "mailBtn");
+var mailWrap = /* @__PURE__ */ __name((inner) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#23262B;max-width:560px;margin:0 auto;padding:24px">
+<p style="margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #E2DDD6;line-height:1.3;color:#23262B"><span style="font-size:18px;font-weight:bold;letter-spacing:5px">ASSURED</span><br><span style="font-size:15px;letter-spacing:8.4px">ESTATES</span></p>
+${inner}
+<p style="font-size:13px;color:#5C6067;line-height:1.5;margin:24px 0 0;border-top:1px solid #E2DDD6;padding-top:14px">Sent by the news and guides section of assuredestates.co.uk.</p></div>`, "mailWrap");
+async function reviewEmail(env, base, row) {
+  const ed = row.ed, id = ed.id;
+  const [pv, pub, hold] = await Promise.all([previewUrl(env, base, id), actionUrl(env, base, id, "publish"), actionUrl(env, base, id, "hold")]);
+  const list = ed.stories.map((s) => `<li style="margin:0 0 6px"><b>${esc(s.category)}:</b> ${esc(s.headline)}</li>`).join("");
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">This week's property news is ready to check</h1>
+<p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(ed.title)}</b><br>${esc(ed.summary)}</p>
+<ul style="font-size:15px;line-height:1.45;padding-left:20px;margin:0 0 16px">${list}</ul>
+<p style="font-size:16px;line-height:1.5;margin:0 0 16px">It goes live on the website by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.</p>
+<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#23262B")}${mailBtn("Publish now", pub, "#F47B20")}${mailBtn("Hold", hold, "#C2410C")}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? Press Hold, then tell Claude in the project what to change. A held edition stays off the site until you press Publish now.</p>`);
+  const text = [
+    `This week's property news is ready to check`,
+    "",
+    ed.title,
+    ed.summary,
+    "",
+    ...ed.stories.map((s) => `- ${s.category}: ${s.headline}`),
+    "",
+    `It goes live by itself on ${when(row.publish_at)} unless you press Hold.`,
+    "",
+    `Read it: ${pv}`,
+    `Publish now: ${pub}`,
+    `Hold: ${hold}`
+  ].join("\n");
+  return { to: env.NOTIFY_EMAIL || "enquiries@assuredestates.co.uk", subject: `Property news to check: ${ed.title}`, text, html };
+}
+__name(reviewEmail, "reviewEmail");
+async function reviewEmailArticle(env, base, row) {
+  const a = row.art, slug = a.slug;
+  const [pv, pub, hold] = await Promise.all([previewUrl(env, base, slug), actionUrl(env, base, slug, "publish"), actionUrl(env, base, slug, "hold")]);
+  const auto = row.publish_at != null;
+  const goes = auto ? `It goes live on the website by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.` : `It stays off the website until you press <b>Publish now</b>.`;
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">A new local guide is ready to check</h1>
+<p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(a.title)}</b><br>${esc(a.summary)}</p>
+<p style="font-size:15px;margin:0 0 6px"><b>What it covers</b></p>
+<ul style="font-size:15px;line-height:1.45;padding-left:20px;margin:0 0 16px">${a.sections.map((s) => `<li style="margin:0 0 4px">${esc(s.heading)}</li>`).join("")}</ul>
+${a.keyword ? `<p style="font-size:14px;color:#5C6067;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
+<p style="font-size:16px;line-height:1.5;margin:0 0 16px">${goes}</p>
+<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#23262B")}${mailBtn("Publish now", pub, "#F47B20")}${auto ? mailBtn("Hold", hold, "#C2410C") : ""}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? ${auto ? "Press Hold, then tell" : "Tell"} Claude in the project what to change.</p>`);
+  const text = [
+    `A new local guide is ready to check`,
+    "",
+    a.title,
+    a.summary,
+    "",
+    ...a.sections.map((s) => `- ${s.heading}`),
+    "",
+    auto ? `It goes live by itself on ${when(row.publish_at)} unless you press Hold.` : "It stays off the website until you press Publish now.",
+    "",
+    `Read it: ${pv}`,
+    `Publish now: ${pub}`,
+    ...auto ? [`Hold: ${hold}`] : []
+  ].join("\n");
+  return { to: env.NOTIFY_EMAIL || "enquiries@assuredestates.co.uk", subject: `New guide to check: ${a.title}`, text, html };
+}
+__name(reviewEmailArticle, "reviewEmailArticle");
+async function liveEmailArticle(env, base, row) {
+  const a = row.art, slug = a.slug, link = `${base}/news/${slug}`;
+  const down = await actionUrl(env, base, slug, "unpublish");
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">A new local guide is live on the website</h1>
+<p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(a.title)}</b><br>${esc(a.summary)}</p>
+${a.keyword ? `<p style="font-size:14px;color:#5C6067;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
+<p style="margin:0 0 12px">${mailBtn("Read it", link, "#23262B")}${mailBtn("Take it off the site", down, "#C2410C")}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? Tell Claude in the project what to change, and the page updates within the hour. Taking it off the site hides it until you press Publish again.</p>`);
+  const text = [`A new local guide is live on the website`, "", a.title, a.summary, "", `Read it: ${link}`, `Take it off the site: ${down}`].join("\n");
+  return { to: env.NOTIFY_EMAIL || "enquiries@assuredestates.co.uk", subject: `New guide live: ${a.title}`, text, html };
+}
+__name(liveEmailArticle, "liveEmailArticle");
+async function indexNow(env, base, paths) {
+  if (!env.INDEXNOW_KEY || !paths.length || !/^https:\/\//.test(base)) return;
+  try {
+    const r = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "content-type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: new URL(base).host,
+        key: env.INDEXNOW_KEY,
+        keyLocation: `${base}/news/${env.INDEXNOW_KEY}.txt`,
+        urlList: [.../* @__PURE__ */ new Set([`${base}/news`, ...paths.map((p) => base + p)])]
+      })
+    });
+    console.log("indexnow", r.status);
+  } catch (e) {
+    console.log("indexnow fail", String(e));
+  }
+}
+__name(indexNow, "indexNow");
+var getJson = /* @__PURE__ */ __name(async (url, now) => {
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Math.floor(now / 3e5), { headers: { "user-agent": "assured-news" } });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}, "getJson");
+async function sync(env, base, now = Date.now()) {
+  await ensure(env);
+  const out = { added: [], updated: [], published: [], errors: [] };
+  try {
+    out.unconfirmed_deleted = await dropUnconfirmed(env, now);
+  } catch (e) {
+    out.errors.push("subscribers tidy: " + String(e.message || e));
+  }
+  try {
+    out.unsubscribed_trimmed = await trimUnsubscribed(env);
+  } catch (e) {
+    out.errors.push("unsubscribed tidy: " + String(e.message || e));
+  }
+  if (env.FEED_URL) {
+    let index = null;
+    try {
+      index = await getJson(env.FEED_URL, now);
+    } catch (e) {
+      out.errors.push("index: " + String(e.message || e));
+    }
+    const dir = env.FEED_URL.replace(/[^/]*$/, "");
+    for (const item of (index && Array.isArray(index.editions) ? index.editions : []).slice(0, 60)) {
+      const id = item && item.id;
+      if (!ID_RE.test(id || "")) continue;
+      const have = await env.DB.prepare("SELECT id, src_updated, status FROM nw_editions WHERE id = ?").bind(id).first();
+      if (have && have.src_updated === String(item.updated || "")) continue;
+      try {
+        const ed = validate(await getJson(dir + "editions/" + id + ".json", now));
+        if (ed.id !== id) throw new Error("id does not match file name");
+        if (have) {
+          await env.DB.prepare("UPDATE nw_editions SET data = ?, src_updated = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(ed), String(item.updated || ""), now, id).run();
+          await log(env, id, "updated from feed");
+          out.updated.push(id);
+        } else {
+          const at = ed.publish_now ? now : ed.publish_at ? Date.parse(ed.publish_at) : now + DAY;
+          await env.DB.prepare("INSERT INTO nw_editions (id, data, src_updated, status, publish_at, created_at, updated_at) VALUES (?, ?, ?, 'pending', ?, ?, ?)").bind(id, JSON.stringify(ed), String(item.updated || ""), at, now, now).run();
+          await log(env, id, "added from feed");
+          out.added.push(id);
+        }
+      } catch (e) {
+        out.errors.push(id + ": " + String(e.message || e));
+      }
+    }
+    for (const item of (index && Array.isArray(index.articles) ? index.articles : []).slice(0, 300)) {
+      const slug = item && item.slug;
+      if (!okSlug(slug)) continue;
+      const have = await env.DB.prepare("SELECT slug, src_updated, status FROM nw_articles WHERE slug = ?").bind(slug).first();
+      if (have && have.src_updated === String(item.updated || "")) continue;
+      try {
+        const a = validateArticle(await getJson(dir + "articles/" + slug + ".json", now));
+        if (a.slug !== slug) throw new Error("slug does not match file name");
+        if (have) {
+          await env.DB.prepare("UPDATE nw_articles SET data = ?, src_updated = ?, updated_at = ? WHERE slug = ?").bind(JSON.stringify(a), String(item.updated || ""), now, slug).run();
+          await log(env, "guide:" + slug, "updated from feed");
+          out.updated.push(slug);
+        } else {
+          await env.DB.prepare("INSERT INTO nw_articles (slug, data, src_updated, status, publish_at, created_at, updated_at) VALUES (?, ?, ?, 'pending', ?, ?, ?)").bind(slug, JSON.stringify(a), String(item.updated || ""), articlePublishAt(a, now), now, now).run();
+          await log(env, "guide:" + slug, "added from feed");
+          out.added.push(slug);
+        }
+      } catch (e) {
+        out.errors.push(slug + ": " + String(e.message || e));
+      }
+    }
+  }
+  const waiting = ((await env.DB.prepare("SELECT * FROM nw_editions WHERE status = 'pending' AND notified_at IS NULL AND publish_at > ?").bind(now).all()).results || []).map(parse);
+  for (const row of waiting) {
+    if (await sendMail(env, await reviewEmail(env, base, row))) {
+      await env.DB.prepare("UPDATE nw_editions SET notified_at = ? WHERE id = ?").bind(now, row.id).run();
+      await log(env, row.id, "review email sent");
+    }
+  }
+  const waitingA = ((await env.DB.prepare("SELECT * FROM nw_articles WHERE status = 'pending' AND notified_at IS NULL AND (publish_at IS NULL OR publish_at > ?)").bind(now).all()).results || []).map(parseA);
+  for (const row of waitingA) {
+    if (await sendMail(env, await reviewEmailArticle(env, base, row))) {
+      await env.DB.prepare("UPDATE nw_articles SET notified_at = ? WHERE slug = ?").bind(now, row.slug).run();
+      await log(env, "guide:" + row.slug, "review email sent");
+    }
+  }
+  const due = (await env.DB.prepare("SELECT id FROM nw_editions WHERE status = 'pending' AND publish_at <= ?").bind(now).all()).results || [];
+  for (const { id } of due) {
+    await env.DB.prepare("UPDATE nw_editions SET status = 'published', published_at = ? WHERE id = ? AND status = 'pending'").bind(now, id).run();
+    await log(env, id, "published automatically");
+    out.published.push(id);
+  }
+  const dueA = (await env.DB.prepare("SELECT slug FROM nw_articles WHERE status = 'pending' AND publish_at IS NOT NULL AND publish_at <= ?").bind(now).all()).results || [];
+  for (const { slug } of dueA) {
+    await env.DB.prepare("UPDATE nw_articles SET status = 'published', published_at = ? WHERE slug = ? AND status = 'pending'").bind(now, slug).run();
+    await log(env, "guide:" + slug, "published automatically");
+    out.published.push(slug);
+  }
+  const liveA = ((await env.DB.prepare("SELECT * FROM nw_articles WHERE status = 'published' AND notified_at IS NULL").all()).results || []).map(parseA);
+  for (const row of liveA) {
+    if (await sendMail(env, await liveEmailArticle(env, base, row))) {
+      await env.DB.prepare("UPDATE nw_articles SET notified_at = ? WHERE slug = ?").bind(now, row.slug).run();
+      await log(env, "guide:" + row.slug, "live email sent");
+    }
+  }
+  try {
+    out.mailed = await mailSubscribers(env, base, now);
+  } catch (e) {
+    out.errors.push("subscribers: " + String(e.message || e));
+  }
+  if (out.published.length) await indexNow(env, base, [...out.published.map((x) => "/news/" + x), ...dueA.length ? ["/news/guides"] : []]);
+  return out;
+}
+__name(sync, "sync");
+var SHELLS = /* @__PURE__ */ new Map();
+var SHELL_PAGE = "/accessibility";
+var FORM_BAND = /<section class="gf-band"[\s\S]*?<\/section>/;
+var PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title></head><body><header style="padding:18px 32px;font:700 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#1E2328;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#56606A;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
+async function shell(env, req, base) {
+  const acct = /(?:^|;\s*)ae_in=1(?:;|$)/.test(req.headers.get("cookie") || "") ? "1" : "0";
+  const key = base + "|" + acct, hit = SHELLS.get(key);
+  if (hit && Date.now() - hit.at < 6e4) return hit.html;
+  if (env.SITE) {
+    try {
+      const r = await env.SITE.fetch(new Request(base + SHELL_PAGE, { headers: { "user-agent": "assured-news", ...acct === "1" ? { cookie: "ae_in=1" } : {} } }));
+      const html = r.ok ? await r.text() : "";
+      if (html.includes("<main") && html.includes("</main>")) {
+        SHELLS.set(key, { at: Date.now() - (html.includes('rel="stylesheet" href="/_po2/') ? 0 : 45e3), html });
+        return html;
+      }
+      console.log("shell: unexpected page", r.status);
+    } catch (e) {
+      console.log("shell fail", String(e));
+    }
+  }
+  return env.DEV_SHELL || PLAIN;
+}
+__name(shell, "shell");
+async function render(env, req, title, main, o = {}) {
+  const base = origin(env, req);
+  let html = await shell(env, req, base);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`);
+  html = html.replace(/<meta[^>]+(name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/g, "");
+  html = html.replace(/<link[^>]+rel="canonical"[^>]*>\s*/g, "");
+  html = html.replace(/<meta name="robots"[^>]*>\s*/g, "");
+  html = html.replace(/<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g, "");
+  const index = !o.noindex;
+  const canon = base + (o.path || new URL(req.url).pathname);
+  const head = (index ? `<link rel="canonical" href="${esc(canon)}">
+` : '<meta name="robots" content="noindex">\n') + (o.desc ? `<meta name="description" content="${esc(o.desc)}">
+<meta property="og:title" content="${esc(o.ogTitle || title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:type" content="${o.article ? "article" : "website"}">
+<meta property="og:url" content="${esc(canon)}">
+<meta property="og:site_name" content="Assured Estates">
+` : "") + `<meta property="og:image" content="${esc(o.image || base + "/og-share.jpg?v=ae2")}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Assured Estates property news" href="/news/feed.xml">
+` + (o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, "\\u003c")}<\/script>
+` : "");
+  html = html.replace("</head>", () => head + "</head>");
+  const a = html.indexOf("<main"), z = html.indexOf("</main>");
+  if (a < 0 || z < 0) throw new Error("shell has no main");
+  const tail = o.noindex || o.status === 404 ? html.slice(z + 7).replace(FORM_BAND, "") : html.slice(z + 7);
+  html = html.slice(0, a) + `<main tabindex="-1" id="po2-main">${CSS}<div class="nw ${o.nx || "nx-a"}">${main}</div>${o.tailJs || ""}</main>` + tail;
+  return new Response(html, { status: o.status || 200, headers: {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": o.noindex ? "no-store" : "public, max-age=300",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    ...index ? {} : { "x-robots-tag": "noindex" }
+  } });
+}
+__name(render, "render");
+var CSS = `<style>
+.nw-sub{background:#fff;border:1px solid #D8DDE2;border-radius:0;padding:28px 32px;display:flex;gap:20px 36px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 24px;scroll-margin-top:100px}
+.nw-sub>div{flex:1 1 300px;min-width:0}.nw-sub h3{margin:0 0 6px;font-family:"Gilda Display",Georgia,"Times New Roman",serif!important;font-weight:400;font-size:25px;line-height:1.2;color:#1E2328}.nw-sub p{margin:0;color:#56606A;font-size:16px;line-height:1.5}
+.nw-sub form{flex:1 1 380px;min-width:0;display:flex;flex-wrap:wrap;gap:10px}
+.nw-sub input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #C6CDD4;border-radius:0;background:#fff;color:#1E2328}
+.nw-sub input[type=email]:focus{outline:0;border-color:#2F4558;box-shadow:0 0 0 3px rgba(47,69,88,.18)}
+.nw-sub small{flex:1 1 100%;color:#56606A;font-size:13px;line-height:1.5}.nw-sub small a{color:#2F4558}
+.nw-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.nw-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.nw-sub{padding:22px 20px;border-radius:0}.nw-sub .nw-btn{flex:1 1 100%}}
+.nw{--b:#1E2328;--k:#2F4558;--c:#2F4558;--i:#1E2328;--m:#56606A;--l:#D8DDE2;--p:#F1F3F5;--bx:#EEF1F4;--sf:"Gilda Display",Georgia,"Times New Roman",serif;color:var(--i);line-height:1.6}
+.nw h1,.nw h2,.nw h3.nw-sec,.nw-cta h3,.nw-up h3{font-family:var(--sf)!important;font-weight:400}
+.nw *{box-sizing:border-box}
+.nw a{color:var(--k)}
+.nw-w{max-width:1200px;margin:0 auto;padding:0 max(48px,env(safe-area-inset-left,0px))}
+.nw-n{max-width:780px;margin:0 auto;padding:0 24px}
+.nw-crumb{font-size:14px;color:var(--m);padding:22px 0 0}.nw-crumb a{color:var(--m)}.nw-crumb span{margin:0 8px}
+.nw-hero{padding:36px 0 28px}.nw-hero h1{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.012em;margin:0 0 14px;font-weight:400;color:var(--b)}
+.nw-hero p{font-size:18px;color:var(--m);max-width:720px;margin:0}
+.nw-k{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
+.nw-lead{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;border:1px solid var(--l);border-radius:0;padding:34px;margin:0 0 40px}
+.nw-lead h2{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.012em;margin:8px 0 12px}
+.nw-lead h2 a{color:var(--i);text-decoration:none}.nw-lead p{margin:0 0 18px;color:var(--m);font-size:17px}
+.nw-hl{list-style:none;margin:0;padding:0;border-left:1px solid var(--l);padding-left:26px}
+.nw-hl li{padding:10px 0;border-bottom:1px solid var(--l)}.nw-hl li:last-child{border:0}
+.nw-hl a{color:var(--i);text-decoration:none;font-weight:600;font-size:16px;line-height:1.35;display:block}.nw-hl a:hover{color:var(--k)}
+.nw-hl small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:2px}
+.nw-btn{display:inline-block;background:var(--k);color:#fff!important;text-decoration:none!important;font-weight:600;padding:14px 22px;border-radius:0;border:1px solid var(--k);font-size:16px;cursor:pointer;font-family:inherit}
+.nw-btn.dark{background:var(--i);border-color:var(--i)}.nw-btn.warn{background:#C2410C;border-color:#C2410C}.nw-btn.line{background:#fff;color:var(--i)!important;border:1px solid var(--i)}
+.nw-btn.gold{background:#fff;border-color:#fff;color:var(--b)!important}
+.nw h3.nw-sec{font-size:28px;line-height:1.2;margin:0 0 14px;letter-spacing:-.012em;color:var(--b)}
+.nw-sechd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}.nw-sechd a{font-weight:600}
+.nw-arc{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nw-arc a{display:block;background:#fff;border:1px solid var(--l);border-radius:0;padding:20px;text-decoration:none;color:var(--i);height:100%}
+.nw-arc a:hover{border-color:var(--b)}.nw-arc b{display:block;font-size:17px;line-height:1.3;margin-top:4px}
+.nw-arc .s{display:block;font-size:14.5px;color:var(--m);line-height:1.5;margin-top:8px}
+.nw-cta{background:var(--b);color:#fff;border-radius:0;padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 56px}
+.nw-cta h3{margin:0 0 6px;font-size:28px;line-height:1.2;color:#fff}.nw-cta p{margin:0;color:#C9D3DC}.nw-cta .nw-btn.line{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.5)}
+.nw-cta div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+.nw-art h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;letter-spacing:-.012em;margin:10px 0 12px;font-weight:400;color:var(--b)}
+.nw-meta{color:var(--m);font-size:15px;margin:0 0 18px}
+.nw-sum{font-size:19px;line-height:1.55;margin:0 0 22px}
+.nw-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;margin:0 0 24px;background:var(--bx)}
+.nw-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.nw-toc a{display:inline-block;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--l);border-radius:0;padding:6px 13px;color:var(--i);text-decoration:none}
+.nw-tocl{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin:0 0 8px}
+.nw-st{border-top:1px solid var(--l);padding:30px 0 8px;scroll-margin-top:110px}
+.nw-st h2{font-size:clamp(24px,3vw,30px);line-height:1.22;letter-spacing:-.012em;margin:6px 0 12px;color:var(--b)}
+.nw-st h3{font-size:19px;line-height:1.3;margin:20px 0 6px}
+.nw-st p{font-size:17px;margin:0 0 14px}
+.nw-st ul,.nw-st ol{margin:0 0 16px;padding-left:22px}.nw-st li{font-size:17px;margin:0 0 8px}
+.nw-st ol.nw-steps{list-style:none;padding:0;counter-reset:s}
+.nw-st ol.nw-steps li{counter-increment:s;position:relative;padding:2px 0 2px 46px;margin:0 0 14px}
+.nw-st ol.nw-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.nw-you{background:var(--bx);border:0;border-left:3px solid var(--c);border-radius:0;padding:16px 20px;margin:6px 0 16px}
+.nw-you b{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--b)}.nw-you p{margin:0;font-size:16.5px}
+.nw-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 26px}
+.nw-fact{background:#fff;border:1px solid var(--l);border-radius:0;padding:14px 16px}
+.nw-fact b{display:block;font-family:var(--sf)!important;font-weight:400;font-size:25px;line-height:1.15;color:var(--b);letter-spacing:-.01em}
+.nw-fact span{display:block;font-size:14px;line-height:1.35;margin-top:5px}
+.nw-fact small{display:block;font-size:12px;color:var(--m);line-height:1.35;margin-top:5px}
+.nw-tw{margin:0 0 18px;border:1px solid var(--l);border-radius:0;background:#fff;overflow:hidden}
+.nw-t{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.nw-t th{background:var(--b);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.nw-t td{padding:11px 12px;border-top:1px solid var(--l);vertical-align:top}
+.nw-t td:first-child{font-weight:700}
+.nw-faq h3{color:var(--i)}
+.nw-st .nw-rel{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nw-st .nw-rel li{margin:0}.nw-rel a{display:block;height:100%;background:#fff;border:1px solid var(--l);border-radius:0;padding:12px 16px;font-weight:600;font-size:15.5px;text-decoration:none;color:var(--i)}
+.nw-rel a:hover{border-color:var(--b)}
+.nw-src{font-size:14px;color:var(--m);margin:0 0 10px}.nw-src a{color:var(--m);text-decoration:underline}
+.nw-srcl{font-size:14px;color:var(--m);padding-left:20px;margin:0 0 10px}.nw-srcl li{font-size:14px;margin:0 0 4px}.nw-srcl a{color:var(--m)}
+.nw-up{background:#fff;border:1px solid var(--l);border-radius:0;padding:20px 24px;margin:24px 0}
+.nw-up h3{margin:0 0 8px;font-size:24px;line-height:1.2}.nw-up ul{margin:0;padding-left:20px}.nw-up li{margin:4px 0}
+.nw-note{font-size:14px;color:var(--m);border-top:1px solid var(--l);padding-top:16px;margin:30px 0}
+.nw-pn{display:flex;justify-content:space-between;gap:16px;margin:0 0 36px;font-weight:600}
+.nw-banner{background:#FFF4E5;border:1px solid #F5C27A;border-radius:0;padding:16px 20px;margin:22px 0 0}
+.nw-banner form,.nw-banner .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nw-box{background:#fff;border:1px solid var(--l);border-radius:0;padding:30px;margin:40px 0 60px}
+.nw-box h1{font-size:34px;margin:0 0 10px;line-height:1.15}
+.nw-empty{background:#fff;border:1px solid var(--l);border-radius:0;padding:30px;margin:0 0 40px;color:var(--m)}
+.nw-bars ul,.nw-st .nw-bars ul{list-style:none;padding:0;margin:0 0 10px}
+.nw-st .nw-bars li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;margin:0 0 14px;font-size:16px;line-height:1.35}
+.nw-bars .n a{color:inherit;text-decoration:none}.nw-bars .n a:hover{text-decoration:underline}
+.nw-bars .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.nw-bars .v small{font-weight:400;font-size:13.5px;color:#56606A;margin-left:8px}
+.nw-bars .t{grid-column:1/-1;display:block;height:12px;background:#F4EFE8}.nw-bars .t i{display:block;height:12px;background:#23262B;border-radius:0 4px 4px 0}
+.nw-bars .hi .t i{background:#F47B20}
+.nw-st .nw-bars h3{margin:0 0 12px;font-size:19px}.nw-st .nw-cap{font-size:13.5px;line-height:1.45;color:#56606A;margin:0 0 18px}
+.nw-two{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;margin:0 0 8px}
+.nw-big{gap:12px;margin:4px 0 12px}.nw-big>div{background:#F7F3ED;padding:20px 22px}.nw-big>.hi{background:#23262B;color:#fff}
+.nw-big b{display:block;font-family:Fraunces,Georgia,serif!important;font-weight:500;font-size:clamp(28px,5vw,42px);line-height:1.1}.nw-big span{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+@media (max-width:600px){.nw-two:not(.nw-big){grid-template-columns:1fr}.nw-big{gap:8px}.nw-big>div{padding:16px 14px}}
+@media (max-width:900px){.nw-lead{grid-template-columns:1fr;padding:24px}.nw-hl{border-left:0;padding-left:0;border-top:1px solid var(--l)}.nw-arc{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.nw-w{padding:0 18px}.nw-n{padding:0 18px}.nw-hero{padding:22px 0 18px}.nw-hero p{font-size:17px}.nw-lead{border-radius:0;padding:20px}
+.nw-arc{grid-template-columns:1fr}.nw-cta{padding:24px;border-radius:0}.nw-cta div:last-child{width:100%}.nw-cta .nw-btn{flex:1;text-align:center;white-space:nowrap;padding:13px 12px;font-size:15px}
+.nw-sum{font-size:17.5px}.nw-st p,.nw-st li{font-size:16.5px}.nw-toc{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}.nw-toc li{flex:none}.nw-pn{flex-direction:column}
+.nw-img{border-radius:0;aspect-ratio:3/2}.nw-facts{grid-template-columns:1fr 1fr;gap:10px}.nw-fact{padding:12px 13px}.nw-fact b{font-size:21px}.nw-st .nw-rel{grid-template-columns:1fr}
+.nw-t thead{display:none}.nw-t,.nw-t tbody,.nw-t tr,.nw-t td{display:block;width:100%}.nw-t tr{padding:12px 14px;border-top:1px solid var(--l)}.nw-t tr:first-child{border-top:0}
+.nw-t td{border:0;padding:3px 0}.nw-t td:first-child{font-size:16.5px;color:var(--b);padding-bottom:6px}.nw-t td:not(:first-child)::before{content:attr(data-h);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m)}}
+.nw-toc::-webkit-scrollbar{display:none}
+.nw .nw-rh{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}
+.nw-rh *{visibility:hidden}
+.nw-rh .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.nw-rh .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nw-rh .ae-nr-t{border:1px solid #e1e6eb;border-radius:10px;padding:14px 16px 13px}
+.nw-rh .ae-nr-t b{display:block;font-size:30px;line-height:1.1;font-weight:600;margin:0 0 8px}
+.nw-rh .ae-nr-t span{display:block;font-size:15px;line-height:1.4}
+.nw-rh .ae-nr-t small{display:block;font-size:13px;line-height:1.45;margin-top:3px}
+.nw-rh .ae-nr-f{font-size:13px;line-height:1.55;margin:16px 0 0}
+@media (max-width:640px){.nw .nw-rh{padding:16px 16px 14px;margin:24px 0 30px}.nw-rh .ae-nr-g{grid-template-columns:1fr;gap:10px}.nw-rh .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}.nw-rh .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}.nw-rh .ae-nr-t span,.nw-rh .ae-nr-t small{grid-column:2;margin:0}}
+#ae-news-rate:not([hidden])+.nw-rh{display:none}
+</style>`;
+var NX_P = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5", terrace: "1562235366-71082ae38803", estate: "1642799829852-4049c0a74d97", newroad: "1703634869882-a5743664565a", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", green2: "1716318984742-99284700aea7", brum1: "1741846562658-833add670241", brum2: "1784641337381-c51243c1e36c", brum3: "1610818648166-c25a926453fb", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729" };
+var NX_T = [
+  [/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"],
+  [/birmingham/i, "birmingham"],
+  [/solihull/i, "solihull"],
+  [/coventry/i, "coventry"],
+  [/wolverhampton/i, "wolverhampton"],
+  [/walsall/i, "walsall"],
+  [/lichfield/i, "lichfield"],
+  [/sutton/i, "sutton"],
+  [/leamington/i, "leamington"],
+  [/warwick/i, "warwick"],
+  [/stafford/i, "staffordshire"],
+  [/auction/i, "row"],
+  [/landlord|rent|let/i, "terrace"],
+  [/mortgage|lend/i, "keys"],
+  [/interest|rate|bank/i, "doors"],
+  [/price/i, "brickst"],
+  [/market|survey/i, "aerial"],
+  [/rule|law|tax|budget/i, "door"]
+];
+var NX_R = ["estate", "bay", "doors2", "newroad", "terrace", "row", "culdesac", "brum2", "green2"];
+var nxKey = /* @__PURE__ */ __name((t, n) => {
+  for (const [re, k] of NX_T) if (re.test(t)) return k;
+  return NX_R[(n || 0) % NX_R.length];
+}, "nxKey");
+var NX_KIND = {
+  lead: { ws: [800, 1200, 1600, 2e3], src: 1200, sizes: "(max-width:900px) 100vw, 600px" },
+  // big photo beside the lead story on /news
+  top: { ws: [640, 960, 1280, 1600, 2e3], src: 1280, sizes: "(max-width:780px) 100vw, 732px" },
+  // photo at the top of an edition
+  hl: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:900px) 46vw, 360px", lazy: true },
+  // "In this week's news": two to a row on phones
+  card: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:600px) 100vw, (max-width:900px) 46vw, 360px", lazy: true }
+  // guide and edition cards
+};
+function nxImg(k, cls, kind, eager) {
+  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + NX_P[k] + "?q=72&auto=format&fit=crop&w=";
+  return `<img class="${cls}" alt="" sizes="${o.sizes}" srcset="${o.ws.map((w) => `${esc(u + w)} ${w}w`).join(", ")}" src="${esc(u + o.src)}"${o.lazy && !eager ? ' loading="lazy"' : ""}${kind === "lead" || kind === "top" ? ' fetchpriority="high"' : ""}>`;
+}
+__name(nxImg, "nxImg");
+function ownImgSet(url) {
+  const m = /^https:\/\/images\.unsplash\.com\/[^?\s]+\?(?:[^\s]*&)?w=(\d+)(?:&|$)/.exec(url);
+  if (!m) return "";
+  const w0 = +m[1], h = /[?&]h=(\d+)(?:&|$)/.exec(url);
+  const at = /* @__PURE__ */ __name((w) => url.replace(/([?&])w=\d+/, "$1w=" + w).replace(/([?&])h=\d+/, (x, a) => a + "h=" + Math.round(+h[1] * w / w0)), "at");
+  const ws = [640, 960, 1280].filter((w) => w < w0);
+  if (!ws.length) return "";
+  return ` srcset="${[...ws.map((w) => `${esc(at(w))} ${w}w`), `${esc(url)} ${w0}w`].join(", ")}" sizes="(max-width:780px) 100vw, 732px"`;
+}
+__name(ownImgSet, "ownImgSet");
+var RATE_RE = /interest rate|base rate|bank rate|bank of england|mortgage rate/i;
+var textOf = /* @__PURE__ */ __name((html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'), "textOf");
+var rhTile = /* @__PURE__ */ __name((b, s, sm) => `<div class="ae-nr-t"><b>${b}</b><span>${s}</span><small>${sm}</small></div>`, "rhTile");
+var rateHoldHtml = /* @__PURE__ */ __name((now = Date.now()) => {
+  const mo = new Date(now - 45 * DAY).toLocaleDateString("en-GB", { ...LON, month: "long", year: "numeric" }) + ", 75% loan to value";
+  return `<div class="ae-nr nw-rh" aria-hidden="true"><div class="ae-nr-k">Rates today</div><div class="ae-nr-g">${rhTile("0%", "Bank of England base rate", "Since the last decision") + rhTile("0%", "Typical 2-year fixed mortgage", mo) + rhTile("0%", "Typical 5-year fixed mortgage", mo)}</div><div class="ae-nr-f">Next Bank of England decision: to be confirmed. Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div></div><noscript><style>.nw-rh{display:none}</style></noscript>`;
+}, "rateHoldHtml");
+var rateHold = /* @__PURE__ */ __name((html) => RATE_RE.test(textOf(html)) ? rateHoldHtml() : "", "rateHold");
+var RATE_JS = `<script>(function(){var h=document.querySelector(".nw-rh");if(!h)return;function go(){setTimeout(function(){var b=document.getElementById("ae-news-rate");if(!b||b.hidden)h.remove()},6000)}if(document.readyState==="complete")go();else addEventListener("load",go)})();<\/script>`;
+var crumb = /* @__PURE__ */ __name((items) => `<nav class="nw-crumb" aria-label="Breadcrumb">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span style="margin:0;color:#1E2328">${esc(t)}</span>`).join("<span>/</span>")}</nav>`, "crumb");
+var weekLabel = /* @__PURE__ */ __name((ed) => `Week ending ${longDate(ed.week_ending)}`, "weekLabel");
+var ctaBox = /* @__PURE__ */ __name((h, p) => `<div class="nw-cta"><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>
+<div><a class="nw-btn gold" href="/sell#form">Free valuation</a><a class="nw-btn line" href="${WA}">WhatsApp us</a></div></div>`, "ctaBox");
+var cta = ctaBox("Thinking of selling?", "Get a free, no-obligation valuation from a local agent who answers on WhatsApp.");
+var ORG = { "@type": "Organization", name: "Assured Estates", url: "https://assuredestates.co.uk" };
+var ORG_FULL = { "@type": "RealEstateAgent", "@id": "https://assuredestates.co.uk/#organization", name: "Assured Estates", url: "https://assuredestates.co.uk", telephone: "+44 121 815 0208", email: "enquiries@assuredestates.co.uk" };
+function inline(s) {
+  let h = esc(s);
+  h = h.replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
+  h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+    const url = u.replace(/&amp;/g, "&");
+    if (/^\/(?!\/)[A-Za-z0-9\-/#?=&._]*$/.test(url)) return `<a href="${esc(url)}">${t}</a>`;
+    if (/^https:\/\/[^\s"<>]+$/.test(url)) return `<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>`;
+    return t;
+  });
+  return h;
+}
+__name(inline, "inline");
+var plain = /* @__PURE__ */ __name((s) => String(s).replace(/\*\*([^*]+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1"), "plain");
+var secId = /* @__PURE__ */ __name((s, i) => s.id || plain(s.heading).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "part-" + (i + 1), "secId");
+var words = /* @__PURE__ */ __name((a) => [a.summary, ...a.sections.flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => b.p || b.note || b.list || b.steps || (b.table ? [...b.table.head, ...b.table.rows.flat()] : []))]), ...(a.faq || []).flatMap((f) => [f.q, f.a])].join(" ").split(/\s+/).filter(Boolean).length, "words");
+var short = /* @__PURE__ */ __name((t) => t.length > 44 ? t.slice(0, 42).replace(/\s+\S*$/, "") + "\u2026" : t, "short");
+var isBars = /* @__PURE__ */ __name((c) => c && Array.isArray(c.rows) && c.rows.length > 0 && c.rows.every((r) => r && typeof r.label === "string" && typeof r.text === "string" && Number.isFinite(r.value)), "isBars");
+function barChart(c) {
+  const top = Number.isFinite(c.max) ? c.max : Math.max(...c.rows.map((r) => r.value));
+  const name = /* @__PURE__ */ __name((r) => /^\/(?!\/)[a-z0-9\-/]*$/.test(r.href || "") ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label), "name");
+  return `<div class="nw-bars">${c.title ? `<h3>${esc(c.title)}</h3>` : ""}<ul>${c.rows.map((r) => `<li${r.hi ? ' class="hi"' : ""}><span class="n">${name(r)}</span><span class="v">${esc(r.text)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span><span class="t" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, Math.round(1e3 * r.value / top) / 10))}%"></i></span></li>`).join("")}</ul>${c.note ? `<p class="nw-cap">${esc(c.note)}</p>` : ""}</div>`;
+}
+__name(barChart, "barChart");
+function block(b) {
+  if (Array.isArray(b.bars) && b.bars.length && b.bars.every(isBars)) return b.bars.length > 1 ? `<div class="nw-two">${b.bars.map(barChart).join("")}</div>` : barChart(b.bars[0]);
+  if (Array.isArray(b.stats) && b.stats.length) return `<div class="nw-two nw-big">${b.stats.map((x) => `<div${x.hi ? ' class="hi"' : ""}><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>${b.note_text ? `<p class="nw-cap">${esc(b.note_text)}</p>` : ""}`;
+  if (b.p) return `<p>${inline(b.p)}</p>`;
+  if (b.list) return `<ul>${b.list.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+  if (b.steps) return `<ol class="nw-steps">${b.steps.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
+  if (b.note) return `<div class="nw-you"><b>${esc(b.title || "Good to know")}</b><p>${inline(b.note)}</p></div>`;
+  if (b.table) {
+    const t = b.table;
+    return `<div class="nw-tw"><table class="nw-t"><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => `<td data-h="${esc(t.head[i])}">${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  return "";
+}
+__name(block, "block");
+function articleHtml(row, banner = "") {
+  const a = row.art;
+  const pubDay = row.published_at ? msDay(row.published_at) : null;
+  const modDay = row.published_at && row.updated_at && row.updated_at - row.published_at > DAY ? msDay(row.updated_at) : null;
+  const mins = Math.max(a.report ? 1 : 2, Math.round(words(a) / 220));
+  const facts = a.key_facts && a.key_facts.length ? `<div class="nw-facts">${a.key_facts.map((f) => `<div class="nw-fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div>`).join("")}</div>` : "";
+  const secs = a.sections.map((s, i) => ({ ...s, _id: secId(s, i) }));
+  const toc = secs.length > 3 && !a.report ? `<p class="nw-tocl">In this guide</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
+  const body = secs.map((s) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>`).join("");
+  const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
+  const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>${a.report ? "More to explore" : "Related guides"}</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
+  const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
+  const area = a.area || "Staffordshire and the Midlands";
+  return `<div class="nw-n">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", "/news/guides"], [short(a.title), ""]])}${banner}
+<article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(a.report ? a.category : "Local guide")} \xB7 ${esc(area)}</span><h1>${esc(a.title)}</h1>
+<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` \xB7 Updated ${esc(longDate(modDay))}` : ""} \xB7 ${mins} min read</p>
+<p class="nw-sum">${inline(a.summary)}</p>
+${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
+${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${rel}${src}
+<p class="nw-note">This ${a.report ? "report" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
+</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
+}
+__name(articleHtml, "articleHtml");
+async function reportPdf(env, req, slug) {
+  const row = slug ? await getArt(env, slug) : (await publishedArts(env)).find((x) => x.art.report);
+  if (!row || row.status !== "published" || !row.art.report) return slug ? notFound(env, req) : Response.redirect(origin(env, req) + "/news", 302);
+  const file = await fetch(env.FEED_URL.replace(/[^/]*$/, "") + "reports/" + row.slug + ".pdf", { headers: { "user-agent": "assured-news" }, cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!file.ok) return Response.redirect(origin(env, req) + "/news/" + row.slug, 302);
+  return new Response(file.body, { headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="assured-estates-${row.slug}.pdf"`, "cache-control": "public, max-age=300", "x-robots-tag": "noindex" } });
+}
+__name(reportPdf, "reportPdf");
+async function articlePage(env, req, slug) {
+  const url = new URL(req.url);
+  const row = await getArt(env, slug);
+  if (!row) return notFound(env, req);
+  const base = origin(env, req);
+  if (row.status !== "published") {
+    if (!await okSig(env, "preview:art:" + slug, url.searchParams.get("k"))) return notFound(env, req);
+    const [pub, hold] = await Promise.all([actionUrl(env, base, slug, "publish"), actionUrl(env, base, slug, "hold")]);
+    const state = row.status === "held" ? `<b>On hold.</b> This guide is not on the website and won't go live until you press Publish now.` : row.publish_at == null ? `<b>Preview.</b> This guide isn't on the website yet. It goes live when you press Publish now.` : `<b>Preview.</b> This guide isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
+    const canHold = row.status === "pending" && row.publish_at != null;
+    const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${canHold ? `<a class="nw-btn warn" href="${hold}">Hold</a>` : ""}</div></div>`;
+    return render(env, req, `Preview: ${row.art.title}`, articleHtml(row, banner), { noindex: true });
+  }
+  const a = row.art, path = "/news/" + slug, link = base + path;
+  const ld = { "@context": "https://schema.org", "@graph": [
+    {
+      "@type": "Article",
+      "@id": link + "#article",
+      headline: a.title.slice(0, 110),
+      description: a.description,
+      inLanguage: "en-GB",
+      datePublished: new Date(row.published_at).toISOString(),
+      dateModified: new Date(modified(row)).toISOString(),
+      author: ORG_FULL,
+      publisher: ORG_FULL,
+      mainEntityOfPage: link,
+      ...a.image ? { image: a.image.url } : {},
+      ...a.area ? { about: { "@type": "Place", name: a.area } } : {},
+      ...a.keyword ? { keywords: a.keyword } : {}
+    },
+    { "@type": "BreadcrumbList", itemListElement: [["Home", base + "/"], ["Property news", base + "/news"], ["Local guides", base + "/news/guides"], [a.title, link]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+    ...a.faq && a.faq.length ? [{ "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }] : []
+  ] };
+  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld });
+}
+__name(articlePage, "articlePage");
+var guideCards = /* @__PURE__ */ __name((rows, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => {
+  const k = r.art.area || r.art.category || "Local guide";
+  return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span></a></li>`;
+}).join("")}</ul>`, "guideCards");
+async function indexPage(env, req) {
+  const [eds, arts] = await Promise.all([published(env), publishedArts(env)]);
+  const [latest, ...older] = eds;
+  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg("street", "nx-img", "lead")}</a><div><span class="nw-k">Latest \xB7 ${esc(weekLabel(latest.ed))}</span>
+<h2><a href="/news/${latest.id}">${esc(latest.ed.title)}</a></h2><p>${esc(latest.ed.summary)}</p><a class="nw-btn" href="/news/${latest.id}">Read this week's news</a></div>
+<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(nxKey(s.category, 0), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>` : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
+  const guides = arts.length ? `<div class="nw-sechd"><h3 class="nw-sec">Local guides</h3>${arts.length > 6 ? `<a href="/news/guides">All ${arts.length} local guides</a>` : ""}</div>${guideCards(arts.slice(0, 6))}` : "";
+  const shown = guides ? Math.min(arts.length, 6) : 0;
+  const arc = older.length ? `<h3 class="nw-sec">Earlier editions</h3><ul class="nw-arc">${older.map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
+  const rest = `${lead}${guides}${arc}${SUB_BOX}${cta}</div>`;
+  const hero = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", ""]])}
+<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p>`;
+  const hold = rateHold(hero + rest);
+  const main = `${hero}${hold}</div>
+${rest}`;
+  return render(env, req, "UK property news, updated weekly | Assured Estates", main, {
+    path: "/news",
+    nx: "nx",
+    tailJs: hold ? RATE_JS : "",
+    desc: "Our weekly round-up of UK property news: house prices, mortgage rates, new rules and auctions, and what they mean for sellers in Staffordshire and the Midlands.",
+    ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "UK property news", publisher: ORG }
+  });
+}
+__name(indexPage, "indexPage");
+async function guidesPage(env, req) {
+  const arts = await publishedArts(env);
+  const base = origin(env, req);
+  const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", ""]])}
+<div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
+${arts.length ? guideCards(arts, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
+<p style="margin:0 0 40px">Looking for more? We also have <a href="/guides">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
+  return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, {
+    path: "/news/guides",
+    nx: "nx",
+    desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the Midlands: prices, timings, costs and checks.",
+    ld: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Local property guides",
+      publisher: ORG,
+      hasPart: arts.slice(0, 50).map((r) => ({ "@type": "Article", headline: r.art.title, url: `${base}/news/${r.slug}` }))
+    }
+  });
+}
+__name(guidesPage, "guidesPage");
+function editionHtml(row, prev, next, banner = "") {
+  const ed = row.ed;
+  const pubDay = row.published_at ? new Date(row.published_at).toISOString().slice(0, 10) : null;
+  const stories = ed.stories.map((s) => `<section class="nw-st" id="${esc(s.slug)}"><span class="nw-k">${esc(s.category)}</span><h2>${esc(s.headline)}</h2>
+${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
+<div class="nw-you"><b>What it means for you</b><p>${esc(s.for_you)}</p></div>
+<p class="nw-src">Source${s.sources.length > 1 ? "s" : ""}: ${s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date && ID_RE.test(x.date) ? ` (${shortDate(x.date)})` : ""}`).join("; ")}</p></section>`).join("");
+  const up = ed.coming_up && ed.coming_up.length ? `<div class="nw-up"><h3>Coming up</h3><ul>${ed.coming_up.map((c) => `<li>${c.date && ID_RE.test(c.date) ? `<b>${esc(shortDate(c.date))}:</b> ` : ""}${esc(c.text)}</li>`).join("")}</ul></div>` : "";
+  const body = `<p class="nw-sum">${esc(ed.summary)}</p>
+${nxImg(nxKey(ed.title, 0), "nw-img nx-top", "top")}
+<ul class="nw-toc">${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}">${esc(s.category)}</a></li>`).join("")}</ul>
+${stories}${up}`;
+  const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
+  return `<div class="nw-n">${crumb([["Home", "/"], ["Property news", "/news"], [weekLabel(ed), ""]])}${banner}
+<article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Property news \xB7 ${esc(weekLabel(ed))}</span><h1>${esc(ed.title)}</h1>
+<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""}</p>${banner ? "" : rateHold(`${ed.title} ${body} ${SUB_BOX} ${cta}`)}
+${body}
+<p class="nw-note">This round-up is general information, not financial, mortgage or tax advice. Figures come from the sources linked and were correct when we wrote it. Please speak to a qualified adviser about your own circumstances.</p></article>
+${pn}</div><div class="nw-w">${SUB_BOX}${cta}</div>`;
+}
+__name(editionHtml, "editionHtml");
+async function editionPage(env, req, id) {
+  const url = new URL(req.url);
+  const row = await getEd(env, id);
+  if (!row) return notFound(env, req);
+  if (row.status !== "published") {
+    if (!await okSig(env, "preview:" + id, url.searchParams.get("k"))) return notFound(env, req);
+    const base = origin(env, req);
+    const [pub, hold] = await Promise.all([actionUrl(env, base, id, "publish"), actionUrl(env, base, id, "hold")]);
+    const state = row.status === "held" ? `<b>On hold.</b> This edition is not on the website and won't go live until you press Publish now.` : `<b>Preview.</b> This edition isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
+    const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${row.status === "held" ? "" : `<a class="nw-btn warn" href="${hold}">Hold</a>`}</div></div>`;
+    return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, null, null, banner), { noindex: true });
+  }
+  const eds = await published(env);
+  const i = eds.findIndex((r) => r.id === id);
+  const pubIso = new Date(row.published_at).toISOString();
+  return render(env, req, `${row.ed.title} | Property news | Assured Estates`, editionHtml(row, eds[i + 1], eds[i - 1]), {
+    path: "/news/" + id,
+    desc: row.ed.summary,
+    article: true,
+    tailJs: RATE_JS,
+    ld: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: row.ed.title.slice(0, 110),
+      description: row.ed.summary,
+      datePublished: pubIso,
+      dateModified: new Date(modified(row)).toISOString(),
+      author: ORG,
+      publisher: ORG,
+      mainEntityOfPage: `${origin(env, req)}/news/${id}`
+    }
+  });
+}
+__name(editionPage, "editionPage");
+async function reviewPage(env, req, id) {
+  const url = new URL(req.url);
+  const art = !ID_RE.test(id);
+  const form = req.method === "POST" ? await req.formData().catch(() => null) : null;
+  const a = form ? form.get("a") : url.searchParams.get("a");
+  const k = form ? form.get("k") : url.searchParams.get("k");
+  const row = art ? await getArt(env, id) : await getEd(env, id);
+  const box = /* @__PURE__ */ __name((h, p, extra = "") => render(env, req, art ? "Local guides" : "Property news", `<div class="nw-n"><div class="nw-box"><span class="nw-k">${art ? "Local guides" : "Property news"}</span><h1>${h}</h1><p>${p}</p>${extra}</div></div>`, { noindex: true }), "box");
+  if (!row || !["publish", "hold", ...art ? ["unpublish"] : []].includes(a)) return notFound(env, req);
+  const title = art ? row.art.title : row.ed.title;
+  const thing = art ? "this guide" : "this week's news";
+  const what = a + ":" + sigName(id);
+  if (req.method === "GET") {
+    if (!await okSig(env, what, k)) return box("That link has expired", "Please use the buttons in the latest email.");
+    const ask = {
+      publish: [`Publish ${thing}?`, `Press the button to put <b>${esc(title)}</b> on the website now.`, "Publish it now", ""],
+      hold: [`Hold ${thing}?`, `Press the button to keep <b>${esc(title)}</b> off the website until you choose to publish it.`, "Hold it", " warn"],
+      unpublish: [`Take ${thing} off the website?`, `Press the button to hide <b>${esc(title)}</b> from the website. You can put it back later with Publish again.`, "Take it off the site", " warn"]
+    }[a];
+    return box(
+      ask[0],
+      ask[1],
+      `<form method="post"><input type="hidden" name="a" value="${a}"><input type="hidden" name="k" value="${esc(k)}"><button class="nw-btn${ask[3]}" type="submit">${ask[2]}</button></form>`
+    );
+  }
+  if (!await okSig(env, what, k)) return box("That link has expired", "Please use the buttons in the latest email.");
+  const now = Date.now();
+  const table = art ? "nw_articles" : "nw_editions", key = art ? "slug" : "id", logId = art ? "guide:" + id : id;
+  if (a === "publish") {
+    if (row.status !== "published") {
+      await env.DB.prepare(`UPDATE ${table} SET status = 'published', published_at = ? WHERE ${key} = ?`).bind(row.published_at || now, id).run();
+      await indexNow(env, origin(env, req), ["/news/" + id, ...art ? ["/news/guides"] : []]);
+    }
+    await log(env, logId, "published by button");
+    return box("It's live", `<b>${esc(title)}</b> is now on the website.`, `<a class="nw-btn" href="/news/${id}">See it on the site</a>`);
+  }
+  if (a === "unpublish") {
+    if (row.status === "published") {
+      await env.DB.prepare("UPDATE nw_articles SET status = 'held' WHERE slug = ?").bind(id).run();
+      await log(env, logId, "taken off the site by button");
+    }
+    const again = await actionUrl(env, origin(env, req), id, "publish");
+    return box("Taken off the site", `<b>${esc(title)}</b> is no longer on the website. Tell Claude in the project what to change, or put it back as it is.`, `<a class="nw-btn" href="${again}">Publish again</a>`);
+  }
+  if (row.status === "published") return box("Already live", `${art ? "This guide" : "This edition"} was already on the website, so it can't be held now. Tell Claude in the project if something needs changing.`, `<a class="nw-btn" href="/news/${id}">See it</a>`);
+  await env.DB.prepare(`UPDATE ${table} SET status = 'held' WHERE ${key} = ?`).bind(id).run();
+  await log(env, logId, "held by button");
+  return box("On hold", `<b>${esc(title)}</b> won't go on the website. Tell Claude in the project what to change, or use Publish now in the email when you're happy.`);
+}
+__name(reviewPage, "reviewPage");
+var SUB_PATHS = /* @__PURE__ */ new Set(["/news/subscribe", "/news/subscribe/confirm", "/news/unsubscribe"]);
+var SUB_BATCH = 25;
+var SUB_FRESH = 3 * DAY;
+var SUB_HOURLY = 40;
+var SUB_PENDING_MAX = 30 * DAY;
+async function dropUnconfirmed(env, now = Date.now()) {
+  const r = await env.DB.prepare("DELETE FROM nw_subs WHERE status = 'pending' AND MAX(COALESCE(created_at, 0), COALESCE(mail_at, 0)) < ?").bind(now - SUB_PENDING_MAX).run();
+  return r && r.meta && r.meta.changes || 0;
+}
+__name(dropUnconfirmed, "dropUnconfirmed");
+var SUB_OFF_CLEAR = "created_at = NULL, mail_at = NULL, confirmed_at = NULL, last_sent = NULL";
+async function trimUnsubscribed(env) {
+  const r = await env.DB.prepare(`UPDATE nw_subs SET ${SUB_OFF_CLEAR} WHERE status = 'off' AND (created_at IS NOT NULL OR mail_at IS NOT NULL OR confirmed_at IS NOT NULL OR last_sent IS NOT NULL)`).run();
+  return r && r.meta && r.meta.changes || 0;
+}
+__name(trimUnsubscribed, "trimUnsubscribed");
+var EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+var b64u = /* @__PURE__ */ __name((t) => btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
+var unb64u = /* @__PURE__ */ __name((t) => {
+  try {
+    return atob(String(t || "").replace(/-/g, "+").replace(/_/g, "/"));
+  } catch (e) {
+    return "";
+  }
+}, "unb64u");
+var subLink = /* @__PURE__ */ __name(async (env, base, path, act, email) => `${base}${path}?e=${b64u(email)}&k=${await sign(env, act + ":" + email)}`, "subLink");
+var SUB_BOX = `<section class="nw-sub" id="email"><div><h3>Get the property news by email</h3><p>One email a week with our round-up. You can stop it at any time from a link in every email.</p></div>
+<form method="post" action="/news/subscribe"><label class="nw-vh" for="nw-e">Your email address</label><input id="nw-e" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="Your email address"><input class="nw-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="nw-btn" type="submit">Sign me up</button>
+<small>We'll email you our weekly property news. Unsubscribe any time. See our <a href="/privacy">privacy notice</a>.</small></form></section>`;
+var SUB_LEGAL = "Assured Estates is a trading name of Assured Estates Group Limited, registered in England and Wales, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+var subWrap = /* @__PURE__ */ __name((inner, foot) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#23262B;max-width:560px;margin:0 auto;padding:24px">
+<p style="margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #E2DDD6;line-height:1.3;color:#23262B"><span style="font-size:18px;font-weight:bold;letter-spacing:5px">ASSURED</span><br><span style="font-size:15px;letter-spacing:8.4px">ESTATES</span></p>
+${inner}
+<p style="font-size:13px;color:#5C6067;line-height:1.5;margin:24px 0 0;border-top:1px solid #E2DDD6;padding-top:14px">${foot}</p>
+<p style="font-size:12px;color:#5C6067;line-height:1.5;margin:10px 0 0">${SUB_LEGAL}</p></div>`, "subWrap");
+async function confirmEmail(env, base, email) {
+  const link = await subLink(env, base, "/news/subscribe/confirm", "sub", email);
+  return {
+    to: email,
+    subject: "Confirm your email for our weekly property news",
+    text: `Thanks for asking for our weekly property news.
+
+Please confirm your email address here:
+${link}
+
+If you didn't ask for this, ignore this email and you won't hear from us again.
+
+Assured Estates
+${SUB_LEGAL}`,
+    html: subWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px;color:#23262B">Please confirm your email address</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">Thanks for asking for our weekly property news. Press the button to confirm that this is your email address.</p>
+<p style="margin:0">${mailBtn("Confirm my email", link, "#F47B20")}</p>`, "If you didn't ask for this, ignore this email and you won't hear from us again.")
+  };
+}
+__name(confirmEmail, "confirmEmail");
+async function editionEmail(env, base, row, email) {
+  const ed = row.ed, read = `${base}/news/${row.id}`, stop = await subLink(env, base, "/news/unsubscribe", "unsub", email);
+  return {
+    to: email,
+    subject: ed.title,
+    text: `${ed.title}
+
+${ed.summary}
+
+${ed.stories.map((x) => "- " + x.headline).join("\n")}
+
+Read it: ${read}
+
+You asked for this weekly email on assuredestates.co.uk. To stop it: ${stop}
+
+Assured Estates, 0121 815 0208
+${SUB_LEGAL}`,
+    html: subWrap(
+      `<p style="font-size:12px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#5C6067;margin:0 0 8px">Property news \xB7 ${esc(weekLabel(ed))}</p>
+<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px;color:#23262B">${esc(ed.title)}</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">${esc(ed.summary)}</p>
+${ed.stories.map((x) => `<p style="font-size:16px;line-height:1.45;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #E2DDD6"><span style="font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;color:#5C6067">${esc(x.category)}</span><br><a href="${read}#${esc(x.slug)}" style="color:#23262B;font-weight:bold;text-decoration:none">${esc(x.headline)}</a></p>`).join("")}
+<p style="margin:18px 0 0">${mailBtn("Read this week's news", read, "#F47B20")}</p>
+<p style="font-size:15px;line-height:1.55;margin:8px 0 0">Thinking of selling? <a href="${base}/register" style="color:#B4500B">Book a free valuation</a> or call 0121 815 0208.</p>`,
+      `You asked for this weekly email on assuredestates.co.uk. <a href="${stop}" style="color:#B4500B">Stop these emails</a>.`
+    )
+  };
+}
+__name(editionEmail, "editionEmail");
+async function mailSubscribers(env, base, now) {
+  const row = parse(await env.DB.prepare("SELECT * FROM nw_editions WHERE status = 'published' ORDER BY id DESC LIMIT 1").first());
+  if (!row || !row.published_at || row.published_at < now - SUB_FRESH) return 0;
+  const subs = (await env.DB.prepare("SELECT email FROM nw_subs WHERE status = 'active' AND (last_sent IS NULL OR last_sent < ?) ORDER BY confirmed_at LIMIT ?").bind(row.id, SUB_BATCH).all()).results || [];
+  let sent = 0, failed = 0;
+  for (const { email } of subs) {
+    if (await sendMail(env, await editionEmail(env, base, row, email))) {
+      await env.DB.prepare("UPDATE nw_subs SET last_sent = ? WHERE email = ? AND status = 'active'").bind(row.id, email).run();
+      sent++;
+      failed = 0;
+    } else if (++failed >= 3) break;
+  }
+  if (sent) await log(env, row.id, "emailed to " + sent + " on the list");
+  return sent;
+}
+__name(mailSubscribers, "mailSubscribers");
+async function subscribePage(env, req, p) {
+  const url = new URL(req.url), base = origin(env, req), now = Date.now(), post = req.method === "POST";
+  try {
+    await dropUnconfirmed(env, now);
+  } catch (e2) {
+    console.log("news subs: tidy", String(e2 && e2.message || e2));
+  }
+  const box = /* @__PURE__ */ __name((h, t, extra = "") => render(env, req, "Property news by email | Assured Estates", `<div class="nw-n"><div class="nw-box"><span class="nw-k">Property news by email</span><h1>${h}</h1><p>${t}</p>${extra}</div></div>`, { noindex: true }), "box");
+  const back = `<a class="nw-btn" href="/news">Back to the news</a>`;
+  if (!post && req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  const form = post ? await req.formData().catch(() => null) : null;
+  if (p === "/news/subscribe") {
+    if (!post) return Response.redirect(base + "/news#email", 303);
+    const from = req.headers.get("origin");
+    if (from && from !== base && from !== url.origin) return box("Please try again", "Please use the form on our news page.", back);
+    const sent = /* @__PURE__ */ __name(() => box("Check your inbox", "We've sent a confirmation email to that address, unless it is already on our list. Press the button in it and your first round-up will follow. If it hasn't arrived in a few minutes, look in your junk folder.", back), "sent");
+    if (!form) return box("Please try again", "Please use the form on our news page.", back);
+    if (form.get("website")) return sent();
+    const email2 = String(form.get("email") || "").trim().toLowerCase();
+    if (email2.length > 120 || !EMAIL_RE.test(email2)) return box("That email address doesn't look right", "Please go back and check it.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    const have = await env.DB.prepare("SELECT status, mail_at FROM nw_subs WHERE email = ?").bind(email2).first();
+    if (have && (have.status === "active" || (have.mail_at || 0) > now - 6e5)) return sent();
+    const busy = await env.DB.prepare("SELECT COUNT(*) AS n FROM nw_subs WHERE mail_at > ?").bind(now - 36e5).first();
+    if (busy && busy.n >= SUB_HOURLY) return box("Please try again later", "We've had a lot of sign-ups in the last hour. Please try again a little later.", back);
+    await env.DB.prepare("INSERT INTO nw_subs (email, status, created_at, mail_at) VALUES (?, 'pending', ?, ?) ON CONFLICT(email) DO UPDATE SET status = 'pending', created_at = COALESCE(created_at, excluded.created_at), mail_at = excluded.mail_at").bind(email2, now, now).run();
+    if (!await sendMail(env, await confirmEmail(env, base, email2))) {
+      await env.DB.prepare("UPDATE nw_subs SET mail_at = 0 WHERE email = ?").bind(email2).run();
+      return box("Sorry, that didn't work", "We couldn't send the confirmation email just now. Please try again in a few minutes.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    }
+    return sent();
+  }
+  const act = p === "/news/unsubscribe" ? "unsub" : "sub";
+  const e = String((form ? form.get("e") : url.searchParams.get("e")) || ""), k = String((form ? form.get("k") : url.searchParams.get("k")) || "");
+  const email = unb64u(e);
+  const bad = /* @__PURE__ */ __name(() => box("That link didn't work", "Please use the link in the latest email from us, or sign up again on our news page.", back), "bad");
+  if (!email || !EMAIL_RE.test(email) || !await okSig(env, act + ":" + email, k)) return bad();
+  const row = await env.DB.prepare("SELECT status FROM nw_subs WHERE email = ?").bind(email).first();
+  if (!row) return bad();
+  const button = /* @__PURE__ */ __name((label, warn) => `<form method="post"><input type="hidden" name="e" value="${esc(e)}"><input type="hidden" name="k" value="${esc(k)}"><button class="nw-btn${warn ? " warn" : ""}" type="submit">${label}</button></form>`, "button");
+  if (act === "sub") {
+    if (row.status === "active") return box("You're on the list", "You'll get our property news by email each week.", back);
+    if (row.status !== "pending") return box("Please sign up again", "This address was taken off the list. To get the weekly email again, sign up on our news page.", `<a class="nw-btn" href="/news#email">Sign up</a>`);
+    if (!post) return box("Confirm your email", `Press the button to get our weekly property news at <b>${esc(email)}</b>.`, button("Yes, sign me up"));
+    await env.DB.prepare("UPDATE nw_subs SET status = 'active', confirmed_at = ? WHERE email = ? AND status = 'pending'").bind(now, email).run();
+    await log(env, "list", "one address confirmed");
+    return box("You're on the list", "Thank you. You'll get our property news by email each week, and every email has a link to stop it.", back);
+  }
+  if (row.status === "off") return box("You're off the list", "We won't send you the weekly email again.", back);
+  if (!post) return box("Stop the weekly email?", `Press the button and we won't send the weekly property news to <b>${esc(email)}</b> again.`, button("Stop the emails", true));
+  await env.DB.prepare(`UPDATE nw_subs SET status = 'off', off_at = ?, ${SUB_OFF_CLEAR} WHERE email = ?`).bind(now, email).run();
+  await log(env, "list", "one address taken off");
+  return box("You're off the list", "We won't send you the weekly email again. You can sign up again at any time on our news page.", back);
+}
+__name(subscribePage, "subscribePage");
+function notFound(env, req) {
+  return render(env, req, "Page not found | Assured Estates", `<div class="nw-n"><div class="nw-box"><h1>We couldn't find that page</h1><p>It may have moved. Our latest property news is always on the news page.</p><a class="nw-btn" href="/news">Property news</a></div></div>`, { status: 404, noindex: true });
+}
+__name(notFound, "notFound");
+async function feed(env, req) {
+  const base = origin(env, req);
+  const [eds, arts] = await Promise.all([published(env), publishedArts(env)]);
+  const x = /* @__PURE__ */ __name((s) => esc(s), "x");
+  const all = [...eds.map((r) => ({ id: r.id, title: r.ed.title, desc: r.ed.summary, at: r.published_at })), ...arts.map((r) => ({ id: r.slug, title: r.art.title, desc: r.art.description, at: r.published_at }))].sort((p, q) => q.at - p.at).slice(0, 40);
+  const items = all.map((r) => `<item><title>${x(r.title)}</title><link>${base}/news/${r.id}</link><guid isPermaLink="true">${base}/news/${r.id}</guid><pubDate>${new Date(r.at).toUTCString()}</pubDate><description>${x(r.desc)}</description></item>`).join("");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Assured Estates property news and guides</title><link>${base}/news</link><description>Weekly UK property news and local selling guides for Staffordshire and the Midlands.</description><language>en-gb</language>${items}</channel></rss>`;
+  return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=900" } });
+}
+__name(feed, "feed");
+async function sitemap(env, req) {
+  const base = origin(env, req);
+  const [eds, arts] = await Promise.all([published(env), publishedArts(env)]);
+  const d = /* @__PURE__ */ __name((ms) => new Date(ms).toISOString().slice(0, 10), "d");
+  const u = /* @__PURE__ */ __name((loc, mod) => `<url><loc>${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}</url>`, "u");
+  const newest = Math.max(0, ...eds.map((r) => r.published_at || 0), ...arts.map((r) => r.published_at || 0));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u(base + "/news", newest ? d(newest) : "")}` + (arts.length ? u(base + "/news/guides", d(Math.max(...arts.map((r) => r.published_at || 0)))) : "") + arts.map((r) => u(`${base}/news/${r.slug}`, d(modified(r)))).join("") + eds.map((r) => u(`${base}/news/${r.id}`, d(modified(r)))).join("") + `</urlset>`;
+  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+}
+__name(sitemap, "sitemap");
+var json = /* @__PURE__ */ __name((o, s = 200) => new Response(JSON.stringify(o, null, 1), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } }), "json");
+var index_default = {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const p = url.pathname.replace(/\/+$/, "") || "/";
+    if (p !== "/news" && !p.startsWith("/news/")) return env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
+    try {
+      if (env.INDEXNOW_KEY && p === `/news/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
+      await ensure(env);
+      if (p === "/news/api/sync" && req.method === "POST") {
+        if (!env.NEWS_KEY || req.headers.get("x-news-key") !== env.NEWS_KEY) return json({ error: "no" }, 403);
+        return json(await sync(env, origin(env, req)));
+      }
+      if (p === "/news/api/import" && req.method === "POST") {
+        if (!env.NEWS_KEY || req.headers.get("x-news-key") !== env.NEWS_KEY) return json({ error: "no" }, 403);
+        let ed;
+        try {
+          ed = validate(await req.json());
+        } catch (e) {
+          return json({ error: String(e.message || e) }, 400);
+        }
+        const now = Date.now(), have = await getEd(env, ed.id);
+        if (have) await env.DB.prepare("UPDATE nw_editions SET data = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(ed), now, ed.id).run();
+        else await env.DB.prepare("INSERT INTO nw_editions (id, data, src_updated, status, publish_at, created_at, updated_at) VALUES (?, ?, 'import', 'pending', ?, ?, ?)").bind(ed.id, JSON.stringify(ed), ed.publish_now ? now : ed.publish_at ? Date.parse(ed.publish_at) : now + DAY, now, now).run();
+        await log(env, ed.id, have ? "updated by import" : "added by import");
+        return json({ ok: true, id: ed.id, updated: !!have, sync: await sync(env, origin(env, req)) });
+      }
+      if (SUB_PATHS.has(p)) return subscribePage(env, req, p);
+      if (req.method !== "GET" && req.method !== "HEAD" && !p.startsWith("/news/review/")) return new Response("Method not allowed", { status: 405 });
+      const low = /[A-Z]/.test(p) && !/^\/news\/(api|review|confirm|unsubscribe)(\/|$)/i.test(p) ? p.toLowerCase() : p;
+      if ((url.pathname !== p || low !== p) && !p.startsWith("/news/review/")) return Response.redirect(origin(env, req) + low, 301);
+      if (p === "/news") return indexPage(env, req);
+      if (p === "/news/guides") return guidesPage(env, req);
+      if (p === "/news/feed.xml") return feed(env, req);
+      if (p === "/news/sitemap.xml") return sitemap(env, req);
+      let m = /^\/news\/review\/([a-z0-9-]+)$/.exec(p);
+      if (m && (ID_RE.test(m[1]) || okSlug(m[1]))) return reviewPage(env, req, m[1]);
+      m = /^\/news\/(\d{4}-\d{2}-\d{2})$/.exec(p);
+      if (m) return editionPage(env, req, m[1]);
+      if (p === "/news/market-report.pdf") return reportPdf(env, req, null);
+      m = /^\/news\/([a-z0-9-]+)\.pdf$/.exec(p);
+      if (m && okSlug(m[1])) return reportPdf(env, req, m[1]);
+      m = /^\/news\/([a-z0-9-]+)$/.exec(p);
+      if (m && okSlug(m[1])) return articlePage(env, req, m[1]);
+      return notFound(env, req);
+    } catch (e) {
+      console.log("news error", String(e && e.stack || e));
+      return new Response("Sorry, something went wrong. Please try again in a minute.", { status: 500, headers: { "content-type": "text/plain" } });
+    }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sync(env, env.SITE_ORIGIN || "https://assuredestates.co.uk").then((r) => console.log("news sync", JSON.stringify(r))));
+  }
+};
+export {
+  index_default as default,
+  dropUnconfirmed,
+  esc,
+  inline,
+  longDate,
+  nxImg,
+  nxKey,
+  ownImgSet,
+  sync,
+  trimUnsubscribed,
+  validate,
+  validateArticle
+};
+//# sourceMappingURL=index.js.map

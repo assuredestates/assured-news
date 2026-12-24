@@ -1,33 +1,46 @@
 // ---------- Report button: weekly market report PDF in the header (24 Dec 2026) ----------
-// Goes just BEFORE Colours 12 in the main Worker. Header: "Market report" on wide screens and tablets, "Report" on
-// laptops, the icon alone on the narrowest ones, a full-width button inside the phone menu. The address always gives the newest published report
-// (news Worker, /news/market-report.pdf). RPB_ON = false takes it off again.
+// Goes just BEFORE Colours 12 in the main Worker. Header: a "Market report" button on computers and tablets, and a
+// full-width button inside the phone menu. The address always gives the newest report in
+// reports/ of the assured-news repository. The report is separate from the news (Thanby, 24 Dec 2026). RPB_ON = false takes it off again.
 const RPB_ON = true;
-const RPB_URL = "/news/market-report.pdf";
+const RPB_URL = "/market-report.pdf";
+const RPB_SRC = "https://raw.githubusercontent.com/assuredestates/assured-news/main/reports/";
+// The download itself. reports/index.json lists the reports, newest first; the first one whose "from" time has passed is served.
+async function rpbFile(request) {
+  const get = f => fetch(RPB_SRC + f, { headers: { "user-agent": "assured-site" }, cf: { cacheTtl: 300, cacheEverything: true } });
+  const sorry = () => new Response("Sorry, the report is not available right now. Please try again in a few minutes.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "300", "cache-control": "no-store" } });
+  try {
+    const list = await get("index.json"); if (!list.ok) return sorry();
+    const rep = (await list.json()).reports.find(x => /^[a-z0-9-]+\.pdf$/.test(x.file) && Date.parse(x.from) <= Date.now()); if (!rep) return sorry();
+    const pdf = await get(rep.file); if (!pdf.ok) return sorry();
+    return new Response(request.method === "HEAD" ? null : pdf.body, { headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="assured-estates-' + rep.file + '"', "cache-control": "public, max-age=300", "x-robots-tag": "noindex" } });
+  } catch (e) { console.log(String(e)); return sorry(); }
+}
 const RPB_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14"/></svg>';
 const RPB_CSS = (() => {
   const N = "html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5) ";
   return N + ".rpb{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;background:#F47B20!important;color:#23262B!important;font:600 15px/1 'DM Sans',sans-serif!important;text-decoration:none!important;white-space:nowrap;border:0!important;flex:none;transition:background .2s,transform .2s}"
     + N + ".rpb:hover{background:#FF9340!important;transform:translateY(-1px)}" + N + ".rpb:focus-visible{outline:2px solid #23262B;outline-offset:3px}"
-    + N + ".rpb svg{flex:none}" + N + ".rpb i{font-style:normal}"
-    + "@media(min-width:1261px) and (max-width:1379px){" + N + ".hx-tools .rpb{width:40px;padding:0}" + N + ".hx-tools .rpb span{display:none}}"
-    + "@media(min-width:1380px) and (max-width:1639px){" + N + ".hx-tools .rpb{padding:0 14px}" + N + ".hx-tools .rpb svg," + N + ".hx-tools .rpb i{display:none}" + N + ".hx-tools .rpb span{text-transform:capitalize}" + N + "#hx-hdr .hx-words.nv{margin-left:28px!important}}"
+    + N + ".rpb svg{flex:none}"
     + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:14px!important}}"
     + "@media(max-width:699px){" + N + ".hx-tools .rpb{display:none!important}}"
     + N + ".rpb-m{height:54px;width:100%;box-sizing:border-box;font-size:16px!important;margin-bottom:10px}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
 })();
-const rpbLink = (c, t) => '<a class="rpb' + c + '" href="' + RPB_URL + '" rel="nofollow" title="Download this week\'s market report (PDF)" aria-label="' + t + ' (PDF)" data-umami-event="Market report download">' + RPB_IC + "<span>" + t + "</span></a>";
+const rpbLink = (c, t) => '<a class="rpb' + c + '" href="' + RPB_URL + '" rel="nofollow" title="Download our market report (PDF)" aria-label="' + t + ' (PDF)" data-umami-event="Market report download">' + RPB_IC + "<span>" + t + "</span></a>";
 function rpbPage(s) {
   if (s.includes('class="rpb')) return s;
   const a = s.indexOf('id="hx-hdr"'), h = s.indexOf("</head>"); if (a < 0 || h < 0) return s;
-  const i = s.indexOf('<button class="hx-srch"', a); if (i < 0) return s;
-  s = s.slice(0, i) + rpbLink("", "Market report").replace("<span>Market report", "<span><i>Market </i>report") + s.slice(i);
+  // It took the place of the "Free valuation" link at the right-hand end (Thanby, 24 Dec 2026); valuations stay in the menus
+  const e = s.indexOf("</header>", a), head = s.slice(a, e), out = head.replace(/<a class="hx-val"[^>]*>[^<]*<\/a>/, () => rpbLink("", "Market report"));
+  if (e < 0 || out === head) return s;
+  s = s.slice(0, a) + out + s.slice(e);
   s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Download market report"));
   return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + "</style>" + s.slice(h);
 }
 const RPB_OUT = Object.assign({}, RPB_INNER, {
   async fetch(request, env, ctx) {
+    if (RPB_ON && (request.method === "GET" || request.method === "HEAD") && /^\/market-report(\.pdf)?\/?$/.test(new URL(request.url).pathname)) return rpbFile(request);
     const r = await RPB_INNER.fetch(request, env, ctx);
     if (!RPB_ON || !r.body || request.method === "HEAD" || r.status === 206 || r.headers.get("content-encoding") || !/^text\/html/i.test(r.headers.get("content-type") || "")) return r;
     const t = await r.text(), h = new Headers(r.headers); let out = t;
