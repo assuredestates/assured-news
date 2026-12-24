@@ -45,6 +45,9 @@ async function ensure(env) {
     slug TEXT PRIMARY KEY, data TEXT NOT NULL, src_updated TEXT, status TEXT NOT NULL DEFAULT 'pending',
     publish_at INTEGER, published_at INTEGER, notified_at INTEGER, created_at INTEGER, updated_at INTEGER)`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_log (at INTEGER, edition TEXT, what TEXT)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS nw_subs (
+    email TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER, mail_at INTEGER,
+    confirmed_at INTEGER, off_at INTEGER, last_sent TEXT)`).run();
   ready = true;
 }
 const log = (env, id, what) => env.DB.prepare("INSERT INTO nw_log (at, edition, what) VALUES (?, ?, ?)").bind(Date.now(), id, what).run();
@@ -171,21 +174,21 @@ async function sendMail(env, m) {
     return !!j.ok;
   } catch (e) { console.log("mail fail", String(e)); return false; }
 }
-const mailBtn = (t, h, bg) => `<a href="${h}" style="background:${bg};color:#fff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px;display:inline-block;margin:0 8px 10px 0">${t}</a>`;
-const mailWrap = (inner) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#181A1F;max-width:560px;margin:0 auto;padding:24px">
-<p style="font-size:20px;font-weight:bold;margin:0 0 20px;color:#12213F"><span style="color:#C9A66B">&#9632;</span> Assured Estates</p>
+const mailBtn = (t, h, bg) => `<a href="${h}" style="background:${bg};color:${bg === "#F47B20" ? "#17191D" : "#fff"};text-decoration:none;font-weight:bold;padding:13px 20px;display:inline-block;margin:0 8px 10px 0">${t}</a>`;
+const mailWrap = (inner) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#23262B;max-width:560px;margin:0 auto;padding:24px">
+<p style="margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #E2DDD6;line-height:1.3;color:#23262B"><span style="font-size:18px;font-weight:bold;letter-spacing:5px">ASSURED</span><br><span style="font-size:15px;letter-spacing:8.4px">ESTATES</span></p>
 ${inner}
-<p style="font-size:13px;color:#5B5E66;line-height:1.5;margin:24px 0 0;border-top:1px solid #E4DED1;padding-top:14px">Sent by the news and guides section of assuredestates.co.uk.</p></div>`;
+<p style="font-size:13px;color:#5C6067;line-height:1.5;margin:24px 0 0;border-top:1px solid #E2DDD6;padding-top:14px">Sent by the news and guides section of assuredestates.co.uk.</p></div>`;
 async function reviewEmail(env, base, row) {
   const ed = row.ed, id = ed.id;
   const [pv, pub, hold] = await Promise.all([previewUrl(env, base, id), actionUrl(env, base, id, "publish"), actionUrl(env, base, id, "hold")]);
   const list = ed.stories.map((s) => `<li style="margin:0 0 6px"><b>${esc(s.category)}:</b> ${esc(s.headline)}</li>`).join("");
-  const html = mailWrap(`<h1 style="font-size:22px;margin:0 0 12px">This week's property news is ready to check</h1>
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">This week's property news is ready to check</h1>
 <p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(ed.title)}</b><br>${esc(ed.summary)}</p>
 <ul style="font-size:15px;line-height:1.45;padding-left:20px;margin:0 0 16px">${list}</ul>
 <p style="font-size:16px;line-height:1.5;margin:0 0 16px">It goes live on the website by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.</p>
-<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#181A1F")}${mailBtn("Publish now", pub, "#12213F")}${mailBtn("Hold", hold, "#C2410C")}</p>
-<p style="font-size:14px;color:#5B5E66;line-height:1.5;margin:0 0 8px">Spotted a mistake? Press Hold, then tell Claude in the project what to change. A held edition stays off the site until you press Publish now.</p>`);
+<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#23262B")}${mailBtn("Publish now", pub, "#F47B20")}${mailBtn("Hold", hold, "#C2410C")}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? Press Hold, then tell Claude in the project what to change. A held edition stays off the site until you press Publish now.</p>`);
   const text = [`This week's property news is ready to check`, "", ed.title, ed.summary, "", ...ed.stories.map((s) => `- ${s.category}: ${s.headline}`), "",
     `It goes live by itself on ${when(row.publish_at)} unless you press Hold.`, "", `Read it: ${pv}`, `Publish now: ${pub}`, `Hold: ${hold}`].join("\n");
   return { to: env.NOTIFY_EMAIL || "enquiries@assuredestates.co.uk", subject: `Property news to check: ${ed.title}`, text, html };
@@ -195,14 +198,14 @@ async function reviewEmailArticle(env, base, row) {
   const [pv, pub, hold] = await Promise.all([previewUrl(env, base, slug), actionUrl(env, base, slug, "publish"), actionUrl(env, base, slug, "hold")]);
   const auto = row.publish_at != null;
   const goes = auto ? `It goes live on the website by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.` : `It stays off the website until you press <b>Publish now</b>.`;
-  const html = mailWrap(`<h1 style="font-size:22px;margin:0 0 12px">A new local guide is ready to check</h1>
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">A new local guide is ready to check</h1>
 <p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(a.title)}</b><br>${esc(a.summary)}</p>
 <p style="font-size:15px;margin:0 0 6px"><b>What it covers</b></p>
 <ul style="font-size:15px;line-height:1.45;padding-left:20px;margin:0 0 16px">${a.sections.map((s) => `<li style="margin:0 0 4px">${esc(s.heading)}</li>`).join("")}</ul>
-${a.keyword ? `<p style="font-size:14px;color:#5B5E66;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
+${a.keyword ? `<p style="font-size:14px;color:#5C6067;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
 <p style="font-size:16px;line-height:1.5;margin:0 0 16px">${goes}</p>
-<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#181A1F")}${mailBtn("Publish now", pub, "#12213F")}${auto ? mailBtn("Hold", hold, "#C2410C") : ""}</p>
-<p style="font-size:14px;color:#5B5E66;line-height:1.5;margin:0 0 8px">Spotted a mistake? ${auto ? "Press Hold, then tell" : "Tell"} Claude in the project what to change.</p>`);
+<p style="margin:0 0 12px">${mailBtn("Read it", pv, "#23262B")}${mailBtn("Publish now", pub, "#F47B20")}${auto ? mailBtn("Hold", hold, "#C2410C") : ""}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? ${auto ? "Press Hold, then tell" : "Tell"} Claude in the project what to change.</p>`);
   const text = [`A new local guide is ready to check`, "", a.title, a.summary, "", ...a.sections.map((s) => `- ${s.heading}`), "",
     auto ? `It goes live by itself on ${when(row.publish_at)} unless you press Hold.` : "It stays off the website until you press Publish now.", "",
     `Read it: ${pv}`, `Publish now: ${pub}`, ...(auto ? [`Hold: ${hold}`] : [])].join("\n");
@@ -213,11 +216,11 @@ ${a.keyword ? `<p style="font-size:14px;color:#5B5E66;margin:0 0 14px">Written f
 async function liveEmailArticle(env, base, row) {
   const a = row.art, slug = a.slug, link = `${base}/news/${slug}`;
   const down = await actionUrl(env, base, slug, "unpublish");
-  const html = mailWrap(`<h1 style="font-size:22px;margin:0 0 12px">A new local guide is live on the website</h1>
+  const html = mailWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px">A new local guide is live on the website</h1>
 <p style="font-size:16px;line-height:1.5;margin:0 0 14px"><b>${esc(a.title)}</b><br>${esc(a.summary)}</p>
-${a.keyword ? `<p style="font-size:14px;color:#5B5E66;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
-<p style="margin:0 0 12px">${mailBtn("Read it", link, "#12213F")}${mailBtn("Take it off the site", down, "#C2410C")}</p>
-<p style="font-size:14px;color:#5B5E66;line-height:1.5;margin:0 0 8px">Spotted a mistake? Tell Claude in the project what to change, and the page updates within the hour. Taking it off the site hides it until you press Publish again.</p>`);
+${a.keyword ? `<p style="font-size:14px;color:#5C6067;margin:0 0 14px">Written for Google searches like <b>${esc(a.keyword)}</b>.</p>` : ""}
+<p style="margin:0 0 12px">${mailBtn("Read it", link, "#23262B")}${mailBtn("Take it off the site", down, "#C2410C")}</p>
+<p style="font-size:14px;color:#5C6067;line-height:1.5;margin:0 0 8px">Spotted a mistake? Tell Claude in the project what to change, and the page updates within the hour. Taking it off the site hides it until you press Publish again.</p>`);
   const text = [`A new local guide is live on the website`, "", a.title, a.summary, "", `Read it: ${link}`, `Take it off the site: ${down}`].join("\n");
   return { to: env.NOTIFY_EMAIL || "enquiries@assuredestates.co.uk", subject: `New guide live: ${a.title}`, text, html };
 }
@@ -243,6 +246,8 @@ const getJson = async (url, now) => {
 export async function sync(env, base, now = Date.now()) {
   await ensure(env);
   const out = { added: [], updated: [], published: [], errors: [] };
+  try { out.unconfirmed_deleted = await dropUnconfirmed(env, now); } catch (e) { out.errors.push("subscribers tidy: " + String(e.message || e)); }
+  try { out.unsubscribed_trimmed = await trimUnsubscribed(env); } catch (e) { out.errors.push("unsubscribed tidy: " + String(e.message || e)); }
   if (env.FEED_URL) {
     let index = null;
     try { index = await getJson(env.FEED_URL, now); } catch (e) { out.errors.push("index: " + String(e.message || e)); }
@@ -319,22 +324,31 @@ export async function sync(env, base, now = Date.now()) {
       await log(env, "guide:" + row.slug, "live email sent");
     }
   }
+  try { out.mailed = await mailSubscribers(env, base, now); } catch (e) { out.errors.push("subscribers: " + String(e.message || e)); }
   if (out.published.length) await indexNow(env, base, [...out.published.map((x) => "/news/" + x), ...(dueA.length ? ["/news/guides"] : [])]);
   return out;
 }
 
 // ---------- page shell (header and footer from the main site) ----------
 const SHELLS = new Map();
-const PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title></head><body><header style="padding:18px 32px;font:800 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#181A1F;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#5B5E66;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
+// The page whose frame we borrow. Since 20 Dec 2026 it is a page that carries the site's own enquiry form in a band
+// between its main part and the footer (with the form's styles in the head and its script at the end), so every
+// news page gets that form without any of it being copied here. If the main site ever moves the form on that page,
+// the news pages simply have no form; nothing breaks. (Before: /register, which has no band.)
+const SHELL_PAGE = "/accessibility";
+const FORM_BAND = /<section class="gf-band"[\s\S]*?<\/section>/;
+const PLAIN = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>x</title></head><body><header style="padding:18px 32px;font:700 22px Helvetica,Arial,sans-serif"><a href="/" style="color:#1E2328;text-decoration:none">Assured Estates</a></header><main></main><footer style="padding:30px 32px;color:#56606A;font:14px Helvetica,Arial,sans-serif">Assured Estates is a trading name of Assured Estates Group Limited.</footer></body></html>`;
 async function shell(env, req, base) {
   const acct = /(?:^|;\s*)ae_in=1(?:;|$)/.test(req.headers.get("cookie") || "") ? "1" : "0";
   const key = base + "|" + acct, hit = SHELLS.get(key);
   if (hit && Date.now() - hit.at < 60000) return hit.html;
   if (env.SITE) {
     try {
-      const r = await env.SITE.fetch(new Request(base + "/register", { headers: { "user-agent": "assured-news", ...(acct === "1" ? { cookie: "ae_in=1" } : {}) } }));
+      const r = await env.SITE.fetch(new Request(base + SHELL_PAGE, { headers: { "user-agent": "assured-news", ...(acct === "1" ? { cookie: "ae_in=1" } : {}) } }));
       const html = r.ok ? await r.text() : "";
-      if (html.includes("<main") && html.includes("</main>")) { SHELLS.set(key, { at: Date.now(), html }); return html; }
+      // The main site sometimes answers with a heavy frame (all styles pasted in, no /_po2/ stylesheet link). That copy is
+      // used for this page but kept for 15 seconds only, so news pages return to the light frame quickly.
+      if (html.includes("<main") && html.includes("</main>")) { SHELLS.set(key, { at: Date.now() - (html.includes('rel="stylesheet" href="/_po2/') ? 0 : 45000), html }); return html; }
       console.log("shell: unexpected page", r.status);
     } catch (e) { console.log("shell fail", String(e)); }
   }
@@ -352,104 +366,189 @@ async function render(env, req, title, main, o = {}) {
   const canon = base + (o.path || new URL(req.url).pathname);
   const head = (index ? `<link rel="canonical" href="${esc(canon)}">\n` : '<meta name="robots" content="noindex">\n') +
     (o.desc ? `<meta name="description" content="${esc(o.desc)}">\n<meta property="og:title" content="${esc(o.ogTitle || title)}">\n<meta property="og:description" content="${esc(o.desc)}">\n<meta property="og:type" content="${o.article ? "article" : "website"}">\n<meta property="og:url" content="${esc(canon)}">\n<meta property="og:site_name" content="Assured Estates">\n` : "") +
-    (o.image ? `<meta property="og:image" content="${esc(o.image)}">\n<meta name="twitter:card" content="summary_large_image">\n` : "") +
+    `<meta property="og:image" content="${esc(o.image || base + "/og-share.jpg?v=ae2")}">\n<meta name="twitter:card" content="summary_large_image">\n` +
     `<link rel="alternate" type="application/rss+xml" title="Assured Estates property news" href="/news/feed.xml">\n` +
     (o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, "\\u003c")}</script>\n` : "");
   html = html.replace("</head>", () => head + "</head>");
   const a = html.indexOf("<main"), z = html.indexOf("</main>");
   if (a < 0 || z < 0) throw new Error("shell has no main");
-  html = html.slice(0, a) + `<main>${CSS}<div class="nw">${main}</div></main>` + html.slice(z + 7);
+  // Pages that are not for the public (previews, sign-up confirmations, "not found") do not carry the enquiry form.
+  const tail = o.noindex || o.status === 404 ? html.slice(z + 7).replace(FORM_BAND, "") : html.slice(z + 7);
+  html = html.slice(0, a) + `<main tabindex="-1" id="po2-main">${CSS}<div class="nw ${o.nx || "nx-a"}">${main}</div>${o.tailJs || ""}</main>` + tail;
   return new Response(html, { status: o.status || 200, headers: {
     "content-type": "text/html; charset=utf-8", "cache-control": o.noindex ? "no-store" : "public, max-age=300",
     "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", ...(index ? {} : { "x-robots-tag": "noindex" }) } });
 }
 
-// Site colours since 12 Dec 2026: navy #12213F, champagne #C9A66B, link navy #1E3A6E, cream #F6F3EC. Font comes from the site (Montserrat).
+// Site look since 20 Dec 2026: graphite #1E2328, steel blue #2F4558 (buttons, links), soft grey #F1F3F5, pale steel #EEF1F4, square corners.
+// Fonts come from the site: Inter for everything, set with !important by the site's own styles, so the few things here that
+// should be in the heading font (Gilda Display) have to say !important too. h1 and h2 get the heading font from the site.
 const CSS = `<style>
-.nw{--b:#12213F;--k:#1E3A6E;--c:#C9A66B;--i:#181A1F;--m:#5B5E66;--l:#E4DED1;--p:#F6F3EC;--bx:#E7EBF2;color:var(--i);line-height:1.6}
+.nw-sub{background:#fff;border:1px solid #D8DDE2;border-radius:0;padding:28px 32px;display:flex;gap:20px 36px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 24px;scroll-margin-top:100px}
+.nw-sub>div{flex:1 1 300px;min-width:0}.nw-sub h3{margin:0 0 6px;font-family:"Gilda Display",Georgia,"Times New Roman",serif!important;font-weight:400;font-size:25px;line-height:1.2;color:#1E2328}.nw-sub p{margin:0;color:#56606A;font-size:16px;line-height:1.5}
+.nw-sub form{flex:1 1 380px;min-width:0;display:flex;flex-wrap:wrap;gap:10px}
+.nw-sub input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #C6CDD4;border-radius:0;background:#fff;color:#1E2328}
+.nw-sub input[type=email]:focus{outline:0;border-color:#2F4558;box-shadow:0 0 0 3px rgba(47,69,88,.18)}
+.nw-sub small{flex:1 1 100%;color:#56606A;font-size:13px;line-height:1.5}.nw-sub small a{color:#2F4558}
+.nw-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.nw-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.nw-sub{padding:22px 20px;border-radius:0}.nw-sub .nw-btn{flex:1 1 100%}}
+.nw{--b:#1E2328;--k:#2F4558;--c:#2F4558;--i:#1E2328;--m:#56606A;--l:#D8DDE2;--p:#F1F3F5;--bx:#EEF1F4;--sf:"Gilda Display",Georgia,"Times New Roman",serif;color:var(--i);line-height:1.6}
+.nw h1,.nw h2,.nw h3.nw-sec,.nw-cta h3,.nw-up h3{font-family:var(--sf)!important;font-weight:400}
 .nw *{box-sizing:border-box}
 .nw a{color:var(--k)}
 .nw-w{max-width:1200px;margin:0 auto;padding:0 max(48px,env(safe-area-inset-left,0px))}
 .nw-n{max-width:780px;margin:0 auto;padding:0 24px}
 .nw-crumb{font-size:14px;color:var(--m);padding:22px 0 0}.nw-crumb a{color:var(--m)}.nw-crumb span{margin:0 8px}
-.nw-hero{padding:36px 0 28px}.nw-hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;font-weight:800;color:var(--b)}
+.nw-hero{padding:36px 0 28px}.nw-hero h1{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.012em;margin:0 0 14px;font-weight:400;color:var(--b)}
 .nw-hero p{font-size:18px;color:var(--m);max-width:720px;margin:0}
-.nw-k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
-.nw-lead{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;border:1px solid var(--l);border-radius:22px;padding:34px;margin:0 0 40px}
-.nw-lead h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+.nw-k{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
+.nw-lead{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;border:1px solid var(--l);border-radius:0;padding:34px;margin:0 0 40px}
+.nw-lead h2{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.012em;margin:8px 0 12px}
 .nw-lead h2 a{color:var(--i);text-decoration:none}.nw-lead p{margin:0 0 18px;color:var(--m);font-size:17px}
 .nw-hl{list-style:none;margin:0;padding:0;border-left:1px solid var(--l);padding-left:26px}
 .nw-hl li{padding:10px 0;border-bottom:1px solid var(--l)}.nw-hl li:last-child{border:0}
 .nw-hl a{color:var(--i);text-decoration:none;font-weight:600;font-size:16px;line-height:1.35;display:block}.nw-hl a:hover{color:var(--k)}
-.nw-hl small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m);margin-bottom:2px}
-.nw-btn{display:inline-block;background:var(--b);color:#fff!important;text-decoration:none!important;font-weight:700;padding:13px 22px;border-radius:12px;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.nw-btn.dark{background:var(--i)}.nw-btn.warn{background:#C2410C}.nw-btn.line{background:#fff;color:var(--i)!important;border:1px solid var(--l)}
-.nw-btn.gold{background:var(--c);color:var(--b)!important}
-.nw h3.nw-sec{font-size:24px;margin:0 0 14px;letter-spacing:-.01em;color:var(--b)}
-.nw-sechd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}.nw-sechd a{font-weight:700}
+.nw-hl small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:2px}
+.nw-btn{display:inline-block;background:var(--k);color:#fff!important;text-decoration:none!important;font-weight:600;padding:14px 22px;border-radius:0;border:1px solid var(--k);font-size:16px;cursor:pointer;font-family:inherit}
+.nw-btn.dark{background:var(--i);border-color:var(--i)}.nw-btn.warn{background:#C2410C;border-color:#C2410C}.nw-btn.line{background:#fff;color:var(--i)!important;border:1px solid var(--i)}
+.nw-btn.gold{background:#fff;border-color:#fff;color:var(--b)!important}
+.nw h3.nw-sec{font-size:28px;line-height:1.2;margin:0 0 14px;letter-spacing:-.012em;color:var(--b)}
+.nw-sechd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}.nw-sechd a{font-weight:600}
 .nw-arc{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.nw-arc a{display:block;background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px;text-decoration:none;color:var(--i);height:100%}
+.nw-arc a{display:block;background:#fff;border:1px solid var(--l);border-radius:0;padding:20px;text-decoration:none;color:var(--i);height:100%}
 .nw-arc a:hover{border-color:var(--b)}.nw-arc b{display:block;font-size:17px;line-height:1.3;margin-top:4px}
 .nw-arc .s{display:block;font-size:14.5px;color:var(--m);line-height:1.5;margin-top:8px}
-.nw-cta{background:var(--b);color:#fff;border-radius:22px;padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 56px}
-.nw-cta h3{margin:0 0 6px;font-size:24px;color:#fff}.nw-cta p{margin:0;color:#C9CFDC}.nw-cta .nw-btn.line{background:transparent;color:#fff!important;border-color:#5B6B8C}
+.nw-cta{background:var(--b);color:#fff;border-radius:0;padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 56px}
+.nw-cta h3{margin:0 0 6px;font-size:28px;line-height:1.2;color:#fff}.nw-cta p{margin:0;color:#C9D3DC}.nw-cta .nw-btn.line{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.5)}
 .nw-cta div:last-child{display:flex;gap:10px;flex-wrap:wrap}
-.nw-art h1{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.025em;margin:10px 0 12px;font-weight:800;color:var(--b)}
+.nw-art h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;letter-spacing:-.012em;margin:10px 0 12px;font-weight:400;color:var(--b)}
 .nw-meta{color:var(--m);font-size:15px;margin:0 0 18px}
 .nw-sum{font-size:19px;line-height:1.55;margin:0 0 22px}
-.nw-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:0 0 24px;background:var(--bx)}
+.nw-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;margin:0 0 24px;background:var(--bx)}
 .nw-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
-.nw-toc a{display:inline-block;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--l);border-radius:999px;padding:6px 13px;color:var(--i);text-decoration:none}
-.nw-tocl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin:0 0 8px}
+.nw-toc a{display:inline-block;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--l);border-radius:0;padding:6px 13px;color:var(--i);text-decoration:none}
+.nw-tocl{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin:0 0 8px}
 .nw-st{border-top:1px solid var(--l);padding:30px 0 8px;scroll-margin-top:110px}
-.nw-st h2{font-size:clamp(22px,2.8vw,28px);line-height:1.22;letter-spacing:-.015em;margin:6px 0 12px;color:var(--b)}
+.nw-st h2{font-size:clamp(24px,3vw,30px);line-height:1.22;letter-spacing:-.012em;margin:6px 0 12px;color:var(--b)}
 .nw-st h3{font-size:19px;line-height:1.3;margin:20px 0 6px}
 .nw-st p{font-size:17px;margin:0 0 14px}
 .nw-st ul,.nw-st ol{margin:0 0 16px;padding-left:22px}.nw-st li{font-size:17px;margin:0 0 8px}
 .nw-st ol.nw-steps{list-style:none;padding:0;counter-reset:s}
 .nw-st ol.nw-steps li{counter-increment:s;position:relative;padding:2px 0 2px 46px;margin:0 0 14px}
-.nw-st ol.nw-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-.nw-you{background:#fff;border:1px solid var(--l);border-left:5px solid var(--c);border-radius:14px;padding:16px 20px;margin:6px 0 16px}
-.nw-you b{display:block;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;color:var(--b)}.nw-you p{margin:0;font-size:16.5px}
+.nw-st ol.nw-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.nw-you{background:var(--bx);border:0;border-left:3px solid var(--c);border-radius:0;padding:16px 20px;margin:6px 0 16px}
+.nw-you b{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--b)}.nw-you p{margin:0;font-size:16.5px}
 .nw-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 26px}
-.nw-fact{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px 16px}
-.nw-fact b{display:block;font-size:24px;line-height:1.15;color:var(--b);letter-spacing:-.01em}
+.nw-fact{background:#fff;border:1px solid var(--l);border-radius:0;padding:14px 16px}
+.nw-fact b{display:block;font-family:var(--sf)!important;font-weight:400;font-size:25px;line-height:1.15;color:var(--b);letter-spacing:-.01em}
 .nw-fact span{display:block;font-size:14px;line-height:1.35;margin-top:5px}
 .nw-fact small{display:block;font-size:12px;color:var(--m);line-height:1.35;margin-top:5px}
-.nw-tw{margin:0 0 18px;border:1px solid var(--l);border-radius:14px;background:#fff;overflow:hidden}
+.nw-tw{margin:0 0 18px;border:1px solid var(--l);border-radius:0;background:#fff;overflow:hidden}
 .nw-t{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
-.nw-t th{background:var(--b);color:#fff;text-align:left;padding:11px 12px;font-weight:700;font-size:14px}
+.nw-t th{background:var(--b);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .nw-t td{padding:11px 12px;border-top:1px solid var(--l);vertical-align:top}
 .nw-t td:first-child{font-weight:700}
 .nw-faq h3{color:var(--i)}
 .nw-st .nw-rel{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nw-st .nw-rel li{margin:0}.nw-rel a{display:block;height:100%;background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px 16px;font-weight:600;font-size:15.5px;text-decoration:none;color:var(--i)}
+.nw-st .nw-rel li{margin:0}.nw-rel a{display:block;height:100%;background:#fff;border:1px solid var(--l);border-radius:0;padding:12px 16px;font-weight:600;font-size:15.5px;text-decoration:none;color:var(--i)}
 .nw-rel a:hover{border-color:var(--b)}
 .nw-src{font-size:14px;color:var(--m);margin:0 0 10px}.nw-src a{color:var(--m);text-decoration:underline}
 .nw-srcl{font-size:14px;color:var(--m);padding-left:20px;margin:0 0 10px}.nw-srcl li{font-size:14px;margin:0 0 4px}.nw-srcl a{color:var(--m)}
-.nw-up{background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px 24px;margin:24px 0}
-.nw-up h3{margin:0 0 8px;font-size:20px}.nw-up ul{margin:0;padding-left:20px}.nw-up li{margin:4px 0}
+.nw-up{background:#fff;border:1px solid var(--l);border-radius:0;padding:20px 24px;margin:24px 0}
+.nw-up h3{margin:0 0 8px;font-size:24px;line-height:1.2}.nw-up ul{margin:0;padding-left:20px}.nw-up li{margin:4px 0}
 .nw-note{font-size:14px;color:var(--m);border-top:1px solid var(--l);padding-top:16px;margin:30px 0}
 .nw-pn{display:flex;justify-content:space-between;gap:16px;margin:0 0 36px;font-weight:600}
-.nw-banner{background:#FFF4E5;border:1px solid #F5C27A;border-radius:14px;padding:16px 20px;margin:22px 0 0}
+.nw-banner{background:#FFF4E5;border:1px solid #F5C27A;border-radius:0;padding:16px 20px;margin:22px 0 0}
 .nw-banner form,.nw-banner .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.nw-box{background:#fff;border:1px solid var(--l);border-radius:18px;padding:30px;margin:40px 0 60px}
-.nw-box h1{font-size:30px;margin:0 0 10px;line-height:1.15}
-.nw-empty{background:#fff;border:1px solid var(--l);border-radius:18px;padding:30px;margin:0 0 40px;color:var(--m)}
+.nw-box{background:#fff;border:1px solid var(--l);border-radius:0;padding:30px;margin:40px 0 60px}
+.nw-box h1{font-size:34px;margin:0 0 10px;line-height:1.15}
+.nw-empty{background:#fff;border:1px solid var(--l);border-radius:0;padding:30px;margin:0 0 40px;color:var(--m)}
+.nw-bars ul,.nw-st .nw-bars ul{list-style:none;padding:0;margin:0 0 10px}
+.nw-st .nw-bars li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;margin:0 0 14px;font-size:16px;line-height:1.35}
+.nw-bars .n a{color:inherit;text-decoration:none}.nw-bars .n a:hover{text-decoration:underline}
+.nw-bars .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.nw-bars .v small{font-weight:400;font-size:13.5px;color:#56606A;margin-left:8px}
+.nw-bars .t{grid-column:1/-1;display:block;height:12px;background:#F4EFE8}.nw-bars .t i{display:block;height:12px;background:#23262B;border-radius:0 4px 4px 0}
+.nw-bars .hi .t i{background:#F47B20}
+.nw-st .nw-bars h3{margin:0 0 12px;font-size:19px}.nw-st .nw-cap{font-size:13.5px;line-height:1.45;color:#56606A;margin:0 0 18px}
+.nw-two{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;margin:0 0 8px}
+.nw-big{gap:12px;margin:4px 0 12px}.nw-big>div{background:#F7F3ED;padding:20px 22px}.nw-big>.hi{background:#23262B;color:#fff}
+.nw-big b{display:block;font-family:Fraunces,Georgia,serif!important;font-weight:500;font-size:clamp(28px,5vw,42px);line-height:1.1}.nw-big span{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+@media (max-width:600px){.nw-two:not(.nw-big){grid-template-columns:1fr}.nw-big{gap:8px}.nw-big>div{padding:16px 14px}}
 @media (max-width:900px){.nw-lead{grid-template-columns:1fr;padding:24px}.nw-hl{border-left:0;padding-left:0;border-top:1px solid var(--l)}.nw-arc{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.nw-w{padding:0 18px}.nw-n{padding:0 18px}.nw-hero{padding:22px 0 18px}.nw-hero p{font-size:17px}.nw-lead{border-radius:18px;padding:20px}
-.nw-arc{grid-template-columns:1fr}.nw-cta{padding:24px;border-radius:18px}.nw-cta div:last-child{width:100%}.nw-cta .nw-btn{flex:1;text-align:center;white-space:nowrap;padding:13px 12px;font-size:15px}
+@media (max-width:600px){.nw-w{padding:0 18px}.nw-n{padding:0 18px}.nw-hero{padding:22px 0 18px}.nw-hero p{font-size:17px}.nw-lead{border-radius:0;padding:20px}
+.nw-arc{grid-template-columns:1fr}.nw-cta{padding:24px;border-radius:0}.nw-cta div:last-child{width:100%}.nw-cta .nw-btn{flex:1;text-align:center;white-space:nowrap;padding:13px 12px;font-size:15px}
 .nw-sum{font-size:17.5px}.nw-st p,.nw-st li{font-size:16.5px}.nw-toc{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}.nw-toc li{flex:none}.nw-pn{flex-direction:column}
-.nw-img{border-radius:14px;aspect-ratio:3/2}.nw-facts{grid-template-columns:1fr 1fr;gap:10px}.nw-fact{padding:12px 13px}.nw-fact b{font-size:20px}.nw-st .nw-rel{grid-template-columns:1fr}
+.nw-img{border-radius:0;aspect-ratio:3/2}.nw-facts{grid-template-columns:1fr 1fr;gap:10px}.nw-fact{padding:12px 13px}.nw-fact b{font-size:21px}.nw-st .nw-rel{grid-template-columns:1fr}
 .nw-t thead{display:none}.nw-t,.nw-t tbody,.nw-t tr,.nw-t td{display:block;width:100%}.nw-t tr{padding:12px 14px;border-top:1px solid var(--l)}.nw-t tr:first-child{border-top:0}
 .nw-t td{border:0;padding:3px 0}.nw-t td:first-child{font-size:16.5px;color:var(--b);padding-bottom:6px}.nw-t td:not(:first-child)::before{content:attr(data-h);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m)}}
+.nw-toc::-webkit-scrollbar{display:none}
+.nw .nw-rh{margin:30px 0 36px;padding:20px 22px 18px;border:1px solid #d5dce3;border-radius:12px;background:#f6f8fa;max-width:780px;box-sizing:border-box}
+.nw-rh *{visibility:hidden}
+.nw-rh .ae-nr-k{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.nw-rh .ae-nr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nw-rh .ae-nr-t{border:1px solid #e1e6eb;border-radius:10px;padding:14px 16px 13px}
+.nw-rh .ae-nr-t b{display:block;font-size:30px;line-height:1.1;font-weight:600;margin:0 0 8px}
+.nw-rh .ae-nr-t span{display:block;font-size:15px;line-height:1.4}
+.nw-rh .ae-nr-t small{display:block;font-size:13px;line-height:1.45;margin-top:3px}
+.nw-rh .ae-nr-f{font-size:13px;line-height:1.55;margin:16px 0 0}
+@media (max-width:640px){.nw .nw-rh{padding:16px 16px 14px;margin:24px 0 30px}.nw-rh .ae-nr-g{grid-template-columns:1fr;gap:10px}.nw-rh .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}.nw-rh .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}.nw-rh .ae-nr-t span,.nw-rh .ae-nr-t small{grid-column:2;margin:0}}
+#ae-news-rate:not([hidden])+.nw-rh{display:none}
 </style>`;
 
+// ---------- photos and the "Rates today" space, sent in the first HTML ----------
+// Until 23 Dec 2026 the main site's shared script (/_po2/b1sdwxs0..., "News pages come from the news Worker") added the
+// photos and the classes nx / nx-a after the page had been drawn, and the data script (/ae-data/site.js) then pushed the
+// "Rates today" box in under the intro, so the text jumped. The photos are now printed here, chosen exactly as that
+// script chooses them (same table, same order), and the wrapper carries nx or nx-a from the start, which makes the script
+// leave the page alone. IF THE PHOTO TABLE IN THAT SCRIPT CHANGES, CHANGE IT HERE TOO.
+const NX_P = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5", terrace: "1562235366-71082ae38803", estate: "1642799829852-4049c0a74d97", newroad: "1703634869882-a5743664565a", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", green2: "1716318984742-99284700aea7", brum1: "1741846562658-833add670241", brum2: "1784641337381-c51243c1e36c", brum3: "1610818648166-c25a926453fb", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729" };
+const NX_T = [[/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"], [/birmingham/i, "birmingham"], [/solihull/i, "solihull"], [/coventry/i, "coventry"], [/wolverhampton/i, "wolverhampton"], [/walsall/i, "walsall"], [/lichfield/i, "lichfield"], [/sutton/i, "sutton"], [/leamington/i, "leamington"], [/warwick/i, "warwick"], [/stafford/i, "staffordshire"],
+  [/auction/i, "row"], [/landlord|rent|let/i, "terrace"], [/mortgage|lend/i, "keys"], [/interest|rate|bank/i, "doors"], [/price/i, "brickst"], [/market|survey/i, "aerial"], [/rule|law|tax|budget/i, "door"]];
+const NX_R = ["estate", "bay", "doors2", "newroad", "terrace", "row", "culdesac", "brum2", "green2"];
+export const nxKey = (t, n) => { for (const [re, k] of NX_T) if (re.test(t)) return k; return NX_R[(n || 0) % NX_R.length]; };
+// The photo host is asked for the size drawn: each kind of photo says how wide its box is (sizes) and offers a list of
+// widths. No width and height attributes: the site's styles hold the space with aspect-ratio.
+const NX_KIND = {
+  lead: { ws: [800, 1200, 1600, 2000], src: 1200, sizes: "(max-width:900px) 100vw, 600px" },                      // big photo beside the lead story on /news
+  top: { ws: [640, 960, 1280, 1600, 2000], src: 1280, sizes: "(max-width:780px) 100vw, 732px" },                  // photo at the top of an edition
+  hl: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:900px) 46vw, 360px", lazy: true },           // "In this week's news": two to a row on phones
+  card: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:600px) 100vw, (max-width:900px) 46vw, 360px", lazy: true }, // guide and edition cards
+};
+export function nxImg(k, cls, kind, eager) {
+  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + NX_P[k] + "?q=72&auto=format&fit=crop&w=";
+  return `<img class="${cls}" alt="" sizes="${o.sizes}" srcset="${o.ws.map((w) => `${esc(u + w)} ${w}w`).join(", ")}" src="${esc(u + o.src)}"${o.lazy && !eager ? ' loading="lazy"' : ""}${kind === "lead" || kind === "top" ? ' fetchpriority="high"' : ""}>`;
+}
+// A guide's own photo (the address in its file): the same picture at smaller widths for smaller screens. Only for the
+// photo host's addresses that carry w= (and h=, which is scaled with it); any other address is used as it is.
+export function ownImgSet(url) {
+  const m = /^https:\/\/images\.unsplash\.com\/[^?\s]+\?(?:[^\s]*&)?w=(\d+)(?:&|$)/.exec(url);
+  if (!m) return "";
+  const w0 = +m[1], h = /[?&]h=(\d+)(?:&|$)/.exec(url);
+  const at = (w) => url.replace(/([?&])w=\d+/, "$1w=" + w).replace(/([?&])h=\d+/, (x, a) => a + "h=" + Math.round((+h[1] * w) / w0));
+  const ws = [640, 960, 1280].filter((w) => w < w0);
+  if (!ws.length) return "";
+  return ` srcset="${[...ws.map((w) => `${esc(at(w))} ${w}w`), `${esc(url)} ${w0}w`].join(", ")}" sizes="(max-width:780px) 100vw, 732px"`;
+}
+// The space for the "Rates today" box. The data script adds the real box straight after the intro paragraph once the
+// rates have arrived; this holder sits in the same place with the same shape (same words, hidden, so the lines wrap the
+// same at every width) and gives way the moment the real box shows. It is printed only on pages the data script would
+// add the box to (the news front page and editions whose text talks about rates): keep RATE_RE the same as its test.
+// If the real box never comes (the rates could not be fetched), the holder is taken away a few seconds after loading.
+const RATE_RE = /interest rate|base rate|bank rate|bank of england|mortgage rate/i;
+const textOf = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const rhTile = (b, s, sm) => `<div class="ae-nr-t"><b>${b}</b><span>${s}</span><small>${sm}</small></div>`;
+// The mortgage tiles name the month of the figures, which runs about six weeks behind today: the holder uses the same
+// kind of words so its lines break where the real ones do.
+const rateHoldHtml = (now = Date.now()) => { const mo = new Date(now - 45 * DAY).toLocaleDateString("en-GB", { ...LON, month: "long", year: "numeric" }) + ", 75% loan to value";
+  return `<div class="ae-nr nw-rh" aria-hidden="true"><div class="ae-nr-k">Rates today</div><div class="ae-nr-g">${rhTile("0%", "Bank of England base rate", "Since the last decision") + rhTile("0%", "Typical 2-year fixed mortgage", mo) + rhTile("0%", "Typical 5-year fixed mortgage", mo)}</div><div class="ae-nr-f">Next Bank of England decision: to be confirmed. Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div></div><noscript><style>.nw-rh{display:none}</style></noscript>`; };
+const rateHold = (html) => (RATE_RE.test(textOf(html)) ? rateHoldHtml() : "");
+const RATE_JS = `<script>(function(){var h=document.querySelector(".nw-rh");if(!h)return;function go(){setTimeout(function(){var b=document.getElementById("ae-news-rate");if(!b||b.hidden)h.remove()},6000)}if(document.readyState==="complete")go();else addEventListener("load",go)})();</script>`;
+
 // ---------- pages ----------
-const crumb = (items) => `<nav class="nw-crumb">${items.map(([t, h]) => (h ? `<a href="${h}">${esc(t)}</a>` : `<span style="margin:0;color:#181A1F">${esc(t)}</span>`)).join("<span>/</span>")}</nav>`;
+const crumb = (items) => `<nav class="nw-crumb" aria-label="Breadcrumb">${items.map(([t, h]) => (h ? `<a href="${h}">${esc(t)}</a>` : `<span style="margin:0;color:#1E2328">${esc(t)}</span>`)).join("<span>/</span>")}</nav>`;
 const weekLabel = (ed) => `Week ending ${longDate(ed.week_ending)}`;
 const ctaBox = (h, p) => `<div class="nw-cta"><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>
-<div><a class="nw-btn gold" href="/sell">Free valuation</a><a class="nw-btn line" href="${WA}">WhatsApp us</a></div></div>`;
+<div><a class="nw-btn gold" href="/sell#form">Free valuation</a><a class="nw-btn line" href="${WA}">WhatsApp us</a></div></div>`;
 const cta = ctaBox("Thinking of selling?", "Get a free, no-obligation valuation from a local agent who answers on WhatsApp.");
 const ORG = { "@type": "Organization", name: "Assured Estates", url: "https://assuredestates.co.uk" };
 const ORG_FULL = { "@type": "RealEstateAgent", "@id": "https://assuredestates.co.uk/#organization", name: "Assured Estates", url: "https://assuredestates.co.uk", telephone: "+44 121 815 0208", email: "enquiries@assuredestates.co.uk" };
@@ -472,7 +571,17 @@ const words = (a) => [a.summary, ...a.sections.flatMap((s) => [s.heading, ...s.b
   .join(" ").split(/\s+/).filter(Boolean).length;
 const short = (t) => (t.length > 44 ? t.slice(0, 42).replace(/\s+\S*$/, "") + "…" : t);
 
+// Weekly market report: bar charts and pairs of big figures. A block that has them also carries a plain
+// p or list saying the same thing, which is what older code (and the word count) uses.
+const isBars = (c) => c && Array.isArray(c.rows) && c.rows.length > 0 && c.rows.every((r) => r && typeof r.label === "string" && typeof r.text === "string" && Number.isFinite(r.value));
+function barChart(c) {
+  const top = Number.isFinite(c.max) ? c.max : Math.max(...c.rows.map((r) => r.value));
+  const name = (r) => (/^\/(?!\/)[a-z0-9\-/]*$/.test(r.href || "") ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label));
+  return `<div class="nw-bars">${c.title ? `<h3>${esc(c.title)}</h3>` : ""}<ul>${c.rows.map((r) => `<li${r.hi ? ' class="hi"' : ""}><span class="n">${name(r)}</span><span class="v">${esc(r.text)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span><span class="t" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, Math.round(1000 * r.value / top) / 10))}%"></i></span></li>`).join("")}</ul>${c.note ? `<p class="nw-cap">${esc(c.note)}</p>` : ""}</div>`;
+}
 function block(b) {
+  if (Array.isArray(b.bars) && b.bars.length && b.bars.every(isBars)) return b.bars.length > 1 ? `<div class="nw-two">${b.bars.map(barChart).join("")}</div>` : barChart(b.bars[0]);
+  if (Array.isArray(b.stats) && b.stats.length) return `<div class="nw-two nw-big">${b.stats.map((x) => `<div${x.hi ? ' class="hi"' : ""}><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>${b.note_text ? `<p class="nw-cap">${esc(b.note_text)}</p>` : ""}`;
   if (b.p) return `<p>${inline(b.p)}</p>`;
   if (b.list) return `<ul>${b.list.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
   if (b.steps) return `<ol class="nw-steps">${b.steps.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
@@ -488,25 +597,34 @@ function articleHtml(row, banner = "") {
   const a = row.art;
   const pubDay = row.published_at ? msDay(row.published_at) : null;
   const modDay = row.published_at && row.updated_at && row.updated_at - row.published_at > DAY ? msDay(row.updated_at) : null;
-  const mins = Math.max(2, Math.round(words(a) / 220));
+  const mins = Math.max(a.report ? 1 : 2, Math.round(words(a) / 220));
   const facts = a.key_facts && a.key_facts.length ? `<div class="nw-facts">${a.key_facts.map((f) => `<div class="nw-fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div>`).join("")}</div>` : "";
   const secs = a.sections.map((s, i) => ({ ...s, _id: secId(s, i) }));
-  const toc = secs.length > 3 ? `<p class="nw-tocl">In this guide</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
+  const toc = secs.length > 3 && !a.report ? `<p class="nw-tocl">In this guide</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
   const body = secs.map((s) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>`).join("");
   const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
-  const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>Related guides</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
+  const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>${a.report ? "More to explore" : "Related guides"}</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
   const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
   const area = a.area || "Staffordshire and the Midlands";
   return `<div class="nw-n">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", "/news/guides"], [short(a.title), ""]])}${banner}
-<article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Local guide · ${esc(area)}</span><h1>${esc(a.title)}</h1>
+<article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(a.report ? a.category : "Local guide")} · ${esc(area)}</span><h1>${esc(a.title)}</h1>
 <p class="nw-meta">By the Assured Estates team${pubDay ? ` · Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` · Updated ${esc(longDate(modDay))}` : ""} · ${mins} min read</p>
 <p class="nw-sum">${inline(a.summary)}</p>
-${a.image ? `<img class="nw-img" src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager">` : ""}
-${facts}${toc}${body}${faq}${rel}${src}
-<p class="nw-note">This guide is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
-</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the West Midlands"}?`, "Get a free, no-obligation valuation within one working day. Our fee is 1.2% including VAT, only when you sell, with nothing to pay upfront.")}</div>`;
+${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
+${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${rel}${src}
+<p class="nw-note">This ${a.report ? "report" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
+</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
 }
 
+// The one-page PDF of a weekly market report (reports/<slug>.pdf beside index.json). /news/market-report.pdf is always the
+// newest published one: the header button on every page points there. Nothing published yet: the News page.
+async function reportPdf(env, req, slug) {
+  const row = slug ? await getArt(env, slug) : (await publishedArts(env)).find((x) => x.art.report);
+  if (!row || row.status !== "published" || !row.art.report) return slug ? notFound(env, req) : Response.redirect(origin(env, req) + "/news", 302);
+  const file = await fetch(env.FEED_URL.replace(/[^/]*$/, "") + "reports/" + row.slug + ".pdf", { headers: { "user-agent": "assured-news" }, cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!file.ok) return Response.redirect(origin(env, req) + "/news/" + row.slug, 302);
+  return new Response(file.body, { headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="assured-estates-${row.slug}.pdf"`, "cache-control": "public, max-age=300", "x-robots-tag": "noindex" } });
+}
 async function articlePage(env, req, slug) {
   const url = new URL(req.url);
   const row = await getArt(env, slug);
@@ -535,21 +653,26 @@ async function articlePage(env, req, slug) {
   return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld });
 }
 
-const guideCards = (rows) => `<ul class="nw-arc">${rows.map((r) => `<li><a href="/news/${r.slug}"><span class="nw-k">${esc(r.art.area || r.art.category || "Local guide")}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span></a></li>`).join("")}</ul>`;
+// eager: how many of the first cards are on the first screen (their photos are not left until the reader scrolls).
+const guideCards = (rows, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => { const k = r.art.area || r.art.category || "Local guide"; return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span></a></li>`; }).join("")}</ul>`;
 
 async function indexPage(env, req) {
   const [eds, arts] = await Promise.all([published(env), publishedArts(env)]);
   const [latest, ...older] = eds;
-  const lead = latest ? `<section class="nw-lead"><div><span class="nw-k">Latest · ${esc(weekLabel(latest.ed))}</span>
+  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg("street", "nx-img", "lead")}</a><div><span class="nw-k">Latest · ${esc(weekLabel(latest.ed))}</span>
 <h2><a href="/news/${latest.id}">${esc(latest.ed.title)}</a></h2><p>${esc(latest.ed.summary)}</p><a class="nw-btn" href="/news/${latest.id}">Read this week's news</a></div>
-<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}"><small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>`
+<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(nxKey(s.category, 0), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>`
     : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
   const guides = arts.length ? `<div class="nw-sechd"><h3 class="nw-sec">Local guides</h3>${arts.length > 6 ? `<a href="/news/guides">All ${arts.length} local guides</a>` : ""}</div>${guideCards(arts.slice(0, 6))}` : "";
-  const arc = older.length ? `<h3 class="nw-sec">Earlier editions</h3><ul class="nw-arc">${older.map((r) => `<li><a href="/news/${r.id}"><span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
-  const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", ""]])}
-<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p></div>
-${lead}${guides}${arc}${cta}</div>`;
-  return render(env, req, "UK property news, updated weekly | Assured Estates", main, { path: "/news",
+  const shown = guides ? Math.min(arts.length, 6) : 0; // the shared script counted the guide cards and these cards as one list
+  const arc = older.length ? `<h3 class="nw-sec">Earlier editions</h3><ul class="nw-arc">${older.map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
+  const rest = `${lead}${guides}${arc}${SUB_BOX}${cta}</div>`;
+  const hero = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", ""]])}
+<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>UK property news</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p>`;
+  const hold = rateHold(hero + rest);
+  const main = `${hero}${hold}</div>
+${rest}`;
+  return render(env, req, "UK property news, updated weekly | Assured Estates", main, { path: "/news", nx: "nx", tailJs: hold ? RATE_JS : "",
     desc: "Our weekly round-up of UK property news: house prices, mortgage rates, new rules and auctions, and what they mean for sellers in Staffordshire and the Midlands.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "UK property news", publisher: ORG } });
 }
@@ -559,9 +682,9 @@ async function guidesPage(env, req) {
   const base = origin(env, req);
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
-${arts.length ? guideCards(arts) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
+${arts.length ? guideCards(arts, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
 <p style="margin:0 0 40px">Looking for more? We also have <a href="/guides">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
-  return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, { path: "/news/guides",
+  return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, { path: "/news/guides", nx: "nx",
     desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the Midlands: prices, timings, costs and checks.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Local property guides", publisher: ORG,
       hasPart: arts.slice(0, 50).map((r) => ({ "@type": "Article", headline: r.art.title, url: `${base}/news/${r.slug}` })) } });
@@ -575,15 +698,17 @@ ${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
 <div class="nw-you"><b>What it means for you</b><p>${esc(s.for_you)}</p></div>
 <p class="nw-src">Source${s.sources.length > 1 ? "s" : ""}: ${s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date && ID_RE.test(x.date) ? ` (${shortDate(x.date)})` : ""}`).join("; ")}</p></section>`).join("");
   const up = ed.coming_up && ed.coming_up.length ? `<div class="nw-up"><h3>Coming up</h3><ul>${ed.coming_up.map((c) => `<li>${c.date && ID_RE.test(c.date) ? `<b>${esc(shortDate(c.date))}:</b> ` : ""}${esc(c.text)}</li>`).join("")}</ul></div>` : "";
+  const body = `<p class="nw-sum">${esc(ed.summary)}</p>
+${nxImg(nxKey(ed.title, 0), "nw-img nx-top", "top")}
+<ul class="nw-toc">${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}">${esc(s.category)}</a></li>`).join("")}</ul>
+${stories}${up}`;
   const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
   return `<div class="nw-n">${crumb([["Home", "/"], ["Property news", "/news"], [weekLabel(ed), ""]])}${banner}
 <article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Property news · ${esc(weekLabel(ed))}</span><h1>${esc(ed.title)}</h1>
-<p class="nw-meta">By the Assured Estates team${pubDay ? ` · Published ${esc(longDate(pubDay))}` : ""}</p>
-<p class="nw-sum">${esc(ed.summary)}</p>
-<ul class="nw-toc">${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}">${esc(s.category)}</a></li>`).join("")}</ul>
-${stories}${up}
+<p class="nw-meta">By the Assured Estates team${pubDay ? ` · Published ${esc(longDate(pubDay))}` : ""}</p>${banner ? "" : rateHold(`${ed.title} ${body} ${SUB_BOX} ${cta}`)}
+${body}
 <p class="nw-note">This round-up is general information, not financial, mortgage or tax advice. Figures come from the sources linked and were correct when we wrote it. Please speak to a qualified adviser about your own circumstances.</p></article>
-${pn}</div><div class="nw-w">${cta}</div>`;
+${pn}</div><div class="nw-w">${SUB_BOX}${cta}</div>`;
 }
 
 async function editionPage(env, req, id) {
@@ -603,7 +728,7 @@ async function editionPage(env, req, id) {
   const i = eds.findIndex((r) => r.id === id);
   const pubIso = new Date(row.published_at).toISOString();
   return render(env, req, `${row.ed.title} | Property news | Assured Estates`, editionHtml(row, eds[i + 1], eds[i - 1]), {
-    path: "/news/" + id, desc: row.ed.summary, article: true,
+    path: "/news/" + id, desc: row.ed.summary, article: true, tailJs: RATE_JS,
     ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: row.ed.title.slice(0, 110), description: row.ed.summary,
       datePublished: pubIso, dateModified: new Date(modified(row)).toISOString(), author: ORG, publisher: ORG,
       mainEntityOfPage: `${origin(env, req)}/news/${id}` } });
@@ -658,6 +783,131 @@ async function reviewPage(env, req, id) {
   return box("On hold", `<b>${esc(title)}</b> won't go on the website. Tell Claude in the project what to change, or use Publish now in the email when you're happy.`);
 }
 
+// ---------- property news by email ----------
+// People sign up on /news, press a button in a confirmation email (so nobody can be signed up by someone else),
+// and can stop from a link in every email. Each new edition is sent to the list by the hourly run, a batch at a time.
+const SUB_PATHS = new Set(["/news/subscribe", "/news/subscribe/confirm", "/news/unsubscribe"]);
+const SUB_BATCH = 25;            // emails per hourly run
+const SUB_FRESH = 3 * DAY;       // an edition is only emailed in its first three days
+const SUB_HOURLY = 40;           // confirmation emails per hour, across everyone
+// Privacy notice (22 Dec 2026): "Weekly news sign-ups that aren't confirmed within 30 days are deleted." A sign-up still
+// waiting for its button press is deleted once both its first sign-up (created_at) and its latest confirmation email
+// (mail_at; 0 when that email could not be sent) are more than 30 days old, so asking again starts a fresh 30 days.
+// This runs on every sign-up, confirm and unsubscribe request (before the row is read, so an old link can't confirm
+// it) and in the existing hourly run, so it also happens when nobody signs up. No extra Cron Trigger is needed.
+const SUB_PENDING_MAX = 30 * DAY;
+export async function dropUnconfirmed(env, now = Date.now()) {
+  const r = await env.DB.prepare("DELETE FROM nw_subs WHERE status = 'pending' AND MAX(COALESCE(created_at, 0), COALESCE(mail_at, 0)) < ?")
+    .bind(now - SUB_PENDING_MAX).run();
+  return (r && r.meta && r.meta.changes) || 0;
+}
+// Privacy notice (22 Dec 2026): "When you unsubscribe, we keep only a note that you've unsubscribed, so we don't email
+// you again." An unsubscribed row keeps only the address, status 'off' and when (off_at); the unsubscribe itself clears
+// the rest, and the hourly run clears it from rows that were unsubscribed before this change (no-op once done).
+const SUB_OFF_CLEAR = "created_at = NULL, mail_at = NULL, confirmed_at = NULL, last_sent = NULL";
+export async function trimUnsubscribed(env) {
+  const r = await env.DB.prepare(`UPDATE nw_subs SET ${SUB_OFF_CLEAR} WHERE status = 'off' AND (created_at IS NOT NULL OR mail_at IS NOT NULL OR confirmed_at IS NOT NULL OR last_sent IS NOT NULL)`).run();
+  return (r && r.meta && r.meta.changes) || 0;
+}
+const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const b64u = (t) => btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (t) => { try { return atob(String(t || "").replace(/-/g, "+").replace(/_/g, "/")); } catch (e) { return ""; } };
+const subLink = async (env, base, path, act, email) => `${base}${path}?e=${b64u(email)}&k=${await sign(env, act + ":" + email)}`;
+const SUB_BOX = `<section class="nw-sub" id="email"><div><h3>Get the property news by email</h3><p>One email a week with our round-up. You can stop it at any time from a link in every email.</p></div>
+<form method="post" action="/news/subscribe"><label class="nw-vh" for="nw-e">Your email address</label><input id="nw-e" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="Your email address"><input class="nw-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="nw-btn" type="submit">Sign me up</button>
+<small>We'll email you our weekly property news. Unsubscribe any time. See our <a href="/privacy">privacy notice</a>.</small></form></section>`;
+const SUB_LEGAL = "Assured Estates is a trading name of Assured Estates Group Limited, registered in England and Wales, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+const subWrap = (inner, foot) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#23262B;max-width:560px;margin:0 auto;padding:24px">
+<p style="margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #E2DDD6;line-height:1.3;color:#23262B"><span style="font-size:18px;font-weight:bold;letter-spacing:5px">ASSURED</span><br><span style="font-size:15px;letter-spacing:8.4px">ESTATES</span></p>
+${inner}
+<p style="font-size:13px;color:#5C6067;line-height:1.5;margin:24px 0 0;border-top:1px solid #E2DDD6;padding-top:14px">${foot}</p>
+<p style="font-size:12px;color:#5C6067;line-height:1.5;margin:10px 0 0">${SUB_LEGAL}</p></div>`;
+async function confirmEmail(env, base, email) {
+  const link = await subLink(env, base, "/news/subscribe/confirm", "sub", email);
+  return { to: email, subject: "Confirm your email for our weekly property news",
+    text: `Thanks for asking for our weekly property news.\n\nPlease confirm your email address here:\n${link}\n\nIf you didn't ask for this, ignore this email and you won't hear from us again.\n\nAssured Estates\n${SUB_LEGAL}`,
+    html: subWrap(`<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px;color:#23262B">Please confirm your email address</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">Thanks for asking for our weekly property news. Press the button to confirm that this is your email address.</p>
+<p style="margin:0">${mailBtn("Confirm my email", link, "#F47B20")}</p>`, "If you didn't ask for this, ignore this email and you won't hear from us again.") };
+}
+async function editionEmail(env, base, row, email) {
+  const ed = row.ed, read = `${base}/news/${row.id}`, stop = await subLink(env, base, "/news/unsubscribe", "unsub", email);
+  return { to: email, subject: ed.title,
+    text: `${ed.title}\n\n${ed.summary}\n\n${ed.stories.map((x) => "- " + x.headline).join("\n")}\n\nRead it: ${read}\n\nYou asked for this weekly email on assuredestates.co.uk. To stop it: ${stop}\n\nAssured Estates, 0121 815 0208\n${SUB_LEGAL}`,
+    html: subWrap(`<p style="font-size:12px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#5C6067;margin:0 0 8px">Property news · ${esc(weekLabel(ed))}</p>
+<h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px;color:#23262B">${esc(ed.title)}</h1>
+<p style="font-size:16px;line-height:1.55;margin:0 0 18px">${esc(ed.summary)}</p>
+${ed.stories.map((x) => `<p style="font-size:16px;line-height:1.45;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #E2DDD6"><span style="font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;color:#5C6067">${esc(x.category)}</span><br><a href="${read}#${esc(x.slug)}" style="color:#23262B;font-weight:bold;text-decoration:none">${esc(x.headline)}</a></p>`).join("")}
+<p style="margin:18px 0 0">${mailBtn("Read this week's news", read, "#F47B20")}</p>
+<p style="font-size:15px;line-height:1.55;margin:8px 0 0">Thinking of selling? <a href="${base}/register" style="color:#B4500B">Book a free valuation</a> or call 0121 815 0208.</p>`,
+      `You asked for this weekly email on assuredestates.co.uk. <a href="${stop}" style="color:#B4500B">Stop these emails</a>.`) };
+}
+async function mailSubscribers(env, base, now) {
+  const row = parse(await env.DB.prepare("SELECT * FROM nw_editions WHERE status = 'published' ORDER BY id DESC LIMIT 1").first());
+  if (!row || !row.published_at || row.published_at < now - SUB_FRESH) return 0;
+  const subs = (await env.DB.prepare("SELECT email FROM nw_subs WHERE status = 'active' AND (last_sent IS NULL OR last_sent < ?) ORDER BY confirmed_at LIMIT ?").bind(row.id, SUB_BATCH).all()).results || [];
+  let sent = 0, failed = 0;
+  for (const { email } of subs) {
+    if (await sendMail(env, await editionEmail(env, base, row, email))) {
+      await env.DB.prepare("UPDATE nw_subs SET last_sent = ? WHERE email = ? AND status = 'active'").bind(row.id, email).run();
+      sent++; failed = 0;
+    } else if (++failed >= 3) break; // the mail relay is having trouble: try again next hour
+  }
+  if (sent) await log(env, row.id, "emailed to " + sent + " on the list");
+  return sent;
+}
+async function subscribePage(env, req, p) {
+  const url = new URL(req.url), base = origin(env, req), now = Date.now(), post = req.method === "POST";
+  try { await dropUnconfirmed(env, now); } catch (e) { console.log("news subs: tidy", String(e && e.message || e)); }
+  const box = (h, t, extra = "") => render(env, req, "Property news by email | Assured Estates", `<div class="nw-n"><div class="nw-box"><span class="nw-k">Property news by email</span><h1>${h}</h1><p>${t}</p>${extra}</div></div>`, { noindex: true });
+  const back = `<a class="nw-btn" href="/news">Back to the news</a>`;
+  if (!post && req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  const form = post ? await req.formData().catch(() => null) : null;
+  if (p === "/news/subscribe") {
+    if (!post) return Response.redirect(base + "/news#email", 303);
+    const from = req.headers.get("origin");
+    if (from && from !== base && from !== url.origin) return box("Please try again", "Please use the form on our news page.", back);
+    const sent = () => box("Check your inbox", "We've sent a confirmation email to that address, unless it is already on our list. Press the button in it and your first round-up will follow. If it hasn't arrived in a few minutes, look in your junk folder.", back);
+    if (!form) return box("Please try again", "Please use the form on our news page.", back);
+    if (form.get("website")) return sent(); // only robots fill in the hidden box
+    const email = String(form.get("email") || "").trim().toLowerCase();
+    if (email.length > 120 || !EMAIL_RE.test(email)) return box("That email address doesn't look right", "Please go back and check it.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    const have = await env.DB.prepare("SELECT status, mail_at FROM nw_subs WHERE email = ?").bind(email).first();
+    if (have && (have.status === "active" || (have.mail_at || 0) > now - 600000)) return sent();
+    const busy = await env.DB.prepare("SELECT COUNT(*) AS n FROM nw_subs WHERE mail_at > ?").bind(now - 3600000).first();
+    if (busy && busy.n >= SUB_HOURLY) return box("Please try again later", "We've had a lot of sign-ups in the last hour. Please try again a little later.", back);
+    await env.DB.prepare("INSERT INTO nw_subs (email, status, created_at, mail_at) VALUES (?, 'pending', ?, ?) ON CONFLICT(email) DO UPDATE SET status = 'pending', created_at = COALESCE(created_at, excluded.created_at), mail_at = excluded.mail_at")
+      .bind(email, now, now).run();
+    if (!(await sendMail(env, await confirmEmail(env, base, email)))) {
+      await env.DB.prepare("UPDATE nw_subs SET mail_at = 0 WHERE email = ?").bind(email).run();
+      return box("Sorry, that didn't work", "We couldn't send the confirmation email just now. Please try again in a few minutes.", `<a class="nw-btn" href="/news#email">Try again</a>`);
+    }
+    return sent();
+  }
+  const act = p === "/news/unsubscribe" ? "unsub" : "sub";
+  const e = String((form ? form.get("e") : url.searchParams.get("e")) || ""), k = String((form ? form.get("k") : url.searchParams.get("k")) || "");
+  const email = unb64u(e);
+  const bad = () => box("That link didn't work", "Please use the link in the latest email from us, or sign up again on our news page.", back);
+  if (!email || !EMAIL_RE.test(email) || !(await okSig(env, act + ":" + email, k))) return bad();
+  const row = await env.DB.prepare("SELECT status FROM nw_subs WHERE email = ?").bind(email).first();
+  if (!row) return bad();
+  const button = (label, warn) => `<form method="post"><input type="hidden" name="e" value="${esc(e)}"><input type="hidden" name="k" value="${esc(k)}"><button class="nw-btn${warn ? " warn" : ""}" type="submit">${label}</button></form>`;
+  if (act === "sub") {
+    if (row.status === "active") return box("You're on the list", "You'll get our property news by email each week.", back);
+    if (row.status !== "pending") return box("Please sign up again", "This address was taken off the list. To get the weekly email again, sign up on our news page.", `<a class="nw-btn" href="/news#email">Sign up</a>`);
+    // Email scanners open links, so nothing changes until a person presses the button.
+    if (!post) return box("Confirm your email", `Press the button to get our weekly property news at <b>${esc(email)}</b>.`, button("Yes, sign me up"));
+    await env.DB.prepare("UPDATE nw_subs SET status = 'active', confirmed_at = ? WHERE email = ? AND status = 'pending'").bind(now, email).run();
+    await log(env, "list", "one address confirmed");
+    return box("You're on the list", "Thank you. You'll get our property news by email each week, and every email has a link to stop it.", back);
+  }
+  if (row.status === "off") return box("You're off the list", "We won't send you the weekly email again.", back);
+  if (!post) return box("Stop the weekly email?", `Press the button and we won't send the weekly property news to <b>${esc(email)}</b> again.`, button("Stop the emails", true));
+  await env.DB.prepare(`UPDATE nw_subs SET status = 'off', off_at = ?, ${SUB_OFF_CLEAR} WHERE email = ?`).bind(now, email).run();
+  await log(env, "list", "one address taken off");
+  return box("You're off the list", "We won't send you the weekly email again. You can sign up again at any time on our news page.", back);
+}
+
 function notFound(env, req) {
   return render(env, req, "Page not found | Assured Estates", `<div class="nw-n"><div class="nw-box"><h1>We couldn't find that page</h1><p>It may have moved. Our latest property news is always on the news page.</p><a class="nw-btn" href="/news">Property news</a></div></div>`, { status: 404, noindex: true });
 }
@@ -710,10 +960,14 @@ export default {
         await log(env, ed.id, have ? "updated by import" : "added by import");
         return json({ ok: true, id: ed.id, updated: !!have, sync: await sync(env, origin(env, req)) });
       }
+      if (SUB_PATHS.has(p)) return subscribePage(env, req, p);
       if (req.method !== "GET" && req.method !== "HEAD" && !p.startsWith("/news/review/")) return new Response("Method not allowed", { status: 405 });
       // One address per page: /news/x/ and /news/ go to /news/x and /news. The query is dropped on purpose:
       // the main Worker sends /news?utm=... to /news/?utm=... (route gap fix), so keeping it would loop.
-      if (url.pathname !== p && !p.startsWith("/news/review/")) return Response.redirect(origin(env, req) + p, 301);
+      // A capital letter typed in a news address goes to the lower-case address, as on the rest of the site.
+      // (Review links and /news/api/ are left alone; both redirects are answered in one step.)
+      const low = /[A-Z]/.test(p) && !/^\/news\/(api|review|confirm|unsubscribe)(\/|$)/i.test(p) ? p.toLowerCase() : p;
+      if ((url.pathname !== p || low !== p) && !p.startsWith("/news/review/")) return Response.redirect(origin(env, req) + low, 301);
       if (p === "/news") return indexPage(env, req);
       if (p === "/news/guides") return guidesPage(env, req);
       if (p === "/news/feed.xml") return feed(env, req);
@@ -722,6 +976,9 @@ export default {
       if (m && (ID_RE.test(m[1]) || okSlug(m[1]))) return reviewPage(env, req, m[1]);
       m = /^\/news\/(\d{4}-\d{2}-\d{2})$/.exec(p);
       if (m) return editionPage(env, req, m[1]);
+      if (p === "/news/market-report.pdf") return reportPdf(env, req, null);
+      m = /^\/news\/([a-z0-9-]+)\.pdf$/.exec(p);
+      if (m && okSlug(m[1])) return reportPdf(env, req, m[1]);
       m = /^\/news\/([a-z0-9-]+)$/.exec(p);
       if (m && okSlug(m[1])) return articlePage(env, req, m[1]);
       return notFound(env, req);
