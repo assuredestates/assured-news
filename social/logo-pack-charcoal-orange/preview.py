@@ -4,7 +4,7 @@ D = os.path.abspath(sys.argv[1]); S = os.path.dirname(os.path.abspath(__file__))
 def prof(kind, name, cover, w, h, pic, x, y, r, note=''):
     return (f'<section><h2>{name}</h2><div class="w" style="width:{w}px;height:{h + (y + pic - h if y + pic > h else 0) + 14}px"><div class="cv" style="width:{w}px;height:{h}px;background-image:url(file://{D}/{cover})"></div>'
             f'<img src="file://{D}/profile-pictures/assured-estates-profile-charcoal-orange-1080.png" style="left:{x}px;top:{y}px;width:{pic}px;height:{pic}px;border-radius:{r}"></div></section>')
-h = '<div class="g">' + prof('fb', 'Facebook', 'covers/facebook-cover-1640x624.jpg', 760, 289, 150, 30, 232, '50%') + prof('x', 'X', 'covers/x-header-1500x500.jpg', 760, 253, 150, 30, 196, '50%') + \
+h = '<div class="g">' + prof('fb', 'Facebook', 'covers/facebook-cover-1640x624.jpg', 760, 289, 150, 30, 232, '50%') + prof('x', 'X', 'covers/x-header-1500x600.jpg', 760, 253, 150, 30, 196, '50%') + \
     prof('li', 'LinkedIn company page', 'covers/linkedin-company-4512x764.jpg', 760, 129, 116, 34, 70, '4px') + prof('lp', 'LinkedIn, your personal page', 'covers/linkedin-personal-1584x396.jpg', 760, 190, 0, 0, 0, '50%') + \
     f'<section><h2>YouTube</h2><div class="w" style="height:146px"><div class="cv" style="width:760px;height:126px;background-image:url(file://{D}/covers/youtube-banner-2560x1440.jpg);background-position:50% 50%"></div></div></section>' + \
     f'<section><h2>Google</h2><div style="display:flex;gap:20px"><div class="cv" style="width:430px;height:242px;background-image:url(file://{D}/google/google-cover-2048x1152.jpg)"></div><img class="q" src="file://{D}/google/google-profile-picture-720.png"></div></section>' + '</div>' + \
