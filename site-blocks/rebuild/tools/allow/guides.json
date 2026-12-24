@@ -1,0 +1,13 @@
+[
+ { "match": "words after", "why": "page redesigned: over 40% fewer words, facts listed in FACTS.md" },
+ { "match": "before 0, after 1", "why": "new part of the redesigned page" },
+ { "match": "before 0, after 2", "why": "new part of the redesigned page" },
+ { "match": "before 0, after 3", "why": "new part of the redesigned page" },
+ { "match": "/sell#form", "why": "the page now has its own form, so its button goes there" },
+ { "match": "visible links: ", "why": "same address still linked with a shorter text or inside a cover; behave-guides.js checks that no address is lost" },
+ { "match": "headings: ", "why": "headings rewritten shorter; one h1 kept" },
+ { "match": "pictures: ", "why": "new photos, none used twice" },
+ { "match": "spoken labels: ", "why": "labels follow the new parts" },
+ { "match": "bj-new-guides", "why": "nothing links to this anchor; its guides carry a New tag on the shelf" },
+ { "match": "form fields: ", "why": "same fields, now with ids and in two steps; behave-guides.js compares every field sent" }
+]
