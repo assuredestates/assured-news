@@ -1,5 +1,5 @@
 // ---------- Report button: weekly market report PDF in the header (24 Dec 2026) ----------
-// Goes just BEFORE Colours 12 in the main Worker. Header: a "Market report" button on computers and tablets, and a
+// Goes just BEFORE Colours 12 in the main Worker. Header: a "Free market report" button on computers and tablets, and a
 // full-width button inside the phone menu. The address always gives the newest report in
 // reports/ of the assured-news repository. The report is separate from the news (Thanby, 24 Dec 2026). RPB_ON = false takes it off again.
 const RPB_ON = true;
@@ -20,9 +20,13 @@ const RPB_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 const RPB_CSS = (() => {
   const N = "html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5) ";
   return N + ".rpb{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;background:#F47B20!important;color:#23262B!important;font:600 15px/1 'DM Sans',sans-serif!important;text-decoration:none!important;white-space:nowrap;border:0!important;flex:none;transition:background .2s,transform .2s}"
-    + N + ".rpb:hover{background:#FF9340!important;transform:translateY(-1px)}" + N + ".rpb:focus-visible{outline:2px solid #23262B;outline-offset:3px}"
+    // Hover is a deeper orange. The homepage auction card also had a second background behind each line of
+    // words, which flashed as pale boxes on hover (Thanby, 24 Dec), so only the card itself is coloured now.
+    + N + ".rpb:hover{background:#E8690F!important;transform:translateY(-1px)}"
+    + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc *{background-color:transparent!important;transition:none!important}"
+    + N.trim() + ":not(#c6) .hx-home a.hx-door.hx-door-auc:hover{background-color:#E8690F!important}" + N + ".rpb:focus-visible{outline:2px solid #23262B;outline-offset:3px}"
     + N + ".rpb svg{flex:none}"
-    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:14px!important}}"
+    + "@media(min-width:1261px) and (max-width:1639px){" + N + ".hx-tools{gap:14px!important}" + N + ".hx-tools .rpb{padding:0 14px}" + N + ".hx-tools .rpb svg{display:none}}"
     + "@media(max-width:699px){" + N + ".hx-tools .rpb{display:none!important}}"
     + N + ".rpb-m{height:54px;width:100%;box-sizing:border-box;font-size:16px!important;margin-bottom:10px}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
@@ -32,10 +36,10 @@ function rpbPage(s) {
   if (s.includes('class="rpb')) return s;
   const a = s.indexOf('id="hx-hdr"'), h = s.indexOf("</head>"); if (a < 0 || h < 0) return s;
   // It took the place of the "Free valuation" link at the right-hand end (Thanby, 24 Dec 2026); valuations stay in the menus
-  const e = s.indexOf("</header>", a), head = s.slice(a, e), out = head.replace(/<a class="hx-val"[^>]*>[^<]*<\/a>/, () => rpbLink("", "Market report"));
+  const e = s.indexOf("</header>", a), head = s.slice(a, e), out = head.replace(/<a class="hx-val"[^>]*>[^<]*<\/a>/, () => rpbLink("", "Free market report"));
   if (e < 0 || out === head) return s;
   s = s.slice(0, a) + out + s.slice(e);
-  s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Download market report"));
+  s = s.replace('<div class="plph-mm">', m => m + rpbLink(" rpb-m", "Free market report"));
   return s.slice(0, h) + '<style id="rpb-css">' + RPB_CSS + "</style>" + s.slice(h);
 }
 const RPB_OUT = Object.assign({}, RPB_INNER, {
