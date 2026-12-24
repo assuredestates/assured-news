@@ -2,6 +2,7 @@
 // "export default " before it becomes "const LT_INNER = "). Prints the length and checksum (a = (a * 31 + code) % 1000000007).
 // Pages: /lettings (lettings-main.html), /lettings/guides (hub) and /lettings/guides/<slug> for each guides/*.json.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { counties, countyGuide, countySlug } from "./counties.mjs";
 const here = new URL(".", import.meta.url);
 const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/£/g, "&pound;");
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&pound;/g, "£").replace(/&rarr;/g, "").replace(/&rsquo;/g, "’").replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -11,6 +12,13 @@ const articleLd = (g) => JSON.stringify({ "@context": "https://schema.org", "@ty
 const GROUPS = [["Start here", ["first-time-landlord-checklist", "let-or-sell-your-house", "renting-out-house-with-mortgage-consent-to-let", "landlord-insurance-what-you-need", "stamp-duty-buy-to-let-second-property", "furnished-or-unfurnished-letting", "letting-agent-services-compared"]], ["The new rules", ["renters-rights-act-landlords-guide", "landlord-database-register-rental-property", "tenancy-agreement-written-information-landlords", "can-a-landlord-refuse-pets", "renting-to-tenants-benefits-children", "landlord-ombudsman-decent-homes-dates"]], ["Rent, deposits and tenants", ["rental-bidding-rent-in-advance-rules", "tenant-fees-what-landlords-can-charge", "right-to-rent-checks-landlords", "how-to-increase-rent-section-13", "tenancy-deposit-rules-landlords", "deposit-deductions-fair-wear-and-tear", "tenant-not-paying-rent-what-landlords-can-do", "how-to-evict-a-tenant-without-section-21", "selling-a-house-with-a-tenant"]], ["Sharers and students", ["joint-tenancies-house-shares-landlords", "letting-to-students-ground-4a"]], ["Safety, repairs and energy", ["landlord-safety-certificates-gas-electrical-alarms", "landlord-repairs-damp-mould-responsibilities", "landlord-inspections-access-notice", "legionella-risk-assessment-landlords", "epc-rules-landlords-2030"]], ["Tax", ["landlord-tax-allowable-expenses", "making-tax-digital-landlords", "buy-to-let-limited-company-or-own-name", "capital-gains-tax-selling-rental-property", "landlord-living-abroad-tax-rent"]], ["Local rules, rents and costs", ["rental-yields-staffordshire-midlands", "stoke-on-trent-hmo-rules-landlords", "birmingham-landlord-licensing-selective-hmo", "walsall-hmo-licensing-landlords", "wolverhampton-hmo-rules-landlords", "stafford-newcastle-under-lyme-hmo-rules", "empty-homes-council-tax-stoke-stafford-birmingham", "letting-agent-fees-stoke-on-trent-birmingham"]], ["For tenants", ["renting-a-home-guide-for-tenants", "how-to-give-notice-tenant-guide"]]];
 const FEATURED = ["first-time-landlord-checklist", "landlord-tax-allowable-expenses", "making-tax-digital-landlords", "landlord-database-register-rental-property", "renters-rights-act-landlords-guide", "how-to-increase-rent-section-13", "how-to-evict-a-tenant-without-section-21", "epc-rules-landlords-2030", "stoke-on-trent-hmo-rules-landlords"];
 const guides = readdirSync(new URL("guides/", here)).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(new URL("guides/" + f, here), "utf8")));
+// One landlord database guide per English county. Outside the area we cover they carry the England PDF and no lettings band.
+const OURS = ["staffordshire", "west-midlands", "warwickshire", "worcestershire", "shropshire"];
+const countyGuides = counties.map((c) => ({ ...countyGuide(c), county: c, away: !OURS.includes(c.slug) }));
+guides.push(...countyGuides);
+const countyLinks = (self) => [...new Set(counties.map((c) => c.region))].sort((a, b) => utcEnd(a) - utcEnd(b)).map((r) => `<h3>${h(r)}</h3><ul class="lt-near">${counties.filter((c) => c.region === r && c !== self).map((c) => `<li><a href="/lettings/guides/${countySlug(c)}">${h(c.name.replace(" county", ""))}</a></li>`).join("")}</ul>`).join("");
+const utcEnd = (r) => ["West Midlands", "East of England", "East Midlands", "South East", "Yorkshire and the Humber", "North West", "North East", "London", "South West"].indexOf(r);
+const NEARCSS = `<style>main .lt-near{list-style:none!important;padding:0!important;margin:0 0 8px!important;display:flex;flex-wrap:wrap;gap:10px}main .lt-near li{margin:0!important;padding:0!important}main .lt-near li:before{content:none!important}main .lt-near a{display:block;border:1px solid #D9D4CB;padding:9px 16px;color:#23262B;text-decoration:none!important}main .lg h3{font-size:17px;margin:22px 0 10px}</style>`;
 const CSS = `<style>main .lg .lg-in li>a,main .lg .lg-in p>a{text-decoration:underline;text-underline-offset:3px}main .lg .lg-in .lt-near a{text-decoration:none}.lg{padding-top:10px;padding-bottom:10px}.lg-in{max-width:780px;margin:0 auto}.lg h2{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.2;margin:38px 0 12px;color:#1E2328}.lg p,.lg li{font-size:17px;line-height:1.65;color:#2B3138}.lg p{margin:0 0 16px}.lg ul,.lg ol{margin:0 0 18px;padding-left:22px}.lg li{margin:0 0 8px}.lg table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px}.lg th,.lg td{text-align:left;padding:11px 10px;border-bottom:1px solid #DDE2E7;vertical-align:top}.lg th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#2F4558}.lg-note{background:#F4F6F8;border-left:3px solid #2F4558;padding:16px 18px;margin:0 0 20px}.lg-note b{display:block;margin-bottom:4px;color:#1E2328}.lg-note p{margin:0;font-size:16px}.lg-src{font-size:14.5px;color:#56606A}.lg-src li{font-size:14.5px}.lg-crumb{font-size:14px;color:#56606A;margin:0 0 6px}.lg-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}main .lg-list.lg-list{padding:0!important}.lg-list li{border:1px solid #D8DDE2;padding:18px 20px;margin:0;background:#fff}.lg-list li:before{content:none!important}.lg-list a{font-weight:700;font-size:17px;color:#1E2328;text-decoration:none;display:block;margin-bottom:6px}.lg-list a:hover{text-decoration:underline}.lg-list span{font-size:14.5px;line-height:1.5;color:#56606A;display:block}.lg details{border-bottom:1px solid #DDE2E7;padding:14px 0}.lg summary{font-weight:700;font-size:17px;cursor:pointer;color:#1E2328}.lg details p{margin:10px 0 0}@media(max-width:640px){.lg h2{font-size:24px}.lg table{font-size:14.5px}.lg th,.lg td{padding:9px 6px}main .lg table,main .lg tbody,main .lg tr,main .lg td{display:block!important;width:auto!important;min-width:0!important;white-space:normal!important}main .lg thead{display:none!important}main .lg tr{padding:12px 14px!important;border-bottom:1px solid #DDE2E7}main .lg td{padding:2px 0!important;border:0!important}main .lg td:first-child{font-weight:700;color:#1E2328;padding-bottom:4px!important}main .lg td[data-l]:before{content:attr(data-l) ": ";color:#56606A;font-weight:600}main .lg td.lg-e{display:none!important}}</style>`;
 // Google shows about 60 characters, so the business name goes on only when it fits.
 const named = (t) => (t.length + 18 <= 64 ? t + " | Assured Estates" : t);
@@ -47,15 +55,18 @@ function block(b) {
   if (b.note) return `<div class="lg-note">${b.title ? `<b>${h(b.title)}</b>` : ""}<p>${h(b.note)}</p></div>`;
   if (b.table) return `<table><thead><tr>${b.table.head.map((x) => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((x, i) => `<td${i ? ` data-l="${h(b.table.head[i].replace(/\?$/, ""))}"` : ""}${x ? "" : " class=\"lg-e\""}>${h(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   if (b.feecalc) return FEECALC;
-  if (b.service) return SERVICE;
+  if (b.service) return away ? SERVICE.replace("landlord-database-guide.pdf", "landlord-database-guide-england.pdf").replace(/<a class="aec-b aec-btn"[\s\S]*?<\/a>/, "") : SERVICE;
+  if (b.counties) return NEARCSS + countyLinks();
   throw new Error("unknown block " + Object.keys(b));
 }
+let away = false;
 function guidePage(g) {
+  away = !!g.away;
   ctx = { self: "/lettings/guides/" + g.slug, used: new Set(), towns: towns.map((t) => [t.name, "letting-agents-" + t.slug]) };
   const body = g.sections.map((s) => `<h2 id="${h(s.id)}">${h(s.heading)}</h2>` + s.blocks.map(block).join("")).join("");
   ctx = null;
   // The guides either side of this one in its hub group are added, so every guide is linked from others and not only the hub.
-  const grp = GROUPS.find((x) => x[1].includes(g.slug))[1], at = grp.indexOf(g.slug), have = new Set(g.related.map((r) => r.href));
+  const grp = g.county ? [g.slug] : GROUPS.find((x) => x[1].includes(g.slug))[1], at = grp.indexOf(g.slug), have = new Set(g.related.map((r) => r.href));
   const next = [1, 2, 3].map((d) => grp[(at + d) % grp.length]).filter((s) => s !== g.slug && !have.has("/lettings/guides/" + s)).slice(0, 2).map((s) => ({ href: "/lettings/guides/" + s, title: bySlug(s).title }));
   const main = `<section class="aec-hero"><div class="aec-w"><p class="aec-eb">Landlord guides &middot; ${h(g.area)}</p><h1>${h(g.title)}</h1><p class="aec-sub">${h(g.summary)}</p>`
     + `<ul class="aec-facts">${g.key_facts.map((k) => `<li><b>${h(k.value)}</b><span>${h(k.label)}</span></li>`).join("")}</ul></div></section>`
@@ -64,7 +75,7 @@ function guidePage(g) {
     + `<h2 id="questions">Questions landlords ask</h2>` + g.faq.map((f) => `<details><summary>${h(f.q)}</summary><p>${h(f.a)}</p></details>`).join("")
     + `<h2 id="more">More for landlords</h2><ul>${[...g.related.slice(0, -2), ...next, ...g.related.slice(-2)].map((r) => `<li><a href="${h(r.href)}">${h(r.title)}</a></li>`).join("")}</ul>`
     + `<h2 id="sources">Sources</h2><ul class="lg-src">${g.sources.map((s) => `<li><a href="${h(s.url)}" target="_blank" rel="noopener">${h(s.name)}</a></li>`).join("")}</ul>`
-    + `<p class="lg-src">General information for landlords in England, checked in December 2026. It is not legal or tax advice.</p></div></section>` + band;
+    + `<p class="lg-src">General information for landlords in England, checked in December 2026. It is not legal or tax advice.</p></div></section>` + (g.away ? "" : band);
   return { title: named(g.seo_title || g.title), desc: g.description, crumb: "Landlord guides", name: g.title, main, ld: faqLd(g.faq.map((f) => [f.q, f.a])), art: articleLd(g) };
 }
 const pages = {};
@@ -75,9 +86,9 @@ const faq = [...main.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)
 if (faq.length < 5) throw new Error("questions not found");
 pages["/lettings"] = { title: "Letting Agents in Staffordshire and the Midlands, Launching Soon", desc: "Lettings and property management for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands, launching soon. See our fees and register your interest.", crumb: "Lettings", main, ld: faqLd(faq) };
 pages["/lettings/guides"] = { title: named("Landlord Guides for Staffordshire and the Midlands"), desc: "Plain guides for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands: the landlord database, the Renters' Rights Act, letting agent fees and more.", crumb: "Landlord guides",
-  main: `<section class="aec-hero"><div class="aec-w"><p class="aec-eb">Landlord guides</p><h1>Guides for landlords in <span>Staffordshire and the Midlands.</span></h1><p class="aec-sub">Plain guides to the rules and the costs of letting a home, checked against GOV.UK.</p></div></section><section class="aec-w lg">${CSS}<p class="lg-crumb"><a href="/lettings">Lettings</a> &rsaquo; Landlord guides</p>${GROUPS.map(([t, list]) => `<h2>${h(t)}</h2><ul class="lg-list">${list.map((x) => link(bySlug(x))).join("")}</ul>`).join("")}</section>` + band,
+  main: `<section class="aec-hero"><div class="aec-w"><p class="aec-eb">Landlord guides</p><h1>Guides for landlords in <span>Staffordshire and the Midlands.</span></h1><p class="aec-sub">Plain guides to the rules and the costs of letting a home, checked against GOV.UK.</p></div></section><section class="aec-w lg">${CSS}<p class="lg-crumb"><a href="/lettings">Lettings</a> &rsaquo; Landlord guides</p>${GROUPS.map(([t, list]) => `<h2>${h(t)}</h2><ul class="lg-list">${list.map((x) => link(bySlug(x))).join("")}</ul>`).join("")}<h2 id="counties">Landlord database guides by county</h2><p>Each region has its own deadline. Choose the county your property is in.</p>${NEARCSS}${countyLinks()}</section>` + band,
   ld: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: GROUPS.flatMap((g) => g[1]).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: bySlug(x).title, url: "https://assuredestates.co.uk/lettings/guides/" + x })) }).replace(/</g, "\\u003C") };
-{ const listed = GROUPS.flatMap((g) => g[1]); for (const g of guides) if (!listed.includes(g.slug)) throw new Error("guide not in a hub group: " + g.slug); }
+{ const listed = [...GROUPS.flatMap((g) => g[1]), ...countyGuides.map((g) => g.slug)]; for (const g of guides) if (!listed.includes(g.slug)) throw new Error("guide not in a hub group: " + g.slug); }
 // --no-rent leaves out the rental valuation page and its button (dist/lettings-block-no-rent.js) until it is approved.
 const NO_RENT = process.argv.includes("--no-rent");
 // The areas we cover, listed literally (Thanby, 23 Dec 2026). One list for /lettings and the rental valuation page.
@@ -132,7 +143,8 @@ for (const t of towns) pages[townUrl(t)] = townPage(t);
 const esc = (s) => JSON.stringify(s, null, 0).replace(/<\/script/gi, "<\\/script").replace(/\u2028|\u2029/g, "");
 const src = readFileSync(new URL("src/block.js", here), "utf8");
 const pdf = readFileSync(new URL("files/landlord-database-guide.pdf", here)).toString("base64");
-const text = src.replace("__PAGES__", () => esc(pages)).replace("__PDF__", () => pdf).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
+const pdfEng = readFileSync(new URL("files/landlord-database-guide-england.pdf", here)).toString("base64");
+const text = src.replace("__PAGES__", () => esc(pages)).replace("__PDFENG__", () => pdfEng).replace("__PDF__", () => pdf).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
 mkdirSync(new URL("dist/", here), { recursive: true });
 const sum = (s) => { let a = 0; for (let i = 0; i < s.length; i++) a = (a * 31 + s.charCodeAt(i)) % 1000000007; return a; };
 writeFileSync(new URL(NO_RENT ? "dist/lettings-block-no-rent.js" : "dist/lettings-block.js", here), text);

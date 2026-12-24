@@ -193,6 +193,12 @@
     },
     {
      "p": "You can register before a region opens. If you let homes just over the border, in Derby or Crewe for example, check the region for each one."
+    },
+    {
+     "p": "We have a guide for each county, with its dates, its councils and the first payment:"
+    },
+    {
+     "counties": true
     }
    ]
   },
