@@ -21,4 +21,4 @@ N .c12-soc-g::-webkit-scrollbar{display:none}
 N .c12-soc-g li{scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){N .c12-soc-i img{transition:none}N .c12-soc-g a:hover img{transform:none}}
 /* six social logos on one line on the Contact page of very small phones */
-@media (max-width:360px){N main .po2-so.po2-so-d{gap:0!important}N main .po2-so.po2-so-d .po2-so-i{width:35px!important}}
+@media (max-width:360px){N .po2-so.po2-so-d{gap:0!important}N .po2-so.po2-so-d .po2-so-i{width:35px!important}}
