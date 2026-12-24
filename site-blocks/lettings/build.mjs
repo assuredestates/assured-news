@@ -113,9 +113,7 @@ function guidePage(g) {
   return { title: named(g.seo_title || g.title), desc: g.description, crumb: "Landlord guides", name: g.title, main, ld: faqLd(g.faq.map((f) => [f.q, f.a])), art: articleLd(g) };
 }
 const pages = {};
-// --new builds the redesigned /lettings (lettings-main-new.html) into dist/lettings-block-new.js, for pictures until it is approved.
-const NEW = process.argv.includes("--new");
-let main = readFileSync(new URL(NEW ? "lettings-main-new.html" : "lettings-main.html", here), "utf8");
+let main = readFileSync(new URL("lettings-main.html", here), "utf8");
 if (!main.includes("__GUIDE_LINKS__")) throw new Error("guide links placeholder");
 main = main.replace("__GUIDE_LINKS__", () => FEATURED.slice(0, 6).map((s) => link(bySlug(s))).join("\n")).replace("</ul>\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">", () => "</ul>" + CSS.replace("<style>", "<style>#guides .lg-list{margin-top:22px}") + "\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">");
 const faq = [...main.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])]);
@@ -183,5 +181,5 @@ const pdfEng = readFileSync(new URL("files/landlord-database-guide-england.pdf",
 const text = src.replace("__PAGES__", () => esc(pages)).replace("__PDFENG__", () => pdfEng).replace("__PDF__", () => pdf).replace("__DATE__", () => new Date().toISOString().slice(0, 10));
 mkdirSync(new URL("dist/", here), { recursive: true });
 const sum = (s) => { let a = 0; for (let i = 0; i < s.length; i++) a = (a * 31 + s.charCodeAt(i)) % 1000000007; return a; };
-writeFileSync(new URL(NEW ? "dist/lettings-block-new.js" : NO_RENT ? "dist/lettings-block-no-rent.js" : "dist/lettings-block.js", here), text);
+writeFileSync(new URL(NO_RENT ? "dist/lettings-block-no-rent.js" : "dist/lettings-block.js", here), text);
 console.log("pages:", Object.keys(pages).length, "| dist/lettings-block.js", text.length, "chars, checksum", sum(text), ", without the last newline", sum(text.replace(/\n$/, "")));

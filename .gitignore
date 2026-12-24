@@ -4,4 +4,3 @@ node_modules/
 reports-worker/dev/out/
 site-blocks/growth/dist/test-worker.mjs
 site-blocks/growth/shots/
-site-blocks/lettings/dist/lettings-block-new.js
