@@ -330,13 +330,13 @@ async function handle(request, env, ctx) {
       if (!pc) return json({ none: true, why: "pc" }, 400);
       const idx = await dataJson(env, "reports/index.json");
       if (!idx || !(idx.districts || []).some((x) => x.d === pc.split(" ")[0])) return json({ none: true, why: "area", pc });
-      if (!(await allowance(request, "plan", 12))) return json({ none: true, why: "limit" }, 429);
+      if (!(await allowance(request, "papp", 12))) return json({ none: true, why: "limit" }, 429);
       const v = await planForPostcode(env, pc);
       return json(v, 200, v.pending ? 0 : 3600);
     }
     const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
     if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
-    if (!(await allowance(request, "plan", 12))) return json({ none: true, why: "limit" }, 429);
+    if (!(await allowance(request, "papp", 12))) return json({ none: true, why: "limit" }, 429);
     const info = await streetInfo(env, d, s);
     if (!info) return json({ none: true }, 404, 3600);
     const v = await planForStreet(env, d, s, info.name, info.postcodes);
