@@ -239,7 +239,7 @@ function GV_SCRIPT() {
     } else {
       h += '<div class="iv-ok"><b>Thank you' + (first ? ", " + esc(first) : "") + ".</b> There are not enough recent sales of " + TL[st.type] + " homes within a quarter of a mile of " + esc(st.pc) + " for a fair instant figure, and we do not stretch further away to make one up. We will work your valuation out by hand and call you within one working day. We are open Monday to Saturday, 8am to 6pm.</div>" + acts;
     }
-    h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures supplied by PropertyData. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
+    h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures from online property listings. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
     $("iv-3").innerHTML = h; step(3);
     // A copy by email, once, to the address just given. Silent if it cannot be sent: the estimate is on the page.
     if (e && r.tk && !st.mailed) {

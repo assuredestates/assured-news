@@ -1189,7 +1189,7 @@ function GV_SCRIPT() {
     } else {
       h += '<div class="iv-ok"><b>Thank you' + (first ? ", " + esc(first) : "") + ".</b> There are not enough recent sales of " + TL[st.type] + " homes within a quarter of a mile of " + esc(st.pc) + " for a fair instant figure, and we do not stretch further away to make one up. We will work your valuation out by hand and call you within one working day. We are open Monday to Saturday, 8am to 6pm.</div>" + acts;
     }
-    h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures supplied by PropertyData. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
+    h += '<p class="iv-small">' + (r.src === "pd" ? "Sold prices from HM Land Registry and market figures from online property listings. " : "") + "Contains HM Land Registry data \u00a9 Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>";
     $("iv-3").innerHTML = h; step(3);
     // A copy by email, once, to the address just given. Silent if it cannot be sent: the estimate is on the page.
     if (e && r.tk && !st.mailed) {
@@ -1295,7 +1295,7 @@ function geMail(o, type, beds, follow) {
   if (o.market && o.market.forSale) facts.push("In " + o.market.area + " there are " + o.market.forSale + " homes for sale" + (o.market.sstc ? ", " + o.market.sstc + " of them already sold subject to contract" : "") + (o.market.perMonth ? ", and about " + o.market.perMonth + " sell each month" : "") + ".");
   const report = GR_REPORTS ? site + "/house-prices/" + D.toLowerCase() : site + "/price-guide";
   const foot = "You are getting this email because you asked for an instant valuation on assuredestates.co.uk. " + (follow ? "You also ticked the box asking for one follow-up email in about a week. It will carry an unsubscribe link, or reply to this email and we will stop it." : "We have not added you to a mailing list.") + " Reply to this email or call 0121 815 0208, Monday to Saturday, 8am to 6pm.";
-  const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS." + (o.src === "pd" ? " Sold prices from HM Land Registry and market figures supplied by PropertyData." : "") + " Contains HM Land Registry data \u00a9 Crown copyright and database right 2026, licensed under the Open Government Licence v3.0. An online estimate is a guide, not a formal valuation.";
+  const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS." + (o.src === "pd" ? " Sold prices from HM Land Registry and market figures from online property listings." : "") + " Contains HM Land Registry data \u00a9 Crown copyright and database right 2026, licensed under the Open Government Licence v3.0. An online estimate is a guide, not a formal valuation.";
   const subject = "Your instant valuation for " + o.pc;
   const text = ["Your instant valuation", "", "For a " + home + ".", "", "Estimate: " + geGbp(e.lo) + " to " + geGbp(e.hi), "Typical for similar homes nearby: about " + geGbp(e.mid), "", basis, ""]
     .concat(comps.length ? ["Recent " + T + " sales within a quarter of a mile:"].concat(comps.map((c) => "- " + c[0] + " (" + c[1] + "): " + c[2]), [""]) : [])
