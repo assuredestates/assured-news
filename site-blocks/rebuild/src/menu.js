@@ -41,6 +41,14 @@ const RBM_PHONE = [
 ];
 const RBM_CSS = '<style id="rbm-css">header .nv-ls:has(.rbm-h){align-content:start}header .nv-sh.rbm-h{grid-column:1/-1;margin:0 10px 4px!important;font-size:11px!important;line-height:1.4!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#5F646B!important;font-weight:500!important}header .nv-sh.rbm-2{margin-top:8px!important;padding-top:16px;border-top:1px solid #E4DED6}</style>';
 const rbmLink = (x) => '<a class="nv-l" href="' + x[0] + '" data-b="' + x[3] + '" data-img="' + x[4] + '" data-k="' + x[1] + '" data-t="' + x[2] + '"><span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + RBM_IC[x[5]] + "</svg></span><span><strong>" + x[6] + "</strong><em>" + x[7] + "</em></span></a>";
+// Our own Sold sign as the picture for "Homes that have sold" (the owner's request, 24 December 2026). It is a drawing of the
+// sign against a blurred background, not a photo of a sale. The file is src/menu-sold-sign.jpg, kept inside the block.
+const RBM_SIGN_PATH = "/_rb/sold-sign-__SIGNHASH__.jpg";
+const RBM_SIGN = "__SIGN__";
+function rbSign(request) {
+  const u8 = Uint8Array.from(atob(RBM_SIGN), (c) => c.charCodeAt(0));
+  return new Response(request.method === "HEAD" ? null : u8, { status: 200, headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
+}
 function rbMenu(s) {
   if (!RBM_ON || s.includes('id="rbm-css"')) return s;
   const a = s.indexOf('<nav class="hx-words nv"'), b = a < 0 ? -1 : s.indexOf("</nav>", a), hd = s.indexOf("</head>");
@@ -63,6 +71,7 @@ function rbMenu(s) {
       for (const l of groups[g][1]) {
         const [href, t, e] = Array.isArray(l) ? l : [l, "", ""]; let one = links[href]; if (!one) return s;
         if (t) one = one.replace(/<strong>[^<]*<\/strong>/, () => "<strong>" + t + "</strong>");
+        if (href === "/sold") one = one.replace(/data-img="[^"]*"/, () => 'data-img="' + RBM_SIGN_PATH + '"');
         if (e) one = one.replace(/<em>[^<]*<\/em>/, () => "<em>" + e + "</em>");
         html += one;
       }
