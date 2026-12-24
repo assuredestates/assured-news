@@ -2,7 +2,8 @@
 // the 10 nearest applications within a quarter of a mile in the last two years (1 credit a lookup). The supplier's
 // terms let us show results to visitors and keep them at most 60 days, so a lookup is kept 55 days in KV and nothing
 // goes in the public repository. Credits are shared with everything else, so lookups stop at a daily cap (PLAN_DAY,
-// default 2), and street pages only ask when a visitor presses the button.
+// default 2), and street pages only ask when a visitor presses the button. KV keys start "papp:" (planning.js owns
+// "plan:" for conservation areas and listed buildings).
 import { kvGet, kvPut, isFresh, cleanPostcode } from "./util.js";
 import { forStreet, spendDay, pdGet } from "./pdstreet.js";
 
@@ -55,18 +56,18 @@ export function parsePlanApps(j) {
 const ask = (pc) => "planning-applications?postcode=" + encodeURIComponent(pc) + "&max_radius=" + PLAN_MI + "&max_age=" + PLAN_DAYS + "&results=" + PLAN_RESULTS;
 
 export async function planForStreet(env, d, slug, name, postcodes, fetchImpl) {
-  const v = await forStreet(env, "plan", "PLAN_DAY", "plan:" + d + ":" + slug, postcodes, ask, parsePlanApps, fetchImpl);
+  const v = await forStreet(env, "papp", "PLAN_DAY", "papp:" + d + ":" + slug, postcodes, ask, parsePlanApps, fetchImpl);
   return Object.assign({ name }, v);
 }
 
 export async function planForPostcode(env, pcRaw, fetchImpl) {
   const pc = cleanPostcode(pcRaw);
   if (!pc) return { none: true, why: "pc" };
-  const key = "plan:pc:" + pc;
+  const key = "papp:pc:" + pc;
   const rec = await kvGet(env, key);
   if (isFresh(rec, KEEP)) return rec.v;
   if (!env.PROPERTYDATA_KEY) return { none: true };
-  if (!(await spendDay(env, "plan", "PLAN_DAY", 2))) return { pending: true, pc };
+  if (!(await spendDay(env, "papp", "PLAN_DAY", 2))) return { pending: true, pc };
   const j = await pdGet(env, ask(pc), fetchImpl);
   if (j && j.status === "error" && /X07/.test(String(j.code || ""))) { const out = { none: true, why: "unknown", pc }; await kvPut(env, key, out, KEEP); return out; }
   if (!j || j.status !== "success") return { pending: true, pc };

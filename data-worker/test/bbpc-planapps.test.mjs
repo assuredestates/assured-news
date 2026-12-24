@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 import { decodeAll, districtFrom, bbDistrict, bbForPostcode, bbForStreet, summarise } from "../src/bbpc.js";
-import { parsePlanApps, outcome, planForPostcode } from "../src/planapps.js";
+import { parsePlanApps, outcome, planForPostcode, planForStreet } from "../src/planapps.js";
 import { kv } from "./helpers.mjs";
 
 // All figures here are made up.
@@ -85,4 +85,15 @@ test("planning applications: a postcode lookup stops at the daily cap and is kep
   assert.equal(calls, 1);
   const x = await planForPostcode({ AD: kv(), PROPERTYDATA_KEY: "k" }, "ZZ1 1ZZ", async () => new Response(JSON.stringify({ status: "error", code: "X07" })));
   assert.equal(x.why, "unknown");
+});
+
+test("planning applications: street lookups never read or write the planning box's plan: keys", async () => {
+  const AD = kv();
+  AD.m.set("plan:B1:test-street", JSON.stringify({ at: Date.now(), v: { name: "Test Street", ca: [], lb: { n: 2 } } }));
+  const e = { AD, PROPERTYDATA_KEY: "k" };
+  const v = await planForStreet(e, "B1", "test-street", "Test Street", ["B1 1AA"], async () => new Response(JSON.stringify(PA)));
+  assert.equal(v.n, 4);
+  assert.equal(JSON.parse(AD.m.get("plan:B1:test-street")).v.lb.n, 2);
+  assert.ok(AD.m.has("papp:B1:test-street"));
+  assert.equal([...AD.m.keys()].some((k) => k.startsWith("plan:") && k !== "plan:B1:test-street"), false);
 });
