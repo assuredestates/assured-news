@@ -120,5 +120,6 @@ async function rbFetch(request, env, ctx, inner) {
     return inner.fetch(request, env, ctx);
   }
 }
-export default Object.assign({}, RB_INNER, { fetch(request, env, ctx) { return rbFetch(request, env, ctx, RB_INNER); } });
+__MENU__
+export default Object.assign({}, RB_INNER, { async fetch(request, env, ctx) { return rbMenus(await rbFetch(request, env, ctx, RB_INNER), request); } });
 // ---------- end of Rebuild ----------
