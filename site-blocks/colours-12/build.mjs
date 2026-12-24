@@ -5,6 +5,7 @@ const N = 'html:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5)';
 const min = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\bN (?=[.:#a])/g, N + ' ').trim();
 const css = min(rd('theme.css') + '\n' + rd('hero.css')), home = min(rd('home.css'));
 const js = (re.replace(/^\s+/gm, '') + '\n' + rd('page.js').replace(/\/\*[\s\S]*?\*\//g, '').trim()).replace(/^function c12/, '(function(){function c12') + '})();';
+new Function(js); // stops the build if the page script has a typing mistake
 if (/<\/(style|script)/i.test(css + js + home)) throw new Error('closing tag inside css or js');
 const old = { '/sold-media/auction-examples/ex1.jpg': 72479, '/sold-media/auction-examples/ex2-ff.jpg': 56603, '/sold-media/auction-examples/ex3-ff.jpg': 69770, '/complaints.pdf': 41532, '/bidder-code-of-conduct.pdf': 64614 };
 const files = Object.fromEntries(Object.entries(old).map(([p, n]) => [p, [n, fs.readFileSync(new URL('files/' + p.split('/').pop(), import.meta.url)).toString('base64')]]));
