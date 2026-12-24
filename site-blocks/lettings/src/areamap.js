@@ -1,6 +1,6 @@
 // ---- area map: our own drawn map of the five counties, in place of the empty "Show map" Google box ----
 // Data: areamap.json (county boundaries simplified from ONS / Ordnance Survey open data, town positions).
-// LT_MAP_LINKS lists the towns that have a page of each kind: s = /estate-agents-<town>, l = /lettings/letting-agents-<town>.
+// LT_MAP_LINKS lists the towns that have a page of each kind (every town has a lettings page): s = /estate-agents-<town>, l = /lettings/letting-agents-<town>.
 const LT_MAP = __MAP__;
 const LT_MAP_LINKS = __MAPLINKS__;
 const LT_BAND_RE = /<section class="rs-mapband"[^>]*>(?:(?!<\/section>)[\s\S])*?<h2>([^<]*)<\/h2>(?:(?!<\/section>)[\s\S])*<\/section>/;
@@ -30,7 +30,7 @@ const LT_MAP_CSS = `<style>
 .acm-m g.here circle{r:9px;fill:#fff;stroke:#23262B;stroke-width:4px}.acm-m g.here text{font-size:20px;font-weight:700}
 .acm.acm .acm-s{font-size:12px;color:#A9AEB6!important;margin:18px 0 0;text-align:center;max-width:none}
 @media(max-width:900px){.acm.acm{padding:64px 0}.acm-in{grid-template-columns:minmax(0,1fr);gap:28px;padding:0 20px}.acm.acm h2{font-size:31px}.acm-r{order:-1}.acm-h2{order:-2}.acm-l{display:contents}
-.acm-m text{font-size:23px}.acm-m g.on:not(.m):not(.here):not(.cn) text{display:none}.acm-m g.cn:not(.on):not(.here) text{font-size:22px}.acm-m g.here text{font-size:26px}.acm-m circle{r:4.5px}.acm-c{margin-top:-6px}.acm.acm p{margin-bottom:0}}
+.acm-m text{font-size:23px}.acm-m g.on:not(.m):not(.here):not(.cn) :is(text,circle){display:none}.acm-m g.cn:not(.on):not(.here) text{font-size:22px}.acm-m g.here text{font-size:26px}.acm-m circle{r:4.5px}.acm-c{margin-top:-6px}.acm.acm p{margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){.acm-m path{transition:none}}
 </style>`;
 const LT_MAP_JS = `<script>(function(){document.querySelectorAll(".acm").forEach(function(a){if(a.__m)return;a.__m=1;var B=a.querySelectorAll(".acm-b");
