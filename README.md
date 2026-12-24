@@ -10,3 +10,5 @@ Content for https://assuredestates.co.uk/news.
 The website checks `index.json` every hour. New items are emailed to the office for review and go live at their
 `publish_at` time unless put on hold (a guide with `"auto_publish": false` waits for Publish now). To correct an item,
 edit its file and change its `updated` stamp in `index.json`.
+
+The weekly market report (`articles/midlands-property-market-report-<date>.json`) is made by `tools/weekly-report/`; see its README.
