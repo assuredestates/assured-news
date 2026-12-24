@@ -1,5 +1,45 @@
 [
  {
+  "n": 1,
+  "live": true,
+  "when": "live",
+  "file": "01-now-open.jpg",
+  "find": "Assured Estates is now open for property sales across Staffordshire and the Midlands, from Stoke-on-Trent to Birmingham, Wolverhampton, Solihull and Coventry.",
+  "text": "Assured Estates is now open for property sales across Staffordshire and the Midlands, from Stoke-on-Trent to Birmingham, Wolverhampton, Solihull and Coventry.\n\nWe're landlords and developers ourselves, and we set up Assured Estates to be the agent we always wanted, with every fee published.\n\n• Homes: 1%, paid on completion\n• Nothing upfront, no sale no fee\n• Residential and commercial property, and online auctions from late June 2027\n\nBook your free valuation online, or message us on WhatsApp.",
+  "button": "Book",
+  "link": "https://www.assuredestates.co.uk/sell"
+ },
+ {
+  "n": 2,
+  "live": true,
+  "when": "live",
+  "file": "02-free-valuation.jpg",
+  "find": "What's your home worth? Ask us for a free, no-obligation valuation and you'll have it in writing within 72 hours.",
+  "text": "What's your home worth? Ask us for a free, no-obligation valuation and you'll have it in writing within 72 hours.\n\nYou'll get a figure based on recent sales near you, for both the open market and auction, with our view on which suits your property.\n\nWe value homes and commercial property across Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Wolverhampton, Walsall, Solihull and Coventry.\n\nIt takes two minutes to request online.",
+  "button": "Book",
+  "link": "https://www.assuredestates.co.uk/sell"
+ },
+ {
+  "n": 9,
+  "live": true,
+  "when": "live",
+  "file": "09-birmingham.jpg",
+  "find": "Selling a home in Birmingham? We sell houses and flats across the city and its suburbs, with one clear fee: 1%, paid on completion.",
+  "text": "Selling a home in Birmingham? We sell houses and flats across the city and its suburbs, with one clear fee: 1%, paid on completion.\n\n• A written valuation within 72 hours\n• Nothing upfront, no sale no fee\n• Message us on WhatsApp whenever suits you\n\nFind out more about selling in Birmingham on our local page.",
+  "button": "Learn more",
+  "link": "https://www.assuredestates.co.uk/estate-agents-birmingham"
+ },
+ {
+  "n": 18,
+  "live": true,
+  "when": "live",
+  "file": "18-how-we-market.jpg",
+  "find": "How do we sell a home? Here's what you get with us:",
+  "text": "How do we sell a home? Here's what you get with us:\n\n• Photographs by a professional photographer, and a measured floor plan\n• Advertised on the major property portals, including Rightmove, Zoopla, PrimeLocation and OnTheMarket\n• You approve the listing before it goes live\n• We can accompany viewings, or you can show buyers round yourself\n• An update every Friday until completion\n\nSee the full details on our How we market page.",
+  "button": "Learn more",
+  "link": "https://assuredestates.co.uk/how-we-market"
+ },
+ {
   "n": 19,
   "when": "Tue 29 Dec 2026, 10:00",
   "file": "19-house-price-reports.jpg",
