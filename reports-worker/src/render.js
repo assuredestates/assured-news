@@ -736,7 +736,7 @@ function marketNow(s, D, intro, sold) {
         s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join(""));
   }
   if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " We sell homes and do not let or manage them, so these rents are a guide for buyers, not a service we offer." : ""}</p>`;
-  h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day.${s.ask != null && s.fs != null ? " The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale." : ""}` +
+  h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals and change every day.${s.ask != null && s.fs != null ? " The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale." : ""}` +
     (s.sqf != null ? ` Price per square foot is from ${num(s.sqn)} Land Registry sales${s.sqm ? ` in the last ${s.sqm} months` : ""}, matched to the floor areas on energy certificates.` : "") + ` We refresh these figures about once a month.</p>`;
   return h;
 }
@@ -765,7 +765,7 @@ function marketByPostcode(dists, live, place, hasReport) {
 <p>${all ? `Across these ${rows.length === 1 ? "postcode" : rows.length + " postcodes"} there are ${plural(fs, "home", "homes")} for sale now${so ? ` and ${num(so)} under offer` : ""}.` : `What is on the market today in ${rows.length} of the ${dists.length} postcodes. The rest are added as their figures are refreshed.`} Tap a postcode for asking prices by number of bedrooms.</p>` + (C2.CHARTS_V2 && all ? C2.nowCounts(fs, so, null, "in " + place) : "") +
     table(`Homes for sale in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Middle asking price", "rp-n") + th("Sold price per sq ft", "rp-n rp-h") + th("Rental yield", "rp-n rp-h") + (anyRent ? th("Middle rent a month", "rp-n rp-h") : ""), rows.map(tr).join(""), { id: "rp-now" }) +
     (split ? `<button type="button" class="rp-show" data-rp-show="rp-now">Show all ${rows.length} postcodes</button>` : "") +
-    `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals by PropertyData and change every day. We refresh these figures about once a month.</p>`;
+    `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals and change every day. We refresh these figures about once a month.</p>`;
 }
 
 // A map that only loads from Google when asked for (the free Maps Embed API). key is the site's own Maps key,
@@ -825,12 +825,12 @@ function localSection(o) {
     const rating = cr.g ? cap1(cr.g) : "";
     h += `<h3 id="crime">Crime in ${D}</h3>` + (o.wider ? `<p>Crime is counted for the whole of ${D}, which is wider than ${esc(label)}.</p>` : "") +
       `<div class="rp-st"><div><b>${num(cr.r)}</b><span>crimes reported for every 1,000 residents in the last 12 months</span></div>` +
-      (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas, as rated by PropertyData</span></div>` : "") +
+      (rating ? `<div><b>${esc(rating)}</b><span>how that rate compares with other areas</span></div>` : "") +
       `<div><b>${num(cr.n)}</b><span>crimes recorded by the police in ${D} in the last 12 months</span></div></div>` +
       (cr.top && cr.top.length >= 3 ? (C2.CHARTS_V2 ? C2.crimeBars : barChart)("Most reported kinds of crime in the last 12 months", cr.top.slice(0, 6).map(([k, n]) => [k, n, num(n)]), "#e24d8b") : "") +
       (cr.top && cr.top.length >= 3 ? `<p>The most reported were ${list(cr.top.slice(0, 4).map(([k, n]) => `${esc(lower1(k))} (${num(n)})`))}.</p>` : "") +
-      `<p class="rp-note">Police-recorded crime for the ${D} postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
-    faq.push([`What is the crime rate in ${D}?`, `The police recorded ${num(cr.n)} crimes in ${D} in the last 12 months, about ${num(cr.r)} for every 1,000 residents.` + (rating ? ` PropertyData rates that as ${cr.g} compared with other areas.` : "")]);
+      `<p class="rp-note">Police-recorded crime for the ${D} postcode district. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents. Streets within a district differ a great deal.</p>`;
+    faq.push([`What is the crime rate in ${D}?`, `The police recorded ${num(cr.n)} crimes in ${D} in the last 12 months, about ${num(cr.r)} for every 1,000 residents.` + (rating ? ` That rates as ${cr.g} compared with other areas.` : "")]);
   }
   if (flood && flood.s && flood.s.length) {
     const worst = ["High", "Medium", "Low", "Very Low"].find((r) => flood.s.some((x) => x[2] === r));
@@ -838,7 +838,7 @@ function localSection(o) {
 <p>The long-term risk of flooding from rivers and the sea at one postcode on each of the streets where most homes sold.</p>` +
       table(`Flood risk on streets in ${label}`, th("Street") + th("Postcode checked") + th("Risk from rivers and the sea"),
         flood.s.map((x) => `<tr><td class="rp-s">${esc(x[0])}</td><td class="rp-k">${esc(x[1])}</td><td><span class="rp-risk${RISK_CLS[x[2]] || ""}">${esc(x[2] === "Very Low" ? "Very low" : x[2])}</span></td></tr>`).join("")) +
-      `<p class="rp-note">From the Environment Agency's flood risk data, gathered by PropertyData. It does not cover surface water after heavy rain, and risk can change within a street. <a href="${FLOOD_URL}" rel="noopener">Check any address free on GOV.UK</a> before you buy.</p>`;
+      `<p class="rp-note">From the Environment Agency's flood risk data. It does not cover surface water after heavy rain, and risk can change within a street. <a href="${FLOOD_URL}" rel="noopener">Check any address free on GOV.UK</a> before you buy.</p>`;
     faq.push([`Is ${label} at risk of flooding?`, `Of the ${flood.s.length} streets we checked in ${label}, the highest long-term risk from rivers and the sea was ${worst === "Very Low" ? "very low" : worst.toLowerCase()}. That does not cover surface water, and risk changes from street to street, so check the exact address on GOV.UK.`]);
   } else if (h) {
     h += `<h3 id="flood">Flood risk in ${esc(label)}</h3>
@@ -863,7 +863,7 @@ function localByPostcode(dists, all, place, hasReport) {
 <p>${rows.length === dists.length ? "" : `Figures for ${rows.length} of the ${dists.length} postcodes so far. The rest are added as they are refreshed. `}Tap a postcode for its list of schools, the kinds of crime reported and how to check flood risk.</p>` +
     table(`Schools and crime in ${place} by postcode`, th("Postcode") + th("Area", "rp-h") + th("Crimes per 1,000 residents a year", "rp-n") + th("Crime rating") + th("Primary schools", "rp-n") + th("Secondary schools", "rp-n"), rows.map(tr).join(""), { id: "rp-local" }) +
     (split ? `<button type="button" class="rp-show" data-rp-show="rp-local">Show all ${rows.length} postcodes</button>` : "") +
-    `<p class="rp-note">Police-recorded crime and state schools by postcode district, gathered by PropertyData. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents.</p>`;
+    `<p class="rp-note">Police-recorded crime and state schools by postcode district. A district that takes in a town or city centre reads higher for each resident, because shops, pubs and visitors add crimes but not residents.</p>`;
 }
 
 const ctaBand = (h, p, href = "/sell#form", label = "Book a free valuation") => `<div class="wrap"><div class="cta"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="${href}">${esc(label)}</a></div></div>`;
@@ -1295,7 +1295,7 @@ export function investFragment(t, index, live = {}) {
 <p>For investors weighing up an auction lot: the middle asking price, the middle asking rent and the typical gross yield in ${all.length > TOP ? `the ${TOP} ${esc(name)} postcodes with the highest yields` : `each ${esc(name)} postcode`}.</p>
 <div class="gi-sc" role="region" tabindex="0" aria-label="Rents and yields in ${esc(name)} by postcode"><table><thead><tr><th scope="col">Postcode</th><th scope="col" class="gi-h">Area</th><th scope="col" class="gi-n">Middle asking price</th><th scope="col" class="gi-n">Middle rent a month</th><th scope="col" class="gi-n">Gross yield</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
 <p>${best.d} (${esc(best.name)}) has the highest typical gross yield, at ${live[best.d].y.toFixed(1)}%. Gross yield is a year's rent as a share of the price, before costs, empty months and tax. Test a lot with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a> and add up the <a href="/calculators/auction-buying-costs">costs of buying at auction</a>. Sold prices street by street are in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>
-<p class="gi-note">Asking prices and rents are gathered from the main property portals by PropertyData and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
+<p class="gi-note">Asking prices and rents are gathered from the main property portals and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
 }
 
 // ---------- hub ----------
@@ -1579,7 +1579,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
         rows.length > TOP ? `The ${TOP} quickest of the ${rows.length} postcodes, quickest first. The table lists them all.` : "Quickest first.", da, inName) +
       table(`How quickly homes are selling in ${name} by postcode`, th("Postcode") + th("Area", "rp-h") + th("For sale", "rp-n") + th("Under offer", "rp-n") + th("Days on the market", "rp-n"),
         rows.map((d) => { const x = live[d.d]; return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${x.fs != null ? num(x.fs) : "\u2013"}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${num(x.dom)}</td></tr>`; }).join("")) +
-      `<p class="rp-note">Gathered from the main property portals by PropertyData and refreshed about once a month. "Under offer" is the share of listed homes that are sold subject to contract.</p>`;
+      `<p class="rp-note">Gathered from the main property portals and refreshed about once a month. "Under offer" is the share of listed homes that are sold subject to contract.</p>`;
   }
 
   const worth = `<h2 id="worth">What homes ${esc(inName)} sell for</h2>
@@ -1765,7 +1765,7 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
 <p>${plural(fs, "home is", "homes are")} listed for sale ${rows.length === 1 ? `in ${rows[0].d} (${esc(rows[0].name)})` : `in ${rows.length} ${esc(name)} postcodes`}. A buyer scrolling the portals compares yours with these, so price and photos decide which ones they book to view.</p>` +
       table(`Homes listed for sale ${inName} by postcode`, th("Postcode") + th("Area", "rp-h") + th("Listed for sale", "rp-n") + th("Share under offer", "rp-n") + th("Middle sold price", "rp-n"),
         rows.map((d) => { const x = live[d.d]; return `<tr><td class="rp-k"><a href="${distUrl(d.d)}#now">${d.d}</a></td><td class="rp-h">${esc(d.name)}</td><td class="rp-n">${num(x.fs)}</td><td class="rp-n">${x.sp != null ? Math.round(x.sp) + "%" : "\u2013"}</td><td class="rp-n">${gbp(d.med)}</td></tr>`; }).join("")) +
-      `<p class="rp-note">Listings gathered from the main property portals by PropertyData, refreshed about once a month. Sold prices are for the 12 months to ${month}.</p>`;
+      `<p class="rp-note">Listings gathered from the main property portals, refreshed about once a month. Sold prices are for the 12 months to ${month}.</p>`;
   }
 
   const price = `<h2 id="prices">Set the asking price from sold prices</h2>
