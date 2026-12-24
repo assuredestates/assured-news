@@ -159,7 +159,8 @@ test("a postcode report shows the market section only when there are figures", (
   for (const want of ['<h2 id="now">The ST4 market right now</h2>', "As at 20 December 2026", "<b>28</b><span>homes for sale now, plus 4 under offer</span>", "<b>13%</b>",
     "middle asking price, from a separate sample of 32 listings", "<b>\u00a3210</b>", "most between \u00a3150 and \u00a3280", "<b>5.4%</b>", "Around 7 homes a month sell in ST4",
     "about 4 months to sell, which points to a balanced market", "<td>4 or more bedrooms</td><td class=\"rp-n\">\u00a3400,000</td><td class=\"rp-n\">5</td>",
-    'href="#now">The market right now</a>', "How many homes are for sale in ST4?", "What is the price per square foot in ST4?", "gathered from the main property portals by PropertyData"]) {
+    'href="#now">The market right now</a>', "How many homes are for sale in ST4?", "What is the price per square foot in ST4?", "gathered from the main property portals and change every day"]) {
+    assert.ok(!p.main.includes("PropertyData"), "never names the data supplier");
     assert.ok(p.main.includes(want), want);
   }
   const faq = p.ld["@graph"].find((g) => g["@type"] === "FAQPage").mainEntity.map((q) => q.name);
