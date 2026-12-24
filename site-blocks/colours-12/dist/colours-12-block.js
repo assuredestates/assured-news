@@ -67,6 +67,19 @@ function c12(text) {
       const h = ((1 << 24) + (+r << 16) + (+g << 8) + +b).toString(16).slice(1).toUpperCase(), n = pick(h, at, s, false); if (n === h) return m;
       const c = rgb(n); return a + c[0] + s1 + c[1] + s2 + c[2]; });
 }
+// Emails the main site sends: the instant valuation, its one-week follow-up, and the monthly house price emails that the
+// report pages' Worker hands over (meUnseal opens those). They never pass through fetch() below, so they are recoloured
+// here: same colours as the pages, links in dark orange, the main button orange like the site's.
+function c12Mail(html) {
+  return c12(html.replace(/(<a\b[^>]*? style="color:)#(?:2F4558|1E3A6E)/gi, "$1#B4500B").replace(/background:#2F4558;height:12px/gi, "background:#F47B20;height:12px"))
+    .replace(/<a\b[^>]*>/g, t => /border:2px solid #ffffff/i.test(t)
+      ? t.replace(/background:#ffffff;color:#23262B;border:2px solid #ffffff/i, "background:#F47B20;color:#17191D;border:2px solid #F47B20")
+      : t.replace(/background:#23262B;color:#ffffff(;border:2px solid #)?(?:23262B)?/i, (m, b) => "background:#F47B20;color:#17191D" + (b ? b + "F47B20" : "")));
+}
+const c12Mailed = m => { try { if (C12_ON && m && typeof m.html === "string") m.html = c12Mail(m.html); } catch (e) { console.log(String(e)); } return m; };
+if (typeof geMail === "function") { const old = geMail; geMail = (...a) => c12Mailed(old(...a)); }
+if (typeof gfuMail === "function") { const old = gfuMail; gfuMail = (...a) => c12Mailed(old(...a)); }
+if (typeof meUnseal === "function") { const old = meUnseal; meUnseal = async (...a) => c12Mailed(await old(...a)); }
 // Menu and footer: Lettings gets its own heading, Developers sits clearly under Commercial.
 const C12_IC = {
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/>', pound: '<path d="M17 20H7c2-1.5 3-4 2-8-.8-3.4.6-7 4-7 2 0 3.3 1 3.8 2.6M6 12.5h8"/>',

@@ -6,6 +6,7 @@
 const C12_ON = true;
 const C12_V = "cc=12a";
 __RECOLOUR__
+__MAIL__
 __MENU__
 __HOME__
 const C12_CSS = __CSS__;

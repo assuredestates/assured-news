@@ -8,7 +8,7 @@ const js = (re.replace(/^\s+/gm, '') + '\n' + rd('page.js').replace(/\/\*[\s\S]*
 if (/<\/(style|script)/i.test(css + js + home)) throw new Error('closing tag inside css or js');
 const old = { '/og-share.jpg': 130726, '/sold-media/auction-examples/ex1.jpg': 72479, '/sold-media/auction-examples/ex2-ff.jpg': 56603, '/sold-media/auction-examples/ex3-ff.jpg': 69770, '/complaints.pdf': 41532, '/bidder-code-of-conduct.pdf': 64614 };
 const files = Object.fromEntries(Object.entries(old).map(([p, n]) => [p, [n, fs.readFileSync(new URL('files/' + p.split('/').pop(), import.meta.url)).toString('base64')]]));
-let s = rd('block.js').replace('__FILES__', () => JSON.stringify(files)).replace('__RECOLOUR__', () => re).replace('__HOME__', () => rd('home.js').trim().replace('__HOMECSS__', () => JSON.stringify(home))).replace('__MENU__', () => rd('menu.js').trim()).replace('__CSS__', () => JSON.stringify(css)).replace('__JS__', () => JSON.stringify(js));
+let s = rd('block.js').replace('__FILES__', () => JSON.stringify(files)).replace('__RECOLOUR__', () => re).replace('__MAIL__', () => rd('mail.js').trim()).replace('__HOME__', () => rd('home.js').trim().replace('__HOMECSS__', () => JSON.stringify(home))).replace('__MENU__', () => rd('menu.js').trim()).replace('__CSS__', () => JSON.stringify(css)).replace('__JS__', () => JSON.stringify(js));
 if ((s.match(/^export default /gm) || []).length !== 1) throw new Error('one export default only');
 fs.mkdirSync(new URL('dist', import.meta.url), { recursive: true }); fs.writeFileSync(new URL('dist/colours-12-block.js', import.meta.url), s);
 fs.writeFileSync(new URL('dist/test.mjs', import.meta.url), 'const CO12_INNER = { fetch: r => globalThis.__inner(r) };\n' + s);
