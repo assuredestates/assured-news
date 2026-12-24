@@ -61,7 +61,8 @@ C = {
  # LinkedIn lays the company logo over the bottom left
  'covers/linkedin-company-1128x191.jpg': (1128, 191, cover(1128, 191, 14, 292, 90, 38, 16.5, 290, ('modern', '60% 40%'), 0, 0, head_w=520, gap=.3, one=True)),
  'covers/linkedin-personal-1584x396.jpg': (1584, 396, cover(1584, 396, 60, 470, 168, 60, 24, 460, ('modern', '60% 42%'), 60, 24, head_w=520)),
- 'covers/x-header-1500x500.jpg': (1500, 500, cover(1500, 500, 78, 90, 204, 80, 28, 620, ('modern', '60% 42%'), 90, 28, head_w=700)),
+ # X shows headers at 5:2 on computers and trims them to 3:1 elsewhere, so nothing but colour sits in the top and bottom 50 px
+ 'covers/x-header-1500x600.jpg': (1500, 600, cover(1500, 600, 72, 90, 240, 84, 30, 620, ('modern', '60% 42%'), 0, 0, head_w=700)),
  # YouTube shows only the middle 1546 x 423 on phones and computers, the whole picture on a television
  'covers/youtube-banner-2560x1440.jpg': (2560, 1440, cover(2560, 1440, 0, 548, 720, 112, 33, 1130, ('modern', '60% 74%'), 0, 0, head_w=820, side=18)),
  'google/google-cover-2048x1152.jpg': (2048, 1152, cover(2048, 1152, 150, 116, 500, 128, 46, 850, ('modern', '62% 40%'), 116, 48, head_w=1000, logo=520)),
