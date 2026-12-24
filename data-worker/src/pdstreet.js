@@ -12,9 +12,9 @@ export const HMO_RESULTS = 10, HMO_NEAR_MI = 0.25;
 const KEEP = 55;
 
 // One more lookup of this kind today? Counted in KV (close enough: KV is not instant across data centres).
-export async function spendDay(env, kind, capVar) {
+export async function spendDay(env, kind, capVar, def = 10) {
   const raw = env[capVar];
-  const cap = Math.max(0, parseInt(raw == null || raw === "" ? "10" : raw, 10) || 0);
+  const cap = Math.max(0, parseInt(raw == null || raw === "" ? String(def) : raw, 10) || 0);
   const key = kind + ":day:" + new Date().toISOString().slice(0, 10);
   const rec = await kvGet(env, key);
   const n = rec && typeof rec.v === "number" ? rec.v : 0;

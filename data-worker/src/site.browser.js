@@ -148,6 +148,13 @@
       ".ae-lhf{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0 4px}.ae-lhf .aec-ff{flex:1 1 200px;max-width:260px}.ae-lhf .aec-b{white-space:nowrap}",
       ".ae-lhrow{display:flex;gap:24px;align-items:end;flex-wrap:wrap}.ae-lhrow .ae-lhf{margin:6px 0 4px}.ae-ltl .ae-lhs{flex:1 1 220px;max-width:300px;margin:6px 0 4px}.ae-ltl .ae-lhs select{width:100%}",
       ".ae-lhl{margin-top:12px}.ae-lhl p:not(#ae-x){margin:0 0 6px}",
+      ".ae-area{margin:22px 0 8px;container-type:inline-size}.ae-area h3{margin:0 0 10px}.ae-acw .ae-acr h3{margin:18px 0 10px}.ae-area .ae-ltk p,.ae-acw .ae-ltk p{font-size:15px}.ae-area .ae-ltk-v,.ae-acw .ae-ltk-v{padding-right:0}",
+      "@container (max-width:700px){.ae-area .ae-ltg{grid-template-columns:minmax(0,1fr)}}",
+      ".ae-acf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0 6px}.ae-acf div{flex:0 1 280px}.ae-acf label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}",
+      ".ae-acf input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}",
+      ".ae-acf button{font:inherit;font-size:16px;font-weight:600;padding:12px 22px;border:0;border-radius:8px;background:#F47B20;color:#23262B;cursor:pointer}.ae-acf button:hover{background:#E06A10}.ae-acf input:focus-visible,.ae-acf button:focus-visible{outline:3px solid #23262B;outline-offset:2px}",
+      "@media(max-width:640px){.ae-acf div{flex-basis:100%}.ae-acf button{width:100%}}",
+      ".ae-rv{text-align:left;max-width:640px;margin:16px auto 4px;padding:16px 18px;background:#fff;border:1px solid #E2DDD6;border-radius:10px}.ae-rv h4{margin:0 0 6px;font-size:17px}.ae-rv p:not(#ae-x){margin:0 0 8px;font-size:15px;line-height:1.5}.ae-rv p.ae-rv-big:not(#ae-x){font-family:Fraunces,Georgia,serif;font-size:24px;margin:4px 0 10px}.ae-rv-big span{font-family:inherit;font-size:16px;color:#5C6067}",
       "@media(max-width:640px){.ae-lhf .aec-ff,.ae-ltl .ae-lhs{max-width:none;flex-basis:100%}.ae-lhf .aec-b{width:100%}}",
       "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
       "@media (max-width:640px){section.ae-ltc{margin-top:44px;padding:0 18px}}",
@@ -1250,6 +1257,118 @@
       track("Council tax shown");
     });
   }
+  // ---------- What the visitor's home has sold for (instant valuation) ----------
+  var TYPE_WORD = { D: "detached house", S: "semi-detached house", T: "terraced house", F: "flat", O: "home" };
+  function doHomeSold() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-sold")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "", addrEl = D.getElementById("iv-addr"), a = addrEl ? addrEl.value : "";
+    if (!pc || !a.trim()) return;
+    res.setAttribute("data-ae-sold", "1");
+    getJson("/ae-data/sold/home?pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(a)).then(function (v) {
+      if (!v || (v.none && v.why !== "nomatch")) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-home ae-sold";
+      var h = "<div><h3>What your home has sold for</h3>";
+      if (v.none) {
+        h += "<p>We couldn't find a sale of this address in the Land Registry's records since " + v.from + ". Homes that haven't changed hands since then, or were passed on rather than sold, don't appear.</p>";
+      } else {
+        var s = v.sales, last = s[0];
+        h += "<p><b>" + esc(v.home) + "</b> last sold in " + monthYear(ymIso(last.ym)) + " for <b>" + pounds(last.price) + "</b>.</p>";
+        if (s.length > 1) {
+          var prev = s[1], diff = last.price - prev.price;
+          h += "<p>That was " + (diff >= 0 ? pounds(diff) + " more" : pounds(-diff) + " less") + " than it sold for in " + monthYear(ymIso(prev.ym)) + ".</p>";
+        }
+        h += '<ul class="ae-st ae-sold-l" aria-label="Sales of this home">' + s.map(function (x) {
+          return "<li><span>" + monthYear(ymIso(x.ym)) + " &middot; " + (TYPE_WORD[x.type] || "home") + (x.tenure === "L" ? ", leasehold" : x.tenure === "F" ? ", freehold" : "") + (x.newBuild ? ", new build" : "") + "</span><b>" + pounds(x.price) + "</b></li>";
+        }).join("") + "</ul>";
+        track("Sale history shown");
+      }
+      h += '<p class="ae-src">Every recorded sale since ' + v.from + ". Source: HM Land Registry Price Paid Data. Contains HM Land Registry data &copy; Crown copyright and database right " + new Date().getFullYear() + ". Open Government Licence.</p></div>";
+      box.innerHTML = h;
+      box.style.gridTemplateColumns = "minmax(0,1fr)";
+      var prevBox = res.querySelectorAll(".ae-home:not(.ae-sold)"), after = prevBox.length ? prevBox[prevBox.length - 1] : res.querySelector(".iv-facts") || res.querySelector(".iv-res");
+      if (after) after.parentNode.insertBefore(box, after.nextSibling);
+      else res.insertBefore(box, res.querySelector(".iv-small"));
+    });
+  }
+  // ---------- Area check for one postcode: flood risk, nearest schools, crime ----------
+  var FL_WORD = { h: "high", m: "medium", l: "low", vl: "very low" };
+  function miles1(m) { var x = m / 1609.344; return (x < 0.1 ? "under 0.1" : x.toFixed(1)) + " miles"; }
+  function areaCards(v) {
+    var gov = '<a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">Check the address on GOV.UK</a>';
+    var r = v.rivers || [0, 0, 0, 0], tot = r[0] + r[1] + r[2] + r[3], worst = r[0] ? "h" : r[1] ? "m" : r[2] ? "l" : r[3] ? "vl" : "";
+    var sw = v.surface, rank = { h: 3, m: 2, l: 1, vl: 0 };
+    var top = Math.max(worst ? rank[worst] : -1, sw ? rank[sw] : -1);
+    var FL = [];
+    FL.push(v.rivers ? (tot ? "<b>Rivers and the sea:</b> " + n0(tot) + (tot === 1 ? " home" : " homes") + " in this postcode " + (tot === 1 ? "is" : "are") + " in an area at " + FL_WORD[worst] + " risk or below." : "<b>Rivers and the sea:</b> no homes in this postcode are in an area at risk.") : "");
+    if (sw) FL.push("<b>Surface water</b> (heavy rain): " + FL_WORD[sw] + " risk at the postcode's centre.");
+    FL.push(gov);
+    var flood = ltCard("Flood risk", top >= 2 ? "Some risk" : top === 1 ? "Low risk" : "Very low risk", FL.filter(Boolean));
+    var sc = v.schools || {}, SL = [];
+    function list(arr, label) {
+      if (!arr || !arr.length) return "<b>" + label + ":</b> none within 3 miles.";
+      return "<b>" + label + "</b><br>" + arr.map(function (s) { var o = ofstedCell(s); return esc(s.n) + " (" + miles1(s.m) + ")" + (o ? '<br><span class="ae-src">' + o + "</span>" : ""); }).join("<br>");
+    }
+    SL.push(list(sc.primary, "Nearest primary schools"));
+    SL.push(list(sc.secondary, "Nearest secondary schools"));
+    var near = sc.primary && sc.primary[0];
+    var schools = ltCard("Schools", near ? "Nearest primary " + miles1(near.m) : "Schools", SL);
+    var c = v.crime, crime;
+    if (c && c.n != null) {
+      var CL = ["Recorded by the police within about a mile in " + monthYear(c.month + "-01") + (c.prev != null ? ", against " + n0(c.prev) + " in " + monthYear(c.prevMonth + "-01") : "") + "."];
+      if (c.cats && c.cats.length) CL.push("Most common: " + c.cats.slice(0, 3).map(function (x) { return esc(x[0]).toLowerCase() + " (" + x[1] + ")"; }).join(", ") + ".");
+      crime = ltCard("Crime", n0(c.n) + " crimes in a month", CL);
+    } else crime = ltCard("Crime", "Not checked", ["The police figures didn't load just now. Please try again later."]);
+    return '<div class="ae-ltg">' + flood + schools + crime + "</div>" +
+      '<p class="ae-src">Flood risk from the Environment Agency, schools from the Department for Education with their latest Ofsted result, and street crime from data.police.uk. Open Government Licence. A guide only: check the details for a particular home.</p>';
+  }
+  function doAreaIv() {
+    var res = D.getElementById("iv-3");
+    if (!res || res.hidden || !res.textContent.trim() || res.getAttribute("data-ae-area")) return;
+    var pc = (D.getElementById("iv-pc") || {}).value || "";
+    if (!pc) return;
+    res.setAttribute("data-ae-area", "1");
+    getJson("/ae-data/area/check?pc=" + encodeURIComponent(pc)).then(function (v) {
+      if (!v || v.none) return;
+      css();
+      var box = D.createElement("div");
+      box.className = "ae-d ae-area";
+      box.innerHTML = "<h3>Your area: " + esc(v.pc) + "</h3>" + areaCards(v);
+      var small = res.querySelector(".iv-small");
+      if (small) res.insertBefore(box, small); else res.appendChild(box);
+      track("Area check shown");
+    });
+  }
+  var AREA_AT = { "/local-data": ["after", "main p.lede"] };
+  function doAreaTool() {
+    var spot = ltSpot("area", AREA_AT);
+    if (!spot) return;
+    var h = '<h2 id="area-check">Check any postcode</h2><p>Flood risk, the nearest schools with their Ofsted results, and crime nearby, for any postcode we cover.</p>' +
+      '<form class="ae-acf" novalidate><div><label for="ae-ac-pc">Postcode</label><input id="ae-ac-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example WS13 6EU"></div>' +
+      '<button type="submit">Check this area</button></form><p class="ae-ltm" role="alert" hidden></p><div class="ae-acr" aria-live="polite"></div>';
+    var box = ltPlace(spot, h, "ae-acw");
+    var f = box.querySelector("form"), msg = box.querySelector(".ae-ltm"), out = box.querySelector(".ae-acr");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = f.querySelector("input").value.trim().toUpperCase();
+      msg.hidden = true;
+      if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { msg.textContent = "Please enter the full postcode, for example WS13 6EU."; msg.hidden = false; return; }
+      out.innerHTML = '<p class="ae-src">Checking&hellip;</p>';
+      getJson("/ae-data/area/check?pc=" + encodeURIComponent(pc)).then(function (v) {
+        if (!v || v.none) {
+          out.innerHTML = "";
+          msg.textContent = v && v.why === "outside" ? "That postcode is outside the area we cover." : v && v.why === "limit" ? "You've checked a lot of postcodes today. Please try again tomorrow." : "We couldn't find that postcode. Please check it and try again.";
+          msg.hidden = false; return;
+        }
+        out.innerHTML = "<h3>" + esc(v.pc) + (v.council ? ", " + esc(v.council) : "") + "</h3>" + areaCards(v);
+        track("Area check");
+      });
+    });
+  }
+  function ymIso(ym) { var y = Math.floor(ym / 100), m = ym % 100; return y + "-" + (m < 10 ? "0" : "") + m + "-01"; }
+
   // A street we have no bands for yet: the council's average yearly charge for each band (government figures).
   function councilCtaxHtml(c) {
     var la = c.la, nm = esc(c.name || "this street");
@@ -1492,12 +1611,98 @@
         if (word) h += "<p>" + word + "</p>";
         h += '<p class="ae-src">From homes advertised to let on the main property portals ' + (d.by === "town" ? "around the centre of " + nm : "in " + esc(d.by)) + ", " + esc(monthYear(d.at)) + ". Source: PropertyData.</p>";
       }
+      if (on("rooms") && t.rooms && t.rooms.rooms) h += '<h2 id="room-rents">Room rents in shared houses in ' + nm + "</h2>" + roomsHtml(t.rooms, nm);
       var box = D.createElement("div");
       box.className = "ae-d ae-ltt";
       box.innerHTML = h;
       if (ph) ph.appendChild(box); else before.parentNode.insertBefore(box, before);
       lhaWire(box, function (html) { box.querySelector(".ae-lhl").innerHTML = html; });
       track("Lettings town data");
+    });
+  }
+
+  // ---------- Room rents in shared houses, and the instant rent estimate ----------
+  var ROOM_WORD = { de: "Double room with en suite", ds: "Double room, shared bathroom", se: "Single room with en suite", ss: "Single room, shared bathroom" };
+  function roomsHtml(v, place) {
+    var tiles = ["de", "ds", "se", "ss"].filter(function (k) { return v.rooms[k]; }).map(function (k) {
+      var r = v.rooms[k];
+      return '<div class="ae-tile"><b>£' + n0(r[0]) + " a week</b><span>" + ROOM_WORD[k] + ", about £" + n0(Math.round(r[0] * 52 / 12)) + " a month. Most between £" + n0(r[1]) + " and £" + n0(r[2]) + " a week.</span></div>";
+    }).join("");
+    var n = ["de", "ds", "se", "ss"].reduce(function (a, k) { return a + (v.rooms[k] ? v.rooms[k][3] : 0); }, 0);
+    return '<div class="ae-tiles">' + tiles + "</div>" +
+      (v.bills != null ? "<p>" + n0(v.bills) + "% of the rooms advertised include bills, so compare like with like when you set a rent.</p>" : "") +
+      '<p class="ae-src">Average asking rents from ' + n0(n) + " rooms advertised to let in " + esc(v.d || place) + ", " + esc(monthYear(v.at)) + ". Room types with too few adverts are left out. Source: PropertyData.</p>";
+  }
+  var LT_ROOMS_AT = {
+    "/lettings/guides/birmingham-landlord-licensing-selective-hmo": ["before", "main h2#questions"],
+    "/lettings/guides/stafford-newcastle-under-lyme-hmo-rules": ["before", "main h2#questions"],
+    "/lettings/guides/stoke-on-trent-hmo-rules-landlords": ["before", "main h2#questions"],
+    "/lettings/guides/walsall-hmo-licensing-landlords": ["before", "main h2#questions"],
+    "/lettings/guides/wolverhampton-hmo-rules-landlords": ["before", "main h2#questions"],
+  };
+  function doLtRooms() {
+    var spot = ltSpot("rooms", LT_ROOMS_AT);
+    if (!spot) return;
+    var h = '<h2 id="room-rents">Room rents in shared houses near you</h2><p>What rooms in shared houses are advertised for around a postcode, by type of room.</p>' +
+      '<form class="ae-acf" novalidate><div><label for="ae-rr-pc">Postcode</label><input id="ae-rr-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example ST4 2DF"></div><button type="submit">Show room rents</button></form>' +
+      '<p class="ae-ltm" role="alert" hidden></p><div class="ae-rrr" aria-live="polite"></div>';
+    var box = ltPlace(spot, h, "ae-rrw");
+    var f = box.querySelector("form"), msg = box.querySelector(".ae-ltm"), out = box.querySelector(".ae-rrr");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = f.querySelector("input").value.trim().toUpperCase();
+      msg.hidden = true;
+      if (!/^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/.test(pc)) { msg.textContent = "Please enter a postcode, for example ST4 2DF."; msg.hidden = false; return; }
+      out.innerHTML = '<p class="ae-src">Checking&hellip;</p>';
+      getJson("/ae-data/lt/rooms?pc=" + encodeURIComponent(pc)).then(function (v) {
+        out.innerHTML = "";
+        if (!v || v.none) {
+          msg.textContent = v && v.why === "outside" ? "That postcode is outside the area we cover." : v && v.why === "few" ? "There aren't enough rooms advertised around that postcode to give a fair figure." : "We couldn't get the figures just now. Please try again later.";
+          msg.hidden = false; return;
+        }
+        out.innerHTML = roomsHtml(v, pc);
+        track("Room rents");
+      });
+    });
+  }
+  var RV_TYPES = { "Terraced house": "T", "Semi-detached house": "S", "Detached house": "D", "Bungalow": "B", "Flat or maisonette": "F", "Shared house (HMO)": "H" };
+  var RV_CONDS = { "Recently refurbished": "R", "Good": "G", "Dated but tidy": "D", "Needs work": "N" };
+  var RV_WORD = { "terraced_house": "terraced house", "semi-detached_house": "semi-detached house", "detached_house": "detached house", "flat": "flat" };
+  function doLtRent() {
+    if (PATH !== "/lettings/rental-valuation") return;
+    var done = D.getElementById("aec-done");
+    if (!done || done.hidden || done.getAttribute("data-ae-rent")) return;
+    done.setAttribute("data-ae-rent", "1");
+    function val(id) { var x = D.getElementById(id); return x ? String(x.value || "").trim() : ""; }
+    function txt(id) { var x = D.getElementById(id); return x && x.options ? x.options[x.selectedIndex].text : ""; }
+    var pc = val("aec-pc").toUpperCase(), type = RV_TYPES[txt("aec-type")];
+    if (!pc || !type) return;
+    var box = D.createElement("div");
+    box.className = "ae-d ae-rv";
+    function show(h) { box.innerHTML = h; var p = done.querySelector("p"); if (p && p.nextSibling) done.insertBefore(box, p.nextSibling); else done.appendChild(box); }
+    if (type === "H") {
+      getJson("/ae-data/lt/rooms?pc=" + encodeURIComponent(pc)).then(function (v) {
+        if (v && !v.none) { show("<h4>Room rents near you, while you wait</h4>" + roomsHtml(v, pc)); track("Rent estimate shown"); }
+      });
+      return;
+    }
+    var beds = txt("aec-beds"), b = beds === "Studio" ? 0 : parseInt(beds, 10) || 2;
+    var q = "pc=" + encodeURIComponent(pc) + "&a=" + encodeURIComponent(val("aec-addr")) + "&type=" + type + "&beds=" + b + "&cond=" + (RV_CONDS[txt("aec-cond")] || "G");
+    getJson("/ae-data/lt/rent?" + q).then(function (v) {
+      if (!v || v.none || !v.month) return;
+      var u = v.used, home = (u.bedrooms ? u.bedrooms + "-bedroom " : "studio ") + (RV_WORD[u.property_type] || "home");
+      var used = [
+        "about " + n0(u.internal_area) + " sq ft of floor space (" + (v.areaFrom === "epc" ? "from its energy certificate" : "typical for a home this size, as we couldn't match its energy certificate") + ")",
+        "built " + (u.construction_date === "pre_1914" ? "before 1914" : u.construction_date === "2000_onwards" ? "since 2000" : "between 1914 and 2000") + (v.ageFrom === "epc" ? " (from the certificate)" : " (our assumption)"),
+        u.bathrooms + (u.bathrooms === 1 ? " bathroom" : " bathrooms"),
+        u.outdoor_space === "garden" ? "a garden" : "no garden",
+        u.off_street_parking ? u.off_street_parking + " parking space" : "no off-road parking",
+      ];
+      show("<h4>Your instant estimate</h4><p class=\"ae-rv-big\">About <b>£" + n0(v.month) + " a month</b> <span>(£" + n0(v.week) + " a week)</span></p>" +
+        "<p>For a " + esc(home) + " in " + esc(v.pc) + ". It assumes " + used.slice(0, -1).join(", ") + " and " + used[used.length - 1] + ".</p>" +
+        "<p>We'll still look at the property's details and send you our own view, which takes in what a computer model can't see.</p>" +
+        '<p class="ae-src">A computer estimate from PropertyData\'s rent model, based on homes advertised to let nearby. It is not a valuation or a guarantee of rent.</p>');
+      track("Rent estimate shown");
     });
   }
 
@@ -1560,9 +1765,12 @@
       if (on("noise")) doStreetNoise();
       if (on("transport")) { doStreetTransport(); doTransport(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
+      if (on("history")) doHomeSold();
+      if (on("areacheck")) { doAreaIv(); doAreaTool(); }
       if (on("comrents")) doComRents();
       if (on("reviews")) doReviews();
       if (on("lettings")) { doLtCheck(); doLtTown(); doLtLha(); }
+      if (on("rooms")) { doLtRooms(); doLtRent(); }
     } catch (e) {}
   }
   function soon() { if (!busy) { busy = true; setTimeout(scan, 250); } }
