@@ -1,0 +1,186 @@
+{
+ "slug": "tenant-fees-what-landlords-can-charge",
+ "title": "Tenant fees: what a landlord can and cannot charge",
+ "seo_title": "Tenant fees: what landlords can charge",
+ "description": "The only payments a landlord or agent in England can ask a tenant for: deposits, late rent, lost keys and changes, with the caps and the fines.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "In England a tenant can only be asked for the payments on a short list. Everything else is banned, including fees for references, inventories and renewals.",
+ "key_facts": [
+  {
+   "value": "1 week",
+   "label": "Largest holding deposit"
+  },
+  {
+   "value": "5 weeks",
+   "label": "Usual limit for a tenancy deposit"
+  },
+  {
+   "value": "£50",
+   "label": "Usual cap for a change"
+  },
+  {
+   "value": "£5,000",
+   "label": "Fine for a first breach"
+  }
+ ],
+ "sections": [
+  {
+   "id": "allowed",
+   "heading": "What you can charge",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Payment",
+       "Limit"
+      ],
+      "rows": [
+       [
+        "Rent",
+        "Equal payments, and only after the agreement is signed"
+       ],
+       [
+        "Holding deposit",
+        "One week's rent"
+       ],
+       [
+        "Tenancy deposit",
+        "Five weeks' rent, or six weeks' if the yearly rent is £50,000 or more"
+       ],
+       [
+        "Late rent",
+        "Interest at 3% above the Bank of England base rate, once rent is 14 days late"
+       ],
+       [
+        "Lost key or fob",
+        "The reasonable cost, with proof"
+       ],
+       [
+        "A change the tenant asks for",
+        "£50, or your reasonable cost if it is higher and you can prove it"
+       ],
+       [
+        "Bills the tenant agreed to pay",
+        "Council tax, energy, water, phone, internet and TV licence"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Charges for late rent and lost keys must be written into the tenancy agreement, or you cannot ask for them."
+    }
+   ]
+  },
+  {
+   "id": "banned",
+   "heading": "What you cannot charge",
+   "blocks": [
+    {
+     "list": [
+      "Viewings.",
+      "References and credit checks.",
+      "Drawing up the tenancy agreement.",
+      "An inventory, check-in or check-out.",
+      "Renewing a tenancy.",
+      "End-of-tenancy cleaning as a set fee."
+     ]
+    },
+    {
+     "p": "You can still claim from the deposit if the home is left dirtier than it was, with evidence."
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "The figures on a real rent",
+   "blocks": [
+    {
+     "p": "On a rent of £728 a month, the average in Stoke-on-Trent in November 2026, one week is £168. That is the most you can take as a holding deposit. The most you can take as a tenancy deposit is five weeks, which is £840."
+    }
+   ]
+  },
+  {
+   "id": "holding",
+   "heading": "Holding deposits",
+   "blocks": [
+    {
+     "steps": [
+      "Take one holding deposit for a property, not several.",
+      "You then have 15 days to agree the tenancy, unless you both agree another date in writing.",
+      "Pay it back within seven days if you let the home to someone else or decide not to go ahead.",
+      "If you keep it, because the tenant pulled out, failed the Right to Rent check or gave false information, tell them why in writing within seven days."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fines",
+   "heading": "The fines",
+   "blocks": [
+    {
+     "p": "A first breach can bring a civil penalty of up to £5,000. Another within five years can bring up to £30,000 or a prosecution. The tenant can also get the money back."
+    }
+   ]
+  },
+  {
+   "id": "landlord",
+   "heading": "So who pays for the inventory?",
+   "blocks": [
+    {
+     "p": "The landlord does. Costs a tenant used to pay are now part of what a letting agent charges you, so check that an agent's list shows references, inventories and renewals clearly. Ours is published in full on our lettings page, with VAT included."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord charge for references?",
+   "a": "No. Fees for references and credit checks are banned in England."
+  },
+  {
+   "q": "How much deposit can a landlord ask for?",
+   "a": "Up to five weeks' rent, or six weeks' if the rent is £50,000 a year or more."
+  },
+  {
+   "q": "Can I charge a tenant for a missed appointment?",
+   "a": "No. It is not on the list of permitted payments."
+  },
+  {
+   "q": "Can I charge a tenant for professional cleaning?",
+   "a": "Not as a fee. You can claim from the deposit if the home is not returned as clean as it was, allowing for fair wear and tear."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  },
+  {
+   "name": "GOV.UK: Rent payments and deposits",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/rent-payments-and-deposits"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "Advertising a rent: bidding wars and rent in advance",
+   "href": "/lettings/guides/rental-bidding-rent-in-advance-rules"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "slug": "landlord-repairs-damp-mould-responsibilities",
+ "title": "Landlord repairs, damp and mould: what you must fix",
+ "seo_title": "Landlord repairs, damp and mould",
+ "description": "What a landlord has to repair, how much notice to give before a visit, what the council can do, and what Awaab's Law may mean for private landlords.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "A landlord is responsible for the structure, heating, hot water, plumbing and wiring. Damp and mould need a proper look at the cause, not a coat of paint.",
+ "key_facts": [
+  {
+   "value": "24 hours",
+   "label": "Notice before a visit"
+  },
+  {
+   "value": "Structure",
+   "label": "Always the landlord's job"
+  },
+  {
+   "value": "£7,000",
+   "label": "Council fine over a serious hazard"
+  },
+  {
+   "value": "31 December 2026",
+   "label": "Awaab's Law consultation closes"
+  }
+ ],
+ "sections": [
+  {
+   "id": "must",
+   "heading": "What the landlord must repair",
+   "blocks": [
+    {
+     "list": [
+      "The structure and outside, including the roof, walls, drains, gutters and pipes.",
+      "Basins, sinks, baths and toilets.",
+      "Heating and hot water.",
+      "Gas, water and electrical installations.",
+      "Shared areas in a block, such as stairs.",
+      "Any damage caused while doing repairs."
+     ]
+    },
+    {
+     "p": "You cannot pass these to the tenant in the agreement. Tenants look after small things, such as light bulbs, and pay for damage that they or their visitors cause."
+    }
+   ]
+  },
+  {
+   "id": "damp",
+   "heading": "Damp and mould",
+   "blocks": [
+    {
+     "p": "Find the cause first. Leaking gutters, a failed damp-proof course, a cold wall and a broken extractor fan all look similar from inside, and each needs a different fix."
+    },
+    {
+     "steps": [
+      "Visit soon after the report, and take photos and a moisture reading.",
+      "Check the outside: gutters, pointing, roof and air bricks.",
+      "Check fans, heating and ventilation inside.",
+      "Fix the cause, then clean and redecorate.",
+      "Go back after a few weeks and write down what you find."
+     ]
+    },
+    {
+     "p": "Avoid telling the tenant it is their lifestyle before you have looked. Councils expect a landlord to investigate."
+    }
+   ]
+  },
+  {
+   "id": "access",
+   "heading": "Getting in to do the work",
+   "blocks": [
+    {
+     "p": "Give at least 24 hours' notice and agree a reasonable time. In an emergency, such as a burst pipe, you may need to get in at once. The tenant can stay in the home while repairs are done, and may ask for a lower rent if part of it cannot be used."
+    }
+   ]
+  },
+  {
+   "id": "ignore",
+   "heading": "If repairs are not done",
+   "blocks": [
+    {
+     "p": "The tenant can ask the council to inspect or can go to court. Where the council finds a serious hazard, it must act, for example with an improvement notice that sets a deadline."
+    }
+   ]
+  },
+  {
+   "id": "awaab",
+   "heading": "Awaab's Law and private landlords",
+   "blocks": [
+    {
+     "p": "Awaab's Law gives social landlords fixed times to deal with dangerous damp, mould and other hazards. The government is consulting until 31 December 2026 on bringing it to private renting. There is no start date yet."
+    },
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Time being discussed"
+      ],
+      "rows": [
+       [
+        "Emergency hazard made safe",
+        "24 hours"
+       ],
+       [
+        "Investigate a serious hazard",
+        "10 working days"
+       ],
+       [
+        "Written summary to the tenant",
+        "3 working days after that"
+       ],
+       [
+        "Make a serious hazard safe",
+        "5 working days"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "These may change. Working to them now is a sensible habit, and shows a council or a court that you act quickly."
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "heading": "Keep a record",
+   "blocks": [
+    {
+     "p": "Note the date of each report, what you found, what you did and when. Keep the photos and invoices. It protects you if there is a dispute, and invoices for repairs can be claimed against tax."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long does a landlord have to fix a repair?",
+   "a": "For private landlords the law says a reasonable time, which depends on how serious the problem is. No heating in winter is urgent. A dripping tap is not."
+  },
+  {
+   "q": "Is the landlord responsible for mould?",
+   "a": "If it comes from a problem with the building, heating or ventilation, yes. The landlord should investigate every report."
+  },
+  {
+   "q": "Can a landlord enter without permission?",
+   "a": "Not normally. Give at least 24 hours' notice and agree a time. Emergencies are the exception."
+  },
+  {
+   "q": "Can a tenant stop paying rent until repairs are done?",
+   "a": "GOV.UK tells tenants never to withhold rent, because it could put their home at risk."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Renting out your property, making repairs",
+   "url": "https://www.gov.uk/renting-out-a-property/making-repairs"
+  },
+  {
+   "name": "GOV.UK: How to rent a safe home",
+   "url": "https://www.gov.uk/government/publications/how-to-rent-a-safe-home/how-to-rent-a-safe-home"
+  },
+  {
+   "name": "GOV.UK: Extending Awaab's Law to private rented tenancies, consultation",
+   "url": "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "What is next for landlords: ombudsman, Decent Homes and more",
+   "href": "/lettings/guides/landlord-ombudsman-decent-homes-dates"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

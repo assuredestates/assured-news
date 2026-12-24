@@ -1,0 +1,190 @@
+{
+ "slug": "renting-a-home-guide-for-tenants",
+ "title": "Renting a home: a guide for tenants in the Midlands",
+ "seo_title": "Renting a home: a guide for tenants",
+ "description": "What tenants pay up front, what a landlord must give you, how rent increases work, and how to leave, under the rules that began in May 2026.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You should never pay to view or apply. Expect a holding deposit of one week, one month's rent and a deposit of up to five weeks, and a tenancy with no end date.",
+ "key_facts": [
+  {
+   "value": "£0",
+   "label": "To view or apply"
+  },
+  {
+   "value": "5 weeks",
+   "label": "Usual most for a deposit"
+  },
+  {
+   "value": "Once a year",
+   "label": "Rent can go up"
+  },
+  {
+   "value": "2 months",
+   "label": "Your notice to leave"
+  }
+ ],
+ "sections": [
+  {
+   "id": "cost",
+   "heading": "What you pay to move in",
+   "blocks": [
+    {
+     "p": "This is the most you can be asked for on a home at £800 a month."
+    },
+    {
+     "table": {
+      "head": [
+       "Payment",
+       "Most you can be asked for",
+       "On £800 a month"
+      ],
+      "rows": [
+       [
+        "Holding deposit",
+        "One week's rent",
+        "£184"
+       ],
+       [
+        "First month's rent",
+        "One month, after you sign",
+        "£800"
+       ],
+       [
+        "Tenancy deposit",
+        "Five weeks' rent",
+        "£923"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The holding deposit is normally taken off what you pay later. You cannot be charged for viewings, references or the agreement."
+    }
+   ]
+  },
+  {
+   "id": "offer",
+   "heading": "Finding a place",
+   "blocks": [
+    {
+     "list": [
+      "The advert must show one rent. The landlord cannot take more, even if you offer it.",
+      "A landlord cannot turn you down because you have children or get benefits, but can check that you can afford the rent.",
+      "Every adult has to show that they have the right to rent in England.",
+      "See the home, or have someone you trust see it, before you send any money."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "papers",
+   "heading": "What you should be given",
+   "blocks": [
+    {
+     "list": [
+      "The terms of the tenancy in writing, before you agree to it.",
+      "The gas safety record, if there is gas.",
+      "The electrical safety report.",
+      "The energy certificate.",
+      "Details of the deposit scheme, within 30 days of paying."
+     ]
+    },
+    {
+     "p": "Take your own photos on the first day, and send them to the landlord or agent by email so that they are dated."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "heading": "While you live there",
+   "blocks": [
+    {
+     "p": "Report repairs in writing. The landlord looks after the structure, heating, hot water, plumbing and wiring, and has to give at least 24 hours' notice before a visit, except in an emergency. Keep paying the rent while a repair is waiting, because arrears can put your home at risk."
+    },
+    {
+     "p": "You can ask to keep a pet, and the landlord needs a fair reason to refuse."
+    }
+   ]
+  },
+  {
+   "id": "increase",
+   "heading": "If the rent goes up",
+   "blocks": [
+    {
+     "p": "The rent can rise once a year, and not in the first year. You must get Form 4A at least two months before. If the new rent is above what similar homes let for, you can ask the First-tier Tribunal to decide, before the date it is due to start. It cannot set a rent higher than the landlord asked for."
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "heading": "Leaving",
+   "blocks": [
+    {
+     "p": "Give two months' notice in writing. A letter, email or text will do. The notice should end on the day rent is due or the day before. You can agree a shorter time with the landlord in writing."
+    },
+    {
+     "p": "A landlord who wants you to leave has to give a legal reason, usually with four months' notice, and needs a court order if you do not go."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much money do I need to rent a home?",
+   "a": "Up to one month's rent and five weeks' deposit. On £800 a month that is £1,723. The holding deposit normally counts towards it."
+  },
+  {
+   "q": "Can a letting agent charge me a fee?",
+   "a": "Not for viewings, references or paperwork. They can charge for a few things, such as a lost key or rent that is 14 days late."
+  },
+  {
+   "q": "Can my landlord put the rent up twice in a year?",
+   "a": "No. Once a year is the limit."
+  },
+  {
+   "q": "Do you have homes to rent now?",
+   "a": "Not yet. Our lettings service for Staffordshire and the Midlands is launching soon."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for tenants",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants"
+  },
+  {
+   "name": "GOV.UK: Private renting, your rights and responsibilities",
+   "url": "https://www.gov.uk/private-renting/your-rights-and-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  },
+  {
+   "name": "GOV.UK: Rent increases, a guide for tenants",
+   "url": "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases"
+  }
+ ],
+ "related": [
+  {
+   "title": "Advertising a rent: bidding wars and rent in advance",
+   "href": "/lettings/guides/rental-bidding-rent-in-advance-rules"
+  },
+  {
+   "title": "Tenant fees: what a landlord can and cannot charge",
+   "href": "/lettings/guides/tenant-fees-what-landlords-can-charge"
+  },
+  {
+   "title": "Deposit deductions: fair wear and tear for landlords",
+   "href": "/lettings/guides/deposit-deductions-fair-wear-and-tear"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

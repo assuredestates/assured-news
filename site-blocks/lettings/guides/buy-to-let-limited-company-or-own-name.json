@@ -1,0 +1,212 @@
+{
+ "slug": "buy-to-let-limited-company-or-own-name",
+ "title": "Buy to let: limited company or your own name?",
+ "seo_title": "Buy to let: company or own name?",
+ "description": "How tax differs when a rental is owned by a limited company or in your own name, with a worked example for 2026 to 2027 and the costs people overlook.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "A company can take all its mortgage interest off before tax, which helps higher-rate taxpayers with loans. You are taxed again when you take the money out, so it is not a clear win.",
+ "key_facts": [
+  {
+   "value": "19%",
+   "label": "Company tax on profits up to £50,000"
+  },
+  {
+   "value": "40%",
+   "label": "Higher-rate tax on rent in your own name"
+  },
+  {
+   "value": "20%",
+   "label": "Relief on interest in your own name"
+  },
+  {
+   "value": "35.75%",
+   "label": "Higher-rate tax on dividends"
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "heading": "The main differences",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "Your own name",
+       "Limited company"
+      ],
+      "rows": [
+       [
+        "Tax on profit",
+        "20%, 40% or 45%, with your other income",
+        "19% up to £50,000 of profit, rising to 25% above £250,000"
+       ],
+       [
+        "Mortgage interest",
+        "A tax reduction at 20%",
+        "Taken off in full before tax"
+       ],
+       [
+        "Getting the money",
+        "It is yours",
+        "Salary, dividend or repaying a loan you made"
+       ],
+       [
+        "Paperwork",
+        "A tax return",
+        "Company accounts, a company tax return and a yearly confirmation"
+       ],
+       [
+        "Mortgages",
+        "More choice",
+        "Fewer lenders, often at a higher rate"
+       ],
+       [
+        "Selling",
+        "Capital Gains Tax, with an allowance",
+        "Company tax on the gain, with no allowance"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "A worked example",
+   "blocks": [
+    {
+     "p": "Homes that bring in £40,000 of rent a year, with £8,000 of costs and £12,000 of mortgage interest. That leaves £20,000 before tax. The owner already pays higher-rate tax on a salary."
+    },
+    {
+     "table": {
+      "head": [
+       "",
+       "Own name",
+       "Company, money left in",
+       "Company, all paid out"
+      ],
+      "rows": [
+       [
+        "Tax",
+        "£10,400",
+        "£3,800",
+        "£9,413"
+       ],
+       [
+        "What is left",
+        "£9,600",
+        "£16,200",
+        "£10,587"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The last column adds tax on the dividend at 35.75% after the £500 allowance. The large gain comes from leaving the money in the company, for example to buy the next property. The sums use 2026 to 2027 rates and leave out accountancy fees and any difference in mortgage rates."
+    }
+   ]
+  },
+  {
+   "id": "basic",
+   "heading": "If you pay basic-rate tax",
+   "blocks": [
+    {
+     "p": "In the same example, someone who stays a basic-rate taxpayer would pay £4,000 in their own name and keep £16,000. For them a company usually adds cost and work for little gain. Remember that rent counts as income and can push you into the higher rate."
+    }
+   ]
+  },
+  {
+   "id": "april",
+   "heading": "What changes in April 2027",
+   "blocks": [
+    {
+     "p": "The government plans separate tax rates for property income from 6 April 2027: 24%, 44% and 49%. Relief on mortgage interest is due to rise to 24% as well. These were not yet law in December 2026. In the example the higher-rate owner's tax would go up to £11,200. Company tax rates are due to stay as they are."
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "heading": "Moving a home you already own",
+   "blocks": [
+    {
+     "p": "A company is separate from you, so moving a property into it counts as a sale at full value. There can be Capital Gains Tax for you and Stamp Duty at the higher rates for the company, and you will need a new mortgage. For one or two homes, that often costs more than it saves."
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "heading": "Questions for an accountant",
+   "blocks": [
+    {
+     "steps": [
+      "What will my tax be each way, with my real income?",
+      "Do I need the rent to live on, or will I leave it in?",
+      "How long will I keep the property?",
+      "Who do I want to pass it to?",
+      "What will accounts cost each year?"
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is it better to buy a rental property through a limited company?",
+   "a": "It can be if you pay higher-rate tax, have a mortgage and plan to leave profits in the company. If you need the income or pay basic-rate tax, often not."
+  },
+  {
+   "q": "Do companies pay the extra Stamp Duty?",
+   "a": "Yes. A company normally pays the higher rates on any home worth £40,000 or more, even its first."
+  },
+  {
+   "q": "Can a company claim all its mortgage interest?",
+   "a": "In most cases, yes. The limit on relief is for people who own in their own name."
+  },
+  {
+   "q": "Does the 19% rate apply to a property company?",
+   "a": "Usually, if it lets on normal terms to people who are not connected to the owners. Letting to family can change that."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Corporation Tax rates",
+   "url": "https://www.gov.uk/corporation-tax-rates"
+  },
+  {
+   "name": "GOV.UK: Budget 2026, rates and allowances",
+   "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances"
+  },
+  {
+   "name": "HMRC: Close investment holding companies, definition",
+   "url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm60710"
+  },
+  {
+   "name": "GOV.UK: Buying an additional residential property",
+   "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "Stamp Duty on a buy to let: rates and worked examples",
+   "href": "/lettings/guides/stamp-duty-buy-to-let-second-property"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

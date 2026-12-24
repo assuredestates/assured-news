@@ -1,0 +1,2069 @@
+[
+ {
+  "slug": "stoke-on-trent",
+  "name": "Stoke-on-Trent",
+  "area": "Stoke-on-Trent",
+  "rent": 728,
+  "prev": 693,
+  "ch": "5.0%",
+  "beds": [
+   527,
+   675,
+   812,
+   1099
+  ],
+  "types": [
+   922,
+   778,
+   736,
+   587
+  ],
+  "price": 154000,
+  "places": "Hanley, Burslem, Tunstall, Longton, Fenton, Stoke, Trentham, Meir and the surrounding villages",
+  "local": [
+   "Stoke-on-Trent has the lowest average rent of the council areas we cover, and also the lowest average house price. That is why the simple return on an average home here is higher than in most of them.",
+   "The city is made up of six towns, and rents differ between them and from one street to the next. The figures here are for the whole city, so use them as a starting point."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence, from £895 for up to six bedrooms. Since 23 October 2026, turning a family home into a small shared house has needed planning permission across the city.",
+   "The council's earlier selective licensing schemes, in parts of Fenton and Cobridge, ended in 2019. We found no current scheme on its website in December 2026."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stoke-on-Trent",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000021/"
+   ],
+   [
+    "Stoke-on-Trent City Council: Planning rules for HMOs",
+    "https://www.stoke.gov.uk/info/20041/private_renting_and_landlords/408/houses_in_multiple_occupation_hmos/7"
+   ]
+  ],
+  "guide": "stoke-on-trent-hmo-rules-landlords",
+  "near": [
+   "newcastle-under-lyme",
+   "stafford",
+   "leek",
+   "stone"
+  ]
+ },
+ {
+  "slug": "birmingham",
+  "name": "Birmingham",
+  "area": "Birmingham",
+  "rent": 1117,
+  "prev": 1080,
+  "ch": "3.4%",
+  "beds": [
+   841,
+   1019,
+   1154,
+   1603
+  ],
+  "types": [
+   1457,
+   1172,
+   1114,
+   931
+  ],
+  "price": 235000,
+  "places": "Edgbaston, Harborne, Erdington, Sutton Coldfield, Handsworth, Hall Green, Kings Heath, Selly Oak and the city centre",
+  "local": [
+   "Birmingham has the fourth highest average rent of the council areas we cover, after Solihull, Warwick district and Stratford-on-Avon. Flats average £931 a month and terraced houses £1,114.",
+   "A city this size has many separate rental markets. A city centre flat, a student house in Selly Oak and a family home in Sutton Coldfield let to different people at very different rents."
+  ],
+  "lic": [
+   "Birmingham licenses ordinary rented homes in 25 wards, at £700 for a licence. Most shared houses with three or more people need a licence too, wherever they are in the city.",
+   "The council's website has a tool that tells you whether an address is in one of the 25 wards. Check it before you let."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Birmingham",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/"
+   ],
+   [
+    "Birmingham City Council: Selective licensing",
+    "https://www.birmingham.gov.uk/info/20175/private_housing/2649/selective_licensing"
+   ],
+   [
+    "Birmingham City Council: Additional licensing",
+    "https://www.birmingham.gov.uk/additionallicence"
+   ]
+  ],
+  "guide": "birmingham-landlord-licensing-selective-hmo",
+  "near": [
+   "solihull",
+   "walsall",
+   "wolverhampton",
+   "west-bromwich",
+   "coventry",
+   "worcester",
+   "sutton-coldfield",
+   "halesowen"
+  ]
+ },
+ {
+  "slug": "stafford",
+  "name": "Stafford",
+  "area": "Stafford borough",
+  "rent": 907,
+  "prev": 858,
+  "ch": "5.7%",
+  "beds": [
+   634,
+   796,
+   985,
+   1361
+  ],
+  "types": [
+   1193,
+   964,
+   920,
+   710
+  ],
+  "price": 258000,
+  "places": "Stafford town, Stone, Eccleshall, Gnosall, Great Haywood and the surrounding villages",
+  "local": [
+   "Average rents in Stafford borough rose 5.7% in a year, faster than the 3.7% rise across the West Midlands region.",
+   "The borough includes Stone and Eccleshall as well as the county town, so village homes and town-centre flats are both in these averages."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. Four friends sharing one tenancy count as four households.",
+   "The council's HMO page does not mention any extra licensing for smaller homes. Councils can bring in new rules, so check before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stafford",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000197/"
+   ],
+   [
+    "Stafford Borough Council: HMOs and mandatory licensing",
+    "https://staffordbc.gov.uk/node/162601"
+   ]
+  ],
+  "guide": "stafford-newcastle-under-lyme-hmo-rules",
+  "near": [
+   "stoke-on-trent",
+   "cannock",
+   "lichfield",
+   "telford",
+   "shrewsbury",
+   "stone",
+   "rugeley"
+  ]
+ },
+ {
+  "slug": "newcastle-under-lyme",
+  "name": "Newcastle-under-Lyme",
+  "area": "Newcastle-under-Lyme borough",
+  "rent": 855,
+  "prev": 797,
+  "ch": "7.2%",
+  "beds": [
+   593,
+   764,
+   919,
+   1342
+  ],
+  "types": [
+   1169,
+   890,
+   856,
+   679
+  ],
+  "price": 200000,
+  "places": "Newcastle town, Wolstanton, May Bank, Clayton, Westlands, Kidsgrove, Silverdale, Keele and Madeley",
+  "local": [
+   "Average rents in the borough rose 7.2% in a year, almost twice the rise across the West Midlands region.",
+   "The average here is £127 a month more than in Stoke-on-Trent next door, so it is worth checking which side of the boundary a property is on before you compare rents. Keele University also brings demand for shared houses and rooms."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. The fee is £750 for up to five bedrooms, and a licence lasts five years.",
+   "Since 27 November 2026, turning a home into a shared house for three to six people has needed planning permission in 14 wards of Newcastle and Kidsgrove. The council is asking for views until 18 January 2027 before it decides whether to keep the rule."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Newcastle-under-Lyme",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000195/"
+   ],
+   [
+    "Newcastle-under-Lyme Borough Council: Consultation on permanent controls for shared housing",
+    "https://www.newcastle-staffs.gov.uk/news/article/618/consultation-begins-on-permanent-controls-for-shared-housing"
+   ],
+   [
+    "Newcastle-under-Lyme Borough Council: Apply for an HMO licence",
+    "https://www.newcastle-staffs.gov.uk/landlords-private-renting/houses-multiple-occupation-hmo-licences/3"
+   ]
+  ],
+  "guide": "stafford-newcastle-under-lyme-hmo-rules",
+  "near": [
+   "stoke-on-trent",
+   "stafford",
+   "market-drayton",
+   "stone"
+  ]
+ },
+ {
+  "slug": "wolverhampton",
+  "name": "Wolverhampton",
+  "area": "Wolverhampton",
+  "rent": 952,
+  "prev": 888,
+  "ch": "7.2%",
+  "beds": [
+   677,
+   848,
+   1020,
+   1453
+  ],
+  "types": [
+   1285,
+   1010,
+   951,
+   740
+  ],
+  "price": 218000,
+  "places": "Tettenhall, Penn, Bilston, Wednesfield, Bushbury, Compton, Finchfield and the city centre",
+  "local": [
+   "Average rents in Wolverhampton rose 7.2% in a year, from £888 to £952, almost twice the rise across the West Midlands region.",
+   "The average is still £38 a month below the regional figure, and £165 below Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence. The council charges £990 when you apply and £576 once the licence is approved, for up to six bedrooms.",
+   "Turning a house into a shared house for three to six people has needed planning permission across the whole city since September 2017."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Wolverhampton",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000031/"
+   ],
+   [
+    "City of Wolverhampton Council: Do I need an HMO licence?",
+    "https://wolverhampton.gov.uk/node/11283"
+   ],
+   [
+    "City of Wolverhampton Council: Small HMO Article 4 direction",
+    "https://www.wolverhampton.gov.uk/planning/planning-policies/small-houses-multiple-occupation-article-4-direction"
+   ]
+  ],
+  "guide": "wolverhampton-hmo-rules-landlords",
+  "near": [
+   "walsall",
+   "birmingham",
+   "cannock",
+   "dudley",
+   "telford"
+  ]
+ },
+ {
+  "slug": "walsall",
+  "name": "Walsall",
+  "area": "Walsall borough",
+  "rent": 942,
+  "prev": 879,
+  "ch": "7.2%",
+  "beds": [
+   665,
+   813,
+   974,
+   1352
+  ],
+  "types": [
+   1254,
+   983,
+   931,
+   764
+  ],
+  "price": 221000,
+  "places": "Walsall town, Aldridge, Bloxwich, Brownhills, Willenhall, Darlaston, Pelsall, Streetly and Rushall",
+  "local": [
+   "Average rents in Walsall borough rose 7.2% in a year, and average house prices rose 4.9%.",
+   "Three-bedroom homes average £974 a month, £180 less than in Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people needs a licence anywhere in the borough. In Palfrey, Paddock, Pleck and St Matthews wards, shared houses with three or more people need one as well, under a scheme that runs until 31 August 2027.",
+   "Since 1 October 2025, turning a home into a shared house of any size has needed planning permission across the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Walsall",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000030/"
+   ],
+   [
+    "Walsall Council: Additional HMO licensing",
+    "https://go.walsall.gov.uk/housing/information-landlords/houses-multiple-occupation-hmo/additional-hmo-licensing"
+   ],
+   [
+    "Walsall Council: New planning controls for HMOs",
+    "https://go.walsall.gov.uk/newsroom/new-planning-controls-introduced-houses-multiple-occupation-across-walsall"
+   ]
+  ],
+  "guide": "walsall-hmo-licensing-landlords",
+  "near": [
+   "birmingham",
+   "wolverhampton",
+   "cannock",
+   "west-bromwich"
+  ]
+ },
+ {
+  "slug": "solihull",
+  "name": "Solihull",
+  "area": "Solihull borough",
+  "rent": 1293,
+  "prev": 1247,
+  "ch": "3.6%",
+  "beds": [
+   865,
+   1076,
+   1277,
+   1898
+  ],
+  "types": [
+   1832,
+   1336,
+   1247,
+   1024
+  ],
+  "price": 336000,
+  "places": "Solihull town, Shirley, Olton, Knowle, Dorridge, Balsall Common, Marston Green and Castle Bromwich",
+  "local": [
+   "Solihull has the highest average rent of the council areas we cover, at £1,293 a month. That is £303 above the average for the West Midlands region.",
+   "House prices are high too, so the simple return on an average home is lower than in Stoke-on-Trent or Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. The council's standard fee is £1,075.",
+   "Its HMO page does not mention extra licensing for smaller homes. Councils can bring in new rules, so check before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Solihull",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000029/"
+   ],
+   [
+    "Solihull Council: Homes in multiple occupation",
+    "https://www.solihull.gov.uk/housing/homes-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "tamworth",
+   "coventry",
+   "leamington-spa",
+   "redditch"
+  ]
+ },
+ {
+  "slug": "lichfield",
+  "name": "Lichfield",
+  "area": "Lichfield district",
+  "rent": 1047,
+  "prev": 1041,
+  "ch": "0.5%",
+  "beds": [
+   701,
+   918,
+   1100,
+   1611
+  ],
+  "types": [
+   1444,
+   1083,
+   1040,
+   840
+  ],
+  "price": 334000,
+  "places": "Lichfield city, Burntwood, Whittington, Alrewas, Shenstone, Armitage and Fradley",
+  "local": [
+   "Average rents in Lichfield district are above the West Midlands average but rose only 0.5% in a year. When rents are steady, the opening price matters more, because an advert set too high can sit empty.",
+   "Homes with four or more bedrooms average £1,611 a month here, close to the Birmingham figure."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Lichfield District Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Lichfield",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000194/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "tamworth",
+   "burton-upon-trent",
+   "cannock",
+   "rugeley",
+   "sutton-coldfield"
+  ]
+ },
+ {
+  "slug": "tamworth",
+  "name": "Tamworth",
+  "area": "Tamworth borough",
+  "rent": 936,
+  "prev": 937,
+  "ch": "-0.1%",
+  "beds": [
+   682,
+   838,
+   1019,
+   1454
+  ],
+  "types": [
+   1256,
+   987,
+   925,
+   764
+  ],
+  "price": 241000,
+  "places": "Tamworth town, Amington, Glascote, Wilnecote, Belgrave, Dosthill, Fazeley and Two Gates",
+  "local": [
+   "Average rents in Tamworth were almost unchanged over the year, at £936 a month compared with £937, while average house prices rose 3.5%.",
+   "With rents flat, keeping a good tenant is often worth more than a small increase, because one empty month costs about 8% of the year's rent."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Tamworth Borough Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Tamworth",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000199/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "lichfield",
+   "burton-upon-trent",
+   "solihull",
+   "nuneaton",
+   "sutton-coldfield"
+  ]
+ },
+ {
+  "slug": "burton-upon-trent",
+  "name": "Burton upon Trent",
+  "area": "East Staffordshire",
+  "rent": 865,
+  "prev": 811,
+  "ch": "6.6%",
+  "beds": [
+   618,
+   782,
+   952,
+   1414
+  ],
+  "types": [
+   1184,
+   926,
+   845,
+   685
+  ],
+  "price": 232000,
+  "places": "Burton town, Stretton, Branston, Stapenhill, Winshill, Horninglow, Barton-under-Needwood, Tutbury and Uttoxeter",
+  "local": [
+   "The official figures are for East Staffordshire, which covers Burton upon Trent, Uttoxeter and the villages around them. Average rents there rose 6.6% in a year, against 3.7% for the West Midlands region.",
+   "A terraced house averages £845 a month across the district."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and East Staffordshire Borough Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in East Staffordshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000193/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "lichfield",
+   "tamworth",
+   "stafford",
+   "uttoxeter"
+  ]
+ },
+ {
+  "slug": "cannock",
+  "name": "Cannock",
+  "area": "Cannock Chase",
+  "rent": 809,
+  "prev": 819,
+  "ch": "-1.2%",
+  "beds": [
+   548,
+   728,
+   900,
+   1255
+  ],
+  "types": [
+   1091,
+   850,
+   817,
+   629
+  ],
+  "price": 239000,
+  "places": "Cannock town, Hednesford, Rugeley, Heath Hayes, Norton Canes, Bridgtown and Great Wyrley nearby",
+  "local": [
+   "The official figures are for the Cannock Chase district, which also covers Hednesford and Rugeley. Average rents there fell 1.2% in a year, one of only two clear falls among the council areas we cover.",
+   "When rents are slipping, the first advert matters. Setting the rent from homes that have let recently, rather than from adverts still waiting, helps you avoid an empty month."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Cannock Chase District Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Cannock Chase",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000192/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stafford",
+   "walsall",
+   "lichfield",
+   "rugeley"
+  ]
+ },
+ {
+  "slug": "coventry",
+  "name": "Coventry",
+  "area": "Coventry",
+  "rent": 1024,
+  "prev": 1008,
+  "ch": "1.6%",
+  "beds": [
+   760,
+   916,
+   1072,
+   1456
+  ],
+  "types": [
+   1238,
+   1080,
+   1045,
+   854
+  ],
+  "price": 228000,
+  "places": "Earlsdon, Cheylesmore, Stoke, Tile Hill, Walsgrave, Radford, Holbrooks and the rest of the city",
+  "local": [
+   "Average rents in Coventry rose 1.6% in a year, less than half the 3.7% rise across the West Midlands region, but they are still above the regional average.",
+   "Two universities bring steady demand for shared houses, and homes with four or more bedrooms average £1,456 a month. The licence and planning rules below matter most for those homes."
+  ],
+  "lic": [
+   "Every shared house in Coventry needs a licence, not only the larger ones. Homes with five or more people are covered by the national rule, and the council's own scheme covers those with three or four people across the whole city until 3 May 2030. A five-year licence costs £944 in total.",
+   "In eleven wards, turning a family home into a small shared house also needs planning permission. Check the ward with the council before you buy or convert."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Coventry",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000026/"
+   ],
+   [
+    "Coventry City Council: Additional licensing scheme 2025",
+    "https://www.coventry.gov.uk/housing-enforcement/additional-licensing-scheme-2025/print"
+   ],
+   [
+    "Coventry City Council: HMO licensing policy and fees",
+    "https://www.coventry.gov.uk/hmopolicy"
+   ],
+   [
+    "Coventry City Council: Homes in Multiple Occupation planning document",
+    "https://www.coventry.gov.uk/downloads/file/44523/hmo-dpd-adoption-march-2025"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "solihull",
+   "rugby",
+   "nuneaton",
+   "kenilworth",
+   "bedworth"
+  ]
+ },
+ {
+  "slug": "dudley",
+  "name": "Dudley",
+  "area": "Dudley borough",
+  "rent": 856,
+  "prev": 838,
+  "ch": "2.2%",
+  "beds": [
+   609,
+   781,
+   942,
+   1247
+  ],
+  "types": [
+   1083,
+   913,
+   869,
+   678
+  ],
+  "price": 234000,
+  "places": "Dudley, Stourbridge, Halesowen, Brierley Hill, Kingswinford, Sedgley and Coseley",
+  "local": [
+   "The official figures are for the whole borough, which includes Stourbridge and Halesowen. The average rent is £101 a month less than in Sandwell next door.",
+   "Three-bedroom homes average £942 a month, and flats £678."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Dudley Council. Its landlord page lists no extra scheme for smaller shared houses or ordinary rented homes, as checked in December 2026.",
+   "Since 15 September 2023, turning a family home into a shared house for three to six people has needed planning permission anywhere in the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Dudley",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000027/"
+   ],
+   [
+    "Dudley Council: HMO Article 4 direction",
+    "https://www.dudley.gov.uk/residents/planning/planning-policy/hmo-article-4-direction"
+   ],
+   [
+    "Dudley Council: Private landlords",
+    "https://www.dudley.gov.uk/residents/housing/private-sector-housing-enforcement/private-landlords/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "west-bromwich",
+   "wolverhampton",
+   "birmingham",
+   "stourbridge",
+   "halesowen"
+  ]
+ },
+ {
+  "slug": "west-bromwich",
+  "name": "West Bromwich",
+  "area": "Sandwell",
+  "rent": 957,
+  "prev": 913,
+  "ch": "4.8%",
+  "beds": [
+   682,
+   855,
+   1020,
+   1411
+  ],
+  "types": [
+   1255,
+   1032,
+   950,
+   766
+  ],
+  "price": 214000,
+  "places": "West Bromwich, Oldbury, Smethwick, Tipton, Wednesbury and Rowley Regis",
+  "local": [
+   "The official figures are for Sandwell, the borough that covers West Bromwich, Oldbury, Smethwick, Tipton, Wednesbury and Rowley Regis. Average rents there rose 4.8% in a year, from £913 to £957.",
+   "The average is £160 a month less than in Birmingham next door, and average house prices are £21,000 lower."
+  ],
+  "lic": [
+   "Every shared house in Sandwell needs a licence. The national rule covers homes with five or more people, and since 1 October 2024 the council's own scheme has covered those with three or four people across the borough.",
+   "Since 17 November 2026, turning a family home into a small shared house has needed planning permission across Sandwell. The council asked for views until 21 December 2026 and will then decide whether to make the rule permanent."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Sandwell",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000028/"
+   ],
+   [
+    "Sandwell Council: Additional licensing",
+    "https://sandwell.gov.uk/additionallicensing"
+   ],
+   [
+    "Sandwell Council: New planning requirements for HMOs",
+    "https://www.sandwell.gov.uk/news/article/864/sandwell-council-introduces-new-planning-requirements-for-hmos-across-the-borough"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "dudley",
+   "walsall"
+  ]
+ },
+ {
+  "slug": "leamington-spa",
+  "name": "Leamington Spa",
+  "area": "Warwick district",
+  "rent": 1253,
+  "prev": 1229,
+  "ch": "1.9%",
+  "beds": [
+   890,
+   1116,
+   1345,
+   1925
+  ],
+  "types": [
+   1744,
+   1308,
+   1220,
+   1030
+  ],
+  "price": 374000,
+  "places": "Leamington Spa, Warwick, Kenilworth, Whitnash and the villages around them",
+  "local": [
+   "The official figures are for Warwick district, which covers Leamington Spa, Warwick and Kenilworth. It has the second highest average rent of the council areas we cover, after Solihull.",
+   "The average house price is high too, at £374,000, so the simple return on an average home is among the lowest. Homes with four or more bedrooms average £1,925 a month."
+  ],
+  "lic": [
+   "Every shared house in Warwick district needs a licence. The national rule covers homes with five or more people, and the council's own scheme has covered those with three or four people since 18 January 2024. It runs for five years.",
+   "In Leamington Spa, a shared house of any size also needs planning permission. The council will not process a licence application until the planning position is settled."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Warwick",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000222/"
+   ],
+   [
+    "Warwick District Council: Houses in multiple occupation",
+    "https://www.warwickdc.gov.uk/hmo"
+   ],
+   [
+    "Warwick District Council: Questions about HMO licensing",
+    "https://warwickdc.gov.uk/info/20163/private_housing/179/houses_in_multiple_occupation/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "rugby",
+   "solihull",
+   "warwick",
+   "kenilworth"
+  ]
+ },
+ {
+  "slug": "rugby",
+  "name": "Rugby",
+  "area": "Rugby borough",
+  "rent": 1054,
+  "prev": 1012,
+  "ch": "4.2%",
+  "beds": [
+   757,
+   937,
+   1129,
+   1661
+  ],
+  "types": [
+   1534,
+   1105,
+   1007,
+   842
+  ],
+  "price": 283000,
+  "places": "Rugby town, Bilton, Hillmorton, Brownsover, Dunchurch, Wolston and the villages around them",
+  "local": [
+   "Average rents in Rugby borough rose 4.2% in a year, from £1,012 to £1,054, while average house prices rose 1.3%.",
+   "The average is a little above Coventry's, at £30 a month more. Detached homes average £1,534 a month."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Rugby Borough Council.",
+   "Since 23 February 2025, turning a family home into a small shared house has needed planning permission in five central wards: Benn, Coton and Boughton, Eastlands, New Bilton, and Newbold and Brownsover."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Rugby",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000220/"
+   ],
+   [
+    "Rugby Borough Council: Article 4 direction for HMOs",
+    "https://www.rugby.gov.uk/-/article-4-direction-hmos"
+   ],
+   [
+    "Rugby Borough Council: Housing licences",
+    "https://www.rugby.gov.uk/housing-and-street-licences"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "leamington-spa",
+   "nuneaton"
+  ]
+ },
+ {
+  "slug": "nuneaton",
+  "name": "Nuneaton",
+  "area": "Nuneaton and Bedworth",
+  "rent": 898,
+  "prev": 906,
+  "ch": "-1.0%",
+  "beds": [
+   634,
+   812,
+   984,
+   1419
+  ],
+  "types": [
+   1200,
+   962,
+   883,
+   722
+  ],
+  "price": 224000,
+  "places": "Nuneaton, Bedworth, Bulkington, Attleborough, Weddington and Whitestone",
+  "local": [
+   "The official figures are for Nuneaton and Bedworth borough. Average rents there slipped from £906 to £898 in a year, while the average for the West Midlands region rose 3.7%.",
+   "When rents are slipping, set the price from homes that have let recently, not from adverts still waiting. The average is £126 a month less than in Coventry."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. It costs £841 for five people, £882 for six to ten and £923 for eleven or more.",
+   "The council says smaller shared houses do not need that licence, and that a home shared by up to six people does not usually need planning permission unless the right has been removed for that property. Check the current position before you convert one."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Nuneaton and Bedworth",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000219/"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO licence",
+    "https://www.nuneatonandbedworth.gov.uk/hmo"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO questions",
+    "https://www.nuneatonandbedworth.gov.uk/private-housing/houses-multiple-occupation-hmo/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "coventry",
+   "rugby",
+   "tamworth",
+   "bedworth"
+  ]
+ },
+ {
+  "slug": "worcester",
+  "name": "Worcester",
+  "area": "Worcester",
+  "rent": 997,
+  "prev": 933,
+  "ch": "6.9%",
+  "beds": [
+   725,
+   928,
+   1112,
+   1573
+  ],
+  "types": [
+   1372,
+   1066,
+   975,
+   810
+  ],
+  "price": 255000,
+  "places": "Worcester city, St Johns, Barbourne, Warndon, Battenhall and the villages around them",
+  "local": [
+   "Average rents in Worcester rose 6.9% in a year, from £933 to £997, while average house prices rose 1.0%.",
+   "The university adds demand for shared houses, and homes with four or more bedrooms average £1,573 a month."
+  ],
+  "lic": [
+   "Every shared house in Worcester needs a licence. The national rule covers homes with five or more people, and the council's own scheme covers those with three or four people across the whole city from 1 September 2025 to 31 August 2030.",
+   "Turning a family home into a small shared house has also needed planning permission in the city since 1 July 2014."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Worcester",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000237/"
+   ],
+   [
+    "Worcester City Council: Houses in multiple occupation",
+    "https://www.worcester.gov.uk/houses-in-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "birmingham",
+   "dudley",
+   "droitwich-spa",
+   "malvern",
+   "evesham"
+  ]
+ },
+ {
+  "slug": "shrewsbury",
+  "name": "Shrewsbury",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Shrewsbury, Oswestry, Ludlow, Bridgnorth, Market Drayton, Whitchurch and the rest of the county",
+  "local": [
+   "The official figures are for the Shropshire Council area, which covers Shrewsbury and the market towns but not Telford. Average rents there rose 5.7% in a year, from £794 to £839.",
+   "House prices are high compared with rents, so the simple return on an average home is among the lowest in the area we cover. One street or village can be very different from the county figure."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "telford",
+   "stafford",
+   "oswestry",
+   "whitchurch",
+   "ludlow",
+   "market-drayton",
+   "bridgnorth"
+  ]
+ },
+ {
+  "slug": "telford",
+  "name": "Telford",
+  "area": "Telford and Wrekin",
+  "rent": 863,
+  "prev": 823,
+  "ch": "4.9%",
+  "beds": [
+   599,
+   773,
+   957,
+   1358
+  ],
+  "types": [
+   1201,
+   915,
+   847,
+   685
+  ],
+  "price": 223000,
+  "places": "Telford, Wellington, Madeley, Oakengates, Donnington, Newport and Ironbridge",
+  "local": [
+   "The official figures are for Telford and Wrekin, which also covers Wellington and Newport. Average rents there rose 4.9% in a year, from £823 to £863.",
+   "Rents are a little higher than in the rest of Shropshire, and the average house price is £61,000 lower, so the simple return on an average home is higher."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which costs £1,522.42 for five people. The council had planned to license homes with three or four people too, but it cancelled that scheme in September 2026.",
+   "From 27 February 2027, turning a family home into a shared house of any size will need planning permission across the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Telford and Wrekin",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000020/"
+   ],
+   [
+    "Telford and Wrekin Council: Houses in multiple occupancy",
+    "https://www.telford.gov.uk/public-protection/licensing/houses-in-multiple-occupancy-hmos/"
+   ],
+   [
+    "Telford and Wrekin Council: New planning rules for smaller HMOs",
+    "https://newsroom.telford.gov.uk/news/new-planning-rules-for-smaller-hmos"
+   ],
+   [
+    "National Residential Landlords Association: Telford licensing scheme cancelled",
+    "https://www.nrla.org.uk/majortelfordlicensingwin"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "shrewsbury",
+   "stafford",
+   "wolverhampton",
+   "bridgnorth",
+   "market-drayton"
+  ]
+ },
+ {
+  "slug": "leek",
+  "name": "Leek",
+  "area": "Staffordshire Moorlands",
+  "rent": 750,
+  "prev": 692,
+  "ch": "8.4%",
+  "beds": [
+   541,
+   705,
+   892,
+   1222
+  ],
+  "types": [
+   991,
+   834,
+   710,
+   599
+  ],
+  "price": 223000,
+  "places": "Leek, Cheddleton, Biddulph, Cheadle, Werrington and the villages around them",
+  "local": [
+   "The official figures are for Staffordshire Moorlands, which covers Leek, Biddulph and Cheadle. Average rents there rose 8.4% in a year, more than twice the 3.7% rise across the West Midlands region.",
+   "It is still one of the lowest average rents in the area we cover, second only to Stoke-on-Trent. A terraced house averages £710 a month and a flat £599. Leek has no railway station, so parking and the road links to Stoke-on-Trent and Buxton matter to tenants."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Staffordshire Moorlands District Council. It lasts five years and costs £450 for a landlord's first application, then £350 for later ones.",
+   "The council's page does not mention any extra licensing for smaller shared houses or ordinary rented homes, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Staffordshire Moorlands",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000198/"
+   ],
+   [
+    "Staffordshire Moorlands District Council: Multiple occupancy homes",
+    "https://www.staffsmoorlands.gov.uk/article/432/Multiple-occupancy-homes-HMO"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stoke-on-trent",
+   "stone",
+   "uttoxeter"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "stone",
+  "name": "Stone",
+  "area": "Stafford borough",
+  "rent": 907,
+  "prev": 858,
+  "ch": "5.7%",
+  "beds": [
+   634,
+   796,
+   985,
+   1361
+  ],
+  "types": [
+   1193,
+   964,
+   920,
+   710
+  ],
+  "price": 258000,
+  "places": "Stone, Walton, Oulton, Barlaston, Tittensor and the villages nearby",
+  "local": [
+   "The official figures are for Stafford borough, which includes Stone. A three-bedroom home averages £985 a month across the borough.",
+   "Stone sits between Stafford and Stoke-on-Trent and has its own railway station, so it suits tenants who work in either. Compare your home with recent lets in Stone itself, because the borough average also covers the county town."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. Four friends sharing one tenancy count as four households.",
+   "The council's HMO page does not mention any extra licensing for smaller homes. Councils can bring in new rules, so check before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stafford",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000197/"
+   ],
+   [
+    "Stafford Borough Council: HMOs and mandatory licensing",
+    "https://staffordbc.gov.uk/node/162601"
+   ]
+  ],
+  "guide": "stafford-newcastle-under-lyme-hmo-rules",
+  "near": [
+   "stafford",
+   "stoke-on-trent",
+   "newcastle-under-lyme",
+   "uttoxeter"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "rugeley",
+  "name": "Rugeley",
+  "area": "Cannock Chase",
+  "rent": 809,
+  "prev": 819,
+  "ch": "-1.2%",
+  "beds": [
+   548,
+   728,
+   900,
+   1255
+  ],
+  "types": [
+   1091,
+   850,
+   817,
+   629
+  ],
+  "price": 239000,
+  "places": "Rugeley, Brereton, Etching Hill, Armitage and Handsacre nearby",
+  "local": [
+   "The official figures are for the Cannock Chase district, which includes Rugeley. Average rents there slipped from £819 to £809 in a year, while the region rose 3.7%.",
+   "Rugeley has two railway stations, Rugeley Town and Rugeley Trent Valley, and Cannock Chase is on the doorstep. When rents are flat, a clean, well photographed home at the right price lets sooner than one that has to be reduced."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Cannock Chase District Council. The application fee is £1,028.55 for each property, and a licence typically lasts five years.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Cannock Chase",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000192/"
+   ],
+   [
+    "Cannock Chase District Council: Houses in multiple occupation",
+    "https://cannockchasedc.gov.uk/residents/environmental-health/private-sector-housing/houses-multiple-occupation-hmo"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "cannock",
+   "lichfield",
+   "stafford"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "uttoxeter",
+  "name": "Uttoxeter",
+  "area": "East Staffordshire",
+  "rent": 865,
+  "prev": 811,
+  "ch": "6.6%",
+  "beds": [
+   618,
+   782,
+   952,
+   1414
+  ],
+  "types": [
+   1184,
+   926,
+   845,
+   685
+  ],
+  "price": 232000,
+  "places": "Uttoxeter, Rocester, Bramshall, Marchington and Abbots Bromley",
+  "local": [
+   "The official figures are for East Staffordshire, which covers Uttoxeter as well as Burton upon Trent. Semi-detached homes average £926 a month there and terraced homes £845.",
+   "Burton is much the larger town, so it carries more weight in that average. Uttoxeter has a railway station on the line between Stoke-on-Trent and Derby, and homes near it or the town centre are worth comparing separately."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and East Staffordshire Borough Council issues the licence.",
+   "Councils can add licensing for smaller shared houses or for ordinary rented homes, and can bring in planning rules for shared houses. Check the current position with the council before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in East Staffordshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000193/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "burton-upon-trent",
+   "stafford",
+   "stone",
+   "leek"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "sutton-coldfield",
+  "name": "Sutton Coldfield",
+  "area": "Birmingham",
+  "rent": 1117,
+  "prev": 1080,
+  "ch": "3.4%",
+  "beds": [
+   841,
+   1019,
+   1154,
+   1603
+  ],
+  "types": [
+   1457,
+   1172,
+   1114,
+   931
+  ],
+  "price": 235000,
+  "places": "Sutton Coldfield, Four Oaks, Mere Green, Boldmere, Wylde Green, Walmley and Minworth",
+  "local": [
+   "The official figures are for the whole of Birmingham, which includes Sutton Coldfield. Detached homes average £1,457 a month across the city and semi-detached homes £1,172.",
+   "The city average mixes in many flats and small terraces, so it can be a poor guide to a family home here. Trains on the Cross-City line run from Sutton Coldfield and Four Oaks into Birmingham New Street."
+  ],
+  "lic": [
+   "Most shared houses with three or more people need a licence anywhere in Birmingham, including Sutton Coldfield. The council also licenses ordinary rented homes in 25 wards, and none of the Sutton Coldfield wards is on its published list.",
+   "Ward lists can change and some streets sit close to a boundary, so put the address into the council's checker before you let."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Birmingham",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/"
+   ],
+   [
+    "Birmingham City Council: Selective licensing",
+    "https://www.birmingham.gov.uk/info/20175/private_housing/2649/selective_licensing"
+   ],
+   [
+    "Birmingham City Council: Additional licensing",
+    "https://www.birmingham.gov.uk/additionallicence"
+   ],
+   [
+    "Birmingham City Council: The 25 selective licensing wards",
+    "https://www.birmingham.gov.uk/news/article/1093/birmingham_city_council_announces_selective_licensing_scheme_for_all_private_properties_in_25_wards_in_the_city"
+   ]
+  ],
+  "guide": "birmingham-landlord-licensing-selective-hmo",
+  "near": [
+   "birmingham",
+   "walsall",
+   "tamworth",
+   "lichfield"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "stourbridge",
+  "name": "Stourbridge",
+  "area": "Dudley borough",
+  "rent": 856,
+  "prev": 838,
+  "ch": "2.2%",
+  "beds": [
+   609,
+   781,
+   942,
+   1247
+  ],
+  "types": [
+   1083,
+   913,
+   869,
+   678
+  ],
+  "price": 234000,
+  "places": "Stourbridge, Amblecote, Wollaston, Norton, Oldswinford, Pedmore and Lye",
+  "local": [
+   "The official figures are for Dudley borough, which includes Stourbridge. Three-bedroom homes average £942 a month and two-bedroom homes £781.",
+   "Stourbridge has its own town centre station and a main line stop at Stourbridge Junction, with trains to Birmingham. Homes within walking distance of either are worth comparing with each other, not with the borough as a whole."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Dudley Council. Its landlord page lists no extra scheme for smaller shared houses or ordinary rented homes, as checked in December 2026.",
+   "Since 15 September 2023, turning a family home into a shared house for three to six people has needed planning permission anywhere in the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Dudley",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000027/"
+   ],
+   [
+    "Dudley Council: HMO Article 4 direction",
+    "https://www.dudley.gov.uk/residents/planning/planning-policy/hmo-article-4-direction"
+   ],
+   [
+    "Dudley Council: Private landlords",
+    "https://www.dudley.gov.uk/residents/housing/private-sector-housing-enforcement/private-landlords/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "dudley",
+   "halesowen",
+   "kidderminster"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "halesowen",
+  "name": "Halesowen",
+  "area": "Dudley borough",
+  "rent": 856,
+  "prev": 838,
+  "ch": "2.2%",
+  "beds": [
+   609,
+   781,
+   942,
+   1247
+  ],
+  "types": [
+   1083,
+   913,
+   869,
+   678
+  ],
+  "price": 234000,
+  "places": "Halesowen, Hayley Green, Hasbury, Cradley, Romsley and Hagley nearby",
+  "local": [
+   "The official figures are for Dudley borough, which includes Halesowen. The average rent there is £261 a month less than in Birmingham next door.",
+   "Halesowen has no railway station of its own, but it is close to junction 3 of the M5. Off-road parking is worth showing clearly in the advert."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Dudley Council. Its landlord page lists no extra scheme for smaller shared houses or ordinary rented homes, as checked in December 2026.",
+   "Since 15 September 2023, turning a family home into a shared house for three to six people has needed planning permission anywhere in the borough."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Dudley",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000027/"
+   ],
+   [
+    "Dudley Council: HMO Article 4 direction",
+    "https://www.dudley.gov.uk/residents/planning/planning-policy/hmo-article-4-direction"
+   ],
+   [
+    "Dudley Council: Private landlords",
+    "https://www.dudley.gov.uk/residents/housing/private-sector-housing-enforcement/private-landlords/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "dudley",
+   "stourbridge",
+   "birmingham",
+   "bromsgrove"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "warwick",
+  "name": "Warwick",
+  "area": "Warwick district",
+  "rent": 1253,
+  "prev": 1229,
+  "ch": "1.9%",
+  "beds": [
+   890,
+   1116,
+   1345,
+   1925
+  ],
+  "types": [
+   1744,
+   1308,
+   1220,
+   1030
+  ],
+  "price": 374000,
+  "places": "Warwick, Hampton Magna, Woodloes Park, Myton, Heathcote and Barford",
+  "local": [
+   "The official figures are for Warwick district, which also covers Leamington Spa and Kenilworth. The average rent is the second highest in the area we cover, after Solihull.",
+   "Two-bedroom homes average £1,116 a month and flats £1,030. Older homes near the town centre may be listed or in a conservation area, which can limit changes such as new windows, so check before you plan energy improvements."
+  ],
+  "lic": [
+   "Every shared house in Warwick district needs a licence. The national rule covers homes with five or more people, and the council's own scheme has covered those with three or four people since 18 January 2024. It runs for five years.",
+   "The council will not process a licence application until the planning position is settled, so check whether your plans need permission first."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Warwick",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000222/"
+   ],
+   [
+    "Warwick District Council: Houses in multiple occupation",
+    "https://www.warwickdc.gov.uk/hmo"
+   ],
+   [
+    "Warwick District Council: Questions about HMO licensing",
+    "https://warwickdc.gov.uk/info/20163/private_housing/179/houses_in_multiple_occupation/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "leamington-spa",
+   "kenilworth",
+   "stratford-upon-avon"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "stratford-upon-avon",
+  "name": "Stratford-upon-Avon",
+  "area": "Stratford-on-Avon district",
+  "rent": 1153,
+  "prev": 1092,
+  "ch": "5.6%",
+  "beds": [
+   817,
+   1024,
+   1273,
+   1821
+  ],
+  "types": [
+   1585,
+   1234,
+   1110,
+   931
+  ],
+  "price": 397000,
+  "places": "Stratford-upon-Avon, Shottery, Tiddington, Alcester, Shipston-on-Stour, Southam and Wellesbourne",
+  "local": [
+   "The official figures are for Stratford-on-Avon district, which covers the town and a large part of south Warwickshire. Average rents there rose 5.6% in a year, from £1,092 to £1,153.",
+   "It has the highest average house price in the area we cover, at £397,000, so the simple return on an average home is among the lowest. Homes with four or more bedrooms average £1,821 a month."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence. That is a national rule, and Stratford-on-Avon District Council issues the licence, which normally runs for five years.",
+   "We found no extra scheme for smaller shared houses on the council's licence page in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Stratford-on-Avon",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000221/"
+   ],
+   [
+    "Stratford-on-Avon District Council: HMO licence application",
+    "https://www.stratford.gov.uk/homes-properties/hmo-licence-application.cfm"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "warwick",
+   "leamington-spa",
+   "evesham",
+   "redditch"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "kenilworth",
+  "name": "Kenilworth",
+  "area": "Warwick district",
+  "rent": 1253,
+  "prev": 1229,
+  "ch": "1.9%",
+  "beds": [
+   890,
+   1116,
+   1345,
+   1925
+  ],
+  "types": [
+   1744,
+   1308,
+   1220,
+   1030
+  ],
+  "price": 374000,
+  "places": "Kenilworth, Leek Wootton, Burton Green, Stoneleigh and Ashow",
+  "local": [
+   "The official figures are for Warwick district, which includes Kenilworth. Homes with four or more bedrooms average £1,925 a month and three-bedroom homes £1,345.",
+   "Kenilworth is close to the University of Warwick and Coventry, and its railway station reopened in 2018. That brings family tenants, university staff and sharers, and sharers bring licensing rules with them."
+  ],
+  "lic": [
+   "Every shared house in Warwick district needs a licence. The national rule covers homes with five or more people, and the council's own scheme has covered those with three or four people since 18 January 2024. It runs for five years.",
+   "The council will not process a licence application until the planning position is settled, so check whether your plans need permission first."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Warwick",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000222/"
+   ],
+   [
+    "Warwick District Council: Houses in multiple occupation",
+    "https://www.warwickdc.gov.uk/hmo"
+   ],
+   [
+    "Warwick District Council: Questions about HMO licensing",
+    "https://warwickdc.gov.uk/info/20163/private_housing/179/houses_in_multiple_occupation/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "warwick",
+   "leamington-spa",
+   "coventry"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "bedworth",
+  "name": "Bedworth",
+  "area": "Nuneaton and Bedworth",
+  "rent": 898,
+  "prev": 906,
+  "ch": "-1.0%",
+  "beds": [
+   634,
+   812,
+   984,
+   1419
+  ],
+  "types": [
+   1200,
+   962,
+   883,
+   722
+  ],
+  "price": 224000,
+  "places": "Bedworth, Bulkington, Exhall, Ash Green and Keresley nearby",
+  "local": [
+   "The official figures are for Nuneaton and Bedworth borough. Terraced homes average £883 a month and semi-detached homes £962.",
+   "Bedworth sits between Nuneaton and Coventry, with a railway station on the line that joins them. The borough's average rent is £126 a month below Coventry's, which can appeal to tenants who work in the city."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence, which lasts five years. It costs £841 for five people, £882 for six to ten and £923 for eleven or more.",
+   "The council says smaller shared houses do not need that licence, and that a home shared by up to six people does not usually need planning permission unless the right has been removed for that property. Check the current position before you convert one."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Nuneaton and Bedworth",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000219/"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO licence",
+    "https://www.nuneatonandbedworth.gov.uk/hmo"
+   ],
+   [
+    "Nuneaton and Bedworth Borough Council: HMO questions",
+    "https://www.nuneatonandbedworth.gov.uk/private-housing/houses-multiple-occupation-hmo/4"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "nuneaton",
+   "coventry",
+   "rugby"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "kidderminster",
+  "name": "Kidderminster",
+  "area": "Wyre Forest",
+  "rent": 864,
+  "prev": 854,
+  "ch": "1.2%",
+  "beds": [
+   610,
+   777,
+   941,
+   1298
+  ],
+  "types": [
+   1124,
+   962,
+   850,
+   668
+  ],
+  "price": 239000,
+  "places": "Kidderminster, Stourport-on-Severn, Bewdley, Blakedown and Cookley",
+  "local": [
+   "The official figures are for Wyre Forest, which covers Kidderminster, Stourport-on-Severn and Bewdley. Average rents there rose 1.2% in a year, slower than the 3.7% across the region.",
+   "It has the lowest average rent of the six Worcestershire districts, at £864 a month. Terraced homes average £850. Trains from Kidderminster run to both Birmingham and Worcester."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Wyre Forest District Council. The fee is £950, or £1,250 if the council has to ask for missing information, with £50 more for each bedroom above ten.",
+   "From 20 February 2027, turning a family home into a small shared house will also need planning permission in every ward of Kidderminster."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Wyre Forest",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000239/"
+   ],
+   [
+    "Wyre Forest District Council: Houses in multiple occupation",
+    "https://www.wyreforestdc.gov.uk/housing-and-homes/owning-or-privately-renting/houses-in-multiple-occupation"
+   ],
+   [
+    "Wyre Forest District Council: Article 4 confirmation notice",
+    "https://www.wyreforestdc.gov.uk/planning-and-buildings/planning-policy/article-4-confirmation-notice/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "stourbridge",
+   "bromsgrove",
+   "droitwich-spa",
+   "bridgnorth"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "redditch",
+  "name": "Redditch",
+  "area": "Redditch",
+  "rent": 991,
+  "prev": 890,
+  "ch": "11.3%",
+  "beds": [
+   690,
+   895,
+   1071,
+   1468
+  ],
+  "types": [
+   1351,
+   1041,
+   1005,
+   763
+  ],
+  "price": 244000,
+  "places": "Redditch, Headless Cross, Webheath, Church Hill, Winyates, Matchborough and Astwood Bank",
+  "local": [
+   "Average rents in Redditch rose 11.3% in a year, from £890 to £991. That is the fastest rise of any council area we cover.",
+   "If your rent has not changed for a while, it may be well below what similar homes let for now. Redditch is at the southern end of the Cross-City line, with direct trains to Birmingham New Street."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Redditch Borough Council. The fee is £163.90 for each person, and a licence usually lasts up to five years.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Redditch",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000236/"
+   ],
+   [
+    "Redditch Borough Council: Landlords and HMOs",
+    "https://www.redditchbc.gov.uk/business/landlords/landlord-regulatory-requirements-including-hmo-s/landlords-and-house-in-multiple-occupation-hmos"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "bromsgrove",
+   "droitwich-spa",
+   "stratford-upon-avon",
+   "solihull"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "bromsgrove",
+  "name": "Bromsgrove",
+  "area": "Bromsgrove",
+  "rent": 1013,
+  "prev": 970,
+  "ch": "4.4%",
+  "beds": [
+   731,
+   918,
+   1115,
+   1635
+  ],
+  "types": [
+   1369,
+   1064,
+   996,
+   804
+  ],
+  "price": 337000,
+  "places": "Bromsgrove, Aston Fields, Catshill, Barnt Green, Hagley, Rubery and Alvechurch",
+  "local": [
+   "Average rents in Bromsgrove rose 4.4% in a year, from £970 to £1,013. That is the highest average rent of the six Worcestershire districts.",
+   "Homes with four or more bedrooms average £1,635 a month. Bromsgrove is on the Cross-City line and close to the M5 and M42, so many tenants here work in Birmingham."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Bromsgrove District Council. The fee is £156.80 for each person, and a licence usually lasts up to five years.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Bromsgrove",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000234/"
+   ],
+   [
+    "Bromsgrove District Council: Houses in multiple occupation",
+    "https://www.bromsgrove.gov.uk/business/landlords/landlord-regulatory-requirements-including-hmos/houses-in-multiple-occupation-hmos/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "redditch",
+   "droitwich-spa",
+   "halesowen",
+   "birmingham"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "malvern",
+  "name": "Malvern",
+  "area": "Malvern Hills",
+  "rent": 966,
+  "prev": 930,
+  "ch": "3.9%",
+  "beds": [
+   710,
+   896,
+   1109,
+   1512
+  ],
+  "types": [
+   1258,
+   1037,
+   935,
+   821
+  ],
+  "price": 350000,
+  "places": "Great Malvern, Malvern Link, Malvern Wells, Upton-upon-Severn and Tenbury Wells",
+  "local": [
+   "The official figures are for Malvern Hills district, which covers Malvern, Upton-upon-Severn and Tenbury Wells. Flats average £821 a month and three-bedroom homes £1,109.",
+   "House prices are high compared with rents, so the simple return on an average home is the lowest in the area we cover. Many homes here are older, so check the energy rating before you set a budget."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Malvern Hills District Council. From 1 April 2026 a standard licence costs £893 for a single application, and a renewal costs £653.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Malvern Hills",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000235/"
+   ],
+   [
+    "Malvern Hills District Council: Houses in multiple occupation",
+    "https://www.malvernhills.gov.uk/housing/houses-in-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "worcester",
+   "evesham",
+   "droitwich-spa"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "evesham",
+  "name": "Evesham",
+  "area": "Wychavon",
+  "rent": 978,
+  "prev": 917,
+  "ch": "6.7%",
+  "beds": [
+   687,
+   894,
+   1102,
+   1609
+  ],
+  "types": [
+   1389,
+   1047,
+   942,
+   768
+  ],
+  "price": 333000,
+  "places": "Evesham, Bengeworth, Hampton, Badsey, Broadway and Pershore",
+  "local": [
+   "The official figures are for Wychavon, which covers Evesham, Pershore and Droitwich Spa. Average rents there rose 6.7% in a year, from £917 to £978.",
+   "Semi-detached homes average £1,047 a month and terraced homes £942. Evesham has direct trains to Worcester and Oxford."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Wychavon District Council. In 2026/27 a standard licence costs £820 for a single application and a renewal costs £642. It lasts up to five years.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Wychavon",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000238/"
+   ],
+   [
+    "Wychavon District Council: Houses in multiple occupation",
+    "https://wychavon.gov.uk/housing/houses-in-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "worcester",
+   "malvern",
+   "stratford-upon-avon",
+   "droitwich-spa"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "droitwich-spa",
+  "name": "Droitwich Spa",
+  "area": "Wychavon",
+  "rent": 978,
+  "prev": 917,
+  "ch": "6.7%",
+  "beds": [
+   687,
+   894,
+   1102,
+   1609
+  ],
+  "types": [
+   1389,
+   1047,
+   942,
+   768
+  ],
+  "price": 333000,
+  "places": "Droitwich Spa, Wychbold, Ombersley, Hampton Lovett and Salwarpe",
+  "local": [
+   "The official figures are for Wychavon, which includes Droitwich Spa. A two-bedroom home averages £894 a month across the district and a flat £768.",
+   "Droitwich Spa is between Worcester and Bromsgrove, near junction 5 of the M5, with trains to Worcester and Birmingham. The district is large and mostly rural, so recent lets in the town are a better guide than the average."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Wychavon District Council. In 2026/27 a standard licence costs £820 for a single application and a renewal costs £642. It lasts up to five years.",
+   "The council's page does not mention an extra scheme for smaller shared houses, as checked in December 2026. Councils can bring in new rules for smaller shared houses, so check the current position before you let or convert a property."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Wychavon",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000238/"
+   ],
+   [
+    "Wychavon District Council: Houses in multiple occupation",
+    "https://wychavon.gov.uk/housing/houses-in-multiple-occupation"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "worcester",
+   "bromsgrove",
+   "kidderminster",
+   "evesham"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "oswestry",
+  "name": "Oswestry",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Oswestry, Gobowen, Whittington, St Martin's, Morda and Pant",
+  "local": [
+   "The official figures are for the Shropshire Council area as a whole, which includes Oswestry. Three-bedroom homes average £973 a month and terraced homes £810.",
+   "Oswestry is close to the Welsh border. The rules on this page are for England: if you also let a home in Wales, different laws and a separate registration scheme apply there. The nearest railway station is at Gobowen."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "shrewsbury",
+   "whitchurch"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "bridgnorth",
+  "name": "Bridgnorth",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Bridgnorth High Town and Low Town, Broseley, Much Wenlock, Highley and Alveley",
+  "local": [
+   "The official figures are for the Shropshire Council area as a whole, which includes Bridgnorth. Semi-detached homes average £897 a month and detached homes £1,144.",
+   "Bridgnorth is within reach of Telford, Wolverhampton and Kidderminster by road, but has no main line station. Parking can be tight in the older streets, so say in the advert exactly what comes with the home."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "telford",
+   "kidderminster",
+   "wolverhampton",
+   "shrewsbury"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "ludlow",
+  "name": "Ludlow",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Ludlow, Ludford, Craven Arms, Church Stretton and Cleobury Mortimer",
+  "local": [
+   "The official figures are for the Shropshire Council area as a whole, which includes Ludlow. Two-bedroom homes average £784 a month and flats £685.",
+   "Ludlow has many listed buildings, and changes to them can need consent. Look into that before you plan new windows or insulation to improve an energy rating. The town has a railway station on the line between Shrewsbury and Hereford."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "shrewsbury",
+   "bridgnorth",
+   "kidderminster"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "market-drayton",
+  "name": "Market Drayton",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Market Drayton, Hodnet, Hinstock, Ternhill and Loggerheads nearby",
+  "local": [
+   "The official figures are for the Shropshire Council area as a whole, which includes Market Drayton. The average rent rose from £794 to £839 in a year.",
+   "Market Drayton is close to the Staffordshire and Cheshire borders, so tenants may also be looking in Newcastle-under-Lyme or Stone. With no railway station, homes with parking tend to suit more people."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "whitchurch",
+   "newcastle-under-lyme",
+   "telford",
+   "shrewsbury"
+  ],
+  "checked": "24 December 2026"
+ },
+ {
+  "slug": "whitchurch",
+  "name": "Whitchurch",
+  "area": "Shropshire",
+  "rent": 839,
+  "prev": 794,
+  "ch": "5.7%",
+  "beds": [
+   619,
+   784,
+   973,
+   1425
+  ],
+  "types": [
+   1144,
+   897,
+   810,
+   685
+  ],
+  "price": 284000,
+  "places": "Whitchurch, Prees, Wem, Ash and Tilstock",
+  "local": [
+   "The official figures are for the Shropshire Council area as a whole, which includes Whitchurch. A one-bedroom home averages £619 a month and a home with four or more bedrooms £1,425.",
+   "Whitchurch is in the north of the county, near Cheshire and Wales, with trains to Shrewsbury and Crewe. Rents in those places may differ from the Shropshire average, so compare recent lets in the town first."
+  ],
+  "lic": [
+   "A shared house for five or more people from two or more households needs an HMO licence from Shropshire Council. From 1 April 2026 it costs £1,458 in two payments for up to five bedrooms, and £176 for each extra bedroom.",
+   "We found no extra licensing scheme for smaller shared houses on the council's page in December 2026. Planning rules can change, so check with the council before you convert a home."
+  ],
+  "src": [
+   [
+    "Office for National Statistics: Housing prices in Shropshire",
+    "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000051/"
+   ],
+   [
+    "Shropshire Council: Houses in multiple occupation",
+    "https://next.shropshire.gov.uk/housing/private-sector-rented-housing-enforcement/houses-in-multiple-occupation/"
+   ]
+  ],
+  "guide": null,
+  "near": [
+   "market-drayton",
+   "oswestry",
+   "shrewsbury"
+  ],
+  "checked": "24 December 2026"
+ }
+]

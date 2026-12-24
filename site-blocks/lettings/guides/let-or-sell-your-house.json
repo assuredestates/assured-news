@@ -1,0 +1,163 @@
+{
+ "slug": "let-or-sell-your-house",
+ "title": "Should you let or sell your house? How to decide",
+ "seo_title": "Let or sell your house? How to decide",
+ "description": "For owners moving in with a partner, relocating or inheriting: the sums, the tax, the time involved and the questions that settle whether to let or sell.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Letting can pay a monthly income, but it is a small business with legal duties. Selling gives you a clear end. These are the questions that usually settle it.",
+ "key_facts": [
+  {
+   "value": "14 March 2027",
+   "label": "To register a rental here"
+  },
+  {
+   "value": "12 months",
+   "label": "Before you can end a tenancy to sell"
+  },
+  {
+   "value": "60 days",
+   "label": "To pay tax on a gain"
+  },
+  {
+   "value": "C by 2030",
+   "label": "Energy rating planned"
+  }
+ ],
+ "sections": [
+  {
+   "id": "sums",
+   "heading": "Start with the sums",
+   "blocks": [
+    {
+     "p": "Take a year's rent and subtract the mortgage interest, insurance, repairs, an agent if you use one, and a month without a tenant. Then take off tax. If the answer is close to zero, you are relying on the price going up."
+    },
+    {
+     "p": "Next, ask what the money tied up in the house would do for you. It might clear another mortgage or save you a larger loan on your next home."
+    }
+   ]
+  },
+  {
+   "id": "let",
+   "heading": "When letting tends to make sense",
+   "blocks": [
+    {
+     "list": [
+      "You may want to come back in a few years.",
+      "The rent covers every cost with room to spare.",
+      "The home is in good repair and rated C or close to it.",
+      "You have savings to cover a new boiler and two empty months."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sell",
+   "heading": "When selling tends to make sense",
+   "blocks": [
+    {
+     "list": [
+      "You need the money for your next home.",
+      "The home needs work before a tenant could move in.",
+      "You do not want to be on call, or pay someone to be.",
+      "It was your main home until recently, and you want to keep the tax position simple."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "heading": "Getting the house back",
+   "blocks": [
+    {
+     "p": "A new tenancy in England has no end date. To sell or move back in, you give four months' notice, and the tenant cannot be made to leave in the first 12 months. After using either reason you cannot let the property again for 12 months. If you might need to sell within a year, letting is a poor fit."
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "heading": "Tax to think about",
+   "blocks": [
+    {
+     "p": "Rent is taxed as income. When you sell a home that has been let, part of the gain may be taxed. The time you lived there as your main home is usually protected, so keep a record of the dates. An accountant can tell you what waiting would cost."
+    }
+   ]
+  },
+  {
+   "id": "inherited",
+   "heading": "If you inherited it",
+   "blocks": [
+    {
+     "p": "A property often stands empty while probate goes through. You usually need the grant of probate before you can sell. Tell the insurer it is empty. If several people have inherited, agree in writing who decides on repairs and rent before you choose to let."
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "heading": "Get both figures",
+   "blocks": [
+    {
+     "p": "Ask for a sale valuation and a rental valuation for the same house in the same week, and put them side by side. We can give you both, at no cost."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I let my house if I have a residential mortgage?",
+   "a": "Only with the lender's permission. It may agree for a set time, change your rate or ask you to move to a buy-to-let mortgage."
+  },
+  {
+   "q": "Can I sell a house with a tenant in it?",
+   "a": "Yes. The buyer takes on the tenancy, so it is usually another landlord. A sale at auction or through an estate agent are both possible."
+  },
+  {
+   "q": "How soon can I end a tenancy if I decide to sell?",
+   "a": "You need four months' notice, and it cannot run out before the tenancy is 12 months old."
+  },
+  {
+   "q": "Do I pay Capital Gains Tax if I let my old home and then sell it?",
+   "a": "Possibly, on part of the gain. It depends on how long you lived there and how long it was let."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Repossessing your privately rented property after 1 May 2026",
+   "url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026"
+  },
+  {
+   "name": "GOV.UK: Capital Gains Tax rates",
+   "url": "https://www.gov.uk/capital-gains-tax/rates"
+  },
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  }
+ ],
+ "related": [
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "Rental yields compared: Staffordshire, Birmingham and the Black Country",
+   "href": "/lettings/guides/rental-yields-staffordshire-midlands"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

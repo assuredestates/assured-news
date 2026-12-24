@@ -1,0 +1,299 @@
+{
+ "slug": "rental-yields-staffordshire-midlands",
+ "title": "Rental yields compared: Staffordshire, Birmingham and the Black Country",
+ "seo_title": "Rental yields: Staffordshire and Midlands",
+ "description": "Average rents, house prices and simple rental yields for twenty areas, from Birmingham and Stoke-on-Trent to Shrewsbury, using official December 2026 figures.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "On average figures, Birmingham and Stoke-on-Trent give the highest simple yield of the twenty areas compared here, and Shropshire the lowest. The cost of buying in is very different.",
+ "key_facts": [
+  {
+   "value": "5.7%",
+   "label": "Birmingham and Stoke-on-Trent"
+  },
+  {
+   "value": "3.5%",
+   "label": "Shropshire"
+  },
+  {
+   "value": "£154,000",
+   "label": "Average price, Stoke-on-Trent"
+  },
+  {
+   "value": "£1,293",
+   "label": "Highest average rent, Solihull"
+  }
+ ],
+ "sections": [
+  {
+   "id": "table",
+   "heading": "Yields by area",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Area",
+       "Average rent a month",
+       "Average house price",
+       "Simple yield"
+      ],
+      "rows": [
+       [
+        "Birmingham",
+        "£1,117",
+        "£235,000",
+        "5.7%"
+       ],
+       [
+        "Stoke-on-Trent",
+        "£728",
+        "£154,000",
+        "5.7%"
+       ],
+       [
+        "Coventry",
+        "£1,024",
+        "£228,000",
+        "5.4%"
+       ],
+       [
+        "West Bromwich",
+        "£957",
+        "£214,000",
+        "5.4%"
+       ],
+       [
+        "Wolverhampton",
+        "£952",
+        "£218,000",
+        "5.2%"
+       ],
+       [
+        "Newcastle-under-Lyme",
+        "£855",
+        "£200,000",
+        "5.1%"
+       ],
+       [
+        "Walsall",
+        "£942",
+        "£221,000",
+        "5.1%"
+       ],
+       [
+        "Nuneaton",
+        "£898",
+        "£224,000",
+        "4.8%"
+       ],
+       [
+        "Worcester",
+        "£997",
+        "£255,000",
+        "4.7%"
+       ],
+       [
+        "Tamworth",
+        "£936",
+        "£241,000",
+        "4.7%"
+       ],
+       [
+        "Telford",
+        "£863",
+        "£223,000",
+        "4.6%"
+       ],
+       [
+        "Solihull",
+        "£1,293",
+        "£336,000",
+        "4.6%"
+       ],
+       [
+        "Burton upon Trent",
+        "£865",
+        "£232,000",
+        "4.5%"
+       ],
+       [
+        "Rugby",
+        "£1,054",
+        "£283,000",
+        "4.5%"
+       ],
+       [
+        "Dudley",
+        "£856",
+        "£234,000",
+        "4.4%"
+       ],
+       [
+        "Stafford",
+        "£907",
+        "£258,000",
+        "4.2%"
+       ],
+       [
+        "Cannock",
+        "£809",
+        "£239,000",
+        "4.1%"
+       ],
+       [
+        "Leamington Spa",
+        "£1,253",
+        "£374,000",
+        "4.0%"
+       ],
+       [
+        "Lichfield",
+        "£1,047",
+        "£334,000",
+        "3.8%"
+       ],
+       [
+        "Shrewsbury",
+        "£839",
+        "£284,000",
+        "3.5%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Rents are for November 2026 and prices for October 2026 (provisional), from the Office for National Statistics. Some figures cover a wider area than the town: East Staffordshire for Burton upon Trent, Cannock Chase for Cannock, Sandwell for West Bromwich, Warwick district for Leamington Spa, and the Shropshire Council area for Shrewsbury."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "heading": "How a yield is worked out",
+   "blocks": [
+    {
+     "p": "A simple, or gross, yield is a year's rent divided by the price of the property. A home bought for £150,000 and let for £750 a month brings in £9,000 a year, which is a yield of 6%."
+    },
+    {
+     "p": "These figures divide an average rent by an average price. The homes that are rented are often smaller than the homes that are sold, so treat them as a way to compare areas and not as what one house will earn."
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "heading": "What is left after costs",
+   "blocks": [
+    {
+     "p": "A net yield takes off the costs. Take the same £150,000 home, with one empty month every two years, £1,200 of repairs, insurance and checks, and an agent."
+    },
+    {
+     "table": {
+      "head": [
+       "Item",
+       "A year"
+      ],
+      "rows": [
+       [
+        "Rent",
+        "£9,000"
+       ],
+       [
+        "Empty time, half a month a year",
+        "£375"
+       ],
+       [
+        "Repairs, insurance and safety checks",
+        "£1,200"
+       ],
+       [
+        "Full management at 16.8% of the rent collected",
+        "£1,449"
+       ],
+       [
+        "Left before tax and mortgage",
+        "£5,976"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "That is a net yield of about 4%. The first year also carries set-up costs. The rental yield calculator on our lettings page does this for your own figures."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "heading": "Reading the table",
+   "blocks": [
+    {
+     "list": [
+      "A lower price means a smaller deposit and less Stamp Duty, so a similar yield in Stoke-on-Trent costs less to get than in Birmingham.",
+      "A high yield can come with more repairs or more empty weeks. Older terraces often need more spent on them.",
+      "Rents rose fastest in Wolverhampton, Walsall and Newcastle-under-Lyme, at 7.2% in a year.",
+      "Licence rules differ. Birmingham licenses ordinary rented homes in 25 wards, which adds a cost."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "heading": "Before you buy",
+   "blocks": [
+    {
+     "steps": [
+      "Find three homes in the same street or the next that have let in the last few months.",
+      "Ask what the property needs in the next five years.",
+      "Check the energy rating, because homes will need a C by October 2030 under current plans.",
+      "Check licensing with the council.",
+      "Work out the net yield, and what happens if the mortgage rate rises."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a good rental yield?",
+   "a": "It depends on your costs, your mortgage and the state of the property. Compare the net yield, after costs, with what you could earn without the work and the risk."
+  },
+  {
+   "q": "Which area has the highest rental yield?",
+   "a": "Of the twenty areas here, Birmingham and Stoke-on-Trent, both at about 5.7% on average figures."
+  },
+  {
+   "q": "Is yield more important than price growth?",
+   "a": "They do different jobs. Yield pays the bills each month. Growth is only yours when you sell, and it is not guaranteed."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Office for National Statistics: Housing prices in your area",
+   "url": "https://www.ons.gov.uk/releases/housingpricesinyourarea"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "Should you let or sell your house? How to decide",
+   "href": "/lettings/guides/let-or-sell-your-house"
+  },
+  {
+   "title": "Areas we cover, town by town",
+   "href": "/lettings#areas"
+  },
+  {
+   "title": "Birmingham landlord licensing: do you need a licence?",
+   "href": "/lettings/guides/birmingham-landlord-licensing-selective-hmo"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,3152 @@
+[
+{
+"name": "Bedfordshire",
+"slug": "bedfordshire",
+"region": "East of England",
+"councils": [
+{
+"name": "Bedford",
+"code": "E06000055",
+"price": 333000,
+"ch": 1.3
+},
+{
+"name": "Central Bedfordshire",
+"code": "E06000056",
+"price": 358000,
+"ch": 1.6
+},
+{
+"name": "Luton",
+"code": "E06000032",
+"price": 287000,
+"ch": 0.5,
+"rent": 1254,
+"prev": 1197,
+"beds": [
+929,
+1143,
+1375,
+1862
+]
+}
+],
+"near": [
+"Buckinghamshire",
+"Cambridgeshire",
+"Hertfordshire",
+"Northamptonshire"
+],
+"photo": "1711098256664-d2ea62e6e376",
+"alt": "A modern brick house"
+},
+{
+"name": "Berkshire",
+"slug": "berkshire",
+"region": "South East",
+"councils": [
+{
+"name": "Bracknell Forest",
+"code": "E06000036",
+"price": 393000,
+"ch": 0.1
+},
+{
+"name": "Reading",
+"code": "E06000038",
+"price": 351000,
+"ch": -1.3,
+"rent": 1586,
+"prev": 1581,
+"beds": [
+1122,
+1403,
+1687,
+2372
+]
+},
+{
+"name": "Slough",
+"code": "E06000039",
+"price": 344000,
+"ch": 0.2
+},
+{
+"name": "West Berkshire",
+"code": "E06000037",
+"price": 399000,
+"ch": -2.6
+},
+{
+"name": "Windsor and Maidenhead",
+"code": "E06000040",
+"price": 591000,
+"ch": -0.4
+},
+{
+"name": "Wokingham",
+"code": "E06000041",
+"price": 496000,
+"ch": -2.7
+}
+],
+"near": [
+"Buckinghamshire",
+"Greater London",
+"Hampshire",
+"Oxfordshire",
+"Surrey",
+"Wiltshire"
+],
+"photo": "1630188397757-15ddada2772b",
+"alt": "Windsor Castle at the end of the Long Walk"
+},
+{
+"name": "Bristol",
+"slug": "bristol",
+"region": "South West",
+"councils": [
+{
+"name": "Bristol",
+"code": "E06000023",
+"price": 351000,
+"ch": 0.2,
+"rent": 1916,
+"prev": 1858,
+"beds": [
+1244,
+1570,
+1792,
+2589
+]
+}
+],
+"near": [
+"Gloucestershire",
+"Somerset"
+],
+"photo": "1784471397628-944644323565",
+"alt": "Clifton Suspension Bridge in Bristol"
+},
+{
+"name": "Buckinghamshire",
+"slug": "buckinghamshire",
+"region": "South East",
+"councils": [
+{
+"name": "Buckinghamshire",
+"code": "E10000002",
+"price": 481000,
+"ch": 0.0
+},
+{
+"name": "Milton Keynes",
+"code": "E06000042",
+"price": 324000,
+"ch": -0.2,
+"rent": 1353,
+"prev": 1304,
+"beds": [
+984,
+1226,
+1464,
+2104
+]
+}
+],
+"near": [
+"Bedfordshire",
+"Berkshire",
+"Greater London",
+"Hertfordshire",
+"Northamptonshire",
+"Oxfordshire"
+],
+"photo": "1597834894456-faf2bb6a1162",
+"alt": "Milton Keynes from above"
+},
+{
+"name": "Cambridgeshire",
+"slug": "cambridgeshire",
+"region": "East of England",
+"councils": [
+{
+"name": "Cambridge",
+"code": "E07000008",
+"price": 474000,
+"ch": -2.7,
+"district": true,
+"rent": 1808,
+"prev": 1783,
+"beds": [
+1255,
+1615,
+1913,
+2660
+]
+},
+{
+"name": "East Cambridgeshire",
+"code": "",
+"price": 344000,
+"ch": -1.0,
+"district": true
+},
+{
+"name": "Fenland",
+"code": "",
+"price": 224000,
+"ch": 3.6,
+"district": true
+},
+{
+"name": "Huntingdonshire",
+"code": "",
+"price": 308000,
+"ch": 0.8,
+"district": true
+},
+{
+"name": "Peterborough",
+"code": "E06000031",
+"price": 236000,
+"ch": 0.2,
+"rent": 1019,
+"prev": 971,
+"beds": [
+713,
+901,
+1088,
+1565
+]
+},
+{
+"name": "South Cambridgeshire",
+"code": "",
+"price": 439000,
+"ch": -1.3,
+"district": true
+}
+],
+"near": [
+"Bedfordshire",
+"Essex",
+"Hertfordshire",
+"Lincolnshire",
+"Norfolk",
+"Northamptonshire",
+"Suffolk"
+],
+"photo": "1623632306901-e509641e7191",
+"alt": "King's College Chapel in Cambridge"
+},
+{
+"name": "Cheshire",
+"slug": "cheshire",
+"region": "North West",
+"councils": [
+{
+"name": "Cheshire East",
+"code": "E06000049",
+"price": 309000,
+"ch": 3.0,
+"rent": 1006,
+"prev": 944,
+"beds": [
+710,
+918,
+1132,
+1644
+]
+},
+{
+"name": "Cheshire West and Chester",
+"code": "E06000050",
+"price": 271000,
+"ch": 3.6
+},
+{
+"name": "Halton",
+"code": "E06000006",
+"price": 194000,
+"ch": 2.1
+},
+{
+"name": "Warrington",
+"code": "E06000007",
+"price": 256000,
+"ch": 1.8
+}
+],
+"near": [
+"Derbyshire",
+"Greater Manchester",
+"Merseyside",
+"Shropshire",
+"Staffordshire"
+],
+"photo": "1633704949011-474e3e52170d",
+"alt": "Black and white timbered buildings in Chester"
+},
+{
+"name": "Cornwall",
+"slug": "cornwall",
+"region": "South West",
+"councils": [
+{
+"name": "Cornwall",
+"code": "E06000052",
+"price": 274000,
+"ch": -2.6,
+"rent": 997,
+"prev": 994,
+"beds": [
+686,
+879,
+1076,
+1498
+]
+}
+],
+"near": [
+"Devon"
+],
+"photo": "1645099815150-ec1633635a3e",
+"alt": "The harbour at St Ives"
+},
+{
+"name": "County Durham",
+"slug": "county-durham",
+"region": "North East",
+"councils": [
+{
+"name": "County Durham",
+"code": "E06000047",
+"price": 142000,
+"ch": 4.7,
+"rent": 659,
+"prev": 620,
+"beds": [
+463,
+589,
+705,
+1014
+]
+},
+{
+"name": "Darlington",
+"code": "E06000005",
+"price": 162000,
+"ch": 4.4
+},
+{
+"name": "Hartlepool",
+"code": "E06000001",
+"price": 141000,
+"ch": 9.0
+},
+{
+"name": "Stockton-on-Tees",
+"code": "E06000004",
+"price": 173000,
+"ch": 2.2
+}
+],
+"near": [
+"Cumbria",
+"North Yorkshire",
+"Northumberland",
+"Tyne and Wear"
+],
+"photo": "1699465924373-131dc878dab7",
+"alt": "Durham Cathedral above the city"
+},
+{
+"name": "Cumbria",
+"slug": "cumbria",
+"region": "North West",
+"councils": [
+{
+"name": "Cumberland",
+"code": "E06000063",
+"price": 178000,
+"ch": 7.2,
+"rent": 696,
+"prev": 648,
+"beds": [
+518,
+657,
+803,
+1117
+]
+},
+{
+"name": "Westmorland and Furness",
+"code": "",
+"price": 230000,
+"ch": 0.4
+}
+],
+"near": [
+"County Durham",
+"Lancashire",
+"North Yorkshire",
+"Northumberland"
+],
+"photo": "1678297405582-791097c75339",
+"alt": "Derwentwater from the fells near Keswick"
+},
+{
+"name": "Derbyshire",
+"slug": "derbyshire",
+"region": "East Midlands",
+"councils": [
+{
+"name": "Amber Valley",
+"code": "",
+"price": 235000,
+"ch": 0.7,
+"district": true
+},
+{
+"name": "Bolsover",
+"code": "",
+"price": 184000,
+"ch": 1.1,
+"district": true
+},
+{
+"name": "Chesterfield",
+"code": "E07000034",
+"price": 205000,
+"ch": 2.5,
+"district": true,
+"rent": 763,
+"prev": 728,
+"beds": [
+543,
+701,
+839,
+1177
+]
+},
+{
+"name": "Derby",
+"code": "E06000015",
+"price": 213000,
+"ch": 5.0,
+"rent": 893,
+"prev": 837,
+"beds": [
+629,
+808,
+974,
+1350
+]
+},
+{
+"name": "Derbyshire Dales",
+"code": "",
+"price": 337000,
+"ch": -3.9,
+"district": true
+},
+{
+"name": "Erewash",
+"code": "",
+"price": 220000,
+"ch": 0.0,
+"district": true
+},
+{
+"name": "High Peak",
+"code": "E07000037",
+"price": 261000,
+"ch": 3.4,
+"district": true,
+"rent": 942,
+"prev": 881,
+"beds": [
+627,
+816,
+998,
+1438
+]
+},
+{
+"name": "North East Derbyshire",
+"code": "",
+"price": 256000,
+"ch": 2.1,
+"district": true
+},
+{
+"name": "South Derbyshire",
+"code": "",
+"price": 268000,
+"ch": 4.1,
+"district": true
+}
+],
+"near": [
+"Cheshire",
+"Greater Manchester",
+"Leicestershire",
+"Nottinghamshire",
+"South Yorkshire",
+"Staffordshire",
+"West Yorkshire"
+],
+"photo": "1702422577598-dcdec4373438",
+"alt": "Chatsworth House"
+},
+{
+"name": "Devon",
+"slug": "devon",
+"region": "South West",
+"councils": [
+{
+"name": "East Devon",
+"code": "",
+"price": 346000,
+"ch": 0.4,
+"district": true
+},
+{
+"name": "Exeter",
+"code": "E07000041",
+"price": 284000,
+"ch": -2.5,
+"district": true,
+"rent": 1315,
+"prev": 1321,
+"beds": [
+911,
+1128,
+1360,
+1914
+]
+},
+{
+"name": "Mid Devon",
+"code": "",
+"price": 293000,
+"ch": 0.4,
+"district": true
+},
+{
+"name": "North Devon",
+"code": "",
+"price": 281000,
+"ch": -3.1,
+"district": true
+},
+{
+"name": "Plymouth",
+"code": "E06000026",
+"price": 220000,
+"ch": 2.6,
+"rent": 1021,
+"prev": 982,
+"beds": [
+715,
+900,
+1083,
+1517
+]
+},
+{
+"name": "South Hams",
+"code": "",
+"price": 362000,
+"ch": 0.3,
+"district": true
+},
+{
+"name": "Teignbridge",
+"code": "",
+"price": 301000,
+"ch": 0.8,
+"district": true
+},
+{
+"name": "Torbay",
+"code": "E06000027",
+"price": 218000,
+"ch": -2.8
+},
+{
+"name": "Torridge",
+"code": "",
+"price": 260000,
+"ch": -1.4,
+"district": true
+},
+{
+"name": "West Devon",
+"code": "",
+"price": 292000,
+"ch": 0.0,
+"district": true
+}
+],
+"near": [
+"Cornwall",
+"Dorset",
+"Somerset"
+],
+"photo": "1547624122-f18cd230e5bf",
+"alt": "Exeter Cathedral"
+},
+{
+"name": "Dorset",
+"slug": "dorset",
+"region": "South West",
+"councils": [
+{
+"name": "Bournemouth, Christchurch and Poole",
+"code": "E06000058",
+"price": 309000,
+"ch": -0.4,
+"rent": 1403,
+"prev": 1389,
+"beds": [
+919,
+1172,
+1463,
+2088
+]
+},
+{
+"name": "Dorset",
+"code": "E10000009",
+"price": 333000,
+"ch": 1.2
+}
+],
+"near": [
+"Devon",
+"Hampshire",
+"Somerset",
+"Wiltshire"
+],
+"photo": "1592853338606-6df619d6fadd",
+"alt": "Gold Hill in Shaftesbury"
+},
+{
+"name": "East Sussex",
+"slug": "east-sussex",
+"region": "South East",
+"councils": [
+{
+"name": "Brighton and Hove",
+"code": "E06000043",
+"price": 407000,
+"ch": -2.4,
+"rent": 1832,
+"prev": 1835,
+"beds": [
+1204,
+1539,
+1824,
+2510
+]
+},
+{
+"name": "Eastbourne",
+"code": "",
+"price": 251000,
+"ch": -2.8,
+"district": true
+},
+{
+"name": "Hastings",
+"code": "",
+"price": 237000,
+"ch": -2.5,
+"district": true
+},
+{
+"name": "Lewes",
+"code": "",
+"price": 371000,
+"ch": -0.8,
+"district": true
+},
+{
+"name": "Rother",
+"code": "",
+"price": 340000,
+"ch": -1.2,
+"district": true
+},
+{
+"name": "Wealden",
+"code": "",
+"price": 383000,
+"ch": -2.0,
+"district": true
+}
+],
+"near": [
+"Kent",
+"Surrey",
+"West Sussex"
+],
+"photo": "1614355539549-7260eccf1263",
+"alt": "The Royal Pavilion in Brighton"
+},
+{
+"name": "East Yorkshire",
+"slug": "east-yorkshire",
+"region": "Yorkshire and the Humber",
+"councils": [
+{
+"name": "East Riding of Yorkshire",
+"code": "E06000011",
+"price": 226000,
+"ch": 4.1
+},
+{
+"name": "Hull",
+"code": "E06000010",
+"price": 134000,
+"ch": 2.0,
+"rent": 700,
+"prev": 659,
+"beds": [
+504,
+628,
+751,
+994
+]
+}
+],
+"near": [
+"Lincolnshire",
+"North Yorkshire",
+"South Yorkshire"
+],
+"photo": "1683227978632-8db4a1f03dc3",
+"alt": "The Humber Bridge"
+},
+{
+"name": "Essex",
+"slug": "essex",
+"region": "East of England",
+"councils": [
+{
+"name": "Basildon",
+"code": "",
+"price": 366000,
+"ch": 1.1,
+"district": true
+},
+{
+"name": "Braintree",
+"code": "",
+"price": 326000,
+"ch": 1.0,
+"district": true
+},
+{
+"name": "Brentwood",
+"code": "",
+"price": 519000,
+"ch": 1.6,
+"district": true
+},
+{
+"name": "Castle Point",
+"code": "",
+"price": 370000,
+"ch": -0.4,
+"district": true
+},
+{
+"name": "Chelmsford",
+"code": "",
+"price": 378000,
+"ch": -0.6,
+"district": true
+},
+{
+"name": "Colchester",
+"code": "E07000071",
+"price": 294000,
+"ch": -0.5,
+"district": true,
+"rent": 1211,
+"prev": 1200,
+"beds": [
+827,
+1075,
+1318,
+1817
+]
+},
+{
+"name": "Epping Forest",
+"code": "",
+"price": 541000,
+"ch": 3.4,
+"district": true
+},
+{
+"name": "Harlow",
+"code": "",
+"price": 312000,
+"ch": 2.1,
+"district": true
+},
+{
+"name": "Maldon",
+"code": "",
+"price": 394000,
+"ch": 1.1,
+"district": true
+},
+{
+"name": "Rochford",
+"code": "",
+"price": 407000,
+"ch": 1.0,
+"district": true
+},
+{
+"name": "Southend-on-Sea",
+"code": "E06000033",
+"price": 328000,
+"ch": 2.9
+},
+{
+"name": "Tendring",
+"code": "",
+"price": 260000,
+"ch": -2.1,
+"district": true
+},
+{
+"name": "Thurrock",
+"code": "E06000034",
+"price": 325000,
+"ch": -0.1
+},
+{
+"name": "Uttlesford",
+"code": "",
+"price": 477000,
+"ch": 2.0,
+"district": true
+}
+],
+"near": [
+"Cambridgeshire",
+"Greater London",
+"Hertfordshire",
+"Suffolk"
+],
+"photo": "1583515997393-4284cf95a6ca",
+"alt": "Southend Pier"
+},
+{
+"name": "Gloucestershire",
+"slug": "gloucestershire",
+"region": "South West",
+"councils": [
+{
+"name": "Cheltenham",
+"code": "",
+"price": 330000,
+"ch": 0.0,
+"district": true
+},
+{
+"name": "Cotswold",
+"code": "",
+"price": 415000,
+"ch": -3.8,
+"district": true
+},
+{
+"name": "Forest of Dean",
+"code": "",
+"price": 296000,
+"ch": 1.6,
+"district": true
+},
+{
+"name": "Gloucester",
+"code": "E07000081",
+"price": 237000,
+"ch": 1.8,
+"district": true,
+"rent": 1132,
+"prev": 1066,
+"beds": [
+754,
+985,
+1231,
+1678
+]
+},
+{
+"name": "South Gloucestershire",
+"code": "E06000025",
+"price": 334000,
+"ch": 0.3
+},
+{
+"name": "Stroud",
+"code": "",
+"price": 350000,
+"ch": -0.7,
+"district": true
+},
+{
+"name": "Tewkesbury",
+"code": "",
+"price": 328000,
+"ch": 3.0,
+"district": true
+}
+],
+"near": [
+"Bristol",
+"Herefordshire",
+"Oxfordshire",
+"Somerset",
+"Warwickshire",
+"Wiltshire",
+"Worcestershire"
+],
+"photo": "1568144510602-c4082cb85d43",
+"alt": "Stone cottages in Bibury"
+},
+{
+"name": "Greater London",
+"slug": "greater-london",
+"region": "London",
+"councils": [
+{
+"name": "Barking and Dagenham",
+"code": "E09000002",
+"price": 357000,
+"ch": -0.5
+},
+{
+"name": "Barnet",
+"code": "E09000003",
+"price": 584000,
+"ch": -2.0
+},
+{
+"name": "Bexley",
+"code": "E09000004",
+"price": 408000,
+"ch": -1.2
+},
+{
+"name": "Brent",
+"code": "E09000005",
+"price": 556000,
+"ch": -1.4
+},
+{
+"name": "Bromley",
+"code": "E09000006",
+"price": 527000,
+"ch": 1.1
+},
+{
+"name": "Camden",
+"code": "E09000007",
+"price": 780000,
+"ch": -10.3
+},
+{
+"name": "City of London",
+"code": "",
+"price": 675000,
+"ch": -13.1
+},
+{
+"name": "Croydon",
+"code": "E09000008",
+"price": 391000,
+"ch": -1.6,
+"rent": 1601,
+"prev": 1542,
+"beds": [
+1278,
+1592,
+1884,
+2703
+]
+},
+{
+"name": "Ealing",
+"code": "E09000009",
+"price": 572000,
+"ch": 0.2
+},
+{
+"name": "Enfield",
+"code": "E09000010",
+"price": 470000,
+"ch": -0.7
+},
+{
+"name": "Greenwich",
+"code": "E09000011",
+"price": 466000,
+"ch": 0.6
+},
+{
+"name": "Hackney",
+"code": "E09000012",
+"price": 613000,
+"ch": -5.7
+},
+{
+"name": "Hammersmith and Fulham",
+"code": "E09000013",
+"price": 720000,
+"ch": -8.0
+},
+{
+"name": "Haringey",
+"code": "E09000014",
+"price": 608000,
+"ch": -4.5
+},
+{
+"name": "Harrow",
+"code": "E09000015",
+"price": 523000,
+"ch": -2.1
+},
+{
+"name": "Havering",
+"code": "E09000016",
+"price": 447000,
+"ch": 0.4
+},
+{
+"name": "Hillingdon",
+"code": "E09000017",
+"price": 473000,
+"ch": -0.4
+},
+{
+"name": "Hounslow",
+"code": "E09000018",
+"price": 503000,
+"ch": -4.3
+},
+{
+"name": "Islington",
+"code": "E09000019",
+"price": 663000,
+"ch": -5.9
+},
+{
+"name": "Kensington and Chelsea",
+"code": "E09000020",
+"price": 1141000,
+"ch": -16.3
+},
+{
+"name": "Kingston upon Thames",
+"code": "E09000021",
+"price": 593000,
+"ch": 3.7
+},
+{
+"name": "Lambeth",
+"code": "E09000022",
+"price": 532000,
+"ch": -5.5
+},
+{
+"name": "Lewisham",
+"code": "E09000023",
+"price": 499000,
+"ch": -0.2
+},
+{
+"name": "Merton",
+"code": "E09000024",
+"price": 612000,
+"ch": -0.4
+},
+{
+"name": "Newham",
+"code": "E09000025",
+"price": 389000,
+"ch": -4.1,
+"rent": 1953,
+"prev": 1892,
+"beds": [
+1649,
+2020,
+2244,
+2709
+]
+},
+{
+"name": "Redbridge",
+"code": "E09000026",
+"price": 489000,
+"ch": -1.5
+},
+{
+"name": "Richmond upon Thames",
+"code": "E09000027",
+"price": 801000,
+"ch": -1.3
+},
+{
+"name": "Southwark",
+"code": "E09000028",
+"price": 564000,
+"ch": -5.4
+},
+{
+"name": "Sutton",
+"code": "E09000029",
+"price": 451000,
+"ch": -0.5
+},
+{
+"name": "Tower Hamlets",
+"code": "E09000030",
+"price": 461000,
+"ch": -8.7
+},
+{
+"name": "Waltham Forest",
+"code": "E09000031",
+"price": 526000,
+"ch": -1.3
+},
+{
+"name": "Wandsworth",
+"code": "E09000032",
+"price": 684000,
+"ch": -4.7
+},
+{
+"name": "Westminster",
+"code": "E09000033",
+"price": 820000,
+"ch": -17.7
+}
+],
+"near": [
+"Berkshire",
+"Buckinghamshire",
+"Essex",
+"Hertfordshire",
+"Kent",
+"Surrey"
+],
+"photo": "1719941857483-f6789ad7200f",
+"alt": "Painted terraced houses in Notting Hill"
+},
+{
+"name": "Greater Manchester",
+"slug": "greater-manchester",
+"region": "North West",
+"councils": [
+{
+"name": "Bolton",
+"code": "E08000001",
+"price": 205000,
+"ch": 2.3
+},
+{
+"name": "Bury",
+"code": "E08000002",
+"price": 246000,
+"ch": 3.7
+},
+{
+"name": "Manchester",
+"code": "E08000003",
+"price": 252000,
+"ch": 0.8,
+"rent": 1393,
+"prev": 1330,
+"beds": [
+1015,
+1250,
+1455,
+2041
+]
+},
+{
+"name": "Oldham",
+"code": "E08000004",
+"price": 215000,
+"ch": 0.6
+},
+{
+"name": "Rochdale",
+"code": "E08000005",
+"price": 212000,
+"ch": 2.6
+},
+{
+"name": "Salford",
+"code": "E08000006",
+"price": 229000,
+"ch": -1.4
+},
+{
+"name": "Stockport",
+"code": "E08000007",
+"price": 318000,
+"ch": 4.2
+},
+{
+"name": "Tameside",
+"code": "E08000008",
+"price": 218000,
+"ch": 2.6
+},
+{
+"name": "Trafford",
+"code": "E08000009",
+"price": 395000,
+"ch": 4.7
+},
+{
+"name": "Wigan",
+"code": "E08000010",
+"price": 198000,
+"ch": 4.0
+}
+],
+"near": [
+"Cheshire",
+"Derbyshire",
+"Lancashire",
+"Merseyside",
+"West Yorkshire"
+],
+"photo": "1724135869739-6055627ba5df",
+"alt": "The Manchester skyline"
+},
+{
+"name": "Hampshire",
+"slug": "hampshire",
+"region": "South East",
+"councils": [
+{
+"name": "Basingstoke and Deane",
+"code": "",
+"price": 376000,
+"ch": 1.9,
+"district": true
+},
+{
+"name": "East Hampshire",
+"code": "",
+"price": 442000,
+"ch": 0.5,
+"district": true
+},
+{
+"name": "Eastleigh",
+"code": "",
+"price": 313000,
+"ch": 1.4,
+"district": true
+},
+{
+"name": "Fareham",
+"code": "",
+"price": 330000,
+"ch": 0.6,
+"district": true
+},
+{
+"name": "Gosport",
+"code": "",
+"price": 237000,
+"ch": 1.2,
+"district": true
+},
+{
+"name": "Hart",
+"code": "",
+"price": 477000,
+"ch": 0.1,
+"district": true
+},
+{
+"name": "Havant",
+"code": "",
+"price": 321000,
+"ch": 1.8,
+"district": true
+},
+{
+"name": "New Forest",
+"code": "",
+"price": 376000,
+"ch": -2.6,
+"district": true
+},
+{
+"name": "Portsmouth",
+"code": "E06000044",
+"price": 241000,
+"ch": -2.4
+},
+{
+"name": "Rushmoor",
+"code": "",
+"price": 330000,
+"ch": -0.6,
+"district": true
+},
+{
+"name": "Southampton",
+"code": "E06000045",
+"price": 233000,
+"ch": -0.8,
+"rent": 1287,
+"prev": 1225,
+"beds": [
+900,
+1140,
+1392,
+1934
+]
+},
+{
+"name": "Test Valley",
+"code": "",
+"price": 370000,
+"ch": -0.7,
+"district": true
+},
+{
+"name": "Winchester",
+"code": "",
+"price": 460000,
+"ch": 2.0,
+"district": true
+}
+],
+"near": [
+"Berkshire",
+"Dorset",
+"Surrey",
+"West Sussex",
+"Wiltshire"
+],
+"photo": "1621432059131-56fcc354245b",
+"alt": "Portsmouth Harbour and the Spinnaker Tower"
+},
+{
+"name": "Herefordshire",
+"slug": "herefordshire",
+"region": "West Midlands",
+"councils": [
+{
+"name": "Herefordshire",
+"code": "E06000019",
+"price": 292000,
+"ch": 0.7,
+"rent": 838,
+"prev": 825,
+"beds": [
+608,
+789,
+976,
+1372
+]
+}
+],
+"near": [
+"Gloucestershire",
+"Shropshire",
+"Worcestershire"
+],
+"photo": "1628334704327-77eb0b22fe26",
+"alt": "Hereford Cathedral"
+},
+{
+"name": "Hertfordshire",
+"slug": "hertfordshire",
+"region": "East of England",
+"councils": [
+{
+"name": "Broxbourne",
+"code": "",
+"price": 405000,
+"ch": -1.0,
+"district": true
+},
+{
+"name": "Dacorum",
+"code": "",
+"price": 458000,
+"ch": -1.0,
+"district": true
+},
+{
+"name": "East Hertfordshire",
+"code": "",
+"price": 459000,
+"ch": 2.0,
+"district": true
+},
+{
+"name": "Hertsmere",
+"code": "",
+"price": 547000,
+"ch": 0.2,
+"district": true
+},
+{
+"name": "North Hertfordshire",
+"code": "",
+"price": 427000,
+"ch": 1.9,
+"district": true
+},
+{
+"name": "St Albans",
+"code": "E07000240",
+"price": 667000,
+"ch": 6.4,
+"district": true,
+"rent": 1946,
+"prev": 1895,
+"beds": [
+1278,
+1644,
+2037,
+2925
+]
+},
+{
+"name": "Stevenage",
+"code": "",
+"price": 304000,
+"ch": -3.6,
+"district": true
+},
+{
+"name": "Three Rivers",
+"code": "",
+"price": 592000,
+"ch": 0.4,
+"district": true
+},
+{
+"name": "Watford",
+"code": "",
+"price": 407000,
+"ch": 2.3,
+"district": true
+},
+{
+"name": "Welwyn Hatfield",
+"code": "",
+"price": 451000,
+"ch": 2.7,
+"district": true
+}
+],
+"near": [
+"Bedfordshire",
+"Buckinghamshire",
+"Cambridgeshire",
+"Essex",
+"Greater London"
+],
+"photo": "1708087341340-96ca57243c7f",
+"alt": "St Albans Cathedral"
+},
+{
+"name": "Isle of Wight",
+"slug": "isle-of-wight",
+"region": "South East",
+"councils": [
+{
+"name": "Isle of Wight",
+"code": "E06000046",
+"price": 236000,
+"ch": -4.9,
+"rent": 958,
+"prev": 900,
+"beds": [
+667,
+879,
+1099,
+1528
+]
+}
+],
+"near": [],
+"photo": "1650317898628-30bf72b3fc4e",
+"alt": "The Needles"
+},
+{
+"name": "Kent",
+"slug": "kent",
+"region": "South East",
+"councils": [
+{
+"name": "Ashford",
+"code": "",
+"price": 343000,
+"ch": -0.8,
+"district": true
+},
+{
+"name": "Canterbury",
+"code": "",
+"price": 344000,
+"ch": 2.3,
+"district": true
+},
+{
+"name": "Dartford",
+"code": "",
+"price": 339000,
+"ch": -6.0,
+"district": true
+},
+{
+"name": "Dover",
+"code": "",
+"price": 279000,
+"ch": -0.8,
+"district": true
+},
+{
+"name": "Folkestone and Hythe",
+"code": "",
+"price": 311000,
+"ch": 0.3,
+"district": true
+},
+{
+"name": "Gravesham",
+"code": "",
+"price": 343000,
+"ch": -0.7,
+"district": true
+},
+{
+"name": "Maidstone",
+"code": "",
+"price": 356000,
+"ch": 0.5,
+"district": true
+},
+{
+"name": "Medway",
+"code": "E06000035",
+"price": 298000,
+"ch": 1.2,
+"rent": 1240,
+"prev": 1224,
+"beds": [
+900,
+1145,
+1347,
+1834
+]
+},
+{
+"name": "Sevenoaks",
+"code": "",
+"price": 531000,
+"ch": -1.4,
+"district": true
+},
+{
+"name": "Swale",
+"code": "",
+"price": 293000,
+"ch": 1.0,
+"district": true
+},
+{
+"name": "Thanet",
+"code": "",
+"price": 260000,
+"ch": -4.8,
+"district": true
+},
+{
+"name": "Tonbridge and Malling",
+"code": "",
+"price": 398000,
+"ch": -0.1,
+"district": true
+},
+{
+"name": "Tunbridge Wells",
+"code": "",
+"price": 452000,
+"ch": -0.9,
+"district": true
+}
+],
+"near": [
+"East Sussex",
+"Greater London",
+"Surrey"
+],
+"photo": "1720991042647-d7a75ed5d178",
+"alt": "The river in Canterbury"
+},
+{
+"name": "Lancashire",
+"slug": "lancashire",
+"region": "North West",
+"councils": [
+{
+"name": "Blackburn with Darwen",
+"code": "E06000008",
+"price": 167000,
+"ch": 1.8
+},
+{
+"name": "Blackpool",
+"code": "E06000009",
+"price": 138000,
+"ch": 5.2
+},
+{
+"name": "Burnley",
+"code": "",
+"price": 140000,
+"ch": 5.6,
+"district": true
+},
+{
+"name": "Chorley",
+"code": "",
+"price": 214000,
+"ch": 2.0,
+"district": true
+},
+{
+"name": "Fylde",
+"code": "",
+"price": 231000,
+"ch": 0.7,
+"district": true
+},
+{
+"name": "Hyndburn",
+"code": "",
+"price": 142000,
+"ch": 5.2,
+"district": true
+},
+{
+"name": "Lancaster",
+"code": "",
+"price": 205000,
+"ch": 3.1,
+"district": true
+},
+{
+"name": "Pendle",
+"code": "",
+"price": 158000,
+"ch": 11.0,
+"district": true
+},
+{
+"name": "Preston",
+"code": "E07000123",
+"price": 190000,
+"ch": 2.8,
+"district": true,
+"rent": 802,
+"prev": 759,
+"beds": [
+586,
+741,
+872,
+1266
+]
+},
+{
+"name": "Ribble Valley",
+"code": "",
+"price": 284000,
+"ch": 0.8,
+"district": true
+},
+{
+"name": "Rossendale",
+"code": "",
+"price": 202000,
+"ch": 6.9,
+"district": true
+},
+{
+"name": "South Ribble",
+"code": "",
+"price": 214000,
+"ch": 3.3,
+"district": true
+},
+{
+"name": "West Lancashire",
+"code": "",
+"price": 242000,
+"ch": 3.9,
+"district": true
+},
+{
+"name": "Wyre",
+"code": "",
+"price": 192000,
+"ch": 2.0,
+"district": true
+}
+],
+"near": [
+"Cumbria",
+"Greater Manchester",
+"Merseyside",
+"North Yorkshire",
+"West Yorkshire"
+],
+"photo": "1659895703837-dd13679942a0",
+"alt": "Blackpool beach and tower"
+},
+{
+"name": "Leicestershire",
+"slug": "leicestershire",
+"region": "East Midlands",
+"councils": [
+{
+"name": "Blaby",
+"code": "",
+"price": 296000,
+"ch": 3.8,
+"district": true
+},
+{
+"name": "Charnwood",
+"code": "",
+"price": 272000,
+"ch": 0.0,
+"district": true
+},
+{
+"name": "Harborough",
+"code": "",
+"price": 340000,
+"ch": 1.7,
+"district": true
+},
+{
+"name": "Hinckley and Bosworth",
+"code": "",
+"price": 255000,
+"ch": -0.7,
+"district": true
+},
+{
+"name": "Leicester",
+"code": "E06000016",
+"price": 231000,
+"ch": 0.2,
+"rent": 1019,
+"prev": 1021,
+"beds": [
+712,
+889,
+1043,
+1449
+]
+},
+{
+"name": "Melton",
+"code": "",
+"price": 298000,
+"ch": 2.6,
+"district": true
+},
+{
+"name": "North West Leicestershire",
+"code": "",
+"price": 289000,
+"ch": 3.4,
+"district": true
+},
+{
+"name": "Oadby and Wigston",
+"code": "",
+"price": 268000,
+"ch": 2.5,
+"district": true
+}
+],
+"near": [
+"Derbyshire",
+"Lincolnshire",
+"Northamptonshire",
+"Nottinghamshire",
+"Rutland",
+"Staffordshire",
+"Warwickshire"
+],
+"photo": "1595882907524-0a42fa4096a5",
+"alt": "Old John Tower in Bradgate Park"
+},
+{
+"name": "Lincolnshire",
+"slug": "lincolnshire",
+"region": "East Midlands",
+"councils": [
+{
+"name": "Boston",
+"code": "",
+"price": 179000,
+"ch": -5.2,
+"district": true
+},
+{
+"name": "East Lindsey",
+"code": "",
+"price": 215000,
+"ch": 2.2,
+"district": true
+},
+{
+"name": "Lincoln",
+"code": "E07000138",
+"price": 185000,
+"ch": 0.4,
+"district": true,
+"rent": 955,
+"prev": 935,
+"beds": [
+667,
+839,
+1005,
+1375
+]
+},
+{
+"name": "North East Lincolnshire",
+"code": "E06000012",
+"price": 153000,
+"ch": 6.7,
+"region": "Yorkshire and the Humber"
+},
+{
+"name": "North Kesteven",
+"code": "",
+"price": 247000,
+"ch": 2.6,
+"district": true
+},
+{
+"name": "North Lincolnshire",
+"code": "E06000013",
+"price": 181000,
+"ch": 2.6,
+"region": "Yorkshire and the Humber"
+},
+{
+"name": "South Holland",
+"code": "",
+"price": 228000,
+"ch": 0.3,
+"district": true
+},
+{
+"name": "South Kesteven",
+"code": "",
+"price": 264000,
+"ch": 3.7,
+"district": true
+},
+{
+"name": "West Lindsey",
+"code": "",
+"price": 215000,
+"ch": 1.5,
+"district": true
+}
+],
+"near": [
+"Cambridgeshire",
+"East Yorkshire",
+"Leicestershire",
+"Norfolk",
+"Northamptonshire",
+"Nottinghamshire",
+"Rutland",
+"South Yorkshire"
+],
+"photo": "1634585899403-fe40bf44f6ea",
+"alt": "A street below Lincoln Cathedral"
+},
+{
+"name": "Merseyside",
+"slug": "merseyside",
+"region": "North West",
+"councils": [
+{
+"name": "Knowsley",
+"code": "E08000011",
+"price": 198000,
+"ch": 4.3
+},
+{
+"name": "Liverpool",
+"code": "E08000012",
+"price": 189000,
+"ch": 4.5,
+"rent": 922,
+"prev": 878,
+"beds": [
+692,
+846,
+975,
+1307
+]
+},
+{
+"name": "Sefton",
+"code": "E08000014",
+"price": 227000,
+"ch": 5.8
+},
+{
+"name": "St Helens",
+"code": "E08000013",
+"price": 185000,
+"ch": 4.2
+},
+{
+"name": "Wirral",
+"code": "E08000015",
+"price": 221000,
+"ch": 4.2
+}
+],
+"near": [
+"Cheshire",
+"Greater Manchester",
+"Lancashire"
+],
+"photo": "1715523535314-df6e42385a87",
+"alt": "The docks in Liverpool"
+},
+{
+"name": "Norfolk",
+"slug": "norfolk",
+"region": "East of England",
+"councils": [
+{
+"name": "Breckland",
+"code": "",
+"price": 277000,
+"ch": 1.0,
+"district": true
+},
+{
+"name": "Broadland",
+"code": "",
+"price": 318000,
+"ch": 4.2,
+"district": true
+},
+{
+"name": "Great Yarmouth",
+"code": "",
+"price": 204000,
+"ch": -4.7,
+"district": true
+},
+{
+"name": "King's Lynn and West Norfolk",
+"code": "",
+"price": 264000,
+"ch": 1.7,
+"district": true
+},
+{
+"name": "North Norfolk",
+"code": "",
+"price": 287000,
+"ch": -3.1,
+"district": true
+},
+{
+"name": "Norwich",
+"code": "E07000148",
+"price": 230000,
+"ch": 2.6,
+"district": true,
+"rent": 1165,
+"prev": 1140,
+"beds": [
+792,
+991,
+1162,
+1608
+]
+},
+{
+"name": "South Norfolk",
+"code": "",
+"price": 313000,
+"ch": 0.1,
+"district": true
+}
+],
+"near": [
+"Cambridgeshire",
+"Lincolnshire",
+"Suffolk"
+],
+"photo": "1772969737694-871675200a59",
+"alt": "Norwich and its cathedral"
+},
+{
+"name": "North Yorkshire",
+"slug": "north-yorkshire",
+"region": "Yorkshire and the Humber",
+"councils": [
+{
+"name": "Middlesbrough",
+"code": "E06000002",
+"price": 138000,
+"ch": 1.0,
+"region": "North East"
+},
+{
+"name": "North Yorkshire",
+"code": "E10000023",
+"price": 276000,
+"ch": 2.2
+},
+{
+"name": "Redcar and Cleveland",
+"code": "E06000003",
+"price": 155000,
+"ch": 2.9,
+"region": "North East"
+},
+{
+"name": "York",
+"code": "E06000014",
+"price": 303000,
+"ch": -0.8,
+"rent": 1216,
+"prev": 1145,
+"beds": [
+886,
+1097,
+1298,
+1771
+]
+}
+],
+"near": [
+"County Durham",
+"Cumbria",
+"East Yorkshire",
+"Lancashire",
+"South Yorkshire",
+"West Yorkshire"
+],
+"photo": "1760024231792-96a5c4d5d965",
+"alt": "York Minster above the rooftops"
+},
+{
+"name": "Northamptonshire",
+"slug": "northamptonshire",
+"region": "East Midlands",
+"councils": [
+{
+"name": "North Northamptonshire",
+"code": "",
+"price": 257000,
+"ch": 1.7
+},
+{
+"name": "West Northamptonshire",
+"code": "E06000062",
+"price": 293000,
+"ch": 1.1,
+"rent": 1093,
+"prev": 1061,
+"beds": [
+757,
+962,
+1178,
+1694
+]
+}
+],
+"near": [
+"Bedfordshire",
+"Buckinghamshire",
+"Cambridgeshire",
+"Leicestershire",
+"Lincolnshire",
+"Oxfordshire",
+"Rutland",
+"Warwickshire"
+],
+"photo": "1639088653566-0434c047faed",
+"alt": "Rows of homes from above"
+},
+{
+"name": "Northumberland",
+"slug": "northumberland",
+"region": "North East",
+"councils": [
+{
+"name": "Northumberland",
+"code": "E06000057",
+"price": 214000,
+"ch": 4.3,
+"rent": 700,
+"prev": 656,
+"beds": [
+498,
+634,
+773,
+1140
+]
+}
+],
+"near": [
+"County Durham",
+"Cumbria",
+"Tyne and Wear"
+],
+"photo": "1596403891307-bf67b58233ff",
+"alt": "Bamburgh Castle"
+},
+{
+"name": "Nottinghamshire",
+"slug": "nottinghamshire",
+"region": "East Midlands",
+"councils": [
+{
+"name": "Ashfield",
+"code": "",
+"price": 187000,
+"ch": -0.7,
+"district": true
+},
+{
+"name": "Bassetlaw",
+"code": "",
+"price": 212000,
+"ch": 2.4,
+"district": true
+},
+{
+"name": "Broxtowe",
+"code": "",
+"price": 253000,
+"ch": -4.1,
+"district": true
+},
+{
+"name": "Gedling",
+"code": "",
+"price": 250000,
+"ch": 3.1,
+"district": true
+},
+{
+"name": "Mansfield",
+"code": "",
+"price": 190000,
+"ch": -0.8,
+"district": true
+},
+{
+"name": "Newark and Sherwood",
+"code": "",
+"price": 239000,
+"ch": 1.3,
+"district": true
+},
+{
+"name": "Nottingham",
+"code": "E06000018",
+"price": 193000,
+"ch": -0.9,
+"rent": 1018,
+"prev": 1001,
+"beds": [
+736,
+918,
+1058,
+1466
+]
+},
+{
+"name": "Rushcliffe",
+"code": "",
+"price": 339000,
+"ch": 0.6,
+"district": true
+}
+],
+"near": [
+"Derbyshire",
+"Leicestershire",
+"Lincolnshire",
+"South Yorkshire"
+],
+"photo": "1630344353375-2f744504def3",
+"alt": "Nottingham city centre"
+},
+{
+"name": "Oxfordshire",
+"slug": "oxfordshire",
+"region": "South East",
+"councils": [
+{
+"name": "Cherwell",
+"code": "",
+"price": 365000,
+"ch": 4.7,
+"district": true
+},
+{
+"name": "Oxford",
+"code": "E07000178",
+"price": 483000,
+"ch": -3.1,
+"district": true,
+"rent": 1965,
+"prev": 1915,
+"beds": [
+1351,
+1670,
+2040,
+2861
+]
+},
+{
+"name": "South Oxfordshire",
+"code": "",
+"price": 478000,
+"ch": 2.8,
+"district": true
+},
+{
+"name": "Vale of White Horse",
+"code": "",
+"price": 412000,
+"ch": 1.6,
+"district": true
+},
+{
+"name": "West Oxfordshire",
+"code": "",
+"price": 425000,
+"ch": -1.4,
+"district": true
+}
+],
+"near": [
+"Berkshire",
+"Buckinghamshire",
+"Gloucestershire",
+"Northamptonshire",
+"Warwickshire",
+"Wiltshire"
+],
+"photo": "1612563958093-2c3bcfbd8760",
+"alt": "The Radcliffe Camera in Oxford"
+},
+{
+"name": "Rutland",
+"slug": "rutland",
+"region": "East Midlands",
+"councils": [
+{
+"name": "Rutland",
+"code": "E06000017",
+"price": 308000,
+"ch": -3.2,
+"rent": 980,
+"prev": 956,
+"beds": [
+688,
+856,
+1014,
+1543
+]
+}
+],
+"near": [
+"Leicestershire",
+"Lincolnshire",
+"Northamptonshire"
+],
+"photo": "1722284994882-0214dcd7b4e6",
+"alt": "Normanton Church on Rutland Water"
+},
+{
+"name": "Shropshire",
+"slug": "shropshire",
+"region": "West Midlands",
+"councils": [
+{
+"name": "Shropshire",
+"code": "E06000051",
+"price": 284000,
+"ch": 2.5,
+"rent": 839,
+"prev": 794,
+"beds": [
+619,
+784,
+973,
+1425
+]
+},
+{
+"name": "Telford and Wrekin",
+"code": "E06000020",
+"price": 223000,
+"ch": 1.3,
+"rent": 863,
+"prev": 823,
+"beds": [
+599,
+773,
+957,
+1358
+]
+}
+],
+"near": [
+"Cheshire",
+"Herefordshire",
+"Staffordshire",
+"Worcestershire"
+],
+"photo": "1666557648114-ba1f9975f0c5",
+"alt": "A church tower in Shrewsbury"
+},
+{
+"name": "Somerset",
+"slug": "somerset",
+"region": "South West",
+"councils": [
+{
+"name": "Bath and North East Somerset",
+"code": "E06000022",
+"price": 412000,
+"ch": -1.9
+},
+{
+"name": "North Somerset",
+"code": "E06000024",
+"price": 314000,
+"ch": 4.9
+},
+{
+"name": "Somerset",
+"code": "E06000066",
+"price": 280000,
+"ch": 0.3,
+"rent": 1026,
+"prev": 968,
+"beds": [
+697,
+923,
+1149,
+1637
+]
+}
+],
+"near": [
+"Bristol",
+"Devon",
+"Dorset",
+"Gloucestershire",
+"Wiltshire"
+],
+"photo": "1696114587310-e7528c9f499c",
+"alt": "Pulteney Bridge in Bath"
+},
+{
+"name": "South Yorkshire",
+"slug": "south-yorkshire",
+"region": "Yorkshire and the Humber",
+"councils": [
+{
+"name": "Barnsley",
+"code": "E08000016",
+"price": 176000,
+"ch": 1.0
+},
+{
+"name": "Doncaster",
+"code": "E08000017",
+"price": 174000,
+"ch": 2.5
+},
+{
+"name": "Rotherham",
+"code": "E08000018",
+"price": 192000,
+"ch": 1.2
+},
+{
+"name": "Sheffield",
+"code": "E08000039",
+"price": 222000,
+"ch": 2.3,
+"rent": 944,
+"prev": 914,
+"beds": [
+697,
+851,
+981,
+1356
+]
+}
+],
+"near": [
+"Derbyshire",
+"East Yorkshire",
+"Lincolnshire",
+"North Yorkshire",
+"Nottinghamshire",
+"West Yorkshire"
+],
+"photo": "1642169956862-39fbb6b0baf2",
+"alt": "Sheffield city centre"
+},
+{
+"name": "Staffordshire",
+"slug": "staffordshire",
+"region": "West Midlands",
+"councils": [
+{
+"name": "Cannock Chase",
+"code": "",
+"price": 239000,
+"ch": 1.1,
+"district": true
+},
+{
+"name": "East Staffordshire",
+"code": "",
+"price": 232000,
+"ch": 2.3,
+"district": true
+},
+{
+"name": "Lichfield",
+"code": "E07000194",
+"price": 334000,
+"ch": 1.1,
+"district": true,
+"rent": 1047,
+"prev": 1041,
+"beds": [
+701,
+918,
+1100,
+1611
+]
+},
+{
+"name": "Newcastle-under-Lyme",
+"code": "",
+"price": 200000,
+"ch": -1.8,
+"district": true
+},
+{
+"name": "South Staffordshire",
+"code": "",
+"price": 306000,
+"ch": -0.6,
+"district": true
+},
+{
+"name": "Stafford",
+"code": "E07000197",
+"price": 258000,
+"ch": 1.1,
+"district": true,
+"rent": 907,
+"prev": 858,
+"beds": [
+634,
+796,
+985,
+1361
+]
+},
+{
+"name": "Staffordshire Moorlands",
+"code": "",
+"price": 223000,
+"ch": -0.5,
+"district": true
+},
+{
+"name": "Stoke-on-Trent",
+"code": "E06000021",
+"price": 154000,
+"ch": 1.0,
+"rent": 728,
+"prev": 693,
+"beds": [
+527,
+675,
+812,
+1099
+]
+},
+{
+"name": "Tamworth",
+"code": "",
+"price": 241000,
+"ch": 3.5,
+"district": true
+}
+],
+"near": [
+"Cheshire",
+"Derbyshire",
+"Leicestershire",
+"Shropshire",
+"Warwickshire",
+"West Midlands county",
+"Worcestershire"
+],
+"photo": "1775883513933-c497c933821d",
+"alt": "Lichfield Cathedral from the park"
+},
+{
+"name": "Suffolk",
+"slug": "suffolk",
+"region": "East of England",
+"councils": [
+{
+"name": "Babergh",
+"code": "",
+"price": 336000,
+"ch": 0.5,
+"district": true
+},
+{
+"name": "East Suffolk",
+"code": "",
+"price": 284000,
+"ch": -0.4,
+"district": true
+},
+{
+"name": "Ipswich",
+"code": "E07000202",
+"price": 228000,
+"ch": 2.3,
+"district": true,
+"rent": 1008,
+"prev": 974,
+"beds": [
+752,
+927,
+1062,
+1491
+]
+},
+{
+"name": "Mid Suffolk",
+"code": "",
+"price": 324000,
+"ch": 4.4,
+"district": true
+},
+{
+"name": "West Suffolk",
+"code": "",
+"price": 299000,
+"ch": 0.5,
+"district": true
+}
+],
+"near": [
+"Cambridgeshire",
+"Essex",
+"Norfolk"
+],
+"photo": "1606494568921-dba82a4c08af",
+"alt": "Timbered houses in Lavenham"
+},
+{
+"name": "Surrey",
+"slug": "surrey",
+"region": "South East",
+"councils": [
+{
+"name": "Elmbridge",
+"code": "",
+"price": 737000,
+"ch": 3.2,
+"district": true
+},
+{
+"name": "Epsom and Ewell",
+"code": "",
+"price": 569000,
+"ch": 5.1,
+"district": true
+},
+{
+"name": "Guildford",
+"code": "E07000209",
+"price": 537000,
+"ch": 0.6,
+"district": true,
+"rent": 1779,
+"prev": 1687,
+"beds": [
+1213,
+1580,
+1917,
+2589
+]
+},
+{
+"name": "Mole Valley",
+"code": "",
+"price": 539000,
+"ch": -0.6,
+"district": true
+},
+{
+"name": "Reigate and Banstead",
+"code": "",
+"price": 473000,
+"ch": -2.7,
+"district": true
+},
+{
+"name": "Runnymede",
+"code": "",
+"price": 472000,
+"ch": -1.8,
+"district": true
+},
+{
+"name": "Spelthorne",
+"code": "",
+"price": 437000,
+"ch": -1.7,
+"district": true
+},
+{
+"name": "Surrey Heath",
+"code": "",
+"price": 462000,
+"ch": 3.0,
+"district": true
+},
+{
+"name": "Tandridge",
+"code": "",
+"price": 499000,
+"ch": -3.0,
+"district": true
+},
+{
+"name": "Waverley",
+"code": "",
+"price": 560000,
+"ch": 1.3,
+"district": true
+},
+{
+"name": "Woking",
+"code": "",
+"price": 432000,
+"ch": -1.7,
+"district": true
+}
+],
+"near": [
+"Berkshire",
+"East Sussex",
+"Greater London",
+"Hampshire",
+"Kent",
+"West Sussex"
+],
+"photo": "1749108833767-f2b7b9445e40",
+"alt": "Guildford High Street"
+},
+{
+"name": "Tyne and Wear",
+"slug": "tyne-and-wear",
+"region": "North East",
+"councils": [
+{
+"name": "Gateshead",
+"code": "E08000020",
+"price": 160000,
+"ch": 5.7
+},
+{
+"name": "Newcastle upon Tyne",
+"code": "E08000021",
+"price": 214000,
+"ch": 7.9,
+"rent": 1231,
+"prev": 1169,
+"beds": [
+823,
+1019,
+1211,
+1860
+]
+},
+{
+"name": "North Tyneside",
+"code": "E08000022",
+"price": 202000,
+"ch": 1.1
+},
+{
+"name": "South Tyneside",
+"code": "E08000023",
+"price": 168000,
+"ch": 6.3
+},
+{
+"name": "Sunderland",
+"code": "E08000024",
+"price": 149000,
+"ch": 6.1
+}
+],
+"near": [
+"County Durham",
+"Northumberland"
+],
+"photo": "1660042866417-1963a3cf5ab6",
+"alt": "The Tyne Bridge"
+},
+{
+"name": "Warwickshire",
+"slug": "warwickshire",
+"region": "West Midlands",
+"councils": [
+{
+"name": "North Warwickshire",
+"code": "",
+"price": 270000,
+"ch": 2.6,
+"district": true
+},
+{
+"name": "Nuneaton and Bedworth",
+"code": "E07000219",
+"price": 224000,
+"ch": -1.0,
+"district": true,
+"rent": 898,
+"prev": 906,
+"beds": [
+634,
+812,
+984,
+1419
+]
+},
+{
+"name": "Rugby",
+"code": "E07000220",
+"price": 283000,
+"ch": 1.3,
+"district": true,
+"rent": 1054,
+"prev": 1012,
+"beds": [
+757,
+937,
+1129,
+1661
+]
+},
+{
+"name": "Stratford-on-Avon",
+"code": "",
+"price": 397000,
+"ch": 2.3,
+"district": true
+},
+{
+"name": "Warwick",
+"code": "E07000222",
+"price": 374000,
+"ch": 2.4,
+"district": true,
+"rent": 1253,
+"prev": 1229,
+"beds": [
+890,
+1116,
+1345,
+1925
+]
+}
+],
+"near": [
+"Gloucestershire",
+"Leicestershire",
+"Northamptonshire",
+"Oxfordshire",
+"Staffordshire",
+"West Midlands county",
+"Worcestershire"
+],
+"photo": "1657623837627-11bec2aa17d6",
+"alt": "Warwick Castle above the river"
+},
+{
+"name": "West Midlands county",
+"slug": "west-midlands",
+"region": "West Midlands",
+"councils": [
+{
+"name": "Birmingham",
+"code": "E08000025",
+"price": 235000,
+"ch": -0.7,
+"rent": 1117,
+"prev": 1080,
+"beds": [
+841,
+1019,
+1154,
+1603
+]
+},
+{
+"name": "Coventry",
+"code": "E08000026",
+"price": 228000,
+"ch": 3.9,
+"rent": 1024,
+"prev": 1008,
+"beds": [
+760,
+916,
+1072,
+1456
+]
+},
+{
+"name": "Dudley",
+"code": "E08000027",
+"price": 234000,
+"ch": 2.8
+},
+{
+"name": "Sandwell",
+"code": "E08000028",
+"price": 214000,
+"ch": 2.7
+},
+{
+"name": "Solihull",
+"code": "E08000029",
+"price": 336000,
+"ch": 0.2
+},
+{
+"name": "Walsall",
+"code": "E08000030",
+"price": 221000,
+"ch": 4.9
+},
+{
+"name": "Wolverhampton",
+"code": "E08000031",
+"price": 218000,
+"ch": 2.8,
+"rent": 952,
+"prev": 888,
+"beds": [
+677,
+848,
+1020,
+1453
+]
+}
+],
+"near": [
+"Staffordshire",
+"Warwickshire",
+"Worcestershire"
+],
+"photo": "1602230986242-b0e2b80e1ce5",
+"alt": "A canal in the middle of Birmingham"
+},
+{
+"name": "West Sussex",
+"slug": "west-sussex",
+"region": "South East",
+"councils": [
+{
+"name": "Adur",
+"code": "",
+"price": 388000,
+"ch": 2.9,
+"district": true
+},
+{
+"name": "Arun",
+"code": "",
+"price": 324000,
+"ch": -0.2,
+"district": true
+},
+{
+"name": "Chichester",
+"code": "",
+"price": 430000,
+"ch": -4.6,
+"district": true
+},
+{
+"name": "Crawley",
+"code": "E07000226",
+"price": 335000,
+"ch": -0.1,
+"district": true,
+"rent": 1514,
+"prev": 1453,
+"beds": [
+1084,
+1410,
+1675,
+2301
+]
+},
+{
+"name": "Horsham",
+"code": "",
+"price": 451000,
+"ch": 1.4,
+"district": true
+},
+{
+"name": "Mid Sussex",
+"code": "",
+"price": 437000,
+"ch": -0.9,
+"district": true
+},
+{
+"name": "Worthing",
+"code": "",
+"price": 302000,
+"ch": -2.4,
+"district": true
+}
+],
+"near": [
+"East Sussex",
+"Hampshire",
+"Surrey"
+],
+"photo": "1615640980748-93d14c60ec5b",
+"alt": "Arundel Castle"
+},
+{
+"name": "West Yorkshire",
+"slug": "west-yorkshire",
+"region": "Yorkshire and the Humber",
+"councils": [
+{
+"name": "Bradford",
+"code": "E08000032",
+"price": 190000,
+"ch": 3.2
+},
+{
+"name": "Calderdale",
+"code": "E08000033",
+"price": 195000,
+"ch": 5.4
+},
+{
+"name": "Kirklees",
+"code": "E08000034",
+"price": 213000,
+"ch": 4.7
+},
+{
+"name": "Leeds",
+"code": "E08000035",
+"price": 248000,
+"ch": 2.7,
+"rent": 1154,
+"prev": 1111,
+"beds": [
+786,
+982,
+1149,
+1701
+]
+},
+{
+"name": "Wakefield",
+"code": "E08000036",
+"price": 200000,
+"ch": 1.9
+}
+],
+"near": [
+"Derbyshire",
+"Greater Manchester",
+"Lancashire",
+"North Yorkshire",
+"South Yorkshire"
+],
+"photo": "1519144905-e2eee299f508",
+"alt": "The river in Leeds"
+},
+{
+"name": "Wiltshire",
+"slug": "wiltshire",
+"region": "South West",
+"councils": [
+{
+"name": "Swindon",
+"code": "E06000030",
+"price": 258000,
+"ch": 0.5,
+"rent": 1115,
+"prev": 1067,
+"beds": [
+832,
+1004,
+1241,
+1686
+]
+},
+{
+"name": "Wiltshire",
+"code": "E06000054",
+"price": 328000,
+"ch": 0.8,
+"rent": 1101,
+"prev": 1052,
+"beds": [
+761,
+990,
+1243,
+1770
+]
+}
+],
+"near": [
+"Berkshire",
+"Dorset",
+"Gloucestershire",
+"Hampshire",
+"Oxfordshire",
+"Somerset"
+],
+"photo": "1725795019251-5a54bdbb529b",
+"alt": "The village of Castle Combe"
+},
+{
+"name": "Worcestershire",
+"slug": "worcestershire",
+"region": "West Midlands",
+"councils": [
+{
+"name": "Bromsgrove",
+"code": "",
+"price": 337000,
+"ch": 0.3,
+"district": true
+},
+{
+"name": "Malvern Hills",
+"code": "",
+"price": 350000,
+"ch": 3.2,
+"district": true
+},
+{
+"name": "Redditch",
+"code": "",
+"price": 244000,
+"ch": -0.3,
+"district": true
+},
+{
+"name": "Worcester",
+"code": "E07000237",
+"price": 255000,
+"ch": 1.0,
+"district": true,
+"rent": 997,
+"prev": 933,
+"beds": [
+725,
+928,
+1112,
+1573
+]
+},
+{
+"name": "Wychavon",
+"code": "",
+"price": 333000,
+"ch": 1.3,
+"district": true
+},
+{
+"name": "Wyre Forest",
+"code": "",
+"price": 239000,
+"ch": 2.0,
+"district": true
+}
+],
+"near": [
+"Gloucestershire",
+"Herefordshire",
+"Shropshire",
+"Staffordshire",
+"Warwickshire",
+"West Midlands county"
+],
+"photo": "1615469309004-c264c6b0f4d9",
+"alt": "Worcester Cathedral above the rooftops"
+}
+]

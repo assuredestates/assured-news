@@ -1,0 +1,159 @@
+{
+ "slug": "landlord-living-abroad-tax-rent",
+ "title": "Landlords living abroad: tax on UK rent",
+ "seo_title": "Landlords living abroad: tax on rent",
+ "description": "If you live abroad for six months or more, tax may be taken from your UK rent before you get it. How to be paid in full, and what your agent must do.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Live outside the UK for six months or more a year and you are a non-resident landlord. Your agent or tenant takes tax from the rent, unless HMRC agrees to pay you in full.",
+ "key_facts": [
+  {
+   "value": "6 months",
+   "label": "Abroad in a year, and the rules apply"
+  },
+  {
+   "value": "20%",
+   "label": "Taken from the rent after costs"
+  },
+  {
+   "value": "NRL1i",
+   "label": "Form to be paid in full"
+  },
+  {
+   "value": "£100 a week",
+   "label": "Tenant deducts above this"
+  }
+ ],
+ "sections": [
+  {
+   "id": "who",
+   "heading": "Who counts",
+   "blocks": [
+    {
+     "p": "The test is where you usually live, not your nationality. If you live abroad for six months or more in a year, HMRC treats you as a non-resident landlord, even if you are a UK resident for tax. Companies and trusts based abroad are covered as well."
+    }
+   ]
+  },
+  {
+   "id": "deduct",
+   "heading": "Tax taken from the rent",
+   "blocks": [
+    {
+     "p": "A letting agent has to take basic rate tax from the rent, after costs it has paid for you, and send it to HMRC every three months. At the end of the tax year the agent gives you a certificate, and you use it in your tax return."
+    },
+    {
+     "p": "If you have no agent and your tenant pays more than £100 a week, the tenant has to do it."
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "heading": "How to get your rent in full",
+   "blocks": [
+    {
+     "steps": [
+      "Check that your UK tax affairs are up to date, because HMRC can refuse if they are not.",
+      "Apply to HMRC with form NRL1i. A company uses NRL2i and a trust uses NRL3i.",
+      "HMRC writes to you, and to your agent or tenant.",
+      "From then on the rent is paid without tax taken off."
+     ]
+    },
+    {
+     "p": "You still owe any tax that is due. You pay it through a tax return."
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "heading": "The tax return",
+   "blocks": [
+    {
+     "p": "Most non-resident landlords need to send one. HMRC's own online service does not cover it, so you use commercial software, an accountant or paper forms. Paper returns are due by 31 October, earlier than the online date."
+    },
+    {
+     "p": "Many British citizens living abroad still get the UK tax-free Personal Allowance, so check before you assume that tax is due."
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "heading": "Other duties do not change",
+   "blocks": [
+    {
+     "list": [
+      "Register on the landlord database. A landlord abroad can give an agent, property manager or solicitor in England or Wales as the correspondence address.",
+      "Keep the gas, electrical and energy certificates up to date.",
+      "Report the sale within 60 days if you sell, even with no tax to pay."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "heading": "Why an agent matters more from abroad",
+   "blocks": [
+    {
+     "p": "Repairs, access and notices all need someone nearby. Make sure the agent is registered for the scheme with HMRC, tells you what is being taken from your rent, and sends the yearly certificate."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I pay UK tax on rent if I live abroad?",
+   "a": "Rent from a UK property is taxed in the UK wherever you live. You may owe nothing if you have a Personal Allowance and your income is below it."
+  },
+  {
+   "q": "How do I stop my letting agent deducting tax?",
+   "a": "Apply to HMRC with form NRL1i. The agent stops when HMRC tells it to in writing."
+  },
+  {
+   "q": "Does the £100 a week rule apply to letting agents?",
+   "a": "No. An agent has to use the scheme whatever the rent. The £100 a week limit is for tenants who pay the landlord directly."
+  },
+  {
+   "q": "Do I have to register on the landlord database if I live abroad?",
+   "a": "Yes, if you let a home in England."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Tax on UK rental income if you live abroad",
+   "url": "https://www.gov.uk/tax-uk-income-live-abroad/rent"
+  },
+  {
+   "name": "GOV.UK: Paying tax on rent on behalf of landlords who are abroad",
+   "url": "https://www.gov.uk/guidance/paying-tax-on-rent-to-landlords-abroad"
+  },
+  {
+   "name": "GOV.UK: Report and pay Capital Gains Tax on a UK property",
+   "url": "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020"
+  },
+  {
+   "name": "GOV.UK: Register your rental property",
+   "url": "https://www.gov.uk/register-your-rental-property"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord database: how to register your rental property before 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

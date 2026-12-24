@@ -1,0 +1,155 @@
+{
+ "slug": "tenancy-agreement-written-information-landlords",
+ "title": "What a landlord must give a tenant in writing",
+ "seo_title": "Tenancy agreements: what landlords must put in writing",
+ "description": "Every new tenancy in England needs written information before it is agreed. The full list for landlords, the information sheet for older tenancies, and the £7,000 fine.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Since 1 May 2026 a landlord has to give the tenant certain information in writing before the tenancy is agreed. Miss it and the council can fine you up to £7,000.",
+ "key_facts": [
+  {
+   "value": "Before signing",
+   "label": "When to give it"
+  },
+  {
+   "value": "£7,000",
+   "label": "Maximum fine"
+  },
+  {
+   "value": "31 May 2026",
+   "label": "Deadline that applied to older tenancies"
+  },
+  {
+   "value": "No fixed term",
+   "label": "New tenancies are periodic"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "Give the tenant the required information before either of you signs or agrees the tenancy. The simplest way is a tenancy agreement that contains all of it. You can also give it separately."
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "heading": "What has to be in writing",
+   "blocks": [
+    {
+     "list": [
+      "The names of every landlord and every tenant",
+      "A postal address in England or Wales where notices can be sent to the landlord",
+      "The address of the property",
+      "The date the tenant can move in",
+      "The rent and the day it is due",
+      "That any rent increase will use a section 13 notice",
+      "Which bills are included, and which are paid separately",
+      "The deposit, if there is one",
+      "How much notice the tenant must give, which cannot be more than two months",
+      "That the landlord can usually only end the tenancy with a court order, and how that works",
+      "The landlord's duties on repairs, fitness to live in, electrical safety and gas safety",
+      "The tenant's right to ask for a pet",
+      "The right to ask for disability adaptations"
+     ]
+    },
+    {
+     "p": "Some possession grounds, such as those for student lets, also have to be mentioned at the start if you may want to use them later."
+    }
+   ]
+  },
+  {
+   "id": "older",
+   "heading": "Tenancies that began before 1 May 2026",
+   "blocks": [
+    {
+     "p": "If there was already a written agreement, you did not have to replace it. You had to give every named tenant the government's Renters' Rights Act Information Sheet by 31 May 2026. If the agreement was only spoken, the full written information was due by the same date."
+    },
+    {
+     "note": "Give the document now and keep proof of when you sent it. A late document is better than none if the council asks.",
+     "title": "Missed the date?"
+    }
+   ]
+  },
+  {
+   "id": "old-templates",
+   "heading": "Why old templates are a risk",
+   "blocks": [
+    {
+     "p": "A template from before May 2026 will probably contain a fixed term, a section 21 clause and a rent review clause. None of these works any more. A fixed end date does not apply, and offering one can lead to a complaint and a fine."
+    }
+   ]
+  },
+  {
+   "id": "also",
+   "heading": "Other papers to have ready",
+   "blocks": [
+    {
+     "list": [
+      "The gas safety record, if there is gas",
+      "The electrical safety report",
+      "The energy performance certificate",
+      "Details of the deposit scheme, within 30 days of taking the deposit",
+      "A signed inventory, with the smoke and carbon monoxide alarms tested on the first day"
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is a verbal tenancy agreement legal?",
+   "a": "A spoken agreement can still create a tenancy, but you must give the key terms in writing or you could be fined up to £7,000."
+  },
+  {
+   "q": "Can I still offer a 12-month contract?",
+   "a": "No. New tenancies roll from month to month, or for a shorter period, and a fixed end date does not apply."
+  },
+  {
+   "q": "Do I need a new agreement for a tenant who moved in before May 2026?",
+   "a": "Not if there was a written one. You needed to give them the information sheet by 31 May 2026."
+  },
+  {
+   "q": "Can I send the information by email?",
+   "a": "The information sheet can be sent as an attachment to an email or text. For the written information, keep proof of what you sent and when."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Written information you need to give to your tenant",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/written-information-you-need-to-give-to-your-tenant"
+  },
+  {
+   "name": "GOV.UK: Written information that must be given to tenants (PDF)",
+   "url": "https://assets.publishing.service.gov.uk/media/69f21946b0c3a4023e5d6e75/Written_information_that_must_be_given_to_tenants-_landlord_guidance.pdf"
+  },
+  {
+   "name": "GOV.UK: Ending a tenancy",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/ending-a-tenancy"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

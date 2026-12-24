@@ -1,0 +1,194 @@
+{
+ "slug": "landlord-insurance-what-you-need",
+ "title": "Landlord insurance: what it covers and what to check",
+ "seo_title": "Landlord insurance: what to check",
+ "description": "What landlord insurance usually covers, which parts are optional, what rent guarantee cover does, and the questions to ask before you buy a policy.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "No law says you must have landlord insurance, but a mortgage lender almost always will. An ordinary home policy is not designed for a home with tenants.",
+ "key_facts": [
+  {
+   "value": "Buildings",
+   "label": "Lenders usually insist on it"
+  },
+  {
+   "value": "Liability",
+   "label": "For injury claims"
+  },
+  {
+   "value": "Contents",
+   "label": "Only for what you own"
+  },
+  {
+   "value": "Rent",
+   "label": "Optional extra"
+  }
+ ],
+ "sections": [
+  {
+   "id": "types",
+   "heading": "What each part does",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Cover",
+       "What it is for",
+       "Who needs it"
+      ],
+      "rows": [
+       [
+        "Buildings",
+        "Fire, flood, storm, burst pipes and rebuilding",
+        "Every owner of a house. In a flat, the freeholder often arranges it"
+       ],
+       [
+        "Liability",
+        "A tenant or visitor is hurt and blames the property",
+        "Every landlord"
+       ],
+       [
+        "Contents",
+        "Carpets, appliances and furniture that you supply",
+        "Mostly furnished lets"
+       ],
+       [
+        "Loss of rent",
+        "Rent you lose if damage makes the home unusable",
+        "Worth having with a mortgage"
+       ],
+       [
+        "Rent guarantee and legal costs",
+        "A tenant stops paying, or you have to go to court",
+        "Landlords who rely on the rent"
+       ],
+       [
+        "Home emergency",
+        "Urgent call-outs, such as a boiler failure",
+        "Landlords without their own contacts"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The tenant's belongings are not covered by your policy. Tell them so at the start, so that they can arrange their own."
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "heading": "Loss of rent is not rent guarantee",
+   "blocks": [
+    {
+     "p": "These sound alike and are very different. Loss of rent pays when an event such as a fire empties the home. Rent guarantee pays when the tenant is living there and not paying. A policy may have one and not the other."
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "heading": "What to look for in rent guarantee cover",
+   "blocks": [
+    {
+     "list": [
+      "How many months' rent it pays, and the most each month.",
+      "How long after the first missed payment you must claim.",
+      "The checks you must have done on the tenant.",
+      "Whether it covers a tenant who is already in the home.",
+      "How much it pays for legal costs."
+     ]
+    },
+    {
+     "p": "Claims are often turned down because a reference or a deadline was missed, so keep the file from day one."
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "heading": "Before you buy",
+   "blocks": [
+    {
+     "steps": [
+      "Is the rebuilding cost right? It is not the same as the sale price.",
+      "Have I told the insurer who lives there: a family, sharers, students?",
+      "How long can the home be empty before cover is cut?",
+      "Is damage caused by a tenant covered, by accident and on purpose?",
+      "What is the excess on each type of claim?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "heading": "What can stop a claim",
+   "blocks": [
+    {
+     "list": [
+      "Not telling the insurer that the home is let.",
+      "An out-of-date gas or electrical certificate.",
+      "No inspection of an empty home, if the policy asks for one.",
+      "Changing from a family to sharers without saying so."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "heading": "Tax",
+   "blocks": [
+    {
+     "p": "Premiums for a rented property are an allowable expense against the rent. This guide is general information and not advice on a particular policy. An insurance broker can compare them for you."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is landlord insurance a legal requirement?",
+   "a": "No, though most mortgage lenders require buildings cover. If you employ someone, such as a caretaker, you may need employers' liability cover by law."
+  },
+  {
+   "q": "Can I use my normal home insurance if I rent out my house?",
+   "a": "Not safely. Tell the insurer before you let. If you do not, a claim could be refused."
+  },
+  {
+   "q": "Does landlord insurance cover unpaid rent?",
+   "a": "Only if it includes rent guarantee cover."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Which?: Landlord insurance",
+   "url": "https://www.which.co.uk/money/mortgages-property/buy-to-let/landlord-insurance-aWKKd8M9Ni74"
+  },
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  },
+  {
+   "name": "MoneyHelper: Buy-to-let mortgages explained",
+   "url": "https://www.moneyhelper.org.uk/en/blog/buy-or-rent-a-home/buy-to-let-mortgages-explained"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenant not paying rent? What a landlord can do",
+   "href": "/lettings/guides/tenant-not-paying-rent-what-landlords-can-do"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "Empty homes: council tax in Stoke, Stafford and Birmingham",
+   "href": "/lettings/guides/empty-homes-council-tax-stoke-stafford-birmingham"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

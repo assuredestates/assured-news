@@ -1,0 +1,170 @@
+{
+ "slug": "renting-to-tenants-benefits-children",
+ "title": "Renting to tenants on benefits or with children: the rules",
+ "seo_title": "Tenants on benefits or with children: rules",
+ "description": "'No DSS' and 'no children' are banned for landlords in England. What you can still check, the few exceptions, and the £7,000 fine.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Since 1 May 2026 a landlord in England cannot turn someone away because they have children or get benefits. You can still check that they can afford the rent.",
+ "key_facts": [
+  {
+   "value": "£7,000",
+   "label": "Fine for each offence"
+  },
+  {
+   "value": "1 May 2026",
+   "label": "Rules began"
+  },
+  {
+   "value": "All income",
+   "label": "Counts in affordability checks"
+  },
+  {
+   "value": "Mortgage bans",
+   "label": "No longer count"
+  }
+ ],
+ "sections": [
+  {
+   "id": "banned",
+   "heading": "What is banned",
+   "blocks": [
+    {
+     "list": [
+      "Adverts that say 'no DSS' or 'no children', or that are worded to put families or people on benefits off.",
+      "Refusing a viewing, or saying the home has gone when it has not.",
+      "Holding back information about the property.",
+      "Offering worse terms because someone has children or gets benefits."
+     ]
+    },
+    {
+     "p": "The rule covers anyone acting for you, including a letting agent or referencing company."
+    }
+   ]
+  },
+  {
+   "id": "checks",
+   "heading": "What you can still check",
+   "blocks": [
+    {
+     "p": "You choose your tenant, and you can refuse someone who cannot afford the rent. Benefit income has to be counted in the same way as wages. A referencing service that ignores it puts you at risk, so ask how yours treats it."
+    },
+    {
+     "list": [
+      "Income and affordability.",
+      "References from an earlier landlord.",
+      "Credit history.",
+      "Right to Rent, for every adult."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "heading": "When you can say no to children",
+   "blocks": [
+    {
+     "p": "There are narrow exceptions, and you must be able to show that the restriction is fair and necessary for that property and that family. GOV.UK gives examples:"
+    },
+    {
+     "list": [
+      "The home is too small and would be overcrowded.",
+      "It is a shared house with unrelated adults.",
+      "A licence limits who can live there.",
+      "There is a real safeguarding concern that cannot be dealt with in another way."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mortgage",
+   "heading": "Mortgages, leases and insurance",
+   "blocks": [
+    {
+     "p": "A clause in a mortgage, a lease or a tenancy agreement that bans children or people on benefits cannot be enforced. An insurance policy is different for a short time. If it began before 1 May 2026 and bans them, you can rely on it until it ends or renews."
+    }
+   ]
+  },
+  {
+   "id": "during",
+   "heading": "Changes during a tenancy",
+   "blocks": [
+    {
+     "p": "You cannot object because a tenant has a baby, or begins to get benefits after moving in."
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "heading": "Good practice",
+   "blocks": [
+    {
+     "steps": [
+      "Advertise the property, not the kind of person you want.",
+      "Use the same checks and the same income test for every applicant.",
+      "Write down why you chose one applicant over another.",
+      "Read your insurance policy now, and ask for any ban to be removed at renewal."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord still say no DSS?",
+   "a": "No. It is banned in England and can bring a fine of up to £7,000."
+  },
+  {
+   "q": "Can I refuse a tenant on Universal Credit who cannot afford the rent?",
+   "a": "Yes, if you counted all their income, including benefits, and used the same test as for everyone else."
+  },
+  {
+   "q": "My mortgage says no tenants on benefits. What do I do?",
+   "a": "GOV.UK says a clause like that does not count and cannot be enforced."
+  },
+  {
+   "q": "Can I refuse a family for a one-bedroom flat?",
+   "a": "Possibly, if it would be overcrowded. You have to look at that family and that property, and be able to show why."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Rental discrimination, a guide for landlords",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/rental-discrimination-a-guide-for-landlords"
+  },
+  {
+   "name": "GOV.UK: If someone who gets benefits wants to rent your property",
+   "url": "https://www.gov.uk/rental-discrimination-landlords/if-someone-who-gets-benefits-wants-to-rent-your-property"
+  },
+  {
+   "name": "GOV.UK: If someone who has children wants to rent your property",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/if-someone-who-has-children-wants-to-rent-your-property"
+  },
+  {
+   "name": "GOV.UK: Guide to the Renters' Rights Act",
+   "url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"
+  }
+ ],
+ "related": [
+  {
+   "title": "Advertising a rent: bidding wars and rent in advance",
+   "href": "/lettings/guides/rental-bidding-rent-in-advance-rules"
+  },
+  {
+   "title": "Right to Rent checks: a landlord's guide",
+   "href": "/lettings/guides/right-to-rent-checks-landlords"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords: what has changed and what comes next",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "slug": "joint-tenancies-house-shares-landlords",
+ "title": "Joint tenancies and sharers: a guide for landlords",
+ "seo_title": "Joint tenancies: a landlord guide",
+ "description": "One agreement or several? Who owes the rent, what happens when one sharer leaves, how the deposit works and when a shared house becomes an HMO.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "With one joint agreement, every tenant is responsible for all of the rent. But one tenant's notice can end the tenancy for everyone, so know what to do when it arrives.",
+ "key_facts": [
+  {
+   "value": "All of it",
+   "label": "Rent each joint tenant can be asked for"
+  },
+  {
+   "value": "2 months",
+   "label": "Usual notice from one tenant"
+  },
+  {
+   "value": "3 or more",
+   "label": "Sharers can make it an HMO"
+  },
+  {
+   "value": "5 weeks",
+   "label": "Usual most for the whole deposit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "compare",
+   "heading": "One agreement or one each?",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "Joint tenancy",
+       "Separate agreements"
+      ],
+      "rows": [
+       [
+        "Who owes the rent",
+        "Each tenant, for all of it",
+        "Each tenant, for their own share"
+       ],
+       [
+        "If one leaves",
+        "Their notice can end the tenancy for all",
+        "The others are not affected"
+       ],
+       [
+        "Empty room",
+        "The tenants' problem while the tenancy runs",
+        "Yours"
+       ],
+       [
+        "Best for",
+        "Couples, friends and families",
+        "Rooms let one at a time"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "leaves",
+   "heading": "When one sharer wants to go",
+   "blocks": [
+    {
+     "p": "In most cases one joint tenant can end the tenancy without the others agreeing. It has to be in writing, with two months' notice unless you have agreed less, and end on a rent day or the day before."
+    },
+    {
+     "steps": [
+      "Write to everyone the same day, so that no one is surprised.",
+      "Ask who wants to stay and whether they can afford the rent.",
+      "Check a new sharer as you would any tenant, with Right to Rent and references.",
+      "Sign a new agreement with the people who are staying, to start when the old one ends.",
+      "Deal with the deposit and get an updated inventory signed."
+     ]
+    },
+    {
+     "p": "Notice that is shorter than usual needs you and all the joint tenants to agree. So does withdrawing it."
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "heading": "The deposit",
+   "blocks": [
+    {
+     "p": "A joint tenancy normally has one deposit for the whole home, with a limit of five weeks of the total rent. On £1,000 a month that is £1,153 between them, not each. Record who paid what, and name a lead tenant if your scheme asks for one."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "heading": "Fees for changing a sharer",
+   "blocks": [
+    {
+     "p": "A tenant who asks to change the agreement can be charged up to £50, or more only if you can show that it cost more. You cannot charge the new sharer for references."
+    }
+   ]
+  },
+  {
+   "id": "hmo",
+   "heading": "When sharers make it an HMO",
+   "blocks": [
+    {
+     "p": "Three people from more than one household who share a kitchen or bathroom usually make the home a house in multiple occupation. That brings extra fire and management rules. Five or more need a licence, and some councils ask for one with three. A couple counts as one household, so a couple and one friend make three people in two households."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a landlord make one joint tenant pay all the rent?",
+   "a": "Yes. In a joint tenancy each tenant is responsible for the whole amount, not only their share."
+  },
+  {
+   "q": "Does a joint tenancy end if one person leaves?",
+   "a": "Not when they move out. It ends when valid notice from one of them runs out, unless everyone agrees otherwise."
+  },
+  {
+   "q": "Can I add a new tenant to an existing agreement?",
+   "a": "Yes, with everyone's agreement in writing. Many landlords prefer to sign a new one."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: If your tenant wants to leave",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/if-your-tenant-wants-to-leave"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  },
+  {
+   "name": "Legislation.gov.uk: Mandatory HMO licensing and room sizes, explanatory memorandum",
+   "url": "https://www.legislation.gov.uk/uksi/2018/616/pdfs/uksiem_20180616_en.pdf"
+  }
+ ],
+ "related": [
+  {
+   "title": "Tenancy deposits: how much, where and by when",
+   "href": "/lettings/guides/tenancy-deposit-rules-landlords"
+  },
+  {
+   "title": "Letting to students: ground 4A and the academic year",
+   "href": "/lettings/guides/letting-to-students-ground-4a"
+  },
+  {
+   "title": "Tenant not paying rent? What a landlord can do",
+   "href": "/lettings/guides/tenant-not-paying-rent-what-landlords-can-do"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

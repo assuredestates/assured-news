@@ -1,0 +1,201 @@
+{
+ "slug": "landlord-tax-allowable-expenses",
+ "title": "Landlord tax: which expenses can you claim?",
+ "seo_title": "Landlord tax: allowable expenses",
+ "description": "Which costs landlords can take off rental income before tax, how repairs differ from improvements, how mortgage interest is treated, and the £1,000 allowance.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You pay tax on rent after allowable costs. Repairs, insurance and agent fees count. Improvements do not, and mortgage interest is treated differently.",
+ "key_facts": [
+  {
+   "value": "£1,000",
+   "label": "Property income you can receive tax free"
+  },
+  {
+   "value": "Basic rate",
+   "label": "Relief on mortgage interest"
+  },
+  {
+   "value": "5 October",
+   "label": "Date to tell HMRC you have rent"
+  },
+  {
+   "value": "5 years",
+   "label": "To keep records"
+  }
+ ],
+ "sections": [
+  {
+   "id": "claim",
+   "heading": "Costs you can claim",
+   "blocks": [
+    {
+     "list": [
+      "General repairs and maintenance.",
+      "Buildings, contents and landlord insurance.",
+      "Letting agent and management fees.",
+      "Accountant's fees.",
+      "Ground rent and service charges.",
+      "Council tax, water, gas and electricity, if you pay them and not the tenant.",
+      "Cleaners, gardeners and similar services.",
+      "Advertising for a tenant.",
+      "The share of car costs that is for the rental."
+     ]
+    },
+    {
+     "p": "The cost must be for the rental business. If something is partly personal, claim only the business part."
+    }
+   ]
+  },
+  {
+   "id": "not",
+   "heading": "Costs you cannot claim",
+   "blocks": [
+    {
+     "list": [
+      "Improvements, such as an extension or a kitchen of a higher standard.",
+      "The part of a mortgage payment that repays the loan.",
+      "Work to make a derelict property fit to let.",
+      "Personal costs, such as clothing."
+     ]
+    },
+    {
+     "p": "Keep the receipts for improvements. They may reduce your Capital Gains Tax when you sell."
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "heading": "Repair or improvement?",
+   "blocks": [
+    {
+     "p": "A repair puts something back to how it was. Replacing it with the modern equivalent can still be a repair, and HMRC gives swapping single glazing for double glazing as an example. Adding something that was not there before, or a clearly better version, is an improvement."
+    },
+    {
+     "table": {
+      "head": [
+       "Work",
+       "Usually treated as"
+      ],
+      "rows": [
+       [
+        "Replacing broken roof tiles",
+        "Repair"
+       ],
+       [
+        "Replacing old single glazing with double glazing",
+        "Repair"
+       ],
+       [
+        "Adding an extension",
+        "Improvement"
+       ],
+       [
+        "Fitting a security system for the first time",
+        "Improvement"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interest",
+   "heading": "Mortgage interest",
+   "blocks": [
+    {
+     "p": "You cannot take mortgage interest off your rent if you own the property personally. You get a reduction in your tax bill at the basic rate instead. A higher-rate taxpayer therefore pays more tax on the same profit than under the old rules. Companies are not affected by this limit."
+    },
+    {
+     "p": "The tax calculator on our lettings page shows what is left after tax and interest."
+    }
+   ]
+  },
+  {
+   "id": "furniture",
+   "heading": "Replacing furniture and appliances",
+   "blocks": [
+    {
+     "p": "You can claim for replacing furniture, carpets, white goods and kitchenware in a rented home. The first purchase does not count. If the new item is better than the old one, claim what an equivalent would have cost, and take off anything you were paid for the old item."
+    }
+   ]
+  },
+  {
+   "id": "allowance",
+   "heading": "The £1,000 allowance",
+   "blocks": [
+    {
+     "p": "The first £1,000 of property income in a tax year is tax free. You choose between the allowance and your actual costs. Most landlords with a whole property to let have costs above £1,000 and are better off claiming them."
+    }
+   ]
+  },
+  {
+   "id": "losses",
+   "heading": "If you make a loss",
+   "blocks": [
+    {
+     "p": "A loss on one UK rental can be set against profit on another in the same year. What is left is carried forward to later years."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "heading": "Dates and records",
+   "blocks": [
+    {
+     "p": "If rent is new to you, tell HMRC by 5 October after the end of the tax year. Keep records for at least five years after the 31 January filing deadline. Landlords with more income also have to keep them digitally."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can landlords claim letting agent fees against tax?",
+   "a": "Yes. Letting and management fees are an allowable expense."
+  },
+  {
+   "q": "Is a new boiler a repair or an improvement?",
+   "a": "Replacing a worn-out boiler with a modern equivalent is usually a repair. Putting heating into a home that had none is an improvement."
+  },
+  {
+   "q": "Can I claim my whole mortgage payment?",
+   "a": "No. The loan repayment is never claimed. For the interest, you get a reduction in your tax at the basic rate."
+  },
+  {
+   "q": "Do I pay tax if my rent is under £1,000 a year?",
+   "a": "The property allowance covers up to £1,000 a year, so there is usually no tax to pay."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  },
+  {
+   "name": "GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax",
+   "url": "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
+  }
+ ],
+ "related": [
+  {
+   "title": "Making Tax Digital for landlords: who, when and how",
+   "href": "/lettings/guides/making-tax-digital-landlords"
+  },
+  {
+   "title": "Capital Gains Tax when you sell a rental property",
+   "href": "/lettings/guides/capital-gains-tax-selling-rental-property"
+  },
+  {
+   "title": "Letting agent fees in Stoke-on-Trent and Birmingham: what landlords pay",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "slug": "tenant-not-paying-rent-what-landlords-can-do",
+ "title": "Tenant not paying rent? What a landlord can do",
+ "seo_title": "Tenant not paying rent: what to do",
+ "description": "What to do in the first week, month and quarter of rent arrears: payment plans, direct Universal Credit payments, Breathing Space and going to court.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Act in the first week, keep everything in writing, and try to agree a plan. Notice for arrears is four weeks, and court comes after that.",
+ "key_facts": [
+  {
+   "value": "Week 1",
+   "label": "When to make contact"
+  },
+  {
+   "value": "2 months",
+   "label": "Owed, to ask for direct payment"
+  },
+  {
+   "value": "3 months",
+   "label": "Owed, for the strongest ground"
+  },
+  {
+   "value": "4 weeks",
+   "label": "Notice for arrears"
+  }
+ ],
+ "sections": [
+  {
+   "id": "first",
+   "heading": "The first two weeks",
+   "blocks": [
+    {
+     "steps": [
+      "Check your bank and the tenancy agreement, in case the date or the reference has changed.",
+      "Call or message the tenant and ask what has happened.",
+      "Follow it up in writing with the amount owed and the date it was due.",
+      "Tell the guarantor, if there is one and the agreement allows it."
+     ]
+    },
+    {
+     "p": "Most late rent has an ordinary cause, such as a new job with a different pay day. An early, polite conversation is the quickest fix."
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "heading": "Agree a payment plan",
+   "blocks": [
+    {
+     "p": "Set an amount the tenant can manage on top of the normal rent, with an end date, and confirm it in writing."
+    },
+    {
+     "p": "For example, a tenant who owes £800 and pays an extra £100 a month is clear in eight months. If they miss a payment, contact them the same week."
+    }
+   ]
+  },
+  {
+   "id": "uc",
+   "heading": "If the tenant gets Universal Credit",
+   "blocks": [
+    {
+     "p": "You can ask for the housing part to be paid straight to you once the tenant owes two months' rent, or has underpaid for more than two months and owes at least one. Use the online Apply for a Direct Rent Payment service. The tenant has seven days to object, so send a clear rent statement."
+    }
+   ]
+  },
+  {
+   "id": "breathing",
+   "heading": "If you are told about Breathing Space",
+   "blocks": [
+    {
+     "p": "Breathing Space is a legal pause for people in debt. It lasts up to 60 days. During it you cannot chase the arrears, add interest or fees to them, serve notice because of them, or start court action."
+    },
+    {
+     "p": "Rent that falls due during the pause should still be paid. Make sure your agent knows, because action taken in breach of the pause does not count."
+    }
+   ]
+  },
+  {
+   "id": "notice",
+   "heading": "Giving notice",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Ground",
+       "What is owed",
+       "What the court does"
+      ],
+      "rows": [
+       [
+        "8",
+        "At least three months' rent, at the notice and at the hearing",
+        "Must grant possession if proved"
+       ],
+       [
+        "10",
+        "Any arrears",
+        "Decides if it is reasonable"
+       ],
+       [
+        "11",
+        "Rent is often late",
+        "Decides if it is reasonable"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "All three need four weeks' notice on Form 3A, and they can be used together. Arrears caused only by Universal Credit that has not arrived do not count towards ground 8."
+    }
+   ]
+  },
+  {
+   "id": "court",
+   "heading": "Going to court",
+   "blocks": [
+    {
+     "p": "If the tenant is still there when the notice ends, you can apply through the government's online possession service, which handles rent arrears. The fee is £415. Take a rent statement, copies of your letters and proof that the deposit is protected."
+    },
+    {
+     "p": "Never change the locks, cut off the power or remove belongings. That is illegal eviction."
+    }
+   ]
+  },
+  {
+   "id": "prevent",
+   "heading": "Making it less likely",
+   "blocks": [
+    {
+     "list": [
+      "Check income and references before you agree to let.",
+      "Have rent paid by standing order the day after pay day.",
+      "Look at the account on the day rent is due, every month.",
+      "Consider rent guarantee insurance, and read what it does and does not cover."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How many months of arrears before eviction?",
+   "a": "You can give notice for any arrears, but the court must grant possession only where at least three months' rent is owed at the notice and at the hearing."
+  },
+  {
+   "q": "Can I charge interest on late rent?",
+   "a": "Only once it is 14 days late, only if the agreement says so, and at no more than 3% above the Bank of England base rate."
+  },
+  {
+   "q": "Can I use the deposit for rent arrears?",
+   "a": "At the end of the tenancy, yes, if the tenant agrees or the scheme decides in your favour."
+  },
+  {
+   "q": "Can I visit the tenant to ask for the rent?",
+   "a": "You can arrange to talk, but repeated visits or pressure could count as harassment. Keep to writing and agreed calls."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Grounds for possession, guidance for landlords",
+   "url": "https://www.gov.uk/government/publications/grounds-for-possession-guidance-for-landlords-and-letting-agents/grounds-for-possession-guidance-for-landlords-and-letting-agents"
+  },
+  {
+   "name": "GOV.UK: Breathing Space guidance for creditors",
+   "url": "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"
+  },
+  {
+   "name": "GOV.UK: Universal Credit alternative payment arrangements",
+   "url": "https://www.gov.uk/government/publications/universal-credit-alternative-payment-arrangements/alternative-payment-arrangements"
+  },
+  {
+   "name": "GOV.UK: Standard possession claims",
+   "url": "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/standard-possession-claims"
+  }
+ ],
+ "related": [
+  {
+   "title": "How to get your property back now section 21 has ended",
+   "href": "/lettings/guides/how-to-evict-a-tenant-without-section-21"
+  },
+  {
+   "title": "Renting to tenants on benefits or with children: the rules",
+   "href": "/lettings/guides/renting-to-tenants-benefits-children"
+  },
+  {
+   "title": "Tenant find, rent collection or full management: which do you need?",
+   "href": "/lettings/guides/letting-agent-services-compared"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

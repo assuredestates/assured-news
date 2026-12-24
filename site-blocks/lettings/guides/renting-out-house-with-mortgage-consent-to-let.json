@@ -1,0 +1,197 @@
+{
+ "slug": "renting-out-house-with-mortgage-consent-to-let",
+ "title": "Can I rent out my house if I have a mortgage?",
+ "seo_title": "Renting out a house with a mortgage",
+ "description": "Consent to let or a buy to let mortgage? What lenders ask for, how rent cover is worked out with an example, and what happens if you do not ask.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Yes, but only with your lender's agreement. It may allow it on your current mortgage, or ask you to move to a buy to let.",
+ "key_facts": [
+  {
+   "value": "Ask first",
+   "label": "Before a tenant moves in"
+  },
+  {
+   "value": "25%",
+   "label": "Usual least deposit for buy to let"
+  },
+  {
+   "value": "125% to 145%",
+   "label": "Rent compared with the payment"
+  },
+  {
+   "value": "£25,000",
+   "label": "Income many lenders look for"
+  }
+ ],
+ "sections": [
+  {
+   "id": "consent",
+   "heading": "Consent to let",
+   "blocks": [
+    {
+     "p": "This is permission to let a home that has an ordinary mortgage. It suits someone who is moving for work, or in with a partner, and may come back. The lender can refuse, set a time limit, charge a fee or raise the rate, so get the terms in writing."
+    }
+   ]
+  },
+  {
+   "id": "btl",
+   "heading": "A buy to let mortgage",
+   "blocks": [
+    {
+     "p": "This is a loan made for a property that will be let. Lenders look mainly at the rent. You will generally need 25% of the value as a deposit or equity, and many want income of about £25,000 a year apart from the rent. Most are interest only, so the monthly cost is lower, but you still owe the full loan at the end."
+    }
+   ]
+  },
+  {
+   "id": "cover",
+   "heading": "How rent cover works",
+   "blocks": [
+    {
+     "p": "Lenders usually want the rent to be 125% to 145% of the mortgage payment."
+    },
+    {
+     "table": {
+      "head": [
+       "Monthly payment",
+       "Rent needed at 125%",
+       "Rent needed at 145%"
+      ],
+      "rows": [
+       [
+        "£400",
+        "£500",
+        "£580"
+       ],
+       [
+        "£500",
+        "£625",
+        "£725"
+       ],
+       [
+        "£600",
+        "£750",
+        "£870"
+       ],
+       [
+        "£700",
+        "£875",
+        "£1,015"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The average rent in Stoke-on-Trent was £728 a month in November 2026, and in Birmingham £1,117. Some lenders test the payment at a higher interest rate than the one you will pay, so ask how yours does it."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "heading": "Which one?",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "Consent to let",
+       "Buy to let mortgage"
+      ],
+      "rows": [
+       [
+        "Best for",
+        "A year or two",
+        "The long term"
+       ],
+       [
+        "Change of loan",
+        "None",
+        "A new mortgage, with fees"
+       ],
+       [
+        "Watch for",
+        "A time limit",
+        "Early repayment charges on the old loan"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "heading": "What to do, in order",
+   "blocks": [
+    {
+     "steps": [
+      "Check your mortgage for a tie-in period and early repayment charges.",
+      "Ask the lender about consent to let, and what it costs.",
+      "Get a rental valuation, because the lender will want a figure.",
+      "Work out what is left after the payment, tax, insurance and repairs.",
+      "Tell your insurer.",
+      "If it is a flat, check the lease and ask the freeholder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "without",
+   "heading": "If you do not ask",
+   "blocks": [
+    {
+     "p": "Letting without permission breaks the terms of most mortgages. The lender could raise your rate or ask for the loan back, and an insurer could refuse a claim. The new landlord database also makes it easier to see who is letting a home."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will my lender say no?",
+   "a": "Some do, for example if you have only just taken out the mortgage. You can then look at a buy to let mortgage, there or elsewhere."
+  },
+  {
+   "q": "Can I get a buy to let mortgage as a first-time buyer?",
+   "a": "A few lenders allow it, but many want you to own a home already."
+  },
+  {
+   "q": "Is my mortgage interest tax deductible if I rent out my house?",
+   "a": "Not in full. You get a tax reduction at the basic rate on the interest."
+  }
+ ],
+ "sources": [
+  {
+   "name": "MoneyHelper: Buy-to-let mortgages explained",
+   "url": "https://www.moneyhelper.org.uk/en/blog/buy-or-rent-a-home/buy-to-let-mortgages-explained"
+  },
+  {
+   "name": "GOV.UK: Work out your rental income when you let property",
+   "url": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+  },
+  {
+   "name": "Office for National Statistics: Housing prices in your area",
+   "url": "https://www.ons.gov.uk/releases/housingpricesinyourarea"
+  }
+ ],
+ "related": [
+  {
+   "title": "Should you let or sell your house? How to decide",
+   "href": "/lettings/guides/let-or-sell-your-house"
+  },
+  {
+   "title": "Landlord insurance: what it covers and what to check",
+   "href": "/lettings/guides/landlord-insurance-what-you-need"
+  },
+  {
+   "title": "First-time landlord checklist: from empty house to first rent",
+   "href": "/lettings/guides/first-time-landlord-checklist"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

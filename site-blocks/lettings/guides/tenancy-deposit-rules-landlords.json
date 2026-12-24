@@ -1,0 +1,175 @@
+{
+ "slug": "tenancy-deposit-rules-landlords",
+ "title": "Tenancy deposits: how much, where and by when",
+ "seo_title": "Tenancy deposit rules for landlords",
+ "description": "How much deposit a landlord can take in England, the 30-day rule, the three approved schemes, holding deposits, and the penalty of up to three times the deposit.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "A deposit is capped at five weeks' rent for most homes and has to be in an approved scheme within 30 days. Get it wrong and a court can order you to pay up to three times the deposit.",
+ "key_facts": [
+  {
+   "value": "5 weeks' rent",
+   "label": "Most you can take, for most homes"
+  },
+  {
+   "value": "30 days",
+   "label": "To protect it"
+  },
+  {
+   "value": "10 days",
+   "label": "To return it once agreed"
+  },
+  {
+   "value": "Up to 3 times",
+   "label": "The deposit, as a court penalty"
+  }
+ ],
+ "sections": [
+  {
+   "id": "how-much",
+   "heading": "How much you can take",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Payment",
+       "Limit"
+      ],
+      "rows": [
+       [
+        "Holding deposit",
+        "1 week's rent"
+       ],
+       [
+        "Tenancy deposit, yearly rent under £50,000",
+        "5 weeks' rent"
+       ],
+       [
+        "Tenancy deposit, yearly rent £50,000 or more",
+        "6 weeks' rent"
+       ],
+       [
+        "Rent in advance",
+        "1 month's rent, only after both sides have signed"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "To work out five weeks' rent, multiply the monthly rent by 12, divide by 52 and multiply by five. On £800 a month that is £923.07."
+    }
+   ]
+  },
+  {
+   "id": "protect",
+   "heading": "Protecting it",
+   "blocks": [
+    {
+     "p": "Put the deposit in a government-approved scheme within 30 days of receiving it, and give the tenant the details of the scheme in the same 30 days. There are three approved schemes in England and Wales:"
+    },
+    {
+     "list": [
+      "Deposit Protection Service",
+      "MyDeposits",
+      "Tenancy Deposit Scheme"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holding",
+   "heading": "Holding deposits",
+   "blocks": [
+    {
+     "p": "A holding deposit reserves the property while you carry out checks. Unless you both agree another date in writing, you have 15 days to sign the tenancy. You must give the money back if you decide not to go ahead."
+    },
+    {
+     "p": "You can keep it if the tenant pulls out, fails a right to rent check or gave false information that matters. Tell them why in writing within seven days."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "heading": "At the end of the tenancy",
+   "blocks": [
+    {
+     "p": "Return the deposit within 10 days of agreeing the amount. If you cannot agree, the money stays protected until the dispute is settled."
+    },
+    {
+     "p": "A claim for damage depends on evidence: a dated inventory at the start, a check-out report at the end, and photographs of both. Fair wear and tear is not damage."
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "heading": "What happens if you get it wrong",
+   "blocks": [
+    {
+     "list": [
+      "The tenant can take you to the county court, which can order you to repay the deposit and pay up to three times its value.",
+      "A court cannot give you possession of the property while the deposit is unprotected.",
+      "Taking a payment the law does not allow can bring a fine of up to £5,000, and up to £30,000 for a repeat within five years."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long does a landlord have to protect a deposit?",
+   "a": "30 days from the day the money is received."
+  },
+  {
+   "q": "Can I ask for six months' rent up front?",
+   "a": "No. You can ask for one month's rent in advance at most, and only once the agreement is signed."
+  },
+  {
+   "q": "Can I keep the deposit for unpaid rent?",
+   "a": "You can claim for unpaid rent at the end of the tenancy. If the tenant disagrees, the scheme can settle the dispute."
+  },
+  {
+   "q": "Is a holding deposit per person?",
+   "a": "No. It is one week's rent for the whole property."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Rent in advance and deposits",
+   "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-in-advance-and-deposits"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  },
+  {
+   "name": "GOV.UK: If you do not protect your tenants' deposit",
+   "url": "https://www.gov.uk/deposit-protection-schemes-and-landlords/if-you-dont-protect-your-tenants-deposit"
+  },
+  {
+   "name": "GOV.UK: Tenant Fees Act 2019 statutory guidance",
+   "url": "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"
+  }
+ ],
+ "related": [
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "How to get your property back now section 21 has ended",
+   "href": "/lettings/guides/how-to-evict-a-tenant-without-section-21"
+  },
+  {
+   "title": "Right to Rent checks: a landlord's guide",
+   "href": "/lettings/guides/right-to-rent-checks-landlords"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

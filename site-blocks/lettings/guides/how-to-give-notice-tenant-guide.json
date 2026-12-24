@@ -1,0 +1,173 @@
+{
+ "slug": "how-to-give-notice-tenant-guide",
+ "title": "How to give your landlord notice: a guide for tenants",
+ "seo_title": "How to give your landlord notice",
+ "description": "How much notice tenants need to give since May 2026, how to get the end date right, a short letter to copy, and what to do about your deposit.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "You usually give two months' notice in writing, ending on the day rent is due or the day before. A text or email is enough.",
+ "key_facts": [
+  {
+   "value": "2 months",
+   "label": "The most you can be asked for"
+  },
+  {
+   "value": "Rent day",
+   "label": "Or the day before, to end on"
+  },
+  {
+   "value": "Text or email",
+   "label": "Counts as writing"
+  },
+  {
+   "value": "Any time",
+   "label": "There is no minimum stay"
+  }
+ ],
+ "sections": [
+  {
+   "id": "how",
+   "heading": "How much notice",
+   "blocks": [
+    {
+     "p": "Check your agreement. It can ask for less than two months, but not more. If it says nothing, give at least two months. You can leave sooner if the landlord agrees in writing."
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "heading": "Getting the date right",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Rent is due on",
+       "You give notice on",
+       "Earliest usual end date"
+      ],
+      "rows": [
+       [
+        "1st of the month",
+        "20 January",
+        "31 March"
+       ],
+       [
+        "1st of the month",
+        "31 January",
+        "31 March"
+       ],
+       [
+        "15th of the month",
+        "20 January",
+        "14 April"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The tenancy has to end on a rent day or the day before. If you are not sure, name a date a little later, or ask the landlord to confirm the date in writing."
+    }
+   ]
+  },
+  {
+   "id": "letter",
+   "heading": "What to write",
+   "blocks": [
+    {
+     "p": "Keep it short. For example: I am giving notice to end my tenancy of 12 Example Street. My last day will be 31 March 2027. Please confirm that you have received this. My new address for the deposit is below."
+    },
+    {
+     "p": "Send it in a way you can prove, and keep a copy."
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "heading": "If you share",
+   "blocks": [
+    {
+     "p": "In a joint tenancy, one person's notice usually ends it for everyone. Talk to the others first. If they want to stay, they can ask the landlord for a new agreement, or everyone can agree to swap one person for another."
+    }
+   ]
+  },
+  {
+   "id": "before",
+   "heading": "Before you go",
+   "blocks": [
+    {
+     "steps": [
+      "Keep paying rent until the last day.",
+      "Clean the home to the standard it was in when you arrived.",
+      "Take dated photos of every room.",
+      "Read the meters and tell the suppliers and the council.",
+      "Hand back every key and ask for a receipt.",
+      "Ask for the deposit back in writing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind",
+   "heading": "If you change your mind",
+   "blocks": [
+    {
+     "p": "Once you have given notice you can stay only if the landlord agrees in writing, and in a joint tenancy the other tenants must agree too. Do not give notice until you are sure of your next home."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I give notice in the first six months?",
+   "a": "Yes. Tenancies no longer have a minimum stay in ordinary private renting."
+  },
+  {
+   "q": "Can my landlord insist on a letter?",
+   "a": "No. Any written form is enough, including a text."
+  },
+  {
+   "q": "Can I use my deposit as the last month's rent?",
+   "a": "Not unless the landlord agrees. The rent is still owed, and it could count against you in a reference."
+  },
+  {
+   "q": "What if I leave without giving notice?",
+   "a": "You could still owe rent for the notice period, even after you have gone."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: How to end your tenancy",
+   "url": "https://www.gov.uk/assured-periodic-tenancies-tenants/how-to-end-your-tenancy"
+  },
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for tenants",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  }
+ ],
+ "related": [
+  {
+   "title": "Renting a home: a guide for tenants in the Midlands",
+   "href": "/lettings/guides/renting-a-home-guide-for-tenants"
+  },
+  {
+   "title": "Deposit deductions: fair wear and tear for landlords",
+   "href": "/lettings/guides/deposit-deductions-fair-wear-and-tear"
+  },
+  {
+   "title": "Joint tenancies and sharers: a guide for landlords",
+   "href": "/lettings/guides/joint-tenancies-house-shares-landlords"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

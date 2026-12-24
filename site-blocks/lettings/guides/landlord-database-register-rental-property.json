@@ -1,0 +1,392 @@
+{
+ "slug": "landlord-database-register-rental-property",
+ "title": "Landlord database: how to register your rental property by 14 March 2027",
+ "seo_title": "Landlord Database: Register by 14 March 2027",
+ "description": "How to register on the landlord database in the West Midlands region: who must register, what you need, the real first-year fee, the fines and a fee calculator.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "keyword": "landlord database registration",
+ "published": "2026-12-23",
+ "updated": "2026-12-24",
+ "summary": "The national landlord database opened on 15 December 2026, starting with the West Midlands region. If you let a home in Staffordshire, Stoke-on-Trent, Birmingham, the Black Country, Shropshire, Worcestershire or Warwickshire, you have until midnight on 14 March 2027 to register. The fee is £65 a year for each property, but the first payment is much smaller, and it is smallest if you register early.",
+ "key_facts": [
+  {
+   "value": "14 March 2027",
+   "label": "Deadline for our region",
+   "note": "Midnight"
+  },
+  {
+   "value": "£65 a year",
+   "label": "Government fee for each property",
+   "note": "The first payment is reduced"
+  },
+  {
+   "value": "£5.34 to £21.31",
+   "label": "First payment in our region, depending on the day you register",
+   "note": "15 December to 14 March"
+  },
+  {
+   "value": "Up to £7,000",
+   "label": "Fine for not registering",
+   "note": "Up to £40,000 for false information or repeat breaches"
+  }
+ ],
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "Landlords who let a home in England must now register themselves and each rented property with the government. The Renters' Rights Act 2025 created the database, and it is opening one region at a time. The West Midlands region went first."
+    },
+    {
+     "p": "You register online on GOV.UK. The service is called Register your rental property. You may also see it called the landlord register, the PRS database or the private rented sector database. They are all the same thing."
+    },
+    {
+     "list": [
+      "Opened: 15 December 2026.",
+      "Deadline here: midnight on 14 March 2027.",
+      "Fee: £65 a year for each property, reduced for the first payment.",
+      "Fine for not registering: up to £7,000."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "heading": "Free guide to download",
+   "blocks": [
+    {
+     "service": true
+    }
+   ]
+  },
+  {
+   "id": "fee",
+   "heading": "What you pay, and why registering early costs less",
+   "blocks": [
+    {
+     "p": "The full fee is £65 a year for each property. There is no VAT on it, and no charge for the landlord's own registration or for updating your records."
+    },
+    {
+     "p": "While the regions are opening, GOV.UK does not charge for the days before 15 November 2027. So the first payment covers only the part of your first year after that date. Someone who registered on the first day paid £5.34. Someone who waits until the last day here will pay £21.31."
+    },
+    {
+     "feecalc": true
+    },
+    {
+     "table": {
+      "head": [
+       "Day you register",
+       "First payment for each property"
+      ],
+      "rows": [
+       [
+        "15 December 2026",
+        "£5.34"
+       ],
+       [
+        "15 January 2027",
+        "£10.86"
+       ],
+       [
+        "1 February 2027",
+        "£13.89"
+       ],
+       [
+        "1 March 2027",
+        "£19.00"
+       ],
+       [
+        "14 March 2027",
+        "£21.31"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "We worked these out with the formula GOV.UK publishes, and it gives the same answers as both of GOV.UK's own examples. After the first year, each property costs £65 a year. All your properties renew on the same date, one year after you registered the first one."
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "heading": "Who has to register",
+   "blocks": [
+    {
+     "p": "The duty is on the landlord, not the agent. It covers private landlords in England, including companies, charities and trusts, and landlords who live abroad."
+    },
+    {
+     "list": [
+      "Until 14 November 2027 you only need to register homes that are let, or that become let in that time. An empty property can wait until it is let.",
+      "Your deadline depends on where the property is, not where you live. A landlord in London with a terrace in Stoke-on-Trent has the 14 March deadline.",
+      "Joint landlords must each register. One of you registers the property and invites the others.",
+      "A licensed HMO needs one registration for the whole property, not one for each room.",
+      "Some supported housing, known as supported exempt accommodation, does not need to be registered.",
+      "Scotland, Wales and Northern Ireland have their own schemes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "heading": "Which places have the 14 March deadline",
+   "blocks": [
+    {
+     "p": "The West Midlands region is much wider than the West Midlands county. It takes in Staffordshire and Stoke-on-Trent, Birmingham, the Black Country, Solihull, Coventry, Warwickshire, Worcestershire, Shropshire and Herefordshire."
+    },
+    {
+     "table": {
+      "head": [
+       "Region",
+       "Opens",
+       "Deadline"
+      ],
+      "rows": [
+       [
+        "West Midlands",
+        "15 December 2026",
+        "14 March 2027"
+       ],
+       [
+        "East of England",
+        "15 January 2027",
+        "14 April 2027"
+       ],
+       [
+        "East Midlands",
+        "15 February 2027",
+        "14 May 2027"
+       ],
+       [
+        "South East",
+        "15 March 2027",
+        "14 June 2027"
+       ],
+       [
+        "Yorkshire and the Humber",
+        "15 April 2027",
+        "14 July 2027"
+       ],
+       [
+        "North West",
+        "15 May 2027",
+        "14 August 2027"
+       ],
+       [
+        "North East",
+        "15 June 2027",
+        "14 September 2027"
+       ],
+       [
+        "London",
+        "15 July 2027",
+        "14 October 2027"
+       ],
+       [
+        "South West",
+        "15 August 2027",
+        "14 November 2027"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "You can register before a region opens. If you let homes just over the border, in Derby or Crewe for example, check the region for each one."
+    },
+    {
+     "p": "We have a guide for each county, with its dates, its councils and the first payment:"
+    },
+    {
+     "counties": true
+    }
+   ]
+  },
+  {
+   "id": "what-you-need",
+   "heading": "What to have ready",
+   "blocks": [
+    {
+     "steps": [
+      "Your full name, date of birth, phone number, email and home address. A company gives its own details and a main contact.",
+      "Proof of identity, such as a passport or driving licence, and a GOV.UK One Login. You can create the login when you start.",
+      "The address of each property, its type, the number of bedrooms, and whether it is freehold or leasehold.",
+      "A correspondence address in England or Wales.",
+      "The number of tenants and households, the rent, how often it is paid, whether bills are included, and whether the home is furnished.",
+      "Your gas safety certificate, if the home has gas, with its issue date.",
+      "Your electrical safety report, with its expiry date.",
+      "Your energy performance certificate.",
+      "Any council licence, such as an HMO or selective licence."
+     ]
+    },
+    {
+     "title": "You have 28 days to finish",
+     "note": "The certificates and tenancy details can go in when you register or within 28 days afterwards. If they are still missing after that, the registration can be deactivated, which could put you in breach. Check your certificates are in date before you start."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "heading": "How to register, step by step",
+   "blocks": [
+    {
+     "steps": [
+      "Go to GOV.UK and search for Register your rental property. Use the GOV.UK service itself, not a lookalike website.",
+      "Sign in with GOV.UK One Login, or create one.",
+      "Register yourself, or your company, as the landlord.",
+      "Add the property and invite any joint landlords.",
+      "Pay by debit card, credit card, Apple Pay or Google Pay.",
+      "Add the tenancy and safety details, or give your agent's email address so that they can add them.",
+      "Keep your landlord number and your property number somewhere safe. In future they will have to appear in adverts."
+     ]
+    },
+    {
+     "p": "If you cannot register online, you can ask for a paper form. The government helpline is 0303 444 7000, Monday to Friday, 9am to 6pm."
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "heading": "What an agent can do for you",
+   "blocks": [
+    {
+     "p": "Nobody can take the whole job off your hands. The landlord has to start the registration and pay the government fee, and GOV.UK does not allow that payment to be passed to an agent."
+    },
+    {
+     "p": "After that, an agent can do most of the paperwork. You give their email address, GOV.UK sends them a link, and they add the tenancy, licence and safety certificate details and keep them up to date. You are told about anything they submit, and you stay responsible for it being right."
+    }
+   ]
+  },
+  {
+   "id": "fines",
+   "heading": "What happens if you miss the deadline",
+   "blocks": [
+    {
+     "list": [
+      "The council can fine a landlord up to £7,000 for not registering themselves or their property.",
+      "Giving false information knowingly or recklessly, or breaking the rules repeatedly, can mean a fine of up to £40,000 or prosecution.",
+      "In those more serious cases, tenants can also apply to a tribunal for a rent repayment order.",
+      "From winter 2027, a landlord and property will have to be registered before a court can make a possession order."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "heading": "After you have registered",
+   "blocks": [
+    {
+     "list": [
+      "Update the record within 28 days if something changes or a certificate runs out. Updates are free.",
+      "Pay £65 for each property at every yearly renewal.",
+      "If you sell with the tenant staying, the registration passes to the new landlord and there is no refund. If the tenancy ends, deactivate it.",
+      "Your home address, phone number, email and date of birth will not be published."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "heading": "If you are thinking of selling instead",
+   "blocks": [
+    {
+     "p": "Some landlords are using the deadline to decide whether to keep a property. We can sell a rented home with the tenant in place or empty, through our estate agency or at auction. A free valuation tells you where you stand before you decide."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "When is the landlord database deadline in Birmingham, Stoke-on-Trent and Staffordshire?",
+   "a": "Midnight on 14 March 2027. They are all in the West Midlands region, where registration opened on 15 December 2026."
+  },
+  {
+   "q": "How much does it cost to register a rental property?",
+   "a": "£65 a year for each property. The first payment is reduced while the regions are opening: in the West Midlands region it is between £5.34 and £21.31, depending on the day you register."
+  },
+  {
+   "q": "Is it cheaper to register early?",
+   "a": "Yes. The first payment rises each day because GOV.UK does not charge for days before 15 November 2027. Registering on 15 January 2027 costs £10.86, and on 14 March 2027 it costs £21.31."
+  },
+  {
+   "q": "Can my letting agent register for me?",
+   "a": "Not completely. The landlord must start the registration and pay the government fee. An agent can then add the tenancy, licence and safety details and keep them up to date."
+  },
+  {
+   "q": "Do I have to register an empty property?",
+   "a": "Not yet. Until 14 November 2027 only homes that are let, or become let, need to be registered. In future, a property will have to be registered before it is advertised."
+  },
+  {
+   "q": "Do joint owners both have to register?",
+   "a": "Joint landlords must each register. One registers the property and invites the others to join it."
+  },
+  {
+   "q": "Do I register each room in an HMO?",
+   "a": "No. A licensed HMO has one registration for the whole property."
+  },
+  {
+   "q": "What is the fine for not registering?",
+   "a": "Up to £7,000. False information or repeated breaches can mean up to £40,000 or prosecution."
+  },
+  {
+   "q": "Do I have to register if I live abroad?",
+   "a": "Yes. You also need a correspondence address in England or Wales, which can be your agent's, property manager's or solicitor's."
+  },
+  {
+   "q": "Is the PRS database the same as the landlord register?",
+   "a": "Yes. PRS database, landlord database and landlord register are all names for the government service called Register your rental property."
+  }
+ ],
+ "related": [
+  {
+   "title": "Lettings for landlords: launching soon",
+   "href": "/lettings"
+  },
+  {
+   "title": "The Renters' Rights Act for landlords",
+   "href": "/lettings/guides/renters-rights-act-landlords-guide"
+  },
+  {
+   "title": "What letting agents charge in Stoke-on-Trent and Birmingham",
+   "href": "/lettings/guides/letting-agent-fees-stoke-on-trent-birmingham"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "EPC rules for landlords: E now, C by October 2030",
+   "href": "/lettings/guides/epc-rules-landlords-2030"
+  },
+  {
+   "title": "Landlords and investors",
+   "href": "/landlords-and-investors"
+  },
+  {
+   "title": "Book a free valuation",
+   "href": "/sell"
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Register your rental property",
+   "url": "https://www.gov.uk/register-your-rental-property"
+  },
+  {
+   "name": "GOV.UK: Guidance for landlords, including the first-year fee",
+   "url": "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords"
+  },
+  {
+   "name": "GOV.UK: Guidance for letting agents and property managers",
+   "url": "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-letting-agents-and-property-managers"
+  },
+  {
+   "name": "GOV.UK: Guidance for third parties",
+   "url": "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-third-parties"
+  },
+  {
+   "name": "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation",
+   "url": "https://www.gov.uk/government/publications/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation"
+  }
+ ]
+}

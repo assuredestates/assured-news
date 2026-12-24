@@ -1,0 +1,144 @@
+<section class="aec-hero"><div class="aec-w">
+<p class="aec-eb">Free rental valuation</p>
+<h1>What rent could <span>my property get?</span></h1>
+<p class="aec-sub"><b>Tell us about the property and we will send you our view of the monthly rent.</b> We cover Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire.</p>
+<ul class="aec-facts">
+<li><b>Free</b><span>with no obligation</span></li>
+<li><b>Local</b><span>based on homes to rent near yours</span></li>
+<li><b>Landlords</b><span>ourselves, so we know the job from your side</span></li>
+<li><b>One minute</b><span>to fill in the form</span></li>
+</ul>
+</div></section>
+
+<section class="aec-w lrg" aria-labelledby="lrg-t">
+<style>
+main section.aec-w.lrg{margin:64px auto 0;padding:0 32px}
+main section.aec-w.aec-two,main section.aec-w.aec-faq{padding:96px 32px!important}
+main section.aec-w#areas{padding:96px 32px!important;background:#F3F5F7;box-shadow:0 0 0 100vmax #F3F5F7;clip-path:inset(0 -100vmax)}
+main section#areas h2{margin:0 0 28px}main section#areas .lcv li{padding:20px 0!important}
+.lrg h2 span{display:inline}
+.lrg-in{background:#F3F5F7;border:1px solid #DDE2E7;padding:34px}
+.lrg h2{margin:0 0 8px}
+.lrg-in>p{margin:0 0 20px;max-width:640px}
+.lrg form{display:grid;grid-template-columns:1.1fr 1.2fr 1fr auto;gap:16px;align-items:end}
+.lrg .aec-b{white-space:nowrap}
+.lrg-m{margin:14px 0 0;color:#B3261E;font-weight:600}
+.lrg-out{margin-top:24px;padding-top:24px;border-top:1px solid #CBD2D9;outline:0}
+.lrg-out .lrg-big{font-family:Fraunces,Georgia,serif;font-size:42px;line-height:1.1;color:#1E2328;margin:4px 0 8px}
+.lrg-out p{margin:0 0 10px;max-width:700px}
+.lrg-out .lrg-s{font-size:14px;color:#5B6570}
+.lrg-out .aec-b{margin-top:8px}
+@media(max-width:900px){.lrg form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){main section.aec-w.lrg{margin-top:44px;padding:0 18px}main section.aec-w.aec-two,main section.aec-w.aec-faq,main section.aec-w#areas{padding:64px 18px!important}}
+@media(max-width:560px){.lrg-in{padding:24px 18px}.lrg form{grid-template-columns:minmax(0,1fr)}.lrg-out .lrg-big{font-size:32px}.lrg .aec-b{width:100%;white-space:normal}}
+</style>
+<div class="lrg-in">
+<h2 id="lrg-t">See local asking rents <span>now.</span></h2>
+<p>What similar homes near a postcode are being advertised to let for. No name or phone number needed.</p>
+<form id="lrg-f" novalidate>
+<div class="aec-ff"><label for="lrg-pc">Postcode</label><input id="lrg-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9"></div>
+<div class="aec-ff"><label for="lrg-type">Type of home</label><select id="lrg-type"><option value="T">Terraced house</option><option value="S">Semi-detached house</option><option value="D">Detached house</option><option value="F">Flat</option></select></div>
+<div class="aec-ff"><label for="lrg-beds">Bedrooms</label><select id="lrg-beds"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+<button class="aec-b aec-b1" type="submit">Show local rents</button>
+</form>
+<div id="lrg-ts"></div>
+<p class="lrg-m" id="lrg-m" role="alert" hidden></p>
+<div class="lrg-out" id="lrg-out" tabindex="-1" hidden></div>
+</div>
+</section>
+
+<section class="aec-w aec-two">
+<div class="aec-left">
+<p class="aec-eb">How it works</p>
+<h2>From your details <span>to a rent figure.</span></h2>
+<ol class="aec-steps">
+<li><i>01</i><span><b>You tell us about the property.</b> The address, type, bedrooms and condition are what move the rent most.</span></li>
+<li><i>02</i><span><b>We compare it.</b> We look at similar homes being advertised to rent nearby, and at what makes yours different.</span></li>
+<li><i>03</i><span><b>You get our view.</b> We send you a monthly rent range and explain how we reached it.</span></li>
+</ol>
+<p class="aec-note">Our lettings service is launching soon and we are not taking on rental properties yet. The rent figure is our opinion of the market, not a guarantee. Want to check the return first? Try the <a href="/lettings#calculators">rental yield calculator</a>.</p>
+</div>
+<div class="aec-card" id="rent-form">
+<span class="aec-chip">Takes about one minute</span>
+<h2>Get your rental valuation</h2>
+<form class="aec-fm" id="aec-form" novalidate>
+<fieldset><legend>The property</legend><div class="aec-fr">
+<div class="aec-ff full"><label for="aec-addr">Address</label><input id="aec-addr" name="address" required autocomplete="street-address" maxlength="180"><em>Please give the address.</em></div>
+<div class="aec-ff"><label for="aec-pc">Postcode</label><input id="aec-pc" name="postcode" required autocomplete="postal-code" autocapitalize="characters" maxlength="12"><em>Please give the postcode.</em></div>
+<div class="aec-ff"><label for="aec-type">Type of property</label><select id="aec-type" name="ptype"><option>Terraced house</option><option>Semi-detached house</option><option>Detached house</option><option>Bungalow</option><option>Flat or maisonette</option><option>Shared house (HMO)</option><option>Something else</option></select></div>
+<div class="aec-ff"><label for="aec-beds">Bedrooms</label><select id="aec-beds" name="beds"><option>Studio</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+<div class="aec-ff"><label for="aec-cond">Condition</label><select id="aec-cond" name="cond"><option>Recently refurbished</option><option selected>Good</option><option>Dated but tidy</option><option>Needs work</option></select></div>
+<div class="aec-ff"><label for="aec-furn">Furnishing</label><select id="aec-furn" name="furn"><option>Unfurnished</option><option>Part furnished</option><option>Furnished</option><option>Not decided</option></select></div>
+<div class="aec-ff"><label for="aec-now">Is it let now?</label><select id="aec-now" name="now"><option>No, it is empty</option><option>Yes, it has a tenant</option><option>I live there</option><option>I am thinking of buying it</option></select></div>
+</div></fieldset>
+<fieldset><legend>About you</legend><div class="aec-fr">
+<div class="aec-ff full"><label for="aec-name">Your full name</label><input id="aec-name" name="name" required autocomplete="name" maxlength="120"><em>Please tell us your name.</em></div>
+<div class="aec-ff"><label for="aec-phone">Phone</label><input id="aec-phone" name="phone" type="tel" required autocomplete="tel" maxlength="40"><em>Please give a phone number.</em></div>
+<div class="aec-ff"><label for="aec-email">Email</label><input id="aec-email" name="email" type="email" required autocomplete="email" maxlength="120"><em>Please check the email address.</em></div>
+</div></fieldset>
+<div class="aec-ff full" style="margin-top:18px"><label for="aec-msg">Anything else we should know? <i>(optional)</i></label><textarea id="aec-msg" data-notes maxlength="1200" placeholder="For example parking, a garden, or the rent you get now"></textarea></div>
+<div class="aec-priv">We will use your details to send your rental valuation and to tell you about our lettings service. See our <a href="/privacy">privacy notice</a>.</div>
+<div class="aec-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile aec-ts" data-sitekey="0x4AAAAAAGbGdV-0Ls9gjPTq" data-size="flexible"></div>
+<p class="aec-fail" hidden></p>
+<button class="aec-b aec-b1 aec-send" type="submit">Get my rental valuation <span aria-hidden="true" class="aec-ar">&rarr;</span></button>
+</form>
+<div class="aec-done" id="aec-done" hidden tabindex="-1"><h3>Thank you, we have your details</h3><p>We will look at similar homes nearby and send you our view of the rent.</p><p>Need us sooner? Call <a href="tel:+441218150208">0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</p></div>
+</div>
+</section>
+
+__AREAS__
+
+<section class="aec-w aec-faq">
+<div>
+<p class="aec-eb">Questions</p>
+<h2>About rental <span>valuations.</span></h2>
+</div>
+<div class="aec-qs">
+<details><summary>How is a rent worked out?</summary><p>Mostly from what similar homes nearby are being advertised and let for. Location, bedrooms, condition, parking and outside space then move the figure up or down.</p></details>
+<details><summary>Is a rental valuation free?</summary><p>Yes. It is free and does not commit you to anything.</p></details>
+<details><summary>Can I raise the rent for a tenant who already lives there?</summary><p>In England the rent can go up once a year, using a section 13 notice with at least two months&rsquo; notice. The tenant can ask a tribunal to decide whether the new rent is above the market level.</p></details>
+<details><summary>Can I accept more than the advertised rent?</summary><p>No. Since 1 May 2026 a landlord or agent in England cannot invite or accept an offer above the advertised rent, so it matters to set the figure correctly at the start.</p></details>
+<details><summary>Can you let the property for me?</summary><p>Not yet. Our lettings service is launching soon. We will tell you when it opens.</p></details>
+</div>
+</section>
+<script>(function(){var f=document.getElementById("aec-form"),done=document.getElementById("aec-done");if(!f)return;
+f.addEventListener("submit",function(e){e.preventDefault();var ok=true,first=null;
+f.querySelectorAll("[required]").forEach(function(i){var w=i.closest(".aec-ff"),v=i.value.trim(),bad=!v||(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));w.classList.toggle("bad",bad);if(bad){ok=false;first=first||i;}});
+if(!ok){first.focus();return;}
+var btn=f.querySelector(".aec-send"),fail=f.querySelector(".aec-fail"),fd=new FormData(f),n=f.querySelector("[data-notes]").value.trim();
+function take(k){var v=String(fd.get(k)||"");fd.delete(k);return v;}
+var t=take("ptype"),b=take("beds"),c=take("cond"),u=take("furn"),w=take("now");
+fd.set("address","LETTINGS rent valuation: "+String(fd.get("address")||""));fd.append("type","Something else");fd.append("timescale","Lettings, not a sale");
+fd.append("notes","LETTINGS rent valuation request, not a sale. Sent from the Rental valuation page | "+t+" | Bedrooms: "+b+" | Condition: "+c+" | "+u+" | Let now: "+w+(n?" | "+n:""));fd.append("form","seller");fail.hidden=true;btn.disabled=true;
+fetch("/register/submit",{method:"POST",body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error||"error");
+f.hidden=true;f.reset();done.hidden=false;done.focus();done.scrollIntoView({block:"center"});
+}).catch(function(err){fail.textContent=String(err.message).indexOf("check")>-1?"Please complete the security check and try again.":"Sorry, something went wrong. Please try again, or call 0121 815 0208.";fail.hidden=false;
+}).finally(function(){btn.disabled=false;if(window.turnstile)try{window.turnstile.reset(f.querySelector(".cf-turnstile"));}catch(x){}});});})();</script>
+<script>(function(){var D=document,W=window,$=function(i){return D.getElementById(i);},f=$("lrg-f");if(!f)return;
+var out=$("lrg-out"),msg=$("lrg-m"),btn=f.querySelector("button"),wid=null,tok="",sk=D.querySelector("#aec-form .cf-turnstile").getAttribute("data-sitekey");
+var names={T:"terraced house",S:"semi-detached house",D:"detached house",F:"flat"},full={T:"Terraced house",S:"Semi-detached house",D:"Detached house",F:"Flat or maisonette"};
+function say(t){msg.textContent=t||"";msg.hidden=!t;}
+function gbp(n){return "\u00a3"+n.toLocaleString("en-GB");}
+function el(tag,cls,t){var e=D.createElement(tag);if(cls)e.className=cls;e.textContent=t;out.appendChild(e);return e;}
+function widget(){if(wid!==null||!W.turnstile||!W.turnstile.render)return;try{wid=W.turnstile.render($("lrg-ts"),{sitekey:sk,size:"flexible",appearance:"interaction-only",callback:function(t){tok=t;},"expired-callback":function(){tok="";W.turnstile.reset(wid);},"error-callback":function(){tok="";}});}catch(e){}}
+f.addEventListener("focusin",widget);
+function token(cb){var t0=Date.now();(function look(){widget();if(tok){var t=tok;tok="";return cb(t);}if(Date.now()-t0>12000)return cb("");setTimeout(look,250);})();}
+function busy(on){btn.disabled=on;btn.textContent=on?"Looking nearby...":"Show local rents";}
+f.addEventListener("submit",function(e){e.preventDefault();if(btn.disabled)return;
+var pc=$("lrg-pc").value.trim().toUpperCase(),type=$("lrg-type").value,beds=$("lrg-beds").value;out.hidden=true;say("");
+if(!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)){say("Please enter a full postcode, for example ST4 5AB.");$("lrg-pc").focus();return;}
+busy(true);token(function(t){if(!t){busy(false);say("Please complete the security check, then press the button again.");return;}
+fetch("/lettings/rent-guide?postcode="+encodeURIComponent(pc)+"&type="+type+"&beds="+beds,{headers:{"x-ts":t}}).then(function(r){return r.json();}).then(function(j){
+if(j.error){say(j.error==="area"?"That postcode is outside the areas we cover. Call us on 0121 815 0208 if you are not sure.":j.error==="postcode"?"Please check the postcode.":j.error==="check"?"Please complete the security check, then press the button again.":"Sorry, the rents are not loading just now. Please try again in a minute.");return;}
+show(j,type,beds);}).catch(function(){say("Sorry, the rents are not loading just now. Please try again in a minute.");}).then(function(){busy(false);try{W.turnstile.reset(wid);}catch(x){}});});});
+function show(j,type,beds){out.textContent="";var g=j.guide,size=["","one","two","three","four","five"][beds]+"-bedroom ",what=size+names[type];
+if(g){el("p","lrg-s","Asking rents near "+j.pc+" for a "+what);el("p","lrg-big",g.lo===g.hi?gbp(g.mid)+" a month":gbp(g.lo)+" to "+gbp(g.hi)+" a month");
+el("p","","The middle asking rent is "+gbp(g.mid)+" a month, from "+g.n+" "+(j.any?size+"houses of all types":what+"s")+" advertised to let within "+(g.miles<=0.25?"a quarter of a mile":g.miles<=0.5?"half a mile":g.miles<=1?"a mile":Math.ceil(g.miles)+" miles")+".");
+el("p","lrg-s","These are advertised rents gathered from the main property portals, and most of the homes fall in this range. They are a guide to the area and not a valuation of your property.");}
+else{el("p","","There are not enough similar homes advertised to let near "+j.pc+" to show a fair range. Send us the details and we will work it out by hand.");}
+var a=el("a","aec-b aec-b1","Get our view for your property");a.href="#rent-form";
+$("aec-pc").value=j.pc;$("aec-type").value=full[type];$("aec-beds").value=beds==="5"?"5 or more":beds;
+out.hidden=false;out.focus({preventScroll:true});var y=out.getBoundingClientRect();if(y.bottom>W.innerHeight)out.scrollIntoView({block:"center"});try{if(W.umami)W.umami.track("Rent guide shown",{page:location.pathname});}catch(x){}}
+})();</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

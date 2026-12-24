@@ -1,0 +1,226 @@
+{
+ "slug": "first-time-landlord-checklist",
+ "title": "First-time landlord checklist: from empty house to first rent",
+ "seo_title": "First-time landlord checklist",
+ "description": "Every step for a new landlord in Staffordshire and the Midlands: permission, certificates, the landlord database, tenant checks, deposit and tax.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "Work through these steps in order and you will have the paperwork a landlord in England needs before the keys are handed over.",
+ "key_facts": [
+  {
+   "value": "14 March 2027",
+   "label": "Landlord database deadline"
+  },
+  {
+   "value": "5 years",
+   "label": "Between electrical checks"
+  },
+  {
+   "value": "Every year",
+   "label": "Gas safety check"
+  },
+  {
+   "value": "30 days",
+   "label": "To protect a deposit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "permission",
+   "heading": "1. Permission and insurance",
+   "blocks": [
+    {
+     "list": [
+      "Ask your mortgage lender for permission to let.",
+      "Read the lease if it is a flat, and ask the freeholder if you need to.",
+      "Buy landlord insurance. An ordinary home policy may not cover a tenant.",
+      "Check whether the council needs you to have a licence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "heading": "2. Make it safe",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Check",
+       "How often"
+      ],
+      "rows": [
+       [
+        "Gas safety check by a Gas Safe engineer",
+        "Every year"
+       ],
+       [
+        "Electrical report (EICR)",
+        "At least every five years"
+       ],
+       [
+        "Smoke alarm on every floor with living space",
+        "Test on the day the tenancy starts"
+       ],
+       [
+        "Carbon monoxide alarm in rooms with a gas or solid fuel appliance, except a cooker",
+        "Test on the day the tenancy starts"
+       ],
+       [
+        "Energy certificate, rated E or better",
+        "Lasts ten years"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "register",
+   "heading": "3. Register",
+   "blocks": [
+    {
+     "p": "Register yourself and the property on the government's landlord database. For our region the deadline is 14 March 2027 and the fee is £65 a year for each property, with a smaller first payment. Have your certificates ready first."
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "heading": "4. Set the rent and advertise",
+   "blocks": [
+    {
+     "list": [
+      "Compare homes that have let recently nearby.",
+      "Put a specific rent in the advert. You cannot accept more than it.",
+      "Do not write 'no DSS' or 'no children'.",
+      "Show the energy rating."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tenant",
+   "heading": "5. Check the tenant",
+   "blocks": [
+    {
+     "list": [
+      "Right to Rent, for every adult who will live there.",
+      "Income and affordability, counting benefits like any other income.",
+      "A reference from the last landlord.",
+      "A guarantor, if the income is close to the limit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "heading": "6. Sign and take the money",
+   "blocks": [
+    {
+     "steps": [
+      "Give the tenant the written information the law requires before you agree the tenancy.",
+      "Sign the agreement.",
+      "Take the first month's rent, but only after signing.",
+      "Take a deposit of no more than five weeks' rent.",
+      "Protect it within 30 days and give the tenant the details."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "heading": "7. Moving-in day",
+   "blocks": [
+    {
+     "list": [
+      "Walk round with a written inventory and photos, and ask the tenant to sign it.",
+      "Test every alarm in front of them.",
+      "Read the meters.",
+      "Hand over the gas, electrical and energy certificates.",
+      "Give a phone number for repairs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "heading": "8. After they move in",
+   "blocks": [
+    {
+     "list": [
+      "Tell HMRC about the rent by 5 October after the end of the tax year.",
+      "Keep every invoice.",
+      "Put the certificate dates in your calendar.",
+      "Raise the rent no more than once a year, using Form 4A."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What certificates does a landlord need?",
+   "a": "A yearly gas safety record if there is gas, an electrical report at least every five years, and an energy certificate rated E or better."
+  },
+  {
+   "q": "Can I let my house without telling my mortgage lender?",
+   "a": "No. GOV.UK lists getting the lender's permission as one of a landlord's responsibilities."
+  },
+  {
+   "q": "Do I need a licence to let one house?",
+   "a": "It depends on the address. In Birmingham, ordinary homes in 25 wards need one. Check with the council."
+  },
+  {
+   "q": "How long does it take to get a property ready to let?",
+   "a": "It depends on the work needed. Book the gas, electrical and energy checks first, because the rest relies on them."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Landlord responsibilities",
+   "url": "https://www.gov.uk/renting-out-a-property/landlord-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Your landlord's safety responsibilities",
+   "url": "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"
+  },
+  {
+   "name": "GOV.UK: Renters' Rights Act, an overview for landlords",
+   "url": "https://www.gov.uk/guidance/renters-rights-act-an-overview-for-landlords"
+  },
+  {
+   "name": "GOV.UK: Register your rental property",
+   "url": "https://www.gov.uk/register-your-rental-property"
+  },
+  {
+   "name": "GOV.UK: Tenancy deposit protection",
+   "url": "https://www.gov.uk/tenancy-deposit-protection"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord database: how to register your rental property by 14 March 2027",
+   "href": "/lettings/guides/landlord-database-register-rental-property"
+  },
+  {
+   "title": "Tenant fees: what a landlord can and cannot charge",
+   "href": "/lettings/guides/tenant-fees-what-landlords-can-charge"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "What a landlord must give a tenant in writing",
+   "href": "/lettings/guides/tenancy-agreement-written-information-landlords"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

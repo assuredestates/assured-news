@@ -1,0 +1,178 @@
+{
+ "slug": "wolverhampton-hmo-rules-landlords",
+ "title": "Wolverhampton HMO rules: licence, fees and planning",
+ "seo_title": "Wolverhampton HMO licence and fees",
+ "description": "When a shared house in Wolverhampton needs a licence, the £1,566 cost in two parts, and why even a small shared house needs planning permission.",
+ "area": "Wolverhampton",
+ "category": "Landlords",
+ "summary": "A shared house for five or more people in Wolverhampton needs a licence, at £1,566 for up to six bedrooms. A small one needs planning permission as well.",
+ "key_facts": [
+  {
+   "value": "5 or more",
+   "label": "People, and a licence is needed"
+  },
+  {
+   "value": "£1,566",
+   "label": "Total fee, up to six bedrooms"
+  },
+  {
+   "value": "3 to 6",
+   "label": "People, planning permission needed"
+  },
+  {
+   "value": "September 2017",
+   "label": "Planning rule began"
+  }
+ ],
+ "sections": [
+  {
+   "id": "licence",
+   "heading": "When you need a licence",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who lives there",
+       "Licence?"
+      ],
+      "rows": [
+       [
+        "3 or 4 people from more than one household",
+        "No, but safety rules still apply"
+       ],
+       [
+        "5 or more people from two or more households",
+        "Yes"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "It counts where people live there as their main home and share a kitchen, bathroom or toilet."
+    }
+   ]
+  },
+  {
+   "id": "fees",
+   "heading": "What it costs",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Payment",
+       "When",
+       "Amount"
+      ],
+      "rows": [
+       [
+        "Processing the application",
+        "When you apply",
+        "£990"
+       ],
+       [
+        "Running the licence",
+        "Once approved",
+        "£576"
+       ],
+       [
+        "Total, up to six bedrooms",
+        "",
+        "£1,566"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Larger properties pay more, from £35 extra for seven to ten bedrooms. The council says it gives no discounts and reviews fees each year."
+    }
+   ]
+  },
+  {
+   "id": "planning",
+   "heading": "Planning permission",
+   "blocks": [
+    {
+     "p": "Since September 2017, changing a family home into a shared house for three to six people has needed planning permission anywhere in the city. Houses for more than six people need it everywhere in England. Ask the council's planning team before you buy, because a licence does not replace permission."
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "heading": "What homes let for in Wolverhampton",
+   "blocks": [
+    {
+     "p": "The average rent was £952 a month in November 2026, up 7.2% in a year. Homes with four or more bedrooms averaged £1,453. Set the income from letting by the room against bills, wear, licensing and the time it takes."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "heading": "Before you convert a house",
+   "blocks": [
+    {
+     "steps": [
+      "Ask the council whether planning permission is likely in that street.",
+      "Check that each bedroom is at least 6.51 square metres for one adult.",
+      "Get a price for fire doors, linked alarms and an electrical report.",
+      "Ask your lender and insurer. Many do not cover shared houses as standard.",
+      "Apply for the licence before the fifth person moves in."
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much is an HMO licence in Wolverhampton?",
+   "a": "£1,566 in two payments for up to six bedrooms, according to the council's website in October 2026."
+  },
+  {
+   "q": "Does a house shared by four people need a licence in Wolverhampton?",
+   "a": "No, but turning a home into one needs planning permission, and safety rules apply."
+  },
+  {
+   "q": "Can I convert a house to an HMO in Wolverhampton without planning permission?",
+   "a": "No, not for three or more people from different households. The rule covers the whole city."
+  }
+ ],
+ "sources": [
+  {
+   "name": "City of Wolverhampton Council: Do I need an HMO licence?",
+   "url": "https://wolverhampton.gov.uk/node/11283"
+  },
+  {
+   "name": "City of Wolverhampton Council: Small HMO Article 4 direction",
+   "url": "https://www.wolverhampton.gov.uk/planning/planning-policies/small-houses-multiple-occupation-article-4-direction"
+  },
+  {
+   "name": "Legislation.gov.uk: Mandatory HMO licensing and room sizes, explanatory memorandum",
+   "url": "https://www.legislation.gov.uk/uksi/2018/616/pdfs/uksiem_20180616_en.pdf"
+  },
+  {
+   "name": "Office for National Statistics: Housing prices in your area",
+   "url": "https://www.ons.gov.uk/releases/housingpricesinyourarea"
+  }
+ ],
+ "related": [
+  {
+   "title": "Walsall HMO rules: licences and planning permission",
+   "href": "/lettings/guides/walsall-hmo-licensing-landlords"
+  },
+  {
+   "title": "Birmingham landlord licensing: do you need a licence?",
+   "href": "/lettings/guides/birmingham-landlord-licensing-selective-hmo"
+  },
+  {
+   "title": "Landlord safety certificates: gas, electrics and alarms",
+   "href": "/lettings/guides/landlord-safety-certificates-gas-electrical-alarms"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}

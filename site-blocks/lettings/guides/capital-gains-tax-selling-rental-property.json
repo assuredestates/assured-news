@@ -1,0 +1,162 @@
+{
+ "slug": "capital-gains-tax-selling-rental-property",
+ "title": "Capital Gains Tax when you sell a rental property",
+ "seo_title": "Capital Gains Tax on a rental property",
+ "description": "What landlords pay when they sell a rental: the 18% and 24% rates, the £3,000 allowance, the costs you can take off, and the 60-day deadline to report and pay.",
+ "area": "Staffordshire and the Midlands",
+ "category": "Landlords",
+ "summary": "If a rental property has gone up in value, there is usually Capital Gains Tax to pay when you sell. You have 60 days from completion to report it and pay.",
+ "key_facts": [
+  {
+   "value": "60 days",
+   "label": "To report and pay"
+  },
+  {
+   "value": "18% or 24%",
+   "label": "Tax rate on the gain"
+  },
+  {
+   "value": "£3,000",
+   "label": "Tax-free allowance, 2026 to 2027"
+  },
+  {
+   "value": "Each owner",
+   "label": "Has their own allowance"
+  }
+ ],
+ "sections": [
+  {
+   "id": "how",
+   "heading": "How the gain is worked out",
+   "blocks": [
+    {
+     "p": "The gain is the sale price, less what you paid and less certain costs. You then take off your tax-free allowance, which is £3,000 for the 2026 to 2027 tax year."
+    },
+    {
+     "list": [
+      "What you paid for the property, or its value when you inherited it.",
+      "Stamp Duty and legal fees when you bought.",
+      "Improvements, such as an extension. Repairs you claimed against rent do not count.",
+      "Estate agent, auction and legal fees when you sell."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "heading": "What you pay",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Your tax position",
+       "Rate on the gain"
+      ],
+      "rows": [
+       [
+        "The part of the gain that fits in your basic rate band",
+        "18%"
+       ],
+       [
+        "Higher or additional rate, and anything above the basic rate band",
+        "24%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Your income for the year decides how much of the gain falls in each band."
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "An example",
+   "blocks": [
+    {
+     "p": "A landlord bought a terraced house for £100,000 and sells it for £150,000. Buying and selling costs and a new extension come to £10,000, so the gain is £40,000. After the £3,000 allowance, £37,000 is taxed. A higher rate taxpayer pays 24%, which is £8,880."
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "heading": "The 60-day deadline",
+   "blocks": [
+    {
+     "p": "You report the sale and pay the tax online within 60 days of completion. Late reports can bring a penalty and interest. Gather your purchase papers and receipts before you exchange, because 60 days passes quickly."
+    },
+    {
+     "p": "If you live outside the UK, you must report the sale even when there is no tax to pay."
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "heading": "Joint owners",
+   "blocks": [
+    {
+     "p": "Each owner reports their own share of the gain and has their own £3,000 allowance. If the house in the example were owned equally by two people, they would have £6,000 of allowances between them."
+    }
+   ]
+  },
+  {
+   "id": "tenant",
+   "heading": "Selling with a tenant in place",
+   "blocks": [
+    {
+     "p": "You can sell a rented home with the tenant living there, usually to another landlord, or wait until it is empty. To end a tenancy because you are selling, you need to give four months' notice, and not in the first 12 months of the tenancy. The tax is worked out in the same way either way."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long do I have to pay Capital Gains Tax on a rental property?",
+   "a": "60 days from the completion date, to report the sale and pay the tax."
+  },
+  {
+   "q": "Do I pay Capital Gains Tax if I used to live in the property?",
+   "a": "Part of the gain may be free of tax for the time it was your main home. The calculation depends on dates, so ask an accountant."
+  },
+  {
+   "q": "Can I take off estate agent and auction fees?",
+   "a": "Yes. The costs of selling reduce the gain."
+  },
+  {
+   "q": "Do I have to report the sale if there is no tax to pay?",
+   "a": "A UK resident whose total gains are below the allowance does not need to use the online report. Someone living abroad must report every sale of UK property."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Capital Gains Tax rates",
+   "url": "https://www.gov.uk/capital-gains-tax/rates"
+  },
+  {
+   "name": "GOV.UK: Report and pay Capital Gains Tax on a UK property",
+   "url": "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020"
+  }
+ ],
+ "related": [
+  {
+   "title": "Landlord tax: which expenses can you claim?",
+   "href": "/lettings/guides/landlord-tax-allowable-expenses"
+  },
+  {
+   "title": "How to get your property back now section 21 has ended",
+   "href": "/lettings/guides/how-to-evict-a-tenant-without-section-21"
+  },
+  {
+   "title": "Landlords living abroad: tax on UK rent",
+   "href": "/lettings/guides/landlord-living-abroad-tax-rent"
+  },
+  {
+   "title": "What rent could my property get?",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlord calculators",
+   "href": "/lettings#calculators"
+  }
+ ]
+}
