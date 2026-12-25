@@ -29,10 +29,18 @@ function ssPage(html, path) {
 // Two links in the Contact menu, after "Our 12 promises", on computer and phone, and two in the footer.
 const SS_MENU = "<a class=\"nv-l\" href=\"/services\" data-b=\"See our services\" data-img=\"1697055783300-c9b593501aa7\" data-k=\"Services and sectors\" data-t=\"Everything we do, in one place\"><span class=\"nv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z\"/></svg></span><span><strong>Our services</strong><em>Everything we do, and the property we sell</em></span></a>";
 const SS_CMENU = "<a class=\"nv-l\" href=\"/consultancy\" data-b=\"Book a free first call\" data-img=\"1641119268504-0d6e26aa81f8\" data-k=\"Consultancy\" data-t=\"Appraisals, pricing and portfolio reviews\"><span class=\"nv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/></svg></span><span><strong>Property consultancy</strong><em>Appraisals, pricing and portfolio reviews</em></span></a>";
+// Footer "Services" and "Property we sell" columns (Thanby 25 Dec 2026 23:51 UTC: "add serves and sectors in footer"),
+// a full-width row between the footer's top columns and its legal strip, on every page that has footer#ae-foot.
+const SS_FOOT = "<div class=\"ssf\" aria-label=\"Services and sectors\"><style id=\"ssf-css\">html body footer#ae-foot .ssf{border-bottom:1px solid rgba(255,255,255,.16);margin:0 0 28px;padding:4px 0 24px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 56px}@media (min-width:761px){html body footer#ae-foot .ssf .aef-h{display:block;margin:0 0 18px;font-size:13px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff!important}}html body footer#ae-foot .ssf ul{list-style:none;margin:0;padding:0;column-gap:32px}html body footer#ae-foot .ssf-s ul{columns:3}html body footer#ae-foot .ssf-p ul{columns:2}html body footer#ae-foot .ssf li{break-inside:avoid;margin:0 0 12px;padding:0}html body footer#ae-foot .ssf li a{color:rgba(255,255,255,.78)!important;font-size:15px;line-height:1.4;text-decoration:none!important}html body footer#ae-foot .ssf li a:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:4px}html body footer#ae-foot:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6) .ssf li.ssf-all a{color:#FF9440!important;font-weight:700}html body footer#ae-foot .ssf li a em{font-style:normal;font-size:12px;color:rgba(255,255,255,.55);margin-left:6px}@media (max-width:1000px){html body footer#ae-foot .ssf{grid-template-columns:minmax(0,1fr)}html body footer#ae-foot .ssf-s ul{columns:2}}@media (max-width:760px){html body footer#ae-foot .ssf{gap:0;margin:0 0 24px;padding:0;border-bottom:0}html body footer#ae-foot .ssf ul{columns:auto!important}html body footer#ae-foot .ssf li{margin:0}html body footer#ae-foot .ssf li a{font-size:16px}}</style><div class=\"aef-col ssf-s\"><input type=\"checkbox\" id=\"aef-c6\" class=\"aef-tg\" aria-label=\"Show Services links\"><label for=\"aef-c6\" class=\"aef-h\">Services</label><ul><li><a href=\"/sell\">Selling your home</a></li><li><a href=\"/commercial\">Commercial property</a></li><li><a href=\"/developers-and-land\">Land and development</a></li><li><a href=\"/developers\">New homes for developers</a></li><li><a href=\"/farms-and-land\">Farms, land and smallholdings</a></li><li><a href=\"/landlords-and-investors\">Landlords selling up</a></li><li><a href=\"/probate-property-auction\">Probate and inherited homes</a></li><li><a href=\"/auctions\">Property auctions</a></li><li><a href=\"/book-a-valuation\">Free valuations</a></li><li><a href=\"/probate-valuation\">Probate valuations</a></li><li><a href=\"/consultancy\">Property consultancy</a></li><li><a href=\"/market-reports\">House price reports</a></li><li><a href=\"/lettings\">Lettings<em>Soon</em></a></li><li class=\"ssf-all\"><a href=\"/services\">All our services</a></li></ul></div><div class=\"aef-col ssf-p\"><input type=\"checkbox\" id=\"aef-c7\" class=\"aef-tg\" aria-label=\"Show Property we sell links\"><label for=\"aef-c7\" class=\"aef-h\">Property we sell</label><ul><li><a href=\"/sectors#homes\">Houses and flats</a></li><li><a href=\"/developers\">New-build homes</a></li><li><a href=\"/landlords-and-investors\">Rental homes and HMOs</a></li><li><a href=\"/commercial\">Shops, offices and industrial</a></li><li><a href=\"/guides/commercial-land-and-property-types\">Mixed use</a></li><li><a href=\"/developers-and-land\">Development sites</a></li><li><a href=\"/farms-and-land\">Farmland and paddocks</a></li><li><a href=\"/guides/is-auction-right-for-my-property\">Hard-to-mortgage homes</a></li><li class=\"ssf-all\"><a href=\"/sectors\">All property types</a></li></ul></div></div>";
+function ssFoot(html) {
+  if (html.includes('<div class="ssf"')) return html;
+  const f = html.indexOf('<footer id="ae-foot"'), at = f < 0 ? -1 : html.indexOf('<div class="aef-bot">', f);
+  return at < 0 ? html : html.slice(0, at) + SS_FOOT + html.slice(at);
+}
 const SS_MARKS = [
   ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
   ['<a href="/our-promise">Our 12 promises</a>', SS_ESG ? '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' : '<a href="/services">Our services</a>'],
-  ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>' : '<li><a href="/services">Our services</a></li>'],
+  ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/sustainability">Sustainability (ESG)</a></li>' : ""],
 ].concat(SS_CMENU ? [
   ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
   ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
@@ -40,10 +48,10 @@ const SS_MARKS = [
 function ssLinks(html) {
   for (const [mark, add] of SS_MARKS) {
     const at = html.indexOf(mark);
-    if (at < 0 || html.includes(add)) continue;
+    if (!add || at < 0 || html.includes(add)) continue;
     html = html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
   }
-  return html;
+  return ssFoot(html);
 }
 function ssSitemap(xml) {
   const end = xml.lastIndexOf("</urlset>");

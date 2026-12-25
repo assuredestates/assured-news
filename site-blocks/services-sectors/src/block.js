@@ -29,10 +29,18 @@ function ssPage(html, path) {
 // Two links in the Contact menu, after "Our 12 promises", on computer and phone, and two in the footer.
 const SS_MENU = __MENU__;
 const SS_CMENU = __CMENU__;
+// Footer "Services" and "Property we sell" columns (Thanby 25 Dec 2026 23:51 UTC: "add serves and sectors in footer"),
+// a full-width row between the footer's top columns and its legal strip, on every page that has footer#ae-foot.
+const SS_FOOT = __FOOT__;
+function ssFoot(html) {
+  if (html.includes('<div class="ssf"')) return html;
+  const f = html.indexOf('<footer id="ae-foot"'), at = f < 0 ? -1 : html.indexOf('<div class="aef-bot">', f);
+  return at < 0 ? html : html.slice(0, at) + SS_FOOT + html.slice(at);
+}
 const SS_MARKS = [
   ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
   ['<a href="/our-promise">Our 12 promises</a>', SS_ESG ? '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' : '<a href="/services">Our services</a>'],
-  ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>' : '<li><a href="/services">Our services</a></li>'],
+  ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/sustainability">Sustainability (ESG)</a></li>' : ""],
 ].concat(SS_CMENU ? [
   ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
   ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
@@ -40,10 +48,10 @@ const SS_MARKS = [
 function ssLinks(html) {
   for (const [mark, add] of SS_MARKS) {
     const at = html.indexOf(mark);
-    if (at < 0 || html.includes(add)) continue;
+    if (!add || at < 0 || html.includes(add)) continue;
     html = html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
   }
-  return html;
+  return ssFoot(html);
 }
 function ssSitemap(xml) {
   const end = xml.lastIndexOf("</urlset>");
