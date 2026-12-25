@@ -74,7 +74,7 @@ def sectors(ds):
 
 def junctions(pbf):
     import osmium
-    nodes, ways = {}, []
+    nodes, ways, mpts = {}, [], []
 
     class H(osmium.SimpleHandler):
         def node(self, n):
@@ -83,25 +83,46 @@ def junctions(pbf):
 
         def way(self, w):
             if w.tags.get("highway") == "motorway":
-                ways.append((w.tags.get("ref", ""), [x.ref for x in w.nodes]))
+                ref = (w.tags.get("ref", "") or "").split(";")[0].strip()
+                ways.append((ref, [x.ref for x in w.nodes]))
+                if ref:
+                    for x in w.nodes:
+                        if x.location.valid(): mpts.append((x.location.lat, x.location.lon, ref))
 
     H().apply_file(pbf, locations=True)
     road = {}
     for ref, ns in ways:
         for nid in ns:
-            if nid in nodes and ref: road.setdefault(nid, set()).add(ref.split(";")[0].strip())
-    out = []
+            if nid in nodes and ref: road.setdefault(nid, set()).add(ref)
+    # A junction node that isn't on a motorway way (mapped on the slip road): the motorway within 300 metres.
+    grid = {}
+    for lat, lng, ref in mpts: grid.setdefault((round(lat * 50), round(lng * 30)), []).append((lat, lng, ref))
+    def near_road(lat, lng):
+        best, top = None, 0.3
+        gy, gx = round(lat * 50), round(lng * 30)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                for p in grid.get((gy + dy, gx + dx), []):
+                    k = km((lat, lng), p)
+                    if k < top: best, top = p[2], k
+        return best
+    out, how = [], {"on": 0, "near": 0, "none": 0}
     for nid, (lat, lng, ref, name) in nodes.items():
         roads = sorted(road.get(nid, []))
-        if not roads: continue
-        r = roads[0]
+        if roads: how["on"] += 1
+        else:
+            r = near_road(lat, lng)
+            if r: roads = [r]; how["near"] += 1
+            else: how["none"] += 1; continue
         jr = re.sub(r"^J", "", ref.strip(), flags=re.I)
         if not jr and re.search(r"services", name, re.I): continue  # a service area, not a way on or off
+        if re.match(r"^T\d", jr): roads = ["M6 Toll"]  # T numbers are only used on the M6 Toll
+        r = "/".join(roads)
         if jr: label = r + (" " if r == "M6 Toll" else " J") + jr
         else: label = r + (" (" + name + ")" if name else "")
         out.append((lat, lng, label))
-    print("motorway junction nodes:", len(out))
-    if INSPECT: print("examples:", sorted({x[2] for x in out})[:60])
+    print("motorway junction nodes:", len(out), how)
+    if INSPECT: print("junctions:", sorted({x[2] for x in out}))
     return out
 
 
