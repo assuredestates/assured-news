@@ -9,7 +9,7 @@ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 function a(cls,href,svg,txt,extra){var e=document.createElement(href?'a':'button');e.className='tr-l '+cls;if(href)e.href=href;else e.type='button';e.innerHTML=svg+'<span>'+txt+'</span>';if(extra)for(var k in extra)e.setAttribute(k,extra[k]);return e}
 var top=document.createElement('div');top.className='tr-top';
 var wa0=tools.querySelector('.hx-wa'),waSvg=wa0?wa0.innerHTML:'';
-var items=[a('tr-bv','/sell#form',ic.cal,'Book a valuation'),
+var items=[a('tr-bv','/sell#form',ic.cal,'Book a free valuation'),
 a('tr-srch','',ic.srch,'Search',{'aria-label':'Search the site'}),
 a('tr-rep','/market-report.pdf',ic.dl,'Market report',{rel:'nofollow','data-umami-event':'Market report download'}),
 a('tr-acct','/account',ic.user,on?'My account':'Log in'),
