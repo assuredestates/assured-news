@@ -8,7 +8,7 @@
 // OFF SWITCHES: PLM_VIDEO, PLM_PHOTOS. The old files stay where they were, so switching off needs nothing else.
 const PLM_VIDEO = true;
 const PLM_PHOTOS = true;
-const PLM_SHA = "ef112c819275c442506aad272af9bf2a1f0d5055";
+const PLM_SHA = "a4e61f3624dddc4f05bf958816cd44272a67e269";
 const PLM_BASE = "/_pl/m/" + PLM_SHA.slice(0, 7) + "/";
 const PLM_RAW = "https://raw.githubusercontent.com/assuredestates/assured-news/" + PLM_SHA + "/site-media/small/";
 // every photo that has smaller copies: home -> { number: width of the full-size file }
