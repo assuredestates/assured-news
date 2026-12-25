@@ -22,7 +22,7 @@ CPO = "https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&f
 OSRM = "http://127.0.0.1:5000"
 INSPECT = "--inspect" in sys.argv
 TO = [("Birmingham city centre", 52.4778, -1.8990), ("Birmingham Airport", 52.4527, -1.7337)]
-NEAR_J = 8  # motorway junction nodes tried for each sector, nearest first in a straight line
+NEAR_J = 16  # slip road ends tried for each sector, nearest first in a straight line (about four junctions)
 
 
 def get(url, timeout=600):
@@ -123,6 +123,48 @@ def junctions(pbf):
         out.append((lat, lng, label))
     print("motorway junction nodes:", len(out), how)
     if INSPECT: print("junctions:", sorted({x[2] for x in out}))
+    return access_points(pbf, out)
+
+
+# Where you actually get on: the local-road end of each slip road (a motorway_link end that a non-motorway road also
+# uses), named after the nearest numbered junction within 2 km. Junctions between two motorways have no such end, so
+# they drop out, and the time is to the roundabout or junction you drive onto, not to a point on the carriageway.
+LOCAL = {"trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link",
+         "unclassified", "residential", "service", "living_street", "road"}
+
+
+def access_points(pbf, named):
+    import osmium
+    ends = {}
+
+    class Links(osmium.SimpleHandler):
+        def way(self, w):
+            if w.tags.get("highway") == "motorway_link" and len(w.nodes) >= 2:
+                for x in (w.nodes[0], w.nodes[-1]):
+                    if x.location.valid(): ends[x.ref] = (x.location.lat, x.location.lon)
+
+    Links().apply_file(pbf, locations=True)
+    local = set()
+
+    class Roads(osmium.SimpleHandler):
+        def way(self, w):
+            if w.tags.get("highway") in LOCAL:
+                for x in w.nodes:
+                    if x.ref in ends: local.add(x.ref)
+
+    Roads().apply_file(pbf)
+    out, skipped = [], 0
+    for nid in local:
+        lat, lng = ends[nid]
+        best, top = None, 2.0
+        for j in named:
+            if not re.search(r" J\w|Toll T\d", j[2]): continue  # numbered junctions only
+            k = km((lat, lng), j)
+            if k < top: best, top = j[2], k
+        if best: out.append((lat, lng, best))
+        else: skipped += 1
+    print("slip road ends on local roads:", len(out), "without a numbered junction nearby:", skipped)
+    if INSPECT: print("named access points:", sorted({x[2] for x in out}))
     return out
 
 
