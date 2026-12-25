@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Gilda;src:url(gilda-latin.woff2) format('woff2')}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#1e2328;font-family:Inter,sans-serif;color:#fff;position:relative;overflow:hidden}
+.half{position:absolute;top:0;bottom:0;width:960px;background-size:cover;background-position:center}
+.l{left:0;background-image:url(stoke.jpg)} .r{right:0;background-image:url(bham.jpg)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,35,40,.8) 0%,rgba(30,35,40,.2) 20%,rgba(30,35,40,.5) 40%,rgba(30,35,40,.9) 56%,rgba(30,35,40,.98) 100%)}
+.div{position:absolute;left:959px;top:0;bottom:250px;width:2px;background:linear-gradient(180deg,rgba(241,243,245,.6),rgba(241,243,245,.35) 80%,rgba(241,243,245,0))}
+.logo{position:absolute;left:96px;top:72px;height:46px}
+.kick{position:absolute;right:96px;top:80px;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#d5dae0}
+.place{position:absolute;bottom:290px;text-shadow:0 2px 18px rgba(0,0,0,.45);width:960px;text-align:center}
+.place .n{font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:#d5dae0}
+.place .p{font-family:Gilda,serif;font-size:132px;line-height:1.05;margin-top:10px}
+.place .c{display:inline-block;margin-top:14px;font-size:30px;padding:8px 22px;border:2px solid rgba(241,243,245,.6);border-radius:40px}
+.pl{left:0}.pr{left:960px}
+.title{position:absolute;left:0;right:0;bottom:110px;text-align:center;font-family:Gilda,serif;font-size:58px}
+.src{position:absolute;left:0;right:0;bottom:58px;text-align:center;font-size:24px;color:#aeb6bf}
+</style></head><body>
+<div class="half l"></div><div class="half r"></div><div class="shade"></div><div class="div"></div>
+<img class="logo" src="logo.svg"><div class="kick">Midlands Property Briefing</div>
+<div class="place pl"><div class="n">Stoke-on-Trent</div><div class="p">£165,000</div><div class="c">Up 3.1% in a year</div></div>
+<div class="place pr"><div class="n">Birmingham</div><div class="p">£232,000</div><div class="c">Up 0.9% in a year</div></div>
+<div class="title">What homes sold for this year</div>
+<div class="src">Middle sold price, 12 months to October 2026. HM Land Registry data</div>
+</body></html>
