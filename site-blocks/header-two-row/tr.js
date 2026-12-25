@@ -11,7 +11,7 @@ var top=document.createElement('div');top.className='tr-top';
 var wa0=tools.querySelector('.hx-wa'),waSvg=wa0?wa0.innerHTML:'';
 var items=[a('tr-bv','/sell#form',ic.cal,'Book a free valuation'),
 a('tr-srch','',ic.srch,'Search',{'aria-label':'Search the site'}),
-a('tr-rep','/market-report.pdf',ic.dl,'Market report',{rel:'nofollow','data-umami-event':'Market report download'}),
+a('tr-rep','/market-report.pdf',ic.dl,'Download market report',{rel:'nofollow','data-umami-event':'Market report download'}),
 a('tr-acct','/account',ic.user,on?'My account':'Log in'),
 a('tr-wa',wa0?wa0.getAttribute('href'):'https://wa.me/441218150208',waSvg,'WhatsApp',{'aria-label':'WhatsApp us'})];
 items.forEach(function(e,i){if(i&&i<4){var s=document.createElement('i');s.className='tr-sep';s.setAttribute('aria-hidden','true');top.appendChild(s)}top.appendChild(e)});
