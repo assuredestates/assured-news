@@ -1395,6 +1395,9 @@ async function topicRoute(request, env, ctx, path, fetchImpl) {
   return res;
 }
 
+// src/copy-guard.js
+var copy_guard_default = '/* Assured Estates: copy guard. If these pages are shown on any other website, tell visitors and link back. */\n(function(){try{var h=location.hostname;if(!h||/(^|\\.)assuredestates\\.co\\.uk$/.test(h)||/^(localhost|127\\.0\\.0\\.1)$/.test(h)||/\\.workers\\.dev$/.test(h))return;var go=function(){if(document.getElementById("ae-copy-guard"))return;var b=document.createElement("div");b.id="ae-copy-guard";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#F47B20;color:#17191D;font:600 16px/1.45 system-ui,-apple-system,sans-serif;padding:14px 18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.25)";b.appendChild(document.createTextNode("This is an unauthorised copy of the Assured Estates website. The real site is "));var a=document.createElement("a");a.href="https://assuredestates.co.uk"+location.pathname;a.textContent="assuredestates.co.uk";a.style.cssText="color:#17191D;text-decoration:underline";b.appendChild(a);b.appendChild(document.createTextNode("."));document.body.appendChild(b)};if(document.body)go();else document.addEventListener("DOMContentLoaded",go)}catch(e){}})();\n';
+
 // src/site-js.gen.js
 var site_js_gen_default = `/* Assured Estates live data: base rate, address finder, energy ratings, broadband. Served by the Worker
    "assured-data" at /ae-data/site.js; the Worker puts window.__aeDataOn (the parts switched on) in front of it.
@@ -5900,7 +5903,7 @@ async function handle(request, env, ctx) {
     return html ? json({ html }, 200, 21600) : json({ none: true }, 404, 600);
   }
   if (path === "/ae-data/site.js") {
-    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + site_js_gen_default;
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + copy_guard_default + site_js_gen_default;
     if (!siteTag || siteTag.body !== body) siteTag = { body, etag: '"' + hashText(body) + '"' };
     const headers = { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300, stale-while-revalidate=86400", etag: siteTag.etag };
     if ((request.headers.get("if-none-match") || "").split(/\s*,\s*/).includes(siteTag.etag)) return new Response(null, { status: 304, headers });

@@ -64,6 +64,7 @@
 // Empty = nothing is drawn on any page (the script still loads but does nothing). Adding ?ae-try=1 to a page address
 // draws every part for that visit only, for checking before a part is switched on.
 import { topicRoute, primaryHtml, TOPIC_ROOT } from "./topics.js";
+import COPY_GUARD from "./copy-guard.js";
 import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
 import { json, fromOurSite, allowance, cleanPostcode } from "./util.js";
@@ -155,7 +156,7 @@ async function handle(request, env, ctx) {
   }
 
   if (path === "/ae-data/site.js") {
-    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + SITE_JS;
+    const body = "window.__aeDataOn=" + JSON.stringify(partsOn(env)) + ";window.__aeBook=" + JSON.stringify(bookUrl(env)) + ";\n" + COPY_GUARD + SITE_JS;
     // A tag for this exact file, so a browser that already has it gets a short "not changed" answer.
     if (!siteTag || siteTag.body !== body) siteTag = { body, etag: '"' + hashText(body) + '"' };
     const headers = { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300, stale-while-revalidate=86400", etag: siteTag.etag };
