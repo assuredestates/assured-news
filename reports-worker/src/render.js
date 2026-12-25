@@ -1107,7 +1107,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
 
   const selling = `<h2 id="selling">What this means if you are selling in ${D}</h2>
 <p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within 72 hours of our visit, built from the same sold prices you see here.</p>
-<p>See how to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">${agentsWords(d.town, `selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "how our estate agency works")}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>` +
+<p>See how to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">${agentsWords(d.town, `selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "how our estate agency works")}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. For a home that needs work, a rented home or a probate sale, read about <a href="${auctionUrl(d.town)}">${auctionWords(d.town, `selling at auction ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "selling at auction")}</a>.</p>` +
     (d.places && d.places.length ? `<p>We also have a page for our ${placeLinks(d.places)}.</p>` : "");
 
   const topType = d.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
@@ -1817,7 +1817,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     : ` That is ${Math.abs(diff)}% ${diff > 0 ? "above" : "below"} the middle price for ${esc(parWord)} (${gbp(par.med)}).`;
   const few = p.n < 100;
 
-  const sell = `<h2 id="sell">Selling a home in ${esc(name)} with us</h2>
+  const sell = `<h2 id="sell">Sell your house in ${esc(name)} with us</h2>
 <p>We are an independent estate agent, owned and run by its founders. We sell homes in ${esc(name)} on the open market, and this is what you can expect from us.</p>
 <ul class="rp-pts">
 <li><b>A free written valuation within 72 hours of our visit.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
@@ -1861,8 +1861,8 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     ? `What is on the market today in ${D}, the postcode district for ${esc(name)}.`
     : `These live figures are for the whole of ${D}, which is wider than ${esc(name)}. The sold prices above are for ${esc(name)} alone.`, p.whole ? p.med : undefined);
 
-  const worth = `<h2 id="worth">What is your home in ${esc(name)} worth?</h2>
-<p>There are two free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself. Your written valuation follows within 72 hours of our visit.</p>
+  const worth = `<h2 id="worth">Free house valuation in ${esc(name)}</h2>
+<p>What is your home in ${esc(name)} worth? There are two free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself. Your written valuation follows within 72 hours of our visit.</p>
 <p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
@@ -1873,6 +1873,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   if (p.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     (p.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(p.med)}.` : `The middle sold price is ${p.chg > 0 ? "up" : "down"} ${pctAbs(p.chg)} on the 12 months before: ${gbp(p.prev)} then, ${gbp(p.med)} now.`) +
     (few ? ` With ${num(p.n)} sales in the year, the figure moves with the mix of homes sold as well as with prices.` : "")]);
+  faq.push([`How do I sell my house in ${name}?`, `Book a free valuation visit, and your written valuation follows within 72 hours of our visit. If you go ahead, we take the photos and floor plan, put your home on the major property portals, including Rightmove and Zoopla, arrange viewings and handle the sale through to completion. Our fee is 1.2% including VAT, paid only when the sale completes.`]);
   faq.push([`How much is my house in ${name} worth?`, `Start with our instant online estimate, which uses sold prices within a quarter of a mile of your home and gives a range. For a figure, book a free visit, and we send a written valuation within 72 hours of our visit.`]);
   if (p.top && p.top.length) faq.push([`Which is the most expensive street in ${name}?`,
     `Of streets with at least three sales in the last two years, ${p.top[0].s} had the highest middle price, at ${gbp(p.top[0].med)}.` + (p.top[0].new ? " Most of those sales were brand-new homes." : "")]);
@@ -1895,7 +1896,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   if (streets) toc.push(["streets", "Where homes sell"]);
   if (nowSec) toc.push(["now", "The market right now"]);
   if (local) toc.push(["local", local.title]);
-  toc.push(["latest", "Latest sales"], ["worth", "What your home is worth"], ["faq", "Questions people ask"]);
+  toc.push(["latest", "Latest sales"], ["worth", "Free house valuation"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
     crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
