@@ -52,3 +52,5 @@
 .ss .ss-sec{padding:52px 0}.ss .ss-head{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:22px}
 .ss .ss-cards,.ss .ss-cards.ss-c4,.ss .ss-items{grid-template-columns:minmax(0,1fr)}.ss .ss-k{width:46px;height:46px;font-size:20px}.ss .ss-cards{gap:12px}.ss .ss-card{padding:20px 18px}
 .ss .ss-box{margin:0 -20px;padding:40px 20px}.ss .ss-end{padding:48px 0}.ss .ss-acts a{flex:1 1 100%}}
+
+.ss .ss-steps{counter-reset:none}.ss .ss-n{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;margin:0 0 10px!important;padding:0!important;border-radius:50%;background:var(--or);color:#17191D!important;font-style:normal;font-size:19px!important}

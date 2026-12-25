@@ -1,6 +1,6 @@
 # Services, sectors and sustainability (ESG)
 
-Pages: `/services` (every service, linking to the existing pages), `/sectors` (property types we sell), `/sustainability`
+Pages: `/consultancy` (property consultancy; also a link after Developers in the Commercial menu and phone menu), `/services` (every service, linking to the existing pages), `/sectors` (property types we sell), `/sustainability`
 (ESG; `/esg` redirects there). Words are in `src/pages.mjs`, styles in `src/ss.css`, Worker code in `src/block.js`.
 
 `node build.mjs` writes `dist/services-sectors-block.js`. It goes at the very END of the main Worker script, after the last

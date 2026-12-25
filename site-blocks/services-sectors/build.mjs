@@ -2,7 +2,7 @@
 // line-start "export default " there has been changed to "const SS_INNER = ". Prints length and checksum
 // (a = (a * 31 + code) % 1000000007).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { SERVICES, SECTORS, ESG } from "./src/pages.mjs";
+import { SERVICES, SECTORS, ESG, CONSULT } from "./src/pages.mjs";
 const at = (p) => new URL(p, import.meta.url);
 const read = (p) => readFileSync(at(p), "utf8").trimEnd();
 const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -56,11 +56,24 @@ function esg(pg) {
   const art = ld({ "@type": "WebPage", name: pg.title, description: pg.desc, inLanguage: "en-GB", dateModified: DATE, publisher: ORG });
   return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [faq, art] };
 }
-const PAGES = { "/services": services(SERVICES), "/sectors": sectors(SECTORS), "/sustainability": esg(ESG) };
+function consult(pg) {
+  const n = pg.not;
+  const main = wrap(hero(pg)
+    + `<section class="ss-sec" id="what"><div class="sx-in"><div class="ss-head"><h2>What we offer</h2><p>For developers, landlords, investors and anyone weighing up a property decision in Staffordshire and the Midlands.</p></div><div class="ss-items">${pg.offers.map(([b, p]) => `<div class="ss-item"><b>${h(b)}</b><p>${h(p)}</p></div>`).join("")}</div></div></section>`
+    + `<section class="ss-sec" id="how"><div class="sx-in"><div class="ss-head"><h2>How it works</h2><p></p></div><ol class="ss-cards ss-steps">${pg.steps.map(([b, s], i) => `<li><div class="ss-card"><i class="ss-n">${i + 1}</i><b>${h(b)}</b><span>${h(s)}</span></div></li>`).join("")}</ol></div></section>`
+    + `<section class="ss-sec" id="not"><div class="sx-in"><div class="ss-box"><div><h2>${h(n.h)}</h2><p>We would rather say so now.</p></div><ul>${n.list.map(([b, s]) => `<li><b>${h(b)}</b>${h(s)}</li>`).join("")}</ul></div></div></section>`
+    + `<section class="ss-sec" id="questions"><div class="sx-in"><div class="ss-head"><h2>Questions people ask</h2><p></p></div><div class="ss-qs">${pg.faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div></section>`
+    + `<section class="ss-end"><div class="sx-in"><div><h2>Weighing up a property decision?</h2><p>Book a free first call and we will tell you honestly whether we can help.</p><p class="ss-also"><a href="/services">All our services</a><a href="/developers">For developers</a><a href="/landlords-and-investors">Landlords and investors</a></p></div><div class="ss-acts"><a class="ss-pri" href="/contact#enquiry">Ask about consultancy</a><a href="tel:+441218150208">Call 0121 815 0208</a><a class="ss-wa sx-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`);
+  const faq = ld({ "@type": "FAQPage", mainEntity: pg.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  const svc = ld({ "@type": "Service", name: "Property consultancy", serviceType: "Property consultancy", provider: ORG, areaServed: "Staffordshire and the West Midlands", description: pg.desc });
+  return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [faq, svc] };
+}
+const PAGES = { "/services": services(SERVICES), "/sectors": sectors(SECTORS), "/sustainability": esg(ESG), "/consultancy": consult(CONSULT) };
 const ic = (d) => `<span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
 const MENU = `<a class="nv-l" href="/services" data-b="See our services" data-img="${SERVICES.photo[0]}" data-k="Services and sectors" data-t="Everything we do, in one place">${ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z")}<span><strong>Our services</strong><em>Everything we do, and the property we sell</em></span></a>`
   + `<a class="nv-l" href="/sustainability" data-b="Read more" data-img="${ESG.photo[0]}" data-k="Sustainability" data-t="Environmental, social and governance">${ic("M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7")}<span><strong>Sustainability (ESG)</strong><em>How we run the business responsibly</em></span></a>`;
-let src = read("src/block.js").replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU)).replace("__DATE__", DATE);
+const CONSULT_MENU = `<a class="nv-l" href="/consultancy" data-b="Book a free first call" data-img="${CONSULT.photo[0]}" data-k="Consultancy" data-t="Appraisals, pricing and portfolio reviews">${ic("M4 19V9M10 19V5M16 19v-7M22 19H2")}<span><strong>Property consultancy</strong><em>Appraisals, pricing and portfolio reviews</em></span></a>`;
+let src = read("src/block.js").replace("__CMENU__", () => JSON.stringify(CONSULT_MENU)).replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU)).replace("__DATE__", DATE);
 src += "\n";
 mkdirSync(at("dist/"), { recursive: true });
 writeFileSync(at("dist/services-sectors-block.js"), src);

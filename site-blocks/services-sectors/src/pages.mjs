@@ -21,6 +21,7 @@ export const SERVICES = {
       ["/developers", "New homes for developers", "A free written price for every home on your scheme, and help selling off-plan."],
       ["/landlords-and-investors", "Landlords selling up", "Rental homes, HMOs and portfolios, sold with the tenant in place or empty."],
       ["/probate-property-auction", "Probate and inherited homes", "Clear steps for executors, from the probate valuation to completion."],
+      ["/consultancy", "Property consultancy", "Development appraisals, pricing strategy, portfolio reviews and market research for developers, landlords and investors."],
       ["/auctions", "Repossessions and receiver sales", "For lenders, receivers and insolvency practitioners: sale by auction or on the open market, with a written report at each stage."],
     ] },
     { id: "auctions", h: "Property auctions", p: "Timed online auctions for homes, commercial property and land. Our first auction is around mid 2027 and we are taking entries now.", cards: [
@@ -141,5 +142,45 @@ export const ESG = {
     ["What does ESG mean for an estate agent?", "ESG stands for environmental, social and governance. For an estate agent it covers things like showing energy ratings clearly, treating customers and tenants fairly, and running the business openly and within the rules."],
     ["Do I need an EPC to sell my home?", "Yes. In England you need a valid energy performance certificate before you start marketing your home. It lasts 10 years. We can arrange one if yours has run out."],
     ["What EPC rating does a rented home need?", "E or better today, unless the landlord has registered an exemption. The government plans to raise this to C by 1 October 2030, subject to Parliament."],
+  ],
+};
+
+// Thanby 25 Dec 2026 23:44 UTC: "we can do consultancy work too". Based only on what the founders have: three landlords
+// with experience in developments and development finance, over 30 years between them. No RICS/Red Book, no planning
+// advice, no regulated financial or tax advice. Fees: quoted in writing before we start (no prices published yet).
+export const CONSULT = {
+  path: "/consultancy",
+  title: "Property Consultancy for Developers, Landlords and Investors | Assured Estates",
+  desc: "Development appraisals, pricing and sales strategy, landlord portfolio reviews, auction strategy and local market research across Staffordshire and the Midlands.",
+  crumb: "Property consultancy",
+  eyebrow: "Consultancy",
+  h1: ["Straight answers", "before you commit"],
+  lede: "We are landlords and developers ourselves, and between us we have over 30 years of experience in property, developments and development finance. We put that to work on your site, your scheme or your portfolio.",
+  photo: ["1641119268504-0d6e26aa81f8", "A digger on a cleared building plot beside a house"],
+  jump: [["#what", "What we offer"], ["#how", "How it works"], ["#not", "What it is not"], ["#questions", "Questions"]],
+  offers: [
+    ["Development appraisals", "Before you buy a site: what the finished homes should sell for, from real sold prices nearby, and what that leaves for build costs, fees, finance and profit. A clear figure for what the land is worth to you."],
+    ["Pricing and sales strategy for developers", "Which homes to build for the local market, what to price each one at, and when to release them, so the scheme sells and your lender is kept happy."],
+    ["Portfolio reviews for landlords", "We go through your rental properties one by one: rent against local rents, yield, EPC exposure to the 2030 rules, and what each would sell for. You get a plain list of what to keep, improve or sell."],
+    ["Auction or open market?", "For a property that is hard to sell or hard to value: which route suits it, the guide price we would set, and the timetable."],
+    ["Local market research", "A written report on prices, rents, demand and new-build sales for a town or postcode district, for a purchase, a planning bid or a board paper."],
+  ],
+  steps: [
+    ["A free first call", "Tell us what you are weighing up. We will say honestly whether we can help."],
+    ["A fixed quote in writing", "What we will do, what you will get and the fee, agreed before we start."],
+    ["Your written report", "Clear figures and our recommendation, with the evidence behind them."],
+  ],
+  not: {
+    h: "What it is not",
+    list: [
+      ["Not a RICS valuation.", "Our appraisals are not Red Book valuations and cannot be used for a mortgage or loan. We can introduce you to a RICS registered valuer."],
+      ["Not planning advice.", "We can tell you what similar schemes have sold for, but a planning consultant should advise on your chances of permission."],
+      ["Not financial or tax advice.", "We do not arrange or advise on finance or tax. Speak to a qualified broker, accountant or adviser."],
+    ],
+  },
+  faq: [
+    ["How much does consultancy cost?", "It depends on the job. We give you a fixed quote in writing before we start, and the first call is free."],
+    ["Do you only advise on property you will sell for us?", "No. You can use our consultancy on its own. If you later sell through us, we will tell you about any fee in writing first."],
+    ["Can I show your appraisal to my lender?", "You can share it, but it is not a RICS valuation, so a lender will usually want its own valuation as well."],
   ],
 };

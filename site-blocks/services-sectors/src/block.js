@@ -1,7 +1,7 @@
 // ---------- Services and sectors (25 December 2026) ----------
 // Thanby asked on 25 Dec 2026 (23:16 UTC, thread "Add services, sectors and ESG pages") for an ESG section and a services
 // and sectors list like a big national agency's, but only with what we really do. This block serves /services, /sectors and
-// /sustainability (and sends /esg there) inside the /contact page's frame, adds them to /sitemap.xml, and puts two links
+// /sustainability and /consultancy (and sends /esg there) inside the /contact page's frame, adds them to /sitemap.xml, and puts two links
 // in the Contact menu (computer and phone) and the footer. OFF SWITCH: set SS_ON to false.
 const SS_ON = true;
 const SS_ORIGIN = "https://assuredestates.co.uk";
@@ -27,18 +27,21 @@ function ssPage(html, path) {
 }
 // Two links in the Contact menu, after "Our 12 promises", on computer and phone, and two in the footer.
 const SS_MENU = __MENU__;
+const SS_CMENU = __CMENU__;
 const SS_MARKS = [
+  ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
+  ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
   ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
   ['<a href="/our-promise">Our 12 promises</a></div>', null],
   ['<li><a href="/our-promise">Our promise</a></li>', '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>'],
 ];
 function ssLinks(html) {
-  if (html.includes('href="/sustainability" data-b=')) return html;
   for (const [mark, add] of SS_MARKS) {
+    const ins = add || '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>';
     const at = html.indexOf(mark);
-    if (at < 0) continue;
-    if (add) html = html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
-    else { const cut = at + mark.length - 6; html = html.slice(0, cut) + '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' + html.slice(cut); }
+    if (at < 0 || html.includes(ins)) continue;
+    const cut = add ? at + mark.length : at + mark.length - 6;
+    html = html.slice(0, cut) + ins + html.slice(cut);
   }
   return html;
 }
