@@ -45,13 +45,14 @@ function gzAfter(h, path) {
 }
 // robots.txt: name the AI search crawlers, with the same rules as everyone else. (A crawler that finds a group
 // with its own name ignores the "*" group, so the Disallow lines are repeated.)
-const GZ_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"];
+const GZ_BOTS = ["OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"];
+const GZ_NOBOTS = ["GPTBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "meta-externalagent", "cohere-training-data-crawler", "Diffbot", "ImagesiftBot", "Omgilibot", "Timpibot", "AI2Bot", "HTTrack", "Wget"];
 function gzRobots(t) {
-  if (t.includes("GPTBot")) return t;
+  if (t.includes("OAI-SearchBot")) return t;
   const m = /User-agent:\s*\*\s*\n([\s\S]*?)(\n\s*\n|\nSitemap:)/.exec(t);
   if (!m) return t;
   const rules = m[1].trim();
-  const add = "\n# AI search and assistants: welcome, same rules as above. Summary for them: https://assuredestates.co.uk/llms.txt\n" + GZ_BOTS.map((b) => "User-agent: " + b).join("\n") + "\n" + rules + "\n";
+  const add = "\n# AI search and assistants: welcome, same rules as above. Summary for them: https://assuredestates.co.uk/llms.txt\n" + GZ_BOTS.map((b) => "User-agent: " + b).join("\n") + "\n" + rules + "\n\n# AI training crawlers and website copiers: not allowed (also blocked at our firewall)\n" + GZ_NOBOTS.map((b) => "User-agent: " + b).join("\n") + "\nDisallow: /\n";
   const at = m.index + m[0].length - m[2].length;
   return t.slice(0, at) + "\n" + add + t.slice(at);
 }
