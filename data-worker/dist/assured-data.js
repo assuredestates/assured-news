@@ -1115,7 +1115,7 @@ var TOPICS = [
     slug: "schools",
     name: "Schools and Ofsted results",
     blurb: "Every state secondary school in each town with its latest Ofsted result, and the primary schools on request.",
-    title: "Schools and Ofsted Results in Staffordshire and the Midlands | Assured Estates",
+    title: "Schools and Ofsted Results in Staffordshire and the Midlands",
     h1: "Schools and Ofsted results",
     desc: "State secondary and primary schools in 24 towns across Staffordshire and the Midlands, with each school's latest Ofsted result. Updated monthly."
   },
@@ -1124,7 +1124,7 @@ var TOPICS = [
     part: "nhs",
     name: "GPs and dentists",
     blurb: "The nearest GP practices and NHS dentists to each town centre, and how many are within two miles.",
-    title: "GPs and Dentists in Staffordshire and the Midlands | Assured Estates",
+    title: "GPs and Dentists in Staffordshire and the Midlands",
     h1: "GPs and NHS dentists by town",
     desc: "The nearest GP practices and NHS dental practices to the centre of 24 towns across Staffordshire and the Midlands, with distances. NHS data, updated monthly."
   },
@@ -1132,7 +1132,7 @@ var TOPICS = [
     slug: "stations",
     name: "Train and tram stations",
     blurb: "The nearest train stations and tram stops to each town centre, with distances.",
-    title: "Train Stations Near Towns in Staffordshire and the Midlands | Assured Estates",
+    title: "Train Stations Near Towns in Staffordshire and the Midlands",
     h1: "Train and tram stations by town",
     desc: "The nearest train stations and West Midlands Metro tram stops to the centre of 24 towns in Staffordshire and the Midlands, with distances."
   },
@@ -1149,7 +1149,7 @@ var TOPICS = [
     part: "census",
     name: "Who lives here: Census 2021",
     blurb: "People, age, homes, owning and renting, and how people get to work, for each town.",
-    title: "Census 2021 Town Profiles for Staffordshire and the Midlands | Assured Estates",
+    title: "Census 2021 Town Profiles for Staffordshire and the Midlands",
     h1: "Who lives here: Census 2021 town profiles",
     desc: "Population, median age, homes by type, owning and renting, qualifications and travel to work for 24 towns across Staffordshire and the Midlands. ONS Census 2021."
   },
@@ -1157,7 +1157,7 @@ var TOPICS = [
     slug: "council-tax",
     name: "Council tax by council",
     blurb: "This year's council tax for every band, A to H, in each council area we cover.",
-    title: "Council Tax Bands and Charges in Staffordshire and the Midlands | Assured Estates",
+    title: "Council Tax Bands and Charges in Staffordshire and the Midlands",
     h1: "Council tax by council area",
     desc: "This year's council tax for every band, A to H, in 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire."
   },
@@ -1165,7 +1165,7 @@ var TOPICS = [
     slug: "air-quality",
     name: "Air quality",
     blurb: "Fine-particle pollution for every council area we cover, against England.",
-    title: "Air Quality by Council in Staffordshire and the Midlands | Assured Estates",
+    title: "Air Quality by Council in Staffordshire and the Midlands",
     h1: "Air quality by council area",
     desc: "Fine-particle pollution (PM2.5) for 29 council areas across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire."
   },
@@ -1174,7 +1174,7 @@ var TOPICS = [
     part: "connect",
     name: "Broadband and mobile signal",
     blurb: "Full fibre, gigabit and superfast broadband, and 4G and 5G signal, in each council area we cover.",
-    title: "Broadband and Mobile Signal in Staffordshire and the Midlands | Assured Estates",
+    title: "Broadband and Mobile Signal in Staffordshire and the Midlands",
     h1: "Broadband and mobile signal by council area",
     desc: "How many homes can get full fibre, gigabit and superfast broadband, and 4G and 5G signal, in 29 council areas across Staffordshire and the Midlands. Ofcom figures."
   },
@@ -1183,7 +1183,7 @@ var TOPICS = [
     part: "planapps",
     name: "Planning applications near you",
     blurb: "The ten nearest planning applications to any postcode we cover, from the last two years, and what the council decided.",
-    title: "Planning Applications Near Me: Staffordshire and the Midlands | Assured Estates",
+    title: "Planning Applications Near Me: Staffordshire and the Midlands",
     h1: "Planning applications near you",
     desc: "Type a postcode to see the nearest planning applications from the last two years, what was asked for and what the council decided, across Staffordshire and the Midlands."
   },
@@ -1191,7 +1191,7 @@ var TOPICS = [
     slug: "mortgage-rates",
     name: "Mortgage rates today",
     blurb: "The Bank of England base rate and typical fixed and variable mortgage rates.",
-    title: "Mortgage Rates Today and the Bank of England Base Rate | Assured Estates",
+    title: "Mortgage Rates Today and the Bank of England Base Rate",
     h1: "Mortgage rates today",
     desc: "The Bank of England base rate and typical 2-year, 3-year and 5-year fixed mortgage rates across lenders, updated automatically."
   },
@@ -1307,7 +1307,7 @@ async function topicPage(env, ctx, path, fetchImpl) {
     if (rates && rates.bank) facts["mortgage-rates"] = "Base rate " + pct(rates.bank.rate);
     if (ct && ct.la) facts["council-tax"] = Object.keys(ct.la).length + " council areas, " + ct.year;
     facts["air-quality"] = AIR_COUNCILS.reduce((n, c) => n + c[1].length, 0) + " council areas";
-    title2 = "Local Area Facts for Staffordshire and the Midlands | Assured Estates";
+    title2 = "Local Area Facts for Staffordshire and the Midlands";
     desc = "Schools and Ofsted results, stations, crime, council tax, air quality, mortgage rates and commercial rents for the towns we cover across Staffordshire and the Midlands.";
     h1 = "Local area facts";
     crumbs = [["Local area facts", TOPIC_ROOT]];
