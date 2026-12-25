@@ -29,7 +29,9 @@ const GT = {
       t = t.replace("and a picture for the chat window when you open the chat;</li>", "a picture for the chat window when you open the chat, and, only if you say yes to Google cookies, statistics on how people find and use our website and our adverts (Google Tag Manager, Google Analytics and Google Ads);</li>")
         .replace("visit statistics using Umami, without cookies.", "visit statistics using Umami, without cookies, and, only if you say yes to Google cookies, with Google Analytics, which uses cookies (see our <a href=\"/cookies#l4g\">cookie notice</a>).")
         .replace("Google (Maps and Street View)", "Google (Maps and Street View, and its analytics and advertising services if you say yes to Google cookies)")
-        .replace("<span>Updated 23 December 2026</span>", "<span>Updated 25 December 2026</span>");
+        .replace("<span>Updated 23 December 2026</span>", "<span>Updated 25 December 2026</span>")
+        .replace("Weekly news sign-ups that aren't confirmed within 30 days are deleted.", "News sign-ups (weekly news, new research, auction news or monthly town prices) that aren't confirmed within 30 days are deleted.")
+        .replace("auction news, our weekly property news and a monthly house price update for your area", "auction news, our weekly property news, new research and a monthly house price update for your area");
       out = new Response(t, res);
     }
     return new HTMLRewriter()
