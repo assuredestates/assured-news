@@ -77,7 +77,8 @@ async function vrSend(fd) {
   } catch (e) { console.log("vr " + String(e)); }
 }
 // When it goes live, the line-start `export default ` of the block before this one becomes `const VR_INNER = `.
-export default {
+// Object.assign keeps the inner handler's other parts (such as scheduled) working.
+export default Object.assign({}, VR_INNER, {
   async fetch(request, env, ctx) {
     if (VR_ON && request.method === "POST" && new URL(request.url).pathname === "/register/submit") {
       let fd = null; try { fd = await request.clone().formData(); } catch (e) {}
@@ -89,4 +90,4 @@ export default {
     }
     return VR_INNER.fetch(request, env, ctx);
   },
-};
+});

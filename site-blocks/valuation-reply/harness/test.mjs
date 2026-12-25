@@ -1,6 +1,6 @@
 // node harness/test.mjs : checks who gets an email and that visitor text is escaped; writes preview HTML.
 import fs from "fs"; import assert from "assert";
-const src = fs.readFileSync(new URL("../src/block.js", import.meta.url), "utf8").replace(/export default \{[\s\S]*$/, "");
+const src = fs.readFileSync(new URL("../src/block.js", import.meta.url), "utf8").replace(/^export default [\s\S]*$/m, "");
 const m = {}; new Function("m", src + "; m.vrKind = vrKind; m.vrMail = vrMail;")(m);
 const k = (f) => m.vrKind(f);
 assert.equal(k({ notes: "Sent from the form on /sell" }), "val");
