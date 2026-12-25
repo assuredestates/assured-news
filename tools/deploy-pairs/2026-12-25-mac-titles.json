@@ -1,0 +1,38 @@
+{
+"news": [
+[
+"${row.ed.title} | Property news | Assured Estates`",
+"${row.ed.title.length > 47 ? row.ed.title : row.ed.title + \" | Assured Estates\"}`"
+],
+[
+"path: \"/news/\" + id, desc: row.ed.summary,",
+"path: \"/news/\" + id, desc: ((s) => s.length <= 160 ? s : s.slice(0, 160).lastIndexOf(\". \") > 80 ? s.slice(0, s.slice(0, 160).lastIndexOf(\". \") + 1) : s.slice(0, s.slice(0, 160).lastIndexOf(\" \")) + \"…\")(String(row.ed.summary || \"\")),"
+],
+[
+"\"Local property guides for Staffordshire and the Midlands | Assured Estates\"",
+"\"Local property guides for Staffordshire and the Midlands\""
+],
+[
+"We also have <a href=\"/guides\">guides on selling",
+"We also have <a href=\"/guides/\">guides on selling"
+]
+],
+"auc": [
+[
+"\"Online auction buying guide: how to buy a property at auction\"",
+"\"How to buy a property at auction: online guide\""
+],
+[
+"\"How to buy a property at an Assured Estates online auction, traditional or conditional: registering to bid, the legal pack, bidding, the deposit or reservation fee, and completion.\"",
+"\"How to buy at an Assured Estates online auction, traditional or conditional: registering, the legal pack, bidding, the deposit and completion.\""
+],
+[
+"\"Online auction selling guide: traditional and conditional auctions for sellers\"",
+"\"How to sell a property at auction: online guide\""
+],
+[
+"\"How selling a property at an Assured Estates online auction works, by traditional or conditional auction: the appraisal, the legal pack, the prices, the bidding, the sale and completion.\"",
+"\"How selling at an Assured Estates online auction works, traditional or conditional: the appraisal, legal pack, prices, bidding and completion.\""
+]
+]
+}
