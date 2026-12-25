@@ -178,6 +178,10 @@
       "@media (max-width:900px){.ae-ltf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ae-ltf .aec-b{grid-column:1 / -1}.ae-ltg{grid-template-columns:minmax(0,1fr)}}",
       "@media (max-width:640px){section.ae-ltc{margin-top:44px;padding:0 18px}}",
       "@media (max-width:560px){.ae-ltc-in{padding:24px 18px}.ae-ltf{grid-template-columns:minmax(0,1fr)}.ae-ltf .aec-b{width:100%;white-space:normal}}",
+      ".ae-tb small.ae-sch-x{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px;font-weight:400}",
+      ".ae-rts.ae-drv{grid-template-columns:repeat(3,minmax(0,1fr))}.ae-drv .ae-rt{padding:14px 16px}.ae-drv .ae-vc-big{font-size:30px}.ae-drv p.ae-vc-sub:not(#ae-x){margin:2px 0 0}@media (max-width:640px){.ae-rts.ae-drv{grid-template-columns:minmax(0,1fr);gap:8px}.ae-drv .ae-rt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:12px;align-items:center}.ae-drv .ae-rt .ae-ic{margin:0;grid-row:1 / span 2}.ae-drv p.ae-rt-k:not(#ae-x){margin:0}.ae-drv .ae-vc-big{grid-column:3;grid-row:1 / span 2;font-size:26px;white-space:nowrap}.ae-drv p.ae-vc-sub:not(#ae-x){grid-column:2;grid-row:2}}",
+      ".ae-cmt .ae-src{max-width:none}.ae-cmtg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 4px;text-align:left}.ae-cmtk{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:18px}.ae-cmtk .ae-acf div{flex:1 1 100%}.ae-cmtk .ae-acf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}.ae-cmtk .ae-acf label small{font-weight:400;color:#5C6067}.ae-cmt-er,.ae-cmt-rr{margin-top:12px}.ae-cmtk .ae-vc{background:#FBF7F2}.ae-ndl{display:grid;gap:10px}.ae-ndc .ae-vc-h{text-transform:none;letter-spacing:0;font-size:15px;color:#23262B}.ae-ndc .ae-vc-h .ae-bdg{margin-left:auto}",
+      "@media (max-width:860px){.ae-cmtg{grid-template-columns:minmax(0,1fr)}}",
       ".ae-gl{background:#23262B;color:#fff;border-radius:16px;padding:22px 22px 16px;margin:0 0 34px}.ae-gl-k{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F7A35C;margin:0 0 14px}",
       ".ae-gl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}.ae-gl-t:not(#ae-x){display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-content:start;background:#2F343B;border:1px solid #3A4048;border-radius:12px;padding:14px;color:#fff;text-decoration:none;transition:background .15s,transform .15s}.ae-gl-t[hidden]{display:none!important}",
       ".ae-gl-t:not(#ae-x):hover{background:#383E46;transform:translateY(-2px)}.ae-gl-t:focus-visible{outline:3px solid #F47B20;outline-offset:2px}.ae-gl-t .ae-ic{background:rgba(244,123,32,.16);color:#F7A35C;width:28px;height:28px;flex-basis:28px;margin:0}.ae-gl-t .ae-ic svg{width:17px;height:17px}",
@@ -525,6 +529,17 @@
   }
 
   var PHASE_NAME = { P: "Primary", S: "Secondary", A: "All-through", "16": "Sixth form", N: "Nursery" };
+  // Exam results (part "results"): GCSEs for secondaries, SATs for primaries, with the school's place among state
+  // schools in England. ry: { ks4: "2025/26", ks2: "2025/26" }.
+  function resLine(x, ry, short) {
+    if (!x || !on("results")) return "";
+    ry = ry || {};
+    var place = x.p != null ? ", higher than " + x.p + "% of state schools in England" : "";
+    if (x.k === 4 && x.e5 != null) return "GCSEs" + (ry.ks4 ? " " + esc(ry.ks4) : "") + ": " + x.e5 + (short ? "% got grade 5+ in English and maths" : "% got grade 5 or above in English and maths") + place;
+    if (x.k === 2 && x.ex != null) return "SATs" + (ry.ks2 ? " " + esc(ry.ks2) : "") + ": " + x.ex + "% met the expected standard in reading, writing and maths" + place;
+    return "";
+  }
+  function resLvl(x) { return x.p == null ? "n" : x.p >= 60 ? "g" : x.p >= 25 ? "w" : "b"; }
   function schoolKind(s) {
     var k = s.t === "Independent" ? "Independent" : s.t === "Special" ? "Special school" : (PHASE_NAME[s.p] || "School");
     var extra = [];
@@ -574,7 +589,7 @@
       if (c.Special) parts.push(c.Special + " special");
       var h = "<p>There are <b>" + r.n + " schools</b> in " + esc(r.name) + (parts.length ? ": " + parts.join(", ") : "") + ".</p>";
       function row(s) {
-        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a></td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
+        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a>" + (resLine(s.x, r.ry) ? '<small class="ae-sch-x">' + dot(resLvl(s.x)) + resLine(s.x, r.ry, true) + "</small>" : "") + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
       }
       var head = '<table class="ae-tb ae-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
       var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
@@ -582,7 +597,8 @@
       if (rest.length) h += '<details class="ae-more"><summary>Show ' + rest.length + " more</summary>" + head + rest.map(row).join("") + "</tbody></table></details>";
       if (r.n > r.schools.length) h += '<p class="ae-src">These are the ' + r.schools.length + ' largest. <a href="https://get-information-schools.service.gov.uk/" target="_blank" rel="noopener">Find every school on GOV.UK</a>.</p>';
       h += '<p class="ae-src">Ofsted: since November 2025 each inspection gives a report card with a grade for each area (Exceptional, Strong, Expected, Needs attention or Urgent improvement), shown here as how many areas got each grade. Older inspections gave one overall grade. Independent schools are inspected separately and are not shown. Living near a school does not guarantee a place: check admissions with the council.</p>';
-      h += '<p class="ae-src">Sources: Department for Education, Get Information about Schools; Ofsted school inspection results. Open Government Licence. Updated monthly.</p>';
+      if (r.ry && on("results")) h += '<p class="ae-src">Exam results: GCSEs are the share of pupils getting grade 5 or above in both English and maths; SATs are the share of pupils meeting the expected standard in reading, writing and maths. Each school is compared with state schools in England for the same year. Small schools can move a lot from year to year.</p>';
+      h += '<p class="ae-src">Sources: Department for Education, Get Information about Schools' + (r.ry && on("results") ? " and school performance tables" : "") + '; Ofsted school inspection results. Open Government Licence. Updated monthly.</p>';
       fillSlot(holder, "schools", "Schools in " + esc(r.name), h);
     });
   }
@@ -1334,6 +1350,7 @@
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/>',
     pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6"/><path d="M10 17h6"/>',
+    car: '<path d="M4 16V12l2.2-5h11.6L20 12v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
     cart: '<path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>'
   };
   function icon(n) { return '<span class="ae-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + "</svg></span>"; }
@@ -1441,7 +1458,8 @@
       if (!arr || !arr.length) return '<p class="ae-vc-k">' + label + "</p><p>None within 3 miles.</p>";
       return '<p class="ae-vc-k">' + label + '</p><ul class="ae-sch">' + arr.map(function (x) {
         var o = ofstedCell(x);
-        return "<li><div><b>" + esc(x.n) + "</b>" + (o ? '<span class="ae-sch-o">' + dot(ofLevel(x)) + o + "</span>" : "") + "</div>" + badge(miles1(x.m).replace(" miles", " mi"), "n") + "</li>";
+        var xr = resLine(x.x, v.ry, true);
+        return "<li><div><b>" + esc(x.n) + "</b>" + (o ? '<span class="ae-sch-o">' + dot(ofLevel(x)) + o + "</span>" : "") + (xr ? '<span class="ae-sch-o">' + dot(resLvl(x.x)) + xr + "</span>" : "") + "</div>" + badge(miles1(x.m).replace(" miles", " mi"), "n") + "</li>";
       }).join("") + "</ul>";
     }
     var near = sc.primary && sc.primary[0];
@@ -1542,7 +1560,7 @@
   // ---------- Commercial asking rents across our area (/commercial and /auctions/commercial) ----------
   function doComRents() {
     if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCrDone) return;
-    var after = PATH === "/commercial" ? D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    var after = PATH === "/commercial" ? D.querySelector("section.sx-sold") || D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
     if (!after) return;
     W.__aeCrDone = 1;
     getJson("/ae-data/comrents").then(function (v) {
@@ -1556,8 +1574,9 @@
       var box;
       if (PATH === "/commercial") {
         box = D.createElement("section");
-        box.className = "ae-d ae-crs";
-        box.innerHTML = '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
+        var sx = after.classList.contains("sx-sec");
+        box.className = (sx ? "sx-sec " : "") + "ae-d ae-crs";
+        box.innerHTML = sx ? '<div class="sx-in">' + h + "</div>" : '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
       } else {
         box = D.createElement("div");
         box.className = "au-card ae-d ae-crs";
@@ -1566,6 +1585,122 @@
       after.parentNode.insertBefore(box, after.nextSibling);
       track("Commercial rents shown");
     });
+  }
+
+  // ---------- Commercial property checks on /commercial and /auctions/commercial (part "comtools") ----------
+  // Two small tools: a commercial building's energy rating (non-domestic EPC register, looked up when asked and not
+  // kept) with what the letting rules mean for it, and an estimate of the 2026/27 business rates bill from a
+  // rateable value. The VOA's rating list may only be used for rating purposes, so we don't copy it: visitors look
+  // their value up on GOV.UK and we do the sum.
+  var RATES_YEAR = "2026/27";
+  // Non-domestic rating multipliers for 2026/27 (HM Treasury and MHCLG, confirmed at Budget 2025), in pounds per
+  // pound of rateable value.
+  var MULT = { small: 0.432, smallRhl: 0.382, std: 0.480, stdRhl: 0.430, high: 0.508 };
+  function ratesFor(rv, rhl, only) {
+    var m = rv >= 500000 ? ["high", "the high-value multiplier, for rateable values of £500,000 or more"]
+      : rv >= 51000 ? (rhl ? ["stdRhl", "the standard retail, hospitality and leisure multiplier"] : ["std", "the standard multiplier"])
+      : (rhl ? ["smallRhl", "the small business retail, hospitality and leisure multiplier"] : ["small", "the small business multiplier"]);
+    var mult = MULT[m[0]], gross = rv * mult, relief = 0;
+    if (only && rv <= 12000) relief = 1;
+    else if (only && rv < 15000) relief = (15000 - rv) / 3000;
+    return { mult: mult, word: m[1], gross: gross, relief: relief, net: gross * (1 - relief) };
+  }
+  function ndBadge(b) {
+    var k = String(b || "").replace("+", "");
+    return '<span class="ae-gl-band" style="background:' + (BAND_COL[k] || "#C9C4BC") + ";color:" + (BAND_INK[k] || "#1e2328") + '">' + esc(b) + "</span>";
+  }
+  function ndRules(c) {
+    var b = c.band, worse = ND_ORDER.indexOf(b), out = [];
+    if (c.expired) out.push(["w", "This certificate expired on " + longDate(c.until) + ". A new one is needed before the building is sold or let."]);
+    if (b === "F" || b === "G") out.push(["b", "Below the minimum for letting. Since April 2023 a landlord generally can't let a commercial building rated F or G, or carry on letting it, unless it's improved to E or an exemption is registered."]);
+    else if (b === "E") out.push(["w", "Meets today's minimum for letting (E), with no room to spare."]);
+    else if (b) out.push(["g", "Meets today's minimum for letting, which is E."]);
+    if (c.area > 1000 && worse > ND_ORDER.indexOf("B")) out.push(["w", "The government plans to require B for rented buildings over 1,000 square metres from 2031. That isn't law yet."]);
+    return out;
+  }
+  var ND_ORDER = ["A+", "A", "B", "C", "D", "E", "F", "G"];
+  function ndCard(c, one) {
+    var lvl = c.band === "F" || c.band === "G" ? "b" : c.band === "E" ? "w" : "g";
+    var h = '<div class="ae-vc ae-ndc"><div class="ae-vc-h">' + ndBadge(c.band) + "<span>" + esc(c.line || "This building") + "</span>" + badge(lvl === "b" ? "Can't be let as it is" : lvl === "w" ? "At the minimum" : "Meets the minimum", lvl) + "</div>";
+    var bits = [];
+    if (c.rating != null) bits.push("Asset rating " + c.rating);
+    if (c.area) bits.push(n0(c.area) + " m² (" + n0(c.area * 10.7639) + " sq ft)");
+    if (c.use) bits.push(esc(c.use));
+    if (bits.length) h += '<p class="ae-vc-sub">' + bits.join(" · ") + "</p>";
+    h += "<p>" + (c.expired ? "Certificate from " + esc(longDate(c.date)) + ", now expired." : "Certificate from " + esc(longDate(c.date)) + ", valid until " + esc(longDate(c.until)) + ".") + "</p>";
+    if (one || lvl !== "g") h += ndRules(c).map(function (x) { return "<p>" + dot(x[0]) + esc(x[1]) + "</p>"; }).join("");
+    if (c.cert) h += '<p class="ae-src"><a href="https://find-energy-certificate.service.gov.uk/energy-certificate/' + encodeURIComponent(c.cert) + '" target="_blank" rel="noopener">See the full certificate on GOV.UK</a></p>';
+    return h + "</div>";
+  }
+  function doComTools() {
+    if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCtDone) return;
+    var after = PATH === "/commercial" ? D.querySelector("section.sx-sold") || D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    if (!after) return;
+    W.__aeCtDone = 1;
+    css();
+    var h = '<h2 id="commercial-checks">Check a commercial property</h2><p>Two quick checks before you buy, sell or let: the building\'s energy rating, and roughly what the business rates will be.</p>' +
+      '<div class="ae-cmtg"><div class="ae-cmtk"><div class="ae-vc-h">' + icon("bolt") + "<span>Energy rating</span></div>" +
+      '<form class="ae-acf ae-cmt-e" novalidate><div><label for="ae-cmt-pc">Postcode</label><input id="ae-cmt-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example WS13 6EU"></div>' +
+      '<div><label for="ae-cmt-a">Unit or building <small>(optional)</small></label><input id="ae-cmt-a" maxlength="60" placeholder="For example Unit 4"></div><button type="submit">Check the rating</button></form>' +
+      '<p class="ae-ltm" role="alert" hidden></p><div class="ae-cmt-er" aria-live="polite"></div>' +
+      '<p class="ae-src">From the government\'s energy certificate register for commercial buildings. We look it up when you ask and don\'t keep it.</p></div>' +
+      '<div class="ae-cmtk"><div class="ae-vc-h">' + icon("pound") + "<span>Business rates " + RATES_YEAR + "</span></div>" +
+      '<form class="ae-acf ae-cmt-r" novalidate><div><label for="ae-cmt-rv">Rateable value (£)</label><input id="ae-cmt-rv" inputmode="numeric" maxlength="11" placeholder="For example 14,500"></div>' +
+      '<div><label for="ae-cmt-k">What is it used for?</label><select id="ae-cmt-k"><option value="0">Office, industrial or other</option><option value="1">Shop, café, pub, restaurant, hotel, gym or similar</option></select></div>' +
+      '<div><label for="ae-cmt-o">Is it the business\'s only property?</label><select id="ae-cmt-o"><option value="1">Yes</option><option value="0">No</option></select></div>' +
+      '<button type="submit">Work it out</button></form><p class="ae-ltm" role="alert" hidden></p><div class="ae-cmt-rr" aria-live="polite"></div>' +
+      '<p class="ae-src">Find any property\'s rateable value on <a href="https://www.tax.service.gov.uk/business-rates-find/search" target="_blank" rel="noopener">GOV.UK</a>. ' +
+      "This is an estimate before transitional relief and other reliefs (charity, empty buildings, the Supporting Small Business scheme). The council's bill is the final figure.</p></div></div>";
+    var box;
+    if (PATH === "/commercial") { box = D.createElement("section"); box.className = (after.classList.contains("sx-sec") ? "sx-sec " : "") + "ae-d ae-cmt"; box.innerHTML = after.classList.contains("sx-sec") ? '<div class="sx-in">' + h + "</div>" : '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>"; }
+    else { box = D.createElement("div"); box.className = "au-card ae-d ae-cmt"; box.innerHTML = h; }
+    var rents = D.querySelector(".ae-crs");
+    var at = rents && rents.parentNode === after.parentNode ? rents : after;
+    at.parentNode.insertBefore(box, at.nextSibling);
+    // Energy rating
+    var fe = box.querySelector(".ae-cmt-e"), me = fe.nextElementSibling, oe = box.querySelector(".ae-cmt-er");
+    fe.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pc = box.querySelector("#ae-cmt-pc").value.trim().toUpperCase(), a = box.querySelector("#ae-cmt-a").value.trim();
+      me.hidden = true;
+      if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { me.textContent = "Please enter the full postcode, for example WS13 6EU."; me.hidden = false; return; }
+      oe.innerHTML = '<p class="ae-src">Checking&hellip;</p>';
+      getJson("/ae-data/epc/commercial?pc=" + encodeURIComponent(pc) + (a ? "&a=" + encodeURIComponent(a) : "")).then(function (v) {
+        if (!v || v.none) {
+          oe.innerHTML = "";
+          me.textContent = !v ? "We couldn't check that just now. Please try again." : v.why === "limit" ? "You've checked a lot of buildings today. Please try again tomorrow."
+            : v.why === "nomatch" ? "We found " + v.n + " commercial certificate" + (v.n === 1 ? "" : "s") + " at " + v.pc + ", but none matching \u201c" + a + "\u201d. Try leaving the unit or building blank."
+            : v.why === "notfound" ? "There's no commercial energy certificate at that postcode. Shops, offices and industrial units need one before they're sold or let, so the building may need one."
+            : "We couldn't check that postcode. Please check it and try again.";
+          me.hidden = false; return;
+        }
+        var one = v.items.length === 1;
+        oe.innerHTML = (one ? "" : "<p>" + v.n + " commercial certificates at " + esc(v.pc) + (v.n > v.items.length ? ", the first " + v.items.length + " shown" : "") + ". Add the unit or building to narrow it down.</p>") +
+          '<div class="ae-ndl">' + v.items.map(function (c) { return ndCard(c, one); }).join("") + "</div>";
+        track("Commercial EPC check");
+      });
+    });
+    // Business rates
+    var fr = box.querySelector(".ae-cmt-r"), mr = fr.nextElementSibling, or = box.querySelector(".ae-cmt-rr");
+    fr.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var rv = parseFloat(box.querySelector("#ae-cmt-rv").value.replace(/[£,\s]/g, ""));
+      mr.hidden = true;
+      if (!(rv > 0 && rv < 1e8)) { mr.textContent = "Please enter the rateable value in pounds, for example 14,500."; mr.hidden = false; return; }
+      var rhl = box.querySelector("#ae-cmt-k").value === "1", only = box.querySelector("#ae-cmt-o").value === "1";
+      var r = ratesFor(Math.round(rv), rhl, only);
+      var big = r.net < 0.5 ? "£0" : pounds(r.net);
+      var h = '<div class="ae-vc"><div class="ae-vc-big">' + big + " <small>a year</small></div>" +
+        '<div class="ae-vc-sub">' + (r.net >= 0.5 ? "About " + pounds(r.net / 12) + " a month over 12 months" : "Small business rate relief covers the whole bill") + "</div>" +
+        "<p>Rateable value " + pounds(rv) + " × " + (r.mult * 100).toFixed(1) + "p (" + esc(r.word) + ") = " + pounds(r.gross) + ".</p>";
+      if (r.relief >= 1) h += "<p>" + dot("g") + "With a rateable value of £12,000 or less and no other property, small business rate relief takes off the whole bill.</p>";
+      else if (r.relief > 0) h += "<p>" + dot("g") + "Small business rate relief takes off " + Math.round(r.relief * 100) + "%, because the value is between £12,000 and £15,000.</p>";
+      else if (only && rv < 51000) h += "<p>Small business rate relief stops at a rateable value of £15,000, so none applies here.</p>";
+      if (rhl && rv >= 500000) h += "<p>The lower retail, hospitality and leisure rate only applies below £500,000.</p>";
+      or.innerHTML = h + "</div>";
+      track("Business rates estimate");
+    });
+    track("Commercial checks shown");
   }
 
   // ---------- Landlord tools on the lettings pages ----------
@@ -1938,10 +2073,43 @@
     });
   }
 
+  // ---------- Drive times (part "drive"): Birmingham, the airport and the nearest motorway, clear roads ----------
+  function mins(n) { n = Math.round(n); return n >= 60 ? Math.floor(n / 60) + " hr" + (n % 60 ? " " + (n % 60) + " min" : "") : n + " min"; }
+  function minsBig(n) { n = Math.round(n); return n >= 60 ? Math.floor(n / 60) + "<small> hr</small>" + (n % 60 ? " " + (n % 60) + "<small> min</small>" : "") : n + "<small> min</small>"; }
+  function driveHtml(v, from) {
+    var card = function (label, n, note) {
+      return '<div class="ae-rt">' + icon("car") + '<p class="ae-rt-k">' + label + '</p><div class="ae-vc-big">' + minsBig(n) + "</div>" + (note ? '<p class="ae-vc-sub">' + note + "</p>" : "") + "</div>";
+    };
+    var h = '<h2 id="drive-times">Drive times from ' + esc(from) + "</h2><p>How long the drive takes by car with clear roads. Allow longer at rush hour.</p>" +
+      '<div class="ae-rts ae-drv">' + card("Birmingham city centre", v.city, "to New Street station") + card("Birmingham Airport", v.air, "") + card("Nearest motorway", v.mway, esc(v.j)) + "</div>";
+    return h + '<p class="ae-src">Worked out from OpenStreetMap road data with the OSRM route planner, from the middle of the postcode sector, so a single home may be a minute or two either way. Times assume no traffic. Road data © OpenStreetMap contributors, ODbL.</p>';
+  }
+  function doStreetDrive() {
+    var t = streetSection("__aeDriveDone");
+    if (!t) return;
+    getJson("/ae-data/drive/street?d=" + t.d + "&s=" + t.s).then(function (v) {
+      if (!v || v.none || !(v.city > 0)) { t.sec.remove(); return; }
+      css();
+      t.sec.innerHTML = driveHtml(v, v.name);
+      glance("drive", "car", "Birmingham by car", minsBig(v.city), esc(v.j) + " in " + mins(v.mway), "drive-times");
+      aeShow(t.sec);
+      track("Drive times shown");
+    });
+  }
+  function doDrive() {
+    var holder = areaSlot("drive-times");
+    if (!holder) return;
+    getJson("/ae-data/drive?p=" + encodeURIComponent(PATH)).then(function (v) {
+      if (!v || v.none || !(v.city > 0)) { holder.remove(); return; }
+      var h = driveHtml(v, v.name).replace(/^<h2 id="drive-times">[^<]*<\/h2>/, "");
+      fillSlot(holder, "drive-times", "Drive times from " + esc(v.name), h);
+    });
+  }
+
   // ---------- Street "at a glance" panel (part "glance") ----------
   // A dark band of tiles near the top of a street page, one per data box, each linking down to its box. Tiles fill in
   // as each box's data arrives, always in the same order; the band shows once three tiles are in.
-  var GL_ORDER = ["sqf", "bb", "energy", "flood", "transport", "ctax", "noise", "tenure", "planning", "nearby"];
+  var GL_ORDER = ["sqf", "bb", "energy", "flood", "transport", "drive", "ctax", "noise", "tenure", "planning", "nearby"];
   function glancePanel() {
     if (W.__aeGlance !== undefined) return;
     W.__aeGlance = null;
@@ -2249,10 +2417,12 @@
       if (on("places")) doStreetPlaces();
       if (on("noise")) doStreetNoise();
       if (on("transport")) { doStreetTransport(); doTransport(); }
+      if (on("drive")) { doStreetDrive(); doDrive(); }
       if (on("ctax")) { doStreetCtax(); doHomeCtax(); }
       if (on("history")) doHomeSold();
       if (on("areacheck")) { doAreaIv(); doAreaTool(); }
       if (on("comrents")) doComRents();
+      if (on("comtools")) doComTools();
       if (on("reviews")) doReviews();
       if (on("lettings")) { doLtCheck(); doLtTown(); doLtLha(); }
       if (on("rooms")) { doLtRooms(); doLtRent(); }

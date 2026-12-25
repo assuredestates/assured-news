@@ -74,3 +74,48 @@ export async function companyCheck(env, num, fetchImpl) {
   out.flags = flags;
   return out;
 }
+
+// New property companies near us, for the office's letters about auctions, lettings and selling: companies
+// incorporated in the last few days whose business is buying, selling or letting their own property, or
+// developing building projects, with a registered office in a postcode area we cover. Public register data;
+// letters go to the company at its registered office. One advanced search call per code, kept a day in KV.
+export const NEW_SIC = { "68100": "Buying and selling own property", "68209": "Letting own property", "41100": "Property development" };
+const OUR_PC = /^(B|CV|DY|ST|WS|WV|WR|TF|SY|DE1[3-5]|CW3)\d/;
+
+export async function newPropertyCompanies(env, days, fetchImpl, kv) {
+  if (!env.CH_KEY) return { none: true, why: "off" };
+  const n = Math.max(1, Math.min(31, parseInt(days, 10) || 7));
+  const to = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const from = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const key = "chnew:" + from + ":" + to;
+  if (kv) { const rec = await kv.get(env, key); if (rec && rec.v && Date.now() - rec.at < 86400000) return rec.v; }
+  const seen = new Map();
+  let failed = 0;
+  for (const sic of Object.keys(NEW_SIC)) {
+    let start = 0;
+    for (let page = 0; page < 3; page++) {
+      const j = await chGet(env, `/advanced-search/companies?sic_codes=${sic}&incorporated_from=${from}&incorporated_to=${to}&company_status=active&size=5000&start_index=${start}`, fetchImpl);
+      if (!j || j.missing) { if (!j) failed++; break; }
+      const items = j.items || [];
+      for (const c of items) {
+        const a = c.registered_office_address || {};
+        const pc = String(a.postal_code || "").toUpperCase().replace(/\s+/g, " ").trim();
+        if (!OUR_PC.test(pc.replace(/\s/g, ""))) continue;
+        const was = seen.get(c.company_number);
+        if (was) { if (!was.what.includes(NEW_SIC[sic])) was.what.push(NEW_SIC[sic]); continue; }
+        seen.set(c.company_number, {
+          no: c.company_number, name: c.company_name, made: c.date_of_creation || "", what: [NEW_SIC[sic]],
+          office: [a.premises, a.address_line_1, a.address_line_2, a.locality, a.region].filter(Boolean).join(", "), pc,
+          url: "https://find-and-update.company-information.service.gov.uk/company/" + c.company_number,
+        });
+      }
+      start += items.length;
+      if (!items.length || start >= (j.hits || 0)) break;
+    }
+  }
+  if (failed === Object.keys(NEW_SIC).length) return { none: true, why: "error" };
+  const items = [...seen.values()].sort((a, b) => (b.made || "").localeCompare(a.made || "") || a.pc.localeCompare(b.pc));
+  const out = { from, to, n: items.length, items };
+  if (kv && !failed) await kv.put(env, key, out, 2);
+  return out;
+}

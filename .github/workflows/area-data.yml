@@ -1,11 +1,11 @@
 name: Refresh area data
 on:
   schedule:
-    - cron: "0 6 6 * *"   # 6th of each month: schools (DfE) + Ofsted results, flood risk (Environment Agency), stations (NaPTAN), air quality (DEFRA via Fingertips), GPs and dentists (NHS ODS), nurseries (Ofsted), shops and parks (OpenStreetMap)
+    - cron: "0 6 6 * *"   # 6th of each month: schools (DfE) + Ofsted results, flood risk (Environment Agency), stations (NaPTAN), air quality (DEFRA via Fingertips), exam results (DfE), GPs and dentists (NHS ODS), nurseries (Ofsted), shops and parks (OpenStreetMap)
   workflow_dispatch:
     inputs:
       only:
-        description: "Only these parts (schools flood stations ofsted air nhs childcare places bus food surface), blank for all"
+        description: "Only these parts (schools flood stations ofsted air nhs childcare places bus food surface results), blank for all"
         required: false
         default: ""
 permissions:

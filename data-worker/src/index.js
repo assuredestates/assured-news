@@ -6,6 +6,8 @@
 //   /ae-data/address/find?q=&pc=     address suggestions while typing (Ideal Postcodes, free)
 //   /ae-data/address/get?id=         the full address for a picked suggestion (one Ideal Postcodes lookup)
 //   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
+//   /ae-data/drive/street?d=&s=, /ae-data/drive?p=  drive times (clear roads) to Birmingham, the airport and the nearest motorway (drive.js)
+//   /ae-data/epc/commercial?pc=&a=  a commercial building's energy rating (non-domestic EPC), shown to the visitor, not kept
 //   /ae-data/epc/street?d=&s=        counts of energy ratings on one of our street pages
 //   /ae-data/broadband?p=<page>      Ofcom broadband speeds for a town, neighbourhood or postcode report page
 //   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
@@ -57,7 +59,9 @@
 //   /local-data, /local-data/<topic> topic pages: schools, stations, crime, air quality, mortgage rates, commercial
 //                                    rents (part "topics", see topics.js); /local-data/sitemap.xml lists them
 //   /ae-data/topic/primary?t=<town>  a town's primary schools for the schools topic page (loaded on request)
-//   https://ae-internal/company/search?q=  and  /company/check?no=   office only, through a service binding (company.js)
+//   https://ae-internal/company/search?q=  and  /company/check?no=[&sanc=1]   office only, through a service binding (company.js)
+//   https://ae-internal/company/new?days=7   new property companies near us (company.js)
+//   https://ae-internal/sanctions/check?n=name|kind|dob|role   UK Sanctions List check (sanctions.js)
 //
 // Secrets (Cloudflare dashboard, never in code): EPC_TOKEN, OFCOM_KEY, IDEAL_KEY, PROPERTYDATA_KEY, CH_KEY, PLACES_KEY. KV binding AD keeps totals.
 // OFF SWITCH: the plain variable AD_ON lists the parts the public sees, e.g. "rates,address,epc,street,broadband".
@@ -67,9 +71,9 @@ import { topicRoute, primaryHtml, TOPIC_ROOT } from "./topics.js";
 import COPY_GUARD from "./copy-guard.js";
 import SITE_JS from "./site-js.gen.js";
 import { BOOK_PATH, bookEmbed, bookingPage } from "./booking.js";
-import { json, fromOurSite, allowance, cleanPostcode } from "./util.js";
+import { json, fromOurSite, allowance, cleanPostcode, kvGet, kvPut } from "./util.js";
 import { crimeFor, schoolsFor, floodForStreet, airFor, connectFor, nhsFor, censusFor } from "./area.js";
-import { planningForStreet } from "./planning.js";
+import { planningForStreet, planningForPostcode } from "./planning.js";
 import { noiseForStreet } from "./noise.js";
 import { surfaceForStreet } from "./surface.js";
 import { placesFor, placesForStreet } from "./places.js";
@@ -83,15 +87,17 @@ import { transportForStreet, transportForPlace } from "./transport.js";
 import { ctaxForStreet, ctaxForHome, councilCtax } from "./ctax.js";
 import { commercialRents } from "./comrents.js";
 import { newHomes } from "./newhomes.js";
-import { searchCompanies, companyCheck } from "./company.js";
+import { searchCompanies, companyCheck, newPropertyCompanies } from "./company.js";
+import { sanctionsCheck, chName } from "./sanctions.js";
 import { googleReviews } from "./reviews.js";
 import { getRates } from "./rates.js";
 import { evFor } from "./ev.js";
 import { suggest, resolve } from "./address.js";
-import { home, streetCounts, cleanDistrict } from "./epc.js";
+import { home, streetCounts, cleanDistrict, commercial } from "./epc.js";
+import { driveForStreet, driveForPlace } from "./drive.js";
 import { lhaAll, ltTown, hmoForHome, lhaForPostcode, roomsFor, rentEstimate } from "./lettings.js";
 import { soldForHome } from "./soldhome.js";
-import { areaCheck } from "./areacheck.js";
+import { areaCheck, pcPoint } from "./areacheck.js";
 import { placeForPath, streetInfo, dataJson } from "./sitedata.js";
 import { bbForStreet, bbForPostcode, bbForPlace, bbDistrict } from "./bbpc.js";
 import { planForStreet, planForPostcode } from "./planapps.js";
@@ -105,7 +111,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor", "bbpc", "planapps", "glance", "buycalc"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor", "bbpc", "planapps", "glance", "buycalc", "comtools", "results", "drive"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -132,7 +138,27 @@ async function handle(request, env, ctx) {
   // carries our real host name and can never arrive as "ae-internal".
   if (url.hostname === INTERNAL_HOST) {
     if (path === "/company/search") return json(await searchCompanies(env, q("q")));
-    if (path === "/company/check") return json(await companyCheck(env, q("no")));
+    if (path === "/company/check") {
+      const c = await companyCheck(env, q("no"));
+      // sanc=1: also run the company, its officers and its owners (PSCs) through the UK Sanctions List.
+      if (!c.none && q("sanc") === "1") {
+        const corp = (o) => /corporate|legal-person/.test(String(o.kind || o.role || "").toLowerCase());
+        const names = [{ name: c.name, kind: "company", role: "Company" }]
+          .concat(c.officers.map((o) => ({ name: chName(o.name), kind: corp(o) ? "company" : "person", role: o.role })))
+          .concat(c.psc.map((x) => ({ name: x.name.replace(/^(Mr|Mrs|Ms|Miss|Dr)\.?\s+/i, ""), kind: corp(x) ? "company" : "person", role: "Owner (PSC)" })));
+        c.sanctions = await sanctionsCheck(env, names);
+      }
+      return json(c);
+    }
+    // n=<name>|<person|company>|<date of birth>|<role>, up to 20 times.
+    if (path === "/sanctions/check") {
+      const names = url.searchParams.getAll("n").slice(0, 20).map((v) => {
+        const [name, kind, dob, role] = String(v).slice(0, 300).split("|");
+        return { name, kind: kind === "company" ? "company" : kind === "person" ? "person" : "", dob: dob || "", role: role || "" };
+      });
+      return json(await sanctionsCheck(env, names));
+    }
+    if (path === "/company/new") return json(await newPropertyCompanies(env, q("days"), undefined, { get: kvGet, put: kvPut }));
     return json({ error: "notfound" }, 404);
   }
 
@@ -193,6 +219,13 @@ async function handle(request, env, ctx) {
     return json(await home(env, { pc: q("pc"), a: q("a"), u: q("u") }));
   }
 
+  if (path === "/ae-data/epc/commercial") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "epcnd", 30))) return json({ none: true, why: "limit" }, 429);
+    if (!env.EPC_TOKEN) return json({ none: true, why: "off" });
+    return json(await commercial(env, { pc: q("pc"), a: q("a") }));
+  }
+
   if (path === "/ae-data/epc/street") {
     const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
     if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
@@ -241,6 +274,21 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
+  }
+
+  if (path === "/ae-data/drive/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await driveForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 600 : 86400);
+  }
+  if (path === "/ae-data/drive") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await driveForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 86400);
   }
 
   if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {
@@ -378,6 +426,13 @@ async function handle(request, env, ctx) {
     return json(await rentEstimate(env, { pc, a, type: q("type"), beds: q("beds"), cond: q("cond") }, epcLookup));
   }
 
+  // The back office's material information: conservation area, Article 4 and nearby listed buildings for a postcode.
+  if (path === "/ae-data/planning/pc") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "planpc", 40))) return json({ none: true, why: "limit" }, 429);
+    const v = await planningForPostcode(env, q("pc"), pcPoint);
+    return json(v, v.why === "pc" ? 400 : 200, v.none ? 0 : 3600);
+  }
   if (path === "/ae-data/area/check") {
     if (!fromOurSite(request)) return json({ none: true }, 403);
     if (!(await allowance(request, "areacheck", 40))) return json({ none: true, why: "limit" }, 429);
