@@ -12,7 +12,7 @@
 //   /how-we-market    tablet-room   takes the place of the phone-and-laptop photo beside "Listed where buyers search"
 //   /how-we-market    floor-plan    takes the place of the drawing-desk photo beside "A floor plan, measured and drawn"
 //   /instant-valuation kitchen-table above "Get a figure you can rely on" (swapped 25 Dec 2026 for a real street photo)
-//   /guides/what-to-check-at-a-viewing  back-doors  above "Outside"
+//   /guides/what-to-check-at-a-viewing  back-doors  above "Outside" (swapped 25 Dec 2026 for a real terrace photo)
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
 // from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
 // (mews, front-door, townhouse) were doubled with an EDSR 2x upscaler on 21 December (owner asked for sharper photos).
@@ -78,7 +78,7 @@ const VW_PAGES = {
   "/instant-valuation": [['<h2 id="iv3">Get a figure you can rely on</h2>', "before",
     VW_CSS + '<figure class="vw-pic vw-in">' + vwUns(VW_STREET, "A street of red-brick houses with cars parked outside", "(max-width: 900px) 100vw, 760px", "50% 55%") + "</figure>"]],
   "/guides/what-to-check-at-a-viewing": [['<h2 id="s2">Outside</h2>', "before",
-    VW_CSS + vwFig("vw-g", "back-doors", "(max-width: 900px) 100vw, 760px", "50% 35%")]]
+    VW_CSS + '<figure class="vw-pic vw-g">' + vwUns("1547638599-d4bf222cf5d1", "A row of red-brick terraced cottages", "(max-width: 900px) 100vw, 760px", "50% 50%") + "</figure>"]]
 };
 
 function vwCount(s, a) { let n = 0, i = -1; while ((i = s.indexOf(a, i + 1)) > -1) { n++; if (n > 1) break; } return n; }
