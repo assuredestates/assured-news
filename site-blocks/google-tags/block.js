@@ -24,6 +24,13 @@ const GT = {
         .replace("<a href=\"#l5\">Content from other services</a>", "<a href=\"#l4g\">Google tags</a><a href=\"#l5\">Content from other services</a>")
         .replace("<h2 id=\"l5\">", GT_COOKIES + "<h2 id=\"l5\">");
       out = new Response(t, res);
+    } else if (path === "/privacy" || path === "/privacy/") {
+      let t = await res.text();
+      t = t.replace("and a picture for the chat window when you open the chat;</li>", "a picture for the chat window when you open the chat, and, only if you say yes to Google cookies, statistics on how people find and use our website and our adverts (Google Tag Manager, Google Analytics and Google Ads);</li>")
+        .replace("visit statistics using Umami, without cookies.", "visit statistics using Umami, without cookies, and, only if you say yes to Google cookies, with Google Analytics, which uses cookies (see our <a href=\"/cookies#l4g\">cookie notice</a>).")
+        .replace("Google (Maps and Street View)", "Google (Maps and Street View, and its analytics and advertising services if you say yes to Google cookies)")
+        .replace("<span>Updated 23 December 2026</span>", "<span>Updated 25 December 2026</span>");
+      out = new Response(t, res);
     }
     return new HTMLRewriter()
       .on("head", { element(e) { e.prepend(GT_HEAD, { html: true }); } })
