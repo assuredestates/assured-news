@@ -3,6 +3,7 @@
 // Pages: /lettings (lettings-main.html), /lettings/guides (hub) and /lettings/guides/<slug> for each guides/*.json.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { counties, countyGuide, countySlug } from "./counties.mjs";
+import * as lz from "./src/extras.mjs";
 const here = new URL(".", import.meta.url);
 const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/£/g, "&pound;");
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&pound;/g, "£").replace(/&rarr;/g, "").replace(/&rsquo;/g, "’").replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -117,6 +118,7 @@ const pages = {};
 let main = readFileSync(new URL("lettings-main.html", here), "utf8");
 if (!main.includes("__GUIDE_LINKS__")) throw new Error("guide links placeholder");
 main = main.replace("__GUIDE_LINKS__", () => FEATURED.slice(0, 6).map((s) => link(bySlug(s))).join("\n")).replace("</ul>\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">", () => "</ul>" + CSS.replace("<style>", "<style>#guides .lg-list{margin-top:22px}") + "\n<p><a class=\"aec-b aec-b2\" href=\"/lettings/guides\">");
+for (const [k, v] of [["TRUST", () => lz.trust(towns.length)], ["INC", () => lz.included() + lz.steps()], ["RENTS", () => lz.rents(towns)], ["READY", () => lz.ready()]]) { if (!main.includes(`<!--LZ-${k}-->`)) throw new Error("placeholder LZ-" + k); main = main.replace(`<!--LZ-${k}-->`, v); }
 const faq = [...main.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [strip(m[1]), strip(m[2])]);
 if (faq.length < 5) throw new Error("questions not found");
 pages["/lettings"] = { title: "Letting Agents in Staffordshire and the Midlands, Launching Soon", desc: "Lettings and property management for landlords in Stoke-on-Trent, Birmingham, Staffordshire and the Midlands, launching soon. See our fees and register your interest.", crumb: "Lettings", main, ld: faqLd(faq) };
