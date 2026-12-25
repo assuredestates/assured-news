@@ -5001,113 +5001,12 @@ async function newPropertyCompanies(env, days, fetchImpl, kv) {
 }
 
 // src/sanctions.js
-var SANC_SRC = "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv";
 var SANC_SEARCH = "https://search-uk-sanctions-list.service.gov.uk/";
-var KEY2 = "sanc:idx:v1";
-var FRESH_MS = 6 * 3600 * 1e3;
-var MEMO = null;
-function parseCsv(text) {
-  const rows = [];
-  let row = [], f = "", q = false;
-  const s = String(text || "").replace(/^\uFEFF/, "");
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (q) {
-      if (c === '"') {
-        if (s[i + 1] === '"') {
-          f += '"';
-          i++;
-        } else q = false;
-      } else f += c;
-    } else if (c === '"') q = true;
-    else if (c === ",") {
-      row.push(f);
-      f = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && s[i + 1] === "\n") i++;
-      row.push(f);
-      rows.push(row);
-      row = [];
-      f = "";
-    } else f += c;
-  }
-  if (f !== "" || row.length) {
-    row.push(f);
-    rows.push(row);
-  }
-  return rows;
-}
 function norm2(s) {
   return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/['’`]/g, "").replace(/[^A-Z0-9]+/g, " ").trim();
 }
 var TITLES = /* @__PURE__ */ new Set(["MR", "MRS", "MS", "MISS", "DR", "PROF", "SIR", "LORD", "LADY", "HAJI", "SHEIKH", "MX"]);
 var tokens = (s) => norm2(s).split(" ").filter((t) => t && !TITLES.has(t));
-var TYPE = { individual: "I", entity: "E", ship: "S" };
-function buildIndex(rows) {
-  let h = -1;
-  for (let i = 0; i < Math.min(rows.length, 10); i++) {
-    const r = rows[i].map((x) => x.trim());
-    if (r.includes("Unique ID") && r.includes("Name 6")) {
-      h = i;
-      break;
-    }
-  }
-  if (h < 0) return null;
-  const head = rows[h].map((x) => x.trim());
-  const col = (n) => head.indexOf(n);
-  const C = {
-    id: col("Unique ID"),
-    type: col("Individual, Entity, Ship"),
-    nt: col("Name type"),
-    regime: col("Regime Name"),
-    dob: col("D.O.B"),
-    nat: col("Nationality(/ies)"),
-    des: col("Date Designated"),
-    upd: col("Last Updated"),
-    n: [1, 2, 3, 4, 5, 6].map((k) => col("Name " + k))
-  };
-  if (C.id < 0 || C.n[5] < 0) return null;
-  const iso = (d) => {
-    const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(d || "").trim());
-    return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
-  };
-  let topDate = "", newest2 = "";
-  for (let i = 0; i < h; i++) {
-    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(rows[i].join(" "));
-    if (m) topDate = `${m[3]}-${m[2]}-${m[1]}`;
-  }
-  const by = /* @__PURE__ */ new Map();
-  for (let i = h + 1; i < rows.length; i++) {
-    const r = rows[i];
-    const id = (r[C.id] || "").trim();
-    if (!id) continue;
-    let e2 = by.get(id);
-    if (!e2) {
-      e2 = { id, t: TYPE[String(r[C.type] || "").trim().toLowerCase()] || "E", p: "", names: /* @__PURE__ */ new Set(), dob: /* @__PURE__ */ new Set(), nat: "", reg: "", des: "" };
-      by.set(id, e2);
-    }
-    const parts = C.n.map((k) => k >= 0 ? String(r[k] || "").trim() : "");
-    const full = parts.filter(Boolean).join(" ");
-    const nt = String(r[C.nt] || "").toLowerCase();
-    if (full) {
-      const n = norm2(full);
-      if (n) e2.names.add(n);
-      if (nt.trim() === "primary name" || !e2.p) e2.p = full;
-    }
-    for (const d of String(C.dob >= 0 ? r[C.dob] || "" : "").split(/[;|]/)) {
-      const x = d.trim();
-      if (/\d{4}/.test(x)) e2.dob.add(x);
-    }
-    if (!e2.nat && C.nat >= 0) e2.nat = String(r[C.nat] || "").trim().slice(0, 80);
-    if (!e2.reg && C.regime >= 0) e2.reg = String(r[C.regime] || "").trim().slice(0, 120);
-    if (!e2.des && C.des >= 0) e2.des = iso(r[C.des]);
-    const u = C.upd >= 0 ? iso(r[C.upd]) : "";
-    if (u > newest2) newest2 = u;
-  }
-  const listDate = topDate || newest2;
-  const e = [...by.values()].filter((x) => x.names.size).map((x) => [x.id, x.t, x.p, [...x.names], [...x.dob].slice(0, 4), x.nat, x.reg, x.des]);
-  return { listDate, n: e.length, e };
-}
 function lev(a, b) {
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > 2) return 3;
@@ -5187,40 +5086,85 @@ function searchIndex(idx, name, opts = {}) {
   }
   return out.sort((a, b) => b.score - a.score).slice(0, 8);
 }
-async function loadIndex(env, fetchImpl) {
-  if (MEMO && Date.now() - MEMO.at < FRESH_MS) return MEMO;
-  const rec = await kvGet(env, KEY2);
-  if (rec && rec.v && Date.now() - rec.at < FRESH_MS) {
-    MEMO = { at: rec.at, v: rec.v };
-    return MEMO;
+var GROUPS = 40;
+var PREP = /* @__PURE__ */ new WeakMap();
+function prep(words2) {
+  let p = PREP.get(words2);
+  if (p) return p;
+  p = /* @__PURE__ */ new Map();
+  for (const t of Object.keys(words2.k)) if (t.length >= 5) {
+    const g = t[0];
+    if (!p.has(g)) p.set(g, []);
+    p.get(g).push(t);
   }
-  try {
-    const r = await (fetchImpl || fetchWithTimeout)(SANC_SRC, { headers: { accept: "text/csv,*/*" } }, 25e3);
-    if (r.ok) {
-      const idx = buildIndex(parseCsv(await r.text()));
-      if (idx && idx.n > 500) {
-        idx.fetched = (/* @__PURE__ */ new Date()).toISOString();
-        await kvPut(env, KEY2, idx, 30);
-        MEMO = { at: Date.now(), v: idx };
-        return MEMO;
-      }
+  PREP.set(words2, p);
+  return p;
+}
+function candidates(words2, name) {
+  const qt = tokens(name);
+  const need = Math.min(2, qt.length);
+  const p = prep(words2);
+  const hit = /* @__PURE__ */ new Map();
+  qt.forEach((q, qi) => {
+    const keys = words2.k[q] ? [q] : [];
+    if (q.length >= 5) {
+      for (const t of p.get(q[0]) || []) if (t !== q && Math.abs(t.length - q.length) <= 1 && same(q, t)) keys.push(t);
     }
+    for (const t of keys) for (const i of words2.k[t]) {
+      let s = hit.get(i);
+      if (!s) hit.set(i, s = /* @__PURE__ */ new Set());
+      s.add(qi);
+    }
+  });
+  const out = [];
+  for (const [i, s] of hit) if (s.size >= need) out.push(i);
+  return out;
+}
+var MEM2 = /* @__PURE__ */ new Map();
+async function sancJson(env, path, ttlS, fetchImpl) {
+  const base = (env.DATA_URL || "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data").replace(/\/+$/, "");
+  const url = base + "/sanctions/" + path;
+  const m = MEM2.get(url);
+  if (m && Date.now() - m.at < ttlS * 1e3) return m.j;
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(url, { cf: { cacheTtl: ttlS, cacheEverything: true } }, 9e3);
+    if (!r.ok) return null;
+    j = await r.json();
   } catch (e) {
+    return null;
   }
-  if (rec && rec.v) {
-    MEMO = { at: rec.at, v: rec.v, stale: true };
-    return MEMO;
+  if (MEM2.size > 100) MEM2.clear();
+  MEM2.set(url, { at: Date.now(), j });
+  return j;
+}
+async function loadEntries(env, names, fetchImpl) {
+  const meta = await sancJson(env, "meta.json", 600, fetchImpl);
+  if (!meta || !meta.n || !meta.h) return { err: "no data" };
+  const words2 = await sancJson(env, "words.json?h=" + meta.h, 86400, fetchImpl);
+  if (!words2 || !words2.k) return { err: "no words" };
+  const G = meta.groups || GROUPS;
+  const want = /* @__PURE__ */ new Set();
+  for (const x of names) for (const i of candidates(words2, x.name)) want.add(i);
+  const need = [...new Set([...want].map((i) => i % G))].sort((a, b) => a - b);
+  const e = [];
+  for (const g of need) {
+    const f = await sancJson(env, "b/" + g + ".json?h=" + meta.h, 86400, fetchImpl);
+    if (!f || !f.e) return { err: "group " + g };
+    for (const [i, x] of Object.entries(f.e)) if (want.has(+i)) e.push(x);
   }
-  return null;
+  return { v: { listDate: meta.listDate || "", fetched: meta.built || "", n: meta.n, e } };
 }
 async function sanctionsCheck(env, names, fetchImpl) {
   const list = (names || []).filter((x) => x && tokens(x.name).length).slice(0, 40);
   if (!list.length) return { none: true, why: "input" };
-  const m = await loadIndex(env, fetchImpl);
-  if (!m) return { none: true, why: "list", search: SANC_SEARCH };
+  const m = await loadEntries(env, list, fetchImpl);
+  if (!m.v) return { none: true, why: "list", err: m.err || "", search: SANC_SEARCH };
   const idx = m.v;
+  const ld = Date.parse(idx.listDate || "");
+  const stale = !!ld && Date.now() - ld > 21 * 864e5;
   return {
-    list: { date: idx.listDate || "", fetched: idx.fetched || "", n: idx.n, stale: !!m.stale },
+    list: { date: idx.listDate || "", fetched: idx.fetched || "", n: idx.n, stale },
     checkedAt: (/* @__PURE__ */ new Date()).toISOString(),
     results: list.map((x) => {
       const hits = searchIndex(idx, x.name, x);
@@ -6206,7 +6150,7 @@ async function areaCheck(env, pcIn, fetchImpl) {
 
 // src/bbpc.js
 var FIELDS2 = ["gig", "u300", "u100", "sf", "nod"];
-var MEMO2 = /* @__PURE__ */ new Map();
+var MEMO = /* @__PURE__ */ new Map();
 var ALL = null;
 async function decodeAll(b64) {
   const bin = atob(String(b64 || "").replace(/\s+/g, ""));
@@ -6241,7 +6185,7 @@ function districtFrom(txt, d) {
 }
 async function bbDistrict(env, d) {
   if (!env.AD || !d) return null;
-  if (MEMO2.has(d)) return MEMO2.get(d);
+  if (MEMO.has(d)) return MEMO.get(d);
   let v = null;
   try {
     const s = await env.AD.get("bbpc:" + d);
@@ -6260,7 +6204,7 @@ async function bbDistrict(env, d) {
       }
     }
   }
-  if (v) MEMO2.set(d, v);
+  if (v) MEMO.set(d, v);
   return v;
 }
 function asObj(r) {

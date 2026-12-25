@@ -1,0 +1,34 @@
+name: Refresh sanctions list
+on:
+  push:
+    paths:
+      - tools/sanctions/build.mjs
+      - data-worker/src/sanctions.js
+      - .github/workflows/sanctions-list.yml
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours; files change only when the FCDO changes the list
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sanctions-list
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download the UK Sanctions List (FCDO) and build our copy
+        run: node tools/sanctions/build.mjs
+      - run: |
+          git config user.name "sanctions-list bot"
+          git config user.email "sanctions-list@users.noreply.github.com"
+          git add site-data/sanctions
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Sanctions list: refreshed from the FCDO's UK Sanctions List"
+          git pull --rebase
+          git push
