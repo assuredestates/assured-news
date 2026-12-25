@@ -959,9 +959,13 @@ def fnum(x):
 
 
 def is_total(r):
-    for k in ("breakdown_topic", "breakdown"):
-        if k in r and (r.get(k) or "").strip() not in ("", "Total"): return False
+    if "breakdown_topic" in r and (r.get("breakdown_topic") or "").strip() not in ("", "Total", "All pupils"): return False
+    if "breakdown" in r and (r.get("breakdown") or "").strip() not in ("", "Total"): return False
     return True
+
+
+# Schools compared with: state mainstream schools only (not independent, special or alternative provision).
+NOT_POOL = re.compile(r"independent|special|alternative|pupil referral|hospital|college|non-maintained", re.I)
 
 
 def year_label(tp):
@@ -1000,18 +1004,20 @@ def results(dset):
             e5, a8 = fnum(r.get("engmath_95_percent")), fnum(r.get("attainment8_average"))
             if not u or e5 is None: continue
             tp = r.get("time_period") or ""
-            if u not in best or tp > best[u][0]: best[u] = (tp, e5, a8)
+            pool = not NOT_POOL.search(r.get("establishment_type_group") or "")
+            if u not in best or tp > best[u][0]: best[u] = (tp, e5, a8, pool)
         if INSPECT: print("KS4 values:", {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in seen.items()})
         if best:
             latest = max(v[0] for v in best.values())
             cur = {u: v for u, v in best.items() if v[0] == latest}
-            pe = place_of([v[1] for v in cur.values()])
-            for u, (tp, e5, a8) in cur.items():
+            pe = place_of([v[1] for v in cur.values() if v[3]])
+            for u, (tp, e5, a8, pool) in cur.items():
                 if u in ours:
-                    o = {"k": 4, "e5": round(e5), "p": pe(e5)}
+                    o = {"k": 4, "e5": round(e5)}
+                    if pool: o["p"] = pe(e5)
                     if a8 is not None: o["a8"] = round(a8, 1)
                     out[u] = o
-            meta["ks4"] = {"y": year_label(latest), "n": len(cur)}
+            meta["ks4"] = {"y": year_label(latest), "n": sum(1 for v in cur.values() if v[3])}
             print("KS4", latest, "schools in England:", len(cur), "ours:", sum(1 for u in cur if u in ours))
     except Exception as e:
         print("KS4 FAILED:", str(e)[:200])
