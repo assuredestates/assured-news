@@ -318,8 +318,9 @@ export default {
       const ef = /^\/estate-agent-fees-([a-z0-9-]+)$/.exec(p);
       if (ef) {
         const town = index.towns.find((t) => t.slug === ef[1]);
-        // Solihull keeps its hand-written guide (/guides/estate-agent-fees-solihull-compared).
-        if (!town || town.slug === "solihull") return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
+        // Solihull keeps its hand-written guide, so its address points there (Google found it through an old link).
+        if (ef[1] === "solihull") return redirect("/guides/estate-agent-fees-solihull-compared");
+        if (!town) return env.SITE ? env.SITE.fetch(req) : respond(env, req, notFoundPage());
         const t = await data(env, `town/${town.slug}.json`);
         const has = new Set(index.districts.map((d) => d.d));
         const live = await market(env, ctx, req, t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d), false);
