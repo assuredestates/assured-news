@@ -761,8 +761,8 @@ async function guidesPage(env, req) {
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["Property news", "/news"], ["Local guides", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
 ${arts.length ? guideCards(arts, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
-<p style="margin:0 0 40px">Looking for more? We also have <a href="/guides">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
-  return render(env, req, "Local property guides for Staffordshire and the Midlands | Assured Estates", main, {
+<p style="margin:0 0 40px">Looking for more? We also have <a href="/guides/">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
+  return render(env, req, "Local property guides for Staffordshire and the Midlands", main, {
     path: "/news/guides",
     nx: "nx",
     desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the Midlands: prices, timings, costs and checks.",
@@ -812,9 +812,9 @@ async function editionPage(env, req, id) {
   const eds = await published(env);
   const i = eds.findIndex((r) => r.id === id);
   const pubIso = new Date(row.published_at).toISOString();
-  return render(env, req, `${row.ed.title} | Property news | Assured Estates`, editionHtml(row, eds[i + 1], eds[i - 1]), {
+  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, eds[i + 1], eds[i - 1]), {
     path: "/news/" + id,
-    desc: row.ed.summary,
+    desc: ((s) => s.length <= 160 ? s : s.slice(0, 160).lastIndexOf(". ") > 80 ? s.slice(0, s.slice(0, 160).lastIndexOf(". ") + 1) : s.slice(0, s.slice(0, 160).lastIndexOf(" ")) + "\u2026")(String(row.ed.summary || "")),
     article: true,
     tailJs: RATE_JS,
     ld: {
