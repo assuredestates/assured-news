@@ -11,7 +11,7 @@
 // photo of a man with a phone on /how-we-market, and three "for wherever". They go in like this:
 //   /how-we-market    tablet-room   takes the place of the phone-and-laptop photo beside "Listed where buyers search"
 //   /how-we-market    floor-plan    takes the place of the drawing-desk photo beside "A floor plan, measured and drawn"
-//   /instant-valuation kitchen-table above "Get a figure you can rely on" (the in-person valuation)
+//   /instant-valuation kitchen-table above "Get a figure you can rely on" (swapped 25 Dec 2026 for a real street photo)
 //   /guides/what-to-check-at-a-viewing  back-doors  above "Outside"
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
 // from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
@@ -47,6 +47,13 @@ function vwImg(k, sizes, pos) {
   return '<img src="' + u(mid) + '" srcset="' + ws.map((w) => u(w) + " " + w + "w").join(", ") + '" sizes="' + sizes + '" alt="' + VW_ALT[k]
     + '" width="' + sz[0] + '" height="' + sz[1] + '" loading="lazy" decoding="async" style="object-position:' + pos + '">';
 }
+// A real photo hosted by Unsplash (free licence, no credit shown), same picture sizes as the rest of the site.
+const VW_STREET = "1773665230660-161c58f76c5f";
+function vwUns(id, alt, sizes, pos) {
+  const u = (w) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + Math.round(w * 9 / 16) + "&q=72";
+  return '<img src="' + u(1024) + '" srcset="' + [640, 1024, 1536].map((w) => u(w) + " " + w + "w").join(", ") + '" sizes="' + sizes + '" alt="' + alt
+    + '" width="1536" height="864" loading="lazy" decoding="async" style="object-position:' + pos + '">';
+}
 function vwFig(cls, k, sizes, pos) { return '<figure class="vw-pic ' + cls + '">' + vwImg(k, sizes, pos) + "</figure>"; }
 
 // [anchor, "before" or "after", html]. The anchor must be on the page exactly once, or the page is left alone.
@@ -66,8 +73,10 @@ const VW_PAGES = {
     vwImg("tablet-room", "(max-width: 900px) 94vw, 620px", "38% 50%")],
     ['<img src="https://images.unsplash.com/photo-1610650394144-a778795cf585?', "swap-img",
     vwImg("floor-plan", "(max-width: 900px) 94vw, 620px", "52% 50%")]],
+  // kitchen-table was here until 25 Dec 2026: the owner asked for "the woman talking to couple" to go (thread
+  // "Swap photo on instant valuation page"), so this is now a real photo of a red-brick street (Unsplash licence).
   "/instant-valuation": [['<h2 id="iv3">Get a figure you can rely on</h2>', "before",
-    VW_CSS + vwFig("vw-in", "kitchen-table", "(max-width: 900px) 100vw, 760px", "50% 40%")]],
+    VW_CSS + '<figure class="vw-pic vw-in">' + vwUns(VW_STREET, "A street of red-brick houses with cars parked outside", "(max-width: 900px) 100vw, 760px", "50% 55%") + "</figure>"]],
   "/guides/what-to-check-at-a-viewing": [['<h2 id="s2">Outside</h2>', "before",
     VW_CSS + vwFig("vw-g", "back-doors", "(max-width: 900px) 100vw, 760px", "50% 35%")]]
 };
