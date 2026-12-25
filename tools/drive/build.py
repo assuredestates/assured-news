@@ -6,7 +6,8 @@
       b = minutes to Birmingham city centre (New Street station), a = minutes to Birmingham Airport,
       m = minutes to the nearest motorway junction, then that junction's name. "d" is the district's middle sector.
 
-Roads: OpenStreetMap (West Midlands extract from Geofabrik), (c) OpenStreetMap contributors, Open Database Licence.
+Roads: OpenStreetMap (Geofabrik extracts for West Midlands, Staffordshire, Warwickshire, Worcestershire, Shropshire,
+Derbyshire and Cheshire, joined), (c) OpenStreetMap contributors, Open Database Licence.
 Routing: OSRM's car profile, running in the workflow on http://127.0.0.1:5000. Times assume clear roads (no traffic).
 Postcode positions: Ordnance Survey Code-Point Open, Open Government Licence (contains OS data (c) Crown copyright).
 

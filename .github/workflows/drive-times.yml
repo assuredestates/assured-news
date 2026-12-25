@@ -19,8 +19,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install osmium pyproj
-      - name: Download West Midlands roads (OpenStreetMap, Geofabrik)
-        run: curl -sSfL -o /tmp/wm.osm.pbf https://download.geofabrik.de/europe/united-kingdom/england/west-midlands-latest.osm.pbf && ls -la /tmp/wm.osm.pbf
+      - name: Download roads for the counties we cover and their neighbours (OpenStreetMap, Geofabrik) and join them
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          for c in west-midlands staffordshire warwickshire worcestershire shropshire derbyshire cheshire; do
+            curl -sSfL --retry 3 -o /tmp/osm-$c.osm.pbf https://download.geofabrik.de/europe/united-kingdom/england/$c-latest.osm.pbf
+          done
+          ls -la /tmp/osm-*.osm.pbf
+          osmium merge /tmp/osm-*.osm.pbf -o /tmp/wm.osm.pbf --overwrite && ls -la /tmp/wm.osm.pbf
       - name: Build the OSRM car routing graph
         run: |
           docker run --rm -v /tmp:/data ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-extract -p /opt/car.lua /data/wm.osm.pbf
