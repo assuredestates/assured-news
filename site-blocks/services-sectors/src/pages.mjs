@@ -93,7 +93,7 @@ export const SECTORS = {
       ["/developers-and-land", "Development sites", "Builders and developers, for sites with or without planning.", ["Estate agency", "Auction"]],
       ["/guides/selling-land-without-planning", "Plots and garden land", "Self-builders and small builders.", ["Estate agency", "Auction"]],
       ["/developers-and-land", "Buildings to convert", "Developers: barns, offices, shops with uppers and large houses.", ["Estate agency", "Auction"]],
-      [null, "Farmland, paddocks and smallholdings", "We are building this service now. Talk to us if you have land to sell.", ["Coming soon"]],
+      ["/farms-and-land", "Farmland, paddocks and smallholdings", "Fields, paddocks and homes with land. Each one is valued by a qualified rural valuer.", ["Estate agency", "Auction"]],
     ] },
   ],
   dont: {

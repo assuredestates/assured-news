@@ -12,4 +12,4 @@ It also adds "Our services" and "Sustainability (ESG)" to the Contact menu (afte
 footer Resources list, and the three pages to /sitemap.xml.
 
 Wording rules: only services we really offer; no track record or "specialist" claims; no carbon claims; never name rivals;
-farmland card says "Coming soon" until /farms-and-land is live (then give it that link).
+farmland card links to /farms-and-land (live since 25 Dec 2026).
