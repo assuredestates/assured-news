@@ -6,6 +6,8 @@
 //   /ae-data/address/find?q=&pc=     address suggestions while typing (Ideal Postcodes, free)
 //   /ae-data/address/get?id=         the full address for a picked suggestion (one Ideal Postcodes lookup)
 //   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
+//   /ae-data/drive/street?d=&s=, /ae-data/drive?p=  drive times (clear roads) to Birmingham, the airport and the nearest motorway (drive.js)
+//   /ae-data/epc/commercial?pc=&a=  a commercial building's energy rating (non-domestic EPC), shown to the visitor, not kept
 //   /ae-data/epc/street?d=&s=        counts of energy ratings on one of our street pages
 //   /ae-data/broadband?p=<page>      Ofcom broadband speeds for a town, neighbourhood or postcode report page
 //   /ae-data/crime?p=<page>          police recorded crime within a mile of a town, neighbourhood or district centre
@@ -90,7 +92,8 @@ import { googleReviews } from "./reviews.js";
 import { getRates } from "./rates.js";
 import { evFor } from "./ev.js";
 import { suggest, resolve } from "./address.js";
-import { home, streetCounts, cleanDistrict } from "./epc.js";
+import { home, streetCounts, cleanDistrict, commercial } from "./epc.js";
+import { driveForStreet, driveForPlace } from "./drive.js";
 import { lhaAll, ltTown, hmoForHome, lhaForPostcode, roomsFor, rentEstimate } from "./lettings.js";
 import { soldForHome } from "./soldhome.js";
 import { areaCheck, pcPoint } from "./areacheck.js";
@@ -107,7 +110,7 @@ function hashText(t) {
 }
 import { placeTotals } from "./broadband.js";
 
-export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor", "bbpc", "planapps", "glance", "buycalc"];
+export const PARTS = ["rates", "address", "epc", "street", "broadband", "crime", "schools", "flood", "book", "planning", "transport", "ctax", "comrents", "reviews", "air", "ev", "mcrates", "topics", "connect", "nhs", "census", "noise", "places", "childcare", "bus", "ae", "food", "brownfield", "surface", "greenbelt", "sqf", "tenure", "hmo", "lettings", "history", "areacheck", "rooms", "investor", "bbpc", "planapps", "glance", "buycalc", "comtools", "results", "drive"];
 
 // Where the "book a valuation visit" buttons go: our own /book-a-valuation page once its calendar embed is set
 // (BOOK_EMBED), otherwise Google's public booking page (BOOK_URL), otherwise nowhere (no buttons).
@@ -215,6 +218,13 @@ async function handle(request, env, ctx) {
     return json(await home(env, { pc: q("pc"), a: q("a"), u: q("u") }));
   }
 
+  if (path === "/ae-data/epc/commercial") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!(await allowance(request, "epcnd", 30))) return json({ none: true, why: "limit" }, 429);
+    if (!env.EPC_TOKEN) return json({ none: true, why: "off" });
+    return json(await commercial(env, { pc: q("pc"), a: q("a") }));
+  }
+
   if (path === "/ae-data/epc/street") {
     const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
     if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
@@ -263,6 +273,21 @@ async function handle(request, env, ctx) {
     if (!info) return json({ none: true }, 404, 3600);
     const v = await floodForStreet(env, d, info.name, info.postcodes);
     return json(v, 200, v.none ? 600 : 1800);
+  }
+
+  if (path === "/ae-data/drive/street") {
+    const d = cleanDistrict(q("d")), s = q("s").toLowerCase();
+    if (!d || !/^[a-z0-9-]{2,80}$/.test(s)) return json({ none: true }, 400);
+    const info = await streetInfo(env, d, s);
+    if (!info) return json({ none: true }, 404, 3600);
+    const v = await driveForStreet(env, d, info.name, info.postcodes);
+    return json(v, 200, v.none ? 600 : 86400);
+  }
+  if (path === "/ae-data/drive") {
+    const place = await placeForPath(env, q("p"));
+    if (!place) return json({ none: true }, 404, 3600);
+    const v = await driveForPlace(env, place);
+    return json(v, 200, v.none ? 600 : 86400);
   }
 
   if (path === "/ae-data/planning/street" || path === "/ae-data/transport/street") {

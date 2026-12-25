@@ -6,7 +6,7 @@
 import { fetchWithTimeout, kvGet, kvPut, isFresh } from "./util.js";
 import { dataJson } from "./sitedata.js";
 import { surfaceAt } from "./surface.js";
-import { POLICE, countCrimes, monthsBack } from "./area.js";
+import { POLICE, countCrimes, monthsBack, withResults } from "./area.js";
 import { splitPostcode } from "./soldhome.js";
 
 const PIO = "https://api.postcodes.io";
@@ -103,5 +103,7 @@ export async function areaCheck(env, pcIn, fetchImpl) {
   if (!flood && !files.some(Boolean)) return { none: true, why: "outside", pc: p.pc };
   const [crime, sw] = await Promise.all([crimeAt(env, p.pc, pt, fetchImpl), surfaceKept(env, p.pc, pt, fetchImpl)]);
   const rs = flood && flood.pcs ? flood.pcs[p.pc] || [0, 0, 0, 0] : null;
-  return { pc: p.pc, council: pt.la, rivers: rs, surface: sw, schools: nearestSchools(files, pt), crime, floodBuilt: flood && flood.built };
+  const schools = nearestSchools(files, pt);
+  const ry = await withResults(env, schools.primary.concat(schools.secondary), fetchImpl);
+  return Object.assign({ pc: p.pc, council: pt.la, rivers: rs, surface: sw, schools, crime, floodBuilt: flood && flood.built }, ry ? { ry } : {});
 }
