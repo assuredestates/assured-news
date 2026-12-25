@@ -15,12 +15,14 @@
       (NHS Organisation Data Service epraccur/egdpprac, Open Government Licence; postcodes.io, ONS Postcode Directory)
   site-data/area/childcare.json           nurseries and pre-schools (group settings only, no childminders) with their
       latest Ofsted result (Ofsted childcare providers and inspections, twice a year, Open Government Licence)
+  site-data/area/results.json             GCSE and SATs results per state school, by URN, with its place in England
+      (Department for Education performance tables via explore-education-statistics, Open Government Licence)
   site-data/area/places.json              supermarkets, pharmacies, pubs and named parks
       (OpenStreetMap county extracts from Geofabrik, (c) OpenStreetMap contributors, Open Database Licence; needs
       `pip install osmium`; see site-data/area/PLACES-LICENCE.md)
 
 Only postcode districts listed in site-data/reports/index.json are written.
-  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places] [bus] [food] [surface]
+  python3 tools/area-data/build.py [--inspect] [schools] [flood] [stations] [ofsted] [air] [nhs] [childcare] [places] [bus] [food] [surface] [results]
 """
 import csv, io, json, os, re, sys, time, zipfile, datetime, urllib.error, urllib.parse, urllib.request
 
@@ -923,6 +925,135 @@ def surface(dset):
         print("values of", k, ":", sorted(c.items(), key=lambda x: -x[1])[:12])
     return False
 
+
+# ---------- Exam results (DfE performance tables) ----------
+# Key stage 4 (GCSEs) and key stage 2 (SATs) results for each state school we list, from the Department for Education's
+# explore-education-statistics API (Open Government Licence). Written to site-data/area/results.json by URN, with each
+# school's place among all schools in England that have a result ("p" = share of schools with a lower figure).
+EES = "https://api.education.gov.uk/statistics/v1/data-sets/%s/csv"
+KS4_SET = "19e39901-a96c-be76-b9c2-6af54ae076d2"   # Key stage 4 institution level - Performance ("Performance tables schools data")
+KS2_SET = "019afee4-e5d0-72f9-9a8f-d7a1a56eac1d"   # Key stage 2 institution level - Schools (performance)
+
+
+def ees_rows(set_id, label):
+    raw = get(EES % set_id, timeout=900)
+    if raw[:2] == b"\x1f\x8b":
+        import gzip
+        raw = gzip.decompress(raw)
+    elif raw[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(raw))
+        name = max((n for n in z.namelist() if n.lower().endswith(".csv")), key=lambda n: z.getinfo(n).file_size)
+        raw = z.read(name)
+    print(label, "bytes:", len(raw))
+    rd = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    print(label, "columns:", rd.fieldnames)
+    return rd
+
+
+def fnum(x):
+    try:
+        v = float(str(x).replace(",", "").strip())
+        return v if v == v else None
+    except Exception:
+        return None
+
+
+def is_total(r):
+    for k in ("breakdown_topic", "breakdown"):
+        if k in r and (r.get(k) or "").strip() not in ("", "Total"): return False
+    return True
+
+
+def year_label(tp):
+    tp = str(tp or "").strip()
+    return tp[:4] + "/" + tp[4:] if re.fullmatch(r"\d{6}", tp) else tp
+
+
+def place_of(vals):
+    vals = sorted(vals)
+    def p(x):
+        import bisect
+        return round(100 * bisect.bisect_left(vals, x) / len(vals)) if vals else None
+    return p
+
+
+def results(dset):
+    ours = set()
+    for d in dset:
+        f = os.path.join(OUT, "schools", d + ".json")
+        if os.path.exists(f):
+            for s in json.load(open(f)).get("schools", []):
+                if s.get("u"): ours.add(str(s["u"]))
+    print("schools of ours:", len(ours))
+    out, meta = {}, {}
+    # Key stage 4: share getting grade 5 or above in English and maths, and the Attainment 8 average.
+    try:
+        best = {}
+        shown, seen = 0, {}
+        for r in ees_rows(KS4_SET, "KS4"):
+            if INSPECT and shown < 3: print("KS4 row:", {k: (v[:40] if isinstance(v, str) else v) for k, v in r.items()}); shown += 1
+            if INSPECT:
+                for k in ("geographic_level", "breakdown_topic", "breakdown", "time_period", "establishment_type_group", "version"):
+                    if k in r: seen.setdefault(k, {}); seen[k][r[k]] = seen[k].get(r[k], 0) + 1
+            if (r.get("geographic_level") or "School") != "School" or not is_total(r): continue
+            u = (r.get("school_urn") or "").strip()
+            e5, a8 = fnum(r.get("engmath_95_percent")), fnum(r.get("attainment8_average"))
+            if not u or e5 is None: continue
+            tp = r.get("time_period") or ""
+            if u not in best or tp > best[u][0]: best[u] = (tp, e5, a8)
+        if INSPECT: print("KS4 values:", {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in seen.items()})
+        if best:
+            latest = max(v[0] for v in best.values())
+            cur = {u: v for u, v in best.items() if v[0] == latest}
+            pe = place_of([v[1] for v in cur.values()])
+            for u, (tp, e5, a8) in cur.items():
+                if u in ours:
+                    o = {"k": 4, "e5": round(e5), "p": pe(e5)}
+                    if a8 is not None: o["a8"] = round(a8, 1)
+                    out[u] = o
+            meta["ks4"] = {"y": year_label(latest), "n": len(cur)}
+            print("KS4", latest, "schools in England:", len(cur), "ours:", sum(1 for u in cur if u in ours))
+    except Exception as e:
+        print("KS4 FAILED:", str(e)[:200])
+    # Key stage 2: share meeting the expected standard in reading, writing and maths (and the higher standard).
+    try:
+        best = {}
+        shown, seen = 0, {}
+        for r in ees_rows(KS2_SET, "KS2"):
+            if INSPECT and shown < 3: print("KS2 row:", {k: (v[:40] if isinstance(v, str) else v) for k, v in r.items()}); shown += 1
+            if INSPECT:
+                for k in ("geographic_level", "breakdown_topic", "breakdown", "subject", "time_period", "version"):
+                    if k in r: seen.setdefault(k, {}); seen[k][r[k]] = seen[k].get(r[k], 0) + 1
+            if (r.get("geographic_level") or "School") != "School" or not is_total(r): continue
+            if (r.get("subject") or "").strip().lower() != "reading, writing and maths": continue
+            u = (r.get("school_urn") or "").strip()
+            ex, hi = fnum(r.get("expected_standard_pupil_percent")), fnum(r.get("higher_standard_pupil_percent"))
+            if not u or ex is None: continue
+            tp = r.get("time_period") or ""
+            if u not in best or tp > best[u][0]: best[u] = (tp, ex, hi)
+        if INSPECT: print("KS2 values:", {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in seen.items()})
+        if best:
+            latest = max(v[0] for v in best.values())
+            cur = {u: v for u, v in best.items() if v[0] == latest}
+            pe = place_of([v[1] for v in cur.values()])
+            for u, (tp, ex, hi) in cur.items():
+                if u in ours and u not in out:
+                    o = {"k": 2, "ex": round(ex), "p": pe(ex)}
+                    if hi is not None: o["hi"] = round(hi)
+                    out[u] = o
+            meta["ks2"] = {"y": year_label(latest), "n": len(cur)}
+            print("KS2", latest, "schools in England:", len(cur), "ours:", sum(1 for u in cur if u in ours))
+    except Exception as e:
+        print("KS2 FAILED:", str(e)[:200])
+    if not out:
+        print("NO RESULTS"); return False
+    obj = dict(meta, built=datetime.date.today().isoformat(), src="dfe", r=out)
+    with open(os.path.join(OUT, "results.json"), "w") as f:
+        json.dump(obj, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+    print("results written:", len(out))
+    return True
+
+
 if __name__ == "__main__":
     ds = districts()
     print("districts:", len(ds))
@@ -938,5 +1069,6 @@ if __name__ == "__main__":
     ok9 = bus() if not only or "bus" in only else False
     ok10 = food(ds) if not only or "food" in only else False
     ok11 = surface(ds) if "surface" in only else False  # inspect only for now
-    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8 or ok9 or ok10):
+    ok12 = results(ds) if not only or "results" in only else False
+    if not (ok1 or ok2 or ok3 or ok4 or ok5 or ok6 or ok7 or ok8 or ok9 or ok10 or ok12):
         sys.exit(1)
