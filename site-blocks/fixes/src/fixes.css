@@ -81,3 +81,9 @@ body:has(section.gf-band) main .wrap:has(>.cta:only-child>a.btn[href="/sell#form
 
 /* 19. The staff login link is not shown on the public auction pages. Staff open /auctions/admin. */
 .au-staff{display:none}
+
+/* Footer: two-column layout overflowed sideways between 1240 and 1320px (21 Dec 2026) */
+@media (min-width:1240px) and (max-width:1339px){
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#fx-f1) .aef-top{grid-template-columns:280px minmax(0,1fr)!important;gap:32px!important}
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2):not(#fx-f1) .aef-cols{gap:18px!important;min-width:0!important}
+}
