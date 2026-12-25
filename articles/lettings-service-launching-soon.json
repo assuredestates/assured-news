@@ -1,0 +1,56 @@
+{
+ "slug": "lettings-service-launching-soon",
+ "kind": "company",
+ "topics": [
+  "landlords"
+ ],
+ "title": "Our lettings service is launching soon",
+ "description": "Assured Estates is opening a lettings service for landlords in Staffordshire and the Midlands. We are not taking on rental homes yet: register your interest.",
+ "summary": "We are getting ready to open a lettings service for landlords across Staffordshire and the Midlands. We are not taking on rental properties yet, but you can register your interest now and we will tell you the day we open.",
+ "category": "Lettings",
+ "sections": [
+  {
+   "heading": "What we are planning",
+   "blocks": [
+    {
+     "p": "When we open, we plan to offer three services: finding a tenant, rent collection and full management. As with our sales fees, every lettings fee will be published with VAT included before you sign anything."
+    }
+   ]
+  },
+  {
+   "heading": "Help with the landlord database now",
+   "blocks": [
+    {
+     "p": "Landlords with rented homes in our region must add themselves and each property to the government's new landlord database by 14 March 2027. Our free guide explains how it works and what you will pay, and you can ask us questions on WhatsApp on 0121 815 0208 at no cost."
+    }
+   ]
+  },
+  {
+   "heading": "Register your interest",
+   "blocks": [
+    {
+     "p": "Tell us where your property is and what would help you most on our [lettings page](/lettings), and we will contact you when the service opens. In the meantime, our [rental valuation](/lettings/rental-valuation) and [landlord guides](/lettings/guides) are free to use."
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "title": "Lettings: register your interest",
+   "href": "/lettings"
+  },
+  {
+   "title": "Landlord guides",
+   "href": "/lettings/guides"
+  },
+  {
+   "title": "Rental valuation",
+   "href": "/lettings/rental-valuation"
+  },
+  {
+   "title": "Landlords and investors",
+   "href": "/landlords-and-investors"
+  }
+ ],
+ "publish_now": true
+}
