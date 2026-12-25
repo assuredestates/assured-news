@@ -179,8 +179,9 @@
       "@media (max-width:640px){section.ae-ltc{margin-top:44px;padding:0 18px}}",
       "@media (max-width:560px){.ae-ltc-in{padding:24px 18px}.ae-ltf{grid-template-columns:minmax(0,1fr)}.ae-ltf .aec-b{width:100%;white-space:normal}}",
       ".ae-tb small.ae-sch-x{display:block;font-size:13px;line-height:1.45;color:#5b6570;margin-top:3px;font-weight:400}",
-      ".ae-ct .ae-src{max-width:none}.ae-ctg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 4px;text-align:left}.ae-ctk{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:18px}.ae-ctk .ae-acf div{flex:1 1 100%}.ae-ctk .ae-acf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}.ae-ctk .ae-acf label small{font-weight:400;color:#5C6067}.ae-ct-er,.ae-ct-rr{margin-top:12px}.ae-ctk .ae-vc{background:#FBF7F2}.ae-ndl{display:grid;gap:10px}.ae-ndc .ae-vc-h{text-transform:none;letter-spacing:0;font-size:15px;color:#23262B}.ae-ndc .ae-vc-h .ae-bdg{margin-left:auto}",
-      "@media (max-width:860px){.ae-ctg{grid-template-columns:minmax(0,1fr)}}",
+      ".ae-rts.ae-drv{grid-template-columns:repeat(3,minmax(0,1fr))}.ae-drv .ae-rt{padding:14px 16px}.ae-drv .ae-vc-big{font-size:30px}.ae-drv p.ae-vc-sub:not(#ae-x){margin:2px 0 0}@media (max-width:640px){.ae-rts.ae-drv{grid-template-columns:minmax(0,1fr);gap:8px}.ae-drv .ae-rt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:12px;align-items:center}.ae-drv .ae-rt .ae-ic{margin:0;grid-row:1 / span 2}.ae-drv p.ae-rt-k:not(#ae-x){margin:0}.ae-drv .ae-vc-big{grid-column:3;grid-row:1 / span 2;font-size:26px;white-space:nowrap}.ae-drv p.ae-vc-sub:not(#ae-x){grid-column:2;grid-row:2}}",
+      ".ae-cmt .ae-src{max-width:none}.ae-cmtg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 4px;text-align:left}.ae-cmtk{background:#fff;border:1px solid #E2DDD6;border-radius:14px;padding:18px}.ae-cmtk .ae-acf div{flex:1 1 100%}.ae-cmtk .ae-acf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9C4BC;border-radius:8px;background:#fff;color:#23262B}.ae-cmtk .ae-acf label small{font-weight:400;color:#5C6067}.ae-cmt-er,.ae-cmt-rr{margin-top:12px}.ae-cmtk .ae-vc{background:#FBF7F2}.ae-ndl{display:grid;gap:10px}.ae-ndc .ae-vc-h{text-transform:none;letter-spacing:0;font-size:15px;color:#23262B}.ae-ndc .ae-vc-h .ae-bdg{margin-left:auto}",
+      "@media (max-width:860px){.ae-cmtg{grid-template-columns:minmax(0,1fr)}}",
       ".ae-gl{background:#23262B;color:#fff;border-radius:16px;padding:22px 22px 16px;margin:0 0 34px}.ae-gl-k{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F7A35C;margin:0 0 14px}",
       ".ae-gl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}.ae-gl-t:not(#ae-x){display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-content:start;background:#2F343B;border:1px solid #3A4048;border-radius:12px;padding:14px;color:#fff;text-decoration:none;transition:background .15s,transform .15s}.ae-gl-t[hidden]{display:none!important}",
       ".ae-gl-t:not(#ae-x):hover{background:#383E46;transform:translateY(-2px)}.ae-gl-t:focus-visible{outline:3px solid #F47B20;outline-offset:2px}.ae-gl-t .ae-ic{background:rgba(244,123,32,.16);color:#F7A35C;width:28px;height:28px;flex-basis:28px;margin:0}.ae-gl-t .ae-ic svg{width:17px;height:17px}",
@@ -533,8 +534,8 @@
   function resLine(x, ry, short) {
     if (!x || !on("results")) return "";
     ry = ry || {};
-    var place = x.p != null ? (short ? " (higher than " + x.p + "% of state schools in England)" : ", higher than " + x.p + "% of state schools in England") : "";
-    if (x.k === 4 && x.e5 != null) return "GCSEs" + (ry.ks4 ? " " + esc(ry.ks4) : "") + ": " + x.e5 + "% got grade 5 or above in English and maths" + place;
+    var place = x.p != null ? ", higher than " + x.p + "% of state schools in England" : "";
+    if (x.k === 4 && x.e5 != null) return "GCSEs" + (ry.ks4 ? " " + esc(ry.ks4) : "") + ": " + x.e5 + (short ? "% got grade 5+ in English and maths" : "% got grade 5 or above in English and maths") + place;
     if (x.k === 2 && x.ex != null) return "SATs" + (ry.ks2 ? " " + esc(ry.ks2) : "") + ": " + x.ex + "% met the expected standard in reading, writing and maths" + place;
     return "";
   }
@@ -588,7 +589,7 @@
       if (c.Special) parts.push(c.Special + " special");
       var h = "<p>There are <b>" + r.n + " schools</b> in " + esc(r.name) + (parts.length ? ": " + parts.join(", ") : "") + ".</p>";
       function row(s) {
-        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a>" + (resLine(s.x, r.ry) ? '<small class="ae-sch-x">' + resLine(s.x, r.ry, true) + "</small>" : "") + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
+        return "<tr><td><a href=\"https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/" + encodeURIComponent(s.u) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.n) + "</a>" + (resLine(s.x, r.ry) ? '<small class="ae-sch-x">' + dot(resLvl(s.x)) + resLine(s.x, r.ry, true) + "</small>" : "") + "</td><td>" + esc(schoolKind(s)) + "</td><td>" + esc(s.a || "") + "</td><td>" + (s.pu ? n0(s.pu) : "") + '</td><td class="ae-of">' + ofstedCell(s) + "</td></tr>";
       }
       var head = '<table class="ae-tb ae-sch rs-x"><thead><tr><th>School</th><th>Type</th><th>Ages</th><th>Pupils</th><th>Ofsted</th></tr></thead><tbody>';
       var first = r.schools.slice(0, 8), rest = r.schools.slice(8);
@@ -1559,7 +1560,7 @@
   // ---------- Commercial asking rents across our area (/commercial and /auctions/commercial) ----------
   function doComRents() {
     if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCrDone) return;
-    var after = PATH === "/commercial" ? D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    var after = PATH === "/commercial" ? D.querySelector("section.sx-sold") || D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
     if (!after) return;
     W.__aeCrDone = 1;
     getJson("/ae-data/comrents").then(function (v) {
@@ -1573,8 +1574,9 @@
       var box;
       if (PATH === "/commercial") {
         box = D.createElement("section");
-        box.className = "ae-d ae-crs";
-        box.innerHTML = '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
+        var sx = after.classList.contains("sx-sec");
+        box.className = (sx ? "sx-sec " : "") + "ae-d ae-crs";
+        box.innerHTML = sx ? '<div class="sx-in">' + h + "</div>" : '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>";
       } else {
         box = D.createElement("div");
         box.className = "au-card ae-d ae-crs";
@@ -1621,7 +1623,7 @@
     var lvl = c.band === "F" || c.band === "G" ? "b" : c.band === "E" ? "w" : "g";
     var h = '<div class="ae-vc ae-ndc"><div class="ae-vc-h">' + ndBadge(c.band) + "<span>" + esc(c.line || "This building") + "</span>" + badge(lvl === "b" ? "Can't be let as it is" : lvl === "w" ? "At the minimum" : "Meets the minimum", lvl) + "</div>";
     var bits = [];
-    if (c.rating != null) bits.push("asset rating " + c.rating);
+    if (c.rating != null) bits.push("Asset rating " + c.rating);
     if (c.area) bits.push(n0(c.area) + " m² (" + n0(c.area * 10.7639) + " sq ft)");
     if (c.use) bits.push(esc(c.use));
     if (bits.length) h += '<p class="ae-vc-sub">' + bits.join(" · ") + "</p>";
@@ -1632,34 +1634,34 @@
   }
   function doComTools() {
     if ((PATH !== "/commercial" && PATH !== "/auctions/commercial") || W.__aeCtDone) return;
-    var after = PATH === "/commercial" ? D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
+    var after = PATH === "/commercial" ? D.querySelector("section.sx-sold") || D.querySelector("main section.px-grey") : D.querySelector("main .au-card");
     if (!after) return;
     W.__aeCtDone = 1;
     css();
     var h = '<h2 id="commercial-checks">Check a commercial property</h2><p>Two quick checks before you buy, sell or let: the building\'s energy rating, and roughly what the business rates will be.</p>' +
-      '<div class="ae-ctg"><div class="ae-ctk"><div class="ae-vc-h">' + icon("bolt") + "<span>Energy rating</span></div>" +
-      '<form class="ae-acf ae-ct-e" novalidate><div><label for="ae-ct-pc">Postcode</label><input id="ae-ct-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example WS13 6EU"></div>' +
-      '<div><label for="ae-ct-a">Unit or building <small>(optional)</small></label><input id="ae-ct-a" maxlength="60" placeholder="For example Unit 4"></div><button type="submit">Check the rating</button></form>' +
-      '<p class="ae-ltm" role="alert" hidden></p><div class="ae-ct-er" aria-live="polite"></div>' +
+      '<div class="ae-cmtg"><div class="ae-cmtk"><div class="ae-vc-h">' + icon("bolt") + "<span>Energy rating</span></div>" +
+      '<form class="ae-acf ae-cmt-e" novalidate><div><label for="ae-cmt-pc">Postcode</label><input id="ae-cmt-pc" autocomplete="postal-code" autocapitalize="characters" maxlength="9" placeholder="For example WS13 6EU"></div>' +
+      '<div><label for="ae-cmt-a">Unit or building <small>(optional)</small></label><input id="ae-cmt-a" maxlength="60" placeholder="For example Unit 4"></div><button type="submit">Check the rating</button></form>' +
+      '<p class="ae-ltm" role="alert" hidden></p><div class="ae-cmt-er" aria-live="polite"></div>' +
       '<p class="ae-src">From the government\'s energy certificate register for commercial buildings. We look it up when you ask and don\'t keep it.</p></div>' +
-      '<div class="ae-ctk"><div class="ae-vc-h">' + icon("pound") + "<span>Business rates " + RATES_YEAR + "</span></div>" +
-      '<form class="ae-acf ae-ct-r" novalidate><div><label for="ae-ct-rv">Rateable value (£)</label><input id="ae-ct-rv" inputmode="numeric" maxlength="11" placeholder="For example 14,500"></div>' +
-      '<div><label for="ae-ct-k">What is it used for?</label><select id="ae-ct-k"><option value="0">Office, industrial or other</option><option value="1">Shop, café, pub, restaurant, hotel, gym or similar</option></select></div>' +
-      '<div><label for="ae-ct-o">Is it the business\'s only property?</label><select id="ae-ct-o"><option value="1">Yes</option><option value="0">No</option></select></div>' +
-      '<button type="submit">Work it out</button></form><p class="ae-ltm" role="alert" hidden></p><div class="ae-ct-rr" aria-live="polite"></div>' +
+      '<div class="ae-cmtk"><div class="ae-vc-h">' + icon("pound") + "<span>Business rates " + RATES_YEAR + "</span></div>" +
+      '<form class="ae-acf ae-cmt-r" novalidate><div><label for="ae-cmt-rv">Rateable value (£)</label><input id="ae-cmt-rv" inputmode="numeric" maxlength="11" placeholder="For example 14,500"></div>' +
+      '<div><label for="ae-cmt-k">What is it used for?</label><select id="ae-cmt-k"><option value="0">Office, industrial or other</option><option value="1">Shop, café, pub, restaurant, hotel, gym or similar</option></select></div>' +
+      '<div><label for="ae-cmt-o">Is it the business\'s only property?</label><select id="ae-cmt-o"><option value="1">Yes</option><option value="0">No</option></select></div>' +
+      '<button type="submit">Work it out</button></form><p class="ae-ltm" role="alert" hidden></p><div class="ae-cmt-rr" aria-live="polite"></div>' +
       '<p class="ae-src">Find any property\'s rateable value on <a href="https://www.tax.service.gov.uk/business-rates-find/search" target="_blank" rel="noopener">GOV.UK</a>. ' +
       "This is an estimate before transitional relief and other reliefs (charity, empty buildings, the Supporting Small Business scheme). The council's bill is the final figure.</p></div></div>";
     var box;
-    if (PATH === "/commercial") { box = D.createElement("section"); box.className = "ae-d ae-ct"; box.innerHTML = '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>"; }
-    else { box = D.createElement("div"); box.className = "au-card ae-d ae-ct"; box.innerHTML = h; }
+    if (PATH === "/commercial") { box = D.createElement("section"); box.className = (after.classList.contains("sx-sec") ? "sx-sec " : "") + "ae-d ae-cmt"; box.innerHTML = after.classList.contains("sx-sec") ? '<div class="sx-in">' + h + "</div>" : '<div class="px-band"><div class="px-head"><div>' + h + "</div></div></div>"; }
+    else { box = D.createElement("div"); box.className = "au-card ae-d ae-cmt"; box.innerHTML = h; }
     var rents = D.querySelector(".ae-crs");
     var at = rents && rents.parentNode === after.parentNode ? rents : after;
     at.parentNode.insertBefore(box, at.nextSibling);
     // Energy rating
-    var fe = box.querySelector(".ae-ct-e"), me = fe.nextElementSibling, oe = box.querySelector(".ae-ct-er");
+    var fe = box.querySelector(".ae-cmt-e"), me = fe.nextElementSibling, oe = box.querySelector(".ae-cmt-er");
     fe.addEventListener("submit", function (e) {
       e.preventDefault();
-      var pc = box.querySelector("#ae-ct-pc").value.trim().toUpperCase(), a = box.querySelector("#ae-ct-a").value.trim();
+      var pc = box.querySelector("#ae-cmt-pc").value.trim().toUpperCase(), a = box.querySelector("#ae-cmt-a").value.trim();
       me.hidden = true;
       if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(pc)) { me.textContent = "Please enter the full postcode, for example WS13 6EU."; me.hidden = false; return; }
       oe.innerHTML = '<p class="ae-src">Checking&hellip;</p>';
@@ -1679,13 +1681,13 @@
       });
     });
     // Business rates
-    var fr = box.querySelector(".ae-ct-r"), mr = fr.nextElementSibling, or = box.querySelector(".ae-ct-rr");
+    var fr = box.querySelector(".ae-cmt-r"), mr = fr.nextElementSibling, or = box.querySelector(".ae-cmt-rr");
     fr.addEventListener("submit", function (e) {
       e.preventDefault();
-      var rv = parseFloat(box.querySelector("#ae-ct-rv").value.replace(/[£,\s]/g, ""));
+      var rv = parseFloat(box.querySelector("#ae-cmt-rv").value.replace(/[£,\s]/g, ""));
       mr.hidden = true;
       if (!(rv > 0 && rv < 1e8)) { mr.textContent = "Please enter the rateable value in pounds, for example 14,500."; mr.hidden = false; return; }
-      var rhl = box.querySelector("#ae-ct-k").value === "1", only = box.querySelector("#ae-ct-o").value === "1";
+      var rhl = box.querySelector("#ae-cmt-k").value === "1", only = box.querySelector("#ae-cmt-o").value === "1";
       var r = ratesFor(Math.round(rv), rhl, only);
       var big = r.net < 0.5 ? "£0" : pounds(r.net);
       var h = '<div class="ae-vc"><div class="ae-vc-big">' + big + " <small>a year</small></div>" +
@@ -2079,7 +2081,7 @@
       return '<div class="ae-rt">' + icon("car") + '<p class="ae-rt-k">' + label + '</p><div class="ae-vc-big">' + minsBig(n) + "</div>" + (note ? '<p class="ae-vc-sub">' + note + "</p>" : "") + "</div>";
     };
     var h = '<h2 id="drive-times">Drive times from ' + esc(from) + "</h2><p>How long the drive takes by car with clear roads. Allow longer at rush hour.</p>" +
-      '<div class="ae-rts">' + card("Birmingham city centre", v.city, "to New Street station") + card("Birmingham Airport", v.air, "") + card("Nearest motorway", v.mway, esc(v.j)) + "</div>";
+      '<div class="ae-rts ae-drv">' + card("Birmingham city centre", v.city, "to New Street station") + card("Birmingham Airport", v.air, "") + card("Nearest motorway", v.mway, esc(v.j)) + "</div>";
     return h + '<p class="ae-src">Worked out from OpenStreetMap road data with the OSRM route planner, from the middle of the postcode sector, so a single home may be a minute or two either way. Times assume no traffic. Road data © OpenStreetMap contributors, ODbL.</p>';
   }
   function doStreetDrive() {
