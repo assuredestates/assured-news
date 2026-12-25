@@ -1,0 +1,50 @@
+{
+ "slug": "midlands-property-report-free-every-week",
+ "kind": "company",
+ "topics": [
+  "house-prices"
+ ],
+ "title": "The Midlands Property Report: our free weekly market report",
+ "description": "Every week we publish The Midlands Property Report, a free ten-page PDF on house prices, demand and mortgage costs in eight Midlands towns.",
+ "summary": "Every week we publish The Midlands Property Report, a free ten-page PDF with house prices, how many homes are for sale and under offer, and mortgage costs in eight towns across Staffordshire and the Midlands.",
+ "category": "Research",
+ "sections": [
+  {
+   "heading": "What is in it",
+   "blocks": [
+    {
+     "list": [
+      "Sold prices from HM Land Registry for Birmingham, Coventry, Newcastle-under-Lyme, Solihull, Stafford, Stoke-on-Trent, Walsall and Wolverhampton",
+      "How many homes are for sale and how many are under offer in each town",
+      "How long it would take to sell everything on the market at the current pace",
+      "Mortgage rates and what they mean for monthly payments",
+      "Tips for sellers, in plain English"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Where to find it",
+   "blocks": [
+    {
+     "p": "The latest report is always on our [research page](/news/research), with earlier weeks underneath. It is free, with no sign-up needed. To be told when we publish new research, tick New research in the box below."
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "title": "Property research and data",
+   "href": "/news/research"
+  },
+  {
+   "title": "House price reports",
+   "href": "/market-reports"
+  },
+  {
+   "title": "Sold prices near you",
+   "href": "/price-guide"
+  }
+ ],
+ "publish_now": true
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "first-online-property-auction-june-2027",
+ "kind": "company",
+ "topics": [
+  "auctions"
+ ],
+ "title": "Our first online property auction is planned for late June 2027",
+ "description": "Assured Estates plans its first timed online property auction for late June 2027. Entries are open now, with a free auction appraisal in writing within 72 hours.",
+ "summary": "Our first online property auction is planned for late June 2027, and entries are open now. It will be a timed online auction for homes, commercial property and land across Staffordshire and the Midlands, and you can book a free auction appraisal today.",
+ "category": "Auctions",
+ "sections": [
+  {
+   "heading": "How our auctions will work",
+   "blocks": [
+    {
+     "p": "Our auctions are timed and online only. Each lot has a closing time, and registered buyers bid from their phone or computer until it closes, from anywhere in England and Wales. Every lot has photos, viewings and a legal pack before bidding starts."
+    },
+    {
+     "p": "Sellers can choose a traditional auction, where the sale is binding when the lot sells and usually completes in about 28 days, or a conditional auction, which usually takes about eight weeks in all. We recommend the type that suits your property at your appraisal."
+    }
+   ]
+  },
+  {
+   "heading": "What you can sell",
+   "blocks": [
+    {
+     "list": [
+      "Homes, including inherited homes and homes that need work",
+      "Tenanted property, sold with the tenant in place",
+      "Commercial property, such as shops, offices and flats above shops",
+      "Land, with or without planning permission"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What to do now",
+   "blocks": [
+    {
+     "p": "Entries are open. [Book a free auction appraisal](/auctions/appraisal), on site or by video call, and we will send it in writing within 72 hours. Our [auction fees](/fees) are published in full, and our [online auction buying guide](/auctions/buying-guide) explains how bidding works. If you'd like auction news by email, including when the first catalogue is out, tick Auction news in the box below."
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "title": "Property auctions",
+   "href": "/auctions"
+  },
+  {
+   "title": "Book a free auction appraisal",
+   "href": "/auctions/appraisal"
+  },
+  {
+   "title": "Auction or estate agent?",
+   "href": "/calculators/auction-or-estate-agent"
+  },
+  {
+   "title": "Our fees",
+   "href": "/fees"
+  }
+ ],
+ "publish_now": true
+}

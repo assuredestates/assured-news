@@ -1,0 +1,119 @@
+{
+ "slug": "midlands-property-market-2026-review-2027-outlook",
+ "kind": "research",
+ "opinion": true,
+ "topics": ["house-prices", "mortgages", "selling"],
+ "title": "Staffordshire and the Midlands property market: 2026 in review and our view of 2027",
+ "seo_title": "Midlands house prices: 2026 review and our 2027 outlook",
+ "description": "How house prices moved in 24 Midlands towns in 2026, which homes did best, what rates are doing, and our view of the property market in 2027.",
+ "summary": "House prices across Staffordshire and the Midlands ended 2026 almost where they started. The middle sold price rose in 9 of the 24 towns we cover and fell in 13, terraced homes did better than flats, and interest rates stayed at 4%. Here is what happened, what other forecasters expect, and our own view of 2027.",
+ "category": "Research",
+ "area": "Staffordshire and the Midlands",
+ "keyword": "midlands house prices 2027",
+ "key_facts": [
+  {"label": "Towns where the middle sold price rose", "value": "9 of 24", "note": "12 months to October 2026"},
+  {"label": "West Midlands average price, a year earlier", "value": "+1.2%", "note": "Official index, October 2026"},
+  {"label": "Bank of England base rate", "value": "4%", "note": "Held on 17 December 2026"},
+  {"label": "Homes for sale that are under offer", "value": "24%", "note": "Eight towns, 24 December 2026"}
+ ],
+ "sections": [
+  {"id": "in-numbers", "heading": "2026 in a few numbers", "blocks": [
+   {"p": "We looked at every home sale recorded by HM Land Registry in the 24 towns we cover, comparing the 12 months to October 2026 with the 12 months before. The middle sold price rose in 9 towns, fell in 13 and stayed level in 2. Across the West Midlands region, the official UK House Price Index put the average home at £251,745 in October, 1.2% higher than a year earlier."},
+   {"stats": [{"value": "+3.2%", "label": "Bromsgrove, the biggest rise", "hi": true}, {"value": "−8.1%", "label": "Rugby, the biggest fall"}], "note_text": "Change in the middle sold price, 12 months to October 2026 against the 12 months before. Source: HM Land Registry.", "p": "Bromsgrove had the biggest rise, up 3.2% to £325,000. Rugby had the biggest fall, down 8.1% to £280,250."},
+   {"p": "Asking prices tell a softer story than sold prices. Rightmove says the average asking price of newly listed homes fell 2.9% in December, its biggest monthly fall since 2012, leaving asking prices 1.2% lower than at the end of 2025. Sold prices, which lag asking prices by a few months, have held up better so far."}
+  ]},
+  {"id": "towns", "heading": "Which towns rose and which fell", "blocks": [
+   {"bars": [
+     {"title": "Biggest rises", "rows": [
+      {"label": "Bromsgrove", "text": "+3.2%", "value": 3.2, "note": "£325,000", "href": "/house-prices/bromsgrove", "hi": true},
+      {"label": "Stoke-on-Trent", "text": "+3.1%", "value": 3.1, "note": "£165,000", "href": "/house-prices/stoke-on-trent"},
+      {"label": "Dudley", "text": "+2.3%", "value": 2.3, "note": "£225,000", "href": "/house-prices/dudley"},
+      {"label": "Shrewsbury", "text": "+2.3%", "value": 2.3, "note": "£272,200", "href": "/house-prices/shrewsbury"},
+      {"label": "Sutton Coldfield", "text": "+2.3%", "value": 2.3, "note": "£377,500", "href": "/house-prices/sutton-coldfield"}
+     ], "max": 8.1},
+     {"title": "Biggest falls", "rows": [
+      {"label": "Rugby", "text": "−8.1%", "value": 8.1, "note": "£280,250", "href": "/house-prices/rugby", "hi": true},
+      {"label": "Kidderminster", "text": "−6.2%", "value": 6.2, "note": "£240,000", "href": "/house-prices/kidderminster"},
+      {"label": "Lichfield", "text": "−5.6%", "value": 5.6, "note": "£335,000", "href": "/house-prices/lichfield"},
+      {"label": "Newcastle-under-Lyme", "text": "−4.9%", "value": 4.9, "note": "£195,000", "href": "/house-prices/newcastle-under-lyme"},
+      {"label": "Nuneaton", "text": "−4.9%", "value": 4.9, "note": "£237,750", "href": "/house-prices/nuneaton"}
+     ], "max": 8.1}
+    ],
+    "p": "The biggest rises were in Bromsgrove (+3.2%), Stoke-on-Trent (+3.1%), Dudley, Shrewsbury and Sutton Coldfield (all +2.3%). The biggest falls were in Rugby (−8.1%), Kidderminster (−6.2%), Lichfield (−5.6%), Newcastle-under-Lyme and Nuneaton (both −4.9%)."},
+   {"p": "The larger cities sat in the middle. Birmingham rose 0.9% to £232,000 on 6,486 sales, Coventry rose 0.9% to £232,000, Wolverhampton rose 1.2% to £237,750 and Solihull rose 0.3% to £365,000. Stafford and Tamworth both fell 2.0% to £250,000, and Walsall fell 2.3% to £210,000."},
+   {"p": "Two things stand out. The cheapest town we cover, Stoke-on-Trent, was one of the strongest, which suggests buyers on tighter budgets kept going while higher mortgage costs held back moves further up the ladder. And a middle price can swing in a town with few sales: Lichfield and Bromsgrove each had around 600, so a handful of large or small sales moves the figure. Each town's [full report](/market-reports) shows the detail by postcode and type of home."}
+  ]},
+  {"id": "types", "heading": "Terraced homes did best, flats had a hard year", "blocks": [
+   {"p": "Terraced houses were the steadiest homes in 2026. Their middle price rose 3.3% in Birmingham, 4.6% in Burton upon Trent, 3.8% in West Bromwich, 3.7% in Dudley and 2.9% in Walsall. They are often the first rung for buyers and a favourite with landlords, and there are rarely enough of them for sale."},
+   {"p": "Flats had the hardest year. The middle flat price fell 14.4% in Birmingham, 16.6% in Newcastle-under-Lyme, 15.7% in Telford and 12.0% in Kidderminster. Flat prices move a lot with the mix of what sells, but buyers have also become warier of short leases, service charges and building safety paperwork. We explain what that means for sellers in our guide to [selling a flat in Birmingham](/news/sell-flat-birmingham)."},
+   {"table": {"head": ["Town", "Detached", "Semi-detached", "Terraced", "Flats"], "rows": [
+    ["Birmingham", "+1.3%", "+2.0%", "+3.3%", "−14.4%"],
+    ["Coventry", "+4.0%", "+2.1%", "+2.4%", "−5.4%"],
+    ["Stoke-on-Trent", "+4.2%", "+1.2%", "−1.7%", "+9.1%"],
+    ["Wolverhampton", "+1.4%", "0.0%", "+1.6%", "+3.6%"],
+    ["Solihull", "+5.2%", "+0.8%", "−3.6%", "−7.4%"],
+    ["Walsall", "+10.3%", "+0.9%", "+2.9%", "−1.2%"]
+   ]}}
+  ]},
+  {"id": "busy", "heading": "How busy the market is", "blocks": [
+   {"p": "Our weekly Midlands Property Report counts the homes for sale and under offer in eight towns. On 24 December 2026 there were 7,865 homes for sale across them, and 24% of homes on the market were under offer. At the pace homes were selling, it would take about seven months to sell everything on the market."},
+   {"p": "Stoke-on-Trent was the busiest, with 29% of homes for sale under offer and about 5.6 months of stock. Coventry was the slowest, with 20% under offer and about 8.2 months of stock. More choice for buyers means sellers who price sensibly from the start sell faster, and those who aim high tend to sit."}
+  ]},
+  {"id": "rates", "heading": "Interest rates and mortgages", "blocks": [
+   {"p": "The Bank of England kept Bank Rate at 4% on 17 December 2026, by five votes to four, with the four wanting a rise to 4.25%. Inflation was 3.6% in the year to November. The Bank now thinks inflation will peak at around 4% in the middle of 2027, and said a further rise as soon as February is possible. The next decision is on Thursday 4 February 2027."},
+   {"p": "Lenders spent December trimming fixed rates, and Rightmove put the average two-year fix at 5.45%. The Office for Budget Responsibility expects the average rate paid on all outstanding mortgages to rise from 4% in 2026 towards 5% by 2031, as people come off cheaper fixed deals taken out in earlier years."}
+  ]},
+  {"id": "forecasts", "heading": "What other forecasters expect for 2027", "blocks": [
+   {"list": [
+    "**Office for Budget Responsibility** (October 2026 Budget): average UK house prices up around 2.5% in 2027.",
+    "**Nationwide Building Society** (December 2026): a modest rise of around 1% in 2027.",
+    "**Rightmove** (December 2026): asking prices down a further 1% by the end of 2027."
+   ]},
+   {"p": "So the official forecaster expects a small rise, a large lender expects close to flat, and the biggest property portal expects asking prices to slip. None of them expects big moves either way, and none of them can see what will happen to energy prices or interest rates during the year."}
+  ]},
+  {"id": "our-view", "heading": "Our view of 2027", "blocks": [
+   {"note": "This is our opinion, based on the figures above and what we see locally. It is not a promise: prices and rates can move either way.", "title": "Our view, not a guarantee"},
+   {"p": "We think the most likely outcome for Staffordshire and the Midlands is a broadly flat year for prices, somewhere between a small fall and a small rise, with towns and types of home moving differently, as they did in 2026."},
+   {"list": [
+    "**Cheaper homes should stay in demand.** Terraced houses and homes under about £250,000, which is most of Stoke-on-Trent, Walsall, Telford and Newcastle-under-Lyme, have the most buyers.",
+    "**Flats are likely to stay hard work.** Sellers with leasehold flats will do best with the lease, service charge and building safety details ready before they go on the market.",
+    "**Interest rates are the big unknown.** A rise in February would push mortgage costs up again in the spring. If inflation eases later in the year as the Bank expects, rates could start to come down, which would help buyers in the second half.",
+    "**More homes for sale means pricing matters more.** With asking prices already falling, a home priced right in its first two weeks is likely to sell for more than one cut later."
+   ]}
+  ]},
+  {"id": "selling", "heading": "What it means if you're selling in 2027", "blocks": [
+   {"steps": [
+    "Start with what homes like yours actually sold for, not asking prices. Our [sold prices tool](/price-guide) shows sales near you.",
+    "Get a written valuation. We visit and send it in writing within 72 hours, for estate agency and auction.",
+    "Have your paperwork ready early, especially for a flat or a home with a short lease.",
+    "If the home needs work, is tenanted or is inherited, compare estate agency with auction. Our first online auction is planned for late June 2027.",
+    "Ask questions on WhatsApp on 0121 815 0208 before you decide anything."
+   ]}
+  ]}
+ ],
+ "faq": [
+  {"q": "Will house prices fall in the Midlands in 2027?", "a": "Nobody can say for certain. Forecasts for the UK range from a 1% fall in asking prices (Rightmove) to a 2.5% rise in prices (the Office for Budget Responsibility). Our view is that prices across Staffordshire and the Midlands will most likely be broadly flat, with some towns rising and others falling, as in 2026."},
+  {"q": "Which Midlands towns saw prices rise in 2026?", "a": "In the 12 months to October 2026, the middle sold price rose most in Bromsgrove (+3.2%), Stoke-on-Trent (+3.1%), Dudley, Shrewsbury and Sutton Coldfield (all +2.3%), from HM Land Registry figures. It fell most in Rugby (−8.1%) and Kidderminster (−6.2%)."},
+  {"q": "Should I sell now or wait until later in 2027?", "a": "It depends on your plans more than the market. If you are buying too, a flat market affects both sides of the move. If rates fall later in 2027, more buyers may return, but there may also be more homes for sale. A written valuation and a look at recent sales near you is the best place to start."}
+ ],
+ "related": [
+  {"title": "House price reports for every town", "href": "/market-reports"},
+  {"title": "Sold prices near you", "href": "/price-guide"},
+  {"title": "Property research and data", "href": "/news/research"},
+  {"title": "Instant online valuation", "href": "/instant-valuation"},
+  {"title": "Our fees", "href": "/fees"},
+  {"title": "Auction or estate agent?", "href": "/calculators/auction-or-estate-agent"}
+ ],
+ "sources": [
+  {"name": "HM Land Registry, Price Paid Data (sales to October 2026), as used in our town reports", "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"},
+  {"name": "HM Land Registry, UK House Price Index England, October 2026", "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026", "date": "2026-12-16"},
+  {"name": "Bank of England, Monetary Policy Summary, December 2026", "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026", "date": "2026-12-17"},
+  {"name": "Moneyfactscompare (ONS inflation figures, November 2026)", "url": "https://moneyfactscompare.co.uk/news/money/uk-inflation-november-2026/", "date": "2026-12-16"},
+  {"name": "Mortgage Solutions, Autumn Budget 2026: OBR forecasts", "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/10/28/autumn-budget-2026-obr-expects-mortgage-payments-to-reach-highest-share-of-disposable-income-since-2009/", "date": "2026-10-28"},
+  {"name": "Nationwide, House Price Review and Outlook for 2027", "url": "https://www.nationwide.co.uk/media/hpi/reports/nationwide-house-price-review-and-outlook-for-2027-housing-market-recovery-delayed-not-derailed"},
+  {"name": "Property Investor Today (Rightmove asking prices and mortgage tracker)", "url": "https://www.propertyinvestortoday.co.uk/breaking-news/2026/12/asking-prices-to-drop-1-next-year/", "date": "2026-12-15"},
+  {"name": "The Negotiator (Rightmove asking prices, December 2026)", "url": "https://thenegotiator.co.uk/news/uk-housing-market-news/asking-prices-hit-by-largest-drop-since-2012-rightmove/", "date": "2026-12-14"},
+  {"name": "Assured Estates, The Midlands Property Report, 24 December 2026", "url": "https://assuredestates.co.uk/news/reports/midlands-property-report-24-december-2026.pdf", "date": "2026-12-24"}
+ ],
+ "publish_now": true
+}
