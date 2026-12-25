@@ -1584,7 +1584,7 @@ const GS_TITLES = {
   "/sold": "Recently Sold Homes and Commercial Property",
   // Search Console 21 Dec 2026 (28 days to 19 Dec): words people searched with, put in the title.
   "/estate-agents-stoke-on-trent": "Independent Estate Agents in Stoke-on-Trent",
-  "/guides/auction-seller-fees-compared": "Auction Fees for Sellers: Auctioneer Commission Compared",
+  "/guides/auction-seller-fees-compared": "How Much Does It Cost to Auction a House? Seller Fees",
   "/guides/first-time-buyer-guide": "What Is a First-Time Buyer? A Plain-English Guide",
   "/guides/how-to-buy-a-house-step-by-step": "How to Buy a House in England: Step by Step",
 };
@@ -1657,7 +1657,8 @@ const GS_ANS = {
 const GS_H1 = { "/estate-agents-staffordshire": ["Estate agents in Staffordshire", "Independent estate agents in Staffordshire"],
   "/estate-agents-stoke-on-trent": ["Estate agents in Stoke-on-Trent and Staffordshire", "Independent estate agents in Stoke-on-Trent"],
   "/property-auction-stoke-on-trent": ["Property auctions in Stoke-on-Trent", "Sell your house at auction in Stoke-on-Trent"],
-  "/property-auction-staffordshire": ["Property auctions in Staffordshire", "Sell your house at auction in Staffordshire"] };
+  "/property-auction-staffordshire": ["Property auctions in Staffordshire", "Sell your house at auction in Staffordshire"],
+  "/guides/auction-seller-fees-compared": ["Auction seller fees compared", "How much does it cost to auction a house?"] };
 
 const GS_CSS = '<style id="gs-css">.gs-ans{margin:0 0 26px;padding:18px 20px;background:#F3F5F7;border-left:3px solid #2F4558;border-radius:6px}.gs-ans h2{margin:0 0 8px!important;font-size:20px!important;line-height:1.3}.gs-ans p{margin:0;font-size:16px;line-height:1.6}.gs-pick{margin:0 0 22px;padding:12px 16px;border:1px solid #D5DCE3;border-radius:6px;font-size:15px;line-height:1.55;background:#fff}.gs-pick a{font-weight:600}.gs-wrap{max-width:860px;margin:28px auto 0;padding:0 20px}</style>';
 
@@ -1926,6 +1927,8 @@ const GK_PAGES = {
   "/estate-agents-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "agent" },
   "/estate-agents-staffordshire": { slug: "staffordshire", name: "Staffordshire", kind: "agent" },
   "/guides/pre-auction-offers-and-unsold-lots": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "unsold" },
+  "/property-auction-stoke-on-trent": { slug: "stoke-on-trent", name: "Stoke-on-Trent", kind: "auction" },
+  "/property-auction-staffordshire": { slug: "staffordshire", name: "Staffordshire", kind: "auction" },
 };
 
 function gkTiles(t, cfg, lead) {
@@ -1981,6 +1984,52 @@ function gkUnsold(t, cfg) {
     'or ask for a <a href="/auctions/appraisal">free auction appraisal</a>.</p></section>';
 }
 
+// Extra questions for the two auction selling pages (SEO step 1, 24 Dec 2026). Searchers ask about cost, tenants, speed,
+// probate and which towns we cover; each answer carries a live local figure, and fees stay on /fees (no figures here).
+const GK_AUC_TOWNS = [["stafford", "Stafford"], ["lichfield", "Lichfield"], ["tamworth", "Tamworth"], ["burton-upon-trent", "Burton upon Trent"],
+  ["cannock", "Cannock"], ["newcastle-under-lyme", "Newcastle-under-Lyme"], ["stoke-on-trent", "Stoke-on-Trent"]];
+function gkAuction(t, cfg) {
+  const n = cfg.name, terr = t.types.find((x) => x.t === "T"), price = terr && terr.n >= 20 ? terr : null;
+  const fig = price ? "Terraced houses in " + n + " sold for a typical " + gkGbp(price.med) + " in the 12 months to " + gkMonth(t) + "."
+    : "Homes in " + n + " sold for a typical " + gkGbp(t.med) + " in the 12 months to " + gkMonth(t) + ".";
+  const cost = ["How much does it cost to sell a house at auction in " + n + "?",
+    "You pay an entry fee when the property goes into an auction. A traditional auction adds a commission, due only if the property sells. Every figure is on our fees page, including VAT. " +
+    "The comparison on this page works out what you would keep at auction and with our estate agency, at " + n + " prices."];
+  const speed = ["How quickly can I sell my house at auction in " + n + "?",
+    "Usually six to eight weeks from instruction to money in the bank: about four weeks of marketing, then contracts exchange when the bidding closes, and completion normally follows within 28 days. " + fig];
+  const qa = cfg.slug === "stoke-on-trent" ? [cost,
+    ["Can I sell a house with tenants at auction in Stoke-on-Trent?", "Yes. Tenanted homes are common auction lots, because many buyers are landlords who want the rent from day one. " +
+      "The tenancy carries on and the buyer takes it over. Put the tenancy agreement, the deposit details and the rent record in the legal pack so bidders can see the income."],
+    speed] : [cost, speed,
+    ["Can I sell an inherited house at auction in Staffordshire?", "Yes. Executors often choose auction because the sale date is fixed and the buyer is committed when bidding ends. " +
+      "As contracts exchange on the day, most executors wait for the grant of probate before the auction. We can value the home and plan the sale while you wait."],
+    ["Which Staffordshire towns do you sell at auction in?", "All of them, from the Moorlands to the south of the county. We have pages for selling at auction in " +
+      GK_AUC_TOWNS.map((x) => x[1]).join(", ").replace(/, ([^,]+)$/, " and $1") + "."]];
+  const link = (a) => grEsc(a).replace("on our fees page", 'on our <a href="/fees">fees page</a>')
+    .replace(/selling at auction in ([^.]+)\.$/, (m, list) => "selling at auction in " +
+      GK_AUC_TOWNS.reduce((s, [slug, name]) => s.replace(grEsc(name), '<a href="/property-auction-' + slug + '">' + grEsc(name) + "</a>"), list) + ".");
+  const html = qa.map(([q, a]) => '<div class="bj-q"><h3>' + grEsc(q) + "</h3><p>" + link(a) + "</p></div>").join("") + "\n";
+  return { qa, html };
+}
+// Adds questions to the page's own FAQPage data, so there is still one FAQPage on the page. Skips any it already has.
+function gkFaqLd(h, qa) {
+  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  let m;
+  while ((m = re.exec(h))) {
+    if (m[1].indexOf('"FAQPage"') < 0) continue;
+    let j;
+    try { j = JSON.parse(m[1]); } catch (e) { return h; }
+    const all = (Array.isArray(j) ? j : [j]).flatMap((x) => (x && Array.isArray(x["@graph"]) ? x["@graph"] : [x]));
+    const f = all.find((x) => x && x["@type"] === "FAQPage" && Array.isArray(x.mainEntity));
+    if (!f) return h;
+    const have = new Set(f.mainEntity.map((x) => x && x.name));
+    qa.forEach(([q, a]) => { if (!have.has(q)) f.mainEntity.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }); });
+    const out = '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, "\\u003c") + "</script>";
+    return h.slice(0, m.index) + out + h.slice(m.index + m[0].length);
+  }
+  return h;
+}
+
 function gkAgent(t, cfg) {
   return '<section class="gk"><h2 id="gk-facts">' + grEsc(cfg.name) + " market at a glance</h2>" + gkTiles(t, cfg, "agent") +
     '<p class="gk-src">How our fee compares with other agents: <a href="/estate-agent-fees-' + cfg.slug + '">estate agent fees in ' + grEsc(cfg.name) +
@@ -2011,6 +2060,13 @@ async function gkAfter(h, path) {
     h = h.slice(0, s2) + wrap(facts) + h.slice(s2);
     const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
     if (at > 0) h = h.slice(0, at) + wrap(faq) + h.slice(at);
+  } else if (cfg.kind === "auction") {
+    // Into the page's "Questions" list, just before the "Auctions nearby" heading.
+    const an = h.indexOf(">Auctions nearby</h2>"), at = an >= 0 ? h.lastIndexOf("<h2", an) : -1;
+    if (at < 0 || h.lastIndexOf('class="bj-q"', at) < 0) return h;
+    const { qa, html } = gkAuction(t, cfg);
+    h = h.slice(0, at) + wrap(html) + h.slice(at);
+    h = gkFaqLd(h, qa);
   } else if (cfg.kind === "unsold") {
     const rg = h.indexOf(">Related guides</h2>"), at = rg >= 0 ? h.lastIndexOf("<h2", rg) : -1;
     if (at < 0) return h;
