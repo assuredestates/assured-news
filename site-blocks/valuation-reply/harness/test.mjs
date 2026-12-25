@@ -1,0 +1,24 @@
+// node harness/test.mjs : checks who gets an email and that visitor text is escaped; writes preview HTML.
+import fs from "fs"; import assert from "assert";
+const src = fs.readFileSync(new URL("../src/block.js", import.meta.url), "utf8").replace(/export default \{[\s\S]*$/, "");
+const m = {}; new Function("m", src + "; m.vrKind = vrKind; m.vrMail = vrMail;")(m);
+const k = (f) => m.vrKind(f);
+assert.equal(k({ notes: "Sent from the form on /sell" }), "val");
+assert.equal(k({ notes: "Sent from the Contact us page", address: "12 Current Road" }), "val");
+assert.equal(k({ route: "Auction", notes: "Free auction appraisal request. Sent from the form on /property-auction-walsall" }), "auc");
+assert.equal(k({ notes: "Sent from the probate auction page" }), "auc");
+assert.equal(k({ notes: "Instant online valuation: £200,000 | Sent from the instant valuation page" }), "");
+assert.equal(k({ notes: "Instant online valuation (asked for a valuation visit): £200,000" }), "val");
+assert.equal(k({ address: "LETTINGS interest: ST4 5AB" }), "");
+assert.equal(k({ notes: "Sent from the form on /landlords-and-investors" }), "");
+const bad = m.vrMail({ name: "<b>eve</b> x", address: '<img src=x onerror=1>"', postcode: "st4 5ab" }, "val");
+assert(!/<img|<b>eve/.test(bad.html), "escaped");
+const ex = { name: "Sarah Jones", email: "sarah@example.com", address: "14 Oakfield Road, Hanley", postcode: "ST1 5AB", call_time: "Evenings", marketing: "" };
+const v = m.vrMail(ex, "val"), a = m.vrMail({ ...ex, address: "Unit 3, Mill Street, Walsall", postcode: "WS1 2AB", call_time: "" }, "auc");
+for (const w of [v, a]) for (const bad of [/honest/i, /real person/i, /we reply/i, /launching soon/i, /1% \+ VAT/]) assert(!bad.test(w.text + w.html), "wording " + bad);
+const page = (x) => '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0;background:#fff">' + x.html;
+fs.mkdirSync(new URL("../preview/", import.meta.url), { recursive: true });
+fs.writeFileSync(new URL("../preview/valuation.html", import.meta.url), page(v));
+fs.writeFileSync(new URL("../preview/appraisal.html", import.meta.url), page(a));
+fs.writeFileSync(new URL("../preview/valuation.txt", import.meta.url), "Subject: " + v.subject + "\n\n" + v.text);
+console.log("all checks pass;", v.subject, "|", a.subject);
