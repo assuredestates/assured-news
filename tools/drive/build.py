@@ -96,7 +96,9 @@ def junctions(pbf):
         if not roads: continue
         r = roads[0]
         jr = re.sub(r"^J", "", ref.strip(), flags=re.I)
-        label = r + (" J" + jr if jr else (" (" + name + ")" if name else ""))
+        if not jr and re.search(r"services", name, re.I): continue  # a service area, not a way on or off
+        if jr: label = r + (" " if r == "M6 Toll" else " J") + jr
+        else: label = r + (" (" + name + ")" if name else "")
         out.append((lat, lng, label))
     print("motorway junction nodes:", len(out))
     if INSPECT: print("examples:", sorted({x[2] for x in out})[:60])
