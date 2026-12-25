@@ -29,10 +29,6 @@ html body #hx-hdr .tr-main .nv-h::after{content:""!important;position:absolute!i
 html body #hx-hdr .tr-main .nv-i:last-child .nv-h::after{right:0!important}
 html body #hx-hdr .tr-main .nv-i:hover .nv-h::after,html body #hx-hdr .tr-main .nv-i:focus-within .nv-h::after,html body #hx-hdr .tr-main .nv-h.tr-on::after{transform:scaleX(1)}
 html body #hx-hdr.hx-solid .tr-main .nv-h.tr-on{color:#B4500B}
-html body #hx-hdr.lx-slim .tr-top{height:0;opacity:0;pointer-events:none}
-html body #hx-hdr.lx-slim .tr-main{border-top-color:transparent}
-html body #hx-hdr.lx-slim .hx-name{padding:8px 0}
-html body #hx-hdr.lx-slim .hx-name svg{height:44px!important}
 html body #hx-hdr .tr-right,html body #hx-hdr .tr-main,html body #hx-hdr .tr-main nav.hx-words,html body #hx-hdr .tr-main .nv-i{position:static!important}
 html body #hx-hdr .tr-main .nv-p{left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;top:100%!important;max-width:calc(100vw - 48px)!important}
 body:has(#hx-hdr.hx-inner){padding-top:114px!important}
