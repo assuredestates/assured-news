@@ -1,0 +1,78 @@
+// ---------- Services and sectors (25 December 2026) ----------
+// Thanby asked on 25 Dec 2026 (23:16 UTC, thread "Add services, sectors and ESG pages") for an ESG section and a services
+// and sectors list like a big national agency's, but only with what we really do. This block serves /services, /sectors and
+// /sustainability (and sends /esg there) inside the /contact page's frame, adds them to /sitemap.xml, and puts two links
+// in the Contact menu (computer and phone) and the footer. OFF SWITCH: set SS_ON to false.
+const SS_ON = true;
+const SS_ORIGIN = "https://assuredestates.co.uk";
+const SS_PAGES = __PAGES__;
+const SS_ALIAS = { "/esg": "/sustainability", "/services-and-sectors": "/services" };
+const ssEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// The frame: everything of /contact except its content, which sits from <div id="rb-page"> to the Turnstile script.
+function ssPage(html, path) {
+  const pg = SS_PAGES[path], url = SS_ORIGIN + path;
+  const a = html.indexOf('<div id="rb-page">'), b = html.indexOf('<script src="https://challenges.cloudflare.com/turnstile', a);
+  if (a < 0 || b < 0) return null;
+  let head = html.slice(0, a), missed = false;
+  const swap = (re, to) => { if (!re.test(head)) missed = true; head = head.replace(re, to); };
+  swap(/<title>[^<]*<\/title>/, () => "<title>" + ssEsc(pg.title) + "</title>");
+  for (const [attr, v] of [['name="description"', pg.desc], ['property="og:title"', pg.title], ['property="og:description"', pg.desc], ['property="og:url"', url]])
+    swap(new RegExp("(<meta " + attr + ' content=")[^"]*(")'), (m, x, y) => x + ssEsc(v) + y);
+  swap(/(<link rel="canonical" href=")[^"]*(")/, (m, x, y) => x + url + y);
+  if (missed) return null;
+  head = head.replace('{"@type":"ListItem","position":2,"name":"Contact us","item":"' + SS_ORIGIN + '/contact"}', () => JSON.stringify({ "@type": "ListItem", position: 2, name: pg.crumb, item: url }))
+    .replace("</head>", () => pg.ld.map((x) => '<script type="application/ld+json">' + x + "</script>").join("") + "</head>");
+  const c = html.indexOf("</script>", b);
+  return head + '<div id="rb-page">' + pg.main + "</div>\n" + html.slice(c + 9);
+}
+// Two links in the Contact menu, after "Our 12 promises", on computer and phone, and two in the footer.
+const SS_MENU = __MENU__;
+const SS_MARKS = [
+  ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
+  ['<a href="/our-promise">Our 12 promises</a></div>', null],
+  ['<li><a href="/our-promise">Our promise</a></li>', '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>'],
+];
+function ssLinks(html) {
+  if (html.includes('href="/sustainability" data-b=')) return html;
+  for (const [mark, add] of SS_MARKS) {
+    const at = html.indexOf(mark);
+    if (at < 0) continue;
+    if (add) html = html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
+    else { const cut = at + mark.length - 6; html = html.slice(0, cut) + '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' + html.slice(cut); }
+  }
+  return html;
+}
+function ssSitemap(xml) {
+  const end = xml.lastIndexOf("</urlset>");
+  if (end < 0) return xml;
+  return xml.slice(0, end) + Object.keys(SS_PAGES).filter((p) => !xml.includes("<loc>" + SS_ORIGIN + p + "</loc>")).map((p) => "<url><loc>" + SS_ORIGIN + p + "</loc><lastmod>__DATE__</lastmod></url>").join("") + xml.slice(end);
+}
+async function ssChange(res, type, change) {
+  if (!res || res.status !== 200 || res.headers.get("content-encoding") || !(res.headers.get("content-type") || "").includes(type)) return res;
+  const text = await res.text();
+  let out = text;
+  try { out = change(text) || text; } catch (e) { /* keep the page as it was */ }
+  const hd = new Headers(res.headers);
+  for (const k of ["content-length", "etag", "last-modified"]) hd.delete(k);
+  return new Response(out, { status: 200, headers: hd });
+}
+async function ssFetch(request, env, ctx) {
+  const url = new URL(request.url), path = url.pathname;
+  if (!SS_ON || (request.method !== "GET" && request.method !== "HEAD")) return SS_INNER.fetch(request, env, ctx);
+  const bare = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  if (SS_ALIAS[bare]) return Response.redirect(url.origin + SS_ALIAS[bare] + url.search, 301);
+  if (bare !== path && SS_PAGES[bare]) return Response.redirect(url.origin + bare + url.search, 301);
+  if (SS_PAGES[path]) {
+    const res = await SS_INNER.fetch(new Request(url.origin + "/contact", { headers: request.headers }), env, ctx);
+    let made = false;
+    const out = await ssChange(res, "text/html", (t) => { const page = ssPage(t, path); made = !!page; return page && ssLinks(page); });
+    if (!made) return SS_INNER.fetch(request, env, ctx);
+    return request.method === "HEAD" ? new Response(null, { status: 200, headers: out.headers }) : out;
+  }
+  const res = await SS_INNER.fetch(request, env, ctx);
+  if (request.method !== "GET") return res;
+  if (path === "/sitemap.xml") return ssChange(res, "xml", ssSitemap);
+  return ssChange(res, "text/html", ssLinks);
+}
+export default Object.assign({}, SS_INNER, { fetch: ssFetch });
+// ---------- end of Services and sectors ----------

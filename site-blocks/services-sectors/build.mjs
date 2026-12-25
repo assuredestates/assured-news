@@ -1,0 +1,68 @@
+// node build.mjs -> dist/services-sectors-block.js. Goes at the very END of the main Worker script, after the last
+// line-start "export default " there has been changed to "const SS_INNER = ". Prints length and checksum
+// (a = (a * 31 + code) % 1000000007).
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { SERVICES, SECTORS, ESG } from "./src/pages.mjs";
+const at = (p) => new URL(p, import.meta.url);
+const read = (p) => readFileSync(at(p), "utf8").trimEnd();
+const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const ld = (o) => JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003C");
+const ORG = { "@type": "Organization", name: "Assured Estates", url: "https://assuredestates.co.uk/" };
+const DATE = "2026-12-25";
+const img = (id, w, hh) => `https://images.unsplash.com/photo-${id}?w=${w}&amp;h=${hh}&amp;q=60&amp;auto=format&amp;fit=crop`;
+const css = `<style id="ss-css">${read("src/ss.css")}</style>`;
+
+function hero(pg) {
+  const [id, alt] = pg.photo;
+  return `<section class="ss-hero"><div class="ss-say"><nav class="sx-crumb" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span>`
+    + (pg.path === "/services" ? "" : `<a href="/services">Our services</a><span aria-hidden="true">/</span>`)
+    + `<span>${h(pg.crumb)}</span></nav><p class="ss-eb">${h(pg.eyebrow)}</p><h1>${pg.h1.map((x) => `<span>${h(x)}</span>`).join(" ")}</h1><p class="ss-lede">${h(pg.lede)}</p>`
+    + `<nav class="ss-jump" aria-label="On this page">${pg.jump.map(([href, t]) => `<a href="${href}">${h(t)}</a>`).join("")}</nav></div>`
+    + `<div class="ss-pic"><img src="${img(id, 1100, 900)}" srcset="${img(id, 600, 400)} 600w, ${img(id, 1100, 900)} 1100w, ${img(id, 1500, 1200)} 1500w" sizes="(max-width:760px) 100vw, 44vw" width="1100" height="900" alt="${h(alt)}" fetchpriority="high" decoding="async"></div></section>`;
+}
+const card = ([href, b, s, tags]) => {
+  const inner = `<b>${h(b)}</b><span>${h(s)}</span>` + (tags ? `<p class="ss-tags">${tags.map((t) => `<em${t === "Coming soon" ? ' class="ss-soon"' : ""}>${h(t)}</em>`).join("")}</p>` : `<i>Find out more <span aria-hidden="true">&rarr;</span></i>`);
+  return href ? `<li><a class="ss-card" href="${h(href)}"${href.endsWith(".pdf") ? ' rel="nofollow"' : ""}>${inner}</a></li>` : `<li><div class="ss-card ss-off">${inner}</div></li>`;
+};
+const group = (g) => `<section class="ss-sec" id="${g.id}"><div class="sx-in"><div class="ss-head"><h2>${h(g.h)}${g.soon ? '<span class="ss-soonp">Launching soon</span>' : ""}</h2>${g.p ? `<p>${h(g.p)}</p>` : "<p></p>"}</div><ul class="ss-cards${[4, 7, 8].includes(g.cards.length) ? " ss-c4" : ""}">${g.cards.map(card).join("")}</ul></div></section>`;
+const end = (h2, p, also) => `<section class="ss-end"><div class="sx-in"><div><h2>${h(h2)}</h2><p>${h(p)}</p>${also ? `<p class="ss-also">${also}</p>` : ""}</div><div class="ss-acts"><a class="ss-pri" href="/book-a-valuation">Book a free valuation</a><a href="tel:+441218150208">Call 0121 815 0208</a><a class="ss-wa sx-btn" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`;
+const wrap = (inner) => `<div class="ae-page sx ss" id="po2-main" role="main" tabindex="-1">${css}${inner}</div>`;
+const crumbLd = (pg) => ld({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://assuredestates.co.uk/" }, ...(pg.path === "/services" ? [] : [{ "@type": "ListItem", position: 2, name: "Our services", item: "https://assuredestates.co.uk/services" }])] });
+
+function services(pg) {
+  const d = pg.dont;
+  const main = wrap(hero(pg) + pg.groups.map(group).join("")
+    + `<section class="ss-sec"><div class="sx-in"><div class="ss-box"><div><h2>${h(d.h)}</h2><p>${h(d.p)}</p></div><ul>${d.list.map(([b, s]) => `<li><b>${h(b)}</b>${h(s)}</li>`).join("")}</ul></div></div></section>`
+    + end("Not sure which service you need?", "Tell us about the property and we will tell you honestly which route we would choose, and why.", `<a href="/sectors">Property types we sell</a><a href="/sustainability">Sustainability (ESG)</a><a href="/fees">Our fees</a>`));
+  const list = ld({ "@type": "ItemList", name: "Assured Estates services", itemListElement: pg.groups.flatMap((g) => g.cards).map(([href, b], n) => ({ "@type": "ListItem", position: n + 1, name: b, url: href.startsWith("/") ? "https://assuredestates.co.uk" + href : href })) });
+  return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [list] };
+}
+function sectors(pg) {
+  const d = pg.dont;
+  const main = wrap(hero(pg) + pg.groups.map(group).join("")
+    + `<section class="ss-sec"><div class="sx-in"><div class="ss-box ss-one"><div><h2>${h(d.h)}</h2></div><p>${h(d.p)}</p></div></div></section>`
+    + end("Have a property to sell?", "Whatever it is, start with a free valuation and an honest view of the best way to sell it.", `<a href="/services">All our services</a><a href="/which-route">Estate agency or auction?</a><a href="/fees">Our fees</a>`));
+  return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [] };
+}
+function esg(pg) {
+  const sec = (s) => `<section class="ss-sec" id="${s.id}"><div class="sx-in"><div class="ss-head"><h2 class="ss-kh"><span class="ss-k" aria-hidden="true">${s.k}</span>${h(s.h)}</h2><p>${h(s.p)}</p></div><div class="ss-items">${s.items.map(([b, p]) => `<div class="ss-item"><b>${h(b)}</b><p>${p}</p></div>`).join("")}</div></div></section>`;
+  const o = pg.honest;
+  const main = wrap(hero(pg) + pg.sections.map(sec).join("")
+    + `<section class="ss-sec"><div class="sx-in"><div class="ss-box ss-one"><div><h2>${h(o.h)}</h2></div><p>${h(o.p)}</p></div></div></section>`
+    + `<section class="ss-sec" id="questions"><div class="sx-in"><div class="ss-head"><h2>Questions people ask</h2><p></p></div><div class="ss-qs">${pg.faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div></section>`
+    + end("Selling or letting a property?", "We will check its energy rating with you and explain what it means for your sale.", `<a href="/services">All our services</a><a href="/sectors">Property types we sell</a><a href="/lettings/guides/epc-rules-landlords-2030">EPC rules for landlords</a>`));
+  const faq = ld({ "@type": "FAQPage", mainEntity: pg.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  const art = ld({ "@type": "WebPage", name: pg.title, description: pg.desc, inLanguage: "en-GB", dateModified: DATE, publisher: ORG });
+  return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [faq, art] };
+}
+const PAGES = { "/services": services(SERVICES), "/sectors": sectors(SECTORS), "/sustainability": esg(ESG) };
+const ic = (d) => `<span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
+const MENU = `<a class="nv-l" href="/services" data-b="See our services" data-img="${SERVICES.photo[0]}" data-k="Services and sectors" data-t="Everything we do, in one place">${ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z")}<span><strong>Our services</strong><em>Everything we do, and the property we sell</em></span></a>`
+  + `<a class="nv-l" href="/sustainability" data-b="Read more" data-img="${ESG.photo[0]}" data-k="Sustainability" data-t="Environmental, social and governance">${ic("M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7")}<span><strong>Sustainability (ESG)</strong><em>How we run the business responsibly</em></span></a>`;
+let src = read("src/block.js").replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU)).replace("__DATE__", DATE);
+src += "\n";
+mkdirSync(at("dist/"), { recursive: true });
+writeFileSync(at("dist/services-sectors-block.js"), src);
+let a = 0; for (let i = 0; i < src.length; i++) a = (a * 31 + src.charCodeAt(i)) % 1000000007;
+console.log("length", src.length, "checksum", a, "pages", Object.keys(PAGES).map((p) => p + " " + PAGES[p].main.length).join(", "));
