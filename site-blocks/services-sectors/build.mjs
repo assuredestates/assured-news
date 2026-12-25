@@ -10,6 +10,9 @@ const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\
 const ld = (o) => JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003C");
 const ORG = { "@type": "Organization", name: "Assured Estates", url: "https://assuredestates.co.uk/" };
 const DATE = "2026-12-25";
+// Switches. ESG_ON: Thanby 25 Dec 2026 23:45 UTC "get rid of the esg page", "leave it for now" (the code stays; set true to
+// bring it back). CONSULT_ON: /consultancy goes live only after Thanby's yes.
+const ESG_ON = process.env.ESG_ON === "1", CONSULT_ON = process.env.CONSULT_ON !== "0";
 const img = (id, w, hh) => `https://images.unsplash.com/photo-${id}?w=${w}&amp;h=${hh}&amp;q=60&amp;auto=format&amp;fit=crop`;
 const css = `<style id="ss-css">${read("src/ss.css")}</style>`;
 
@@ -68,14 +71,21 @@ function consult(pg) {
   const svc = ld({ "@type": "Service", name: "Property consultancy", serviceType: "Property consultancy", provider: ORG, areaServed: "Staffordshire and the West Midlands", description: pg.desc });
   return { title: pg.title, desc: pg.desc, crumb: pg.crumb, main, ld: [faq, svc] };
 }
-const PAGES = { "/services": services(SERVICES), "/sectors": sectors(SECTORS), "/sustainability": esg(ESG), "/consultancy": consult(CONSULT) };
+if (!CONSULT_ON) SERVICES.groups[0].cards = SERVICES.groups[0].cards.filter((c) => c[0] !== "/consultancy");
+const PAGES = { "/services": services(SERVICES), "/sectors": sectors(SECTORS) };
+if (ESG_ON) PAGES["/sustainability"] = esg(ESG);
+if (CONSULT_ON) PAGES["/consultancy"] = consult(CONSULT);
+const ALIAS = ESG_ON ? { "/esg": "/sustainability", "/services-and-sectors": "/services" } : { "/esg": "/services", "/sustainability": "/services", "/services-and-sectors": "/services" };
+const noEsg = (t) => ESG_ON ? t : t.replace(/<a href="\/sustainability">Sustainability \(ESG\)<\/a>/g, "");
+for (const p of Object.values(PAGES)) p.main = noEsg(p.main);
 const ic = (d) => `<span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
 const MENU = `<a class="nv-l" href="/services" data-b="See our services" data-img="${SERVICES.photo[0]}" data-k="Services and sectors" data-t="Everything we do, in one place">${ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z")}<span><strong>Our services</strong><em>Everything we do, and the property we sell</em></span></a>`
-  + `<a class="nv-l" href="/sustainability" data-b="Read more" data-img="${ESG.photo[0]}" data-k="Sustainability" data-t="Environmental, social and governance">${ic("M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7")}<span><strong>Sustainability (ESG)</strong><em>How we run the business responsibly</em></span></a>`;
+  + (ESG_ON ? "" : "<!--esg-off-->") + `<a class="nv-l" href="/sustainability" data-b="Read more" data-img="${ESG.photo[0]}" data-k="Sustainability" data-t="Environmental, social and governance">${ic("M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7")}<span><strong>Sustainability (ESG)</strong><em>How we run the business responsibly</em></span></a>`;
 const CONSULT_MENU = `<a class="nv-l" href="/consultancy" data-b="Book a free first call" data-img="${CONSULT.photo[0]}" data-k="Consultancy" data-t="Appraisals, pricing and portfolio reviews">${ic("M4 19V9M10 19V5M16 19v-7M22 19H2")}<span><strong>Property consultancy</strong><em>Appraisals, pricing and portfolio reviews</em></span></a>`;
-let src = read("src/block.js").replace("__CMENU__", () => JSON.stringify(CONSULT_MENU)).replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU)).replace("__DATE__", DATE);
+const MENU_OUT = ESG_ON ? MENU : MENU.slice(0, MENU.indexOf("<!--esg-off-->"));
+let src = read("src/block.js").replace("__CMENU__", () => JSON.stringify(CONSULT_ON ? CONSULT_MENU : null)).replace("__ALIAS__", () => JSON.stringify(ALIAS)).replace("__ESGLINKS__", () => JSON.stringify(ESG_ON)).replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU_OUT)).replace("__DATE__", DATE);
 src += "\n";
 mkdirSync(at("dist/"), { recursive: true });
 writeFileSync(at("dist/services-sectors-block.js"), src);
 let a = 0; for (let i = 0; i < src.length; i++) a = (a * 31 + src.charCodeAt(i)) % 1000000007;
-console.log("length", src.length, "checksum", a, "pages", Object.keys(PAGES).map((p) => p + " " + PAGES[p].main.length).join(", "));
+console.log("ESG_ON", ESG_ON, "CONSULT_ON", CONSULT_ON, "length", src.length, "checksum", a, "pages", Object.keys(PAGES).map((p) => p + " " + PAGES[p].main.length).join(", "));

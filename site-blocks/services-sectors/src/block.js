@@ -6,7 +6,8 @@
 const SS_ON = true;
 const SS_ORIGIN = "https://assuredestates.co.uk";
 const SS_PAGES = __PAGES__;
-const SS_ALIAS = { "/esg": "/sustainability", "/services-and-sectors": "/services" };
+const SS_ALIAS = __ALIAS__;
+const SS_ESG = __ESGLINKS__;
 const ssEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // The frame: everything of /contact except its content, which sits from <div id="rb-page"> to the Turnstile script.
 function ssPage(html, path) {
@@ -29,19 +30,18 @@ function ssPage(html, path) {
 const SS_MENU = __MENU__;
 const SS_CMENU = __CMENU__;
 const SS_MARKS = [
+  ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
+  ['<a href="/our-promise">Our 12 promises</a>', SS_ESG ? '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' : '<a href="/services">Our services</a>'],
+  ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>' : '<li><a href="/services">Our services</a></li>'],
+].concat(SS_CMENU ? [
   ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
   ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
-  ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
-  ['<a href="/our-promise">Our 12 promises</a></div>', null],
-  ['<li><a href="/our-promise">Our promise</a></li>', '<li><a href="/services">Our services</a></li><li><a href="/sustainability">Sustainability (ESG)</a></li>'],
-];
+] : []);
 function ssLinks(html) {
   for (const [mark, add] of SS_MARKS) {
-    const ins = add || '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>';
     const at = html.indexOf(mark);
-    if (at < 0 || html.includes(ins)) continue;
-    const cut = add ? at + mark.length : at + mark.length - 6;
-    html = html.slice(0, cut) + ins + html.slice(cut);
+    if (at < 0 || html.includes(add)) continue;
+    html = html.slice(0, at + mark.length) + add + html.slice(at + mark.length);
   }
   return html;
 }
@@ -63,7 +63,7 @@ async function ssFetch(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname;
   if (!SS_ON || (request.method !== "GET" && request.method !== "HEAD")) return SS_INNER.fetch(request, env, ctx);
   const bare = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
-  if (SS_ALIAS[bare]) return Response.redirect(url.origin + SS_ALIAS[bare] + url.search, 301);
+  if (SS_ALIAS[bare]) return Response.redirect(url.origin + SS_ALIAS[bare] + url.search, SS_ESG || bare === "/services-and-sectors" ? 301 : 302);
   if (bare !== path && SS_PAGES[bare]) return Response.redirect(url.origin + bare + url.search, 301);
   if (SS_PAGES[path]) {
     const res = await SS_INNER.fetch(new Request(url.origin + "/contact", { headers: request.headers }), env, ctx);
