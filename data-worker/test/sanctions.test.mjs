@@ -1,7 +1,8 @@
 // Sanctions check: CSV parsing, the compact index and name matching. Every name here is made up.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv, buildIndex, searchIndex, sanctionsCheck, score, norm, chName } from "../src/sanctions.js";
+import { parseCsv, buildIndex, searchIndex, sanctionsCheck, score, norm, chName, csvStream, readList, buildFiles, candidates } from "../src/sanctions.js";
+import { filesFor } from "./sanc-files.mjs";
 
 const HEAD = ["Last Updated", "Unique ID", "OFSI Group ID", "UN Reference Number", "Name 6", "Name 1", "Name 2", "Name 3", "Name 4", "Name 5",
   "Name type", "Alias strength", "Title", "Regime Name", "Individual, Entity, Ship", "Date Designated", "D.O.B", "Nationality(/ies)"];
@@ -60,19 +61,59 @@ test("searchIndex: kind and date of birth narrow the results", () => {
   assert.equal(searchIndex(idx, "Jane Ordinary Person").length, 0);
 });
 
-test("sanctionsCheck reads the CSV once, keeps it in KV and reports each name", async () => {
-  const store = new Map();
-  const env = { AD: { async get(k) { return store.get(k) || null; }, async put(k, v) { store.set(k, v); } } };
-  let calls = 0;
-  const fetchImpl = async () => { calls++; return new Response(CSV + "\r\n" + Array.from({ length: 600 }, (_, i) => row({ "Unique ID": "X" + i, "Name 6": "Filler" + i, "Name 1": "Entry", "Individual, Entity, Ship": "Entity" })).join("\r\n")); };
-  const r = await sanctionsCheck(env, [{ name: "Ivan Fakeovich", kind: "person", role: "Buyer" }, { name: "Jane Ordinary", kind: "person" }], fetchImpl);
+test("the CSV reader gives the same rows however the download is split", () => {
+  const text = 'a,"b, c","say ""hi"""\r\nx,"line\nbreak",z\r\n' + CSV;
+  const whole = parseCsv(text);
+  for (const size of [1, 2, 3, 7, 50]) {
+    const rows = [];
+    const p = csvStream((r) => rows.push(r));
+    for (let i = 0; i < text.length; i += size) p.push(text.slice(i, i + size));
+    p.end();
+    assert.deepEqual(rows, whole, "pieces of " + size);
+  }
+});
+
+test("readList streams a download into the index, with either name for the type column", async () => {
+  const body = new Blob([CSV.replace('"Individual, Entity, Ship"', "Designation Type")]).stream();
+  const idx = await readList(new Response(body));
+  assert.equal(idx.n, 3);
+  assert.equal(idx.e.find((e) => e[0] === "RUS0001")[1], "I");
+  assert.equal(idx.e.find((e) => e[0] === "CYB0002")[1], "E");
+});
+
+test("files: a word index and entry groups; candidates share two words, or one for a one-word name", () => {
+  const idx = buildIndex(parseCsv(CSV));
+  const f = buildFiles(idx, 4);
+  // Entries in Unique ID order: CYB0002, CYB0003, RUS0001.
+  assert.deepEqual(f.words.k.FAKEOVICH, [2]);
+  assert.deepEqual(f.words.k.SMITH, [1]);
+  assert.equal(f.groups[2].e[2][0], "RUS0001");
+  assert.deepEqual(candidates(f.words, "Ivan Fakeovich"), [2]);
+  assert.deepEqual(candidates(f.words, "Ivan Fakeyovich"), [2], "one letter out still finds it");
+  assert.deepEqual(candidates(f.words, "John Smith"), [], "one shared word is not enough");
+  assert.deepEqual(candidates(f.words, "Mohammad Smith").sort(), [1]);
+  assert.deepEqual(candidates(f.words, "Northwind"), [0]);
+});
+
+test("sanctionsCheck loads only the groups it needs and reports each name", async () => {
+  const idx = buildIndex(parseCsv(CSV));
+  const { fetchImpl, asked } = filesFor(idx);
+  const r = await sanctionsCheck({}, [{ name: "Ivan Fakeovich", kind: "person", role: "Buyer" }, { name: "Jane Ordinary", kind: "person" }], fetchImpl);
   assert.equal(r.results[0].clear, false);
   assert.equal(r.results[0].role, "Buyer");
   assert.equal(r.results[1].clear, true);
   assert.equal(r.list.date, "2026-12-20");
-  assert.ok(store.has("sanc:idx:v1"));
-  assert.equal(calls, 1);
-  assert.deepEqual(await sanctionsCheck(env, [], fetchImpl), { none: true, why: "input" });
+  assert.equal(r.list.n, 3);
+  assert.ok(asked.includes("meta.json") && asked.includes("words.json"));
+  assert.deepEqual(asked.filter((x) => x.startsWith("b/")), ["b/2.json"], "only the group holding Ivan");
+  assert.deepEqual(await sanctionsCheck({}, [], fetchImpl), { none: true, why: "input" });
+});
+
+test("sanctionsCheck says why when our copy can't be read", async () => {
+  const r = await sanctionsCheck({ DATA_URL: "https://down.test/site-data" }, [{ name: "Ivan Fakeovich" }], async () => new Response("down", { status: 503 }));
+  assert.equal(r.none, true);
+  assert.equal(r.why, "list");
+  assert.equal(r.err, "no data");
 });
 
 test("helpers", () => {

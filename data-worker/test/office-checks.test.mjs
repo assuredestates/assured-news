@@ -3,14 +3,17 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 const store = new Map();
 const AD = { async get(k) { return store.get(k) || null; }, async put(k, v) { store.set(k, v); } };
+import { buildIndex, parseCsv } from "../src/sanctions.js";
+import { filesFor } from "./sanc-files.mjs";
 const HEAD = ["Last Updated","Unique ID","Name 6","Name 1","Name type","\"Individual, Entity, Ship\"","D.O.B"];
 const csv = ["Report Date: 20/12/2026", HEAD.join(","), "19/12/2026,RUS1,Fakeovich,Ivan,Primary Name,Individual,12/05/1965"].concat(Array.from({length:600},(_,i)=>`19/12/2026,X${i},Filler${i} Co,,Primary Name,Entity,`)).join("\n");
+const sanc = filesFor(buildIndex(parseCsv(csv)));
 const CH = {
   "/company/00000001": { company_name: "NEWCO HOMES LTD", company_status: "active", type: "ltd", date_of_creation: "2026-12-01", registered_office_address: { address_line_1: "1 High St", locality: "Lichfield", postal_code: "WS13 6AA" }, sic_codes: ["68100"], accounts: {}, confirmation_statement: {} },
 };
 const fetchImpl = async (u) => {
   u = String(u);
-  if (u.includes("sanctionslist")) return new Response(csv);
+  if (u.includes("/sanctions/")) return sanc.fetchImpl(u);
   const p = u.replace("https://api.company-information.service.gov.uk", "");
   if (p.startsWith("/company/00000001/officers")) return Response.json({ items: [{ name: "FAKEOVICH, Ivan", officer_role: "director", appointed_on: "2026-12-01" }] });
   if (p.startsWith("/company/00000001/persons")) return Response.json({ items: [{ name: "Mrs Jane Ordinary", kind: "individual-person-with-significant-control", natures_of_control: ["ownership-of-shares-75-to-100-percent"] }] });
