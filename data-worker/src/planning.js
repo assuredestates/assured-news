@@ -66,3 +66,27 @@ export async function planningForStreet(env, d, slug, name, postcodes, fetchImpl
   await kvPut(env, key, v, 45);
   return v;
 }
+
+// One postcode (the back office's material information "Fill blanks from public data"): conservation area and
+// Article 4 at the postcode's point, and listed buildings within 100 m. The postcode point is the middle of the
+// postcode, not the house, so the answer is a starting point for the seller to confirm. Kept 30 days per postcode.
+export async function planningForPostcode(env, pc, pointImpl, fetchImpl) {
+  const p = String(pc || "").toUpperCase().replace(/\s+/g, " ").trim();
+  if (!/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(p)) return { none: true, why: "pc" };
+  const key = "plan:pc:" + p.replace(" ", "");
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 30)) return rec.v;
+  const pt = await pointImpl(env, p, fetchImpl);
+  if (!pt) return { none: true, why: "pc" };
+  const pts = [{ lat: pt.lat, lng: pt.lng }];
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA }, 12000);
+    if (r.ok) j = await r.json();
+  } catch (e) {}
+  if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { none: true, why: "error" };
+  const sum = summarise(j.entities, pts);
+  const v = { pc: p, inCa: (sum.ca.find((c) => c.in) || {}).n || "", a4: sum.a4.n > 0, a4names: sum.a4.names, tpz: sum.tpz > 0, lb: sum.lb.n, lbNames: sum.lb.names, at: new Date().toISOString().slice(0, 10) };
+  await kvPut(env, key, v, 45);
+  return v;
+}

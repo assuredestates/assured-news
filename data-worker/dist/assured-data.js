@@ -912,10 +912,10 @@ function airMain(air) {
   };
   const sorted = all.slice().sort((a, b) => a.v - b.v || (a.n < b.n ? -1 : 1));
   let h = '<p class="lede">Fine-particle pollution (PM2.5), the kind most linked to health, for every council area we cover, against England as a whole (' + eng.toFixed(1) + " \xB5g/m\xB3 in " + esc(year) + ") and the World Health Organization's guideline of " + WHO_PM25 + ".</p>";
-  const same = (x) => sorted.filter((y) => y.v.toFixed(1) === x.v.toFixed(1)).map((y) => y.n).sort();
+  const same2 = (x) => sorted.filter((y) => y.v.toFixed(1) === x.v.toFixed(1)).map((y) => y.n).sort();
   const listed = (ns) => "<b>" + (ns.length > 1 ? ns.slice(0, -1).map(esc).join(", ") + " and " + esc(ns[ns.length - 1]) : esc(ns[0])) + "</b>";
   const best = sorted[0], worst = sorted[sorted.length - 1];
-  h += "<p>Cleanest: " + listed(same(best)) + " (" + best.v.toFixed(1) + "). Highest: " + listed(same(worst)) + " (" + worst.v.toFixed(1) + "). Lower is better.</p>";
+  h += "<p>Cleanest: " + listed(same2(best)) + " (" + best.v.toFixed(1) + "). Highest: " + listed(same2(worst)) + " (" + worst.v.toFixed(1) + "). Lower is better.</p>";
   for (const [county] of AIR_COUNCILS) {
     const rows = all.filter((x) => x.county === county).sort((a, b) => a.v - b.v);
     if (!rows.length) continue;
@@ -3792,6 +3792,27 @@ async function planningForStreet(env, d, slug, name, postcodes, fetchImpl) {
   await kvPut(env, key, v, 45);
   return v;
 }
+async function planningForPostcode(env, pc, pointImpl, fetchImpl) {
+  const p = String(pc || "").toUpperCase().replace(/\s+/g, " ").trim();
+  if (!/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(p)) return { none: true, why: "pc" };
+  const key = "plan:pc:" + p.replace(" ", "");
+  const rec = await kvGet(env, key);
+  if (isFresh(rec, 30)) return rec.v;
+  const pt = await pointImpl(env, p, fetchImpl);
+  if (!pt) return { none: true, why: "pc" };
+  const pts = [{ lat: pt.lat, lng: pt.lng }];
+  let j = null;
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(planningUrl(pts), { headers: UA4 }, 12e3);
+    if (r.ok) j = await r.json();
+  } catch (e) {
+  }
+  if (!j || !Array.isArray(j.entities)) return rec ? rec.v : { none: true, why: "error" };
+  const sum = summarise2(j.entities, pts);
+  const v = { pc: p, inCa: (sum.ca.find((c) => c.in) || {}).n || "", a4: sum.a4.n > 0, a4names: sum.a4.names, tpz: sum.tpz > 0, lb: sum.lb.n, lbNames: sum.lb.names, at: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
+  await kvPut(env, key, v, 45);
+  return v;
+}
 
 // src/noise.js
 var NOISE_WMS = {
@@ -4739,6 +4760,294 @@ async function companyCheck(env, num2, fetchImpl) {
   out.flags = flags;
   return out;
 }
+var NEW_SIC = { "68100": "Buying and selling own property", "68209": "Letting own property", "41100": "Property development" };
+var OUR_PC = /^(B|CV|DY|ST|WS|WV|WR|TF|SY|DE1[3-5]|CW3)\d/;
+async function newPropertyCompanies(env, days, fetchImpl, kv) {
+  if (!env.CH_KEY) return { none: true, why: "off" };
+  const n = Math.max(1, Math.min(31, parseInt(days, 10) || 7));
+  const to = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const from = new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const key = "chnew:" + from + ":" + to;
+  if (kv) {
+    const rec = await kv.get(env, key);
+    if (rec && rec.v && Date.now() - rec.at < 864e5) return rec.v;
+  }
+  const seen = /* @__PURE__ */ new Map();
+  let failed = 0;
+  for (const sic of Object.keys(NEW_SIC)) {
+    let start = 0;
+    for (let page = 0; page < 3; page++) {
+      const j = await chGet(env, `/advanced-search/companies?sic_codes=${sic}&incorporated_from=${from}&incorporated_to=${to}&company_status=active&size=5000&start_index=${start}`, fetchImpl);
+      if (!j || j.missing) {
+        if (!j) failed++;
+        break;
+      }
+      const items2 = j.items || [];
+      for (const c of items2) {
+        const a = c.registered_office_address || {};
+        const pc = String(a.postal_code || "").toUpperCase().replace(/\s+/g, " ").trim();
+        if (!OUR_PC.test(pc.replace(/\s/g, ""))) continue;
+        const was = seen.get(c.company_number);
+        if (was) {
+          if (!was.what.includes(NEW_SIC[sic])) was.what.push(NEW_SIC[sic]);
+          continue;
+        }
+        seen.set(c.company_number, {
+          no: c.company_number,
+          name: c.company_name,
+          made: c.date_of_creation || "",
+          what: [NEW_SIC[sic]],
+          office: [a.premises, a.address_line_1, a.address_line_2, a.locality, a.region].filter(Boolean).join(", "),
+          pc,
+          url: "https://find-and-update.company-information.service.gov.uk/company/" + c.company_number
+        });
+      }
+      start += items2.length;
+      if (!items2.length || start >= (j.hits || 0)) break;
+    }
+  }
+  if (failed === Object.keys(NEW_SIC).length) return { none: true, why: "error" };
+  const items = [...seen.values()].sort((a, b) => (b.made || "").localeCompare(a.made || "") || a.pc.localeCompare(b.pc));
+  const out = { from, to, n: items.length, items };
+  if (kv && !failed) await kv.put(env, key, out, 2);
+  return out;
+}
+
+// src/sanctions.js
+var SANC_SRC = "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv";
+var SANC_SEARCH = "https://search-uk-sanctions-list.service.gov.uk/";
+var KEY2 = "sanc:idx:v1";
+var FRESH_MS = 6 * 3600 * 1e3;
+var MEMO = null;
+function parseCsv(text) {
+  const rows = [];
+  let row = [], f = "", q = false;
+  const s = String(text || "").replace(/^\uFEFF/, "");
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') {
+        if (s[i + 1] === '"') {
+          f += '"';
+          i++;
+        } else q = false;
+      } else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") {
+      row.push(f);
+      f = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      row.push(f);
+      rows.push(row);
+      row = [];
+      f = "";
+    } else f += c;
+  }
+  if (f !== "" || row.length) {
+    row.push(f);
+    rows.push(row);
+  }
+  return rows;
+}
+function norm2(s) {
+  return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/['’`]/g, "").replace(/[^A-Z0-9]+/g, " ").trim();
+}
+var TITLES = /* @__PURE__ */ new Set(["MR", "MRS", "MS", "MISS", "DR", "PROF", "SIR", "LORD", "LADY", "HAJI", "SHEIKH", "MX"]);
+var tokens = (s) => norm2(s).split(" ").filter((t) => t && !TITLES.has(t));
+var TYPE = { individual: "I", entity: "E", ship: "S" };
+function buildIndex(rows) {
+  let h = -1;
+  for (let i = 0; i < Math.min(rows.length, 10); i++) {
+    const r = rows[i].map((x) => x.trim());
+    if (r.includes("Unique ID") && r.includes("Name 6")) {
+      h = i;
+      break;
+    }
+  }
+  if (h < 0) return null;
+  const head = rows[h].map((x) => x.trim());
+  const col = (n) => head.indexOf(n);
+  const C = {
+    id: col("Unique ID"),
+    type: col("Individual, Entity, Ship"),
+    nt: col("Name type"),
+    regime: col("Regime Name"),
+    dob: col("D.O.B"),
+    nat: col("Nationality(/ies)"),
+    des: col("Date Designated"),
+    upd: col("Last Updated"),
+    n: [1, 2, 3, 4, 5, 6].map((k) => col("Name " + k))
+  };
+  if (C.id < 0 || C.n[5] < 0) return null;
+  const iso = (d) => {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(d || "").trim());
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+  };
+  let topDate = "", newest2 = "";
+  for (let i = 0; i < h; i++) {
+    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(rows[i].join(" "));
+    if (m) topDate = `${m[3]}-${m[2]}-${m[1]}`;
+  }
+  const by = /* @__PURE__ */ new Map();
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i];
+    const id = (r[C.id] || "").trim();
+    if (!id) continue;
+    let e2 = by.get(id);
+    if (!e2) {
+      e2 = { id, t: TYPE[String(r[C.type] || "").trim().toLowerCase()] || "E", p: "", names: /* @__PURE__ */ new Set(), dob: /* @__PURE__ */ new Set(), nat: "", reg: "", des: "" };
+      by.set(id, e2);
+    }
+    const parts = C.n.map((k) => k >= 0 ? String(r[k] || "").trim() : "");
+    const full = parts.filter(Boolean).join(" ");
+    const nt = String(r[C.nt] || "").toLowerCase();
+    if (full) {
+      const n = norm2(full);
+      if (n) e2.names.add(n);
+      if (nt.trim() === "primary name" || !e2.p) e2.p = full;
+    }
+    for (const d of String(C.dob >= 0 ? r[C.dob] || "" : "").split(/[;|]/)) {
+      const x = d.trim();
+      if (/\d{4}/.test(x)) e2.dob.add(x);
+    }
+    if (!e2.nat && C.nat >= 0) e2.nat = String(r[C.nat] || "").trim().slice(0, 80);
+    if (!e2.reg && C.regime >= 0) e2.reg = String(r[C.regime] || "").trim().slice(0, 120);
+    if (!e2.des && C.des >= 0) e2.des = iso(r[C.des]);
+    const u = C.upd >= 0 ? iso(r[C.upd]) : "";
+    if (u > newest2) newest2 = u;
+  }
+  const listDate = topDate || newest2;
+  const e = [...by.values()].filter((x) => x.names.size).map((x) => [x.id, x.t, x.p, [...x.names], [...x.dob].slice(0, 4), x.nat, x.reg, x.des]);
+  return { listDate, n: e.length, e };
+}
+function lev(a, b) {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const v = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = v[0];
+    v[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const t = v[j];
+      v[j] = Math.min(v[j] + 1, v[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = t;
+    }
+  }
+  return v[b.length];
+}
+var same = (a, b) => a === b || a.length >= 5 && b.length >= 5 && lev(a, b) <= 1;
+function score(qTokens, name) {
+  const nt = name.split(" ").filter((t) => !TITLES.has(t));
+  if (!qTokens.length || !nt.length) return 0;
+  if (qTokens.join(" ") === nt.join(" ")) return 100;
+  const used = /* @__PURE__ */ new Set();
+  let hit = 0;
+  for (const q of qTokens) {
+    const j = nt.findIndex((t, k) => !used.has(k) && same(q, t));
+    if (j >= 0) {
+      used.add(j);
+      hit++;
+    }
+  }
+  if (hit < 2 && !(qTokens.length === 1 && nt.length === 1 && hit === 1)) return 0;
+  const cover = hit / qTokens.length, back = hit / nt.length;
+  if (cover === 1 && back === 1) return 95;
+  if (cover === 1) return Math.round(70 + 20 * back);
+  return Math.round(60 * cover * back);
+}
+var yearOf = (d) => {
+  const m = /(\d{4})/.exec(String(d || ""));
+  return m ? m[1] : "";
+};
+function searchIndex(idx, name, opts = {}) {
+  const qt = tokens(name);
+  if (!idx || !qt.length) return [];
+  const want = opts.kind === "person" ? "I" : opts.kind === "company" ? "ES" : "IES";
+  const y = yearOf(opts.dob);
+  const out = [];
+  for (const e of idx.e) {
+    if (!want.includes(e[1])) continue;
+    let best = 0;
+    for (const n of e[3]) {
+      const s = score(qt, n);
+      if (s > best) best = s;
+      if (best === 100) break;
+    }
+    if (best < 70) continue;
+    let dobNote = "";
+    if (y && e[4].length) {
+      if (e[4].some((d) => yearOf(d) === y)) {
+        dobNote = "same";
+        best = Math.min(100, best + 5);
+      } else {
+        dobNote = "differs";
+        best -= 25;
+      }
+    }
+    if (best < 60) continue;
+    out.push({
+      id: e[0],
+      type: e[1] === "I" ? "individual" : e[1] === "S" ? "ship" : "entity",
+      name: e[2] || e[3][0],
+      score: best,
+      dob: e[4],
+      dobNote,
+      nat: e[5],
+      regime: e[6],
+      designated: e[7]
+    });
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 8);
+}
+async function loadIndex(env, fetchImpl) {
+  if (MEMO && Date.now() - MEMO.at < FRESH_MS) return MEMO;
+  const rec = await kvGet(env, KEY2);
+  if (rec && rec.v && Date.now() - rec.at < FRESH_MS) {
+    MEMO = { at: rec.at, v: rec.v };
+    return MEMO;
+  }
+  try {
+    const r = await (fetchImpl || fetchWithTimeout)(SANC_SRC, { headers: { accept: "text/csv,*/*" } }, 25e3);
+    if (r.ok) {
+      const idx = buildIndex(parseCsv(await r.text()));
+      if (idx && idx.n > 500) {
+        idx.fetched = (/* @__PURE__ */ new Date()).toISOString();
+        await kvPut(env, KEY2, idx, 30);
+        MEMO = { at: Date.now(), v: idx };
+        return MEMO;
+      }
+    }
+  } catch (e) {
+  }
+  if (rec && rec.v) {
+    MEMO = { at: rec.at, v: rec.v, stale: true };
+    return MEMO;
+  }
+  return null;
+}
+async function sanctionsCheck(env, names, fetchImpl) {
+  const list = (names || []).filter((x) => x && tokens(x.name).length).slice(0, 40);
+  if (!list.length) return { none: true, why: "input" };
+  const m = await loadIndex(env, fetchImpl);
+  if (!m) return { none: true, why: "list", search: SANC_SEARCH };
+  const idx = m.v;
+  return {
+    list: { date: idx.listDate || "", fetched: idx.fetched || "", n: idx.n, stale: !!m.stale },
+    checkedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    results: list.map((x) => {
+      const hits = searchIndex(idx, x.name, x);
+      return { name: String(x.name).slice(0, 120), role: x.role || "", dob: x.dob || "", clear: !hits.length, hits };
+    }),
+    source: "UK Sanctions List (FCDO)",
+    search: SANC_SEARCH
+  };
+}
+function chName(s) {
+  const t = String(s || "").trim();
+  const m = /^([^,]+),\s*(.+)$/.exec(t);
+  return m ? `${m[2]} ${m[1]}` : t;
+}
 
 // src/reviews.js
 var PLACES = "https://places.googleapis.com/v1/places/";
@@ -4923,21 +5232,21 @@ async function search(env, params, fetchImpl) {
 var band = (r) => String(r.currentEnergyEfficiencyBand || r.currentEnergyRating || r.current_energy_rating || "").toUpperCase().trim();
 var regDate = (r) => String(r.registrationDate || r.lodgementDate || r.lodgement_date || "").slice(0, 10);
 var lines = (r) => [r.addressLine1, r.addressLine2, r.addressLine3, r.addressLine4].filter(Boolean).join(", ");
-var norm2 = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+var norm3 = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function newestPerHome(list) {
   const m = /* @__PURE__ */ new Map();
   for (const r of list) {
     if (!BANDS2.includes(band(r))) continue;
-    const k = r.uprn ? "u" + r.uprn : "a" + norm2(lines(r)) + "|" + norm2(r.postcode);
+    const k = r.uprn ? "u" + r.uprn : "a" + norm3(lines(r)) + "|" + norm3(r.postcode);
     const o = m.get(k);
     if (!o || regDate(r) > regDate(o)) m.set(k, r);
   }
   return [...m.values()];
 }
 function matchesTyped(r, typed) {
-  const t = norm2(typed);
+  const t = norm3(typed);
   if (!t) return false;
-  const a = " " + norm2([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
+  const a = " " + norm3([r.addressLine1, r.addressLine2, r.addressLine3].filter(Boolean).join(" ")) + " ";
   const nums = t.match(/\b\d+[A-Z]?\b/g) || [];
   for (const n of nums) if (!a.includes(" " + n + " ")) return false;
   const words2 = t.replace(/\b\d+[A-Z]?\b/g, " ").split(" ").filter((w) => w.length > 2 && !/^(FLAT|APARTMENT|UNIT|THE|ROAD|STREET|LANE|AVENUE|CLOSE|DRIVE)$/.test(w));
@@ -4950,6 +5259,22 @@ function addYears(iso, n) {
   d.setUTCFullYear(d.getUTCFullYear() + n);
   return d.toISOString().slice(0, 10);
 }
+function descOf(v, depth = 0) {
+  if (v == null || depth > 4) return "";
+  if (typeof v === "string") {
+    const t = v.replace(/\s+/g, " ").trim();
+    return t.length > 2 && t.length <= 160 && /[a-z]/i.test(t) ? t.slice(0, 120) : "";
+  }
+  if (Array.isArray(v)) {
+    for (const x of v) {
+      const d = descOf(x, depth + 1);
+      if (d) return d;
+    }
+    return "";
+  }
+  if (typeof v === "object") return descOf(v.description ?? v.value ?? v.text ?? v.Description ?? "", depth + 1);
+  return "";
+}
 function extras(cert) {
   const out = {};
   const walk = (o, depth) => {
@@ -4961,6 +5286,16 @@ function extras(cert) {
       else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
       else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
       else if (!out.age && /^constructionageband$|^constructionage$/.test(kl) && (typeof v === "string" || typeof v === "number") && String(v).length < 60) out.age = String(v);
+      else if (!out.walls && /^walls?(description)?$/.test(kl)) {
+        const d = descOf(v);
+        if (d) out.walls = d;
+      } else if (!out.heating && /^main(heating|heat)(description)?$/.test(kl)) {
+        const d = descOf(v);
+        if (d) out.heating = d;
+      } else if (!out.fuel && /^mainfuel(type)?$/.test(kl)) {
+        const d = descOf(v);
+        if (d && !/^\d+$/.test(d)) out.fuel = d;
+      }
       if (v && typeof v === "object") walk(v, depth + 1);
     }
   };
@@ -5000,12 +5335,12 @@ async function streetCounts(env, d, slug, streetName, postcodes, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, 45)) return rec.v;
   if (!env.EPC_TOKEN) return null;
-  const want = norm2(streetName);
+  const want = norm3(streetName);
   let all = [], ok = false;
   for (const pc of postcodes.slice(0, 8)) {
     const r = await search(env, { postcode: pc }, fetchImpl);
     if (r.status === 200 || r.status === 404) ok = true;
-    all = all.concat(r.list.filter((x) => (" " + norm2(lines(x)) + " ").includes(" " + want + " ")));
+    all = all.concat(r.list.filter((x) => (" " + norm3(lines(x)) + " ").includes(" " + want + " ")));
   }
   if (!ok) return rec ? rec.v : null;
   const homes = newestPerHome(all);
@@ -5564,7 +5899,7 @@ async function areaCheck(env, pcIn, fetchImpl) {
 
 // src/bbpc.js
 var FIELDS2 = ["gig", "u300", "u100", "sf", "nod"];
-var MEMO = /* @__PURE__ */ new Map();
+var MEMO2 = /* @__PURE__ */ new Map();
 var ALL = null;
 async function decodeAll(b64) {
   const bin = atob(String(b64 || "").replace(/\s+/g, ""));
@@ -5599,7 +5934,7 @@ function districtFrom(txt, d) {
 }
 async function bbDistrict(env, d) {
   if (!env.AD || !d) return null;
-  if (MEMO.has(d)) return MEMO.get(d);
+  if (MEMO2.has(d)) return MEMO2.get(d);
   let v = null;
   try {
     const s = await env.AD.get("bbpc:" + d);
@@ -5618,7 +5953,7 @@ async function bbDistrict(env, d) {
       }
     }
   }
-  if (v) MEMO.set(d, v);
+  if (v) MEMO2.set(d, v);
   return v;
 }
 function asObj(r) {
@@ -5880,7 +6215,23 @@ async function handle(request, env, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method" }, 405);
   if (url.hostname === INTERNAL_HOST) {
     if (path === "/company/search") return json(await searchCompanies(env, q("q")));
-    if (path === "/company/check") return json(await companyCheck(env, q("no")));
+    if (path === "/company/check") {
+      const c = await companyCheck(env, q("no"));
+      if (!c.none && q("sanc") === "1") {
+        const corp = (o) => /corporate|legal-person/.test(String(o.kind || o.role || "").toLowerCase());
+        const names = [{ name: c.name, kind: "company", role: "Company" }].concat(c.officers.map((o) => ({ name: chName(o.name), kind: corp(o) ? "company" : "person", role: o.role }))).concat(c.psc.map((x) => ({ name: x.name.replace(/^(Mr|Mrs|Ms|Miss|Dr)\.?\s+/i, ""), kind: corp(x) ? "company" : "person", role: "Owner (PSC)" })));
+        c.sanctions = await sanctionsCheck(env, names);
+      }
+      return json(c);
+    }
+    if (path === "/sanctions/check") {
+      const names = url.searchParams.getAll("n").slice(0, 20).map((v) => {
+        const [name, kind, dob, role] = String(v).slice(0, 300).split("|");
+        return { name, kind: kind === "company" ? "company" : kind === "person" ? "person" : "", dob: dob || "", role: role || "" };
+      });
+      return json(await sanctionsCheck(env, names));
+    }
+    if (path === "/company/new") return json(await newPropertyCompanies(env, q("days"), void 0, { get: kvGet, put: kvPut }));
     return json({ error: "notfound" }, 404);
   }
   if (path === BOOK_PATH) {
@@ -6086,6 +6437,12 @@ async function handle(request, env, ctx) {
     const pc = q("pc"), a = q("a");
     const epcLookup = () => env.EPC_TOKEN ? home(env, { pc, a }) : null;
     return json(await rentEstimate(env, { pc, a, type: q("type"), beds: q("beds"), cond: q("cond") }, epcLookup));
+  }
+  if (path === "/ae-data/planning/pc") {
+    if (!fromOurSite(request)) return json({ none: true }, 403);
+    if (!await allowance(request, "planpc", 40)) return json({ none: true, why: "limit" }, 429);
+    const v = await planningForPostcode(env, q("pc"), pcPoint);
+    return json(v, v.why === "pc" ? 400 : 200, v.none ? 0 : 3600);
   }
   if (path === "/ae-data/area/check") {
     if (!fromOurSite(request)) return json({ none: true }, 403);

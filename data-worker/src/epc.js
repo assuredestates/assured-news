@@ -71,7 +71,18 @@ export function matchesTyped(r, typed) {
 
 function addYears(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCFullYear(d.getUTCFullYear() + n); return d.toISOString().slice(0, 10); }
 
-// Look through a full certificate (its keys vary by schema) for the potential rating and the floor area.
+// A certificate's "description" can be plain text, {value: text}, {description: ...} or a list of those (one per part
+// of the building): the first readable text, at most 120 characters.
+export function descOf(v, depth = 0) {
+  if (v == null || depth > 4) return "";
+  if (typeof v === "string") { const t = v.replace(/\s+/g, " ").trim(); return t.length > 2 && t.length <= 160 && /[a-z]/i.test(t) ? t.slice(0, 120) : ""; }
+  if (Array.isArray(v)) { for (const x of v) { const d = descOf(x, depth + 1); if (d) return d; } return ""; }
+  if (typeof v === "object") return descOf(v.description ?? v.value ?? v.text ?? v.Description ?? "", depth + 1);
+  return "";
+}
+
+// Look through a full certificate (its keys vary by schema) for the potential rating, the floor area, and the walls
+// and main heating descriptions (for the back office's material information).
 export function extras(cert) {
   const out = {};
   const walk = (o, depth) => {
@@ -83,6 +94,9 @@ export function extras(cert) {
       else if (!out.ptype && /^propertytype$/.test(kl) && typeof v === "string" && v.length < 40) out.ptype = v;
       else if (!out.form && /^builtform$/.test(kl) && typeof v === "string" && v.length < 40) out.form = v;
       else if (!out.age && /^constructionageband$|^constructionage$/.test(kl) && (typeof v === "string" || typeof v === "number") && String(v).length < 60) out.age = String(v);
+      else if (!out.walls && /^walls?(description)?$/.test(kl)) { const d = descOf(v); if (d) out.walls = d; }
+      else if (!out.heating && /^main(heating|heat)(description)?$/.test(kl)) { const d = descOf(v); if (d) out.heating = d; }
+      else if (!out.fuel && /^mainfuel(type)?$/.test(kl)) { const d = descOf(v); if (d && !/^\d+$/.test(d)) out.fuel = d; }
       if (v && typeof v === "object") walk(v, depth + 1);
     }
   };
