@@ -158,9 +158,10 @@ def access_points(pbf, named):
         lat, lng = ends[nid]
         best, top = None, 2.0
         for j in named:
-            if not re.search(r" J\w|Toll T\d", j[2]): continue  # numbered junctions only
+            if not re.search(r" J\d|Toll T\d", j[2]): continue  # numbered junctions only
             k = km((lat, lng), j)
             if k < top: best, top = j[2], k
+        if best and best.startswith("A38(M)"): best = "A38(M) Aston Expressway"  # its junctions aren't numbered on signs
         if best: out.append((lat, lng, best))
         else: skipped += 1
     print("slip road ends on local roads:", len(out), "without a numbered junction nearby:", skipped)
