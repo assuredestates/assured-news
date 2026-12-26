@@ -66,7 +66,7 @@ test("every page is complete and tidy", () => {
     if (where === "/sell-at-auction") assert.ok(p.main.includes('href="/auctions/appraisal"') && p.main.includes('href="tel:'), where + ": ways to enquire");
     else if (!["/how-we-write-our-guides", "/site-map"].includes(where)) assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
     for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports|house-valuation-|estate-agents-|property-auction-|probate-valuation)[^"#]*)/g)) assert.ok(known.has(m[1]) || mainSite.has(m[1]), where + ": link to a page that exists: " + m[1]);
-    for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
+    for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(m[1] === "gf" /* the main site adds its valuation form, id gf, to every page */ || p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
     const ids = [...p.main.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, where + ": ids are unique");
     const ld = JSON.parse(JSON.stringify(p.ld));

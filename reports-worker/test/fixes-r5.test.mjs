@@ -105,7 +105,7 @@ test("answer 2: a written valuation is promised within 72 hours of our visit, on
       seen++;
       // the one line that already names the visit first: "We visit, look at what has sold near you and send a written figure within 72 hours."
       const before = s.slice(Math.max(0, m.index - 90), m.index);
-      assert.ok(m[1].startsWith(" of our visit") || /We visit, look at what has sold near you and send a written figure within $/.test(before), (p.path || "?") + ": " + before.slice(-50) + m[0]);
+      assert.ok(m[1].startsWith(" of our visit") || /We visit( or video call)?, look at what has sold near you and send a written figure within $/.test(before), (p.path || "?") + ": " + before.slice(-50) + m[0]);
     }
     assert.ok(!/72 hours of your request/i.test(s), p.path);
   }

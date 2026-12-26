@@ -1369,16 +1369,17 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
   const descFull = descLead + " Free instant estimate or a valuation visit.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, two ways.", 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
-  const toc = [["worth", "What homes sell for"], ["moves", "What moves the value"]];
+  const how = `<h2 id="how">How a house valuation in ${esc(name)} works</h2><ol><li><b>Book a visit.</b> Use the form on this page, call us or message us on WhatsApp. Give us the address and a time that suits you.</li><li><b>A RICS accredited valuer visits your home.</b> We look at its size, layout, condition and position, and at anything you have improved.</li><li><b>We back it with real data.</b> We compare your home with homes that have actually sold near you, so the figure rests on evidence and not on asking prices.</li><li><b>You get it in writing.</b> Within 72 hours of our visit we send a written valuation with the data behind it, to give you certainty. It is free, and you are under no obligation to sell.</li></ol><p><a href="#gf">Book a free valuation</a> or call <a href="tel:+441218150208">0121 815 0208</a>.</p>`;
+  const toc = [["how", "How a valuation works"], ["worth", "What homes sell for"], ["moves", "What moves the value"]];
   if (nowSec) toc.push(["now", "The market right now"]);
   toc.push(["which", "Which valuation you need"], ["selling", "If you decide to sell"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
     crumbs, h1, px: { key: pxKey(t.slug), kind: "val", kick: "House valuation", btns: [["/instant-valuation", "Get an instant estimate"], ["/sell#form", "Book a written valuation"]] },
-    lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. Start with a free instant estimate online, or book a free visit and we send your figure in writing.`,
+    lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. Start with a free instant estimate online, or book a free visit and we send your figure in writing. A RICS accredited valuer provides a valuation backed by real data, to give you certainty.`,
     meta: metaLine(t.built, t.latest),
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
-    body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
+    body: how + worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
     toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
@@ -1752,7 +1753,7 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
   const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
 
   const steps = `<h2 id="steps">How your home gets listed</h2><ol class="rp-pts">
-<li><b>A free valuation.</b> We visit, look at what has sold near you and send a written figure within 72 hours.</li>
+<li><b>A free valuation.</b> We visit or video call, look at what has sold near you and send a written figure within 72 hours.</li>
 <li><b>Our terms, in writing.</b> 1.2%, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \u00a3360 withdrawal fee.</li>
 <li><b>ID checks.</b> Money laundering rules mean we must confirm who you are and that the home is yours to sell before we market it.</li>
 <li><b>EPC, photos and floor plan.</b> A home must have an Energy Performance Certificate before it is marketed. We arrange it, with professional photos and a floor plan, all included in the fee.</li>
