@@ -1,0 +1,110 @@
+{
+  "slug": "shared-ownership-selling-and-buying",
+  "title": "Shared ownership explained: how to sell or buy a shared ownership home",
+  "seo_title": "Selling or buying a shared ownership home",
+  "description": "How selling a shared ownership home works, the landlord's nomination period, RICS valuations and staircasing, plus what buyers need to qualify. England rules.",
+  "category": "Selling",
+  "keyword": "selling a shared ownership property",
+  "summary": "Shared ownership lets you buy part of a home and pay rent on the rest. Selling one has an extra step: unless you own 100%, the landlord usually gets the first chance to find a buyer. Here is how the nomination period, the valuation and staircasing work, and what buyers need to know before they reserve one.",
+  "key_facts": [
+    {"value": "10% to 75%", "label": "Share you can buy at the start", "note": "Usually 25% to 75%"},
+    {"value": "4, 8 or 12 weeks", "label": "Landlord's nomination period when you sell", "note": "Depends on your lease"},
+    {"value": "£80,000", "label": "Household income limit outside London", "note": "£90,000 in London"},
+    {"value": "Up to £500", "label": "Typical reservation fee for buyers", "note": "Paid to the landlord"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "You can sell a shared ownership home at any time. If you own 100%, you can usually sell it on the open market like any other home. If you own less, you must tell your landlord (the housing association or provider) first. They then have a set nomination period, usually 4, 8 or 12 weeks depending on your lease, to find a buyer for your share."},
+        {"p": "If they don't find a buyer in that time, you can sell your share yourself, usually through an estate agent. The price is based on a valuation by a RICS-registered surveyor."}
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "How shared ownership works",
+      "blocks": [
+        {"list": [
+          "You buy a share of between 10% and 75% of the home's full market value. Most shares are between 25% and 75%.",
+          "You pay rent to the landlord on the share they own, plus any service charge and ground rent.",
+          "All shared ownership homes, houses and flats, are leasehold.",
+          "You can buy more shares later. This is called staircasing, and it lowers your rent."
+        ]}
+      ]
+    },
+    {
+      "id": "selling-steps",
+      "heading": "Selling your shared ownership home, step by step",
+      "blocks": [
+        {"steps": [
+          "**Read your lease and key information document.** They set out the nomination period, any resale fee and any limit on who can buy.",
+          "**Tell your landlord you want to sell.** This starts the nomination period.",
+          "**Get a RICS valuation.** You or the landlord arranges it, and you pay for it. The sale price is based on it.",
+          "**The landlord looks for a buyer.** They usually advertise to people who meet the shared ownership rules.",
+          "**If no buyer is found, sell on the open market.** You can then use an estate agent to find a buyer for your share.",
+          "**Instruct a solicitor.** You pay your own legal fees, and the landlord may charge a resale fee."
+        ]},
+        {"note": "Some homes in rural \"designated protected areas\" have a mandatory buyback lease, where the landlord buys the home back or finds the buyer. Others cap ownership at 80%. Check your key information document.", "title": "Protected areas are different"}
+      ]
+    },
+    {
+      "id": "staircasing",
+      "heading": "Staircasing to 100% before you sell",
+      "blocks": [
+        {"p": "If you buy the remaining share before selling, you own the whole home and can sell on the open market without the nomination period. That widens the pool of buyers to anyone, not only people eligible for shared ownership."},
+        {"list": [
+          "You can usually buy shares of 10% or more at any time. Some newer leases allow 5%.",
+          "Homes bought from 1 April 2021 may allow 1% a year for the first 15 years, priced by the House Price Index.",
+          "The price of a new share depends on the home's value at the time, set by a RICS valuation.",
+          "The landlord may charge an admin fee of about £150 to £500 for shares of 5% or more."
+        ]},
+        {"p": "You would need the money or a mortgage for the extra share, so speak to a mortgage adviser first. We don't give mortgage advice."}
+      ]
+    },
+    {
+      "id": "buying",
+      "heading": "Buying a shared ownership home",
+      "blocks": [
+        {"table": {
+          "head": ["Rule", "What it means"],
+          "rows": [
+            ["Income", "Household income of £80,000 a year or less (£90,000 in London)"],
+            ["Affordability", "You can't afford the deposit and mortgage for a suitable home on the open market"],
+            ["Who can apply", "First-time buyers, past owners who can't buy now, new households, existing shared owners moving, and some owners who can't afford to move"],
+            ["If you own a home", "You need a sale agreed with a memorandum of sale, and must complete it by the day you complete on the new home"],
+            ["Deposit", "Usually 5% to 10% of the share you're buying, paid on exchange"],
+            ["Older buyers", "Aged 55 or over, the Older Persons Shared Ownership scheme lets you buy up to 75%, with no rent once you own 75%"]
+          ]
+        }},
+        {"p": "Stamp duty can apply to shared ownership purchases. Your solicitor will explain the choice between paying on the share or on the full value. Our [stamp duty guide](/guides/stamp-duty-in-england) covers the basics."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "How we help",
+      "blocks": [
+        {"p": "If your landlord's nomination period ends without a buyer, or you own 100%, we can market your home. We charge 1.2% including VAT on the price your share sells for, only on completion, with nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees), or WhatsApp us on 0121 815 0208."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Can I sell my shared ownership home on the open market?", "a": "Yes, if you own 100%, or once your landlord's nomination period has ended without finding a buyer. Homes in some protected rural areas must be sold back to the landlord instead."},
+    {"q": "Who decides the price of my shared ownership home?", "a": "A RICS-registered surveyor values the home, and the sale price is based on that valuation. You pay for it."},
+    {"q": "How long is the nomination period?", "a": "Usually 4, 8 or 12 weeks, depending on your lease. It doesn't apply in some cases, such as when an owner dies or a court orders a transfer."},
+    {"q": "Can I rent out my shared ownership home?", "a": "Usually only a room while you live there, or the whole home with your landlord's permission, for example if building safety problems stop you living there or selling."}
+  ],
+  "related": [
+    {"title": "First-time buyer guide", "href": "/guides/first-time-buyer-guide"},
+    {"title": "Leasehold flats: extra checks", "href": "/guides/leasehold-flats-extra-checks"},
+    {"title": "Stamp duty in England", "href": "/guides/stamp-duty-in-england"},
+    {"title": "Conveyancing for sellers", "href": "/guides/conveyancing-for-sellers"},
+    {"title": "Our fees", "href": "/fees"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Shared ownership homes", "url": "https://www.gov.uk/shared-ownership-scheme", "date": "2026-12-26"},
+    {"name": "GOV.UK: Stamp Duty Land Tax", "url": "https://www.gov.uk/stamp-duty-land-tax"},
+    {"name": "Leasehold Advisory Service: Leasehold and freehold reform", "url": "https://www.lease-advice.org/topics/leasehold-and-freehold-reform/"}
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "sell-and-buy-a-house-at-the-same-time",
+  "title": "How to sell and buy a house at the same time",
+  "seo_title": "How to sell and buy a house at the same time",
+  "description": "Selling and buying at once? How chains work, when to put your home on the market, the order to do things in, and what to do if the dates don't line up.",
+  "category": "Selling",
+  "keyword": "sell and buy a house at the same time",
+  "summary": "Most people who move home sell and buy in the same few months, with both sales completing on the same day. It works well when you do things in the right order: get your home valued and on the market first, line up your mortgage, and only then commit to the next home. Here is how it fits together, and what to do if the dates won't meet.",
+  "key_facts": [
+    {"value": "About 120 days", "label": "Average time for a home purchase in England", "note": "Government figure, June 2026"},
+    {"value": "1 in 3", "label": "Sales that fall through", "note": "Government figure, June 2026"},
+    {"value": "3 years", "label": "Time to sell your old home and reclaim extra stamp duty", "note": "HMRC rule if you buy before you sell"},
+    {"value": "About 6 months", "label": "Usual window to port a mortgage", "note": "MoneyHelper, varies by lender"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Put your own home on the market before you start viewing seriously, accept an offer, and then make offers on the next home. Sellers take you more seriously when your home is already under offer, and you avoid owning two homes, or none, for months."},
+        {"p": "Your solicitor then works on both sales together and aims for both to exchange contracts on the same day and complete on the same day. The money from your sale pays off your mortgage and goes towards the deposit on your next home, all on completion day."}
+      ]
+    },
+    {
+      "id": "how-chains-work",
+      "heading": "How a property chain works",
+      "blocks": [
+        {"p": "A chain is the line of linked sales that depend on each other. Your buyer may be selling their home, and the seller of the home you want may be buying another. Every link has to be ready before anyone can exchange contracts."},
+        {"p": "That is why a chain moves at the speed of its slowest link. A missing certificate, a slow mortgage valuation or a leasehold pack that takes weeks to arrive can hold up everyone. The government says the average home purchase takes around 120 days and one in three sales falls through, so planning ahead pays off."},
+        {"note": "A first-time buyer, a cash buyer or someone who has already sold is \"chain-free\" or \"proceedable\". They can move faster. When we pass offers to you, we tell you each buyer's position so you can weigh it alongside the price.", "title": "Why buyer position matters"}
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "The order to do things in",
+      "blocks": [
+        {"steps": [
+          "**Get a valuation and work out your budget.** Know what your home is likely to sell for, what you owe on the mortgage and any early repayment charge. Our [cost of selling calculator](/calculators/cost-of-selling-a-house) adds up the rest.",
+          "**Speak to a mortgage adviser early.** Ask whether you can port your current mortgage or need a new one, and get an agreement in principle for the next home.",
+          "**Get your paperwork ready.** Certificates, guarantees, the title and, for a flat, the leasehold pack. Our guide to [paperwork before marketing](/guides/paperwork-before-marketing) has the list.",
+          "**Put your home on the market.** Book viewings and keep looking at homes, but hold back from offering until you have a buyer.",
+          "**Accept an offer, then offer on your next home.** Now you are a stronger buyer, because your sale is agreed.",
+          "**Instruct one solicitor for both sales.** It keeps both sides moving at the same pace and makes it easier to tie the dates together.",
+          "**Exchange on both together, then complete.** Usually completion is a week or two after exchange, on a date everyone in the chain agrees."
+        ]}
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "If the dates don't line up",
+      "blocks": [
+        {"table": {
+          "head": ["Option", "How it works", "Things to weigh up"],
+          "rows": [
+            ["Delay completion", "Agree a later completion date with your buyer, or ask your seller to wait", "Free, but needs everyone in the chain to agree"],
+            ["Sell first and rent", "Complete your sale, rent for a while, then buy as a chain-free buyer", "Two moves and rent to pay, but you become a strong buyer"],
+            ["Bridging loan", "Short-term borrowing to buy before your sale completes", "Expensive, and you need a clear way to repay it. Get advice first"],
+            ["Buy before you sell", "Complete your purchase while still owning your old home", "You usually pay the 5% higher rate of stamp duty, with a refund if you sell within 3 years"]
+          ]
+        }},
+        {"p": "Our guide to [buying before you sell and the extra stamp duty](/news/buying-before-selling-stamp-duty-refund) explains the refund rules in detail, and [bridging loans and auction finance](/guides/bridging-loans-and-auction-finance) explains how short-term borrowing works."}
+      ]
+    },
+    {
+      "id": "mortgage",
+      "heading": "Your mortgage when you move",
+      "blocks": [
+        {"p": "When you sell, your existing mortgage is paid off from the sale money on completion day. Your solicitor asks your lender for a redemption statement showing the exact amount due on that date. If you are still in a fixed or discounted deal, check whether there is an early repayment charge."},
+        {"p": "Many lenders let you move (\"port\") your mortgage to the new home, which can avoid that charge. MoneyHelper says you usually have to port within a set window, often around six months, and the lender will check you can still afford it. We don't give mortgage advice, so speak to a qualified mortgage adviser about which route suits you."}
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Ways to keep both sales on track",
+      "blocks": [
+        {"list": [
+          "**Price realistically.** A home that sells in the first few weeks gives you more choice about where to move.",
+          "**Answer the solicitor's questions quickly.** Most delays come from questions sitting unanswered for days.",
+          "**Keep in touch with the chain.** We chase the other agents and solicitors so you know where things stand. Message us on WhatsApp on 0121 815 0208 any time.",
+          "**Don't book removals until you exchange.** Until contracts are exchanged, either side can still pull out.",
+          "**Keep some savings spare.** Moving costs add up: removals, surveys, legal fees and stamp duty all land around the same time."
+        ]}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "How we help",
+      "blocks": [
+        {"p": "Our fee for selling a home is 1.2% including VAT, paid only when your sale completes, with nothing upfront. On a £250,000 sale that is £3,000. Sellers sign a 12-week sole agency agreement, then two weeks' notice, and there is a £360 withdrawal fee if you take your home off the market within those 12 weeks. See [our fees](/fees) for everything."},
+        {"p": "We value your home within 72 hours of your request, so you can plan the move with real numbers from the start."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Should I sell or buy first?", "a": "In most cases, sell first, or at least have an offer accepted on your home, before you offer on the next one. Sellers favour buyers who have already sold, and you avoid paying for two homes."},
+    {"q": "Can I complete on both sales on the same day?", "a": "Yes, that is normal. Your solicitor exchanges contracts on both together and then completes both on the same day, so the money from your sale goes straight into your purchase."},
+    {"q": "What happens if my buyer pulls out?", "a": "Until contracts are exchanged, they can. Your purchase may be at risk too, so tell your seller's agent quickly. We put your home back on the market straight away and look for a new buyer."},
+    {"q": "Do I need one solicitor or two?", "a": "One solicitor or conveyancer can, and usually does, handle both your sale and your purchase. It makes it easier to line up exchange and completion."}
+  ],
+  "related": [
+    {"title": "How to sell your house step by step", "href": "/guides/how-to-sell-your-house-step-by-step"},
+    {"title": "How to buy a house step by step", "href": "/guides/how-to-buy-a-house-step-by-step"},
+    {"title": "Exchange and completion explained", "href": "/guides/exchange-and-completion-explained"},
+    {"title": "Selling a house that still has a mortgage", "href": "/news/selling-a-house-with-a-mortgage"},
+    {"title": "Cost of selling a house calculator", "href": "/calculators/cost-of-selling-a-house"},
+    {"title": "Our fees", "href": "/fees"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Homebuying shake-up to slash delays, cut costs and stop sales falling through", "url": "https://www.gov.uk/government/news/homebuying-shake-up-to-slash-delays-cut-costs-and-stop-sales-falling-through", "date": "2026-06-18"},
+    {"name": "GOV.UK: Stamp Duty Land Tax, buying an additional residential property", "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property"},
+    {"name": "MoneyHelper: Selling a house or flat", "url": "https://www.moneyhelper.org.uk/en/homes/buying-a-home/selling-your-house-or-flat-england-wales-northern-ireland"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"}
+  ],
+  "publish_now": true
+}

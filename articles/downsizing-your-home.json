@@ -1,0 +1,113 @@
+{
+  "slug": "downsizing-your-home",
+  "title": "Downsizing your home: the pros, cons and real costs",
+  "seo_title": "Downsizing your home: pros, cons and costs",
+  "description": "Thinking of downsizing? The pros and cons, what moving really costs, how much money it could free up, and the questions to ask before you sell the family home.",
+  "category": "Selling",
+  "keyword": "downsizing home pros and cons",
+  "summary": "Downsizing can free up money, cut bills and make a home easier to run. It also means letting go of space, a garden and often a neighbourhood. Moving costs eat into what you release, so it pays to do the sums first. Here is how to weigh it up, with worked figures and the local price gaps across Staffordshire and the West Midlands.",
+  "key_facts": [
+    {"value": "£251,745", "label": "Average home price, West Midlands region", "note": "October 2026, UK House Price Index"},
+    {"value": "£205,642", "label": "Average terraced house, West Midlands region", "note": "October 2026, UK House Price Index"},
+    {"value": "£137,219", "label": "Average flat or maisonette, West Midlands region", "note": "October 2026, UK House Price Index"},
+    {"value": "£1,500", "label": "Stamp duty on a £200,000 home if you own no other", "note": "England rates from April 2025"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Downsizing makes most sense when the house is more than you need, costs a lot to heat and maintain, or you want to release money for retirement or family. It makes less sense if the price gap between your home and the next one is small, because selling and buying costs can swallow much of the difference."},
+        {"p": "Do the sums before you list. Find out what your home is worth, what the right next home costs, and add up stamp duty, legal fees, our fee and removals."}
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Pros and cons",
+      "blocks": [
+        {"table": {
+          "head": ["Pros", "Cons"],
+          "rows": [
+            ["Release money from your home", "Moving costs reduce what you release"],
+            ["Lower energy bills and council tax", "Less space for family, guests and hobbies"],
+            ["Less cleaning, garden and maintenance", "Smaller garden, or none"],
+            ["A home that suits later life, e.g. single storey", "Leaving neighbours and a familiar area"],
+            ["Closer to family, shops or transport", "Flats can bring service charges and lease rules"]
+          ]
+        }}
+      ]
+    },
+    {
+      "id": "sums",
+      "heading": "A worked example",
+      "blocks": [
+        {"p": "Say you sell a family house for £300,000 with no mortgage left and buy a £200,000 bungalow, and you will own no other property afterwards."},
+        {"table": {
+          "head": ["Item", "Amount"],
+          "rows": [
+            ["Sale price", "£300,000"],
+            ["Our selling fee (1.2% including VAT)", "£3,600"],
+            ["Stamp duty on the £200,000 purchase", "£1,500"],
+            ["Legal fees for sale and purchase (example only, get quotes)", "about £3,000"],
+            ["Removals and survey (example only)", "about £2,000"],
+            ["Money released, roughly", "about £89,900"]
+          ]
+        }},
+        {"p": "Legal, survey and removal costs vary, so treat those lines as examples. Our [cost of selling calculator](/calculators/cost-of-selling-a-house) and [stamp duty calculator](/calculators/stamp-duty-calculator) let you use your own figures."}
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "Questions to ask yourself first",
+      "blocks": [
+        {"list": [
+          "Will the new home still work if your health or mobility changes? Stairs, bathrooms and parking matter.",
+          "Do you need room for grandchildren, carers or visitors?",
+          "Is a flat right for you? Check the lease length, service charge, ground rent and any rules on pets. See [leasehold flats: extra checks](/guides/leasehold-flats-extra-checks).",
+          "Are you thinking about retirement or assisted living? Check resale rules and exit fees in the lease before you buy.",
+          "Would gifting some of the money to family affect tax or care-fee assessments? See [selling or giving a house to a family member](/news/selling-a-house-to-a-family-member).",
+          "Have you spoken to a financial adviser about what to do with the released money? We don't give financial advice."
+        ]}
+      ]
+    },
+    {
+      "id": "timing",
+      "heading": "Making the move easier",
+      "blocks": [
+        {"steps": [
+          "**Start sorting early.** Decide what will fit in the new home before you list, so viewings and moving day are calmer.",
+          "**Sell first.** As a buyer with a sale agreed, or chain-free, you are stronger when you find the right place. See [selling and buying at the same time](/news/sell-and-buy-a-house-at-the-same-time).",
+          "**Think about renting for a short while.** It can give you time to find the right home without pressure.",
+          "**Ask for help with viewings.** We can show buyers round for you."
+        ]}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "How we help",
+      "blocks": [
+        {"p": "We value homes within 72 hours of your request. Our fee is 1.2% including VAT, only when you sell, with nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees), or WhatsApp us on 0121 815 0208."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Is downsizing worth it?", "a": "It can be, if the price gap between your home and the next one is big enough to cover moving costs and still release useful money, or if a smaller home would genuinely suit you better."},
+    {"q": "How much does it cost to downsize?", "a": "Expect estate agent fees, stamp duty on the new home, legal fees for both sides, a survey and removals. On a typical Midlands move this can run to several thousand pounds."},
+    {"q": "Do I pay stamp duty when I downsize?", "a": "Yes, on the home you buy, unless it costs £125,000 or less. There is no special downsizer relief in England."},
+    {"q": "Should I buy a bungalow or a flat?", "a": "Bungalows are popular with downsizers so they can be in short supply. Flats can be cheaper but come with leases and service charges. Weigh up running costs as well as price."}
+  ],
+  "related": [
+    {"title": "How to sell and buy a house at the same time", "href": "/news/sell-and-buy-a-house-at-the-same-time"},
+    {"title": "Selling a house to pay for care", "href": "/news/selling-a-house-to-pay-for-care"},
+    {"title": "Cost of selling a house calculator", "href": "/calculators/cost-of-selling-a-house"},
+    {"title": "Stamp duty calculator", "href": "/calculators/stamp-duty-calculator"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "HM Land Registry: UK House Price Index, October 2026", "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026"},
+    {"name": "HM Land Registry: UK House Price Index data, West Midlands region", "url": "https://landregistry.data.gov.uk/app/ukhpi/browse?location=http%3A%2F%2Flandregistry.data.gov.uk%2Fid%2Fregion%2Fwest-midlands-region", "date": "2026-12-26"},
+    {"name": "GOV.UK: Stamp Duty Land Tax, residential property rates", "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"},
+    {"name": "MoneyHelper: Mortgage fees and costs when buying or selling a home", "url": "https://www.moneyhelper.org.uk/en/homes/buying-a-home/estimate-your-overall-buying-and-moving-costs"}
+  ],
+  "publish_now": true
+}

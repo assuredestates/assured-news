@@ -1,0 +1,109 @@
+{
+  "slug": "selling-a-house-with-a-mortgage",
+  "title": "Selling a house that still has a mortgage: what happens to the loan",
+  "seo_title": "Selling a house with a mortgage: how it works",
+  "description": "Can you sell a house with a mortgage? Yes. How the loan is paid off on completion, early repayment charges, porting, and what to do if you owe more than it's worth.",
+  "category": "Selling",
+  "keyword": "selling a house with a mortgage",
+  "summary": "Most homes in England are sold with a mortgage still on them. You don't need to pay it off first: your solicitor pays the lender from the sale money on completion day, and you keep what is left. The things to check early are the exact amount you owe, any early repayment charge, and whether you can take the mortgage with you.",
+  "key_facts": [
+    {"value": "Completion day", "label": "When your mortgage is paid off from the sale", "note": "Your solicitor pays the lender directly"},
+    {"value": "About 6 months", "label": "Usual window to port a mortgage to a new home", "note": "MoneyHelper, varies by lender"},
+    {"value": "Redemption statement", "label": "The lender's figure for what you owe on the day", "note": "Your solicitor requests it"},
+    {"value": "1.2% inc VAT", "label": "Our selling fee, paid only on completion", "note": "Nothing upfront"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Yes, you can sell a house that still has a mortgage. On completion day the buyer's money goes to your solicitor, who pays off your lender in full, pays the estate agent and any other costs, and sends you the rest. This leftover amount is your equity."},
+        {"p": "What you need to find out before you put the house on the market is how much will actually be left once the mortgage and costs are paid. That tells you what you can afford next."}
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "How the mortgage is paid off, step by step",
+      "blocks": [
+        {"steps": [
+          "**Check your balance and your deal.** Your annual statement or online account shows what you owe and when any fixed or discounted rate ends.",
+          "**Ask about early repayment charges.** If you are still in a deal, the lender may charge you for paying it off early. Ask for the figure in writing.",
+          "**Accept an offer and instruct a solicitor.** Give them your lender's name and your mortgage account number.",
+          "**Your solicitor asks for a redemption statement.** This is the exact amount needed to clear the loan on your completion date, including interest and any fees.",
+          "**On completion, the lender is paid first.** Your solicitor then pays the agreed costs and sends the balance to you, or towards your next home."
+        ]}
+      ]
+    },
+    {
+      "id": "costs",
+      "heading": "Costs that come out of the sale money",
+      "blocks": [
+        {"table": {
+          "head": ["Cost", "Who sets it", "What to check"],
+          "rows": [
+            ["Mortgage balance", "Your lender", "The redemption statement for your completion date"],
+            ["Early repayment charge", "Your lender, set out in your mortgage offer", "Whether porting or waiting until the deal ends would avoid it"],
+            ["Exit or closure fee", "Your lender", "Some lenders charge a fixed fee to close the account"],
+            ["Estate agent fee", "Your agent", "Ours is 1.2% including VAT, only when you sell. £2,640 on a £220,000 sale"],
+            ["Legal fees", "Your solicitor or conveyancer", "Get a written quote that includes searches and VAT"]
+          ]
+        }},
+        {"p": "Our [cost of selling calculator](/calculators/cost-of-selling-a-house) adds these together so you can see roughly what you'll walk away with."}
+      ]
+    },
+    {
+      "id": "porting",
+      "heading": "Porting your mortgage to your next home",
+      "blocks": [
+        {"p": "Porting means moving your current mortgage deal to the new property with the same lender. It can avoid an early repayment charge, which is useful if you are part way through a fixed rate. MoneyHelper says you usually have to port within a set timeframe, often around six months."},
+        {"p": "Porting isn't automatic. The lender re-checks your income and outgoings and values the new home. If you need to borrow more, the extra is often on a different rate. Speak to a qualified mortgage adviser or your lender before you commit to a purchase. We don't give mortgage advice."}
+      ]
+    },
+    {
+      "id": "negative-equity",
+      "heading": "If you owe more than the house is worth",
+      "blocks": [
+        {"p": "This is called negative equity. You can still sell, but the sale price won't clear the loan, so you need to cover the gap. You need your lender's agreement to sell for less than you owe."},
+        {"list": [
+          "**Talk to your lender early.** Lenders have teams for this and may agree a plan to repay any shortfall.",
+          "**Get free debt advice if you're struggling.** MoneyHelper and Citizens Advice can help, at no cost.",
+          "**Get an honest valuation.** We'll tell you what the home is realistically worth today, not a number to win your business."
+        ]}
+      ]
+    },
+    {
+      "id": "behind",
+      "heading": "If you're behind on payments",
+      "blocks": [
+        {"p": "Selling before things get worse can protect your credit record and your equity. Tell your lender you plan to sell. They will often give you time if a sale is under way. Be careful with companies offering to buy any home fast for cash: offers are often well below market value. Our guide on [quick sale companies](/guides/beware-of-quick-sale-companies) explains what to watch for."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "How we help",
+      "blocks": [
+        {"p": "We value homes within 72 hours of your request, so you can check your equity before you decide. We charge 1.2% including VAT, only when your sale completes, with nothing to pay upfront. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. Full details are on [our fees page](/fees). Questions? WhatsApp us on 0121 815 0208."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Do I have to pay off my mortgage before I sell?", "a": "No. The mortgage is paid off from the sale money on completion day. Your solicitor handles it for you."},
+    {"q": "Will I have to pay an early repayment charge?", "a": "Only if you are still within a deal that has one and you don't port it. Your mortgage offer sets out the charge. Ask your lender for the exact figure before you sell."},
+    {"q": "Can I sell my house if it's in negative equity?", "a": "Yes, but you need your lender's agreement, because the sale won't fully clear the loan. Speak to them early about how the shortfall would be repaid."},
+    {"q": "How long does the lender take to send the redemption figure?", "a": "Usually a few days once your solicitor asks. It is dated for your completion day, so it is requested near the end."}
+  ],
+  "related": [
+    {"title": "How to sell and buy a house at the same time", "href": "/news/sell-and-buy-a-house-at-the-same-time"},
+    {"title": "Cost of selling a house calculator", "href": "/calculators/cost-of-selling-a-house"},
+    {"title": "Conveyancing for sellers", "href": "/guides/conveyancing-for-sellers"},
+    {"title": "Beware of quick sale companies", "href": "/guides/beware-of-quick-sale-companies"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"},
+    {"title": "Our fees", "href": "/fees"}
+  ],
+  "sources": [
+    {"name": "MoneyHelper: Selling a house or flat", "url": "https://www.moneyhelper.org.uk/en/homes/buying-a-home/selling-your-house-or-flat-england-wales-northern-ireland"},
+    {"name": "MoneyHelper: Mortgage fees and costs when buying or selling a home", "url": "https://www.moneyhelper.org.uk/en/homes/buying-a-home/estimate-your-overall-buying-and-moving-costs"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"}
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "what-adds-value-to-a-house",
+  "title": "What adds value to a house, and what puts buyers off",
+  "seo_title": "What adds value to a house before you sell?",
+  "description": "Which home improvements add value before you sell, which rarely pay back, and the small fixes that help a sale most. Plain advice for Midlands homeowners.",
+  "category": "Selling",
+  "keyword": "what adds value to a house",
+  "summary": "Not every improvement adds more to the price than it costs. Extra space and a sound, well-kept house usually pay off; expensive personal touches often don't. If you are selling soon, small repairs and good presentation usually beat big projects. Here is how to think about it, with the paperwork that buyers' solicitors will ask for.",
+  "key_facts": [
+    {"value": "Space", "label": "The improvement buyers pay most for", "note": "Extra bedrooms, extensions, loft rooms"},
+    {"value": "Paperwork", "label": "Planning and building regs sign-off", "note": "Buyers' solicitors will ask for it"},
+    {"value": "EPC A to G", "label": "Energy rating shown on every listing", "note": "Legal requirement when selling"},
+    {"value": "72 hours", "label": "Our valuation turnaround", "note": "Ask before you spend"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Improvements that add usable space, or fix something a surveyor would flag, are the ones most likely to raise the price. Cosmetic upgrades that suit your taste, and anything that takes away a bedroom or garden, often don't. If you plan to sell within a year or two, focus on repairs, tidying and presentation rather than big projects."},
+        {"p": "Every street has a ceiling price. A house can be improved past what buyers will pay for that location, so ask an agent for a valuation before you spend, not after."}
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Improvements compared",
+      "blocks": [
+        {"table": {
+          "head": ["Improvement", "Usually adds value?", "What to watch"],
+          "rows": [
+            ["Extra bedroom or extension", "Often, especially in family areas", "Planning or permitted development rules, building regs sign-off"],
+            ["Loft conversion", "Often, if it is a proper bedroom with fixed stairs", "Must meet building regulations to count as a bedroom"],
+            ["Kitchen or bathroom refit", "Sometimes", "A tired room puts buyers off, but a luxury refit rarely pays back in full"],
+            ["Off-road parking or a driveway", "Often, on busy terraced streets", "Dropped kerb permission from the council"],
+            ["Garage", "Sometimes", "Many buyers value a garage converted into living space more than one used for storage"],
+            ["Conservatory", "Mixed", "A cold, leaking one can count against you. A well-built one with a solid roof helps"],
+            ["Energy improvements", "Increasingly", "Better insulation, glazing and heating can lift the EPC rating"],
+            ["Swimming pool or hot tub", "Rarely", "Running costs and upkeep put many buyers off"],
+            ["Bold decoration", "No", "Buyers want to picture their own things. Neutral works better"]
+          ]
+        }}
+      ]
+    },
+    {
+      "id": "devalues",
+      "heading": "Things that put buyers off",
+      "blocks": [
+        {"list": [
+          "**Work done without sign-off.** Missing building regulations certificates or planning consent can delay or stall a sale, or lead to an indemnity policy.",
+          "**Damp, roof and structural issues.** These show up on surveys and usually lead to price renegotiation.",
+          "**Losing a bedroom.** Knocking two bedrooms into one, or turning one into a walk-in wardrobe, can lower the value.",
+          "**Paving over the whole garden.** Most buyers, especially families, want outside space.",
+          "**Japanese knotweed.** It must be declared, and buyers' lenders will want a treatment plan.",
+          "**Short leases on flats.** A lease under about 80 years can make a flat harder to sell. See our guide on [leasehold reform](/news/leasehold-reform-what-has-changed)."
+        ]}
+      ]
+    },
+    {
+      "id": "selling-soon",
+      "heading": "If you're selling in the next few months",
+      "blocks": [
+        {"steps": [
+          "**Fix the small things.** Dripping taps, loose handles, broken lights and cracked tiles all suggest wider neglect.",
+          "**Deal with anything a surveyor will flag.** Gutters, damp patches and blown double glazing are cheaper to fix now than to argue over later.",
+          "**Declutter and clean.** It costs little and helps photos and viewings more than anything else.",
+          "**Tidy the front.** Paint the door, cut the hedge and clear the bins. Buyers judge in seconds.",
+          "**Find your paperwork.** Certificates and guarantees reassure buyers. Our [paperwork before marketing](/guides/paperwork-before-marketing) guide lists them.",
+          "**Leave the big projects.** Unless the house can't be mortgaged as it is, a buyer may prefer to choose their own kitchen."
+        ]},
+        {"p": "Our guide [should I renovate before selling?](/guides/should-i-renovate-before-selling) goes into the numbers, and [preparing your home for viewings](/guides/preparing-your-home-for-viewings) covers presentation."}
+      ]
+    },
+    {
+      "id": "empty-rooms",
+      "heading": "Empty rooms and virtual staging",
+      "blocks": [
+        {"p": "Empty rooms can look smaller in photos. If your home is empty, we offer free virtual staging of up to three rooms, clearly labelled on the listing as virtually staged. See [virtual staging](/virtual-staging)."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Ask before you spend",
+      "blocks": [
+        {"p": "We value homes within 72 hours of your request, and we'll tell you honestly whether a project is likely to pay back on your street. When you sell, our fee is 1.2% including VAT, only on completion, with nothing upfront: £3,000 on a £250,000 sale. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "What adds the most value to a house?", "a": "Extra usable space, such as an extra bedroom, an extension or a proper loft conversion, usually adds the most, as long as it has the right planning and building regulations sign-off."},
+    {"q": "Does a new kitchen add value?", "a": "A tired or broken kitchen can lower offers, but a high-end refit rarely adds as much as it costs. A clean, working, neutral kitchen is usually enough when selling."},
+    {"q": "Does a conservatory add value?", "a": "It can, if it is well built and usable all year. A cold or leaking conservatory may count against the house in a survey."},
+    {"q": "Should I improve my EPC rating before selling?", "a": "Cheap fixes like loft insulation or LED lighting can lift the rating. Buyers and lenders increasingly look at running costs, so it is worth checking your certificate."}
+  ],
+  "related": [
+    {"title": "Should I renovate before selling?", "href": "/guides/should-i-renovate-before-selling"},
+    {"title": "Preparing your home for viewings", "href": "/guides/preparing-your-home-for-viewings"},
+    {"title": "Selling a house with structural problems", "href": "/guides/selling-a-house-with-structural-problems"},
+    {"title": "Free virtual staging", "href": "/virtual-staging"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Energy Performance Certificates when buying or selling", "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"},
+    {"name": "GOV.UK: Permitted development rights for householders, technical guidance", "url": "https://www.gov.uk/government/publications/permitted-development-rights-for-householders-technical-guidance"},
+    {"name": "GOV.UK: Planning permission", "url": "https://www.gov.uk/planning-permission-england-wales"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"}
+  ],
+  "publish_now": true
+}

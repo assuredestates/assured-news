@@ -1,0 +1,110 @@
+{
+  "slug": "selling-part-of-your-garden-building-plot",
+  "title": "Selling part of your garden as a building plot: value, planning and tax",
+  "seo_title": "Selling part of your garden as a building plot",
+  "description": "Could your garden be a building plot? How garden land is valued, why planning permission matters most, Capital Gains Tax traps, and the costs a buyer will weigh up.",
+  "category": "Selling",
+  "keyword": "selling part of garden for building plot",
+  "summary": "A large side or back garden with its own access can be worth far more as a building plot than as lawn. But almost all of that value depends on planning permission, and the order you sell things in can decide whether you pay Capital Gains Tax. Here is how garden plots are valued, the checks buyers make, and the tax rule that catches people out.",
+  "key_facts": [
+    {"value": "Planning", "label": "The biggest driver of a plot's value", "note": "Land with consent sells for much more"},
+    {"value": "0.5 hectare", "label": "Garden area normally covered by Private Residence Relief", "note": "A little over an acre, HMRC HS283"},
+    {"value": "0.2 hectare", "label": "Sites this size or smaller are exempt from biodiversity net gain", "note": "Applications from 6 August 2026, if no priority habitat"},
+    {"value": "60 days", "label": "To report and pay any CGT on UK property", "note": "From completion"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Garden land is worth what a builder or self-builder would pay for it, and that depends mostly on whether a new home can get planning permission there. Without permission, it is usually worth only a little more than extra garden to a neighbour. With permission, it can be worth a large share of what a finished home would sell for, less the cost of building it and a profit for the buyer."},
+        {"p": "On tax: if you sell part of your garden while you still own and live in the house, Private Residence Relief usually covers it, up to the permitted area. If you sell the house first and the garden plot afterwards, the relief is lost."}
+      ]
+    },
+    {
+      "id": "value",
+      "heading": "How a garden plot is valued",
+      "blocks": [
+        {"p": "A buyer works backwards from the value of the finished home. This is called a residual valuation:"},
+        {"steps": [
+          "**Value of the new home once built.** Based on sold prices of similar new or modern homes nearby. See our [price guide](/price-guide).",
+          "**Minus build costs.** Construction, connecting water, drains and power, a new access, fees and any planning obligations.",
+          "**Minus the buyer's profit and finance costs.** Builders need a margin to take the risk.",
+          "**What's left is the land value.** The more certain the planning position, the less risk the buyer prices in."
+        ]},
+        {"p": "Our guide to [development appraisals](/news/development-appraisal-explained) shows the sum in detail."}
+      ]
+    },
+    {
+      "id": "checks",
+      "heading": "What a buyer will check",
+      "blocks": [
+        {"table": {
+          "head": ["Check", "Why it matters"],
+          "rows": [
+            ["Planning permission or the chance of it", "No consent means the buyer carries the risk and pays less"],
+            ["Access to the road", "A new driveway may need highways approval and a dropped kerb"],
+            ["Services", "Water, sewer, power and broadband. Distant connections are expensive"],
+            ["Title and covenants", "Old covenants can restrict building. Your solicitor will check the deeds"],
+            ["Your mortgage", "Your lender must agree to release the land from the mortgage"],
+            ["Trees, wildlife and flood risk", "Protected trees, habitats or flood zones can limit what is allowed"],
+            ["Community Infrastructure Levy", "Many councils charge CIL on new homes. Self-builders can apply for an exemption before work starts"]
+          ]
+        }}
+      ]
+    },
+    {
+      "id": "planning",
+      "heading": "Getting planning permission first, or not",
+      "blocks": [
+        {"list": [
+          "**Sell without planning.** Quickest, but the price reflects the risk. Some buyers pay more on an \"overage\" or \"subject to planning\" basis. See [selling land without planning](/guides/selling-land-without-planning).",
+          "**Get outline permission first.** It establishes that a home can be built, which usually lifts the value a lot. It costs fees and time, and isn't guaranteed.",
+          "**Get full permission.** Gives buyers the most certainty. See [selling a development site with planning](/guides/selling-a-development-site-with-planning).",
+          "**Talk to the council first.** Most councils offer pre-application advice for a fee, which helps judge your chances before you spend more."
+        ]},
+        {"p": "Since 6 August 2026, applications on sites of 0.2 hectares or less are exempt from biodiversity net gain, as long as they don't affect an onsite priority habitat. Most garden plots fall well under that size, which keeps costs down."}
+      ]
+    },
+    {
+      "id": "tax",
+      "heading": "The Capital Gains Tax trap",
+      "blocks": [
+        {"list": [
+          "**Sell the plot while you still own the house.** If the garden has been part of your main home, and the total garden and grounds are within half a hectare, Private Residence Relief usually covers the gain.",
+          "**Don't fence it off for development first.** HMRC says land already divided off from your garden for development, or where building has started, doesn't qualify.",
+          "**Don't sell the house first.** You won't get relief if you sell all or part of your garden after you've sold your home.",
+          "**Large grounds.** Over half a hectare, relief only covers the area needed for reasonable enjoyment of the home, which HMRC can ask the District Valuer to decide."
+        ]},
+        {"p": "Take advice from an accountant before you agree a sale. This guide is general information, not tax advice."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "How we help",
+      "blocks": [
+        {"p": "We sell land and plots across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire, and we market plots to local builders, developers and self-builders. We can give you a view on value within 72 hours of your request, with and without planning. See [developers and land](/developers-and-land), or WhatsApp us on 0121 815 0208."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "How much is my garden worth as a building plot?", "a": "It depends mainly on planning permission and what a finished home would sell for there, less build costs and a builder's profit. Without planning, the value is usually much lower."},
+    {"q": "Do I pay Capital Gains Tax if I sell part of my garden?", "a": "Usually not, if it is part of your main home's garden, within the permitted area, and you sell it before you sell the house. Get advice from an accountant."},
+    {"q": "Do I need planning permission to sell my garden?", "a": "No, you can sell land without it. But buyers pay much more for land with permission, because it removes the biggest risk."},
+    {"q": "Will my mortgage lender need to agree?", "a": "Yes, if the land is part of your mortgaged property. The lender must agree to release it, and may want some of the sale money to reduce the loan."}
+  ],
+  "related": [
+    {"title": "Developers and land", "href": "/developers-and-land"},
+    {"title": "Selling land without planning", "href": "/guides/selling-land-without-planning"},
+    {"title": "Selling a development site with planning", "href": "/guides/selling-a-development-site-with-planning"},
+    {"title": "Development appraisal explained", "href": "/news/development-appraisal-explained"},
+    {"title": "Capital Gains Tax when you sell", "href": "/guides/capital-gains-tax-when-you-sell"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: HS283 Private Residence Relief (2026)", "url": "https://www.gov.uk/government/publications/private-residence-relief-hs283-self-assessment-helpsheet/hs283-private-residence-relief-2026", "date": "2026-04-06"},
+    {"name": "GOV.UK: Biodiversity net gain", "url": "https://www.gov.uk/guidance/biodiversity-net-gain", "date": "2026-07-31"},
+    {"name": "GOV.UK: Community Infrastructure Levy", "url": "https://www.gov.uk/guidance/community-infrastructure-levy", "date": "2026-12-16"},
+    {"name": "GOV.UK: Planning permission", "url": "https://www.gov.uk/planning-permission-england-wales"}
+  ],
+  "publish_now": true
+}

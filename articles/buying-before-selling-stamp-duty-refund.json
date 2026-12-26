@@ -1,0 +1,100 @@
+{
+  "slug": "buying-before-selling-stamp-duty-refund",
+  "title": "Buying a house before selling yours: the extra stamp duty and how to get it back",
+  "seo_title": "Buying before selling: stamp duty refund rules",
+  "description": "Buying your next home before selling your current one? You'll usually pay the 5% higher stamp duty rates. How much, and how to claim the refund within 3 years.",
+  "category": "Buying",
+  "keyword": "buying before selling stamp duty refund",
+  "summary": "If you complete on a new home while you still own your old one, HMRC treats you as buying an additional property, so you usually pay 5% more stamp duty on the whole price. You can claim that extra back if you sell or give away your old main home within three years. Here is how much it adds, how to claim, and how to avoid paying it at all.",
+  "key_facts": [
+    {"value": "5%", "label": "Extra stamp duty on top of the normal rates", "note": "If you own another home on completion"},
+    {"value": "3 years", "label": "Time to sell your old main home to qualify for a refund", "note": "From buying the new one"},
+    {"value": "12 months", "label": "Time to claim, from the later of sale or return filing date", "note": "Sales from 29 October 2018"},
+    {"value": "14 days", "label": "Deadline to file and pay stamp duty", "note": "From completion"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "If you buy your next home before your old one is sold, you will usually pay the higher rates of Stamp Duty Land Tax, which are 5% above the standard rates. If you then sell or give away your previous main home within three years of buying the new one, you can apply to HMRC for a refund of the extra."},
+        {"p": "The simplest way to avoid paying it is to complete your sale and purchase on the same day, so you never own two homes at once."}
+      ]
+    },
+    {
+      "id": "how-much",
+      "heading": "How much extra it costs",
+      "blocks": [
+        {"table": {
+          "head": ["Price of new home", "Stamp duty if it's your only home", "Stamp duty if you still own your old home", "Extra you could reclaim"],
+          "rows": [
+            ["£200,000", "£1,500", "£11,500", "£10,000"],
+            ["£250,000", "£2,500", "£15,000", "£12,500"],
+            ["£300,000", "£5,000", "£20,000", "£15,000"],
+            ["£400,000", "£10,000", "£30,000", "£20,000"]
+          ]
+        }},
+        {"p": "Figures use the England rates in force since 1 April 2025. Check your own figure with our [stamp duty calculator](/calculators/stamp-duty-calculator) or HMRC's calculator."}
+      ]
+    },
+    {
+      "id": "refund",
+      "heading": "How to get the refund",
+      "blocks": [
+        {"steps": [
+          "**Pay the higher rate on completion.** Your solicitor files the return and pays within 14 days, usually on the day.",
+          "**Sell or give away your previous main home within 3 years.** You must dispose of the whole of it. If you or your spouse still own any part, you can't claim.",
+          "**Apply to HMRC.** Use HMRC's online form or post the form. For sales on or after 29 October 2018, claim within 12 months of whichever is later: the sale of your old home, or the filing date of the return for the new one.",
+          "**HMRC repays the extra.** Keep the completion statements for both homes in case they ask for evidence."
+        ]},
+        {"note": "If you could not sell within 3 years because of exceptional circumstances, such as a public authority stopping the sale, you may still be able to claim once the reason ends and you sell. You must have bought the new home on or after 1 January 2017.", "title": "Missed the 3 years?"}
+      ]
+    },
+    {
+      "id": "when-replacing",
+      "heading": "When the higher rates don't apply",
+      "blocks": [
+        {"list": [
+          "**You sell and buy on the same day.** If your old home is sold on or before completion of the new one, you are replacing your main residence, and the higher rates don't apply.",
+          "**You're buying with someone who owns another home.** Watch out: if anyone buying with you, or your spouse, owns another residential property, the higher rates can apply to the whole purchase.",
+          "**Inherited shares.** Some small inherited shares in a property are ignored for three years. Ask your solicitor.",
+          "**Divorce or separation.** There are special rules if you are separated. See HMRC's guidance."
+        ]}
+      ]
+    },
+    {
+      "id": "cashflow",
+      "heading": "Plan for the cash",
+      "blocks": [
+        {"p": "Even if you get the money back later, you need to pay the higher rate on completion. On a £300,000 home that is £15,000 more upfront. If you'd need to borrow to cover it, think about whether a bridging loan or delaying completion is the better option. Speak to a mortgage adviser; we don't give financial advice."},
+        {"p": "Our guide to [selling and buying at the same time](/news/sell-and-buy-a-house-at-the-same-time) explains how to line up both moves so you avoid the extra tax altogether."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Selling your old home",
+      "blocks": [
+        {"p": "If you have already bought and need to sell your old home, we can value it within 72 hours of your request. Our fee is 1.2% including VAT, only when you sell, with nothing upfront: £2,400 on a £200,000 sale. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Do I pay extra stamp duty if I buy before I sell?", "a": "Usually yes. If you own another residential property at the end of completion day, the higher rates apply, which are 5% above the standard rates."},
+    {"q": "How long do I have to sell my old home to get the refund?", "a": "Three years from buying the new home. You then have 12 months from the later of the sale or the new home's return filing date to claim."},
+    {"q": "Can I avoid the higher rate?", "a": "Yes, by completing the sale of your old main home on or before the day you complete on the new one."},
+    {"q": "Does the higher rate apply to first-time buyers?", "a": "No, because a first-time buyer doesn't own another home. But if a co-buyer owns a property, the higher rates can apply to the whole purchase."}
+  ],
+  "related": [
+    {"title": "How to sell and buy a house at the same time", "href": "/news/sell-and-buy-a-house-at-the-same-time"},
+    {"title": "Stamp duty in England", "href": "/guides/stamp-duty-in-england"},
+    {"title": "Stamp duty calculator", "href": "/calculators/stamp-duty-calculator"},
+    {"title": "Bridging loans and auction finance", "href": "/guides/bridging-loans-and-auction-finance"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Stamp Duty Land Tax, buying an additional residential property", "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property"},
+    {"name": "GOV.UK: Stamp Duty Land Tax, residential property rates", "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"},
+    {"name": "GOV.UK: Stamp Duty Land Tax", "url": "https://www.gov.uk/stamp-duty-land-tax"}
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "selling-a-house-to-a-family-member",
+  "title": "Selling or giving a house to a family member: tax and practical points",
+  "seo_title": "Selling a house to a family member: what to know",
+  "description": "Selling a house to your children or another relative, below value or for £1? How Capital Gains Tax, Inheritance Tax, stamp duty and mortgages work in England.",
+  "category": "Selling",
+  "keyword": "selling a house to a family member",
+  "summary": "You can sell a house to a relative, at full price, at a discount, or give it away. But a cheap or free transfer isn't treated as cheap by the taxman. Capital Gains Tax can be worked out on the full market value, the gift can count for Inheritance Tax for seven years, and stamp duty can apply if a mortgage moves with the house. Here is what to check before you agree anything.",
+  "key_facts": [
+    {"value": "Market value", "label": "What HMRC can use for gifts or cheap sales to family", "note": "For Capital Gains Tax"},
+    {"value": "7 years", "label": "How long a gift can count for Inheritance Tax", "note": "If you die within 7 years"},
+    {"value": "£3,000", "label": "Capital Gains Tax-free allowance a year", "note": "2026 to 2027"},
+    {"value": "60 days", "label": "To report and pay CGT on most UK property", "note": "From completion"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Yes, you can sell or give a house to a family member. If it has been your own home throughout, there is usually no Capital Gains Tax, thanks to Private Residence Relief. If it's a second home or rental, gains are usually worked out on the full market value, even if you charge less or nothing."},
+        {"p": "A gift can also count towards your estate for Inheritance Tax if you die within seven years, or for longer if you keep living there rent-free. Get advice from a solicitor and a tax adviser before you transfer anything. This guide is general information, not tax advice."}
+      ]
+    },
+    {
+      "id": "ways",
+      "heading": "The ways to do it",
+      "blocks": [
+        {"table": {
+          "head": ["Route", "How it works", "Main points to check"],
+          "rows": [
+            ["Sell at full market value", "An ordinary sale between relatives", "Simplest for tax. A valuation shows the price was fair"],
+            ["Sell at a discount", "Part sale, part gift. Lenders call the discount a \"gifted deposit\"", "CGT on market value; the discount may count for Inheritance Tax"],
+            ["Give it away, or sell for £1", "A gift in all but name", "As above, plus lenders and stamp duty if a mortgage passes over"],
+            ["Add a relative to the title", "Transfer a share, e.g. to a child", "Same rules apply to the share given; a mortgage lender must agree"]
+          ]
+        }}
+      ]
+    },
+    {
+      "id": "cgt",
+      "heading": "Capital Gains Tax",
+      "blocks": [
+        {"list": [
+          "**Your own home.** If you have lived in it as your main home all the time you owned it, Private Residence Relief usually means no tax.",
+          "**A second home or buy-to-let.** When you give or sell an asset for less than it's worth to help the buyer, you work out the gain using the market value.",
+          "**Spouses and civil partners.** Transfers between you are usually free of Capital Gains Tax.",
+          "**Rates and deadlines.** For 2026 to 2027 the tax-free allowance is £3,000, and gains on residential property are taxed at 18% or 24% depending on your income. You must report and pay within 60 days of completion on most UK property."
+        ]},
+        {"p": "Our [Capital Gains Tax guide](/guides/capital-gains-tax-when-you-sell) explains the reliefs and how to work out a gain."}
+      ]
+    },
+    {
+      "id": "iht",
+      "heading": "Inheritance Tax and the seven-year rule",
+      "blocks": [
+        {"p": "A gift of a house, or the discount on a cheap sale, can count towards your estate if you die within seven years. Inheritance Tax is only due if your estate and gifts are above the tax-free threshold, and taper relief can reduce the rate on gifts made three to seven years before death."},
+        {"p": "If you give the house away but keep living there without paying a market rent, HMRC treats it as a \"gift with reservation\". It stays in your estate however long you live. There is normally no Inheritance Tax on the gift if you move out and live another seven years."}
+      ]
+    },
+    {
+      "id": "practical",
+      "heading": "Mortgages, stamp duty and care fees",
+      "blocks": [
+        {"list": [
+          "**The buyer's mortgage.** Lenders accept a family discount as a gifted deposit, but want a letter confirming it's a gift, not a loan. They will also send their own valuer.",
+          "**Your mortgage.** If the house has a mortgage, it must be paid off or the lender must agree to transfer it.",
+          "**Stamp duty.** The buyer pays stamp duty on what they pay. If they take over a mortgage, the debt transferred counts as payment too.",
+          "**Care fees.** Giving a home away to avoid care fees can be treated as \"deprivation of assets\" by the council. See [selling a house to pay for care](/news/selling-a-house-to-pay-for-care).",
+          "**Protecting everyone.** Siblings who aren't involved may feel it's unfair. A clear record, a professional valuation and a will that reflects the gift help avoid disputes. See [inheriting with siblings](/guides/inheriting-with-siblings)."
+        ]}
+      ]
+    },
+    {
+      "id": "valuation",
+      "heading": "Why a proper valuation matters",
+      "blocks": [
+        {"p": "Whatever the price, solicitors, lenders and HMRC will want evidence of the market value on the date of the transfer. We provide written market appraisals within 72 hours of a request, which you can share with your solicitor and adviser. For formal tax valuations, HMRC may expect a RICS Registered Valuer; ask your adviser which you need."},
+        {"p": "If you decide to sell on the open market instead, our fee is 1.2% including VAT, only when you sell, with nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Can I sell my house to my children for £1?", "a": "You can, but HMRC can treat it as a gift worth the full market value. Capital Gains Tax may be due if it isn't your main home, and the gift may count for Inheritance Tax if you die within seven years."},
+    {"q": "Do I need an estate agent to sell to a relative?", "a": "No. You need a solicitor or conveyancer for the legal work. A valuation is still wise so everyone, including the lender and HMRC, can see the market value."},
+    {"q": "Can my child get a mortgage if I sell at a discount?", "a": "Usually yes. Lenders treat the discount as a gifted deposit and ask you to confirm in writing that it's a gift."},
+    {"q": "Will giving my house to my children avoid care home fees?", "a": "Not necessarily. Councils can assess you as if you still own a home you gave away to avoid fees. Get independent advice first."}
+  ],
+  "related": [
+    {"title": "Capital Gains Tax when you sell", "href": "/guides/capital-gains-tax-when-you-sell"},
+    {"title": "Inheriting with siblings", "href": "/guides/inheriting-with-siblings"},
+    {"title": "Selling a house to pay for care", "href": "/news/selling-a-house-to-pay-for-care"},
+    {"title": "Buying a house together", "href": "/news/buying-a-house-together-unmarried"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Capital Gains Tax on gifts", "url": "https://www.gov.uk/capital-gains-tax/gifts"},
+    {"name": "GOV.UK: Capital Gains Tax rates and allowances", "url": "https://www.gov.uk/capital-gains-tax"},
+    {"name": "GOV.UK: Tax when you sell your home", "url": "https://www.gov.uk/tax-sell-home"},
+    {"name": "GOV.UK: Inheritance Tax", "url": "https://www.gov.uk/inheritance-tax"},
+    {"name": "GOV.UK: Stamp Duty Land Tax", "url": "https://www.gov.uk/stamp-duty-land-tax"}
+  ],
+  "publish_now": true
+}
