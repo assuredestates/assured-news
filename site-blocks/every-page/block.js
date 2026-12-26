@@ -6,6 +6,7 @@
 //   "Questions landlords ask" becomes tap-to-open cards, "More for landlords" becomes link cards, sources fold away,
 //   computers get a sticky "On this page" rail with a reading bar and a lettings help card, phones get a folding contents list,
 //   and guides with a plain text top get a photo of homes beside the title.
+// The policy pages (privacy, terms, cookies, codes) get the same section cards and ticked lists, words unchanged.
 // This is the OUTERMOST block, so it sees the finished page. If an anchor is missing the page is left as it was.
 // OFF SWITCH: EPG_ON = false.
 const EPG_ON = true;
@@ -38,28 +39,28 @@ const EPG_CSS = '<style id="epg-css">'
   + "html body .epg-help a.epg-go" + EPG_X + "{background:#F47B20;color:#1B1B1B!important}html body .epg-help a.epg-go" + EPG_X + ":hover{background:#FF8E3A}"
   + "html body .epg-help a.epg-wabtn" + EPG_X + "{background:#25D366;color:#0B2E13!important}"
   + "html body .epg-help a.epg-tel" + EPG_X + "{border:1px solid rgba(255,255,255,.45);color:#fff!important}"
-  + ".epg-tocm{border:1px solid #E2DDD6;background:#FBF9F6;margin:8px 0 22px;padding:0}html body main .lg .epg-tocm" + EPG_X + "{padding:0}html body main .lg .epg-tocm" + EPG_X + ">summary{padding:14px 16px;font-size:15px}html body main .lg .epg-tocm" + EPG_X + " .epg-toc{margin:0 16px 14px!important}"
-  + "html body main .lg .epg-s" + EPG_X + "{position:relative;background:#fff;border:1px solid #E2DDD6;padding:26px 30px 12px;margin:0 0 18px}"
-  + "html body main .lg .epg-s" + EPG_X + ">h2{margin:0 0 14px;font-size:27px;display:flex;align-items:flex-start;gap:14px}"
-  + "html body main.aec .lg .epg-s" + EPG_X + ">h2>span{display:inline;color:#23262B}"
-  + "html body main.aec .lg .epg-s" + EPG_X + ">h2>span.epg-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:#F47B20;color:#1B1B1B;font:700 18px/1 'DM Sans',Helvetica,Arial,sans-serif;margin-top:-1px}"
-  + "html body main .lg .epg-s.epg-num" + EPG_X + ":not(:last-of-type):after{content:'';position:absolute;left:48px;bottom:-19px;width:2px;height:18px;background:#F47B20}"
-  + "html body main .lg .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc){list-style:none!important;padding-left:0!important}"
-  + "html body main .lg .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc)>li{position:relative;padding-left:32px!important}"
-  + "html body main .lg .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc)>li:before{content:''!important;position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#FDE9D8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23B4500B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/20px no-repeat!important;margin:0!important}"
-  + "html body main .lg .epg-s" + EPG_X + " ol{list-style:none!important;padding-left:0!important;counter-reset:epg}"
-  + "html body main .lg .epg-s" + EPG_X + " ol>li{position:relative;padding-left:40px!important;counter-increment:epg;min-height:28px}"
-  + "html body main .lg .epg-s" + EPG_X + " ol>li:before{content:counter(epg)!important;position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;background:#2B2B2B;color:#fff;font:700 13px/27px 'DM Sans',Helvetica,Arial,sans-serif;text-align:center}"
-  + "html body main .lg .epg-faq" + EPG_X + " details{background:#F4F1EB;border:0;margin:0 0 10px;padding:0}"
-  + "html body main .lg .epg-faq" + EPG_X + " summary{list-style:none;position:relative;padding:16px 52px 16px 18px}html body main .lg .epg-faq" + EPG_X + " summary::-webkit-details-marker{display:none}"
-  + "html body main .lg .epg-faq" + EPG_X + " summary:after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:1.5px solid #23262B;font:500 18px/23px 'DM Sans',Helvetica,Arial,sans-serif;text-align:center}"
-  + "html body main .lg .epg-faq" + EPG_X + " details[open] summary:after{content:'\\2212'}html body main .lg .epg-faq" + EPG_X + " details p{margin:0;padding:0 18px 16px}"
-  + "html body main .lg ul.epg-more" + EPG_X + "{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}"
-  + "html body main .lg ul.epg-more" + EPG_X + ">li{margin:0!important;padding:0!important}html body main .lg ul.epg-more" + EPG_X + ">li:before{content:none!important}"
-  + "html body main .lg ul.epg-more" + EPG_X + " a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%;padding:14px 16px;border:1px solid #E2DDD6;background:#FBF9F6;font-size:15.5px;line-height:1.35;font-weight:600;color:#23262B!important;text-decoration:none!important}"
-  + "html body main .lg ul.epg-more" + EPG_X + " a:after{content:'\\2192';color:#B4500B;font-weight:700}html body main .lg ul.epg-more" + EPG_X + " a:hover{border-color:#23262B}"
-  + "html body main .lg details.epg-src" + EPG_X + "{border:0;border-top:1px solid #E2DDD6;padding:14px 0 4px;margin:8px 0 6px}html body main .lg details.epg-src" + EPG_X + " summary{font-size:15px;color:#5C6067}"
-  + "@media (max-width:640px){html body main .lg .epg-s" + EPG_X + "{padding:20px 18px 6px;margin:0 -4px 14px}html body main .lg .epg-s" + EPG_X + ">h2{font-size:22px;gap:12px}html body main.aec .lg .epg-s" + EPG_X + ">h2>span.epg-n{width:32px;height:32px;font-size:16px}html body main .lg .epg-s.epg-num" + EPG_X + ":not(:last-of-type):after{left:33px}html body main .lg ul.epg-more" + EPG_X + "{grid-template-columns:1fr}}"
+  + ".epg-tocm{border:1px solid #E2DDD6;background:#FBF9F6;margin:8px 0 22px;padding:0}html body main .epgw .epg-tocm" + EPG_X + "{padding:0}html body main .epgw .epg-tocm" + EPG_X + ">summary{padding:14px 16px;font-size:15px}html body main .epgw .epg-tocm" + EPG_X + " .epg-toc{margin:0 16px 14px!important}"
+  + "html body main .epgw .epg-s" + EPG_X + "{position:relative;background:#fff;border:1px solid #E2DDD6;padding:26px 30px 12px;margin:0 0 18px}"
+  + "html body main .epgw .epg-s" + EPG_X + ">h2{margin:0 0 14px;font-size:27px;display:flex;align-items:flex-start;gap:14px}"
+  + "html body main .epgw .epg-s" + EPG_X + ">h2>span{display:inline;color:#23262B}"
+  + "html body main .epgw .epg-s" + EPG_X + ">h2>span.epg-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:#F47B20;color:#1B1B1B;font:700 18px/1 'DM Sans',Helvetica,Arial,sans-serif;margin-top:-1px}"
+  + "html body main .epgw .epg-s.epg-num" + EPG_X + ":not(:last-of-type):after{content:'';position:absolute;left:48px;bottom:-19px;width:2px;height:18px;background:#F47B20}"
+  + "html body main .epgw .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc){list-style:none!important;padding-left:0!important}"
+  + "html body main .epgw .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc)>li{position:relative;padding-left:32px!important}"
+  + "html body main .epgw .epg-s" + EPG_X + " ul:not(.lg-src):not(.lt-near):not(.lg-list):not(.epg-more):not(.epg-toc)>li:before{content:''!important;position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#FDE9D8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23B4500B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/20px no-repeat!important;margin:0!important}"
+  + "html body main .epgw .epg-s" + EPG_X + " ol{list-style:none!important;padding-left:0!important;counter-reset:epg}"
+  + "html body main .epgw .epg-s" + EPG_X + " ol>li{position:relative;padding-left:40px!important;counter-increment:epg;min-height:28px}"
+  + "html body main .epgw .epg-s" + EPG_X + " ol>li:before{content:counter(epg)!important;position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;background:#2B2B2B;color:#fff;font:700 13px/27px 'DM Sans',Helvetica,Arial,sans-serif;text-align:center}"
+  + "html body main .epgw .epg-faq" + EPG_X + " details{background:#F4F1EB;border:0;margin:0 0 10px;padding:0}"
+  + "html body main .epgw .epg-faq" + EPG_X + " summary{list-style:none;position:relative;padding:16px 52px 16px 18px}html body main .epgw .epg-faq" + EPG_X + " summary::-webkit-details-marker{display:none}"
+  + "html body main .epgw .epg-faq" + EPG_X + " summary:after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:1.5px solid #23262B;font:500 18px/23px 'DM Sans',Helvetica,Arial,sans-serif;text-align:center}"
+  + "html body main .epgw .epg-faq" + EPG_X + " details[open] summary:after{content:'\\2212'}html body main .epgw .epg-faq" + EPG_X + " details p{margin:0;padding:0 18px 16px}"
+  + "html body main .epgw ul.epg-more" + EPG_X + "{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}"
+  + "html body main .epgw ul.epg-more" + EPG_X + ">li{margin:0!important;padding:0!important}html body main .epgw ul.epg-more" + EPG_X + ">li:before{content:none!important}"
+  + "html body main .epgw ul.epg-more" + EPG_X + " a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%;padding:14px 16px;border:1px solid #E2DDD6;background:#FBF9F6;font-size:15.5px;line-height:1.35;font-weight:600;color:#23262B!important;text-decoration:none!important}"
+  + "html body main .epgw ul.epg-more" + EPG_X + " a:after{content:'\\2192';color:#B4500B;font-weight:700}html body main .epgw ul.epg-more" + EPG_X + " a:hover{border-color:#23262B}"
+  + "html body main .epgw details.epg-src" + EPG_X + "{border:0;border-top:1px solid #E2DDD6;padding:14px 0 4px;margin:8px 0 6px}html body main .epgw details.epg-src" + EPG_X + " summary{font-size:15px;color:#5C6067}"
+  + "@media (max-width:640px){html body main .epgw .epg-s" + EPG_X + "{padding:20px 18px 6px;margin:0 -4px 14px}html body main .epgw .epg-s" + EPG_X + ">h2{font-size:22px;gap:12px}html body main .epgw .epg-s" + EPG_X + ">h2>span.epg-n{width:32px;height:32px;font-size:16px}html body main .epgw .epg-s.epg-num" + EPG_X + ":not(:last-of-type):after{left:33px}html body main .epgw ul.epg-more" + EPG_X + "{grid-template-columns:1fr}}"
   + ".epg-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
   + "</style>";
 const EPG_JS = "<script id=\"epg-js\">(function(){var r=document.querySelector('.epg-rail');if(!r)return;var ls=[].slice.call(r.querySelectorAll('.epg-toc li')),bar=r.querySelector('.epg-bar i'),main=document.querySelector('.epg-grid .lg-in');"
@@ -136,7 +137,7 @@ function epgLettings(s, path) {
   const ce = h2.indexOf("</p>");
   h2 = h2.includes('class="lg-crumb"') && ce > 0 ? h2.slice(0, ce + 4) + tocm + h2.slice(ce + 4) : tocm + h2;
   const body = '<div class="epg-grid"><div class="lg-in">' + h2 + out + "</div>" + rail + "</div>";
-  return s.slice(0, da) + body + s.slice(de + 6);
+  return s.slice(0, sa) + '<section class="aec-w lg epgw">' + s.slice(sa + '<section class="aec-w lg">'.length, da) + body + s.slice(de + 6);
 }
 function epgHero(s, path) {
   if (!/^\/lettings\/guides\/[a-z0-9-]+$/.test(path)) return s;
@@ -149,15 +150,29 @@ function epgHero(s, path) {
   const pic = '<figure class="epg-pic"><img src="' + u(880) + '" srcset="' + u(640) + " 640w, " + u(880) + " 880w, " + u(1200) + ' 1200w" sizes="(min-width:1000px) 440px, 100vw" alt="' + alt + '" width="880" height="660"></figure>';
   return s.slice(0, a) + '<section class="aec-hero epg-ph"><div class="aec-w"><div class="epg-ht">' + s.slice(st, f) + "</div>" + pic + s.slice(f);
 }
+
+// Policy pages (privacy, terms, codes): each heading and what follows it becomes a card; the page's own contents list stays.
+const EPG_PROSE = /^\/(privacy|terms|cookies|terms-of-business|anti-harassment|bidder-code-of-conduct|acceptable-use|complaints|anti-money-laundering|vulnerable-customers|referral-fees|client-money|data-retention)$/;
+function epgProse(s, path) {
+  if (!EPG_PROSE.test(path)) return s;
+  const m = s.match(/<div class="prose"[^>]*>/); if (!m) return s;
+  const da = m.index, de = epgDivEnd(s, da); if (de < 0) return s;
+  const inner = s.slice(da + m[0].length, de);
+  const parts = inner.split(/(?=<h2\b)/);
+  const head = parts[0].startsWith("<h2") ? "" : parts.shift();
+  if (parts.length < 3) return s;
+  const out = parts.map((p) => /^<h2[^>]*>/.test(p) ? '<div class="epg-s">' + p.replace(/^(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, "$1<span>$2</span>$3") + "</div>" : p).join("");
+  return s.slice(0, da) + m[0].replace('class="prose"', 'class="prose epgw"') + head + out + s.slice(de);
+}
 function epgPage(s, path) {
   if (!EPG_ON || s.includes('id="epg-css"')) return s;
-  if (!/^\/lettings\/(guides\/[a-z0-9-]+|letting-agents-[a-z0-9-]+)$/.test(path)) return s;
+  if (!/^\/lettings\/(guides\/[a-z0-9-]+|letting-agents-[a-z0-9-]+)$/.test(path) && !EPG_PROSE.test(path)) return s;
   let t = s;
-  for (const fn of [epgLettings, epgHero]) { try { const n = fn(t, path); if (typeof n === "string" && n.length > 1000) t = n; } catch (e) {} }
-  if (t === s || !t.includes('class="epg-grid"')) return s;
+  for (const fn of [epgLettings, epgHero, epgProse]) { try { const n = fn(t, path); if (typeof n === "string" && n.length > 1000) t = n; } catch (e) {} }
+  if (t === s || !t.includes('class="epg-s')) return s;
   const hd = t.indexOf("</head>"), bd = t.lastIndexOf("</body>");
   if (hd < 0 || bd < 0) return s;
-  t = t.slice(0, bd) + EPG_JS + t.slice(bd);
+  if (t.includes('class="epg-rail"')) t = t.slice(0, bd) + EPG_JS + t.slice(bd);
   return t.slice(0, hd) + EPG_CSS + t.slice(hd);
 }
 async function epgFetch(request, env, ctx) {
@@ -165,7 +180,7 @@ async function epgFetch(request, env, ctx) {
   if (!EPG_ON || request.method !== "GET") return res;
   try {
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
-    if (!/^\/lettings\//.test(path)) return res;
+    if (!/^\/lettings\//.test(path) && !EPG_PROSE.test(path)) return res;
     if (!res || !res.body || res.status !== 200 || res.headers.get("content-encoding") || !/^text\/html/i.test(res.headers.get("content-type") || "")) return res;
     const text = await res.text();
     let out = text;
