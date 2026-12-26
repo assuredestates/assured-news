@@ -279,6 +279,25 @@ def main():
         json.dump(o, open(os.path.join(OUT, "town", slug + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["towns"].append({"slug": slug, "name": o["name"], "county": o["county"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
+    # /sell-by-property-type pages: new-build and flat figures for each town and county report (25 Dec 2026).
+    # r[3] type D/S/T/F, r[4] tenure F/L, r[5] 1 = brand new. Standard sales in the last 12 months only.
+    tt = {"latest": latest, "built": built, "towns": []}
+    for slug in sorted(TOWN_NAMES):
+        county = slug in COUNTIES
+        listed = LISTED.get(slug) or CORE[slug]
+        core = listed if county else CORE.get(slug) or LISTED[slug]
+        cur = [r for d in core for r in data.get(d, []) if r[0] > c12]
+        if len(cur) < 100: continue
+        new = [r[1] for r in cur if r[5]]; resale = [r[1] for r in cur if not r[5] and r[3] != "F"]
+        newh = [r[1] for r in cur if r[5] and r[3] != "F"]
+        fl = [r for r in cur if r[3] == "F"]
+        det = [r[1] for r in cur if r[3] == "D"]
+        tt["towns"].append({"slug": slug, "name": TOWN_NAMES[slug], "county": county, "n": len(cur),
+            "new_n": len(new), "new_house_med": med(newh), "resale_house_med": med(resale),
+            "flat_n": len(fl), "flat_med": med([r[1] for r in fl]), "flat_lease_n": sum(1 for r in fl if r[4] == "L"),
+            "det_n": len(det), "det_med": med(det)})
+    json.dump(tt, open(os.path.join(OUT, "types.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+
     # neighbourhood pages: add the place they sit in, and each other
     os.makedirs(os.path.join(OUT, "place"), exist_ok=True)
     index["places"] = []
