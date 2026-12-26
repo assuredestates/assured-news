@@ -2019,7 +2019,7 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
   const path = "/probate-valuation", built = PROBATE_CHECKED;
   const steps = `<div class="rp-ways">
 <div><em>Step 1</em><b>Tell us about the property</b><span>Send your details with the form on this page. We will know it is about probate, and we call you for the date of death.</span><a href="/sell#form">Ask for a probate valuation</a></div>
-<div><em>Step 2</em><b>We visit</b><span>We look at the home as it is, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
+<div><em>Step 2</em><b>We visit or video call</b><span>We look at the home as it is, at the property or by video call, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
 <div><em>Step 3</em><b>Your figure in writing</b><span>The open market value at the date of death, with the sold prices behind it. Free, with no obligation to sell through us.</span><a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div>`;
   const body = `<h2 id="what">What a probate valuation is</h2>
