@@ -568,6 +568,7 @@ var CSS = `<style>
 .nw-rh .ae-nr-f{font-size:13px;line-height:1.55;margin:16px 0 0}
 @media (max-width:640px){.nw .nw-rh{padding:16px 16px 14px;margin:24px 0 30px}.nw-rh .ae-nr-g{grid-template-columns:1fr;gap:10px}.nw-rh .ae-nr-t{display:grid;grid-template-columns:88px 1fr;column-gap:12px;align-items:center;padding:12px 14px}.nw-rh .ae-nr-t b{grid-row:1 / span 2;font-size:26px;margin:0}.nw-rh .ae-nr-t span,.nw-rh .ae-nr-t small{grid-column:2;margin:0}}
 #ae-news-rate:not([hidden])+.nw-rh{display:none}
+.nw:has(#ae-news-rate:not([hidden])) .nw-rh{display:none}
 .nw-tabs{margin:0 0 18px;border-bottom:1px solid var(--l)}.nw-tabs ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 26px;flex-wrap:wrap}
 .nw-tabs a{display:inline-block;padding:10px 0 12px;font-weight:600;font-size:15.5px;color:var(--m);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
 .nw-tabs a:hover{color:var(--i)}.nw-tabs a[aria-current]{color:var(--i);border-bottom-color:#F47B20}
@@ -680,7 +681,7 @@ var rateHoldHtml = /* @__PURE__ */ __name((now = Date.now()) => {
   return `<div class="ae-nr nw-rh" aria-hidden="true"><div class="ae-nr-k">Rates today</div><div class="ae-nr-g">${rhTile("0%", "Bank of England base rate", "Since the last decision") + rhTile("0%", "Typical 2-year fixed mortgage", mo) + rhTile("0%", "Typical 5-year fixed mortgage", mo)}</div><div class="ae-nr-f">Next Bank of England decision: to be confirmed. Updated automatically from the Bank of England. Figures in older editions are as they were that week.</div></div><noscript><style>.nw-rh{display:none}</style></noscript>`;
 }, "rateHoldHtml");
 var rateHold = /* @__PURE__ */ __name((html) => RATE_RE.test(textOf(html)) ? rateHoldHtml() : "", "rateHold");
-var RATE_JS = `<script>(function(){var h=document.querySelector(".nw-rh");if(!h)return;function go(){setTimeout(function(){var b=document.getElementById("ae-news-rate");if(!b||b.hidden)h.remove()},6000)}if(document.readyState==="complete")go();else addEventListener("load",go)})();<\/script>`;
+var RATE_JS = `<script>(function(){var h=document.querySelector(".nw-rh");if(!h)return;function go(){setTimeout(function(){var b=document.getElementById("ae-news-rate");if(!b||b.hidden||b.offsetHeight)h.remove()},6000)}if(document.readyState==="complete")go();else addEventListener("load",go)})();<\/script>`;
 var crumb = /* @__PURE__ */ __name((items) => `<nav class="nw-crumb" aria-label="Breadcrumb">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span style="margin:0;color:#1E2328">${esc(t)}</span>`).join("<span>/</span>")}</nav>`, "crumb");
 var weekLabel = /* @__PURE__ */ __name((ed) => `Week ending ${longDate(ed.week_ending)}`, "weekLabel");
 var ctaBox = /* @__PURE__ */ __name((h, p) => `<div class="nw-cta"><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>
@@ -871,7 +872,7 @@ ${stories}${up}`;
   const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
   return `<div class="nw-n">${crumb([["Home", "/"], ["News and research", "/news"], ["Weekly news", "/news/all?type=weekly"], [weekLabel(ed), ""]])}${banner}
 <article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Property news \xB7 ${esc(weekLabel(ed))}</span><h1>${esc(ed.title)}</h1>
-<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""} \xB7 ${readMins(edText(ed))} min read</p>${extra.share ? shareBar(extra.url, ed.title, "top") : ""}${banner ? "" : rateHold(`${ed.title} ${body} ${subBox()} ${cta}`)}
+<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""} \xB7 ${readMins(edText(ed))} min read</p>${banner ? "" : rateHold(`${ed.title} ${body} ${subBox()} ${cta}`)}${extra.share ? shareBar(extra.url, ed.title, "top") : ""}
 ${body}
 ${extra.share ? shareBar(extra.url, ed.title, "end") : ""}
 <p class="nw-note">This round-up is general information, not financial, mortgage or tax advice. Figures come from the sources linked and were correct when we wrote it. Please speak to a qualified adviser about your own circumstances.</p></article>
