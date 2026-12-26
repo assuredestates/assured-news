@@ -1,0 +1,17 @@
+/* Link band above the footer ("Selling, House prices, Calculators, Areas"; nav.gl-band from the search Growth block, made dark by the Engaging block). Asked 21 Dec 2026 22:35 UTC ("this looks awful, no?"): it ran straight into the dark footer as a second wall of links. Now a light band, so the two read as separate; all links kept. On computers each group is one row of links. Turned on and off with PO2_BOTTOM in block.js. */
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band{background:#F1F3F5!important;color:#3A3D45!important;padding:44px 0 40px!important;margin:0!important;border:0!important;border-top:1px solid #D8DDE2!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band h2{color:#1E2328!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band a{color:#3A3D45!important;text-decoration:none!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band a:hover{color:#1E2328!important;text-decoration:underline!important;text-underline-offset:3px}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band+footer.aef{padding-top:64px!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band.po2-fold{padding:8px 0 16px!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band.po2-fold .po2-glb{color:#1E2328!important}
+@media (min-width:701px){
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band .gl-bin{display:block!important;max-width:1200px!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band .gl-bin>div{display:grid!important;grid-template-columns:170px 1fr!important;align-items:baseline!important;gap:0 24px!important;padding:16px 0!important;border-top:1px solid #D8DDE2!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band .gl-bin>div:first-child{border-top:0!important;padding-top:0!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band .gl-bin>div:last-child{padding-bottom:0!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band h2{margin:0!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band ul{display:flex!important;flex-wrap:wrap!important;gap:8px 26px!important}
+html body:not(#en-x):not(#en-y):not(#en-z):not(#po2-x) nav.gl-band a{font-size:14px!important;line-height:1.4!important;padding:0!important}
+}
