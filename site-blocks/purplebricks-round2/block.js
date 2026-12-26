@@ -53,7 +53,7 @@ function wsPage(h, path) {
     if (h.indexOf('id="what-you-save"') < 0 && h.indexOf(a) > 0) h = h.replace(a, wsSection() + "\n" + a);
     if (h.indexOf('id="ws-css"') < 0 && h.indexOf("</head>") > 0) h = h.replace("</head>", WS_CSS + "</head>");
   } else if (path === "/how-we-market") {
-    h = h.replace("<strong>Someone views.</strong> You hear what they thought. We show them round, or you do.", "<strong>Someone views.</strong> Every viewer gets a short feedback form, and you see their answers. We show them round, or you do.");
+    h = h.replace("<strong>Someone views.</strong> You hear what they thought. We show them round, or you do.", "<strong>Someone views.</strong> You show them round at times you choose, or we can. Every viewer gets a short feedback form, and you see their answers.");
     const a = "<li><b>Every Friday</b><span><strong>News or not.</strong> Viewings, feedback, enquiries and offers.</span></li>";
     if (h.indexOf("Every 4 weeks</b>") < 0) h = h.replace(a, a + "\n<li><b>Every 4 weeks</b><span><strong>Your 28-day review.</strong> Views, feedback and the price, gone through with you.</span></li>");
     h = h.replace('<span class="mk-nj">Your own progress page, no login: viewings, enquiries and offers. </span>', '<span class="mk-nj">Your own progress page, no login: viewings, feedback, offers, and the viewing times that suit you. </span>');
