@@ -3,7 +3,7 @@ import fs from "node:fs";
 const src = fs.readFileSync(new URL("../block.js", import.meta.url), "utf8");
 const live = {};
 for (const p of ["/fees", "/how-we-market", "/sell", "/about"]) live[p] = await (await fetch("https://assuredestates.co.uk" + p)).text();
-const code = "const WS_PREV = { fetch: async (r) => new Response(globalThis.__live[new URL(r.url).pathname] || 'x', { headers: { 'content-type': 'text/html; charset=utf-8' } }) };\n" + src.replace(/^export default WS_INNER;$/m, "globalThis.__ws = WS_INNER;");
+const code = "const WS_PREV = { fetch: async (r) => new Response(globalThis.__live[new URL(r.url).pathname] || 'x', { headers: { 'content-type': 'text/html; charset=utf-8' } }) };\n" + src.replace(/^export default Object.assign\({}, WS_PREV, WS_INNER\);$/m, "globalThis.__ws = Object.assign({}, WS_PREV, WS_INNER);");
 globalThis.__live = live;
 await import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
 fs.mkdirSync(new URL("out/", import.meta.url), { recursive: true });

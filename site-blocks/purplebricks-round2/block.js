@@ -77,4 +77,4 @@ const WS_INNER = {
     } catch (e) { return res; }
   }
 };
-export default WS_INNER;
+export default Object.assign({}, WS_PREV, WS_INNER);
