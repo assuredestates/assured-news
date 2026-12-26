@@ -3077,7 +3077,7 @@ var EDITORIAL_CHECKED = "2026-12-26";
 function editorialPage(base = "https://assuredestates.co.uk") {
   const path = "/how-we-write-our-guides", h1 = "How we write and check our guides", built = EDITORIAL_CHECKED;
   const body = `<h2 id="who">Who writes them</h2>
-<p>Our guides, area pages and house price reports are prepared by the Assured Estates team: an independent estate agency and online auction house for Staffordshire and the Midlands, owned and run by its founders. Between us we have over 30 years of experience in property, development and development finance, and we are backed by chartered surveyor expertise (MRICS). <a href="/about">Read about us</a>.</p>
+<p>Our guides, area pages and house price reports are prepared by the Assured Estates team: an independent estate agency and online auction house for Staffordshire and the Midlands, owned and run by its founders. Between us we have over 50 years of experience in property, development and development finance, and we are backed by chartered surveyor expertise (MRICS). <a href="/about">Read about us</a>.</p>
 <h2 id="sources">Where the facts come from</h2>
 <p>We use official and primary sources, and link to them where it helps:</p>
 <ul class="rp-pts">

@@ -15,9 +15,9 @@ const FF_RULES = [
   [/\b([Ff]irst sale) June 2027/g, "$1 around mid 2027"],
   [/(class=\\?"?aef-soon\\?"?>)June 2027/g, "$1Around mid 2027"],
   [/(<i>)June 2027(<)/g, "$1Around mid 2027$2"],
-  // 2. Founders' experience (Thanby 21 Dec 17:02 UTC): "between us we have over 30 years of experience".
+  // 2. Founders' experience (Thanby 21 Dec 17:02 UTC, raised to 50 on 26 Dec 00:58 UTC): "between us we have over 50 years of experience".
   [new RegExp("We" + FF_Q + "ve bought, sold and built property ourselves for a combined 20 years, so we run Assured Estates", "g"),
-    "Between us we have over 30 years of experience buying, selling and building property, so we run Assured Estates"],
+    "Between us we have over 50 years of experience buying, selling and building property, so we run Assured Estates"],
   // 3. "Don't say we sold, say that have sold" (Thanby 22 Dec 23:16 UTC).
   [new RegExp("See what we" + FF_Q + "ve sold", "g"), "See homes that have sold"],
   [new RegExp("Homes we" + FF_Q + "ve sold", "g"), "Homes that have sold"],

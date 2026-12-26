@@ -114,7 +114,7 @@ credit/caption, never AI-looking. No new fonts, external scripts or tracking.
 - Never: "we've sold / we have sold / Sold by Assured Estates" (say "homes that have sold", "sold for £X");
   "honest/honestly/genuinely" as filler; "no tie-in"; "buyers pay nothing"; "no referral fees"; "we reply" / "a real
   person replies" (point to "Call 0121 815 0208" and the green "WhatsApp us" button); "combined 20 years" (it is
-  "between us we have over 30 years of experience"). Viewings: accompanied by us OR shown by the seller.
+  "between us we have over 50 years of experience"). Viewings: accompanied by us OR shown by the seller.
 - 12-week sole agency agreement then two weeks' notice (commercial: 26 weeks then four weeks). Portals: "We use the
   major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk." (no count, not
   "included in the fee").

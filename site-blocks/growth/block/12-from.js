@@ -1,5 +1,5 @@
 // ---- Growth v1.3: "From us" notes on guides + "where to start" text on guide hubs (21 Dec 2026) ----
-// Facts only from /about: three landlords, over 30 years in property between us, buying and selling as
+// Facts only from /about: three landlords, over 50 years in property between us, buying and selling as
 // landlords, arranging development finance, building developments from bare land to finished homes.
 
 const GU_TEXT = {

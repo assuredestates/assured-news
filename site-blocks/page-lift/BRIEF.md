@@ -59,7 +59,7 @@ you use actually loads and shows what you claim (open it). No new web fonts, no 
 - Never: "we've sold / we have sold / Sold by Assured Estates" (say "Homes that have sold", "sold for £X");
   "honest/genuinely"; "no tie-in"; "buyers pay nothing"; "no referral fees"; "we reply" / "a real person replies"
   (point to "Call 0121 815 0208" and a green "WhatsApp us" button instead); "combined 20 years" (it is "between us
-  we have over 30 years of experience"). Valuations: "within 72 hours". Call-backs can say "one working day".
+  we have over 50 years of experience"). Valuations: "within 72 hours". Call-backs can say "one working day".
 - No claims of a track record we do not have (no auctions held yet; no review stars; no "hundreds of sales").
 - Phone 0121 815 0208 (tel:+441218150208), WhatsApp https://wa.me/441218150208, email enquiries@assuredestates.co.uk.
 - Open 8am to 6pm, Monday to Saturday.
