@@ -242,7 +242,7 @@
     var ol = D.createElement("ol");
     [(visit ? "We call or WhatsApp you within one working day to fix a time for the visit." : "We call or WhatsApp you within one working day to fix a time for the video call."),
      (visit ? "We look round, then compare your home with homes sold nearby." : "On the call you walk us round, and we talk you through the price as we go."),
-     "You get your written valuation within 72 hours, with no obligation to sell with us."].forEach(function (t) { var li = D.createElement("li"); li.textContent = t; ol.appendChild(li); });
+     (visit ? "You get your written valuation 72 hours after the visit, with no obligation to sell with us." : "You get your written valuation within 72 hours, with no obligation to sell with us.")].forEach(function (t) { var li = D.createElement("li"); li.textContent = t; ol.appendChild(li); });
     d.appendChild(ol);
     var bt = D.createElement("div"); bt.className = "vf-btns";
     var wa = D.createElement("a"); wa.className = "vf-wa"; wa.href = "https://wa.me/441218150208?text=" + encodeURIComponent("Hello, I have just booked a free " + (visit ? "home visit" : "video call") + " valuation for " + addrText() + "."); wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "WhatsApp us"; bt.appendChild(wa);
