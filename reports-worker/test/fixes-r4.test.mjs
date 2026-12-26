@@ -615,7 +615,7 @@ test("journeys-13: a full postcode opens the sold prices for that postcode, and 
 });
 
 test("journeys-5: every neighbourhood page gives the fee in its first lines", () => {
-  assert.equal(index.places.length, 72);
+  assert.equal(index.places.length, 82);
   for (const x of index.places) {
     const p = placePage(read(`place/${x.slug}.json`), index), t = text(p.main);
     assert.ok(t.includes(`We sell homes ${x.county ? "across" : "in"} ${x.name} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit.`), x.slug + ": the first lines");
