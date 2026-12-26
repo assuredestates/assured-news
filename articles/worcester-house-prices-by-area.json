@@ -1,0 +1,202 @@
+{
+  "slug": "worcester-house-prices-by-area",
+  "title": "Worcester house prices by area: what homes sell for in 7 neighbourhoods",
+  "seo_title": "Worcester house prices by area",
+  "description": "Typical prices paid in 7 neighbourhoods in and around Worcester, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Worcester",
+  "category": "Market update",
+  "keyword": "Worcester house prices by area",
+  "summary": "House prices around Worcester vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Droitwich Spa sold for £315,000, while in Worcester city centre it was £185,000. Here are typical prices paid in 7 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£275,000",
+      "label": "Typical price paid in Worcester",
+      "note": "Median, year to October 2026, WR1, WR2, WR3, WR4 and WR5 postcodes"
+    },
+    {
+      "value": "£315,000",
+      "label": "Highest of the 7 areas: Droitwich Spa",
+      "note": "WR9"
+    },
+    {
+      "value": "£185,000",
+      "label": "Lowest of the 7 areas: Worcester city centre",
+      "note": "WR1"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 7 neighbourhoods we track, the highest typical prices are in Droitwich Spa, Malvern and Worcester north and Fernhill Heath. The lowest are in Battenhall, St Peters and Kempsey, Warndon and Tolladine and Worcester city centre."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 7 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Droitwich Spa",
+                "WR9",
+                "£315,000",
+                "£230,000",
+                "£287,500",
+                "334"
+              ],
+              [
+                "Malvern",
+                "WR14",
+                "£310,000",
+                "£220,000",
+                "£295,000",
+                "413"
+              ],
+              [
+                "Worcester north and Fernhill Heath",
+                "WR3",
+                "£300,000",
+                "£230,000",
+                "£305,000",
+                "243"
+              ],
+              [
+                "St Johns and Lower Wick",
+                "WR2",
+                "£294,500",
+                "£242,500",
+                "£280,500",
+                "408"
+              ],
+              [
+                "Battenhall, St Peters and Kempsey",
+                "WR5",
+                "£280,000",
+                "£238,800",
+                "£275,000",
+                "451"
+              ],
+              [
+                "Warndon and Tolladine",
+                "WR4",
+                "£241,000",
+                "£220,500",
+                "£235,000",
+                "255"
+              ],
+              [
+                "Worcester city centre",
+                "WR1",
+                "£185,000",
+                "£222,000",
+                "£327,500",
+                "137"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Droitwich Spa](/estate-agents-droitwich-spa)",
+            "[Malvern](/estate-agents-malvern)",
+            "[Worcester north and Fernhill Heath](/estate-agents-worcester)",
+            "[St Johns and Lower Wick](/estate-agents-st-johns)",
+            "[Battenhall, St Peters and Kempsey](/estate-agents-st-peters)",
+            "[Warndon and Tolladine](/estate-agents-warndon)",
+            "[Worcester city centre](/estate-agents-worcester)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Battenhall, St Peters and the villages have more detached houses; the city centre and older streets near it have more terraces and flats.",
+            "Villages and hills. Malvern and the villages around Worcester carry a premium for countryside and views.",
+            "Transport. Worcester has trains to Birmingham and London, Worcestershire Parkway adds faster links, and junctions 6 and 7 of the M5 are on the city's edge.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Worcester?",
+      "a": "The typical (median) price paid was £275,000 in the year to October 2026, from 1,494 sales (WR1, WR2, WR3, WR4 and WR5 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Worcester?",
+      "a": "Of the 7 neighbourhoods we track, Droitwich Spa had the highest typical price at £315,000, followed by Malvern and Worcester north and Fernhill Heath."
+    },
+    {
+      "q": "Where are the cheapest homes around Worcester?",
+      "a": "The lowest typical prices were in Worcester city centre, Warndon and Tolladine and Battenhall, St Peters and Kempsey. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Worcester house prices",
+      "href": "/house-prices/worcester"
+    },
+    {
+      "title": "Estate agents in Worcester",
+      "href": "/estate-agents-worcester"
+    },
+    {
+      "title": "Estate agents in Malvern",
+      "href": "/estate-agents-malvern"
+    },
+    {
+      "title": "Estate agents in Droitwich Spa",
+      "href": "/estate-agents-droitwich-spa"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
