@@ -1,0 +1,202 @@
+{
+  "slug": "burton-and-cannock-house-prices-by-area",
+  "title": "Burton and Cannock house prices by area: what homes sell for in 6 neighbourhoods",
+  "seo_title": "Burton and Cannock house prices by area",
+  "description": "Typical prices paid in 6 neighbourhoods in and around Burton and Cannock, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Burton and Cannock",
+  "category": "Market update",
+  "keyword": "Burton and Cannock house prices by area",
+  "summary": "House prices around Burton and Cannock vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Stretton, Tutbury and Barton under Needwood sold for £290,000, while in Horninglow, Shobnall and Branston it was £175,000. Here are typical prices paid in 6 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£235,000",
+      "label": "Typical price paid in Burton upon Trent",
+      "note": "Median, year to October 2026, DE13, DE14 and DE15 postcodes"
+    },
+    {
+      "value": "£230,000",
+      "label": "Typical price paid in Cannock",
+      "note": "Median, year to October 2026, WS11 and WS12 postcodes"
+    },
+    {
+      "value": "£290,000",
+      "label": "Highest of the 6 areas: Stretton, Tutbury and Barton under Needwood",
+      "note": "DE13"
+    },
+    {
+      "value": "£175,000",
+      "label": "Lowest of the 6 areas: Horninglow, Shobnall and Branston",
+      "note": "DE14"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 6 neighbourhoods we track, the highest typical prices are in Stretton, Tutbury and Barton under Needwood, Rugeley and Hednesford and Heath Hayes. The lowest are in Cannock, Stapenhill and Winshill and Horninglow, Shobnall and Branston."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 6 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Stretton, Tutbury and Barton under Needwood",
+                "DE13",
+                "£290,000",
+                "£191,000",
+                "£250,000",
+                "520"
+              ],
+              [
+                "Rugeley",
+                "WS15",
+                "£242,500",
+                "£200,000",
+                "£228,000",
+                "395"
+              ],
+              [
+                "Hednesford and Heath Hayes",
+                "WS12",
+                "£230,000",
+                "£195,000",
+                "£220,000",
+                "407"
+              ],
+              [
+                "Cannock",
+                "WS11",
+                "£227,000",
+                "£178,000",
+                "£220,000",
+                "489"
+              ],
+              [
+                "Stapenhill and Winshill",
+                "DE15",
+                "£220,000",
+                "£164,000",
+                "£200,000",
+                "284"
+              ],
+              [
+                "Horninglow, Shobnall and Branston",
+                "DE14",
+                "£175,000",
+                "£150,000",
+                "£200,000",
+                "312"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Stretton, Tutbury and Barton under Needwood](/estate-agents-stretton)",
+            "[Rugeley](/estate-agents-rugeley)",
+            "[Hednesford and Heath Hayes](/estate-agents-hednesford)",
+            "[Cannock](/estate-agents-cannock)",
+            "[Stapenhill and Winshill](/estate-agents-stapenhill)",
+            "[Horninglow, Shobnall and Branston](/estate-agents-horninglow)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. The villages around Burton have more detached houses; central Burton, Cannock and Hednesford have more terraces and semis.",
+            "Villages. Tutbury, Barton under Needwood and Rolleston on Dove carry a premium for village life and smaller supplies of homes.",
+            "Cannock Chase. Homes near the Chase tend to sell for more.",
+            "Transport. Burton has trains to Birmingham and Derby, and the Chase Line runs from Rugeley and Hednesford to Birmingham."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Burton upon Trent?",
+      "a": "The typical (median) price paid was £235,000 in the year to October 2026, from 1,116 sales (DE13, DE14 and DE15 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Cannock?",
+      "a": "The typical (median) price paid was £230,000 in the year to October 2026, from 896 sales (WS11 and WS12 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Burton and Cannock?",
+      "a": "Of the 6 neighbourhoods we track, Stretton, Tutbury and Barton under Needwood had the highest typical price at £290,000, followed by Rugeley and Hednesford and Heath Hayes."
+    },
+    {
+      "q": "Where are the cheapest homes around Burton and Cannock?",
+      "a": "The lowest typical prices were in Horninglow, Shobnall and Branston, Stapenhill and Winshill and Cannock. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Burton upon Trent house prices",
+      "href": "/house-prices/burton-upon-trent"
+    },
+    {
+      "title": "Cannock house prices",
+      "href": "/house-prices/cannock"
+    },
+    {
+      "title": "Estate agents in Burton upon Trent",
+      "href": "/estate-agents-burton-upon-trent"
+    },
+    {
+      "title": "Estate agents in Cannock",
+      "href": "/estate-agents-cannock"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
