@@ -16,6 +16,7 @@ jobs:
       - run: python3 tools/sold-prices/build.py
       - run: python3 tools/sold-prices/history.py   # each January adds the year that has left site-data/sold (sale history per address)
       - run: python3 tools/sold-prices/reports.py   # figures for /market-reports and /house-prices/...
+      - run: python3 tools/sold-prices/hpi.py       # price-change figures for Track my home and the "good time to sell?" meter
       - run: python3 tools/sold-prices/news.py --monthly --publish   # one house price news post per main town
       - run: node tools/validate.mjs articles/*-house-prices-*.json
       - run: |
