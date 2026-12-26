@@ -53,9 +53,12 @@ const SN_ROWS = [
 const SN_LEGAL = [["/terms-of-business", "Terms of business"], ["/auction-terms", "Auction terms"], ["/bidder-code-of-conduct", "Bidder code of conduct"], ["/terms", "Website terms"], ["/privacy", "Privacy"], ["/cookies", "Cookies"], ["/complaints", "Complaints"], ["/anti-money-laundering", "Anti-money laundering"], ["/anti-harassment", "Anti-harassment"], ["/accessibility", "Accessibility"], ["/legal", "All policies"], ["/site-map", "Site map"]];
 const SN_X = ":not(#sn1):not(#sn2):not(#sn3):not(#sn4):not(#sn5):not(#sn6):not(#sn7)";
 const SN_CSS = '<style id="sn-css">'
-  + "html body header .nv-p.sn-p" + SN_X + "{grid-template-columns:500px 252px!important;width:752px!important;max-width:calc(100vw - 40px)!important;min-height:530px!important}html body header .nv-p.sn-p" + SN_X + " .nv-ls{grid-template-columns:minmax(0,1fr)!important;align-content:center!important}"
-  // our menu pictures are drawn 600x1260: a 252px wide card needs 530px height, or the drawing (e.g. the five steps) is cut off (Thanby's screenshot, 26 Dec 2026)
-  + "html body header .nv-p.sn-p" + SN_X + " .nv-f{min-height:530px!important;height:auto!important}html body header .nv-p" + SN_X + " .nv-f img{object-position:50% 0!important}"
+  + "html body header .nv-p.sn-p" + SN_X + "{grid-template-columns:500px 260px!important;width:760px!important;max-width:calc(100vw - 40px)!important;min-height:480px!important}html body header .nv-p.sn-p" + SN_X + " .nv-ls{grid-template-columns:minmax(0,1fr)!important;align-content:start!important}"
+  // our menu pictures are drawn 600x1260: shown 260px wide from the top in a 480px card, the drawing (e.g. the five steps) stays whole above the caption (Thanby's screenshots, 26 Dec 2026)
+  + "html body header .nv-p.sn-p" + SN_X + " .nv-f{min-height:480px!important;height:auto!important}html body header .nv-p" + SN_X + " .nv-f img{object-position:50% 0!important}"
+  // every big menu lines up with the right-hand end of the menu bar (the bar ends 64px from the edge, 40px under 1440px), not the middle of the page (Thanby, 26 Dec 2026)
+  + "@media (min-width:1261px){html body header nav.hx-words>.nv-i>.nv-p" + SN_X + "{left:auto!important;right:40px!important;margin:0!important;transform:none!important}}"
+  + "@media (min-width:1440px){html body header nav.hx-words>.nv-i>.nv-p" + SN_X + "{right:64px!important}}"
   // the orange line under the page's own section hides while another menu is open, so only the open menu is underlined
   + "html body header nav.hx-words:has(>.nv-i.on)>.nv-i:not(.on)>.nv-h.tr-on::after{transform:scaleX(0)!important}"
   + "html body .hx-panel nav a.sn-big" + SN_X + "{display:block!important;background:#F47B20!important;color:#1B1B1B!important;text-align:center!important;font-weight:700!important;font-size:19px!important;line-height:1.3!important;padding:17px 12px!important;margin:4px 0 18px!important;text-decoration:none!important;border:0!important;border-radius:0!important}"
