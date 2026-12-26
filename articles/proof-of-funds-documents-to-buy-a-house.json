@@ -1,0 +1,195 @@
+{
+  "slug": "proof-of-funds-documents-to-buy-a-house",
+  "title": "Proof of funds and the documents you need to buy a house",
+  "seo_title": "Proof of funds and documents to buy a house",
+  "description": "What proof of funds an estate agent will ask for when your offer is accepted, why the money laundering rules require it, and the full list of documents buyers need.",
+  "category": "Buying",
+  "keyword": "proof of funds to buy a house",
+  "summary": "When your offer on a home is accepted, the estate agent has to check who you are and where your money is coming from. It's the law, not nosiness. Having the documents ready speeds everything up and makes your offer look stronger. Here is what counts as proof of funds, what else you will need for the agent, the lender and the solicitor, and what to expect from us.",
+  "key_facts": [
+    {
+      "value": "Offer accepted",
+      "label": "When the agent must start checks on the buyer",
+      "note": "Money Laundering Regulations 2017, reg 4(3)"
+    },
+    {
+      "value": "£60",
+      "label": "Our ID check for buyers, once per purchase",
+      "note": "Including VAT"
+    },
+    {
+      "value": "3 months",
+      "label": "Usual age limit for bank statements",
+      "note": "Lenders and solicitors often ask for recent ones"
+    },
+    {
+      "value": "Gift letter",
+      "label": "Needed if family help with the deposit",
+      "note": "Lenders and solicitors ask for it"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Proof of funds is evidence that you have the money to buy: usually a recent bank or savings statement showing your deposit, plus a mortgage agreement in principle for the rest. If you are buying with cash, statements showing the full amount. If the money comes from selling a home, a memorandum of sale or completion statement."
+        },
+        {
+          "p": "Under the Money Laundering Regulations, an estate agent is treated as entering into a business relationship with the buyer when the seller accepts their offer. From that point the agent must check your identity and understand where your money comes from."
+        }
+      ]
+    },
+    {
+      "id": "what-counts",
+      "heading": "What counts as proof of funds",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Where the money comes from",
+              "What to show"
+            ],
+            "rows": [
+              [
+                "Savings",
+                "Recent bank or savings statements in your name"
+              ],
+              [
+                "Mortgage",
+                "A mortgage agreement in principle, then the full offer"
+              ],
+              [
+                "Sale of your home",
+                "Memorandum of sale, or completion statement once sold"
+              ],
+              [
+                "Gift from family",
+                "A signed gift letter, and the giver's ID and proof of their funds"
+              ],
+              [
+                "Inheritance",
+                "The estate accounts or a letter from the executor's solicitor"
+              ],
+              [
+                "Investments or pension lump sum",
+                "Statements showing the money and when it will be available"
+              ],
+              [
+                "Business or company funds",
+                "Company accounts and bank statements, and details of the people who own or control it"
+              ]
+            ]
+          }
+        },
+        {
+          "note": "You can hide account numbers, but not your name, the bank's name, the date or the balance. Agents and solicitors may ask to see how the money built up, especially for large or recent deposits.",
+          "title": "Tip"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "heading": "The full document checklist for buyers",
+      "blocks": [
+        {
+          "list": [
+            "**Photo ID.** A passport or photocard driving licence.",
+            "**Proof of address.** A recent utility bill, council tax bill or bank statement.",
+            "**Proof of funds.** As in the table above.",
+            "**Mortgage agreement in principle.** Ideally before you start viewing seriously.",
+            "**Payslips and P60s, or accounts if self-employed.** Your lender will ask for these for the full mortgage application.",
+            "**Your solicitor's details.** The agent sends the memorandum of sale to them.",
+            "**Lifetime ISA or Help to Buy ISA details, if using one.** Your solicitor applies for the bonus.",
+            "**Survey booking.** Not a document, but book it early. See [choosing the right survey](/guides/choosing-the-right-survey)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why agents have to ask",
+      "blocks": [
+        {
+          "p": "Estate agents are supervised by HMRC for anti-money laundering. They must identify their customers, check they are who they say they are, and understand the source of money used to buy property. If they can't, they must stop. Your solicitor and your lender run their own checks too, so you may be asked for the same documents more than once. That's normal."
+        },
+        {
+          "p": "Sellers benefit too: a buyer whose funds are checked early is less likely to fall through later."
+        }
+      ]
+    },
+    {
+      "id": "our-checks",
+      "heading": "How our checks work",
+      "blocks": [
+        {
+          "steps": [
+            "**Your offer is accepted.** We tell you how to complete our ID check, which can be done online.",
+            "**You send your documents.** Photo ID, proof of address and proof of funds.",
+            "**We confirm and send the memorandum of sale.** Both solicitors can then start work.",
+            "**You pay £60 including VAT.** Once per purchase. Registering and viewings are free."
+          ]
+        },
+        {
+          "p": "Questions about what to send? WhatsApp us on 0121 815 0208."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When do I need to show proof of funds?",
+      "a": "Usually when your offer is accepted, and sometimes when you make it, so the seller can judge how strong it is. Having it ready shows you are serious."
+    },
+    {
+      "q": "Is a mortgage agreement in principle proof of funds?",
+      "a": "It shows a lender is likely to lend, so it covers the mortgage part. You still need to show where your deposit comes from."
+    },
+    {
+      "q": "Why does the estate agent need to know where my deposit came from?",
+      "a": "The Money Laundering Regulations require estate agents to check buyers' identity and source of funds once an offer is accepted."
+    },
+    {
+      "q": "Can I use a gifted deposit?",
+      "a": "Yes, most lenders accept gifts from close family. You'll need a signed gift letter confirming it isn't a loan, and the giver may have to show ID and proof of their funds."
+    }
+  ],
+  "related": [
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    },
+    {
+      "title": "Residential and buy-to-let mortgages",
+      "href": "/guides/residential-and-buy-to-let-mortgages"
+    },
+    {
+      "title": "Our anti-money laundering policy",
+      "href": "/anti-money-laundering"
+    }
+  ],
+  "sources": [
+    {
+      "name": "legislation.gov.uk: The Money Laundering, Terrorist Financing and Transfer of Funds Regulations 2017, regulation 4",
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/4"
+    },
+    {
+      "name": "GOV.UK: Your responsibilities under money laundering supervision",
+      "url": "https://www.gov.uk/guidance/money-laundering-regulations-your-responsibilities"
+    },
+    {
+      "name": "GOV.UK: Money laundering supervision for estate agency businesses",
+      "url": "https://www.gov.uk/guidance/registration-guide-for-estate-agency-businesses"
+    }
+  ],
+  "publish_now": true
+}

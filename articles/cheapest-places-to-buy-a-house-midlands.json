@@ -1,0 +1,320 @@
+{
+  "slug": "cheapest-places-to-buy-a-house-midlands",
+  "title": "Cheapest places to buy a house in Staffordshire and the West Midlands",
+  "seo_title": "Cheapest places to buy a house in the Midlands",
+  "description": "The most affordable places to buy a home in Staffordshire and the West Midlands, ranked by the official October 2026 house price index, with first-time buyer prices.",
+  "category": "Buying",
+  "keyword": "cheapest places to buy a house West Midlands",
+  "summary": "Average home prices across Staffordshire and the West Midlands range from about £154,000 in Stoke-on-Trent to well over £300,000 in places like Lichfield and Solihull. We have ranked 18 of the most affordable council areas using HM Land Registry's UK House Price Index for October 2026, with first-time buyer, terraced and flat prices, so you can see where your budget goes furthest.",
+  "key_facts": [
+    {
+      "value": "£153,538",
+      "label": "Stoke-on-Trent, the lowest average in our area",
+      "note": "October 2026, UK House Price Index"
+    },
+    {
+      "value": "£251,745",
+      "label": "West Midlands region average",
+      "note": "October 2026, UK House Price Index"
+    },
+    {
+      "value": "£292,415",
+      "label": "England average",
+      "note": "October 2026, UK House Price Index"
+    },
+    {
+      "value": "£142,485",
+      "label": "First-time buyer average in Stoke-on-Trent",
+      "note": "October 2026, UK House Price Index"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Stoke-on-Trent is by far the most affordable place to buy in Staffordshire and the West Midlands, with an average price of £153,538 in October 2026, about half the England average of £292,415. Newcastle-under-Lyme, Sandwell, Wolverhampton and Walsall follow, all with averages under £225,000."
+        },
+        {
+          "p": "All the figures below come from HM Land Registry's UK House Price Index for October 2026, the latest month published (December 2026). They are averages across all home types, so a terraced house or flat in each area will usually cost less."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "The 18 most affordable areas, ranked",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Council area",
+              "Average price",
+              "First-time buyer average",
+              "Average terraced",
+              "Average flat",
+              "Change on a year"
+            ],
+            "rows": [
+              [
+                "Stoke-on-Trent",
+                "£153,538",
+                "£142,485",
+                "£130,459",
+                "£92,119",
+                "up 1.0%"
+              ],
+              [
+                "Newcastle-under-Lyme",
+                "£200,100",
+                "£174,062",
+                "£156,084",
+                "£87,372",
+                "down 1.8%"
+              ],
+              [
+                "Sandwell (West Bromwich, Oldbury, Smethwick)",
+                "£213,766",
+                "£203,384",
+                "£198,887",
+                "£114,609",
+                "up 2.7%"
+              ],
+              [
+                "Wolverhampton",
+                "£217,763",
+                "£199,851",
+                "£186,685",
+                "£113,059",
+                "up 2.8%"
+              ],
+              [
+                "Walsall",
+                "£220,951",
+                "£203,353",
+                "£195,117",
+                "£123,054",
+                "up 4.9%"
+              ],
+              [
+                "Staffordshire Moorlands (Leek, Cheadle, Biddulph)",
+                "£222,551",
+                "£189,456",
+                "£162,365",
+                "£109,382",
+                "down 0.5%"
+              ],
+              [
+                "Telford and Wrekin",
+                "£222,844",
+                "£190,254",
+                "£174,575",
+                "£97,774",
+                "up 1.3%"
+              ],
+              [
+                "Nuneaton and Bedworth",
+                "£223,870",
+                "£202,275",
+                "£177,932",
+                "£108,349",
+                "down 1.0%"
+              ],
+              [
+                "Coventry",
+                "£228,072",
+                "£207,295",
+                "£211,677",
+                "£129,219",
+                "up 3.9%"
+              ],
+              [
+                "East Staffordshire (Burton upon Trent, Uttoxeter)",
+                "£232,016",
+                "£196,454",
+                "£180,281",
+                "£105,598",
+                "up 2.3%"
+              ],
+              [
+                "Dudley",
+                "£233,937",
+                "£207,894",
+                "£203,137",
+                "£119,140",
+                "up 2.8%"
+              ],
+              [
+                "Birmingham",
+                "£234,548",
+                "£212,487",
+                "£222,517",
+                "£143,965",
+                "down 0.7%"
+              ],
+              [
+                "Cannock Chase",
+                "£238,539",
+                "£210,461",
+                "£189,161",
+                "£107,771",
+                "up 1.1%"
+              ],
+              [
+                "Wyre Forest (Kidderminster)",
+                "£238,935",
+                "£202,166",
+                "£193,536",
+                "£121,734",
+                "up 2.0%"
+              ],
+              [
+                "Tamworth",
+                "£241,049",
+                "£213,033",
+                "£203,607",
+                "£120,713",
+                "up 3.5%"
+              ],
+              [
+                "Redditch",
+                "£244,047",
+                "£208,162",
+                "£202,785",
+                "£113,446",
+                "down 0.3%"
+              ],
+              [
+                "Worcester",
+                "£255,156",
+                "£227,004",
+                "£234,052",
+                "£137,225",
+                "up 1.0%"
+              ],
+              [
+                "Stafford",
+                "£257,640",
+                "£209,278",
+                "£193,859",
+                "£109,898",
+                "up 1.1%"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "For comparison, the West Midlands region average was £251,745 and England's £292,415. Lichfield (£334,288), Solihull (£336,440), Bromsgrove (£336,945), Warwick (£373,853) and Stratford-on-Avon (£396,623) were among the most expensive areas nearby."
+        }
+      ]
+    },
+    {
+      "id": "what-it-means",
+      "heading": "What the numbers tell you",
+      "blocks": [
+        {
+          "list": [
+            "**North Staffordshire is the stand-out for value.** Stoke-on-Trent's average terraced house was £130,459 and its average flat £92,119. Newcastle-under-Lyme's average flat was £87,372, the lowest in the table.",
+            "**The Black Country is close together.** Sandwell, Wolverhampton, Walsall and Dudley all sat between about £214,000 and £234,000.",
+            "**Walsall rose fastest.** Prices were up 4.9% on a year, the biggest rise in the table. Coventry was up 3.9% and Tamworth 3.5%.",
+            "**Some areas fell.** Newcastle-under-Lyme was down 1.8%, Nuneaton and Bedworth 1.0%, and Birmingham 0.7%.",
+            "**Averages hide big gaps within each area.** Postcode by postcode, prices can vary by tens of thousands. Use our [sold prices tool](/price-guide) for a street-level view."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before-you-buy",
+      "heading": "What to check before you buy somewhere cheaper",
+      "blocks": [
+        {
+          "list": [
+            "**Condition.** Lower prices often mean older homes. Get the right survey. See [choosing the right survey](/guides/choosing-the-right-survey).",
+            "**Coal mining.** Much of North Staffordshire and the Black Country sits on old coalfields. A mining search is routine. See [coal mining searches in Stoke-on-Trent](/guides/coal-mining-searches-stoke-on-trent).",
+            "**Leases.** Cheap flats can come with short leases or high service charges. See [leasehold flats: extra checks](/guides/leasehold-flats-extra-checks).",
+            "**Running costs.** Check the EPC rating and council tax band. Our [local data](/local-data) page shows schools, broadband and more for any postcode.",
+            "**Commute.** Check journey times to work at the times you would actually travel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-time",
+      "heading": "For first-time buyers",
+      "blocks": [
+        {
+          "p": "First-time buyers pay no stamp duty on homes up to £300,000, as long as the price is £500,000 or less. That covers the average first-time buyer price in every area in the table. Read our [first-time buyer guide](/guides/first-time-buyer-guide) and use the [stamp duty calculator](/calculators/stamp-duty-calculator) to check."
+        }
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Looking or selling in these areas",
+      "blocks": [
+        {
+          "p": "We cover all the areas in this table. Register for alerts on [homes for sale](/properties), or WhatsApp us on 0121 815 0208. If you're selling, we value homes within 72 hours of your request, and our fee is 1.2% including VAT, only when you sell, with nothing upfront. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where is the cheapest place to buy a house in the West Midlands?",
+      "a": "Stoke-on-Trent, with an average price of £153,538 in October 2026 according to the UK House Price Index. It is in Staffordshire, which is part of the West Midlands region."
+    },
+    {
+      "q": "Where are house prices rising fastest in the West Midlands?",
+      "a": "Of the areas in our table, Walsall rose most, by 4.9% in the year to October 2026, followed by Coventry (3.9%) and Tamworth (3.5%)."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "HM Land Registry publishes the UK House Price Index every month, about two months behind. We refresh this guide as new figures come out."
+    },
+    {
+      "q": "Is Birmingham expensive to buy in?",
+      "a": "Birmingham's average of £234,548 was below the West Midlands region average of £251,745 in October 2026, but prices vary a lot between postcodes."
+    }
+  ],
+  "related": [
+    {
+      "title": "Stoke-on-Trent house prices",
+      "href": "/house-prices/stoke-on-trent"
+    },
+    {
+      "title": "Wolverhampton house prices",
+      "href": "/house-prices/wolverhampton"
+    },
+    {
+      "title": "Walsall house prices",
+      "href": "/house-prices/walsall"
+    },
+    {
+      "title": "Birmingham house prices",
+      "href": "/house-prices/birmingham"
+    },
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    },
+    {
+      "title": "House price reports",
+      "href": "/market-reports"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: UK House Price Index England, October 2026",
+      "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026"
+    },
+    {
+      "name": "HM Land Registry: UK House Price Index data by local authority, October 2026",
+      "url": "https://landregistry.data.gov.uk/app/ukhpi",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Stamp Duty Land Tax, residential property rates",
+      "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"
+    }
+  ],
+  "publish_now": true
+}
