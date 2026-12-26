@@ -147,11 +147,11 @@ function nowCounts(fs, so, sp, where) {
   return `<figure class="rp-viz c2 c2-now">${head(`Homes listed ${esc(where)} right now`, countUp(num(tot), tot), `homes listed: ${num(fs)} for sale and ${num(so)} under offer (sold subject to contract).`)}<div class="c2-stk" aria-hidden="true"><i style="flex:${fs} 1 0;background:${BLUE}" data-t="For sale: ${num(fs)}"></i>${so ? `<i style="flex:${so} 1 0;background:${FALL}" data-t="Under offer: ${num(so)} (${p}%)"></i>` : ""}</div><ul class="c2-leg"><li><i style="background:${BLUE}"></i>For sale <b>${num(fs)}</b></li><li><i style="background:${FALL}"></i>Under offer <b>${num(so)}</b> (${p}%)</li></ul></figure>`;
 }
 function feeChart(name, M, rows) {
-  const ours = rows[0].lo, typ = r10(Math.round(M * 0.0125 * 1.2)), save = typ - ours;
-  const label = `What a seller pays on a ${gbp(M)} home ${name}, including VAT: Assured Estates at 1.2% ${gbp(ours)}; a typical high-street agent at 1.5% ${gbp(typ)}; ${gbp(save)} less with us`;
+  const ours = rows[0].lo, typ = r10(Math.round(M * 0.0125 * 1.2)), save2 = typ - ours;
+  const label = `What a seller pays on a ${gbp(M)} home ${name}, including VAT: Assured Estates at 1.2% ${gbp(ours)}; a typical high-street agent at 1.5% ${gbp(typ)}; ${gbp(save2)} less with us`;
   return `<figure class="rp-viz c2 c2-fee" aria-label="${esc(label)}">${head(
     `What a seller pays on a ${gbp(M)} home`,
-    countUp(gbp(save), save, 0, "\xA3"),
+    countUp(gbp(save2), save2, 0, "\xA3"),
     `less with us than with a typical high-street agent at 1.5%, on a home at the middle sold price ${esc(name)}.`
   )}` + bars([
     { l: "Assured Estates", sub: "1.2% including VAT, no sale no fee", v: ours, txt: gbp(ours), c: BLUE, hl: true, t: `Assured Estates: ${gbp(ours)} (1.2% including VAT)` },
@@ -1042,8 +1042,8 @@ function chartSection(o, place) {
     return `<h2 id="trend">How ${esc2(place)} prices have moved</h2>
 <p>Too few homes sell in ${esc2(place)} each quarter to draw a reliable trend line, so we compare whole years instead: the middle sold price was ${gbp2(o.prev)} in the 12 months before and ${gbp2(o.med)} in the latest 12 months.</p>`;
   }
-  const typical = full.map((q) => q.n).sort((a, b) => a - b)[Math.floor(full.length / 2)];
-  const partMin = Math.max(10, Math.ceil(typical / 2));
+  const typical2 = full.map((q) => q.n).sort((a, b) => a - b)[Math.floor(full.length / 2)];
+  const partMin = Math.max(10, Math.ceil(typical2 / 2));
   const thin = qs.filter((q) => q.part && (q.n || 0) < partMin);
   const shown = qs.filter((q) => !thin.includes(q));
   const max = Math.max(...full.map((q) => q.med));
@@ -1055,7 +1055,7 @@ function chartSection(o, place) {
   const label = `Middle sold price in ${place} by quarter: ` + shown.map((q) => `Q${q.q} ${q.y} ${gbp2(q.med)}${q.part ? ` (so far, ${plural2(q.n, "sale", "sales")})` : ""}`).join(", ");
   const part = shown.find((q) => q.part);
   const t0 = thin[0], soFar = t0 && (t0.n ? `${num2(t0.n)} so far` : "none so far");
-  const note = part ? ` The striped bar is Q${part.q} ${part.y}, which is still filling up because sales take a few weeks to reach the register: ${gbp2(part.med)} from ${plural2(part.n, "sale", "sales")} so far.` : t0 ? ` Q${t0.q} ${t0.y} is left out until more of its sales reach the register: ${soFar}, against a typical ${num2(typical)} in a full quarter, so its middle price would not be a fair guide yet.` : "";
+  const note = part ? ` The striped bar is Q${part.q} ${part.y}, which is still filling up because sales take a few weeks to reach the register: ${gbp2(part.med)} from ${plural2(part.n, "sale", "sales")} so far.` : t0 ? ` Q${t0.q} ${t0.y} is left out until more of its sales reach the register: ${soFar}, against a typical ${num2(typical2)} in a full quarter, so its middle price would not be a fair guide yet.` : "";
   if (CHARTS_V2) return trendSection({ o, place, shown, hi, note, label });
   return `<h2 id="trend">How ${esc2(place)} prices have moved</h2>
 <p>The middle sold price in each three months. The highest full quarter was Q${hi.q} ${hi.y}, at ${gbp2(hi.med)}.${note}</p>
@@ -1402,7 +1402,7 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf2(t.latest), name = t.name, path = townUrl(t.slug);
   const names = Object.fromEntries(index.districts.map((d) => [d.d, d.name]));
   const hasReport = new Set(index.districts.map((d) => d.d));
-  const core = t.dists.filter((d) => d.core).sort(dSort), around = t.dists.filter((d) => !d.core).sort(dSort);
+  const core = t.dists.filter((d) => d.core).sort(dSort), around2 = t.dists.filter((d) => !d.core).sort(dSort);
   const coreText = t.core.length <= 6 ? list(t.core.slice().sort((a, b) => dNum(a) - dNum(b))) : `${t.core.length} ${esc2(name)} postcode districts`;
   const byMed = core.slice().sort((a, b) => b.med - a.med);
   const dear = byMed[0], cheap = byMed[byMed.length - 1];
@@ -1423,10 +1423,10 @@ function townPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const split = core.length > 14;
   postcodes += table(`House prices in ${name} by postcode`, distHead, core.map((d, i) => split && i >= 12 ? distRow(d).replace("<tr>", '<tr class="rp-x">') : distRow(d)).join(""), { id: "rp-pc" });
   if (split) postcodes += `<button type="button" class="rp-show" data-rp-show="rp-pc">Show all ${core.length} postcodes</button>`;
-  if (around.length) {
-    postcodes += `<h3 id="around">Postcodes around ${esc2(name)}</h3>` + table(`House prices in postcodes around ${name}`, distHead, around.map(distRow).join(""));
+  if (around2.length) {
+    postcodes += `<h3 id="around">Postcodes around ${esc2(name)}</h3>` + table(`House prices in postcodes around ${name}`, distHead, around2.map(distRow).join(""));
   }
-  if (!chgChart.includes(SWING_NOTE) && core.concat(around).some(bigSwing)) postcodes += `<p class="rp-note">${SWING_NOTE}</p>`;
+  if (!chgChart.includes(SWING_NOTE) && core.concat(around2).some(bigSwing)) postcodes += `<p class="rp-note">${SWING_NOTE}</p>`;
   const streetHead = th("#") + th("Street") + th("Postcode") + th("Middle price", "rp-n") + th("Sales", "rp-n") + th("Lowest to highest", "rp-n rp-h");
   const streetRows = (a) => {
     const mx = Math.max(...a.map((s) => s.hi || 0));
@@ -1855,10 +1855,10 @@ function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   const rec = (t.recent || []).slice(0, 8);
   let recent = "";
   if (rec.length >= 3) {
-    const sum = rec.reduce((a, r) => a + r.price, 0), save = round10(vat(sum * 0.015) - vat(sum * 0.01));
+    const sum = rec.reduce((a, r) => a + r.price, 0), save2 = round10(vat(sum * 0.015) - vat(sum * 0.01));
     const dt = (ymd2) => `${ymd2 % 100} ${MONTHS2[Math.floor(ymd2 / 100) % 100 - 1].slice(0, 3)}`;
     recent = `<h2 id="recent">Recent sales ${esc2(inName)} and the fee on each</h2>
-<p>The latest ${rec.length} sales registered ${esc2(inName)}. On these ${rec.length} homes together, our 1.2% comes to ${gbp2(round10(ours(sum)))}, ${gbp2(save)} less than the same sales at 1.8% including VAT.</p>` + table(
+<p>The latest ${rec.length} sales registered ${esc2(inName)}. On these ${rec.length} homes together, our 1.2% comes to ${gbp2(round10(ours(sum)))}, ${gbp2(save2)} less than the same sales at 1.8% including VAT.</p>` + table(
       `Recent sales ${inName} with the estate agent fee`,
       th("Date") + th("Street") + th("Type", "rp-h") + th("Price", "rp-n") + th("Our fee incl. VAT", "rp-n"),
       rec.map((r) => `<tr><td>${dt(r.date)}</td><td class="rp-s">${esc2(r.street)}, ${r.d}</td><td class="rp-h">${TYPE2[r.t] || ""}</td><td class="rp-n">${gbp2(r.price)}</td><td class="rp-n rp-p">${gbp2(round10(ours(r.price)))}</td></tr>`).join("")
@@ -2811,7 +2811,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
         return "";
       }
     };
-    const json4 = async (r) => {
+    const json5 = async (r) => {
       try {
         return r && r.ok ? await r.json() : null;
       } catch (e) {
@@ -2823,7 +2823,7 @@ async function refresh(env, D, nowSec = Math.floor(Date.now() / 1e3)) {
       if (!res[0] || !(res[0].ok || res[0].status === 404)) return null;
       s = { ...old, ...rentFields(await text(res[0])) };
     } else {
-      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json4(res[1]), res[2] && res[2].ok ? head2(res[2]).catch(() => "") : "", json4(res[3]), text(res[4])]);
+      const [pricesText, demand, sqfHead, yields, rentsText] = await Promise.all([text(res[0]), json5(res[1]), res[2] && res[2].ok ? head2(res[2]).catch(() => "") : "", json5(res[3]), text(res[4])]);
       s = summarise({ pricesText, demand, sqfHead, yields, rentsText: res[4] && (res[4].ok || res[4].status === 404) ? rentsText : null }, nowSec);
     }
     if (!usable(s)) {
@@ -3226,13 +3226,13 @@ function tag(href, base, campaign) {
   const [path, hash] = u.split("#");
   return path + (path.includes("?") ? "&" : "?") + "utm_source=monthly-email&utm_medium=email&utm_campaign=" + campaign + (hash ? "#" + hash : "");
 }
-function monthlyMail({ town, district, sub, news, month, base }) {
+function monthlyMail({ town, district, sub, news, month, base, home }) {
   const campaign = "prices-" + month.toLowerCase().replace(/\s+/g, "-");
   const L = (href) => esc3(tag(href, base, campaign));
   const place = town.name, D = district ? district.d : null;
   const upTo = monthYear(town.latest);
   const hello = sub.first ? "Hello " + sub.first + "," : "Hello,";
-  const subject = place + " house prices: " + month;
+  const subject = home ? "Your home's value: " + month : place + " house prices: " + month;
   const lead = district ? "Homes in " + D + " sold for a middle price of " + gbp3(district.med) + " in the last year, " + change(district.chg) + "." : "Homes in " + place + " sold for a middle price of " + gbp3(town.med) + " in the last year, " + change(town.chg) + ".";
   const intro = "Here is your monthly house price update for " + (district ? D + " and " + place : place) + ", from the latest HM Land Registry figures. They cover homes sold up to the end of " + upTo + ".";
   const types = (town.types || []).filter((t) => TYPE3[t.t] && t.n > 0);
@@ -3244,18 +3244,20 @@ function monthlyMail({ town, district, sub, news, month, base }) {
   const townReport = base + "/house-prices/" + town.slug;
   const vsTown = district && district.med !== town.med ? "That is " + gbp3(Math.abs(district.med - town.med)) + (district.med > town.med ? " more" : " less") + " than the middle price for " + place + " as a whole." : "";
   const fewNote = types.some((t) => t.n < FEW) ? "Types with fewer than " + FEW + " sales can swing a long way from one year to the next." : "";
-  const foot = "You are getting this because you ticked the box for monthly house price updates on our website on " + sub.since + ". We send one email a month.";
+  const foot = home ? "You are getting this because you asked us to track your home's value on our website (first asked on " + sub.since + "). We send one email a month." : "You are getting this because you ticked the box for monthly house price updates on our website on " + sub.since + ". We send one email a month.";
+  const homeLine = home ? home.typical ? "Homes like yours (" + home.typeWord + "s in " + home.d + ") sold for " + gbp3(home.lo) + " to " + gbp3(home.hi) + " in the last 12 months." : "Your home, " + home.label + ", is likely worth " + gbp3(home.lo) + " to " + gbp3(home.hi) + " this month" + (home.gain != null && home.paidYm ? ", about " + gbp3(Math.abs(home.gain)) + (home.gain >= 0 ? " more" : " less") + " than the " + gbp3(home.paid) + " paid in " + Math.floor(home.paidYm / 100) : "") + "." : "";
   const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
   const data2 = "Middle price means half of homes sold for more and half for less (the median), over the 12 months to the end of " + upTo + ", compared with the 12 months before. Contains HM Land Registry data \xA9 Crown copyright and database right " + ymd(town.latest).y + ", licensed under the Open Government Licence v3.0.";
   const text = [
     subject,
     "",
     hello,
-    "",
+    ""
+  ].concat(home ? [homeLine, "See your home's page: " + tag(home.url, base, campaign), "A guide from HM Land Registry figures, not a valuation. For an exact price, book a free valuation: " + tag(base + "/book-a-valuation", base, campaign), ""] : []).concat([
     intro,
     "",
     place + ": middle price " + gbp3(town.med) + ", " + change(town.chg) + " on the year before, " + town.n.toLocaleString("en-GB") + " homes sold."
-  ].concat(district ? [D + " (" + district.name + "): middle price " + gbp3(district.med) + ", " + change(district.chg) + ", " + district.n.toLocaleString("en-GB") + " homes sold. " + vsTown] : []).concat(["", "By type of home in " + place + ":"], types.map((t) => "- " + TYPE3[t.t] + ": " + gbp3(t.med) + ", " + change(t.chg) + " (" + t.n.toLocaleString("en-GB") + " sales)")).concat(recent.length ? ["", "Recent sales in " + (D || place) + ":"].concat(recent.map((r) => "- " + r.street + ", " + r.d + ", " + TYPE1[r.t] + ", " + shortMonth(r.date) + ": " + gbp3(r.price))) : []).concat([
+  ]).concat(district ? [D + " (" + district.name + "): middle price " + gbp3(district.med) + ", " + change(district.chg) + ", " + district.n.toLocaleString("en-GB") + " homes sold. " + vsTown] : []).concat(["", "By type of home in " + place + ":"], types.map((t) => "- " + TYPE3[t.t] + ": " + gbp3(t.med) + ", " + change(t.chg) + " (" + t.n.toLocaleString("en-GB") + " sales)")).concat(recent.length ? ["", "Recent sales in " + (D || place) + ":"].concat(recent.map((r) => "- " + r.street + ", " + r.d + ", " + TYPE1[r.t] + ", " + shortMonth(r.date) + ": " + gbp3(r.price))) : []).concat([
     "",
     "Every street in " + (D || place) + ": " + tag(report, base, campaign),
     "",
@@ -3294,7 +3296,7 @@ function monthlyMail({ town, district, sub, news, month, base }) {
   }).join("");
   const recentRows = recent.map((r) => '<tr><td style="padding:10px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;line-height:1.4;color:" + INK + '">' + esc3(r.street) + ", " + esc3(r.d) + '<br><span style="font-size:13px;color:' + MUTED + '">' + esc3(TYPE1[r.t][0].toUpperCase() + TYPE1[r.t].slice(1)) + ", sold " + shortMonth(r.date) + '</span></td><td style="padding:10px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;font-weight:700;text-align:right;white-space:nowrap;color:" + INK + '">' + gbp3(r.price) + "</td></tr>").join("");
   const nearList = near.map((n) => '<tr><td style="padding:8px 0;border-top:1px solid ' + LINE + ";" + font + 'font-size:15px">' + a(base + "/house-prices/" + n.d.toLowerCase(), n.d + " " + n.name) + '</td><td style="padding:8px 0;border-top:1px solid ' + LINE + ";" + font + "font-size:15px;text-align:right;white-space:nowrap;color:" + INK + '">' + gbp3(n.med) + "</td></tr>").join("");
-  const html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' + esc3(subject) + '</title></head><body style="margin:0;padding:0;background:' + PAPER + '"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:' + PAPER + '">' + esc3(lead) + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ' + LINE + '"><tr><td style="padding:22px 24px 18px;border-bottom:1px solid ' + LINE + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="' + font + "color:" + INK + ';line-height:1"><a href="' + L(base + "/") + '" style="color:' + INK + ';text-decoration:none"><span style="display:block;font-size:19px;font-weight:700;letter-spacing:.2em">ASSURED</span><span style="display:block;font-size:13px;font-weight:400;letter-spacing:.42em;color:' + STEEL + ';margin-top:4px">ESTATES</span></a></td><td align="right" style="' + font + "font-size:13px;color:" + MUTED + '">House prices<br><b style="color:' + INK + '">' + esc3(month) + "</b></td></tr></table></td></tr>" + photo + '<tr><td style="padding:26px 24px 8px"><h1 style="margin:0 0 14px;' + font + "font-size:27px;line-height:1.2;color:" + INK + '">' + esc3(place) + " house prices: " + esc3(month) + "</h1>" + p(esc3(hello)) + p(esc3(intro)) + tiles2([tile("Middle price", gbp3(town.med), esc3(place) + ", last 12 months"), tile("On a year ago", move(town.chg), (town.chg > 0 ? "Up from " : town.chg < 0 ? "Down from " : "Also ") + gbp3(town.prev) + ", " + town.n.toLocaleString("en-GB") + " homes sold")]) + (district ? h2("Your postcode area: " + esc3(D) + ", " + esc3(district.name)) + tiles2([tile("Middle price", gbp3(district.med), esc3(D) + ", last 12 months"), tile("On a year ago", move(district.chg), (district.chg > 0 ? "Up from " : district.chg < 0 ? "Down from " : "Also ") + gbp3(district.prev) + ", " + district.n.toLocaleString("en-GB") + " homes sold")]) + p(esc3(vsTown) + " " + a(report, "See what every street in " + D + " sold for") + ".", "font-size:15px") : "") + h2("By type of home in " + esc3(place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + typeRows + "</table>" + (fewNote ? p(esc3(fewNote), "font-size:13px;color:" + MUTED) : "") + (recent.length ? h2("Recent sales in " + esc3(D || place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + recentRows + "</table>" : "") + (near.length ? h2("Nearby postcode areas") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + nearList + "</table>" + p(a(townReport, "The full " + place + " house price report"), "font-size:15px;margin-top:10px") : "") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 6px;background:' + INK + '"><tr><td style="padding:24px 22px 16px"><h2 style="margin:0 0 8px;' + font + 'font-size:21px;line-height:1.3;color:#ffffff">What is your home worth now?</h2><p style="margin:0 0 16px;' + font + 'font-size:15px;line-height:1.55;color:#D7DDE3">See an instant figure from the homes sold within a quarter of a mile of yours, or book a free visit and we send a written valuation within 72 hours of our visit. No obligation.</p>' + btn(base + "/instant-valuation", "Instant valuation", "#ffffff", INK) + btn(base + "/book-a-valuation", "Book a free visit", INK, "#ffffff", "#ffffff") + "</td></tr></table>" + (news && news.length ? h2("New on our website") + news.map((n) => p("&#8594; " + a(n.href, n.title), "margin:0 0 10px;font-size:15px")).join("") : "") + p("Our first property auction is around mid 2027, and we are taking entries now. " + a(base + "/auctions", "How our auctions work") + ".", "font-size:15px;margin-top:14px") + '<div style="margin:24px 0 8px;padding:18px 0 4px;border-top:1px solid ' + LINE + '">' + p("Questions about your home or the market? Monday to Saturday, 8am to 6pm.", "font-size:15px;margin:0 0 12px") + btn("tel:+441218150208", "Call 0121 815 0208", "#ffffff", INK, INK) + wa + '</div></td></tr><tr><td style="padding:18px 24px 24px;background:' + PAPER + ";border-top:1px solid " + LINE + '">' + p(esc3(foot) + " " + a(sub.stop, "Unsubscribe", "color:" + MUTED) + " &middot; " + a(sub.change, "Change my area", "color:" + MUTED), "font-size:13px;color:" + MUTED) + p(esc3(legal), "font-size:12px;color:" + MUTED) + p(esc3(data2), "font-size:12px;color:" + MUTED + ";margin:0") + "</td></tr></table></td></tr></table></body></html>";
+  const html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' + esc3(subject) + '</title></head><body style="margin:0;padding:0;background:' + PAPER + '"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:' + PAPER + '">' + esc3(lead) + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ' + LINE + '"><tr><td style="padding:22px 24px 18px;border-bottom:1px solid ' + LINE + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="' + font + "color:" + INK + ';line-height:1"><a href="' + L(base + "/") + '" style="color:' + INK + ';text-decoration:none"><span style="display:block;font-size:19px;font-weight:700;letter-spacing:.2em">ASSURED</span><span style="display:block;font-size:13px;font-weight:400;letter-spacing:.42em;color:' + STEEL + ';margin-top:4px">ESTATES</span></a></td><td align="right" style="' + font + "font-size:13px;color:" + MUTED + '">House prices<br><b style="color:' + INK + '">' + esc3(month) + "</b></td></tr></table></td></tr>" + photo + '<tr><td style="padding:26px 24px 8px"><h1 style="margin:0 0 14px;' + font + "font-size:27px;line-height:1.2;color:" + INK + '">' + esc3(place) + " house prices: " + esc3(month) + "</h1>" + p(esc3(hello)) + (home ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#FFF1E4;border:1px solid #F5C9A3"><tr><td style="padding:18px 18px 10px;' + font + '"><div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + '">' + (home.typical ? "Homes like yours" : "Your home this month") + '</div><div style="font-size:15px;color:' + INK + ';margin:4px 0 2px">' + esc3(home.label) + '</div><div style="font-size:28px;line-height:1.2;font-weight:700;color:' + INK + ';margin:4px 0 6px">' + gbp3(home.lo) + " to " + gbp3(home.hi) + "</div>" + p(esc3(homeLine), "font-size:15px;margin:0 0 12px") + btn(home.url, "See your home's page", "#F47B20", "#ffffff") + btn(base + "/book-a-valuation", "Get an exact price", "#ffffff", INK, INK) + '<div style="font-size:12.5px;color:' + MUTED + ';margin:2px 0 8px">A guide from HM Land Registry figures, not a valuation.</div></td></tr></table>' : "") + p(esc3(intro)) + tiles2([tile("Middle price", gbp3(town.med), esc3(place) + ", last 12 months"), tile("On a year ago", move(town.chg), (town.chg > 0 ? "Up from " : town.chg < 0 ? "Down from " : "Also ") + gbp3(town.prev) + ", " + town.n.toLocaleString("en-GB") + " homes sold")]) + (district ? h2("Your postcode area: " + esc3(D) + ", " + esc3(district.name)) + tiles2([tile("Middle price", gbp3(district.med), esc3(D) + ", last 12 months"), tile("On a year ago", move(district.chg), (district.chg > 0 ? "Up from " : district.chg < 0 ? "Down from " : "Also ") + gbp3(district.prev) + ", " + district.n.toLocaleString("en-GB") + " homes sold")]) + p(esc3(vsTown) + " " + a(report, "See what every street in " + D + " sold for") + ".", "font-size:15px") : "") + h2("By type of home in " + esc3(place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + typeRows + "</table>" + (fewNote ? p(esc3(fewNote), "font-size:13px;color:" + MUTED) : "") + (recent.length ? h2("Recent sales in " + esc3(D || place)) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + recentRows + "</table>" : "") + (near.length ? h2("Nearby postcode areas") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px">' + nearList + "</table>" + p(a(townReport, "The full " + place + " house price report"), "font-size:15px;margin-top:10px") : "") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 6px;background:' + INK + '"><tr><td style="padding:24px 22px 16px"><h2 style="margin:0 0 8px;' + font + 'font-size:21px;line-height:1.3;color:#ffffff">What is your home worth now?</h2><p style="margin:0 0 16px;' + font + 'font-size:15px;line-height:1.55;color:#D7DDE3">See an instant figure from the homes sold within a quarter of a mile of yours, or book a free visit and we send a written valuation within 72 hours of our visit. No obligation.</p>' + btn(base + "/instant-valuation", "Instant valuation", "#ffffff", INK) + btn(base + "/book-a-valuation", "Book a free visit", INK, "#ffffff", "#ffffff") + "</td></tr></table>" + (news && news.length ? h2("New on our website") + news.map((n) => p("&#8594; " + a(n.href, n.title), "margin:0 0 10px;font-size:15px")).join("") : "") + p("Our first property auction is around mid 2027, and we are taking entries now. " + a(base + "/auctions", "How our auctions work") + ".", "font-size:15px;margin-top:14px") + '<div style="margin:24px 0 8px;padding:18px 0 4px;border-top:1px solid ' + LINE + '">' + p("Questions about your home or the market? Monday to Saturday, 8am to 6pm.", "font-size:15px;margin:0 0 12px") + btn("tel:+441218150208", "Call 0121 815 0208", "#ffffff", INK, INK) + wa + '</div></td></tr><tr><td style="padding:18px 24px 24px;background:' + PAPER + ";border-top:1px solid " + LINE + '">' + p(esc3(foot) + " " + a(sub.stop, "Unsubscribe", "color:" + MUTED) + " &middot; " + a(sub.change, "Change my area", "color:" + MUTED), "font-size:13px;color:" + MUTED) + p(esc3(legal), "font-size:12px;color:" + MUTED) + p(esc3(data2), "font-size:12px;color:" + MUTED + ";margin:0") + "</td></tr></table></td></tr></table></body></html>";
   return { subject, preheader: lead, text, html };
 }
 
@@ -3398,12 +3400,24 @@ async function signup(env, req, base, send, now = Date.now()) {
   const x = clean2(await unseal2(env, await req.json().catch(() => null), now));
   if (!x || x.src !== "signup") return json3({ error: "bad" }, 403);
   const h = await hashOf2(x.e);
-  if (await env.PD.get("ml:" + h)) return json3({ ok: true, state: "already" });
+  const tracking = await env.PD.get("tp:" + h, "json").catch(() => null);
+  if (!tracking && await env.PD.get("ml:" + h)) return json3({ ok: true, state: "already" });
   const waiting = await env.PD.get("mp:" + h, "json").catch(() => null);
-  if (waiting && now - Date.parse(waiting.at) < DAY4 * 1e3) return json3({ ok: true, state: "sent" });
-  await env.PD.put("mp:" + h, JSON.stringify({ ...x, at: new Date(now).toISOString() }), { expirationTtl: ML_PENDING });
-  const ok = await send(x.e, confirmMail(x, await link(env, base, "confirm", h), base)).catch(() => false);
+  if (waiting && now - Date.parse(waiting.at) < DAY4 * 1e3 && !(tracking && !waiting.tk)) return json3({ ok: true, state: "sent" });
+  await env.PD.put("mp:" + h, JSON.stringify({ ...x, ...tracking ? { tk: 1, first: x.first || tracking.first || "" } : {}, at: new Date(now).toISOString() }), { expirationTtl: ML_PENDING });
+  const url = await link(env, base, "confirm", h);
+  const ok = await send(x.e, tracking ? trackConfirmMail(tracking, url) : confirmMail(x, url, base)).catch(() => false);
   return ok ? json3({ ok: true, state: "sent" }) : json3({ error: "send" }, 502);
+}
+function trackConfirmMail(home, url) {
+  const what = (home.home ? home.home + ", " : "") + home.pc;
+  const subject = "Please confirm: track your home's value";
+  const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+  const text = [subject, "", "Someone, we hope you, asked us to email the value of " + what + " once a month from assuredestates.co.uk, with local house prices.", "", "Confirm here: " + url, "", "If it was not you, ignore this email and you will not hear from us again.", "", legal].join("\n");
+  const esc6 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const f = "font-family:Inter,Arial,Helvetica,sans-serif;";
+  const html = '<div style="max-width:560px;margin:0 auto;padding:24px 20px;' + f + 'color:#23262B"><p style="margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:.2em">ASSURED<br><span style="font-size:12px;font-weight:400;letter-spacing:.42em;color:#F47B20">ESTATES</span></p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.25">Confirm and we will track your home</h1><p style="margin:0 0 16px;font-size:16px;line-height:1.55">Someone, we hope you, asked us to email the value of <b>' + esc6(what) + '</b> once a month from assuredestates.co.uk, with local house prices.</p><p style="margin:0 0 18px"><a href="' + esc6(url) + '" style="display:inline-block;padding:13px 22px;background:#F47B20;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;border-radius:999px">Confirm and start tracking</a></p><p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#56606A">If it was not you, ignore this email and you will not hear from us again.</p><p style="margin:0;font-size:12px;line-height:1.5;color:#56606A">' + legal + "</p></div>";
+  return { subject, text, html };
 }
 function confirmMail(x, url, base) {
   const subject = "Please confirm your monthly house price email";
@@ -3418,23 +3432,34 @@ function confirmMail(x, url, base) {
     "",
     "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS."
   ].join("\n");
-  const esc5 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const esc6 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const f = "font-family:Inter,Arial,Helvetica,sans-serif;";
-  const html = '<div style="max-width:560px;margin:0 auto;padding:24px 20px;' + f + 'color:#1E2328"><p style="margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:.2em">ASSURED<br><span style="font-size:12px;font-weight:400;letter-spacing:.42em;color:#2F4558">ESTATES</span></p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.25">Please confirm your monthly house price email</h1><p style="margin:0 0 16px;font-size:16px;line-height:1.55">Someone, we hope you, asked for our monthly house price update to be sent to this address from assuredestates.co.uk.</p><p style="margin:0 0 18px"><a href="' + esc5(url) + '" style="display:inline-block;padding:13px 22px;background:#1E2328;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">Confirm my email</a></p><p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#56606A">If it was not you, ignore this email and you will not hear from us again.</p><p style="margin:0;font-size:12px;line-height:1.5;color:#56606A">Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.</p></div>';
+  const html = '<div style="max-width:560px;margin:0 auto;padding:24px 20px;' + f + 'color:#1E2328"><p style="margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:.2em">ASSURED<br><span style="font-size:12px;font-weight:400;letter-spacing:.42em;color:#2F4558">ESTATES</span></p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.25">Please confirm your monthly house price email</h1><p style="margin:0 0 16px;font-size:16px;line-height:1.55">Someone, we hope you, asked for our monthly house price update to be sent to this address from assuredestates.co.uk.</p><p style="margin:0 0 18px"><a href="' + esc6(url) + '" style="display:inline-block;padding:13px 22px;background:#1E2328;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">Confirm my email</a></p><p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#56606A">If it was not you, ignore this email and you will not hear from us again.</p><p style="margin:0;font-size:12px;line-height:1.5;color:#56606A">Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.</p></div>';
   return { subject, text, html };
 }
 async function confirm(env, req, url, now = Date.now()) {
   if (!env.PD) return { state: "bad" };
   const h = await linkOk(env, "confirm", url);
   if (!h) return { state: "bad" };
-  if (await env.PD.get("ml:" + h)) return { state: "done" };
   const p = await env.PD.get("mp:" + h, "json").catch(() => null);
+  if (!p || !p.tk) {
+    if (await env.PD.get("ml:" + h)) return { state: "done" };
+  }
   if (!p) return { state: "expired" };
   if (req.method !== "POST") return { state: "ask" };
   await env.PD.delete("mx:" + h);
-  await keep(env, h, clean2(p), now);
+  const rec = await keep(env, h, clean2(p), now);
+  let tracker = null;
+  if (p.tk) {
+    const home = await env.PD.get("tp:" + h, "json").catch(() => null);
+    if (home) {
+      tracker = { ...home, since: new Date(now).toISOString() };
+      await env.PD.put("tk:" + h, JSON.stringify(tracker));
+      await env.PD.delete("tp:" + h);
+    }
+  }
   await env.PD.delete("mp:" + h);
-  return { state: "done" };
+  return { state: "done", tracker, h, e: rec.e, first: rec.first };
 }
 async function stopState2(env, url) {
   if (!env.PD) return false;
@@ -3450,6 +3475,8 @@ async function stop2(env, url) {
   await env.PD.put("mx:" + h, "1");
   await env.PD.delete("ml:" + h);
   await env.PD.delete("mp:" + h);
+  await env.PD.delete("tk:" + h);
+  await env.PD.delete("tp:" + h);
   return true;
 }
 async function area(env, req, url, towns) {
@@ -3554,11 +3581,14 @@ async function build(env, base, deps, rec, month, h) {
   if (district && district.town !== town.slug) district = null;
   const hh = h === "preview" ? "0".repeat(40) : h;
   const since = new Date(rec.since || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+  let home = null;
+  if (deps.home) home = await deps.home(h === "preview" ? null : h, rec).catch(() => null);
   return monthlyMail({
     town,
     district,
     base,
     month,
+    home,
     news: await deps.news(slug).catch(() => []) || [],
     sub: { first: rec.first || "", since, stop: await link(env, base, "stop", hh), change: await link(env, base, "area", hh) }
   });
@@ -3650,6 +3680,289 @@ f.email.addEventListener('input',function(){var em=f.email;if(em.classList.conta
 f.addEventListener('submit',function(e){e.preventDefault();var em=f.email;em.classList.remove('ml-bad');em.removeAttribute('aria-invalid');if(!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(em.value.trim())){want=false;em.classList.add('ml-bad');em.setAttribute('aria-invalid','true');s.className='ml-s';s.innerHTML='<strong>'+(em.value.trim()?'Please check the email address, for example name@example.com.':'Please enter your email address.')+'</strong> '+s0;em.focus();return;}
 want=true;if(tok)return go();var btn=f.querySelector('button');btn.disabled=true;s.textContent='Checking, one moment...';
 ts(function(){btn.disabled=false;if(!window.turnstile){want=false;s.textContent='The security check did not load. Please try again, or call 0121 815 0208.';return;}if(w===null)w=turnstile.render(b.querySelector('.ml-ts'),{sitekey:'0x4AAAAAAGbGdV-0Ls9gjPTq',appearance:'interaction-only',callback:function(t){tok=t;if(want)go();},'error-callback':function(){if(want){want=false;s.textContent='The security check did not work. Please try again, or call 0121 815 0208.';}}});else turnstile.execute(w);});});})();<\/script>`;
+
+// src/track.js
+var TYPES = { D: "detached house", S: "semi-detached house", T: "terraced house", F: "flat" };
+var TYPES_PL = { D: "detached houses", S: "semi-detached houses", T: "terraced houses", F: "flats" };
+var MONTHS5 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var esc5 = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var gbp4 = (n) => "\xA3" + Math.round(n).toLocaleString("en-GB");
+var round = (x) => x < 1e5 ? Math.round(x / 500) * 500 : Math.round(x / 1e3) * 1e3;
+var DIST2 = /^[A-Z]{1,2}[0-9][0-9A-Z]?$/;
+function splitPc(pcIn) {
+  const p = String(pcIn || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = /^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/.exec(p);
+  return m ? { d: m[1], pc: m[1] + " " + m[2] } : null;
+}
+function around(y, year, min) {
+  let sum = 0, n = 0;
+  for (const k of [year - 1, year, year + 1]) {
+    const v = y && y[String(k)];
+    if (v) {
+      sum += v[0] * v[1];
+      n += v[1];
+    }
+  }
+  return n >= min ? sum / n : null;
+}
+function estimate(h, sale, t) {
+  if (!h || !sale || !(sale.price > 1e4) || !/^\d{6}$/.test(String(sale.ym))) return null;
+  const year = Math.floor(sale.ym / 100), latestYm = Math.floor(h.latest / 100);
+  const monthsAgo = (Math.floor(latestYm / 100) - year) * 12 + latestYm % 100 - sale.ym % 100;
+  if (monthsAgo < 0) return null;
+  let key = TYPES[t] ? t : "A", now = h.r && h.r[key], then = key !== "A" ? around(h.y[key], year, 30) : null;
+  if (!now || now[1] < 20 || !then) {
+    key = "A";
+    now = h.r && h.r.A;
+    then = around(h.y.A, year, 30);
+  }
+  if (!now || !then) return null;
+  const ratio = monthsAgo < 12 ? 1 : Math.min(4, Math.max(0.5, now[0] / then));
+  const mid = sale.price * ratio, years = monthsAgo / 12;
+  const spread = Math.min(0.15, 0.05 + 5e-3 * years);
+  return { mid: round(mid), lo: round(mid * (1 - spread)), hi: round(mid * (1 + spread)), ratio: Math.round((ratio - 1) * 1e3) / 10, key, year, gain: round(mid - sale.price), years: Math.round(years * 10) / 10 };
+}
+function typical(h, t) {
+  const v = h && h.now && (h.now[t] || h.now.A);
+  if (!v || v[3] < 5) return null;
+  return { mid: v[0], lo: v[1], hi: v[2], n: v[3], key: h.now[t] ? t : "A" };
+}
+function meter(h, chg, live) {
+  const parts = [];
+  if (Number.isFinite(chg)) {
+    const pt = chg >= 5 ? 3 : chg >= 2 ? 2 : chg >= 0 ? 1 : 0;
+    parts.push({ k: "Prices", pt, max: 3, txt: (chg > 0 ? "up " : chg < 0 ? "down " : "level, ") + (chg ? Math.abs(chg).toFixed(1) + "% " : "") + "on a year before (HM Land Registry)." });
+  }
+  if (live && live.sp != null) {
+    const sp = live.sp, pt = sp >= 50 ? 3 : sp >= 35 ? 2 : sp >= 20 ? 1 : 0;
+    parts.push({ k: "Demand", pt, max: 3, txt: Math.round(sp) + "% of homes on the market are already under offer." });
+  }
+  if (live && live.dom != null) {
+    const d = live.dom, pt = d <= 45 ? 2 : d <= 80 ? 1 : 0;
+    parts.push({ k: "Speed", pt, max: 2, txt: "homes still for sale have been listed for a middle of " + Math.round(d) + " days." });
+  }
+  if (live && live.moi != null) {
+    const m = live.moi, pt = m <= 4 ? 2 : m <= 7 ? 1 : 0;
+    parts.push({ k: "Competition", pt, max: 2, txt: "about " + Math.round(m * 10) / 10 + " months of homes for sale at the current pace of sales." });
+  }
+  const max = parts.reduce((s, p) => s + p.max, 0);
+  if (max < 4) return null;
+  const score = Math.round(parts.reduce((s, p) => s + p.pt, 0) / max * 10);
+  const band = score >= 8 ? 3 : score >= 6 ? 2 : score >= 4 ? 1 : 0;
+  let timing = null;
+  if (h && h.m && h.m.reduce((s, x) => s + x, 0) >= 60) {
+    const order = h.m.map((n, i) => [n, i]).sort((x, y) => y[0] - x[0]);
+    const top = order.slice(0, 2).map((x) => x[1]).sort((x, y) => x - y);
+    timing = { top, list: top.map((i) => (i + 8) % 12) };
+  }
+  return { score, band, word: ["Buyers' market", "Steady market", "Sellers' market", "Strong sellers' market"][band], parts, timing };
+}
+function liveOf(liveMap, ds) {
+  const pick = (k) => {
+    const v = ds.map((d) => liveMap && liveMap[d] && liveMap[d][k]).filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  };
+  const o = { sp: pick("sp"), dom: pick("dom"), moi: pick("moi") };
+  return o.sp == null && o.dom == null && o.moi == null ? null : o;
+}
+var arcPt = (v) => {
+  const a = Math.PI * (1 - v / 10);
+  return (140 + 110 * Math.cos(a)).toFixed(1) + " " + (140 - 110 * Math.sin(a)).toFixed(1);
+};
+var ARCS = [[0, 3.5, "#E6E0D6"], [3.5, 5.5, "#FBD9B8"], [5.5, 7.5, "#F8A866"], [7.5, 10, "#F47B20"]].map(([a, b, c]) => `<path d="M${arcPt(a)} A110 110 0 0 1 ${arcPt(b)}" stroke="${c}" stroke-width="24" fill="none"/>`).join("");
+function meterHtml(m, place, id) {
+  if (!m) return "";
+  const ang = Math.PI * (1 - m.score / 10), x = 140 + 92 * Math.cos(ang), y = 140 - 92 * Math.sin(ang);
+  const t = m.timing ? `<li><b>Timing:</b> over the last two years the busiest months for completed sales here were ${MONTHS5[m.timing.top[0]]} and ${MONTHS5[m.timing.top[1]]}. A sale often takes about four months from going on the market to completion, so homes listed around ${MONTHS5[m.timing.list[0]]} or ${MONTHS5[m.timing.list[1]]} tend to complete in those months.</li>` : "";
+  return `${METER_CSS}<section class="tmm" id="${esc5(id || "good-time-to-sell")}" aria-labelledby="tmm-h"><h2 id="tmm-h">Is now a good time to sell in ${esc5(place)}?</h2>
+<div class="tmm-in"><div class="tmm-g"><svg viewBox="0 0 280 156" role="img" aria-label="${esc5(m.word)}, ${m.score} out of 10">${ARCS}<line x1="140" y1="140" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#23262B" stroke-width="6" stroke-linecap="round"/><circle cx="140" cy="140" r="10" fill="#23262B"/></svg>
+<b class="tmm-w">${esc5(m.word)}</b><span class="tmm-s">${m.score} out of 10 \xB7 updated monthly</span></div>
+<div class="tmm-r"><ul>${m.parts.map((p) => `<li><b>${esc5(p.k)}:</b> ${esc5(p.txt)}</li>`).join("")}${t}</ul>
+<div class="tmm-st">${["Buyers' market", "Steady", "Sellers' market", "Strong"].map((w2, i) => `<span${i === m.band ? ' class="on"' : ""}>${w2}</span>`).join("")}</div>
+<p class="tmm-cta"><a class="tmm-b" href="/track-my-home">What is my home worth?</a><a class="tmm-b tmm-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>
+<p class="tmm-n">A guide worked out from published figures (HM Land Registry and PropertyData), not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
+}
+var METER_CSS = `<style id="tmm-css">.tmm{margin:34px 0;padding:26px;background:#FBF7F2;border:1px solid #E6E0D6;border-radius:14px}.tmm h2{margin:0 0 16px!important;border:0!important;padding:0!important}
+.tmm-in{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}.tmm-g{background:#fff;border:1px solid #E6E0D6;border-radius:12px;padding:16px 14px;text-align:center}.tmm-g svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+.tmm-w{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;margin-top:6px;color:#23262B}.tmm-s{display:block;font-size:13.5px;color:#5B5E66;margin-top:4px}
+.tmm-r ul{margin:0 0 14px;padding-left:20px}.tmm-r li{margin:0 0 8px;line-height:1.5}.tmm-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}.tmm-st span{background:#fff;border-radius:8px;padding:9px 4px;font-size:13px;text-align:center;color:#5B5E66}.tmm-st span.on{background:#23262B;color:#fff;font-weight:700}
+.tmm-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px!important}a.tmm-b{display:inline-block;background:#F47B20;color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:13px 20px;min-height:44px;box-sizing:border-box}a.tmm-b.tmm-wa{background:#25D366;color:#0B3D1F!important}
+.tmm-n{font-size:13px!important;color:#5B5E66!important;margin:0!important}@media(max-width:760px){.tmm{padding:20px 16px}.tmm-in{grid-template-columns:1fr}.tmm-st{grid-template-columns:repeat(2,1fr)}}</style>`;
+function streetFor(sd, homeLabel) {
+  if (!sd || !sd.streets || !homeLabel) return null;
+  const L = " " + String(homeLabel).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+  let best = null;
+  for (const [slug, s] of Object.entries(sd.streets)) {
+    const n = " " + s.s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    if (L.includes(n) && (!best || n.length > best.n)) best = { slug, s, n: n.length };
+  }
+  return best ? { slug: best.slug, name: best.s.s, sales: (best.s.sales || []).slice(0, 5).map((x) => ({ ym: x[0], price: x[1], t: x[2] })) } : null;
+}
+function apiResult({ pc, t, sale, home, h, d, sd, live }) {
+  const est = sale ? estimate(h, sale, t) : null;
+  const typ = typical(h, t);
+  const st = streetFor(sd, home);
+  const m = meter(h, d && d.chg, live);
+  return {
+    ok: true,
+    pc,
+    d: d.d,
+    area: d.name,
+    town: d.town_name,
+    townSlug: d.town,
+    home: home || "",
+    est,
+    typ,
+    typeWord: TYPES[t] || "home",
+    typePl: TYPES_PL[t] || "homes",
+    sale: sale || null,
+    street: st ? { name: st.name, url: "/house-prices/" + d.d.toLowerCase() + "/" + st.slug, sales: st.sales } : null,
+    report: "/house-prices/" + d.d.toLowerCase(),
+    meter: m ? { score: m.score, word: m.word, band: m.band } : null,
+    upTo: d.latest
+  };
+}
+var json4 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+var EMAIL3 = /^[^@\s<>",;]+@[^@\s<>",;]+\.[a-z]{2,}$/i;
+function cleanHome(x) {
+  if (!x || typeof x !== "object") return null;
+  const e = String(x.e || "").trim();
+  const pcs = splitPc(x.pc);
+  if (e.length > 120 || !EMAIL3.test(e) || !pcs) return null;
+  const t = TYPES[x.t] ? x.t : "";
+  const p = Math.round(+x.p || 0), ym = Math.round(+x.ym || 0);
+  const first = String(x.first || "").trim().split(/\s+/)[0].replace(/[^A-Za-z\u00C0-\u024F'-]/g, "").slice(0, 30);
+  const home = String(x.home || "").replace(/[^A-Za-z0-9 ,.'\/-]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  return { e, first: first ? first[0].toUpperCase() + first.slice(1).toLowerCase() : "", pc: pcs.pc, d: pcs.d, t, home, p: p > 1e4 && p < 2e7 ? p : 0, ym: ym >= 199501 && ym <= 210012 ? ym : 0 };
+}
+async function save(env, req, now = Date.now()) {
+  if (!env.PD) return json4({ error: "off" }, 503);
+  if (req.method !== "POST" || +(req.headers.get("content-length") || 0) > 2e3) return json4({ error: "bad" }, 400);
+  const x = cleanHome(await req.json().catch(() => null));
+  if (!x) return json4({ error: "bad" }, 400);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  if (cache) {
+    const ip = req.headers.get("cf-connecting-ip") || "x";
+    const gate = new Request("https://gate.invalid/tk/" + encodeURIComponent(ip) + "/" + Math.floor(now / 6e4));
+    const hit = await cache.match(gate), n = hit ? +await hit.text() : 0;
+    if (n >= 5) return json4({ error: "slow" }, 429);
+    await cache.put(gate, new Response(String(n + 1), { headers: { "cache-control": "max-age=70" } }));
+  }
+  const h = await hashOf2(x.e);
+  const { e, ...rest } = x;
+  await env.PD.put("tp:" + h, JSON.stringify({ ...rest, at: new Date(now).toISOString() }), { expirationTtl: 3 * 86400 });
+  return json4({ ok: true });
+}
+function trackPage(base, opts = {}) {
+  const me = opts.me || null;
+  const title = me ? "Your home's value: " + me.home : "Track what your home is worth | Free monthly home value updates";
+  const desc = "Find what you paid from HM Land Registry records, see what your home is likely worth now, and get a fresh figure by email every month. Free, for homes across Staffordshire and the Midlands.";
+  const ld2 = me ? null : { "@context": "https://schema.org", "@type": "WebApplication", name: "Track my home", url: base + "/track-my-home", applicationCategory: "FinanceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }, provider: { "@type": "RealEstateAgent", name: "Assured Estates", url: base + "/", telephone: "+441218150208" } };
+  const pre = me ? ` data-me="${esc5(JSON.stringify({ pc: me.pc, t: me.t, home: me.home, p: me.p, ym: me.ym }))}"` : "";
+  const main = `${PAGE_CSS}<div class="tk" id="tk"${pre}>
+<div class="tk-wrap"><nav class="tk-crumbs"><a href="/">Home</a><span>/</span><a href="/sell">Sell</a><span>/</span>Track my home</nav>
+<h1>${me ? "Your home's value this month" : "Track what your home is worth"}</h1>
+<p class="tk-lead">${me ? "The latest figure for your home, worked out again from this month's HM Land Registry sales." : "Type your postcode and house number. We find what was paid for it in HM Land Registry records, show what it is likely worth now, and can email you a fresh figure every month. Free, and you can stop any time."}</p>
+<div class="tk-grid"><form class="tk-pane tk-form" novalidate>
+<label><b>Postcode</b><input name="pc" autocomplete="postal-code" autocapitalize="characters" maxlength="8" required value="${me ? esc5(me.pc) : ""}" placeholder="e.g. ST4 7AB"></label>
+<label><b>House number or name</b><input name="a" autocomplete="address-line1" maxlength="60" required value="${me ? esc5(me.home) : ""}" placeholder="e.g. 12 or Rose Cottage"></label>
+<label><b>Type of home</b><select name="t" required><option value="">Choose</option><option value="D">Detached house</option><option value="S">Semi-detached house</option><option value="T">Terraced house</option><option value="F">Flat</option></select></label>
+<button type="submit" class="tk-btn">Show my home's value</button>
+<p class="tk-msg" role="status" aria-live="polite"></p>
+<p class="tk-small">We only match your postcode and house number against HM Land Registry's published sales. Nothing is kept unless you ask for the monthly email.</p>
+</form>
+<div class="tk-pane tk-out" aria-live="polite"><div class="tk-empty"><b>Your figure appears here</b><span>It takes a couple of seconds. You do not need to give us any contact details to see it.</span>
+<ul><li>What was paid for your home, and when</li><li>What it is likely worth now, as a range</li><li>Recent sales on your street</li><li>Whether it is a good time to sell where you live</li></ul></div></div></div></div>
+<div class="tk-wrap tk-how"><h2>How we work out the figure</h2>
+<p>We take the last price paid for your home from HM Land Registry and move it by how much the middle price of the same type of home in your postcode district has changed since that year. The range widens the longer ago the sale was, because extensions, upkeep and the street itself all make a difference that published figures cannot see.</p>
+<p>If your home has not sold since 1995, or we cannot find it, we show what homes like it in your postcode district sold for in the last 12 months instead.</p>
+<p>It is a guide, not a valuation. For a figure you can rely on, book a free visit (or a video call) and we send a written valuation within 72 hours. <a href="/book-a-valuation">Book a free valuation</a> or <a href="/instant-valuation">try our instant online valuation</a>.</p></div></div>${PAGE_JS}`;
+  return { path: "/track-my-home", title, desc, main, ld: ld2, noindex: !!me };
+}
+var PAGE_CSS = `<style id="tk-css">.tk{color:#23262B;font-family:"DM Sans",system-ui,sans-serif}.tk-wrap{max-width:1180px;margin:0 auto;padding:30px 22px}
+.tk h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:8px 0 10px}.tk h2{font-family:Fraunces,Georgia,serif;font-weight:600}.tk-crumbs{font-size:14px;color:#5B5E66;display:flex;gap:8px;flex-wrap:wrap}.tk-crumbs a{color:#5B5E66}
+.tk-lead{font-size:18px;line-height:1.55;color:#4A4D55;max-width:660px;margin:0 0 22px}.tk-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:start}
+.tk-pane::after,.tk-pane::before{content:none!important}.tk-pane{background:#fff;border:1px solid #E6E0D6;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(35,38,43,.06)}.tk-form{display:grid;gap:14px}.tk-form label{display:grid;gap:6px}.tk-form label b{font-size:14px}
+.tk-form input,.tk-form select,.tk-alert input{font:inherit;font-size:16px;border:1px solid #CFC8BC;border-radius:8px;padding:12px;background:#fff;color:#23262B;min-height:48px;box-sizing:border-box;width:100%}
+.tk-btn{font:inherit;font-weight:700;font-size:16px;background:#F47B20;color:#fff;border:0;border-radius:999px;padding:14px 22px;min-height:50px;cursor:pointer}.tk-btn[disabled]{opacity:.6;cursor:wait}.tk-btn.tk-ghost{background:#fff;color:#23262B;border:2px solid #23262B;text-decoration:none;display:inline-block}
+a.tk-btn{text-decoration:none;display:inline-block;text-align:center;box-sizing:border-box}.tk-msg{margin:0;font-weight:600;color:#B4500B}.tk-msg:empty{display:none}.tk-small{margin:0;font-size:13px;color:#5B5E66}
+.tk-empty b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;margin-bottom:6px}.tk-empty span{color:#5B5E66}.tk-empty ul{margin:14px 0 0;padding-left:20px;line-height:1.7}
+.tk-k{font-size:14px;color:#5B5E66}.tk-big{font-family:Fraunces,Georgia,serif;font-size:42px;font-weight:600;line-height:1.08;margin:6px 0 8px}.tk-up{display:inline-block;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;background:#E7F5EC;color:#11703A}.tk-up.dn{background:#FDECEA;color:#9A3412}
+.tk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.tk-tiles div{background:#FBF7F2;border-radius:10px;padding:12px}.tk-tiles b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}.tk-tiles span{font-size:13px;color:#5B5E66}
+.tk-chart{width:100%;height:auto;margin:12px 0 0}.tk-alert{background:#FFF1E4;border-radius:12px;padding:16px;margin-top:16px}.tk-alert h3{margin:0 0 6px;font-size:18px}.tk-alert p{margin:0 0 10px;font-size:14.5px}
+.tk-af{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tk-tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0}.tk-tick input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:#F47B20}
+.tk-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.tk-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.tk-ts:empty{display:none}.tk-done{background:#E7F5EC;color:#11703A;border-radius:10px;padding:12px;font-weight:600}
+.tk-street-in{margin-top:16px}.tk-street-in:empty{display:none}.tk-street h3{font-size:19px;margin:6px 0 4px;font-family:Fraunces,Georgia,serif}.tk-street table{width:100%;border-collapse:collapse;font-size:14.5px}.tk-street td{padding:8px 2px;border-bottom:1px solid #E6E0D6}.tk-street td:last-child{text-align:right;font-weight:700}
+.tk-meter{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border:1px solid #E6E0D6;border-radius:10px}.tk-meter b{font-family:Fraunces,Georgia,serif;font-size:18px}.tk-meter a{margin-left:auto;font-weight:700;color:#B4500B}
+.tk-how{border-top:1px solid #E6E0D6}.tk-how p{max-width:760px;line-height:1.6}.tk-wa{background:#25D366!important;color:#0B3D1F!important}
+@media(max-width:820px){.tk-grid{grid-template-columns:1fr}.tk h1{font-size:34px}.tk-big{font-size:34px}.tk-af{grid-template-columns:1fr}.tk-tiles b{font-size:17px}.tk-meter{flex-wrap:wrap}.tk-meter a{margin-left:0}}</style>`;
+var PAGE_JS = `<script>(function(){var root=document.getElementById('tk');if(!root||root.dataset.on)return;root.dataset.on=1;
+var f=root.querySelector('.tk-form'),out=root.querySelector('.tk-out'),msg=f.querySelector('.tk-msg'),last=null;
+var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],TW={D:'detached house',S:'semi-detached house',T:'terraced house',F:'flat'};
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function g(n){return '\\u00a3'+Math.round(n).toLocaleString('en-GB')}function ym(v){v=+v;return M[v%100-1]+' '+Math.floor(v/100)}
+function chart(p,y0,lo,hi,mid){var W=460,H=120,x0=10,x1=440,top=Math.max(hi,p)*1.05,bot=Math.min(lo,p)*0.85;function Y(v){return H-18-(v-bot)/(top-bot)*(H-36)}
+return '<svg class="tk-chart" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="M'+x1+' '+Y(hi).toFixed(1)+' L'+x1+' '+Y(lo).toFixed(1)+'" stroke="#FBC796" stroke-width="14" stroke-linecap="round"/><polyline fill="none" stroke="#F47B20" stroke-width="4" points="'+x0+','+Y(p).toFixed(1)+' '+x1+','+Y(mid).toFixed(1)+'"/><circle cx="'+x0+'" cy="'+Y(p).toFixed(1)+'" r="6" fill="#23262B"/><circle cx="'+x1+'" cy="'+Y(mid).toFixed(1)+'" r="7" fill="#F47B20"/><text x="'+(x0+4)+'" y="'+(H-2)+'" font-size="13" fill="#5B5E66">'+y0+' \\u00b7 '+g(p)+'</text><text x="'+(x1-4)+'" y="12" font-size="13" text-anchor="end" fill="#5B5E66">Now \\u00b7 '+g(mid)+'</text></svg>'}
+function render(j){last=j;var h='',ct=j.home?e(j.home)+', '+e(j.pc):e(j.pc);
+if(j.est&&j.sale){var up=j.est.gain>=0;h+='<div class="tk-k">'+ct+' \\u00b7 '+e(j.typeWord)+'</div><div class="tk-big">'+g(j.est.lo)+' to '+g(j.est.hi)+'</div>'+(j.est.years>=1?'<span class="tk-up'+(up?'':' dn')+'">'+(up?'\\u25b2 about ':'\\u25bc about ')+g(Math.abs(j.est.gain))+(up?' more':' less')+' than was paid in '+Math.floor(j.sale.ym/100)+'</span>':'<span class="tk-up">Sold within the last year</span>')
++(j.est.years>=1?chart(j.sale.price,Math.floor(j.sale.ym/100),j.est.lo,j.est.hi,j.est.mid):'')+'<div class="tk-tiles"><div><b>'+g(j.sale.price)+'</b><span>Paid, '+ym(j.sale.ym)+'</span></div>'+(j.est.years>=1?'<div><b>'+(j.est.ratio>0?'+':'')+j.est.ratio+'%</b><span>'+(j.est.key==='A'?'All homes':e(j.typePl[0].toUpperCase()+j.typePl.slice(1)))+' in '+e(j.d)+' since '+Math.floor(j.sale.ym/100)+'</span></div>':'<div><b>'+(j.typ?j.typ.n:'-')+'</b><span>'+e(j.typePl)+' sold in '+e(j.d)+' in the last year</span></div>')+'<div><b>'+(j.typ?g(j.typ.mid):'-')+'</b><span>Middle price, '+e(j.typePl)+' in '+e(j.d)+'</span></div></div>';}
+else if(j.typ){h+='<div class="tk-k">'+ct+' \\u00b7 '+e(j.typeWord)+'</div><div class="tk-big">'+g(j.typ.lo)+' to '+g(j.typ.hi)+'</div><p>'+(j.noSale?'We could not find a sale of this home in HM Land Registry records since 1995, so this is ':'This is ')+'what most '+e(j.typePl)+' in '+e(j.d)+' ('+e(j.area)+') sold for in the last 12 months: the middle half of '+j.typ.n+' sales, with a middle price of '+g(j.typ.mid)+'.</p>';}
+else{h+='<div class="tk-big" style="font-size:28px">We do not have enough sales to give a figure</div><p>Book a free valuation and we will tell you what your home would sell for.</p>';}
+if(j.meter)h+='<div class="tk-meter"><span>Selling in '+e(j.d)+' now:</span><b>'+e(j.meter.word)+'</b><a href="'+e(j.report)+'#good-time-to-sell">Why?</a></div>';
+h+='<div class="tk-alert" id="tk-alert"><h3>Get this figure by email every month</h3><p>One email a month with your home\\'s latest figure and homes sold near you. Unsubscribe any time.</p><form class="tk-af" novalidate><input name="first" autocomplete="given-name" placeholder="First name" maxlength="30"><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email address" required><input class="tk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="tk-tick" style="grid-column:1/-1"><input type="checkbox" name="ok" value="1"> <span>Email me my home\\'s value and local house prices once a month. Unsubscribe any time. <a href="/privacy">Privacy notice</a>.</span></label><div class="tk-ts" style="grid-column:1/-1"></div><div class="tk-row" style="grid-column:1/-1;margin-top:0"><button type="submit" class="tk-btn">Start tracking</button><a class="tk-btn tk-ghost" href="/book-a-valuation">Get an exact price</a><a class="tk-btn tk-wa" href="https://wa.me/441218150208?text='+encodeURIComponent('Hello, I would like a valuation for '+(j.home?j.home+', ':'')+j.pc)+'" target="_blank" rel="noopener">WhatsApp us</a></div><p class="tk-msg" role="status" style="grid-column:1/-1"></p></form></div>';
+h+='<div class="tk-street tk-street-in"></div>';h+='<p class="tk-small" style="margin-top:12px">A guide from HM Land Registry sales up to '+ym(Math.floor(j.upTo/100))+', not a valuation. Contains HM Land Registry data \\u00a9 Crown copyright and database right, Open Government Licence v3.0.</p>';
+out.innerHTML=h;var s='';if(j.street&&j.street.sales&&j.street.sales.length){s='<h3>Sold on '+e(j.street.name)+'</h3><table>'+j.street.sales.map(function(x){return '<tr><td>'+ym(x.ym)+' \\u00b7 '+e(TW[x.t]||'home')+'</td><td>'+g(x.price)+'</td></tr>'}).join('')+'</table><p class="tk-small" style="margin-top:8px"><a href="'+e(j.street.url)+'">Every sale on '+e(j.street.name)+'</a> \\u00b7 <a href="'+e(j.report)+'">'+e(j.d)+' house prices</a></p>';}
+else s='<p class="tk-small"><a href="'+e(j.report)+'">See every sale in '+e(j.d)+'</a></p>';var si=out.querySelector('.tk-street-in');if(si)si.innerHTML=s;alertForm();
+if(window.umami)umami.track('Track my home: figure shown');}
+function ask(pc,a,t){msg.textContent='Looking up your home...';var btn=f.querySelector('button');btn.disabled=true;
+fetch('/ae-data/sold/home?pc='+encodeURIComponent(pc)+'&a='+encodeURIComponent(a)).then(function(r){return r.json()}).catch(function(){return {none:true}}).then(function(sh){
+var sale=null,home='',noSale=true;if(sh&&!sh.none&&sh.sales&&sh.sales.length){sale=sh.sales[0];home=sh.home||'';noSale=false;if(!t&&sale.type)t=sale.type;}
+if(sh&&sh.none&&sh.why==='several'){msg.textContent='More than one home matches. Add the flat number or the full house name.';btn.disabled=false;return;}
+var q='/track-my-home/api?pc='+encodeURIComponent(pc)+'&t='+encodeURIComponent(t||'')+(sale?'&p='+sale.price+'&ym='+sale.ym:'')+'&home='+encodeURIComponent(home||a);
+return fetch(q).then(function(r){return r.json()}).then(function(j){btn.disabled=false;if(!j||!j.ok){msg.textContent=j&&j.error==='area'?'We do not cover that postcode yet. Call 0121 815 0208 and we will still help.':'Please check the postcode, for example ST4 7AB.';return;}
+msg.textContent='';j.noSale=noSale;if(!home)j.home=a;render(j);if(window.innerWidth<820)out.scrollIntoView({behavior:'smooth',block:'start'});});}).catch(function(){btn.disabled=false;msg.textContent='That did not work. Please try again, or call 0121 815 0208.';});}
+f.addEventListener('submit',function(ev){ev.preventDefault();var pc=f.pc.value.trim(),a=f.a.value.trim(),t=f.t.value;
+if(!/^[A-Za-z]{1,2}\\d[A-Za-z\\d]?\\s*\\d[A-Za-z]{2}$/.test(pc)){msg.textContent='Please enter your full postcode, for example ST4 7AB.';f.pc.focus();return;}
+if(!a){msg.textContent='Please enter your house number or name.';f.a.focus();return;}
+try{localStorage.setItem('aePc',pc.toUpperCase())}catch(x){}ask(pc,a,t);});
+function ts(cb){if(window.turnstile)return cb();var n=0,x=document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');if(!x){x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';x.async=true;document.head.appendChild(x);}var t=setInterval(function(){if(window.turnstile||++n>80){clearInterval(t);cb();}},100);}
+function alertForm(){var b=root.querySelector('#tk-alert');if(!b)return;var af=b.querySelector('form'),s=af.querySelector('.tk-msg'),w=null,tok='',want=false;
+function go(){want=false;var j=last,btn=af.querySelector('button');btn.disabled=true;s.textContent='Sending...';
+fetch('/track-my-home/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({e:af.email.value.trim(),first:af.first.value.trim(),pc:j.pc,home:j.home,t:(j.sale&&j.sale.type)||f.t.value,p:j.sale?j.sale.price:0,ym:j.sale?j.sale.ym:0})}).then(function(r){if(!r.ok)throw 0;
+var fd=new FormData();fd.append('email',af.email.value.trim());fd.append('postcode',j.pc);fd.append('t',j.townSlug||'stoke-on-trent');fd.append('website',af.website.value);fd.append('cf-turnstile-response',tok);return fetch('/register/monthly',{method:'POST',body:fd});}).then(function(r){return r.json()}).then(function(k){if(!k||!k.ok)throw 0;
+b.innerHTML='<div class="tk-done">Nearly done: we have sent you an email. Press the button in it to start tracking your home.</div><div class="tk-row"><a class="tk-btn" href="/book-a-valuation">Book a free valuation</a><a class="tk-btn tk-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>';if(window.umami)umami.track('Track my home: sign-up');}).catch(function(){btn.disabled=false;s.textContent='That did not go through. Please try again, or call 0121 815 0208.';tok='';if(w!==null&&window.turnstile)turnstile.reset(w);});}
+af.addEventListener('submit',function(ev){ev.preventDefault();if(!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(af.email.value.trim())){s.textContent='Please enter your email address, for example name@example.com.';af.email.focus();return;}
+if(!af.ok.checked){s.textContent='Please tick the box to say you would like the monthly email.';return;}
+want=true;if(tok)return go();var btn=af.querySelector('button');btn.disabled=true;s.textContent='Checking, one moment...';
+ts(function(){btn.disabled=false;if(!window.turnstile){want=false;s.textContent='The security check did not load. Please try again, or call 0121 815 0208.';return;}if(w===null)w=turnstile.render(b.querySelector('.tk-ts'),{sitekey:'0x4AAAAAAGbGdV-0Ls9gjPTq',appearance:'interaction-only',callback:function(t){tok=t;if(want)go();},'error-callback':function(){if(want){want=false;s.textContent='The security check did not work. Please try again, or call 0121 815 0208.';}}});else turnstile.execute(w);});});}
+var me=root.dataset.me;if(me){try{var m=JSON.parse(me);if(m.t)f.t.value=m.t;var q='/track-my-home/api?pc='+encodeURIComponent(m.pc)+'&t='+m.t+(m.p?'&p='+m.p+'&ym='+m.ym:'')+'&home='+encodeURIComponent(m.home);fetch(q).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){render(j);var al=root.querySelector('#tk-alert');if(al)al.innerHTML='<div class="tk-done">You are tracking this home. We email you its new figure each month.</div><div class="tk-row"><a class="tk-btn" href="/book-a-valuation">Book a free valuation</a><a class="tk-btn tk-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>';}});}catch(x){}}
+else{try{var pc0=localStorage.getItem('aePc')||sessionStorage.getItem('aePostcode')||'';if(pc0&&!f.pc.value)f.pc.value=pc0;}catch(x){}}
+})();<\/script>`;
+function homeForMail(rec, hd) {
+  if (!rec) return null;
+  const est = rec.p && rec.ym ? estimate(hd, { price: rec.p, ym: rec.ym }, rec.t) : null;
+  const typ = est ? null : typical(hd, rec.t);
+  if (!est && !typ) return null;
+  return { label: (rec.home ? rec.home + ", " : "") + rec.pc, lo: (est || typ).lo, hi: (est || typ).hi, paid: rec.p || 0, paidYm: rec.ym || 0, gain: est ? est.gain : null, typical: !est, typeWord: TYPES[rec.t] || "home", d: rec.d };
+}
+var AREA_BAR_JS = `(function(){try{if(window.__aeBar)return;window.__aeBar=1;
+var P=location.pathname;if(/^\\/(track-my-home|account|register|login|properties\\/admin|auctions\\/(admin|office|staff|account|login))/.test(P)||/\\/admin\\b/.test(P))return;
+var ls=window.localStorage,ss=window.sessionStorage;
+function dOf(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');var m=/^([A-Z]{1,2}\\d[A-Z\\d]?)(\\d[A-Z]{2})$/.exec(v);return m?m[1]:''}
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName!=='INPUT')return;var n=(t.name||'')+' '+(t.id||'')+' '+(t.getAttribute('autocomplete')||'');if(!/post.?code|postal/i.test(n))return;if(dOf(t.value)){try{ls.setItem('aePc',t.value.trim().toUpperCase())}catch(x){}}},true);
+var pc='';try{pc=ls.getItem('aePc')||ss.getItem('aePostcode')||ss.getItem('aeLbPc')||'';if(+ls.getItem('aeBarX')>Date.now())return;}catch(x){return}
+var D=dOf(pc);if(!D)return;
+fetch('/house-prices/api/area?d='+encodeURIComponent(D)).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok||document.getElementById('ae-bar'))return;
+var g='\\u00a3'+Math.round(j.med).toLocaleString('en-GB'),c=+j.chg;
+var b=document.createElement('div');b.id='ae-bar';b.setAttribute('role','region');b.setAttribute('aria-label','Your area');
+b.innerHTML='<style>#ae-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;background:#23262B;color:#fff;font:15px/1.4 "DM Sans",system-ui,sans-serif;padding:10px 92px 10px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;text-align:center;box-shadow:0 -6px 20px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .35s ease}#ae-bar.on{transform:none}#ae-bar b{color:#F7A462}#ae-bar a.go{background:#F47B20;color:#fff;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:999px;white-space:nowrap}#ae-bar a.rp{color:#fff;text-decoration:underline}#ae-bar button{background:none;border:0;color:#fff;font-size:22px;line-height:1;width:36px;height:36px;cursor:pointer;opacity:.75;padding:0}@media(max-width:600px){#ae-bar{font-size:13.5px;padding:8px 78px 8px 10px;gap:6px 10px}#ae-bar a.go{padding:8px 12px}}@media(prefers-reduced-motion:reduce){#ae-bar{transition:none}}</style>'
++'<span>Your area <a class="rp" href="'+j.url+'"><b>'+j.d+'</b></a>: homes sold for a middle <b>'+g+'</b>'+(isFinite(c)&&c?', '+(c>0?'up':'down')+' <b>'+Math.abs(c).toFixed(1)+'%</b> in a year':'')+'</span><a class="go" href="/track-my-home">What is my home worth?</a><button type="button" aria-label="Hide this bar">\\u00d7</button>';
+function pad(){document.body.style.paddingBottom=b.classList.contains('on')?b.offsetHeight+'px':''}
+b.querySelector('button').onclick=function(){b.classList.remove('on');pad();setTimeout(function(){b.remove()},400);try{ls.setItem('aeBarX',String(Date.now()+14*864e5))}catch(x){}};
+b.querySelector('a.go').onclick=function(){if(window.umami)umami.track('Area bar: home worth')};
+document.body.appendChild(b);
+function show(){if(b.classList.contains('on')||!b.isConnected)return;var gb=document.getElementById('gt-ban');if(gb&&gb.offsetHeight)return;if(window.scrollY>300){b.classList.add('on');pad();window.removeEventListener('scroll',show)}}
+window.addEventListener('scroll',show,{passive:true});show();}).catch(function(){});}catch(e){}})();`;
 
 // src/index.js
 var DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
@@ -3794,6 +4107,28 @@ function withBox(env, page2, name, slug, d) {
   if (env.ML_BOX === "0" || !slug || !page2.main.includes('<h2 id="types">')) return page2;
   return { ...page2, main: page2.main.replace('<h2 id="types">', () => signupBox(name, slug, d) + '<h2 id="types">') };
 }
+function withMeter(page2, m, place) {
+  if (!m || env_off(page2)) return page2;
+  const html = meterHtml(m, place);
+  const at = page2.main.indexOf('<div class="ml-box"') >= 0 ? page2.main.indexOf('<style id="ml-css">') : page2.main.indexOf('<h2 id="types">');
+  if (at < 0) return page2;
+  return { ...page2, main: page2.main.slice(0, at) + html + page2.main.slice(at) };
+}
+var env_off = (page2) => !page2 || !page2.main;
+async function trackApi(env, ctx, req, url, index) {
+  const pcs = splitPc(url.searchParams.get("pc"));
+  if (!pcs) return jsonOut({ ok: false, error: "pc" }, 400, 0);
+  const dist = index.districts.find((x) => x.d === pcs.d);
+  if (!dist) return jsonOut({ ok: false, error: "area" }, 404, 3600);
+  const t = TYPES[url.searchParams.get("t")] ? url.searchParams.get("t") : "";
+  const price = Math.round(+url.searchParams.get("p") || 0), ym = Math.round(+url.searchParams.get("ym") || 0);
+  const sale = price > 1e4 && price < 2e7 && ym >= 199501 && ym <= 210012 ? { price, ym, type: t } : null;
+  const home = String(url.searchParams.get("home") || "").replace(/[^A-Za-z0-9 ,.'\/-]/g, "").slice(0, 80);
+  const [h, d, sd] = await Promise.all([data(env, `hpi/${dist.d}.json`).catch(() => null), data(env, `district/${dist.d}.json`), data(env, `street/${dist.d}.json`).catch(() => null)]);
+  if (!h) return jsonOut({ ok: false, error: "area" }, 404, 600);
+  const m = await forPage(env, [dist.d], Math.floor(Date.now() / 1e3)).catch(() => ({ live: {} }));
+  return jsonOut(apiResult({ pc: pcs.pc, t, sale, home, h, d, sd, live: (m.live || {})[dist.d] }), 200, 0);
+}
 function mlSend(env, base) {
   return async (to, mail) => {
     const body = await seal2(env, { to, subject: mail.subject, text: mail.text, html: mail.html }, Date.now());
@@ -3825,6 +4160,22 @@ function mlDeps(env, base) {
       const a = (await articles(slug)).find((x) => x.image && x.image.url);
       return a ? { ...t, photo: { url: a.image.url.replace(/w=\d+/, "w=1200"), alt: a.image.alt || "" } } : t;
     },
+    // Track my home: the person's saved home (tk:<h>) worked out on this month's figures. The office preview
+    // (h = null) shows the first tracked home there is, so the office sees what the block looks like.
+    home: async (h) => {
+      if (!env.PD) return null;
+      let key = h ? "tk:" + h : (((await env.PD.list({ prefix: "tk:", limit: 1 })).keys || [])[0] || {}).name;
+      if (!key) return null;
+      const rec = await env.PD.get(key, "json").catch(() => null);
+      if (!rec || !rec.d) return null;
+      const hd = await data(env, `hpi/${rec.d}.json`).catch(() => null);
+      const out = homeForMail(rec, hd);
+      if (out) {
+        const hh = key.slice(3);
+        out.url = base + "/track-my-home/me?h=" + hh + "&s=" + await sign(env, "tkme|" + hh);
+      }
+      return out;
+    },
     news: async (slug) => (await articles(slug)).map((a) => ({ title: a.title, href: a.href })).concat([{ title: "Estate agency or auction? The two-minute check", href: base + "/which-route" }]).slice(0, 3)
   };
 }
@@ -3843,7 +4194,37 @@ async function monthlyRoute(env, req, url, p) {
   const base = origin(env, req);
   if (p === "/house-prices/ml/add") return add2(env, req, Date.now(), (await data(env, "index.json").catch(() => ({}))).towns || []);
   if (p === "/house-prices/ml/signup") return signup(env, req, base, mlSend(env, base));
-  if (p === "/house-prices/ml/confirm") return respond(env, req, confirmPage(await confirm(env, req, url).catch(() => ({ state: "bad" }))));
+  if (p === "/house-prices/ml/confirm") {
+    const r = await confirm(env, req, url).catch(() => ({ state: "bad" }));
+    if (r.tracker) {
+      const me = base + "/track-my-home/me?h=" + r.h + "&s=" + await sign(env, "tkme|" + r.h);
+      const hd = await data(env, `hpi/${r.tracker.d}.json`).catch(() => null);
+      const fig = homeForMail(r.tracker, hd);
+      const lines = [
+        "New home tracker (confirmed): someone asked us to email their home's value every month.",
+        "",
+        "Name: " + (r.first || "(not given)"),
+        "Email: " + r.e,
+        "Home: " + (r.tracker.home ? r.tracker.home + ", " : "") + r.tracker.pc,
+        "Type: " + (TYPES[r.tracker.t] || "not given"),
+        r.tracker.p ? "Last sold: " + gbp4(r.tracker.p) + " in " + String(r.tracker.ym).slice(0, 4) + " (HM Land Registry)" : "Last sold: not found since 1995",
+        fig ? "Our guide figure now: " + gbp4(fig.lo) + " to " + gbp4(fig.hi) : "",
+        "",
+        "Their page: " + me,
+        "",
+        "They asked for the monthly email only. A short personal note offering a free valuation is fine; please do not add them to anything else."
+      ];
+      const text = lines.filter((x, i) => x !== "" || i).join("\n");
+      const esc22 = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      await mlSend(env, base)(ML_OFFICE, {
+        subject: "New home tracker: " + r.tracker.pc + (fig ? " (" + gbp4(fig.lo) + " to " + gbp4(fig.hi) + ")" : ""),
+        text,
+        html: '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#23262B">' + lines.map((x) => esc22(x)).join("<br>") + "</div>"
+      }).catch(() => false);
+      return new Response(null, { status: 303, headers: { location: me, "cache-control": "no-store" } });
+    }
+    return respond(env, req, confirmPage(r));
+  }
   if (p === "/house-prices/ml/stop") return respond(env, req, stopPage2(req.method === "POST" ? await stop2(env, url).catch(() => false) : await stopState2(env, url).catch(() => false)));
   if (p === "/house-prices/ml/area") {
     const towns = (await data(env, "index.json").catch(() => ({}))).towns || [];
@@ -3862,12 +4243,13 @@ var index_default = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);
-    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) || agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
+    const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) || agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw) || raw === "/track-my-home" || raw.startsWith("/track-my-home/");
     const pass = () => env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
     if (!mine) return pass();
     const p = raw.replace(/\/+$/, "").toLowerCase();
     if (p === "/house-prices/fu/add") return add(env, req);
     if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
+    if (p === "/track-my-home/save") return save(env, req);
     if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "POST" ? await stop(env, url).catch(() => false) : await stopState(env, url).catch(() => false)));
     if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1e3) {
       fuLast = Date.now();
@@ -3897,6 +4279,20 @@ var index_default = {
       const base = origin(env, req);
       const index = await data(env, "index.json");
       if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
+      if (p === "/track-my-home") return respond(env, req, trackPage(base));
+      if (p === "/track-my-home/api") return trackApi(env, ctx, req, url, index);
+      if (p === "/track-my-home/me") {
+        const h = String(url.searchParams.get("h") || "");
+        const rec = /^[0-9a-f]{40}$/.test(h) && env.PD && await verify(env, "tkme|" + h, url.searchParams.get("s")) ? await env.PD.get("tk:" + h, "json").catch(() => null) : null;
+        return respond(env, req, rec ? trackPage(base, { me: rec }) : { ...trackPage(base), noindex: true });
+      }
+      if (p === "/house-prices/area-bar.js") return new Response(AREA_BAR_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" } });
+      if (p === "/house-prices/api/area") {
+        const D = String(url.searchParams.get("d") || "").toUpperCase();
+        const dist = DIST2.test(D) && index.districts.find((x) => x.d === D);
+        if (!dist) return jsonOut({ ok: false }, 404, 3600);
+        return jsonOut({ ok: true, d: dist.d, name: dist.name, med: dist.med, chg: dist.chg, url: "/house-prices/" + dist.d.toLowerCase() }, 200, 3600);
+      }
       if (p === "/sell-at-auction") return respond(env, req, sellAuctionPage(index, base));
       if (agents) {
         const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
@@ -3907,7 +4303,8 @@ var index_default = {
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
-      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({})), await data(env, "street/thin.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({})), await data(env, "street/thin.json").catch(() => ({}))).replace("</urlset>", () => `<url><loc>${base}/track-my-home</loc></url>
+</urlset>`), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       const sf = /^\/sell-my-house-fast-([a-z0-9-]+)$/.exec(p);
       if (sf) {
         const town = index.towns.find((t2) => t2.slug === sf[1]);
@@ -3982,7 +4379,9 @@ var index_default = {
           const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
           const live = await market(env, ctx, req, ds, false, st);
           const l = await local(env, ctx, req, { districts: ds, table: true }, st);
-          return respond(env, req, withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""));
+          const th2 = await data(env, `hpi/town/${town.slug}.json`).catch(() => null);
+          const tm = th2 ? meter(th2, t.chg, liveOf(live, ds)) : null;
+          return respond(env, req, withMeter(withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""), tm, t.name));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
@@ -3990,7 +4389,9 @@ var index_default = {
           const st = {};
           const live = await market(env, ctx, req, [dist.d], true, st);
           const l = await local(env, ctx, req, { districts: [dist.d] }, st);
-          return respond(env, req, withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d));
+          const dh = await data(env, `hpi/${dist.d}.json`).catch(() => null);
+          const dm = dh ? meter(dh, d.chg, live && live[dist.d]) : null;
+          return respond(env, req, withMeter(withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d), dm, d.d));
         }
       }
       return respond(env, req, notFoundPage());
