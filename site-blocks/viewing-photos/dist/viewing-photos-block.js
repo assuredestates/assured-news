@@ -17,12 +17,13 @@
 // site") to replace the Downing Street kitchen where it is used as a picture on a page. The /sold cards keep the
 // real photos. Where the page named Downing Street beside the photo, that label is taken off, so the new kitchen
 // is a general picture and nobody takes it for the sold house:
-//   /how-we-market  sage-kitchen    small kitchen tile in the example listing at the top; price, street name and
-//                                   "See this home" link and "A house in Halesowen. It has sold" line taken off
+//   /how-we-market  (Unsplash)      the example advert at the top: owner then asked for a real modern house from the
+//                                   internet instead of Downing Street, so all four photos and the words are swapped,
+//                                   and the price, street, "See this home" link and "It has sold" line are gone
 //   /calculators    shaker-kitchen  the big photo beside "Try a real price"
 //   /buy            (none)          the Downing Street card in the budget slider is a sold card, so it keeps its
 //                                   own photo, now its front (01) instead of its kitchen
-//   evening-living  in the files, not on a page yet
+//   sage-kitchen, evening-living  in the files, not on a page yet
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
 // from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
 // (mews, front-door, townhouse) were doubled with an EDSR 2x upscaler on 21 December (owner asked for sharper photos).
@@ -69,6 +70,12 @@ function vwUns(id, alt, sizes, pos) {
   return '<img src="' + u(1024) + '" srcset="' + [640, 1024, 1536].map((w) => u(w) + " " + w + "w").join(", ") + '" sizes="' + sizes + '" alt="' + alt
     + '" width="1536" height="864" loading="lazy" decoding="async" style="object-position:' + pos + '">';
 }
+// Same, cropped 3:2 (the example advert on /how-we-market). first = the top photo, loaded straight away.
+function vwU3(id, alt, sizes, pos, first) {
+  const u = (w) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + Math.round(w * 2 / 3) + "&q=72";
+  return '<img src="' + u(800) + '" srcset="' + [480, 800, 1200, 1600].map((w) => u(w) + " " + w + "w").join(", ") + '" sizes="' + sizes + '" alt="' + alt
+    + '" width="1200" height="800"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" style="object-position:' + pos + '">';
+}
 function vwFig(cls, k, sizes, pos) { return '<figure class="vw-pic ' + cls + '">' + vwImg(k, sizes, pos) + "</figure>"; }
 
 // [anchor, "before" or "after", html]. The anchor must be on the page exactly once, or the page is left alone.
@@ -92,11 +99,22 @@ const VW_PAGES = {
     vwImg("tablet-room", "(max-width: 900px) 94vw, 620px", "38% 50%")],
     ['<img src="https://images.unsplash.com/photo-1610650394144-a778795cf585?', "swap-img",
     vwImg("floor-plan", "(max-width: 900px) 94vw, 620px", "52% 50%")],
-    // 26 Dec 2026: new kitchen in the example listing, and the Downing Street label taken off
-    ['<img src="/sold-media/downing-street-halesowen/05-s.jpg"', "swap-img",
-    vwImg("sage-kitchen", "(max-width:900px) 34vw, 26vw", "62% 60%").replace(' decoding="async"', "")],
+    // 26 Dec 2026: the owner asked for the example advert to show a real modern house from the internet instead of
+    // Downing Street (a home we sold). All four photos are one modern house by one photographer (Unsplash licence,
+    // no credit shown), and the words describe that house with no address or price.
+    ['<img src="/sold-media/downing-street-halesowen/01-s.jpg"', "swap-img", vwU3("1628744448840-55bdb2497bd4",
+    "A modern single-storey house with a timber and grey front and a wide entrance", "(max-width:900px) 100vw, 62vw", "50% 55%", true)],
+    ['<img src="/sold-media/downing-street-halesowen/05-s.jpg"', "swap-img", vwU3("1628745277862-bc0b2d68c50c",
+    "A white kitchen island with walnut units, open to the living room", "(max-width:900px) 34vw, 26vw", "50% 60%")],
+    ['<img src="/sold-media/downing-street-halesowen/10-s.jpg"', "swap-img", vwU3("1628744876497-eb30460be9f6",
+    "A long living room with two grey sofas, a fireplace and glass doors", "(max-width:900px) 34vw, 13vw", "50% 55%")],
+    ['<img src="/sold-media/downing-street-halesowen/11-s.jpg"', "swap-img", vwU3("1628745423051-2cf1d836ccfb",
+    "A dining table under a pendant light, with big windows onto the garden", "(max-width:900px) 34vw, 13vw", "50% 60%")],
     ['<p class="mk-pr">£285,000</p>', "replace", '<p class="mk-pr">Example listing</p>'],
-    ['<p class="mk-ad">3 bed house, Downing Street, Halesowen</p>', "replace", '<p class="mk-ad">3 bed house</p>'],
+    ['<p class="mk-ht">A kitchen island, a sun room and two gardens</p>', "replace", '<p class="mk-ht">A kitchen island, a long living room and lots of light</p>'],
+    ['<p class="mk-ad">3 bed house, Downing Street, Halesowen</p>', "replace", '<p class="mk-ad">Modern detached house</p>'],
+    ['<p class="mk-de">Eat at the island. Read in the sun room. Sit out front or back. There is a bay-fronted living room too, and a separate dining room.</p>', "replace",
+    '<p class="mk-de">Cook at the island. Eat by the big windows. Sit by the fire in a living room that opens onto the garden.</p>'],
     ['<a class="sx-go" href="/sold/downing-street-halesowen">See this home</a>', "replace", ""],
     ["<p>A house in Halesowen. It has sold, so we are using it as an example.</p>", "replace", "<p>An example of how your home\u2019s advert comes together.</p>"]],
   "/calculators": [['<img src="/sold-media/downing-street-halesowen/04.jpg"', "swap-img",
