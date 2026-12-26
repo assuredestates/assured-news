@@ -25,7 +25,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, siteMapPage, editorialPage, TYPE_ROOT, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
@@ -242,14 +242,34 @@ async function monthlyRoute(env, req, url, p) {
   return respond(env, req, notFoundPage());
 }
 
+// Every page address for /site-map: the main site's sitemap (through the SITE binding), the news and local data
+// sitemaps where the main site hands them over, the news articles from the repository as a fallback, and this
+// Worker's own pages. Any source that fails is left out rather than failing the page.
+async function siteUrls(env, req, index, base) {
+  const locs = (xml) => [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => { try { return new URL(m[1]).pathname; } catch (e) { return ""; } }).filter(Boolean);
+  const viaSite = async (p) => { try { if (!env.SITE) return []; const r = await env.SITE.fetch(new Request(base + p, { headers: { accept: "application/xml" } })); return r.ok && /<urlset/.test(await r.clone().text()) ? locs(await r.text()) : []; } catch (e) { return []; } };
+  const [main, news, ld] = await Promise.all([viaSite("/sitemap.xml"), viaSite("/news/sitemap.xml"), viaSite("/local-data/sitemap.xml")]);
+  let arts = [];
+  if (!news.length) {
+    try {
+      const feed = (env.DATA_URL || DATA_DEFAULT).replace(/\/site-data\/reports\/?$/, "");
+      const r = await fetch(feed + "/index.json", { cf: { cacheTtl: 600, cacheEverything: true } });
+      if (r.ok) arts = ["/news", ...((await r.json()).articles || []).map((a) => "/news/" + a.slug)];
+    } catch (e) { /* left out */ }
+  }
+  const own = locs(sitemapXml(index, base)).concat([TYPE_ROOT, ...["bungalows", "period-and-listed-homes", "new-build-resales", "mixed-use-and-flats-above-shops", "short-lease-flats"].map((x) => TYPE_ROOT + "/" + x), "/how-we-write-our-guides"]);
+  return [...new Set([...main, ...news, ...arts, ...ld, ...own])];
+}
+
 const jsonOut = (o, status, age) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
+    const aucPl = /^\/property-auction-[a-z0-9-]+\/?$/i.test(raw);   // ours only when a place in the index has "ap" (Worcestershire, Shropshire)
     const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) ||
-      agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
+      agents || aucPl || /^\/sell-by-property-type(\/[a-z-]+)?\/?$/i.test(raw) || /^\/(site-map|how-we-write-our-guides)\/?$/i.test(raw) || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
 
@@ -265,11 +285,11 @@ export default {
       mlLast = Date.now();
       ctx.waitUntil(monthlyRun(env, origin(env, req), mlLast).catch((e) => console.log("monthly run fail", String(e))));
     }
-    if (agents) {
+    if (agents || aucPl) {
       // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
       // unless the index is at hand and lists the place, the request goes to the main site untouched.
       let known = false, blind = false;
-      try { known = ((await data(env, "index.json")).places || []).some((x) => "/estate-agents-" + x.slug === p); } catch (e) { blind = true; console.log("index fail", String(e)); }
+      try { known = ((await data(env, "index.json")).places || []).some((x) => (agents ? "/estate-agents-" + x.slug === p : x.ap && "/property-auction-" + x.slug === p)); } catch (e) { blind = true; console.log("index fail", String(e)); }
       if (!known) {
         const r = await pass();
         // With no index we cannot tell a neighbourhood page from a mistyped address, so "not found" from the main
@@ -286,12 +306,21 @@ export default {
       const index = await data(env, "index.json");
       if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
       if (p === "/sell-at-auction") return respond(env, req, sellAuctionPage(index, base));
-      if (agents) {
-        const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
+      if (p === TYPE_ROOT || p.startsWith(TYPE_ROOT + "/")) {
+        const pg = typePage(p.slice(TYPE_ROOT.length + 1), await data(env, "types.json"), base);
+        return respond(env, req, pg || notFoundPage());
+      }
+      if (p === "/how-we-write-our-guides") return respond(env, req, editorialPage(base));
+      if (p === "/site-map") return respond(env, req, siteMapPage(await siteUrls(env, req, index, base), index, base));
+      if (agents || aucPl) {
+        const pl = await data(env, `place/${p.slice((agents ? "/estate-agents-" : "/property-auction-").length)}.json`);
+        if (aucPl) return respond(env, req, auctionPlacePage(pl, index, base, {}));
         const has = new Set(index.districts.map((d) => d.d));
-        const st = {}, ds = pl.districts.filter((d) => has.has(d));
+        // Live and local figures: only the first postcode is shown, so only that one is looked up (a county page
+        // shows none, which keeps PropertyData credits for the pages that use them).
+        const st = {}, ds = pl.county ? [] : pl.districts.filter((d) => has.has(d)).slice(0, 1);
         const live = await market(env, ctx, req, ds, false, st);
-        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: { slug: pl.slug, streets: pl.streets } }, st);
+        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: pl.county ? null : { slug: pl.slug, streets: pl.streets } }, st);
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
