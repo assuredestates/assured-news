@@ -65,9 +65,9 @@
     picked.textContent = a ? a + ", " + fmtPc(v("postcode")) : "";
   }
   function typing(on) { f.classList.toggle("vf-typing", !!on); if (on) { ans.addr = ""; showPicked(); } }
-  function find() {
+  function find(auto) {
     var pc = v("postcode");
-    if (!PC.test(pc)) { el("postcode").classList.add("vf-bad"); err("Please enter the full postcode, for example ST4 4DT."); el("postcode").focus(); return; }
+    if (!PC.test(pc)) { if (auto === true) return; el("postcode").classList.add("vf-bad"); err("Please enter the full postcode, for example ST4 4DT."); el("postcode").focus(); return; }
     el("postcode").value = fmtPc(pc); el("postcode").classList.remove("vf-bad"); err("");
     var btn = $("vf-find"); btn.disabled = true; btn.textContent = "Finding...";
     msg.textContent = "";
@@ -87,7 +87,7 @@
       f.classList.add("vf-haslist"); typing(false);
       msg.textContent = "";
       track("Valuation form address list");
-      try { list.focus(); } catch (e) {}
+      if (auto !== true) { try { list.focus(); } catch (e) {} }
     };
     fetch("/ae-data/address/list?pc=" + encodeURIComponent(pc), { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : { hits: [] }; }).then(function (j) {
       var out = ((j && j.hits) || []).map(function (h) {
@@ -100,7 +100,13 @@
   }
   $("vf-find").addEventListener("click", find);
   el("postcode").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); find(); } });
-  el("postcode").addEventListener("input", function () { if (A.pc && fmtPc(v("postcode")) !== A.pc) { f.classList.remove("vf-haslist"); ans.addr = ""; showPicked(); A = { hits: [] }; } });
+  var autoT = 0;
+  el("postcode").addEventListener("input", function () {
+    if (A.pc && fmtPc(v("postcode")) !== A.pc) { f.classList.remove("vf-haslist"); ans.addr = ""; showPicked(); A = { hits: [] }; }
+    // the address list comes up on its own once a full postcode is typed; "Find address" still works
+    clearTimeout(autoT);
+    if (PC.test(v("postcode")) && fmtPc(v("postcode")) !== A.pc) autoT = setTimeout(function () { if (PC.test(v("postcode")) && fmtPc(v("postcode")) !== A.pc) find(true); }, 450);
+  });
   list.addEventListener("change", function () {
     var x = list.value;
     if (x === "x") { typing(true); try { el("address").focus(); } catch (e) {} return; }
@@ -135,7 +141,7 @@
     [].forEach.call(f.querySelectorAll(".vf-step"), function (x) { x.hidden = +x.getAttribute("data-step") !== step; });
     f.querySelector(".vf-bar i").style.width = (step / N * 100) + "%";
     [].forEach.call(f.querySelectorAll(".vf-prog li"), function (x, i) { x.classList.toggle("on", i < step); });
-    $("vf-count").textContent = "Step " + step + " of " + N;
+    $("vf-count").textContent = "Step " + step + " of " + N + (step === 1 ? ". It takes about 2 minutes to fill in." : "");
     $("vf-back").hidden = step === 1;
     $("vf-next").textContent = step === N ? "Book my free valuation" : "Next";
     if (step === N) { summary(); ts(); }
@@ -275,6 +281,7 @@
   }
   load();
   if (!ans.method) setQ("method", "video");
+  if (step === 1 && PC.test(v("postcode")) && !A.pc && !f.classList.contains("vf-typing")) find(true);
 
   // buttons elsewhere on the page that open the form: "Book a video call", "Book a home visit"
   function openWith(m) {

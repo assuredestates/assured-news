@@ -3,7 +3,7 @@ function vfValuation(s) {
   const b = a < 0 ? -1 : s.indexOf("</form>", a);
   if (a < 0 || b < 0) return s;
   let t = s.slice(0, a) + VF_FORM + s.slice(b + 7);
-  t = t.replace(/<h2 id="vc-vh">Book a video call valuation<\/h2>\s*<p>[^<]*<\/p>/, '<h2 id="vc-vh">Book your free valuation</h2>\n<p>Four short steps, about two minutes. Start with your postcode and choose your address from the list. A video call is the quickest way to get your valuation; a home visit is the most detailed.</p>');
+  t = t.replace(/<h2 id="vc-vh">Book a video call valuation<\/h2>\s*<p>[^<]*<\/p>/, '<h2 id="vc-vh">Book your free valuation</h2>\n<p>It takes about 2 minutes to fill in. Start with your postcode and choose your address from the list. A video call is the quickest way to get your valuation; a home visit is the most detailed.</p>');
   t = t.replace('<a class="btn" href="/book-a-valuation">Book a home visit</a>', '<a class="btn" href="#video" data-vf-m="visit">Book a home visit</a>');
   t = t.replace("<h3>What to have ready</h3>", "<h3>What to have ready for a video call</h3>");
   const h = t.indexOf("</head>"); if (h < 0) return s;

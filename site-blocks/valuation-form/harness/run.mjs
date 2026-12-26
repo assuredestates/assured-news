@@ -46,7 +46,7 @@ for (const [label, dev] of [["computer", { viewport: { width: 1440, height: 900 
   await p.locator("#vf").scrollIntoViewIfNeeded();
   await p.locator("#vf-next").click();
   ok((await p.locator(".vf-err").textContent()).includes("postcode"), label + ": step 1 asks for a postcode");
-  await p.fill("#vf-pc", "st44dt"); await p.click("#vf-find"); await p.waitForTimeout(400);
+  await p.fill("#vf-pc", "st44dt"); await p.waitForTimeout(1200);
   ok(await p.locator("#vf-list option").count() === HITS.length + 2, label + ": address list shows every address + not listed");
   ok((await p.inputValue("#vf-pc")) === "ST4 4DT", label + ": postcode tidied");
   await p.locator("#vf").screenshot({ path: OUT + "/" + label + "-1-address-list.jpg", type: "jpeg", quality: 85 });
@@ -68,7 +68,7 @@ for (const [label, dev] of [["computer", { viewport: { width: 1440, height: 900 
   await p.locator("#vf").screenshot({ path: OUT + "/" + label + "-4-plans.jpg", type: "jpeg", quality: 85 });
   // reload keeps answers
   await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForTimeout(2500);
-  ok((await p.locator("#vf-count").textContent()) === "Step 3 of 4", label + ": reload keeps the step");
+  ok((await p.locator("#vf-count").textContent()) .startsWith("Step 3 of 4"), label + ": reload keeps the step");
   await p.click("#vf-next"); await p.waitForTimeout(500);
   await p.fill("#vf-name", "Test Person"); await p.fill("#vf-phone", "07700 900123"); await p.fill("#vf-email", "test@example.com");
   await p.click('.vf-q[data-q="contact"] button[data-v="WhatsApp"]');
@@ -87,7 +87,7 @@ for (const [label, dev] of [["computer", { viewport: { width: 1440, height: 900 
   ok(await p.locator("#vf-addr").isVisible(), label + ": no list -> type address box");
   await p.click("#vf-next"); ok((await p.locator(".vf-err").textContent()).includes("house number"), label + ": typed address required");
   await p.fill("#vf-addr", "1 New Street"); await p.click("#vf-next"); await p.waitForTimeout(300);
-  ok((await p.locator("#vf-count").textContent()) === "Step 2 of 4", label + ": typed address moves on");
+  ok((await p.locator("#vf-count").textContent()) .startsWith("Step 2 of 4"), label + ": typed address moves on");
   ok(errs.length === 0, label + ": no page errors " + errs.join(" | "));
   // full page picture
   await p.goto(B + "/valuation", { waitUntil: "domcontentloaded" }); await p.waitForTimeout(2500);
@@ -95,6 +95,7 @@ for (const [label, dev] of [["computer", { viewport: { width: 1440, height: 900 
   // other forms: instant valuation + a short form
   await p.goto(B + "/instant-valuation", { waitUntil: "domcontentloaded" }); await p.waitForTimeout(2500);
   await p.fill("#iv-pc", "ST4 4DT"); await p.click('#iv-type button[data-v="S"]'); await p.click('#iv-beds button[data-v="3"]'); await p.click("#iv-1 .iv-go"); await p.waitForTimeout(1200);
+  ok(await p.locator("#iv-1 .vf-2m").count() === 1, label + ": instant valuation says 2 minutes");
   ok(await p.locator("#iv-2 .vf-pick select").count() === 1, label + ": instant valuation step 2 has the address list");
   await p.locator("#iv-2 .vf-pick select").selectOption({ index: 3 });
   ok((await p.inputValue("#iv-addr")) === "5 Lonsdale Street, Stoke-on-Trent", label + ": choosing fills the address");
@@ -103,6 +104,7 @@ for (const [label, dev] of [["computer", { viewport: { width: 1440, height: 900 
   const gf = p.locator('form.gf-form input[name="postcode"]').first();
   if (await gf.count()) {
     await gf.scrollIntoViewIfNeeded(); await gf.fill("ST4 4DT"); await p.waitForTimeout(1200);
+    ok(await p.locator("form.gf-form .vf-2m").count() >= 1, label + ": short form says 2 minutes");
     ok(await p.locator("form.gf-form .vf-pick select").count() >= 1, label + ": short form on /fees gets the address list");
     await p.locator("form.gf-form").first().screenshot({ path: OUT + "/" + label + "-8-short-form.jpg", type: "jpeg", quality: 85 });
   } else ok(false, label + ": no gf-form on /fees");

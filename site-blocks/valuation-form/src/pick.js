@@ -8,7 +8,7 @@
   function css() {
     if (D.getElementById("vf-pick-css")) return;
     var s = D.createElement("style"); s.id = "vf-pick-css";
-    s.textContent = ".vf-pick{display:block;margin:0 0 12px;font-weight:700;font-size:14.5px}.vf-pick select{display:block;box-sizing:border-box;width:100%;margin:6px 0 0;font:inherit;font-weight:400;font-size:16px;padding:12px 38px 12px 12px;min-height:48px;border:1px solid #F47B20;border-radius:6px;background:#FFF9F3;color:#23262B}.vf-pick select:focus{outline:3px solid #F47B20;outline-offset:1px}";
+    s.textContent = ".vf-pick{display:block;margin:0 0 12px;font-weight:700;font-size:14.5px}.vf-pick select{display:block;box-sizing:border-box;width:100%;margin:6px 0 0;font:inherit;font-weight:400;font-size:16px;padding:12px 38px 12px 12px;min-height:48px;border:1px solid #F47B20;border-radius:6px;background:#FFF9F3;color:#23262B}.vf-pick select:focus{outline:3px solid #F47B20;outline-offset:1px}.vf-2m{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14.5px;font-weight:700;color:#B4500B}.vf-2m:before{content:\"\";flex:none;width:16px;height:16px;border:2px solid #F47B20;border-radius:50%;box-sizing:border-box;background:linear-gradient(#F47B20,#F47B20) 50% 25%/2px 5px no-repeat,linear-gradient(#F47B20,#F47B20) 62% 50%/4px 2px no-repeat}";
     D.head.appendChild(s);
   }
   function get(pc) {
@@ -59,6 +59,22 @@
     clearTimeout(tmr); tmr = setTimeout(function () { scan(t.form); }, 350);
   }, true);
   D.addEventListener("change", function (e) { var t = e.target; if (t && t.name === "postcode" && t.form) scan(t.form); }, true);
+  // "It takes about 2 minutes to fill in" on every free valuation box (the owner asked, 26 Dec 2026)
+  function tag() {
+    var fs = D.querySelectorAll("form");
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i];
+      if (f.id === "vf" || f.__vf2m || f.querySelector(".vf-2m")) continue;
+      var isVal = f.id === "iv-1" || (f.querySelector('input[name="address"]') && f.querySelector('input[name="postcode"]') && /valuation|appraisal/i.test(f.textContent || ""));
+      if (!isVal) continue;
+      f.__vf2m = 1; css();
+      var p = D.createElement("p"); p.className = "vf-2m"; p.textContent = "It takes about 2 minutes to fill in.";
+      var h = f.querySelector("h2,h3,.iv-sub,.gf-from");
+      var at = h && h.parentNode === f ? h.nextSibling : f.firstChild;
+      f.insertBefore(p, at);
+    }
+  }
+  tag(); D.addEventListener("DOMContentLoaded", function () { tag(); setTimeout(tag, 1500); }); W.addEventListener("load", function () { setTimeout(tag, 500); });
   // instant online valuation: the postcode is asked on step one, the address on step two
   function iv() { var a = D.getElementById("iv-addr"), p = D.getElementById("iv-pc"); if (a && p) attach(a, p.value); }
   D.addEventListener("submit", function (e) { if (e.target && e.target.id === "iv-1") setTimeout(iv, 60); }, true);
