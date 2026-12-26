@@ -13,6 +13,16 @@
 //   /how-we-market    floor-plan    takes the place of the drawing-desk photo beside "A floor plan, measured and drawn"
 //   /instant-valuation kitchen-table above "Get a figure you can rely on" (swapped 25 Dec 2026 for a real street photo)
 //   /guides/what-to-check-at-a-viewing  back-doors  above "Outside" (swapped 25 Dec 2026 for a real terrace photo)
+// On 26 December 2026 the owner sent two kitchens and an evening living room (thread "Swap kitchen photos on the
+// site") to replace the Downing Street kitchen where it is used as a picture on a page. The /sold cards keep the
+// real photos. Where the page named Downing Street beside the photo, that label is taken off, so the new kitchen
+// is a general picture and nobody takes it for the sold house:
+//   /how-we-market  sage-kitchen    small kitchen tile in the example listing at the top; price, street name and
+//                                   "See this home" link and "A house in Halesowen. It has sold" line taken off
+//   /calculators    shaker-kitchen  the big photo beside "Try a real price"
+//   /buy            (none)          the Downing Street card in the budget slider is a sold card, so it keeps its
+//                                   own photo, now its front (01) instead of its kitchen
+//   evening-living  in the files, not on a page yet
 // The photos are in site-media/photos/viewings/ in the assured-news repository, pinned to one commit, and served
 // from this site at /site-photos/viewings/<name>-<width>.jpg (cached at the edge for 30 days). The three wide ones
 // (mews, front-door, townhouse) were doubled with an EDSR 2x upscaler on 21 December (owner asked for sharper photos).
@@ -22,9 +32,11 @@
 const VW_ON = true;
 const VW_MEDIA = "https://raw.githubusercontent.com/assuredestates/assured-news/__MEDIA_SHA__/site-media/photos/viewings/";
 const VW_FILES = { "mews": [640, 1024, 1536, 2400], "front-door": [640, 1024, 1536, 2048], "garden": [640, 1024, 1536], "townhouse": [640, 1024, 1536, 2400], "doorstep": [640, 1024, 1536],
-  "tablet-room": [640, 1024, 1536], "floor-plan": [640, 1024, 1536], "kitchen-table": [640, 1024, 1536], "back-doors": [640, 1024, 1536] };
+  "tablet-room": [640, 1024, 1536], "floor-plan": [640, 1024, 1536], "kitchen-table": [640, 1024, 1536], "back-doors": [640, 1024, 1536],
+  "sage-kitchen": [640, 1024, 1536], "shaker-kitchen": [640, 1024, 1536], "evening-living": [640, 1024, 1536] };
 const VW_SIZE = { "mews": [2400, 1600], "front-door": [2048, 1366], "garden": [1536, 1024], "townhouse": [2400, 1520], "doorstep": [1536, 984],
-  "tablet-room": [1536, 1024], "floor-plan": [1536, 864], "kitchen-table": [1536, 864], "back-doors": [1536, 1024] };
+  "tablet-room": [1536, 1024], "floor-plan": [1536, 864], "kitchen-table": [1536, 864], "back-doors": [1536, 1024],
+  "sage-kitchen": [1536, 1024], "shaker-kitchen": [1536, 1024], "evening-living": [1536, 1024] };
 const VW_ALT = {
   "mews": "Looking at property details on a tablet in a cobbled mews street",
   "front-door": "Arriving for a viewing at a Victorian front door",
@@ -34,7 +46,10 @@ const VW_ALT = {
   "tablet-room": "Looking over a kitchen and dining room on a tablet",
   "floor-plan": "Pointing out rooms on a floor plan at a kitchen table",
   "kitchen-table": "Going through a floor plan with a couple at their kitchen table",
-  "back-doors": "Showing a couple round from the garden doors of a house"
+  "back-doors": "Showing a couple round from the garden doors of a house",
+  "sage-kitchen": "A sage green kitchen and dining room under roof windows, with doors to the garden",
+  "shaker-kitchen": "An open-plan white kitchen, dining and living room with doors to the garden",
+  "evening-living": "A living room with two grey sofas, lit in the evening"
 };
 const VW_CSS = "<style id=\"vw-css\">.vw-pic{margin:0;overflow:hidden;background:#E9EDF1}.vw-pic img{display:block;width:100%;height:100%;object-fit:cover}"
   + ".vw-strip{height:clamp(260px,37vw,534px)}.vw-wide{aspect-ratio:2/1;margin:32px 0 30px}.vw-col{aspect-ratio:16/9;margin:28px 0 30px}.vw-mk{height:clamp(240px,30vw,440px);margin:0 0 32px}"
@@ -58,11 +73,15 @@ function vwFig(cls, k, sizes, pos) { return '<figure class="vw-pic ' + cls + '">
 
 // [anchor, "before" or "after", html]. The anchor must be on the page exactly once, or the page is left alone.
 // "swap-img": the anchor is the start of an <img> tag; that whole tag is replaced by the html.
+// "replace": the anchor itself is replaced by the html.
 const VW_PAGES = {
   // "/about" had the mews photo until 21 Dec 2026 16:57 UTC, when the owner asked for it to be taken off.
   // The mews files stay in VW_FILES so a page someone already has open still loads its picture.
   "/buy": [['<div class="layout"><article>', "before",
-    VW_CSS + vwFig("vw-wide", "front-door", "(max-width: 1240px) 100vw, 1160px", "50% 20%") + '<i class="ae-hero-img" hidden></i>']],
+    VW_CSS + vwFig("vw-wide", "front-door", "(max-width: 1240px) 100vw, 1160px", "50% 20%") + '<i class="ae-hero-img" hidden></i>'],
+    // 26 Dec 2026: the Downing Street sold card shows the house's own front instead of its kitchen
+    ['<img src="/sold-media/downing-street-halesowen/03-s.jpg"', "swap-img",
+    '<img src="/sold-media/downing-street-halesowen/01-s.jpg" srcset="/sold-media/downing-street-halesowen/01-s.jpg 800w, /sold-media/downing-street-halesowen/01.jpg 1200w" sizes="(max-width:900px) 76vw, 520px" width="1200" height="800" alt="A bay-fronted house behind a brick garden wall" loading="lazy" decoding="async">']],
   "/book-a-valuation": [['<h2 id="next">What happens next</h2>', "before",
     VW_CSS + vwFig("vw-col", "doorstep", "(max-width: 900px) 100vw, 720px", "50% 30%")]],
   "/our-promise": [["<h3>While your home is on the market</h3>", "before",
@@ -72,7 +91,16 @@ const VW_PAGES = {
     ['<img src="https://images.unsplash.com/photo-1740220501390-90302389b06a?', "swap-img",
     vwImg("tablet-room", "(max-width: 900px) 94vw, 620px", "38% 50%")],
     ['<img src="https://images.unsplash.com/photo-1610650394144-a778795cf585?', "swap-img",
-    vwImg("floor-plan", "(max-width: 900px) 94vw, 620px", "52% 50%")]],
+    vwImg("floor-plan", "(max-width: 900px) 94vw, 620px", "52% 50%")],
+    // 26 Dec 2026: new kitchen in the example listing, and the Downing Street label taken off
+    ['<img src="/sold-media/downing-street-halesowen/05-s.jpg"', "swap-img",
+    vwImg("sage-kitchen", "(max-width:900px) 34vw, 26vw", "62% 60%").replace(' decoding="async"', "")],
+    ['<p class="mk-pr">£285,000</p>', "replace", '<p class="mk-pr">Example listing</p>'],
+    ['<p class="mk-ad">3 bed house, Downing Street, Halesowen</p>', "replace", '<p class="mk-ad">3 bed house</p>'],
+    ['<a class="sx-go" href="/sold/downing-street-halesowen">See this home</a>', "replace", ""],
+    ["<p>A house in Halesowen. It has sold, so we are using it as an example.</p>", "replace", "<p>An example of how your home\u2019s advert comes together.</p>"]],
+  "/calculators": [['<img src="/sold-media/downing-street-halesowen/04.jpg"', "swap-img",
+    vwImg("shaker-kitchen", "(max-width:900px) 100vw, 50vw", "60% 60%")]],
   // kitchen-table was here until 25 Dec 2026: the owner asked for "the woman talking to couple" to go (thread
   // "Swap photo on instant valuation page"), so this is now a real photo of a red-brick street (Unsplash licence).
   "/instant-valuation": [['<h2 id="iv3">Get a figure you can rely on</h2>', "before",
@@ -90,6 +118,7 @@ function vwPage(path, html) {
     if (vwCount(out, anchor) !== 1) continue;
     let at = out.indexOf(anchor);
     if (mode === "after") at += anchor.length;
+    else if (mode === "replace") { out = out.slice(0, at) + add + out.slice(at + anchor.length); done++; continue; }
     else if (mode === "swap-img") {
       const end = out.indexOf(">", at);
       if (end < 0) continue;
