@@ -1,0 +1,249 @@
+{
+ "slug": "house-valuations-explained",
+ "title": "House valuations explained: agent valuation, mortgage valuation, survey or Red Book?",
+ "seo_title": "House valuations explained: which one do you need?",
+ "description": "The difference between an estate agent's valuation, an online estimate, a mortgage valuation, a RICS survey and a Red Book valuation, and which you need.",
+ "category": "Selling",
+ "keyword": "types of house valuation",
+ "topics": [
+  "selling",
+  "house-prices"
+ ],
+ "summary": "\"Valuation\" means different things depending on who asks. An estate agent's valuation tells you what to market at; a mortgage valuation protects a lender; a survey looks at condition; a Red Book valuation is a formal report for tax, courts or lending. Here is which one you need and when.",
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "If you are thinking of selling, you need an estate agent's valuation: free, based on what has sold near you, and the figure to market at. If you are buying, your lender does its own valuation and you choose whether to add a survey. If HMRC, a court or a tax adviser needs a figure they can rely on, you need a RICS Red Book valuation from a registered valuer."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "heading": "The five kinds at a glance",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Kind",
+       "Who it is for",
+       "What it tells you",
+       "Cost"
+      ],
+      "rows": [
+       [
+        "Online estimate",
+        "Anyone curious",
+        "A range from nearby sold prices, without seeing the home",
+        "Free"
+       ],
+       [
+        "Estate agent's valuation",
+        "Sellers",
+        "The price to market at, and how to sell",
+        "Usually free"
+       ],
+       [
+        "Mortgage valuation",
+        "The buyer's lender",
+        "Whether the home is enough security for the loan",
+        "Often included in the mortgage, or a fee"
+       ],
+       [
+        "RICS home survey (Level 1, 2 or 3)",
+        "Buyers",
+        "The condition of the home, in increasing depth",
+        "Paid by the buyer"
+       ],
+       [
+        "Red Book valuation",
+        "Tax, courts, lenders, trustees",
+        "A formal market value to RICS valuation standards",
+        "Paid, from a RICS registered valuer"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "heading": "An estate agent's valuation",
+   "blocks": [
+    {
+     "p": "This is the one sellers need first. A good agent looks at the homes that have actually sold near you, then at your home's condition, layout, plot and street, and tells you the price that will attract buyers, with the evidence behind it. Ask for it in writing."
+    },
+    {
+     "p": "Ours is free. We visit, or value by video call if you prefer, and send a written valuation within 72 hours of our visit, with the sales we compared against. You can also start with our [instant online estimate](/instant-valuation), which uses sold prices within a quarter of a mile of your home."
+    },
+    {
+     "note": "Be wary of a figure that looks too good. An over-high valuation can win an instruction and then cost you weeks on the market and price cuts. Ask every agent which sales support their figure.",
+     "title": "Check the evidence"
+    }
+   ]
+  },
+  {
+   "id": "mortgage",
+   "heading": "A mortgage valuation",
+   "blocks": [
+    {
+     "p": "When a buyer applies for a mortgage, the lender instructs a valuer to check that the home is worth enough to lend against. It is for the lender, not the buyer, and it is not a survey. If it comes in below the agreed price (a \"down-valuation\"), the buyer may need a bigger deposit or to renegotiate. Pricing on real sold evidence from the start makes that less likely."
+    }
+   ]
+  },
+  {
+   "id": "surveys",
+   "heading": "RICS home surveys",
+   "blocks": [
+    {
+     "p": "Buyers can commission a RICS home survey to understand the condition of the home:"
+    },
+    {
+     "list": [
+      "**Level 1** (condition report): a simple traffic-light summary, suited to newer homes in good order.",
+      "**Level 2** (often called a HomeBuyer survey): the usual choice for conventional homes in reasonable condition, with advice on defects and repairs. Some include a valuation.",
+      "**Level 3** (building survey): the most detailed, for older, larger, altered or unusual homes, including listed buildings."
+     ]
+    },
+    {
+     "p": "More in our guide to [choosing the right survey](/guides/choosing-the-right-survey)."
+    }
+   ]
+  },
+  {
+   "id": "red-book",
+   "heading": "Red Book valuations",
+   "blocks": [
+    {
+     "p": "A Red Book valuation follows the RICS valuation standards and is carried out by a RICS registered valuer. It is the formal report that HMRC, the courts and many lenders and trustees rely on, for example:"
+    },
+    {
+     "list": [
+      "probate, when an estate may pay Inheritance Tax and the property value needs to stand up to HMRC;",
+      "divorce and separation, where both sides need an independent figure;",
+      "Capital Gains Tax, transfers between family members, and moving property into or out of a company or trust;",
+      "secured lending and some commercial and development work."
+     ]
+    },
+    {
+     "p": "We do not write Red Book reports ourselves. We give free written market valuations, and when a formal report is needed we can arrange a RICS registered valuer. Executors should read about our [probate valuations](/probate-valuation)."
+    }
+   ]
+  },
+  {
+   "id": "what-affects",
+   "heading": "What moves a valuation",
+   "blocks": [
+    {
+     "p": "Whoever does it, a market valuation weighs the same things:"
+    },
+    {
+     "list": [
+      "**Recent sold prices** of similar homes nearby, ideally in the same street or estate and in the last six to twelve months. Asking prices are a guide, but sold prices are the evidence.",
+      "**Size and layout**: bedrooms, reception rooms, a downstairs toilet, the floor area, and whether the layout works for families.",
+      "**Condition**: the kitchen and bathroom, the boiler, windows and roof, and any damp or cracking.",
+      "**Plot and parking**: garden size and direction, driveway or garage, and space to extend.",
+      "**Tenure**: freehold or leasehold, and for a leasehold the years left on the lease, the ground rent and service charge.",
+      "**Location within the town**: schools, transport, the street itself and anything nearby that buyers like or avoid.",
+      "**The market now**: how many similar homes are for sale and how quickly they are selling."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prepare",
+   "heading": "Getting ready for a valuation visit",
+   "blocks": [
+    {
+     "list": [
+      "Have a list of work you have done, with dates, such as a new boiler, rewiring, windows or an extension, and any planning or building regulations papers.",
+      "Know your tenure, and for a leasehold the lease length and yearly charges.",
+      "Tidy and open up the rooms so the size and light are easy to see. You do not need to redecorate.",
+      "Ask the valuer which sales they compared your home with, and how long similar homes are taking to sell."
+     ]
+    },
+    {
+     "p": "For a broad picture before anyone visits, look up your street on our [price guide](/price-guide) or your town in our [house price reports](/market-reports)."
+    }
+   ]
+  },
+  {
+   "id": "down-valuation",
+   "heading": "If a buyer's mortgage valuation comes in low",
+   "blocks": [
+    {
+     "p": "A down-valuation does not always mean the price was wrong: lender valuers are cautious and some work from limited evidence. You can ask the buyer's lender, through the buyer or their broker, to look again with sold examples that support the price. If it stands, the buyer may find the difference, the price may be renegotiated, or the buyer may try another lender. We send comparable sales with every sale we agree so this is easier to handle."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "heading": "Getting a valuation in our area",
+   "blocks": [
+    {
+     "p": "We value homes across Staffordshire, the West Midlands, Warwickshire, Worcestershire and Shropshire. Find your town on our [house valuation pages](/house-valuation-stoke-on-trent), or [book a free valuation](/book-a-valuation)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is an estate agent's valuation the same as a survey?",
+   "a": "No. An agent's valuation tells you the price to market at. A survey, which a buyer pays for, looks at the condition of the home. Neither is a Red Book valuation."
+  },
+  {
+   "q": "How accurate are online house valuations?",
+   "a": "They give a useful range, but they cannot see condition, extensions or the street itself, so they can be some way out. Use one as a starting point and get a visit before you set a price."
+  },
+  {
+   "q": "Do I need a RICS valuation for probate?",
+   "a": "Not always. Where no Inheritance Tax is likely to be due, executors often use an agent's written valuation. Where tax may be due or the value could be questioned, a RICS registered valuer's report is safer. We can arrange one."
+  },
+  {
+   "q": "Can you value my home by video call?",
+   "a": "Yes. We value by video call or in person, and send the written valuation within 72 hours either way."
+  }
+ ],
+ "related": [
+  {
+   "title": "Instant online house valuation",
+   "href": "/instant-valuation"
+  },
+  {
+   "title": "Book a free valuation",
+   "href": "/book-a-valuation"
+  },
+  {
+   "title": "Probate valuations",
+   "href": "/probate-valuation"
+  },
+  {
+   "title": "How accurate are online house valuations?",
+   "href": "/news/how-accurate-are-online-house-valuations"
+  },
+  {
+   "title": "Choosing the right survey",
+   "href": "/guides/choosing-the-right-survey"
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Valuing the estate of someone who's died",
+   "url": "https://www.gov.uk/valuing-estate-of-someone-who-died",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "RICS: Royal Institution of Chartered Surveyors",
+   "url": "https://www.rics.org/",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "GOV.UK: Search house price data (HM Land Registry)",
+   "url": "https://www.gov.uk/search-house-prices",
+   "date": "2026-12-26"
+  }
+ ],
+ "publish_now": true
+}
