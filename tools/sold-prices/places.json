@@ -844,5 +844,53 @@
       "Kings Norton is in south Birmingham, about five miles from the city centre. Its old village green, with St Nicolas' Church and the Saracen's Head, is a conservation area.",
       "Kings Norton station is on the Cross City line, and the Worcester and Birmingham and Stratford-upon-Avon canals meet nearby."
     ]
+  },
+  {
+    "slug": "stoke-upon-trent", "name": "Stoke-upon-Trent", "full": "Stoke-upon-Trent, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST4"],
+    "sectors": {"ST4": "14"},
+    "area": "ST4 1 and ST4 4",
+    "covers": "We count the ST4 1 and ST4 4 postcode sectors. They cover Stoke town and Boothen, including Liverpool Road, Church Street, Boothen Road and Campbell Road. The rest of ST4 is Fenton, Penkhull, Hartshill, Trent Vale and Trentham.",
+    "about": [
+      "Stoke-upon-Trent is one of the six towns that make up the city of Stoke-on-Trent. It is home to Stoke Minster and the old Spode pottery works.",
+      "Stoke-on-Trent railway station, with direct trains to London, Manchester and Birmingham, is on the edge of the town."
+    ]
+  },
+  {
+    "slug": "shelton", "name": "Shelton and Etruria", "full": "Shelton and Etruria, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST1"],
+    "sectors": {"ST1": "34"},
+    "area": "ST1 3 and ST1 4",
+    "covers": "We count the ST1 3 and ST1 4 postcode sectors. They cover Shelton and Etruria, including Leek Road, Regent Road, Etruria Vale Road and Lock Keepers Way. The rest of ST1 is Hanley city centre, Northwood, Cobridge and Birches Head.",
+    "about": [
+      "Shelton sits between Hanley city centre and Stoke, and Staffordshire University's main campus is here.",
+      "Etruria takes its name from Josiah Wedgwood's 18th-century pottery works. The Trent and Mersey Canal and the Caldon Canal meet there, next to Festival Park."
+    ]
+  },
+  {
+    "slug": "cobridge", "name": "Cobridge", "full": "Cobridge, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST1"],
+    "sectors": {"ST1": "5"},
+    "area": "ST1 5",
+    "covers": "We count the ST1 5 postcode sector. It covers Cobridge and the streets on the west side of Hanley, including Cobridge Road, Rutland Street, Century Street and Boatman Drive.",
+    "about": [
+      "Cobridge lies between Hanley and Burslem, along Waterloo Road.",
+      "The novelist Arnold Bennett lived on Waterloo Road in Cobridge, and Cobridge Park is at the heart of the area."
+    ]
+  },
+  {
+    "slug": "birches-head", "name": "Birches Head and Sneyd Green", "full": "Birches Head and Sneyd Green, Stoke-on-Trent",
+    "parent": "stoke-on-trent", "inside": true, "agents": "stoke-on-trent", "auction": "stoke-on-trent",
+    "districts": ["ST1"],
+    "sectors": {"ST1": "6"},
+    "area": "ST1 6",
+    "covers": "We count the ST1 6 postcode sector. It covers Birches Head and part of Sneyd Green, including Birches Head Road, Milton Road, Leek New Road and Chorlton Road.",
+    "about": [
+      "Birches Head and Sneyd Green are residential areas about a mile north-east of Hanley city centre.",
+      "Central Forest Park, one of the city's largest parks, is close by."
+    ]
   }
 ]
