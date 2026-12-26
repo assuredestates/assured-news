@@ -664,7 +664,7 @@ function articleHtml(row, banner = "", extra = {}) {
   const body = secs.map((s, i) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>${i === 2 && secs.length > 4 && kindOf(a) !== "company" ? MID_ASK : ""}`).join("");
   const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
   const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>${a.report || kindOf(a) !== "guide" ? "More to explore" : "Related guides"}</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
-  const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
+  const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${(a.sources || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
   const area = a.area || "Staffordshire and the Midlands", kind = kindOf(a);
   const parent = kind === "company" ? ["Our news", "/news/company"] : kind === "research" ? ["Research and data", "/news/research"] : ["Local guides", "/news/guides"];
   const kick = kind === "company" ? "Our news" : a.report ? a.category : kind === "research" ? "Research" : "Local guide";
