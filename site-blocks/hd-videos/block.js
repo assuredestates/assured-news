@@ -1,13 +1,11 @@
-// ==== HD videos (26 Dec 2026): every site video in 4K / 1080p / 720p, plus six more clips ====
+// ==== HD videos (26 Dec 2026): every site video in 4K / 1080p / 720p, plus one more clip ====
 // HV_ prefix. Wraps the handler above. Thanby sent the 4K originals of every clip ("here you go = all the 4k verisons").
 // 1. Swaps the files of the videos the Consultation (CV_), Site videos (VD_) and Commercial videos (VO_) blocks add:
 //    big high-resolution screens get the 4K file, phones a 720p file, everything else 1080p. Those blocks' own
 //    scripts still load and play them (they read the data-src of each <source>, which honours its media query).
-// 2. Adds six more silent auto-playing clips, with the same loading rules:
-//    /how-we-market: living room viewing beside "Once it is live"; aerial homes behind "Drone footage, if you want it".
+// 2. Adds more silent auto-playing clips, with the same loading rules. Thanby 26 Dec 2026 15:29: videos only in small spaces,
+//    so the big ones (living room, drone, the three /estate-agency steps) were taken out again; only this one stays:
 //    /instant-valuation: agent outside a house above "Get a figure you can rely on".
-//    /estate-agency: bungalow patio visit on step 1 "We come and see it"; viewing by the window on step 3 "Buyers come round";
-//    kitchen chat on step 4 "You pick the buyer".
 // Files: site-media/hd-videos/ at commit HV_SHA, served from /_hv/<first 7>/<name>-<2160|1080|720>.mp4 and <name>.jpg.
 // Wiring: the block above ends with `export default X;` -> change that line to `const HV_INNER_PREV = X;`, then paste
 // this block after it (it holds the only `export default`). Off switch: HV_ON = false (the 432p videos come back).
@@ -52,27 +50,9 @@ function hvSwapImg(h, start, endTag, name, cls) {
   return h;
 }
 const HV_PAGES = {
-  "/how-we-market": {
-    css: `.mk-ap .hv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%;display:block}
-.mk-air .hv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:900px){.mk-ap .hv-v{position:static;aspect-ratio:7/5;height:auto}.mk-air .hv-v{height:calc(100% - 100px)}}`,
-    edit(h) {
-      h = hvSwapImg(h, '<div class="mk-ap">', "</div>", "living-room-viewing");
-      return hvSwapImg(h, '<section class="mk-air"', '<div class="sx-in">', "aerial-homes");
-    }
-  },
   "/instant-valuation": {
     css: `.vw-in .hv-v{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}`,
     edit(h) { return hvSwapImg(h, '<figure class="vw-pic vw-in">', "</figure>", "agent-outside-property"); }
-  },
-  "/estate-agency": {
-    css: `.ea-ph .hv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
-@media (max-width:900px){.ea-ph .hv-v{position:static;height:auto;aspect-ratio:5/4}}`,
-    edit(h) {
-      h = hvSwapImg(h, '<div class="ea-p" id="step-1">', "</div>", "bungalow-patio");
-      h = hvSwapImg(h, '<div class="ea-p" id="step-3">', "</div>", "window-viewing");
-      return hvSwapImg(h, '<div class="ea-p" id="step-4">', "</div>", "kitchen-viewing");
-    }
   }
 };
 function hvHtml(h, path) {
@@ -122,7 +102,7 @@ const HV_INNER = {
     const res = await HV_INNER_PREV.fetch(request, env, ctx);
     if (!HV_ON || request.method !== "GET" || res.status !== 200) return res;
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    if (!(path in HV_PAGES) && !["/sell", "/buy", "/valuation", "/commercial", "/how-we-market-commercial"].includes(path)) return res;
+    if (!(path in HV_PAGES) && !["/sell", "/buy", "/valuation", "/commercial", "/how-we-market-commercial", "/how-we-market"].includes(path)) return res;
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
     try {
       const t = await res.text(), h = new Headers(res.headers); h.delete("content-length");

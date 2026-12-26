@@ -31,6 +31,9 @@ vs.forEach(function(v){io.observe(v);});})();</script>`;
 // Clip beside "What happens next" on /commercial. Was the floor plan clip; Thanby asked 26 Dec 2026 to swap it for something
 // that fits the steps (we visit, appraisal in writing, you decide), so it is now the arrival at an office building.
 const VO_HOW_CLIP = "office-entrance";
+// Thanby 26 Dec 2026: videos only in small spaces. The two full-width clips (walkthrough behind "One named person" on
+// /commercial, entrance on /how-we-market-commercial) are off, so the original photos show again.
+const VO_BIG = false;
 const VO_PAGES = {
   "/commercial": {
     css: `.sx-how .vo-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
@@ -46,7 +49,7 @@ const VO_PAGES = {
       if (a < 0 || b < 0 || end < 0 || b > end) return null;
       h = h.slice(0, a) + '<div class="vo-row"><figure class="vo-fig">' + voVideo(VO_HOW_CLIP) + '</figure>' + h.slice(a, b + 5) + "</div>" + h.slice(b + 5);
       const f = h.indexOf('<section class="sx-fri">');
-      if (f > 0) {
+      if (VO_BIG && f > 0) {
         const p0 = h.indexOf("<picture", f), p1 = h.indexOf("</picture>", p0), d = h.indexOf('<div class="sx-in">', f);
         if (p0 > 0 && p1 > p0 && p1 < d) h = h.slice(0, p0) + '<picture class="vo-pic">' + voVideo("office-walkthrough") + "</picture>" + h.slice(p1 + 10);
       }
@@ -56,6 +59,7 @@ const VO_PAGES = {
   "/how-we-market-commercial": {
     css: `.mc-fp .vo-v{display:block;width:100%;height:clamp(320px,36vw,600px);object-fit:cover;object-position:50% 40%}@media (max-width:900px){.mc-fp .vo-v{height:auto;aspect-ratio:16/9}}`,
     edit(h) {
+      if (!VO_BIG) return null;
       const s = h.indexOf('<div class="mc-fp">'); if (s < 0) return null;
       const p0 = h.indexOf("<picture", s), p1 = h.indexOf("</picture>", p0), e = h.indexOf("</div>", s);
       if (p0 < 0 || p1 < 0 || p1 > e) return null;
