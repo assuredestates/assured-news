@@ -32,12 +32,9 @@ const RPB_CSS = (() => {
     // Footer corner (Thanby, 24 Dec 2026: "says free everywhere", "free valuations needs to be the shiny thing"): no report
     // button there; Free valuation is the one big button, with a soft warm glint across it every few seconds.
     + N + ".aef-cta{display:grid!important;grid-template-columns:1fr;gap:10px;max-width:300px}" + N + ".aef-cta>a{width:auto!important;margin:0!important;justify-content:center;text-align:center;white-space:nowrap}"
-    + N + ".aef-cta .aef-val{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;height:60px!important;min-height:60px;box-sizing:border-box;font-size:19px!important;font-weight:700!important;background:linear-gradient(100deg,#F47B20,#FF9A45 50%,#F47B20)!important;box-shadow:0 6px 22px rgba(244,123,32,.32)}"
+    + N + ".aef-cta .aef-val{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;height:60px!important;min-height:60px;box-sizing:border-box;font-size:19px!important;font-weight:700!important;background:#F47B20!important;box-shadow:none!important;transition:background-color .2s ease}"
     + N + ".aef-cta .aef-val:hover{background:#E8690F!important}"
-    + N + ".aef-cta .aef-val::after{content:'';position:absolute;top:0;bottom:0;left:0;z-index:-1;width:32%;background:linear-gradient(100deg,transparent,rgba(255,236,214,.75),transparent);transform:translateX(-120%);animation:rpbShine 5s ease-in-out infinite;pointer-events:none}"
-    + "@keyframes rpbShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(340%)}}"
     + "@media(max-width:699px){" + N + ".aef-cta{max-width:none}}"
-    + "@media(prefers-reduced-motion:reduce){" + N + ".aef-cta .aef-val::after{animation:none;display:none}}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
 })();
 // Report banner on chosen pages (Thanby, 24 Dec 2026: "in other places", "updated weekly", "available to download anytime").
