@@ -28,8 +28,9 @@ if(still){v.removeAttribute("autoplay");v.preload="metadata";}v.load();play(v);}
 if(!("IntersectionObserver" in window)){vs.forEach(load);return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);if(v.paused)play(v);}else if(v.__vo&&!v.paused){v.pause();}});},{rootMargin:"300px 0px"});
 vs.forEach(function(v){io.observe(v);});})();</script>`;
-// Floor plan clip beside "What happens next" on /commercial: removed 26 Dec 2026 at Thanby's request ("get rid fo this video here").
-const VO_FLOOR_PLAN = false;
+// Clip beside "What happens next" on /commercial. Was the floor plan clip; Thanby asked 26 Dec 2026 to swap it for something
+// that fits the steps (we visit, appraisal in writing, you decide), so it is now the arrival at an office building.
+const VO_HOW_CLIP = "office-entrance";
 const VO_PAGES = {
   "/commercial": {
     css: `.sx-how .vo-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
@@ -43,7 +44,7 @@ const VO_PAGES = {
       const s = h.indexOf('<section class="sx-sec sx-how">'); if (s < 0) return null;
       const a = h.indexOf("<ol>", s), b = h.indexOf("</ol>", a), end = h.indexOf("</section>", s);
       if (a < 0 || b < 0 || end < 0 || b > end) return null;
-      if (VO_FLOOR_PLAN) h = h.slice(0, a) + '<div class="vo-row"><figure class="vo-fig">' + voVideo("office-floor-plan") + '</figure>' + h.slice(a, b + 5) + "</div>" + h.slice(b + 5);
+      h = h.slice(0, a) + '<div class="vo-row"><figure class="vo-fig">' + voVideo(VO_HOW_CLIP) + '</figure>' + h.slice(a, b + 5) + "</div>" + h.slice(b + 5);
       const f = h.indexOf('<section class="sx-fri">');
       if (f > 0) {
         const p0 = h.indexOf("<picture", f), p1 = h.indexOf("</picture>", p0), d = h.indexOf('<div class="sx-in">', f);
