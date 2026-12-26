@@ -1,0 +1,202 @@
+{
+  "slug": "nuneaton-and-rugby-house-prices-by-area",
+  "title": "Nuneaton and Rugby house prices by area: what homes sell for in 6 neighbourhoods",
+  "seo_title": "Nuneaton and Rugby house prices by area",
+  "description": "Typical prices paid in 6 neighbourhoods in and around Nuneaton and Rugby, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Nuneaton and Rugby",
+  "category": "Market update",
+  "keyword": "Nuneaton and Rugby house prices by area",
+  "summary": "House prices around Nuneaton and Rugby vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Villages around Rugby sold for £330,000, while in Stockingford and Camp Hill it was £220,000. Here are typical prices paid in 6 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£237,750",
+      "label": "Typical price paid in Nuneaton",
+      "note": "Median, year to October 2026, CV10 and CV11 postcodes"
+    },
+    {
+      "value": "£280,250",
+      "label": "Typical price paid in Rugby",
+      "note": "Median, year to October 2026, CV21, CV22 and CV23 postcodes"
+    },
+    {
+      "value": "£330,000",
+      "label": "Highest of the 6 areas: Villages around Rugby",
+      "note": "CV23"
+    },
+    {
+      "value": "£220,000",
+      "label": "Lowest of the 6 areas: Stockingford and Camp Hill",
+      "note": "CV10"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 6 neighbourhoods we track, the highest typical prices are in Villages around Rugby, Bilton and Cawston and Whitestone and St Nicolas Park. The lowest are in Bedworth, Hillmorton, Newbold and Brownsover and Stockingford and Camp Hill."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 6 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Villages around Rugby",
+                "CV23",
+                "£330,000",
+                "£241,500",
+                "£276,000",
+                "309"
+              ],
+              [
+                "Bilton and Cawston",
+                "CV22",
+                "£300,000",
+                "£236,750",
+                "£277,000",
+                "476"
+              ],
+              [
+                "Whitestone and St Nicolas Park",
+                "CV11",
+                "£277,000",
+                "£187,950",
+                "£249,000",
+                "435"
+              ],
+              [
+                "Bedworth",
+                "CV12",
+                "£245,048",
+                "£186,000",
+                "£236,000",
+                "344"
+              ],
+              [
+                "Hillmorton, Newbold and Brownsover",
+                "CV21",
+                "£230,000",
+                "£197,500",
+                "£271,000",
+                "426"
+              ],
+              [
+                "Stockingford and Camp Hill",
+                "CV10",
+                "£220,000",
+                "£180,000",
+                "£230,000",
+                "539"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Villages around Rugby](/house-prices/rugby)",
+            "[Bilton and Cawston](/estate-agents-bilton)",
+            "[Whitestone and St Nicolas Park](/estate-agents-whitestone)",
+            "[Bedworth](/estate-agents-bedworth)",
+            "[Hillmorton, Newbold and Brownsover](/estate-agents-hillmorton)",
+            "[Stockingford and Camp Hill](/estate-agents-stockingford)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Bilton, Cawston and the villages around Rugby have more detached houses; central Nuneaton, Bedworth and Stockingford have more terraces.",
+            "Transport. Rugby has fast trains to London in under an hour, which keeps prices higher; Nuneaton also has direct London trains.",
+            "Villages. The villages around Rugby carry a premium for countryside and larger plots.",
+            "New homes. Large new estates at Cawston, Houlton and around Nuneaton add newer, often larger, homes to the mix."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Nuneaton?",
+      "a": "The typical (median) price paid was £237,750 in the year to October 2026, from 974 sales (CV10 and CV11 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Rugby?",
+      "a": "The typical (median) price paid was £280,250 in the year to October 2026, from 1,211 sales (CV21, CV22 and CV23 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Nuneaton and Rugby?",
+      "a": "Of the 6 neighbourhoods we track, Villages around Rugby had the highest typical price at £330,000, followed by Bilton and Cawston and Whitestone and St Nicolas Park."
+    },
+    {
+      "q": "Where are the cheapest homes around Nuneaton and Rugby?",
+      "a": "The lowest typical prices were in Stockingford and Camp Hill, Hillmorton, Newbold and Brownsover and Bedworth. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Nuneaton house prices",
+      "href": "/house-prices/nuneaton"
+    },
+    {
+      "title": "Rugby house prices",
+      "href": "/house-prices/rugby"
+    },
+    {
+      "title": "Estate agents in Nuneaton",
+      "href": "/estate-agents-nuneaton"
+    },
+    {
+      "title": "Estate agents in Rugby",
+      "href": "/estate-agents-rugby"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

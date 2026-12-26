@@ -1,0 +1,211 @@
+{
+  "slug": "coventry-house-prices-by-area",
+  "title": "Coventry house prices by area: what homes sell for in 8 neighbourhoods",
+  "seo_title": "Coventry house prices by area",
+  "description": "Typical prices paid in 8 neighbourhoods in and around Coventry, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Coventry",
+  "category": "Market update",
+  "keyword": "Coventry house prices by area",
+  "summary": "House prices around Coventry vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Kenilworth sold for £373,000, while in Coventry city centre it was £155,500. Here are typical prices paid in 8 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£232,000",
+      "label": "Typical price paid in Coventry",
+      "note": "Median, year to October 2026, CV1, CV2, CV3, CV4, CV5 and CV6 postcodes"
+    },
+    {
+      "value": "£373,000",
+      "label": "Highest of the 8 areas: Kenilworth",
+      "note": "CV8"
+    },
+    {
+      "value": "£155,500",
+      "label": "Lowest of the 8 areas: Coventry city centre",
+      "note": "CV1"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 8 neighbourhoods we track, the highest typical prices are in Kenilworth, Keresley and Meriden and Cheylesmore and Binley. The lowest are in Wyken and Walsgrave, Foleshill and Radford and Coventry city centre."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 8 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Kenilworth",
+                "CV8",
+                "£373,000",
+                "£276,000",
+                "£382,500",
+                "447"
+              ],
+              [
+                "Keresley and Meriden",
+                "CV7",
+                "£322,250",
+                "£232,000",
+                "£250,000",
+                "341"
+              ],
+              [
+                "Cheylesmore and Binley",
+                "CV3",
+                "£258,000",
+                "£222,500",
+                "£287,500",
+                "605"
+              ],
+              [
+                "Earlsdon and Allesley",
+                "CV5",
+                "£255,500",
+                "£239,000",
+                "£297,500",
+                "558"
+              ],
+              [
+                "Tile Hill and Canley",
+                "CV4",
+                "£226,500",
+                "£210,000",
+                "£254,000",
+                "266"
+              ],
+              [
+                "Wyken and Walsgrave",
+                "CV2",
+                "£220,000",
+                "£212,000",
+                "£245,000",
+                "453"
+              ],
+              [
+                "Foleshill and Radford",
+                "CV6",
+                "£214,000",
+                "£205,000",
+                "£238,250",
+                "675"
+              ],
+              [
+                "Coventry city centre",
+                "CV1",
+                "£155,500",
+                "£168,000",
+                "Too few sales",
+                "86"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Kenilworth](/estate-agents-kenilworth)",
+            "[Keresley and Meriden](/house-prices/coventry)",
+            "[Cheylesmore and Binley](/estate-agents-cheylesmore)",
+            "[Earlsdon and Allesley](/estate-agents-earlsdon)",
+            "[Tile Hill and Canley](/estate-agents-tile-hill)",
+            "[Wyken and Walsgrave](/estate-agents-wyken)",
+            "[Foleshill and Radford](/estate-agents-foleshill)",
+            "[Coventry city centre](/house-prices/coventry)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Earlsdon, Styvechale and Kenilworth have more large semi-detached and detached houses; Foleshill, Radford and the city centre have more terraces and flats.",
+            "Villages and countryside. Kenilworth and the villages around Meriden carry a premium for green space and smaller supplies of homes.",
+            "Transport. Coventry station has fast trains to London and Birmingham, and the A45, A46 and M6 ring the city.",
+            "The universities. Streets near the University of Warwick and Coventry University see strong demand from landlords."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Coventry?",
+      "a": "The typical (median) price paid was £232,000 in the year to October 2026, from 2,643 sales (CV1, CV2, CV3, CV4, CV5 and CV6 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Coventry?",
+      "a": "Of the 8 neighbourhoods we track, Kenilworth had the highest typical price at £373,000, followed by Keresley and Meriden and Cheylesmore and Binley."
+    },
+    {
+      "q": "Where are the cheapest homes around Coventry?",
+      "a": "The lowest typical prices were in Coventry city centre, Foleshill and Radford and Wyken and Walsgrave. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Coventry house prices",
+      "href": "/house-prices/coventry"
+    },
+    {
+      "title": "Estate agents in Coventry",
+      "href": "/estate-agents-coventry"
+    },
+    {
+      "title": "Estate agents in Earlsdon and Allesley",
+      "href": "/estate-agents-earlsdon"
+    },
+    {
+      "title": "Estate agents in Kenilworth",
+      "href": "/estate-agents-kenilworth"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
