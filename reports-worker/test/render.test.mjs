@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import * as R from "../src/render.js";
 import worker from "../src/index.js";
 
@@ -22,7 +22,7 @@ const SHELL = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><ti
 
 const index = read("index.json");
 const pages = [hubPage(index), ...index.towns.map((t) => townPage(read(`town/${t.slug}.json`), index)), ...index.districts.map((d) => districtPage(read(`district/${d.d}.json`), index)), ...index.towns.map((t) => valuationPage(read(`town/${t.slug}.json`), index)), ...index.towns.map((t) => sellFastPage(read(`town/${t.slug}.json`), index)), ...index.towns.filter((t) => t.slug !== "solihull").map((t) => feesPage(read(`town/${t.slug}.json`), index)),
-  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), probatePage(index), sellAuctionPage(index), ...[...CASH_TOWNS].map((s) => cashPage(read(`town/${s}.json`), index)), ...[...LIST_TOWNS].map((s) => listPage(read(`town/${s}.json`), index))];
+  ...index.places.map((x) => placePage(read(`place/${x.slug}.json`), index)), ...index.places.filter((x) => x.ap).map((x) => auctionPlacePage(read(`place/${x.slug}.json`), index)), probatePage(index), sellAuctionPage(index), ...[...CASH_TOWNS].map((s) => cashPage(read(`town/${s}.json`), index)), ...[...LIST_TOWNS].map((s) => listPage(read(`town/${s}.json`), index))];
 const streets = read("street/index.json");
 const streetPages = Object.keys(streets).flatMap((d) => { const sd = read(`street/${d}.json`); return streets[d].map((u) => streetPage(sd, u, index)); });
 const nReports = pages.length;
@@ -33,7 +33,7 @@ const isPlace = (p) => index.places.some((x) => p.path === "/estate-agents-" + x
 const mainSite = new Set(index.towns.flatMap((t) => ["/estate-agents-" + t.slug, "/property-auction-" + t.slug]));
 
 test("there is a page for the hub, every town (report and valuation), every postcode, every neighbourhood and probate valuations", () => {
-  assert.equal(nReports, 1 + 4 * index.towns.length - 1 + index.districts.length + index.places.length + 2 + CASH_TOWNS.size + LIST_TOWNS.size);   // + fees pages (not Solihull, which has its own guide) + probate valuation + selling at auction
+  assert.equal(nReports, 1 + 4 * index.towns.length - 1 + index.districts.length + index.places.length + index.places.filter((x) => x.ap).length + 2 + CASH_TOWNS.size + LIST_TOWNS.size);   // + fees pages (not Solihull, which has its own guide) + probate valuation + selling at auction
   assert.equal(streetPages.length, index.street_pages);
   assert.ok(streetPages.length >= 1000);
   assert.ok(index.places.length >= 10);
@@ -390,10 +390,11 @@ test("Worcestershire and Shropshire reports use their own photos and never link 
   assert.equal(pxKey("", "TF9"), "sh");
   assert.equal(pxKey("", "DY14"), "sh");
   assert.equal(pxKey("", "DY1"), "wm");
-  assert.equal(agentsUrl("worcester"), "/estate-agency");
+  // Since 25 Dec 2026 Worcester has its own agency page (served here), so the report links to it.
+  assert.equal(agentsUrl("worcester"), "/estate-agents-worcester");
   assert.equal(agentsUrl("stoke-on-trent"), "/estate-agents-stoke-on-trent");
   const t = read("town/worcester.json");
   const p = townPage(t, index);
-  assert.ok(p.main.includes('href="/estate-agency"') && !p.main.includes('href="/estate-agents-worcester"'));
-  assert.ok(!valuationPage(t, index).main.includes('href="/estate-agents-worcester"'));
+  assert.ok(p.main.includes('href="/estate-agents-worcester"') && p.main.includes('href="/property-auction-worcester"'));
+  assert.ok(index.places.some((x) => x.slug === "worcester" && x.ap), "the page it links to exists");
 });

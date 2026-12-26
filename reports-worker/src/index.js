@@ -25,7 +25,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
@@ -248,8 +248,9 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
+    const aucPl = /^\/property-auction-[a-z0-9-]+\/?$/i.test(raw);   // ours only when a place in the index has "ap" (Worcestershire, Shropshire)
     const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) ||
-      agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
+      agents || aucPl || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
 
@@ -265,11 +266,11 @@ export default {
       mlLast = Date.now();
       ctx.waitUntil(monthlyRun(env, origin(env, req), mlLast).catch((e) => console.log("monthly run fail", String(e))));
     }
-    if (agents) {
+    if (agents || aucPl) {
       // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
       // unless the index is at hand and lists the place, the request goes to the main site untouched.
       let known = false, blind = false;
-      try { known = ((await data(env, "index.json")).places || []).some((x) => "/estate-agents-" + x.slug === p); } catch (e) { blind = true; console.log("index fail", String(e)); }
+      try { known = ((await data(env, "index.json")).places || []).some((x) => (agents ? "/estate-agents-" + x.slug === p : x.ap && "/property-auction-" + x.slug === p)); } catch (e) { blind = true; console.log("index fail", String(e)); }
       if (!known) {
         const r = await pass();
         // With no index we cannot tell a neighbourhood page from a mistyped address, so "not found" from the main
@@ -286,12 +287,15 @@ export default {
       const index = await data(env, "index.json");
       if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
       if (p === "/sell-at-auction") return respond(env, req, sellAuctionPage(index, base));
-      if (agents) {
-        const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
+      if (agents || aucPl) {
+        const pl = await data(env, `place/${p.slice((agents ? "/estate-agents-" : "/property-auction-").length)}.json`);
+        if (aucPl) return respond(env, req, auctionPlacePage(pl, index, base, {}));
         const has = new Set(index.districts.map((d) => d.d));
-        const st = {}, ds = pl.districts.filter((d) => has.has(d));
+        // Live and local figures: only the first postcode is shown, so only that one is looked up (a county page
+        // shows none, which keeps PropertyData credits for the pages that use them).
+        const st = {}, ds = pl.county ? [] : pl.districts.filter((d) => has.has(d)).slice(0, 1);
         const live = await market(env, ctx, req, ds, false, st);
-        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: { slug: pl.slug, streets: pl.streets } }, st);
+        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: pl.county ? null : { slug: pl.slug, streets: pl.streets } }, st);
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
