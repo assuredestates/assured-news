@@ -1911,7 +1911,8 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     (index.towns.some((t) => t.slug === p.slug) ? `<a href="${townUrl(p.slug)}">${esc(name)} house prices</a><a href="${fastUrl(p.slug)}">Sell my house fast in ${esc(name)}</a>` : `<a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a><a href="${fastUrl(par.slug)}">Sell my house fast in ${esc(par.name)}</a>`) + `</div>`;
 
   const h1 = p.h1 || `Estate agents in ${p.full}`;
-  const title = [h1 + ": clear fees, no sale no fee", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
+  // Valuation searches ("house valuation hanley", "value my property edgbaston") are what people type for these places.
+  const title = [h1 + ": free house valuation", `Estate agents in ${name}: free house valuation`, h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp(p.med)} in the year to ${month}.`;
   const descFull = descLead + " Free written valuation within 72 hours of our visit, no sale no fee.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, no sale no fee.", 158);
