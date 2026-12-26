@@ -9,6 +9,9 @@ import { fileURLToPath } from "node:url";
 import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, editorialPage, siteMapPage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import * as R from "../src/render.js";
 import worker from "../src/index.js";
+import { CHARTS_V2 } from "../src/charts2.js";
+// These tests read the markup of the old charts; test/charts2.test.mjs and test/charts2-pages.test.mjs cover the new ones.
+const OLD_CHARTS = { skip: CHARTS_V2 && "the new charts are on" };
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "..", "..", "site-data", "reports");
@@ -63,7 +66,7 @@ test("every page is complete and tidy", () => {
     if (where === "/sell-at-auction") assert.ok(p.main.includes('href="/auctions/appraisal"') && p.main.includes('href="tel:'), where + ": ways to enquire");
     else if (!["/how-we-write-our-guides", "/site-map"].includes(where)) assert.ok(p.main.includes('href="/sell#form"') && p.main.includes('href="/instant-valuation"'), where + ": ways to enquire");
     for (const m of p.main.matchAll(/href="(\/(?:house-prices|market-reports|house-valuation-|estate-agents-|property-auction-|probate-valuation)[^"#]*)/g)) assert.ok(known.has(m[1]) || mainSite.has(m[1]), where + ": link to a page that exists: " + m[1]);
-    for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
+    for (const m of p.main.matchAll(/href="#([^"]+)"/g)) assert.ok(m[1] === "gf" /* the main site adds its valuation form, id gf, to every page */ || p.main.includes(`id="${m[1]}"`), where + ": jump link has a target: " + m[1]);
     const ids = [...p.main.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, where + ": ids are unique");
     const ld = JSON.parse(JSON.stringify(p.ld));
@@ -145,7 +148,7 @@ test("estate agent fees pages work out the fees on the local middle price", () =
   assert.doesNotMatch(p.main, /no tie-in|no withdrawal fee|buyers pay nothing/i);
 });
 
-test("estate agent fees pages open with the town's photo and chart our fee against generic options", () => {
+test("estate agent fees pages open with the town's photo and chart our fee against generic options", OLD_CHARTS, () => {
   const r10 = (x) => Math.round(x / 10) * 10;
   for (const x of index.towns.filter((x) => x.slug !== "solihull")) {
     const t = read(`town/${x.slug}.json`), p = feesPage(t, index);
@@ -162,7 +165,7 @@ test("estate agent fees pages open with the town's photo and chart our fee again
   assert.ok(feesPage(read("town/burton-upon-trent.json"), index).main.includes('class="px-hero px-k-rep px-nop">'), "no photo where the town has none of its own");
 });
 
-test("the hub opens with a price chart and town cards, with the postcodes in one closed section", () => {
+test("the hub opens with a price chart and town cards, with the postcodes in one closed section", OLD_CHARTS, () => {
   const p = hubPage(index), towns = index.towns.filter((t) => !t.county);
   const chart = p.main.match(/<figure class="rp-viz rp-tw">[\s\S]*?<\/figure>/)[0];
   assert.equal((chart.match(/<div class="rp-tw-r">/g) || []).length, towns.length, "one bar per town");

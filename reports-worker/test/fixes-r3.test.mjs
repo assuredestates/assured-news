@@ -6,6 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { townPage, districtPage, streetPage, sellFastPage, feesPage, placePage, hubPage, cashPage, listPage, valuationPage, CSS, domAcross } from "../src/render.js";
+import { CHARTS_V2 } from "../src/charts2.js";
+// These tests read the markup of the old charts; test/charts2.test.mjs and test/charts2-pages.test.mjs cover the new ones.
+const OLD_CHARTS = { skip: CHARTS_V2 && "the new charts are on" };
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(here, "..", "..", "site-data", "reports", f), "utf8"));
@@ -96,7 +99,7 @@ test("reports#3: the asking-price count is labelled as its own sample, not as th
   assert.ok(m.includes("The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale."));
 });
 
-test("reports#5 and #19: the sell-fast chart is quickest first, says when it shows only the quickest, and skips postcodes with no count", () => {
+test("reports#5 and #19: the sell-fast chart is quickest first, says when it shows only the quickest, and skips postcodes with no count", OLD_CHARTS, () => {
   const t = T("birmingham");
   const core = t.dists.filter((d) => d.core).map((d) => d.d);
   const live = Object.fromEntries(core.map((D, i) => [D, S({ fs: 20 + i, so: 3, sp: 10, dom: 200 - i * 3 })]));
@@ -116,7 +119,7 @@ test("reports#5 and #19: the sell-fast chart is quickest first, says when it sho
 const bars = (m) => [...m.split('id="trend"')[1].split("</h2>")[1].split(/<h2 /)[0].matchAll(/<div class="rp-bar( rp-part)?"[^>]*><i style="height:(\d+)%"><\/i><b[^>]*>[^<]*<\/b><span>(Q\d) <small>(\d{4})<\/small>/g)].map((x) => [`${x[3]} ${x[4]}`, +x[2], !!x[1]]);
 const median = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
 
-test("reports#6: a latest quarter with too few sales is left out of the chart and its scale, and the text says why", () => {
+test("reports#6: a latest quarter with too few sales is left out of the chart and its scale, and the text says why", OLD_CHARTS, () => {
   const cases = [["place/endon.json", (o) => placePage(o, index)], ["town/lichfield.json", (o) => townPage(o, index)], ["district/WS13.json", (o) => districtPage(o, index)],
     ["district/DE15.json", (o) => districtPage(o, index)], ["district/B60.json", (o) => districtPage(o, index)], ["town/birmingham.json", (o) => townPage(o, index)]];
   for (const [f, page] of cases) {
@@ -132,7 +135,7 @@ test("reports#6: a latest quarter with too few sales is left out of the chart an
   assert.ok(!townPage(T("lichfield"), index).main.includes("£440k"));
 });
 
-test("reports#6: a part quarter with enough sales shows striped with its count, and never sets the scale", () => {
+test("reports#6: a part quarter with enough sales shows striped with its count, and never sets the scale", OLD_CHARTS, () => {
   const o = read("town/lichfield.json"), full = o.quarters.filter((q) => !q.part), top = Math.max(...full.map((q) => q.med));
   const typical = median(full.map((q) => q.n));
   for (const [n, med] of [[Math.ceil(typical / 2), top + 90000], [typical, top - 50000], [Math.ceil(typical / 2) - 1, top]]) {
@@ -241,7 +244,7 @@ test("fee pages never write '+ VAT' (brief: fees include VAT), and phone second 
   assert.ok(CSS.includes(".rp .rp-tb.rp-l2 th,.rp .rp-tb.rp-l2 td{padding-left:8px;padding-right:8px}"));
 });
 
-test("reports#5: the sell-fast chart note is small print, and screen readers hear that it shows only the quickest", () => {
+test("reports#5: the sell-fast chart note is small print, and screen readers hear that it shows only the quickest", OLD_CHARTS, () => {
   assert.ok(CSS.includes(".rp .rp-viz p.rp-vs{font-size:13.5px;line-height:1.5;color:#56606A}"), "beats the 17px paragraph rule");
   const t = T("birmingham");
   const live = Object.fromEntries(t.dists.filter((d) => d.core).map((d, i) => [d.d, S({ fs: 20 + i, so: 3, sp: 10, dom: 200 - i * 3 })]));
@@ -255,7 +258,7 @@ test("phone card labels are dark enough to read (4.5:1 on white)", () => {
   assert.ok(!/td\[data-l\]:before\{[^}]*#8E96A0|rp-l2 td\.rp-h:before\{[^}]*#8E96A0/.test(CSS));
 });
 
-test("reports#7 (same bug in our charts): one sale is 'sale', not 'sales'", () => {
+test("reports#7 (same bug in our charts): one sale is 'sale', not 'sales'", OLD_CHARTS, () => {
   const sd = read("street/B10.json");
   const m = streetPage(sd, "heather-road", index).main;
   assert.ok(m.includes('title="Semi-detached: £226,000 from 1 sale"'));

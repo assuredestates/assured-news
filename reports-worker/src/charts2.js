@@ -1,5 +1,5 @@
 // Charts, version 2 (round 3, 23 Dec 2026): livelier charts for the report pages, shown to the owner as pictures first.
-// Everything here is behind one switch. With CHARTS_V2 = false the pages are exactly as before (render.js calls
+// Everything here is behind one switch. With CHARTS_V2 = true the pages are exactly as before (render.js calls
 // nothing in this file and C2_HEAD is empty); set it to true to switch every report chart over at once.
 //
 // The chart system (site-blocks/chart-lift/BRIEF.md): steel blue #2F6FA0 for one series, grey #B8C2CC for "the
@@ -10,7 +10,7 @@
 // Motion: bars grow and lines draw in once, when a chart scrolls into view (IntersectionObserver), and headline
 // numbers count up. The HTML already shows the final values, so a page without JavaScript loses nothing, and there
 // is no motion at all for visitors who ask for reduced motion.
-export const CHARTS_V2 = false;
+export const CHARTS_V2 = true;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -74,9 +74,30 @@ function niceScale(vals) {
   }
   return { lo: 0, hi: Math.ceil(mx / 1e6) * 1e6 || 1, st: 1e6 };
 }
+// Where the end figure's box goes: the nearest height, above or below its point, at which the box clears every marker
+// and the line itself, for a range of plot widths (so it holds on any phone, or any computer width). Falls back to
+// clearing the markers only. Returns the distance from the top of the plot in px. pts: [{ x, y }] in %, e = the end point.
+function endTop(pts, e, H, widths, bw, bh) {
+  const right = e.x > 45, free = (top, lines) => widths.every((W) => {
+    const px = pts.map((p) => [p.x / 100 * W, p.y / 100 * H]), ex = e.x / 100 * W;
+    const l = right ? ex + 10 - bw : ex - 10, hit = (x, y, m) => x > l - m && x < l + bw + m && y > top - m && y < top + bh + m;
+    if (px.some(([x, y]) => hit(x, y, 9))) return false;
+    if (lines) for (let i = 1; i < px.length; i++) for (let k = 1; k < 24; k++) {
+      const f = k / 24; if (hit(px[i - 1][0] + (px[i][0] - px[i - 1][0]) * f, px[i - 1][1] + (px[i][1] - px[i - 1][1]) * f, 2)) return false;
+    }
+    return true;
+  });
+  const y = e.y / 100 * H, tops = [];
+  for (let q = 0; q <= H - bh; q += 2) tops.push(q);
+  tops.sort((a, b) => Math.abs(a + bh / 2 - y) - Math.abs(b + bh / 2 - y));
+  const best = tops.find((q) => free(q, true));
+  // Close to its point matters more than clearing the line: the box is opaque, so a line may pass behind it.
+  return best != null && Math.abs(best + bh / 2 - y) <= 46 ? best : tops.find((q) => free(q, false)) ?? 0;
+}
+// A point may carry at (its place on a calendar, 0 = the first): years with too few sales then keep their gap.
 function lineChart(pts, o = {}) {
-  const n = pts.length, { lo, hi, st } = niceScale(pts.filter((p) => o.partScale || !p.part).map((p) => p.v));
-  const X = (i) => ((i + 0.5) / n) * 100, Y = (v) => Math.min(100, Math.max(0, ((hi - v) / (hi - lo)) * 100));
+  const at = pts.map((p, i) => p.at ?? i), n = Math.max(...at) + 1, { lo, hi, st } = niceScale(pts.filter((p) => o.partScale || !p.part).map((p) => p.v));
+  const X = (i) => ((at[i] + 0.5) / n) * 100, Y = (v) => Math.min(100, Math.max(0, ((hi - v) / (hi - lo)) * 100));
   const off = pts.find((p) => p.part && (p.v > hi || p.v < lo));
   const full = pts.filter((p) => !p.part), lastFull = full.length - 1, partIdx = pts.findIndex((p) => p.part);
   const xy = (p, i) => `${(X(i) * 10).toFixed(1)},${Y(p.v).toFixed(2)}`;
@@ -86,18 +107,19 @@ function lineChart(pts, o = {}) {
   let grid = "";
   for (let v = lo; v <= hi + 0.5; v += st) grid += `<span class="c2-g" style="top:${Y(v).toFixed(2)}%"><em>${v ? gbpK(v) : "0"}</em></span>`;
   const end = full[lastFull], ex = X(lastFull), ey = Y(end.v);
-  const nextUp = partIdx > lastFull && pts[partIdx].v > end.v;
-  const endCls = (ex > 78 ? " c2-er" : ex < 22 ? " c2-el" : "") + (ey < 26 || (nextUp && ey < 84) ? " c2-eb" : "");
+  const spots = pts.map((p, i) => ({ x: X(i), y: Y(p.v) })), here = { x: ex, y: ey };
+  const top1 = endTop(spots, here, o.short ? 170 : 210, [440, 520, 600, 680, 760], 82, 23), top2 = endTop(spots, here, o.short ? 150 : 180, [222, 238, 254, 270, 290], 76, 22);
   // The highest and lowest full points are named in the list under the chart, but only when there is no tie.
   const vs = full.map((p) => p.v), top = Math.max(...vs), bot = Math.min(...vs);
   const tag = (p) => (p.part || full.length < 3 ? "" : p.v === top && vs.filter((v) => v === top).length === 1 ? "<i>High</i>" : p.v === bot && vs.filter((v) => v === bot).length === 1 ? "<i>Low</i>" : "");
   const html = `<div class="c2-lc${o.cls ? " " + o.cls : ""}" role="img" aria-label="${esc(o.label || "")}"><div class="c2-pl">${grid}<div class="c2-w">` +
     `<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="c2-ar2" d="${area}"/><path class="c2-ln" d="${line}"/>${dash}</svg>` +
     pts.map((p, i) => `<span class="c2-pt${p.part ? " c2-pp" + (p === off ? (p.v > hi ? " c2-po u" : " c2-po d") : "") : i === lastFull ? " c2-pe" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(p.v).toFixed(2)}%"></span>`).join("") +
-    `<span class="c2-end${endCls}" style="left:${ex.toFixed(2)}%;top:${ey.toFixed(2)}%">${gbp(end.v)}</span></div>` +
-    pts.map((p, i) => `<span class="c2-hit" style="left:${(i / n * 100).toFixed(2)}%;width:${(100 / n).toFixed(2)}%" data-t="${esc(p.t)}"></span>`).join("") +
+    `<span class="c2-end${ex > 45 ? "" : " c2-el"}" style="left:${ex.toFixed(2)}%;--t:${top1}px;--tm:${top2}px">${gbp(end.v)}</span></div>` +
+    pts.map((p, i) => `<span class="c2-hit" style="left:${(at[i] / n * 100).toFixed(2)}%;width:${(100 / n).toFixed(2)}%" data-t="${esc(p.t)}"></span>`).join("") +
     `</div><ol class="c2-x" style="grid-template-columns:repeat(${n},minmax(0,1fr))">` +
-    pts.map((p) => `<li${p.part ? ' class="c2-xp"' : ""}><span>${esc(p.x)}${p.x2 ? ` <small>${esc(p.x2)}</small>` : ""}</span><b>${gbpK(p.v)}</b>${p.part ? "<i>so far</i>" : tag(p)}</li>`).join("") + `</ol></div>`;
+    Array.from({ length: n }, (_, k) => { const p = pts[at.indexOf(k)]; if (!p) return `<li><span>${esc(o.slot ? o.slot(k) : "")}</span><b>\u2013</b></li>`;
+      return `<li${p.part ? ' class="c2-xp"' : ""}><span>${esc(p.x)}${p.x2 ? ` <small>${esc(p.x2)}</small>` : ""}</span><b>${gbpK(p.v).replace("\u00a3", "<em>\u00a3</em>")}</b>${p.part ? "<i>so far</i>" : tag(p)}</li>`; }).join("") + `</ol></div>`;
   return { html, lo, off };
 }
 const scaleNote = (lc, what) => (lc.lo > 0 ? ` The price scale starts at ${gbp(lc.lo)}, not at zero, so the changes are easier to see.` : "") +
@@ -115,8 +137,10 @@ export function trendSection(x) {
   const c = o.chg;
   const big = c == null ? "" : arrow(c) + countUp(c === 0 ? "0.0%" : signed(c), Math.abs(c), 1, c > 0 ? "+" : c < 0 ? "\u2212" : "", "%");
   const words = c == null ? "" : `${c === 0 ? "no change" : c > 0 ? "up" : "down"} in a year: ${gbp(o.med)} in the 12 months to ${monthOf(o.latest)}, against ${gbp(o.prev)} in the 12 months before.`;
+  const tied = shown.filter((q) => !q.part && q.med === hi.med).map((q) => `Q${q.q} ${q.y}`);
+  const peak = tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied[tied.length - 1]} were the joint highest full quarters` : `The highest full quarter was Q${hi.q} ${hi.y}`;
   return `<h2 id="trend">How ${esc(place)} prices have moved</h2>
-<p>The middle sold price in each three months. The highest full quarter was Q${hi.q} ${hi.y}, at ${gbp(hi.med)}.${(note || "").replace("The striped bar is", "The dashed end of the line is")}</p>
+<p>The middle sold price in each three months. ${peak}, at ${gbp(hi.med)}.${(note || "").replace("The striped bar is", "The dashed end of the line is")}</p>
 <figure class="rp-viz c2 c2-tr">${head("Middle sold price, quarter by quarter", big, words)}${lc.html}` +
     `<p class="rp-vs">Each point is the middle price of the homes sold in those three months.${shown.some((q) => q.part) ? (lc.off ? " The dashed line runs to a quarter still filling up; the arrow on the edge marks it." : " The hollow point on the dashed line is a quarter still filling up.") : ""}${scaleNote(lc, (shown.find((q) => q.part) ? `Q${shown.find((q) => q.part).q} ${shown.find((q) => q.part).y}` : ""))}</p></figure>`;
 }
@@ -133,14 +157,23 @@ export function typeChart(rows, place) {
 }
 
 // ---------- change in a year by postcode, rises and falls either side of zero ----------
-export function changeChart(dists, name, link) {
+// The headline counts the larger side (never "0 rose"), then the other side and any that stayed level.
+function moved(up, down, lvl, of) {
+  const lead = up >= down && up ? [up, "rose"] : down ? [down, "fell"] : [lvl, "stayed level"], rest = [];
+  if (lead[1] !== "rose" && up) rest.push(`${num(up)} rose`);
+  if (lead[1] !== "fell" && down) rest.push(`${num(down)} fell`);
+  if (lead[1] !== "stayed level" && lvl) rest.push(`${num(lvl)} stayed level`);
+  return [countUp(num(lead[0]), lead[0]), `${of} ${lead[1]} in a year${rest.length ? `; ${rest.join(" and ")}` : ""}.`];
+}
+// swingNote = render.js's sentence on very big moves, shown when a postcode on the chart moved 10% or more.
+export function changeChart(dists, name, link, swingNote = "") {
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
   if (rows.length < 3) return "";
   const show = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
   const up = rows.filter((d) => d.chg > 0).length, down = rows.filter((d) => d.chg < 0).length;
-  const words = `of ${rows.length === dists.length ? `${name}'s ${rows.length} postcodes` : `the ${rows.length} ${name} postcodes with sales in both years`} rose in a year${down ? `, and ${num(down)} fell` : ""}${rows.length - up - down ? `; ${num(rows.length - up - down)} stayed level` : ""}.`;
-  return `<figure class="rp-viz c2 c2-chg">${head("Change in a year by postcode", countUp(num(up), up), esc(words))}` +
-    `<p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}</p>` +
+  const [big, words] = moved(up, down, rows.length - up - down, `of the ${rows.length} ${name} postcodes with figures for both years`);
+  return `<figure class="rp-viz c2 c2-chg">${head("Change in a year by postcode", big, esc(words))}` +
+    `<p class="rp-vs">Bars to the right rose, bars to the left fell.${rows.length > 14 ? " The seven biggest rises and the seven biggest falls." : ""}${swingNote && show.some((d) => Math.abs(d.chg) >= 10) ? " " + swingNote : ""}</p>` +
     diverge(show.map((d) => ({ l: link(d), sub: plural(d.n, "sale", "sales"), c: d.chg, t: `${d.d} ${d.name}: ${signed(d.chg)}, middle price ${gbp(d.med)} from ${plural(d.n, "sale", "sales")}` }))) + `</figure>`;
 }
 
@@ -166,10 +199,11 @@ export function streetVsArea(caption, rows) {
 // A street year by year: a short price line; this year, still filling up, is the dashed end. rows: [label, value, text, sales]
 export function streetYears(caption, rows) {
   if (rows.length < 2) return "";
+  const y0 = parseInt(rows[0][0], 10);
   const pts = rows.map((r) => { const part = / so far$/.test(r[0]), y = r[0].replace(/ so far$/, "");
-    return { x: y, x2: "", v: r[1], part, t: `${r[0]}: ${r[2]} from ${r[3]}` }; });
-  const lc = lineChart(pts, { label: caption + ": " + rows.map((r) => `${r[0]} ${r[2]} (${r[3]})`).join(", "), cls: "c2-short", partScale: true });
-  return `<figure class="rp-viz c2 c2-yr">${head(esc(caption))}${lc.html}<p class="rp-vs">Each point is the middle price of that year's sales; the number of sales is in the table.${pts.some((p) => p.part) ? " This year is still filling up, so its point is hollow." : ""}${scaleNote(lc, (pts.find((p) => p.part) || {}).x || "")}</p></figure>`;
+    return { x: y, x2: "", at: +y - y0, v: r[1], part, t: `${r[0]}: ${r[2]} from ${r[3]}` }; });
+  const lc = lineChart(pts, { label: caption + ": " + rows.map((r) => `${r[0]} ${r[2]} (${r[3]})`).join(", "), cls: "c2-short", short: true, slot: (k) => String(y0 + k), partScale: true });
+  return `<figure class="rp-viz c2 c2-yr">${head(esc(caption))}${lc.html}<p class="rp-vs">Each point is the middle price of that year's sales; the number of sales is in the table.${pts.some((p) => p.part) ? " This year is still filling up, so its point is hollow." : ""}${pts.some((p, i) => i && p.at - pts[i - 1].at > 1) ? " A dash marks a year with too few sales for a fair figure." : ""}${scaleNote(lc, (pts.find((p) => p.part) || {}).x || "")}</p></figure>`;
 }
 // Middle time on the market by postcode, quickest first, with the figure for the whole town as a dashed line.
 // rows: [postcode, days, text, area]; da = render.js domAcross(); inName = "in Birmingham" or "across Staffordshire"
@@ -179,7 +213,7 @@ export function fastBars(caption, rows, hue, what, note, da, inName) {
   const word = da.dn === 1 ? "Middle" : "Typical";
   return `<figure class="rp-viz c2 c2-fast">${head("Time on the market for homes still for sale",
     countUp(plural(da.dom, "day", "days"), da.dom, 0, "", da.dom === 1 ? " day" : " days"),
-    da.dn === 1 ? `the middle time on the market ${esc(inName)}.` : `a typical time on the market ${esc(inName)}, across ${da.dn} postcodes, weighted by how many homes each has for sale.`)}` +
+    da.dn === 1 ? `the middle time on the market ${esc(inName)}.` : `a typical time on the market ${esc(inName)}, from ${da.dn} postcodes, weighted by how many homes each has for sale.`)}` +
     (note ? `<p class="rp-vs">${esc(note)}</p>` : "") +
     bars(rows.map((r, i) => ({ l: esc(r[0]), sub: esc(r[3] || ""), v: r[1], txt: esc(r[2]), c: i ? BLUE : "#24557C", hl: !i, t: `${r[0]} ${r[3] || ""}: ${r[2]}` })),
       { max, ref: { v: da.dom, label: `${word} ${esc(inName)}: ${plural(da.dom, "day", "days")}` } }) + `</figure>`;
@@ -203,9 +237,9 @@ export function feeChart(name, M, rows) {
   const label = `What a seller pays on a ${gbp(M)} home ${name}, including VAT: Assured Estates at 1.2% ${gbp(ours)}; a typical high-street agent at 1.5% ${gbp(typ)}; ${gbp(save)} less with us`;
   return `<figure class="rp-viz c2 c2-fee" aria-label="${esc(label)}">${head(`What a seller pays on a ${gbp(M)} home`, countUp(gbp(save), save, 0, "\u00a3"),
     `less with us than with a typical high-street agent at 1.5%, on a home at the middle sold price ${esc(name)}.`)}` +
-    bars([{ l: "Assured Estates", sub: "1.2% including VAT, no sale no fee", v: ours, txt: gbp(ours), c: BLUE, hl: true, t: `Assured Estates: ${gbp(ours)} (1.2% including VAT)` },
+    bars([{ l: "Assured Estates", sub: "1.2% including VAT", v: ours, txt: gbp(ours), c: BLUE, hl: true, t: `Assured Estates: ${gbp(ours)} (1.2% including VAT)` },
       { l: "Typical high-street agent", sub: "1.5% including VAT", v: typ, txt: gbp(typ), c: GREY, t: `Typical high-street agent: ${gbp(typ)} (1.5% including VAT)` }], { max: typ, cls: "c2-hero" }) +
-    `<p class="rp-vs">All figures include VAT. 1.5% is the middle of the 1.2% to 1.8% most high-street agents charge. The table below has every way to sell, with its range.</p></figure>`;
+    `<p class="rp-vs">All figures include VAT. 1.5% is the middle of the 1.2% to 1.8% most high-street agents charge. The table below has every way to sell, with its range. Where a table further down gives 1.8%, that is the top of the range.</p></figure>`;
 }
 
 // ---------- the hub: middle price by town, then the change in a year by town ----------
@@ -223,13 +257,13 @@ export function townChart(towns, month) {
     (up.length ? ` ${esc(ch[0].name)} rose most, ${signed(ch[0].chg)}.` : "") + (down.length ? ` ${esc(ch[ch.length - 1].name)} fell most, ${signed(ch[ch.length - 1].chg)}.` : "");
   return price + `<h3 id="change">Change in a year by town</h3>
 <p>The middle sold price in the 12 months to ${month}, against the 12 months before. ${say}</p>` +
-    `<figure class="rp-viz c2 c2-chg">${head("Change in a year by town", countUp(num(up.length), up.length), `of the ${ch.length} towns rose${down.length ? `, ${num(down.length)} fell` : ""}.`)}` +
+    `<figure class="rp-viz c2 c2-chg">${head("Change in a year by town", ...moved(up.length, down.length, lvl, `of the ${ch.length} towns`))}` +
     `<p class="rp-vs">Bars to the right rose, bars to the left fell. Under each town, its sales in the latest 12 months.</p>` +
     diverge(ch.map((t) => ({ l: `<a href="/house-prices/${esc(t.slug)}">${esc(t.name)}</a>`, sub: plural(t.n, "sale", "sales"), c: t.chg, t: `${t.name}: ${signed(t.chg)}, middle price ${gbp(t.med)} from ${plural(t.n, "sale", "sales")}` })), "c2-dvgw") + `</figure>`;
 }
 
 // ---------- styles and the small script, added once to every report page when the switch is on ----------
-const SERIF = 'var(--serif,"Gilda Display",Georgia,serif)';
+const SERIF = 'Fraunces,"Gilda Display",Georgia,serif';
 const CSS = `<style id="c2-css">
 .rp .c2{margin:18px 0 16px;padding:20px 22px 16px;background:#fff;border:1px solid #D8DDE2;border-radius:0;color:#1E2328}
 .rp .c2 figcaption.c2-k{margin:0 0 8px;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#56606A}
@@ -273,16 +307,15 @@ const CSS = `<style id="c2-css">
 .c2-w{position:absolute;inset:0}
 .c2-w svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .c2-ar2{fill:${BLUE};fill-opacity:.1;stroke:none}
-.c2-ln{fill:none;stroke:${BLUE};stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.c2-ln{fill:none;stroke:${BLUE};stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .c2-dsh{stroke-dasharray:5 5;stroke-linecap:butt}
 .c2-pt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:${BLUE};box-shadow:0 0 0 2px #fff;pointer-events:none}
 .c2-pe{width:14px;height:14px;margin:-7px 0 0 -7px;background:#24557C}
 .c2-pp{background:#fff;border:2px solid ${BLUE};width:12px;height:12px;margin:-6px 0 0 -6px}
 .c2-po{width:0;height:0;border-radius:0;background:none;box-shadow:none;border:0;border-left:8px solid transparent;border-right:8px solid transparent;margin:-1px 0 0 -8px}
 .c2-po.u{border-bottom:13px solid ${BLUE}}.c2-po.d{border-top:13px solid ${BLUE};margin-top:-12px}
-.c2-end{position:absolute;transform:translate(-50%,calc(-100% - 12px));font-size:14px;font-weight:700;line-height:1.2;color:#1E2328;white-space:nowrap;background:#fff;padding:2px 6px;border:1px solid #D8DDE2;pointer-events:none;font-variant-numeric:tabular-nums}
-.c2-end.c2-er{transform:translate(calc(-100% + 10px),calc(-100% - 12px))}.c2-end.c2-el{transform:translate(-10px,calc(-100% - 12px))}
-.c2-end.c2-eb{transform:translate(-50%,14px)}.c2-end.c2-er.c2-eb{transform:translate(calc(-100% + 10px),14px)}.c2-end.c2-el.c2-eb{transform:translate(-10px,14px)}
+.c2-end{position:absolute;top:var(--t);transform:translateX(calc(-100% + 10px));font-size:14px;font-weight:700;line-height:17px;color:#1E2328;white-space:nowrap;background:#fff;padding:2px 6px;border:1px solid #D8DDE2;pointer-events:none;font-variant-numeric:tabular-nums}
+.c2-end.c2-el{transform:translateX(-10px)}
 .c2-hit{position:absolute;top:0;bottom:0;z-index:2;cursor:default}
 .c2-hit:hover:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #B8C2CC}
 .c2-x{display:grid;list-style:none;margin:10px 0 0 46px;padding:0;text-align:center}
@@ -290,15 +323,15 @@ const CSS = `<style id="c2-css">
 .c2-x li span{display:block;white-space:nowrap}.c2-x small{font-size:inherit}
 .c2-x b{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:#1E2328;font-variant-numeric:tabular-nums}
 .c2-x i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#56606A}
-.c2-x .c2-xp b{font-weight:600}
+.c2-x .c2-xp b{font-weight:600}.c2-x em{font-style:normal}
 .c2-short .c2-pl{height:170px}
 .c2-tip{position:fixed;z-index:2147483000;max-width:260px;padding:7px 10px;background:#1E2328;color:#fff;font-size:13px;font-weight:600;line-height:1.35;pointer-events:none;box-shadow:0 6px 18px rgba(30,35,40,.22);opacity:0;transition:opacity .12s}
 .c2-tip.on{opacity:1}
 .c2-arm .c2-b i,.c2-arm .c2-stk{transform:scaleX(0)}.c2-arm .c2-stk{transform-origin:0 50%}
-.c2-in .c2-b i,.c2-in .c2-stk{transition:transform .7s cubic-bezier(.22,.8,.3,1);transition-delay:calc(var(--i,0) * 45ms)}
+.c2-in .c2-b i,.c2-in .c2-stk{transition:transform .55s cubic-bezier(.22,.8,.3,1);transition-delay:min(calc(var(--i,0) * 30ms),200ms)}
 .c2-arm .c2-w{clip-path:inset(-20px 100% -20px -20px)}
-.c2-in .c2-w{clip-path:inset(-20px -20px -20px -20px);transition:clip-path .9s ease-out}
-.c2-arm .c2-end{opacity:0}.c2-in .c2-end{transition:opacity .3s .7s}
+.c2-in .c2-w{clip-path:inset(-20px -20px -20px -20px);transition:clip-path .7s ease-out}
+.c2-arm .c2-end{opacity:0}.c2-in .c2-end{transition:opacity .2s .55s}
 /* The older charts that stay (plain-English cards, market now cards, compare two areas): the same look. */
 .rp .rp-pe-c{border-radius:0;border-color:#D8DDE2}
 .rp .rp-pe-tr polyline{stroke:${BLUE}}.rp .rp-pe-tr circle{fill:${BLUE}}
@@ -317,16 +350,17 @@ const CSS = `<style id="c2-css">
 .c2-r{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;font-size:14.5px}
 .c2-r .c2-l{grid-column:1}.c2-r>b{grid-column:2;grid-row:1}.c2-r .c2-b{grid-column:1/-1;grid-row:2;margin-top:4px}
 .c2-l small{display:inline;margin:0 0 0 6px;font-size:12.5px}
-.c2-hasref{padding-top:28px}
-.c2-ref{left:calc(100% * var(--p));border-left:0}.c2-ref em{top:2px}
+.c2-hasref{padding-top:0}
+.c2-ref{position:static;display:block;border-left:0}.c2-ref em,.c2-refr em{position:static;display:block;margin:0 0 8px;padding:0;white-space:normal}.c2-ref em:before{content:"";display:inline-block;width:20px;margin:0 7px 4px 0;border-top:1.5px dashed #56606A;vertical-align:middle}
+.c2-tight{--lw:122px;--vw:66px}.c2-tight .c2-r{grid-template-columns:var(--lw) minmax(0,1fr) var(--vw);gap:8px;padding:3px 0;font-size:13.5px}.c2-tight .c2-r .c2-b{grid-column:2;grid-row:1;margin:0;height:14px}.c2-tight .c2-r>b{grid-column:3}
 .c2-hasref .c2-b:after{content:"";position:absolute;top:-6px;bottom:-6px;left:calc(100% * var(--p));border-left:1.5px dashed #56606A}
-.c2-dvg{--lw:66px;--vw:78px}.c2-dvg .c2-r{grid-template-columns:var(--lw) minmax(0,1fr) var(--vw);gap:8px;padding:4px 0}.c2-dvg .c2-r .c2-b{grid-column:2;grid-row:1;margin:0}.c2-dvg .c2-r>b{grid-column:3}
-.c2-dvg .c2-l small{display:block;margin:1px 0 0;font-size:11.5px}.c2-dvgw{--lw:124px;--vw:74px}.c2-dvgw .c2-l{font-size:13.5px}
+.c2-dvg{--lw:60px;--vw:68px}.c2-dvg .c2-r{grid-template-columns:var(--lw) minmax(0,1fr) var(--vw);gap:8px;padding:4px 0}.c2-dvg .c2-r .c2-b{grid-column:2;grid-row:1;margin:0}.c2-dvg .c2-r>b{grid-column:3}
+.c2-dvg .c2-l small{display:block;margin:1px 0 0;font-size:11.5px}.c2-dvgw{--lw:104px;--vw:68px}.c2-dvgw .c2-l{font-size:13px}
 .c2-hero .c2-l small{display:block;margin:2px 0 0}.c2-dvg .c2-r>b{gap:5px;font-size:14px}.c2-dvg .c2-r>b .c2-ar{width:15px;height:15px;font-size:8px}
 .c2-pl{height:180px;margin-left:40px}.c2-short .c2-pl{height:150px}
 .c2-g em{font-size:11px;right:calc(100% + 6px)}
-.c2-x{margin-left:40px}.c2-x li{padding:0 1px;font-size:11px}.c2-x small{display:block}.c2-x b{font-size:11.5px}.c2-x i{font-size:9.5px;letter-spacing:.02em}
-.c2-end{font-size:13px}
+.c2-x{margin-left:40px}.c2-x li{padding:0 1px;font-size:11px}.c2-x small{display:block}.c2-x b{font-size:11.5px}.c2-x em{display:none}.c2-x i{font-size:10px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.c2-end{top:var(--tm);font-size:13px;line-height:16px}
 }
 @media(prefers-reduced-motion:reduce){.c2 *{transition:none!important}}
 </style>`;
@@ -340,9 +374,9 @@ d.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;v
 d.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;var el=e.target.closest?e.target.closest(".c2 [data-t]"):0;if(!el||el===on){hide();return;}var r=el.getBoundingClientRect();show(el,e.clientX||r.left+r.width/2,e.clientY||r.top);});
 W.addEventListener("scroll",function(){if(on)hide();},{passive:true});
 if(!("IntersectionObserver" in W)||(W.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
-function count(f){f.querySelectorAll(".c2-n[data-v]").forEach(function(el){var v=+el.getAttribute("data-v"),k=+(el.getAttribute("data-d")||0),p=el.getAttribute("data-p")||"",s=el.getAttribute("data-s")||"",fin=el.textContent,t0=0;
+function count(f){f.querySelectorAll(".c2-n[data-v]").forEach(function(el){var v=+el.getAttribute("data-v"),k=+(el.getAttribute("data-d")||0),p=el.getAttribute("data-p")||"",s=el.getAttribute("data-s")||"",fin=el.textContent,t0=0;el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+"px";
 function fm(x){var a=x.toFixed(k).split(".");a[0]=a[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,",");return p+a.join(".")+s;}
-function st(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/750);q=1-Math.pow(1-q,3);el.textContent=q<1?fm(v*q):fin;if(q<1)requestAnimationFrame(st);}requestAnimationFrame(st);});}
+function st(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/700);q=1-Math.pow(1-q,3);el.textContent=q<1?fm(v*q):fin;if(q<1)requestAnimationFrame(st);else el.style.minWidth="";}requestAnimationFrame(st);});}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var f=x.target;requestAnimationFrame(function(){f.classList.remove("c2-arm");f.classList.add("c2-in");count(f);});});},{threshold:.2});
 cs.forEach(function(f){var r=f.getBoundingClientRect();if(r.top>innerHeight*.85||f.closest("details:not([open])")){f.classList.add("c2-arm");io.observe(f);}});
 })();</script>`;

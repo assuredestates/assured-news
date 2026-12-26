@@ -10,6 +10,9 @@ import { CENTRES } from "../src/centres.js";
 import * as ml from "../src/mlist.js";
 import * as mlp from "../src/mlpages.js";
 import * as fu from "../src/followup.js";
+import { CHARTS_V2 } from "../src/charts2.js";
+// These tests read the markup of the old charts; test/charts2.test.mjs and test/charts2-pages.test.mjs cover the new ones.
+const OLD_CHARTS = { skip: CHARTS_V2 && "the new charts are on" };
 
 const { townPage, districtPage, streetPage, placePage, hubPage, valuationPage, sellFastPage, feesPage, cashPage, listPage, merge } = R;
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -669,7 +672,7 @@ test("links-7: a link is worded as a local page only where the main site has tha
 
 });
 
-test("a11y-13: the change-by-postcode chart is not marked as one picture, so its links are read as links", () => {
+test("a11y-13: the change-by-postcode chart is not marked as one picture, so its links are read as links", OLD_CHARTS, () => {
   let n = 0;
   for (const t of index.towns) {
     const m = townPage(T(t.slug), index).main, fig = /<figure class="rp-viz"[^>]*><figcaption>Change in a year by postcode<\/figcaption>[\s\S]*?<\/figure>/.exec(m);
