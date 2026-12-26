@@ -742,7 +742,7 @@ async function floodForStreet(env, d, name, postcodes, fetchImpl) {
 
 // src/topics.js
 var TOPIC_ROOT = "/local-data";
-var PAGE_CACHE_V = "6";
+var PAGE_CACHE_V = "7";
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var n0 = (x) => Number(x).toLocaleString("en-GB");
 var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1288,28 +1288,241 @@ var STYLE = `<style>
 .tp-sch td{display:inline;border:0;padding:0 8px 0 0}.tp-sch td:first-child{display:block;font-weight:600;margin-bottom:2px}.tp-sch td:nth-child(2){display:block;color:#4a545e}
 .tp-sch td:nth-child(3):not(:empty):before{content:"Ages "}.tp-sch td:nth-child(4):not(:empty):before{content:"\\00b7  Pupils "}.tp-sch td.tp-of{display:block;margin-top:3px}.tp-sch td.tp-of:before{content:"Ofsted: ";color:#4a545e}}
 </style>`;
+var HUB_STYLE = `<style>
+.tpx-hero{position:relative;overflow:hidden;border-radius:18px;background:#23262B;color:#fff;margin:6px 0 30px;isolation:isolate}
+.tpx-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:-2}
+.tpx-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(35,38,43,.96) 0%,rgba(35,38,43,.82) 45%,rgba(35,38,43,.35) 100%)}
+.tpx-in{padding:46px 48px 38px;max-width:1040px}
+.tpx-eye{margin:0 0 10px;font-size:13px!important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F47B20!important}
+.tpx-hero h1{margin:0;color:#fff!important;font-family:"Fraunces",Georgia,serif!important;font-size:54px;line-height:1.05;font-weight:500}
+.tpx-sub{margin:14px 0 0;max-width:640px;font-size:18px!important;line-height:1.55;color:rgba(255,255,255,.88)!important}
+.tpx-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:30px 0 0;padding:0;max-width:900px}
+.tpx-nums li{border-top:3px solid #F47B20;padding-top:12px;margin:0}
+.tpx-nums b{display:block;font-family:"Fraunces",Georgia,serif!important;font-size:36px;line-height:1.05;font-weight:500;color:#fff}
+.tpx-nums span{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.78)}
+.tpx-jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.tpx-jump a{padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px;line-height:1.2;color:#fff!important;text-decoration:none!important;background:rgba(255,255,255,.06);transition:background .15s,border-color .15s}
+.tpx-jump a:hover{background:#F47B20;border-color:#F47B20}
+.tp .lede{font-size:17px}
+.tpx-theme{margin:44px 0 0;scroll-margin-top:110px}
+.tpx-theme:first-of-type{margin-top:30px}
+.tpx-th{display:flex;gap:16px;align-items:flex-start;margin:0 0 18px}
+.tpx-th>span{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF1E4;color:#B4500B;font-weight:700;font-size:15px}
+.tpx-th h2{margin:2px 0 4px;font-size:27px;line-height:1.2}
+.tpx-th p{margin:0;font-size:15.5px;color:#5b5f66;max-width:620px}
+.tpx{max-width:none}
+.tpx .lede{max-width:760px}
+.tpx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tpx-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1060px){.tpx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tpx-grid,.tpx-grid.n2{grid-template-columns:1fr}}
+.tpx-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin:56px 0 10px;padding:30px 34px;border-radius:18px;background:#FFF1E4}
+.tpx-cta h2{margin:0 0 6px;font-size:28px}.tpx-cta p{margin:0;max-width:560px;font-size:15.5px;color:#4f535a}
+.tpx-cta-b{display:flex;flex-wrap:wrap;gap:10px}
+.tpx-cta-b a{display:inline-block;padding:13px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none!important;line-height:1.2}
+.tpx-go{background:#F47B20;color:#23262B!important}.tpx-go:hover{background:#E8690F}
+.tpx-call{background:#fff;color:#23262B!important;border:1px solid #23262B}.tpx-call:hover{background:#23262B;color:#fff!important}
+.tpx-wa{background:#25D366;color:#0b2e17!important}.tpx-wa:hover{background:#1ebe5a}
+@media (max-width:560px){.tpx-cta{padding:24px 20px}.tpx-cta-b a{flex:1 1 100%;text-align:center}}
+.tpx-card{display:flex;flex-direction:column;border:1px solid #E7E1D8;border-radius:16px;overflow:hidden;background:#fff;color:#23262B!important;text-decoration:none!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tpx-card:hover{transform:translateY(-3px);border-color:#F47B20;box-shadow:0 14px 30px -18px rgba(35,38,43,.45)}
+.tpx-stat{background:#FBF7F2;padding:20px 22px 18px;border-bottom:1px solid #EFE7DC;min-height:96px}
+.tpx-stat>b{display:block;font-family:"Fraunces",Georgia,serif!important;font-size:42px;line-height:1;font-weight:500;color:#B4500B;letter-spacing:-.01em}
+.tpx-stat>span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:#4f535a}
+.tpx-body{display:flex;flex-direction:column;flex:1;padding:18px 22px 20px}
+.tpx-body h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.tpx-body p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#4f535a}
+.tpx-body em{margin-top:auto;font-style:normal;font-weight:600;font-size:14.5px;color:#B4500B}
+.tpx-body em:after{content:" \\2192";display:inline-block;transition:transform .18s}
+.tpx-card:hover em:after{transform:translateX(4px)}
+.tpx-bars{display:grid;gap:7px;margin:14px 0 0}
+.tpx-b{display:grid;grid-template-columns:minmax(84px,42%) 1fr auto;align-items:center;gap:10px;font-size:13px;line-height:1.25;color:#4f535a}
+.tpx-b span{overflow-wrap:anywhere}
+.tpx-b i{display:block;height:8px;border-radius:4px;background:#EADFD2;overflow:hidden}
+.tpx-b s{display:block;height:100%;border-radius:4px;background:#F47B20;text-decoration:none}
+.tpx-b.ref s{background:#9AA0A6}
+.tpx-b b{font-weight:600;color:#23262B;min-width:30px;text-align:right}
+.tpx-cap{margin:14px 0 0!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#7a7e85!important}
+.tpx-cap+.tpx-bars{margin-top:8px}
+.tpx-split{display:block;height:10px;border-radius:5px;background:#23262B;overflow:hidden;margin:16px 0 0}
+.tpx-split s{display:block;height:100%;background:#F47B20;text-decoration:none}
+.tpx-key{margin:8px 0 0!important;font-size:13px!important;color:#4f535a!important}
+.tpx-key span{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 6px 0 14px;vertical-align:-1px}
+.tpx-key span:first-child{margin-left:0}.tpx-key .a{background:#F47B20}.tpx-key .b{background:#23262B}
+.tpx-range{position:relative;margin:18px 0 0;padding-top:16px}
+.tpx-range i{position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#F47B20,#23262B)}
+.tpx-range span{display:inline-block;font-weight:600;font-size:14px;color:#23262B}
+.tpx-range span.h{float:right;text-align:right}
+.tpx-range small{display:block;font-weight:400;font-size:12.5px;color:#6a6e75}
+.tpx-dots{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 0;max-width:240px}
+.tpx-dots i{width:12px;height:12px;border-radius:50%;background:#E4DACD}
+.tpx-dots i.on{background:#F47B20}
+.tpx-mini{list-style:none;margin:14px 0 0;padding:0}
+.tpx-mini li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0;border-top:1px solid #EADFD2;font-size:13.5px;color:#4f535a}
+.tpx-mini b{color:#23262B}
+@media (max-width:900px){.tpx-in{padding:34px 28px 30px}.tpx-hero h1{font-size:44px}.tpx-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tpx-hero{border-radius:14px;margin-bottom:22px}.tpx-hero:after{background:linear-gradient(180deg,rgba(35,38,43,.62),rgba(35,38,43,.92))}.tpx-in{padding:28px 20px 24px}.tpx-hero h1{font-size:36px}.tpx-sub{font-size:16px!important}
+.tpx-nums{gap:16px 14px;margin-top:22px}.tpx-nums b{font-size:28px}.tpx-nums span{font-size:12.5px}.tpx-jump{margin-top:22px}.tpx-jump a{font-size:13px;padding:7px 12px}
+.tpx-th{gap:12px}.tpx-th>span{width:36px;height:36px;font-size:13px}.tpx-th h2{font-size:22px}.tpx-theme{margin-top:36px}.tpx-stat>b{font-size:36px}}
+</style>`;
 function side(current, topics = TOPICS) {
   const others = topics.filter((t) => t.slug !== current);
-  return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div><div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div><div class="box tp-side"><h3>More local facts</h3><ul>' + (current ? '<li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' : "") + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div></aside>';
+  return '<aside class="side"><div class="box"><h3>Thinking of moving?</h3><p>Book a free valuation visit. We send a written valuation within 72 hours, for estate agency and auction.</p><a class="btn block" href="/book-a-valuation">Book a valuation</a></div><div class="box"><h3>Talk to us</h3><p>Call <a href="tel:+441218150208">0121 815 0208</a> or message us on <a href="https://wa.me/441218150208">WhatsApp</a>.</p></div>' + (current ? '<div class="box tp-side"><h3>More local facts</h3><ul><li><a href="' + TOPIC_ROOT + '">All local facts</a></li>' + others.map((t) => '<li><a href="' + TOPIC_ROOT + "/" + t.slug + '">' + esc(t.name) + "</a></li>").join("") + '<li><a href="/market-reports">House prices by town</a></li></ul></div>' : "") + "</aside>";
 }
-function shell(crumbs, h1, body, current, topics = TOPICS) {
+function shell(crumbs, h1, body, current, topics = TOPICS, top = "") {
   const cr = '<a href="/">Home</a>' + crumbs.map(([n, p], i) => "<span>/</span>" + (i < crumbs.length - 1 ? '<a href="' + p + '">' + esc(n) + "</a>" : esc(n))).join("");
-  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp"><h1>' + esc(h1) + "</h1>" + body + "</article> " + side(current, topics) + "</div></div>" + STYLE + "</main>";
+  if (top) return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + "</div> " + top + '<article class="tp tpx">' + body + HUB_CTA_BAND + "</article></div>" + STYLE + HUB_STYLE + "</main>";
+  return '<main tabindex="-1" id="po2-main"><div class="wrap"> <div class="crumbs">' + cr + '</div> <div class="layout"><article class="tp">' + (h1 ? "<h1>" + esc(h1) + "</h1>" : "") + body + "</article> " + side(current, topics) + "</div></div>" + STYLE + "</main>";
 }
-function hubMain(facts, topics = TOPICS) {
-  let h = '<p class="lede">Facts about the towns we cover across Staffordshire and the Midlands, drawn from official sources and kept up to date automatically. Pick a topic, or see <a href="/market-reports">house prices by town</a>.</p><div class="tp-cards">';
-  for (const t of topics) h += '<a class="tp-card" href="' + TOPIC_ROOT + "/" + t.slug + '"><b>' + esc(t.name) + "</b><span>" + esc(t.blurb) + "</span>" + (facts[t.slug] ? "<em>" + esc(facts[t.slug]) + "</em>" : "") + "</a>";
-  h += '<a class="tp-card" href="/market-reports"><b>House prices</b><span>Sold prices, trends and the busiest streets for every town and postcode we cover.</span></a></div>';
-  h += '<p>Each street page also shows energy ratings, flood risk, council tax and planning nearby. Find a street from its <a href="/market-reports">town report</a>.</p>';
+var HUB_THEMES = [
+  { id: "schools-and-health", name: "Schools and health", sub: "Where the children would go to school, and the nearest doctors and dentists.", slugs: ["schools", "gps-and-dentists"] },
+  { id: "getting-around", name: "Getting around and staying connected", sub: "Trains and trams for the commute, and the broadband and signal for working from home.", slugs: ["stations", "broadband-and-mobile"] },
+  { id: "safety-and-environment", name: "Safety and environment", sub: "Crime near each town centre and the air you would breathe.", slugs: ["crime", "air-quality"] },
+  { id: "money", name: "Money and running costs", sub: "What a home costs to buy, borrow for and run.", slugs: ["council-tax", "mortgage-rates", "house-prices"] },
+  { id: "people-and-plans", name: "People, plans and business", sub: "Who lives here, what is being built nearby, and what shops and offices rent for.", slugs: ["census", "planning-applications", "commercial-rents"] }
+];
+var HUB_CTA = { schools: "See every school", "gps-and-dentists": "Find a GP or dentist", stations: "See the stations", crime: "Compare the towns", "air-quality": "See every council", "broadband-and-mobile": "Check broadband", "council-tax": "See every band", "mortgage-rates": "See today's rates", "house-prices": "See house prices", census: "Meet the towns", "planning-applications": "Check a postcode", "commercial-rents": "See the rents" };
+var HUB_CTA_BAND = '<section class="tpx-cta"><div><h2>Thinking of moving?</h2><p>Get a free valuation by video call, a home visit or an instant estimate. We send a written valuation within 72 hours, for estate agency and auction.</p></div><div class="tpx-cta-b"><a class="tpx-go" href="/valuation">Get a free valuation</a><a class="tpx-call" href="tel:+441218150208">Call 0121 815 0208</a><a class="tpx-wa" href="https://wa.me/441218150208">WhatsApp us</a></div></section>';
+var HUB_PHOTO = "https://images.unsplash.com/photo-1776163656904-d71d1d6aea61";
+var HOUSE_PRICES = { slug: "house-prices", href: "/market-reports", name: "House prices", blurb: "Sold prices, trends and the busiest streets for every town and postcode we cover. Each street page also shows energy ratings, flood risk, council tax and planning nearby." };
+var bar = (label, v, max, val, cls) => '<div class="tpx-b' + (cls ? " " + cls : "") + '"><span>' + esc(label) + '</span><i><s style="width:' + Math.max(3, Math.min(100, Math.round(v / max * 100))) + '%"></s></i><b>' + esc(val) + "</b></div>";
+function hubFigures(d) {
+  const f = {}, top = [];
+  const { sch, towns, rates, ct, census, connect, air } = d;
+  if (sch && sch.towns) {
+    const pri = sch.total ? sch.total.primary : sch.towns.reduce((n, t) => n + t.count.primary, 0);
+    const sec = sch.total ? sch.total.secondary : sch.towns.reduce((n, t) => n + t.count.secondary, 0);
+    const all = pri + sec;
+    f.schools = {
+      big: n0(all),
+      small: "state schools in " + sch.towns.length + " towns",
+      viz: '<div class="tpx-split" role="img" aria-label="' + n0(pri) + " primary and " + n0(sec) + ' secondary"><s style="width:' + Math.round(pri / all * 100) + '%"></s></div><p class="tpx-key"><span class="a"></span>' + n0(pri) + ' primary <span class="b"></span>' + n0(sec) + " secondary</p>"
+    };
+    top.push([n0(all), "state schools with their Ofsted results"]);
+  }
+  if (towns && towns.towns && towns.towns.length) {
+    top.push([String(towns.towns.length), "towns compared side by side"]);
+    f["gps-and-dentists"] = { big: "2 miles", small: "GPs and NHS dentists near each of " + towns.towns.length + " town centres" };
+    const st = towns.towns.filter((t) => t.railN != null).sort((a, b) => b.railN - a.railN);
+    if (st.length) {
+      const max = st[0].railN;
+      f.stations = {
+        big: String(max),
+        small: "train stations within 4 miles of " + st[0].name + " centre",
+        viz: '<div class="tpx-bars">' + st.slice(0, 4).map((t) => bar(t.name, t.railN, max, String(t.railN))).join("") + "</div>"
+      };
+    }
+    const cats = {};
+    let n = 0, prev = 0, has = 0;
+    for (const t of towns.towns) if (t.crime) {
+      has++;
+      n += t.crime.n;
+      prev += t.crime.prev || 0;
+      for (const [c, k] of t.crime.cats || []) cats[c] = (cats[c] || 0) + k;
+    }
+    if (has) {
+      const top3 = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3), tot = Object.values(cats).reduce((a, b) => a + b, 0) || 1;
+      f.crime = {
+        big: "1 mile",
+        small: "around " + has + " town centres, against a year earlier",
+        viz: '<p class="tpx-cap">Most common across all the towns</p><div class="tpx-bars">' + top3.map(([c, k]) => bar(c, k, top3[0][1], Math.round(k / tot * 100) + "%")).join("") + "</div>"
+      };
+    }
+  }
+  if (ct && ct.la) {
+    const rows = [];
+    for (const [, names] of AIR_COUNCILS) for (const nm of names) if (ct.la[nm]) rows.push({ n: nm, d: ct.la[nm].b[3] });
+    rows.sort((a, b) => a.d - b.d);
+    if (rows.length) {
+      const lo = rows[0], hi = rows[rows.length - 1];
+      f["council-tax"] = {
+        big: gbp(lo.d),
+        small: "lowest Band D bill, in " + lo.n + ", " + ct.year,
+        viz: '<div class="tpx-range"><i></i><span class="l">' + esc(gbp(lo.d)) + "<small>" + esc(lo.n) + '</small></span><span class="h">' + esc(gbp(hi.d)) + "<small>" + esc(hi.n) + "</small></span></div>"
+      };
+      top.push([String(Object.keys(ct.la).length), "council areas, every band A to H"]);
+    }
+  }
+  if (rates && rates.bank) {
+    const fx = [["2-year fixed", rates.fix2], ["5-year fixed", rates.fix5]].filter(([, x]) => x && isFinite(x.rate));
+    f["mortgage-rates"] = {
+      big: pct(rates.bank.rate),
+      small: "Bank of England base rate",
+      viz: fx.length ? '<ul class="tpx-mini">' + fx.map(([l, x]) => "<li><span>Typical " + l + "</span><b>" + pct(x.rate) + "</b></li>").join("") + "</ul>" : ""
+    };
+    top.push([pct(rates.bank.rate), "Bank of England base rate today"]);
+  }
+  if (connect && connect.la && connect.england) {
+    const rows = [];
+    for (const [, names] of AIR_COUNCILS) for (const nm of names) {
+      const v = Object.values(connect.la).find((x) => x.n === nm);
+      if (v && isFinite(v.ff)) rows.push(v);
+    }
+    rows.sort((a, b) => b.ff - a.ff);
+    if (rows.length) f["broadband-and-mobile"] = {
+      big: pcs(rows[0].ff),
+      small: "of homes can get full fibre in " + rows[0].n + ", our best connected council",
+      viz: '<div class="tpx-bars">' + bar(rows[0].n, rows[0].ff, 100, pcs(rows[0].ff)) + bar("England", connect.england.ff, 100, pcs(connect.england.ff), "ref") + "</div>"
+    };
+  }
+  if (air && air.la && air.england) {
+    const byName = {};
+    for (const v of Object.values(air.la)) byName[v.n] = v;
+    const vals = [];
+    for (const [, names] of AIR_COUNCILS) for (const nm of names) if (byName[nm] && isFinite(byName[nm].v)) vals.push(byName[nm].v);
+    const eng = air.england.v, below = vals.filter((v) => Math.round((v - eng) * 10) / 10 <= -0.2).length;
+    if (vals.length) f["air-quality"] = {
+      big: below + " of " + vals.length,
+      small: "council areas have cleaner air than England as a whole",
+      viz: '<div class="tpx-dots" role="img" aria-label="' + below + " of " + vals.length + ' council areas">' + vals.map((v, i) => "<i" + (i < below ? ' class="on"' : "") + "></i>").join("") + "</div>"
+    };
+  }
+  if (census && census.towns && census.eng) {
+    const ts = Object.values(census.towns).filter((t) => t.ten).map((t) => ({ n: t.name || t.bua, own: t.ten.out + t.ten.mort })).sort((a, b) => b.own - a.own);
+    const e = census.eng.ten ? census.eng.ten.out + census.eng.ten.mort : null;
+    if (ts.length) f.census = {
+      big: Math.round(ts[0].own) + "%",
+      small: "of households own their home in " + ts[0].n + ", the highest of our towns",
+      viz: '<div class="tpx-bars">' + bar(ts[0].n, ts[0].own, 100, Math.round(ts[0].own) + "%") + (e ? bar("England", e, 100, Math.round(e) + "%", "ref") : "") + "</div>"
+    };
+  }
+  f["planning-applications"] = { big: "10", small: "nearest planning applications to any postcode, with the council's decision" };
+  f["commercial-rents"] = { big: "8 towns", small: "asking rents for offices, shops and industrial units" };
+  f["house-prices"] = { big: "Every street", small: "sold prices and trends for each town and postcode we cover" };
+  return { f, top: top.slice(0, 4) };
+}
+function hubCard(t, fig) {
+  const href = t.href || TOPIC_ROOT + "/" + t.slug;
+  return '<a class="tpx-card" href="' + href + '"><div class="tpx-stat">' + (fig ? (fig.big ? "<b>" + esc(fig.big) + "</b>" : "") + "<span>" + esc(fig.small) + "</span>" + (fig.viz || "") : "") + '</div><div class="tpx-body"><h3>' + esc(t.name) + "</h3><p>" + esc(t.blurb) + "</p><em>" + esc(HUB_CTA[t.slug] || "Find out more") + "</em></div></a>";
+}
+function hubTop(top, themes) {
+  return '<section class="tpx-hero" aria-labelledby="tpx-h1"><img src="' + HUB_PHOTO + '?w=1600&h=640&q=60&auto=format&fit=crop" srcset="' + HUB_PHOTO + "?w=900&h=700&q=60&auto=format&fit=crop 900w, " + HUB_PHOTO + '?w=1600&h=640&q=60&auto=format&fit=crop 1600w" sizes="100vw" alt="" width="1600" height="640" fetchpriority="high"><div class="tpx-in"><p class="tpx-eye">Staffordshire and the Midlands</p><h1 id="tpx-h1">Local area facts</h1><p class="tpx-sub">Schools, stations, crime, broadband, council tax and more for every town we cover. Taken from official figures and kept up to date automatically.</p>' + (top.length ? '<ul class="tpx-nums">' + top.map(([b, s]) => "<li><b>" + esc(b) + "</b><span>" + esc(s) + "</span></li>").join("") + "</ul>" : "") + '<nav class="tpx-jump" aria-label="Jump to a theme">' + themes.map((th) => '<a href="#' + th.id + '">' + esc(th.name) + "</a>").join("") + "</nav></div></section>";
+}
+function hubMain(facts, topics = TOPICS, figs = { f: {}, top: [] }) {
+  const by = {};
+  for (const t of topics) by[t.slug] = t;
+  by["house-prices"] = HOUSE_PRICES;
+  const fig = (slug) => figs.f[slug] || (facts[slug] ? { big: "", small: facts[slug] } : null);
+  let h = '<p class="lede">Pick a theme below, or start with a postcode to see flood risk, schools and crime for one street.</p>';
+  let i = 0;
+  for (const th of HUB_THEMES) {
+    const cards = th.slugs.filter((s) => by[s]);
+    if (!cards.length) continue;
+    i++;
+    h += '<section class="tpx-theme" id="' + th.id + '"><div class="tpx-th"><span>' + String(i).padStart(2, "0") + "</span><div><h2>" + esc(th.name) + "</h2><p>" + esc(th.sub) + '</p></div></div><div class="tpx-grid' + (cards.length === 2 ? " n2" : "") + '">' + cards.map((s) => hubCard(by[s], fig(s))).join("") + "</div></section>";
+  }
+  const placed = new Set(HUB_THEMES.flatMap((th) => th.slugs));
+  const rest = topics.filter((t) => !placed.has(t.slug));
+  if (rest.length) h += '<section class="tpx-theme"><div class="tpx-grid">' + rest.map((t) => hubCard(t, fig(t.slug))).join("") + "</div></section>";
   return h;
 }
 async function topicPage(env, ctx, path, fetchImpl) {
   const slug = path === TOPIC_ROOT ? "" : path.slice(TOPIC_ROOT.length + 1);
   const topic = shownTopics(env).find((t) => t.slug === slug);
   if (slug && !topic) return null;
-  let body = "", crumbs, title2, desc, h1;
+  let body = "", crumbs, title2, desc, h1, figs = null, hubTopHtml = "";
   if (!slug) {
-    const [sch, towns, rates, ct] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx), dataJson(env, "topics/ctax.json", fetchImpl)]);
+    const [sch, towns, rates, ct, census, connect, air] = await Promise.all([dataJson(env, "topics/schools.json", fetchImpl), dataJson(env, "topics/towns.json", fetchImpl), getRates(env, ctx), dataJson(env, "topics/ctax.json", fetchImpl), dataJson(env, "area/census.json", fetchImpl), dataJson(env, "area/connect.json", fetchImpl), dataJson(env, "area/air.json", fetchImpl)]);
     const facts = {};
     if (sch) {
       let n = 0;
@@ -1331,7 +1544,10 @@ async function topicPage(env, ctx, path, fetchImpl) {
       facts["gps-and-dentists"] = towns.towns.length + " towns";
       facts.census = towns.towns.length + " towns";
     }
-    body = hubMain(facts, shownTopics(env));
+    const shown = shownTopics(env), on = new Set(shown.map((t) => t.slug));
+    figs = hubFigures({ sch, towns, rates, ct, census: on.has("census") ? census : null, connect: on.has("broadband-and-mobile") ? connect : null, air });
+    body = hubMain(facts, shown, figs);
+    hubTopHtml = hubTop(figs.top, HUB_THEMES.filter((th) => th.slugs.some((s2) => s2 === "house-prices" || on.has(s2))));
   } else {
     title2 = topic.title;
     desc = topic.desc;
@@ -1379,7 +1595,7 @@ async function topicPage(env, ctx, path, fetchImpl) {
       body = planMain();
     }
   }
-  return { status: 200, title: title2, desc, crumbs, main: shell(crumbs, h1, body, slug, shownTopics(env)), path };
+  return { status: 200, title: title2, desc, crumbs, main: shell(crumbs, slug ? h1 : "", body, slug, shownTopics(env), hubTopHtml), path };
 }
 function sitemapXml(built, topics = TOPICS) {
   const lm = built ? "<lastmod>" + built + "</lastmod>" : "";

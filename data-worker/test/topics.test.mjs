@@ -121,5 +121,10 @@ test("council tax page: bands A to H per council, Band D change, lowest and high
   assert.doesNotMatch(p.main, /id="shropshire"/);
   assert.match(p.main, /Table 9/);
   const hub = await topicPage(env(), {}, "/local-data", async (u) => data(String(u)));
-  assert.match(hub.main, /2 council areas, 2030 to 2031/);
+  assert.match(hub.main, /<b>£1,350<\/b><span>lowest Band D bill, in Tamworth, 2030 to 2031<\/span>/);
+  assert.match(hub.main, /<li><b>2<\/b><span>council areas, every band A to H<\/span><\/li>/);
+  // The hub keeps one h1 (in the photo band) and a p.lede, which the postcode checker is placed after.
+  assert.equal((hub.main.match(/<h1/g) || []).length, 1);
+  assert.match(hub.main, /<p class="lede">/);
+  assert.ok(!hub.main.includes("More local facts"));
 });
