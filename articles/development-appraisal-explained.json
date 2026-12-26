@@ -1,0 +1,261 @@
+{
+ "slug": "development-appraisal-explained",
+ "title": "What is a development appraisal, and when do you need one?",
+ "seo_title": "Development appraisals explained",
+ "description": "How a development appraisal works: gross development value, build and other costs, finance, profit and the residual land value, and when to get one.",
+ "category": "Developers",
+ "keyword": "development appraisal",
+ "topics": [
+  "new-homes",
+  "commercial"
+ ],
+ "summary": "A development appraisal answers one question: does this scheme make sense at this price? It weighs what the finished homes will sell for against every cost, including finance and profit. Here is how one works, the figures that matter most, and when a landowner, developer or investor needs one.",
+ "sections": [
+  {
+   "id": "short-answer",
+   "heading": "The short answer",
+   "blocks": [
+    {
+     "p": "A development appraisal starts with the gross development value (what the finished scheme will sell for), takes away every cost and a fair profit, and shows either the profit at a given land price or the most the land is worth (the residual land value). The result is only as good as its sales evidence, so the GDV is where most appraisals go wrong."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "heading": "The main parts",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "What it covers"
+      ],
+      "rows": [
+       [
+        "Gross development value (GDV)",
+        "What the finished homes or units will sell or let for, from local sales evidence"
+       ],
+       [
+        "Build costs",
+        "Construction, external works, contingency"
+       ],
+       [
+        "Fees",
+        "Architect, engineers, planning, surveyors, warranty, legal"
+       ],
+       [
+        "Planning obligations",
+        "Community Infrastructure Levy, section 106 contributions, affordable housing"
+       ],
+       [
+        "Finance",
+        "Interest and arrangement fees on land and build loans over the build period"
+       ],
+       [
+        "Sales costs",
+        "Agency, marketing and legal fees on the sales"
+       ],
+       [
+        "Developer's profit",
+        "The return that makes the risk worthwhile, often expressed as a percentage of GDV or of cost"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Take everything below the GDV away from it and what is left is either the profit (if you know the land price) or the residual land value (if you set the profit you need)."
+    }
+   ]
+  },
+  {
+   "id": "gdv",
+   "heading": "Getting the GDV right",
+   "blocks": [
+    {
+     "p": "Small changes in sale prices swing the result far more than most costs do. A sound GDV uses recent sales of comparable new and second-hand homes nearby, adjusted for size, specification and parking, and checks how many homes the local market can take at once. Our [new-build prices by area](/developers/new-build-prices) and [house price reports](/market-reports) are a starting point; a site-specific appraisal goes street by street."
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "heading": "A simple worked example",
+   "blocks": [
+    {
+     "p": "Say a site has permission for six houses that would each sell for about £300,000, giving a GDV of £1.8 million. The figures below are made up to show the method, not real costs:"
+    },
+    {
+     "table": {
+      "head": [
+       "Item",
+       "Example figure"
+      ],
+      "rows": [
+       [
+        "GDV (6 x £300,000)",
+        "£1,800,000"
+       ],
+       [
+        "Build costs and contingency",
+        "£900,000"
+       ],
+       [
+        "Fees, planning obligations and warranty",
+        "£150,000"
+       ],
+       [
+        "Finance",
+        "£90,000"
+       ],
+       [
+        "Sales and legal costs",
+        "£45,000"
+       ],
+       [
+        "Developer's profit (20% of GDV)",
+        "£360,000"
+       ],
+       [
+        "Residual land value",
+        "£255,000"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "If the GDV were 5% lower, at £1.71 million, the residual land value would fall by about £72,000 once the profit is worked out on the lower figure, more than a quarter. That is why the sales evidence matters so much."
+    }
+   ]
+  },
+  {
+   "id": "risks",
+   "heading": "Testing the risks",
+   "blocks": [
+    {
+     "list": [
+      "**Sensitivity.** Run the appraisal again with lower prices, higher costs and a longer build, and see how far the result moves.",
+      "**Timing.** A longer build or slower sales add finance costs and push the profit back.",
+      "**Planning.** Conditions, affordable housing and contributions can change during the process, so check the latest local plan and any section 106 agreement.",
+      "**Exit.** Decide early whether units will be sold or kept and let, because lenders and valuers treat them differently."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "heading": "When you need one",
+   "blocks": [
+    {
+     "list": [
+      "**Landowners** deciding whether to apply for planning, sell with or without permission, or agree an option or promotion deal.",
+      "**Developers** checking a land price before they offer, or testing a mix of house types and sizes.",
+      "**Investors and lenders** sense-checking a scheme before they commit money.",
+      "**Sellers of a site with planning**, who want to know what a developer can afford to pay."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "heading": "Where the figures come from",
+   "blocks": [
+    {
+     "list": [
+      "**Sales values**: recent sold prices of new and second-hand homes nearby, from HM Land Registry, adjusted for size and specification, plus what local agents are seeing from buyers now.",
+      "**Build costs**: a quantity surveyor's estimate, a builder's quote, or published cost data for early tests. Allow a contingency, usually larger for conversions and older buildings.",
+      "**Fees and obligations**: the council's Community Infrastructure Levy charging schedule and any section 106 requirements, which are public.",
+      "**Finance**: the lender's quoted rate and fees, worked out over the real timetable of land purchase, build and sales.",
+      "**Profit**: the level your lender or investors expect for the risk."
+     ]
+    },
+    {
+     "p": "The appraisal should list each source, so anyone reading it can see what rests on evidence and what is an assumption."
+    }
+   ]
+  },
+  {
+   "id": "landowners",
+   "heading": "What it means for landowners",
+   "blocks": [
+    {
+     "p": "For a landowner, the appraisal shows what a developer can sensibly pay. If an offer seems low, an appraisal of your own lets you see whether it reflects real costs or simply a large margin. It also helps you compare an outright sale, a sale subject to planning, and an option or promotion agreement, where the price is paid later and depends on the permission that is achieved."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "heading": "What an appraisal is not",
+   "blocks": [
+    {
+     "p": "An appraisal is a decision tool, not a formal valuation. Lenders usually also want a RICS Red Book valuation from a registered valuer, and planning, tax and finance need their own specialist advice. Planning authorities may also ask for a viability assessment in a set format when affordable housing or contributions are in question."
+    }
+   ]
+  },
+  {
+   "id": "us",
+   "heading": "How we can help",
+   "blocks": [
+    {
+     "p": "Our consultancy work includes development appraisals, pricing and sales strategy for developers, landlord portfolio reviews and local market research. The first call is free, and we give a fixed written quote before any paid work. We are not RICS Red Book valuers, planning consultants or financial advisers. See our [consultancy](/consultancy) page, our page for [developers](/developers) and our guides to [selling a site with planning](/guides/selling-a-development-site-with-planning) and [refurbishment and development finance](/guides/refurbishment-and-development-finance)."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the residual land value?",
+   "a": "The most a buyer can pay for the land and still make the profit they need: the gross development value minus all costs and the target profit."
+  },
+  {
+   "q": "What profit do developers look for?",
+   "a": "It varies with the scheme, the risk and the lender. It is usually set as a percentage of the gross development value or of total cost, and lenders often have their own minimum."
+  },
+  {
+   "q": "Is a development appraisal the same as a valuation?",
+   "a": "No. An appraisal tests whether a scheme works. A formal valuation for lending or tax is a RICS Red Book report from a registered valuer."
+  },
+  {
+   "q": "How much does a development appraisal cost?",
+   "a": "We give a fixed written quote after a free first call, based on the size and stage of the scheme."
+  }
+ ],
+ "related": [
+  {
+   "title": "Consultancy",
+   "href": "/consultancy"
+  },
+  {
+   "title": "For developers",
+   "href": "/developers"
+  },
+  {
+   "title": "New-build prices by area",
+   "href": "/developers/new-build-prices"
+  },
+  {
+   "title": "Selling a development site with planning",
+   "href": "/guides/selling-a-development-site-with-planning"
+  },
+  {
+   "title": "Refurbishment and development finance",
+   "href": "/guides/refurbishment-and-development-finance"
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Planning practice guidance on viability",
+   "url": "https://www.gov.uk/guidance/viability",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "GOV.UK: Community Infrastructure Levy",
+   "url": "https://www.gov.uk/guidance/community-infrastructure-levy",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "GOV.UK: Planning obligations",
+   "url": "https://www.gov.uk/guidance/planning-obligations",
+   "date": "2026-12-26"
+  }
+ ],
+ "publish_now": true
+}

@@ -605,6 +605,21 @@ var CSS = `<style>
 @media (max-width:600px){.nw-tabs ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}.nw-tabs li{flex:none}.nw-tabs ul::-webkit-scrollbar{display:none}
 .nw-frow{flex-direction:column;gap:6px}.nw-sub .nw-opts{grid-template-columns:1fr}.nw-rep-card{grid-template-columns:1fr}.nw-rep-cover{display:none}.nw h2.nw-month,.nw h2.nw-sec{font-size:24px}
 .nw-find .nw-btn{padding:13px 16px}}
+.nw-new{display:inline-block;font-style:normal;background:#F47B20;color:#17191D;font-size:10.5px;letter-spacing:.1em;padding:2px 6px;margin-left:8px;vertical-align:1px}
+.nw-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}.nw-share .nw-fl{min-width:0;margin-right:4px}
+.nw-sh{display:inline-block;font:inherit;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--l);padding:7px 13px;color:var(--i)!important;text-decoration:none!important;cursor:pointer;line-height:1.2}
+.nw-sh:hover{border-color:var(--i)}.nw-share a.nw-sh.wa,.nw-share a.nw-sh.wa:visited{background:#1FAF55;border-color:#1FAF55;color:#fff!important}
+.nw-quick{background:#fff;border:1px solid var(--l);padding:18px 20px 10px;margin:0 0 26px}.nw-quick>b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.nw-quick ol{margin:0;padding-left:22px}.nw-quick li{margin:0 0 10px;font-size:16px;line-height:1.4}.nw-quick a{color:var(--i);text-decoration:none;font-weight:600}.nw-quick a:hover{text-decoration:underline}
+.nw-quick a span{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+.nw-townbox{background:#F7F3ED;padding:18px 20px;margin:26px 0}.nw-townbox ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.nw-townbox li{margin:0;font-size:15.5px}.nw-townbox a{font-weight:600}
+.nw-next{margin:10px 0 20px}.nw-pop{display:flex;gap:8px 14px;align-items:baseline;margin:0 0 14px;flex-wrap:wrap}
+.nw-top{position:fixed;left:18px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#23262B;color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none!important;z-index:40;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.nw-top.on{opacity:1;pointer-events:auto;transform:none}
+@media (max-width:600px){.nw-townbox ul{grid-template-columns:1fr}.nw-top{left:14px;bottom:16px}}
+@media print{.nw-share,.nw-top,.nw-sub,.nw-cta,.nw-next{display:none!important}}
+.nw-ask{display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#23262B;color:#fff;padding:20px 22px;margin:18px 0 26px}.nw-ask b{display:block;font-family:var(--sf)!important;font-weight:400;font-size:22px;line-height:1.2;color:#fff}.nw-ask span{display:block;color:#D5D7DA;font-size:15px;line-height:1.45;margin-top:4px;max-width:440px}.nw-ask .nw-btn{background:#F47B20;border-color:#F47B20;color:#17191D!important}
+@media print{.nw-ask{display:none!important}}
 </style>`;
 var NX_P = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5", terrace: "1562235366-71082ae38803", estate: "1642799829852-4049c0a74d97", newroad: "1703634869882-a5743664565a", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", green2: "1716318984742-99284700aea7", brum1: "1741846562658-833add670241", brum2: "1784641337381-c51243c1e36c", brum3: "1610818648166-c25a926453fb", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729" };
 var NX_T = [
@@ -710,7 +725,7 @@ function block(b) {
   return "";
 }
 __name(block, "block");
-function articleHtml(row, banner = "") {
+function articleHtml(row, banner = "", extra = {}) {
   const a = row.art;
   const pubDay = row.published_at ? msDay(row.published_at) : null;
   const modDay = row.published_at && row.updated_at && row.updated_at - row.published_at > DAY ? msDay(row.updated_at) : null;
@@ -718,7 +733,7 @@ function articleHtml(row, banner = "") {
   const facts = a.key_facts && a.key_facts.length ? `<div class="nw-facts">${a.key_facts.map((f) => `<div class="nw-fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div>`).join("")}</div>` : "";
   const secs = a.sections.map((s, i) => ({ ...s, _id: secId(s, i) }));
   const toc = secs.length > 3 && !a.report ? `<p class="nw-tocl">In this ${kindOf(a) === "guide" ? "guide" : kindOf(a) === "research" ? "report" : "update"}</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
-  const body = secs.map((s) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>`).join("");
+  const body = secs.map((s, i) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>${i === 2 && secs.length > 4 && kindOf(a) !== "company" ? MID_ASK : ""}`).join("");
   const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
   const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>${a.report || kindOf(a) !== "guide" ? "More to explore" : "Related guides"}</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
   const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
@@ -729,11 +744,11 @@ function articleHtml(row, banner = "") {
   return `<div class="nw-n">${crumb([["Home", "/"], ["News and research", "/news"], parent, [short(a.title), ""]])}${banner}
 <article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(kick)}${kind === "company" ? "" : ` \xB7 ${esc(area)}`}</span><h1>${esc(a.title)}</h1>
 <p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` \xB7 Updated ${esc(longDate(modDay))}` : ""} \xB7 ${mins} min read</p>
-<p class="nw-sum">${inline(a.summary)}</p>${view}
+${extra.share ? shareBar(extra.url, a.title, "top") : ""}<p class="nw-sum">${inline(a.summary)}</p>${view}
 ${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
-${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${rel}${a.sources && a.sources.length ? src : ""}
+${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${townBox(a.area)}${rel}${extra.share ? shareBar(extra.url, a.title, "end") : ""}${a.sources && a.sources.length ? src : ""}
 <p class="nw-note">This ${a.report || kind === "research" ? "report" : kind === "company" ? "update" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
-</div><div class="nw-w">${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
+</div><div class="nw-w">${extra.next || ""}${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
 }
 __name(articleHtml, "articleHtml");
 async function reportPdf(env, req, slug) {
@@ -777,12 +792,13 @@ async function articlePage(env, req, slug) {
     { "@type": "BreadcrumbList", itemListElement: [["Home", base + "/"], ["News and research", base + "/news"], kindOf(a) === "company" ? ["Our news", base + "/news/company"] : kindOf(a) === "research" ? ["Research and data", base + "/news/research"] : ["Local guides", base + "/news/guides"], [a.title, link]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
     ...a.faq && a.faq.length ? [{ "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }] : []
   ] };
-  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld });
+  const { items } = await allData(env);
+  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row, "", { share: true, url: link, next: readNext(items, path) }), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld, tailJs: HELP_JS });
 }
 __name(articlePage, "articlePage");
 var guideCards = /* @__PURE__ */ __name((rows, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => {
   const k = r.art.area || r.art.category || "Local guide";
-  return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span></a></li>`;
+  return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}${newTag(r.published_at)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span>${cardMeta(r.published_at, Math.max(2, Math.round(words(r.art) / 220)))}</a></li>`;
 }).join("")}</ul>`, "guideCards");
 async function indexPage(env, req) {
   const [{ eds, arts, items }, reports] = await Promise.all([allData(env), reportList(env)]);
@@ -802,7 +818,7 @@ ${research.length ? "" : `<a class="nw-rcard" href="/news/research"><span class=
   const guides = guideRows.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local guides</h2>${guideRows.length > 6 ? `<a href="/news/guides">All ${guideRows.length} local guides</a>` : ""}</div>${guideCards(guideRows.slice(0, 6))}` : "";
   const shown = guides ? Math.min(guideRows.length, 6) : 0;
   const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), 0, shown)}` : "";
-  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + 3 + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b></a></li>`).join("")}</ul>` : "";
+  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + 3 + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
   const rest = `${lead}${band}${guides}${ours}${arc}${subBox()}${cta}</div>`;
   const hero = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", ""]])}
 <div class="nw-hero"><span class="nw-k">Updated every week</span><h1>Property news and research</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p>`;
@@ -840,25 +856,26 @@ ${tabs("/news/guides")}${arts.length ? guideCards(arts, 3) : `<div class="nw-emp
   });
 }
 __name(guidesPage, "guidesPage");
-function editionHtml(row, prev, next, banner = "") {
+function editionHtml(row, prev, next, banner = "", extra = {}) {
   const ed = row.ed;
   const pubDay = row.published_at ? new Date(row.published_at).toISOString().slice(0, 10) : null;
-  const stories = ed.stories.map((s) => `<section class="nw-st" id="${esc(s.slug)}"><span class="nw-k">${esc(s.category)}</span><h2>${esc(s.headline)}</h2>
+  const stories = ed.stories.map((s, i) => `${i === 3 ? MID_ASK : ""}<section class="nw-st" id="${esc(s.slug)}"><span class="nw-k">${esc(s.category)}</span><h2>${esc(s.headline)}</h2>
 ${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
 <div class="nw-you"><b>What it means for you</b><p>${esc(s.for_you)}</p></div>
 <p class="nw-src">Source${s.sources.length > 1 ? "s" : ""}: ${s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date && ID_RE.test(x.date) ? ` (${shortDate(x.date)})` : ""}`).join("; ")}</p></section>`).join("");
   const up = ed.coming_up && ed.coming_up.length ? `<div class="nw-up"><h3>Coming up</h3><ul>${ed.coming_up.map((c) => `<li>${c.date && ID_RE.test(c.date) ? `<b>${esc(shortDate(c.date))}:</b> ` : ""}${esc(c.text)}</li>`).join("")}</ul></div>` : "";
   const body = `<p class="nw-sum">${esc(ed.summary)}</p>
 ${nxImg(nxKey(ed.title, 0), "nw-img nx-top", "top")}
-<ul class="nw-toc">${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}">${esc(s.category)}</a></li>`).join("")}</ul>
+<div class="nw-quick"><b>This week in 30 seconds</b><ol>${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}"><span>${esc(s.category)}</span>${esc(s.headline)}</a></li>`).join("")}</ol></div>
 ${stories}${up}`;
   const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
   return `<div class="nw-n">${crumb([["Home", "/"], ["News and research", "/news"], ["Weekly news", "/news/all?type=weekly"], [weekLabel(ed), ""]])}${banner}
 <article class="nw-art"><span class="nw-k" style="display:block;margin-top:26px">Property news \xB7 ${esc(weekLabel(ed))}</span><h1>${esc(ed.title)}</h1>
-<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""}</p>${banner ? "" : rateHold(`${ed.title} ${body} ${subBox()} ${cta}`)}
+<p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""} \xB7 ${readMins(edText(ed))} min read</p>${extra.share ? shareBar(extra.url, ed.title, "top") : ""}${banner ? "" : rateHold(`${ed.title} ${body} ${subBox()} ${cta}`)}
 ${body}
+${extra.share ? shareBar(extra.url, ed.title, "end") : ""}
 <p class="nw-note">This round-up is general information, not financial, mortgage or tax advice. Figures come from the sources linked and were correct when we wrote it. Please speak to a qualified adviser about your own circumstances.</p></article>
-${pn}</div><div class="nw-w">${subBox()}${cta}</div>`;
+${pn}</div><div class="nw-w">${extra.next || ""}${subBox()}${cta}</div>`;
 }
 __name(editionHtml, "editionHtml");
 async function editionPage(env, req, id) {
@@ -873,14 +890,15 @@ async function editionPage(env, req, id) {
     const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${row.status === "held" ? "" : `<a class="nw-btn warn" href="${hold}">Hold</a>`}</div></div>`;
     return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, null, null, banner), { noindex: true });
   }
-  const eds = await published(env);
+  const { eds, items } = await allData(env);
   const i = eds.findIndex((r) => r.id === id);
   const pubIso = new Date(row.published_at).toISOString();
-  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, eds[i + 1], eds[i - 1]), {
+  const extra = { share: true, url: `${origin(env, req)}/news/${id}`, next: readNext(items, "/news/" + id) };
+  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, eds[i + 1], eds[i - 1], "", extra), {
     path: "/news/" + id,
     desc: ((s) => s.length <= 160 ? s : s.slice(0, 160).lastIndexOf(". ") > 80 ? s.slice(0, s.slice(0, 160).lastIndexOf(". ") + 1) : s.slice(0, s.slice(0, 160).lastIndexOf(" ")) + "\u2026")(String(row.ed.summary || "")),
     article: true,
-    tailJs: RATE_JS,
+    tailJs: RATE_JS + HELP_JS,
     ld: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
@@ -1181,6 +1199,7 @@ function itemsOf(eds, arts) {
       desc: ed.summary,
       at: r.published_at || 0,
       kicker: weekLabel(ed),
+      mins: readMins(edText(ed)),
       topics: topicsOf(tags),
       towns: townsOf(ed.stories.map((s) => s.category).join(" ") + " " + ed.stories.map((s) => s.headline).join(" ")),
       text: edText(ed)
@@ -1197,6 +1216,7 @@ function itemsOf(eds, arts) {
       at: r.published_at || 0,
       slug: r.slug,
       kicker: kind === "guide" ? a.area || a.category || "Local guide" : KIND_NAME[kind],
+      mins: Math.max(a.report ? 1 : 2, Math.round(words(a) / 220)),
       topics,
       towns: townsOf([a.area, a.title].filter(Boolean).join(" ")),
       text: artText(a)
@@ -1214,7 +1234,7 @@ var topicChips = /* @__PURE__ */ __name((items) => {
   const have = new Set(items.flatMap((i) => i.topics));
   return `<ul class="nw-chips">${TOPICS.filter(([k]) => have.has(k)).map(([k, t]) => `<li><a href="/news/all?topic=${k}">${esc(t)}</a></li>`).join("")}</ul>`;
 }, "topicChips");
-var itemCards = /* @__PURE__ */ __name((items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" ? it.kicker : KIND_NAME[it.type])}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span><small class="nw-d">${it.at ? esc(dayLabel(it.at)) : ""}</small></a></li>`).join("")}</ul>`, "itemCards");
+var itemCards = /* @__PURE__ */ __name((items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`, "itemCards");
 async function reportList(env, now = Date.now()) {
   if (!env.FEED_URL) return [];
   try {
@@ -1240,6 +1260,40 @@ var allData = /* @__PURE__ */ __name(async (env) => {
   const [eds, arts] = await Promise.all([published(env), publishedArts(env)]);
   return { eds, arts, items: itemsOf(eds, arts) };
 }, "allData");
+var readMins = /* @__PURE__ */ __name((text) => Math.max(2, Math.round(String(text).split(/\s+/).filter(Boolean).length / 220)), "readMins");
+var isNew = /* @__PURE__ */ __name((at, now = Date.now()) => at && now - at < 3 * DAY, "isNew");
+var cardMeta = /* @__PURE__ */ __name((at, mins) => `<small class="nw-d">${at ? esc(dayLabel(at)) : ""}${mins ? ` \xB7 ${mins} min read` : ""}</small>`, "cardMeta");
+var newTag = /* @__PURE__ */ __name((at) => isNew(at) ? `<em class="nw-new">New</em>` : "", "newTag");
+var shareBar = /* @__PURE__ */ __name((url, title, where) => `<div class="nw-share" data-url="${esc(url)}" data-title="${esc(title)}"><span class="nw-fl">${where === "end" ? "Found this useful? Share it" : "Share"}</span>
+<a class="nw-sh wa" style="color:#fff!important;background:#1FAF55!important" href="https://wa.me/?text=${esc(encodeURIComponent(title + " " + url))}" target="_blank" rel="noopener" data-umami-event="News share WhatsApp">WhatsApp</a>
+<a class="nw-sh" href="mailto:?subject=${esc(encodeURIComponent(title))}&amp;body=${esc(encodeURIComponent(url))}" data-umami-event="News share email">Email</a>
+<button class="nw-sh" type="button" data-copy data-umami-event="News share copy">Copy link</button><button class="nw-sh nw-native" type="button" data-native hidden>More\u2026</button></div>`, "shareBar");
+var HELP_JS = `<script>(function(){document.querySelectorAll(".nw-share").forEach(function(b){var u=b.getAttribute("data-url"),t=b.getAttribute("data-title"),c=b.querySelector("[data-copy]"),n=b.querySelector("[data-native]");
+if(c)c.addEventListener("click",function(){function ok(){c.textContent="Link copied";setTimeout(function(){c.textContent="Copy link"},2500)}if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this link",u)});else prompt("Copy this link",u)});
+if(n&&navigator.share){n.hidden=false;n.addEventListener("click",function(){navigator.share({title:t,url:u}).catch(function(){})})}});
+var top=document.createElement("a");top.href="#po2-main";top.className="nw-top";top.setAttribute("aria-label","Back to the top");top.innerHTML="&uarr;";document.body.appendChild(top);
+var on=false;addEventListener("scroll",function(){var s=scrollY>1600;if(s!==on){on=s;top.classList.toggle("on",s)}},{passive:true});
+top.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})})})();<\/script>`;
+function readNext(items, self) {
+  const me = items.find((i) => i.href === self);
+  if (!me) return "";
+  const score = /* @__PURE__ */ __name((i) => i.topics.filter((t) => me.topics.includes(t)).length * 2 + i.towns.filter((t) => me.towns.includes(t)).length * 3 + (i.type === me.type ? 1 : 0), "score");
+  const pick = items.filter((i) => i.href !== self).map((i) => [score(i), i]).sort((a, b) => b[0] - a[0] || b[1].at - a[1].at).slice(0, 3).map((x) => x[1]);
+  return pick.length ? `<section class="nw-next"><div class="nw-sechd"><h2 class="nw-sec">Read next</h2><a href="/news/all">Browse everything</a></div>${itemCards(pick)}</section>` : "";
+}
+__name(readNext, "readNext");
+var AGENT_TOWNS = /* @__PURE__ */ new Set(["birmingham", "stoke-on-trent", "wolverhampton", "coventry", "solihull", "walsall", "stafford"]);
+var REPORT_TOWNS = /* @__PURE__ */ new Set(["birmingham", "bromsgrove", "burton-upon-trent", "cannock", "coventry", "dudley", "kidderminster", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "redditch", "rugby", "shrewsbury", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "telford", "walsall", "west-bromwich", "wolverhampton", "worcester"]);
+function townBox(area) {
+  const k = area ? townSlug(area) : "";
+  if (!TOWN_BY_SLUG.has(k) || !REPORT_TOWNS.has(k)) return "";
+  const name = TOWN_BY_SLUG.get(k);
+  const links = [[`/house-prices/${k}`, `${name} house prices, street by street`], ...AGENT_TOWNS.has(k) ? [[`/estate-agents-${k}`, `Selling in ${name} with us`]] : [], [`/news/all?town=${k}`, `All our ${name} news and guides`], ["/local-data", "Schools, crime and council tax"]];
+  return `<aside class="nw-townbox"><span class="nw-k">More on ${esc(name)}</span><ul>${links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></aside>`;
+}
+__name(townBox, "townBox");
+var MID_ASK = `<aside class="nw-ask"><div><b>What is your home worth today?</b><span>A free instant price range from recent sales near you, then a written valuation within 72 hours of our visit if you want one.</span></div><a class="nw-btn" href="/instant-valuation" data-umami-event="News mid-article valuation">Get an instant valuation</a></aside>`;
+var POPULAR = ["interest rates", "stamp duty", "flats", "auction", "landlord register", "probate", "Stoke-on-Trent", "Birmingham"];
 async function allPage(env, req) {
   const url = new URL(req.url), sp = url.searchParams;
   const type = ["weekly", "guide", "research", "company"].includes(sp.get("type")) ? sp.get("type") : "";
@@ -1285,7 +1339,7 @@ ${row("Town", "town", [["", "All towns"], ...TOWNS.map((t) => [townSlug(t), t])]
   const h1 = type === "weekly" && !topic && !town && !q ? "Weekly property news" : "Browse our news, research and guides";
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], [here === "/news/all" ? "Browse all" : "Weekly news", ""]])}
 <div class="nw-hero"><span class="nw-k">Every edition, guide and report</span><h1>${esc(h1)}</h1><p>Everything we have published, newest first. Narrow it down by type, topic or town, or search for a word.</p></div>
-${tabs(here)}${searchBox(q, { type, topic, town })}${filters}${said}${months}${list}${subBox()}${cta}</div>`;
+${tabs(here)}${searchBox(q, { type, topic, town })}${q ? "" : `<div class="nw-pop"><span class="nw-fl">Popular</span><ul class="nw-chips">${POPULAR.map((w) => `<li><a href="/news/all?q=${esc(encodeURIComponent(w))}">${esc(w)}</a></li>`).join("")}</ul></div>`}${filters}${said}${months}${list}${subBox()}${cta}</div>`;
   return render(env, req, filtered ? `${what || "Search"}${q ? ": " + q : ""} | Property news | Assured Estates`.slice(0, 90) : "All property news, research and guides | Assured Estates", main, {
     path: "/news/all",
     nx: "nx",

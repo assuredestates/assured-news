@@ -201,17 +201,20 @@ def main():
         o["streets_n"] = len(rows)
         o["recent"] = o["recent"][:6]
         o.update({k: p[k] for k in ("slug", "name", "full", "inside", "agents", "auction", "districts", "area", "covers", "about")})
+        o.update({k: p[k] for k in ("county", "photo", "auction_page", "val", "h1", "towns") if k in p})   # optional (county pages, own photo, auction page)
         o.update({"whole": not sec, "parent": p["parent"], "latest": latest, "built": built})
         if sec: o["sectors"] = sec                                                 # the page filters schools by these
         places.append(o)
-    place_links = lambda keep: [{"slug": x["slug"], "name": x["name"]} for x in places if keep(x)]
+    # A county page (Worcestershire, the West Midlands) is not a neighbourhood: postcode reports never list it, and a
+    # town report lists it only when it is that county's own report.
+    place_links = lambda keep: [{"slug": x["slug"], "name": x["name"]} for x in places if keep(x) and not (x.get("county") and x["slug"] != x["parent"])]
 
     for d, o in kept.items():
         sib = [x for x in kept if x != d and kept[x]["town"] == o["town"]]
         num = lambda x: int(re.search(r"\d+", x).group(0))
         sib.sort(key=lambda x: (abs(num(x) - num(d)), x))
         o["near"] = [{"d": x, "name": kept[x]["name"], "med": kept[x]["med"]} for x in sib[:8]]
-        pl = place_links(lambda x: d in x["districts"])
+        pl = place_links(lambda x: d in x["districts"] and not x.get("county"))
         if pl: o["places"] = pl
         json.dump(o, open(os.path.join(OUT, "district", d + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["districts"].append({"d": d, "name": o["name"], "town": o["town"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
@@ -276,6 +279,25 @@ def main():
         json.dump(o, open(os.path.join(OUT, "town", slug + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
         index["towns"].append({"slug": slug, "name": o["name"], "county": o["county"], "med": o["med"], "chg": o["chg"], "n": o["n"]})
 
+    # /sell-by-property-type pages: new-build and flat figures for each town and county report (25 Dec 2026).
+    # r[3] type D/S/T/F, r[4] tenure F/L, r[5] 1 = brand new. Standard sales in the last 12 months only.
+    tt = {"latest": latest, "built": built, "towns": []}
+    for slug in sorted(TOWN_NAMES):
+        county = slug in COUNTIES
+        listed = LISTED.get(slug) or CORE[slug]
+        core = listed if county else CORE.get(slug) or LISTED[slug]
+        cur = [r for d in core for r in data.get(d, []) if r[0] > c12]
+        if len(cur) < 100: continue
+        new = [r[1] for r in cur if r[5]]; resale = [r[1] for r in cur if not r[5] and r[3] != "F"]
+        newh = [r[1] for r in cur if r[5] and r[3] != "F"]
+        fl = [r for r in cur if r[3] == "F"]
+        det = [r[1] for r in cur if r[3] == "D"]
+        tt["towns"].append({"slug": slug, "name": TOWN_NAMES[slug], "county": county, "n": len(cur),
+            "new_n": len(new), "new_house_med": med(newh), "resale_house_med": med(resale),
+            "flat_n": len(fl), "flat_med": med([r[1] for r in fl]), "flat_lease_n": sum(1 for r in fl if r[4] == "L"),
+            "det_n": len(det), "det_med": med(det)})
+    json.dump(tt, open(os.path.join(OUT, "types.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+
     # neighbourhood pages: add the place they sit in, and each other
     os.makedirs(os.path.join(OUT, "place"), exist_ok=True)
     index["places"] = []
@@ -283,10 +305,13 @@ def main():
     for o in places:
         par = par_of[o["slug"]]
         o["parent"] = {"slug": par, "name": TOWN_NAMES[par], "med": town_med[par], "county": par in COUNTIES}
-        o["near"] = [{"slug": x["slug"], "name": x["name"], "med": x["med"]} for x in places if x is not o and par_of[x["slug"]] == par]
+        o["near"] = [{"slug": x["slug"], "name": x["name"], "med": x["med"]} for x in places if x is not o and par_of[x["slug"]] == par and not x.get("county")]
         o["reports"] = [d for d in o["districts"] if d in kept]
         json.dump(o, open(os.path.join(OUT, "place", o["slug"] + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
-        index["places"].append({"slug": o["slug"], "name": o["name"], "full": o["full"], "parent": par, "districts": o["districts"], "med": o["med"], "n": o["n"]})
+        ix = {"slug": o["slug"], "name": o["name"], "full": o["full"], "parent": par, "districts": o["districts"], "med": o["med"], "n": o["n"]}
+        if o.get("county"): ix["county"] = True
+        if o.get("auction_page"): ix["ap"] = True                                  # also has /property-auction-<slug>
+        index["places"].append(ix)
 
     # "added": the day a page first appeared, for pages newer than the sales data, so the sitemap date of a new page
     # is not older than the page. Kept from the last run; a page seen for the first time gets today's date.
