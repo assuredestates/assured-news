@@ -2,7 +2,7 @@
 // AS2_ prefix. Wraps the handler above. /llms.txt: replaces the opening summary (business facts, services, fees) and
 // adds service and Birmingham neighbourhood links; the town lists from the earlier block are kept. HTML: adds one
 // FAQPage + Service JSON-LD to /fees, /auctions, /commercial and /about, worded from facts already shown on those pages.
-// Nothing visible changes. To undo: set AS2_ON = false.
+// 26 Dec 19:00: also lists every guide and neighbourhood page. Nothing visible changes. To undo: set AS2_ON = false.
 const AS2_ON = true;
 const AS2_B = "https://assuredestates.co.uk";
 const AS2_HEAD = `# Assured Estates
@@ -41,9 +41,112 @@ const AS2_MORE = `
 - [Lettings, launching soon](${AS2_B}/lettings)
 - [How we write our guides](${AS2_B}/how-we-write-our-guides) and [site map](${AS2_B}/site-map)
 
-## Birmingham neighbourhoods
+## Selling and buying guides
 
-${["edgbaston:Edgbaston", "harborne:Harborne", "moseley:Moseley", "kings-heath:Kings Heath", "erdington:Erdington", "great-barr:Great Barr", "castle-bromwich:Castle Bromwich", "selly-oak:Selly Oak", "bournville:Bournville", "hall-green:Hall Green", "acocks-green:Acocks Green", "kings-norton:Kings Norton", "stechford:Stechford", "sheldon:Sheldon", "boldmere:Boldmere", "four-oaks:Four Oaks", "walmley:Walmley"].map((x) => { const [s, n] = x.split(":"); return `- [Estate agents in ${n}](${AS2_B}/estate-agents-${s})`; }).join("\n")}
+- [Selling a bungalow: tips and what buyers want](${AS2_B}/news/selling-a-bungalow)
+- [Selling a house with an annexe](${AS2_B}/news/selling-a-house-with-an-annexe)
+- [Selling a house in winter: tips that work](${AS2_B}/news/selling-a-house-in-winter)
+- [Open house viewings explained](${AS2_B}/news/open-house-viewings-explained)
+- [Selling a new-build home: what to know](${AS2_B}/news/selling-a-new-build-home)
+- [Selling a house with a loft conversion](${AS2_B}/news/selling-a-house-with-a-loft-conversion)
+- [Selling a house with asbestos](${AS2_B}/news/selling-a-house-with-asbestos)
+- [Selling a house with an EV charger](${AS2_B}/news/selling-a-house-with-an-ev-charger)
+- [Selling a house with damp](${AS2_B}/news/selling-a-house-with-damp)
+- [Property chains and chain-free buyers explained](${AS2_B}/news/property-chains-and-chain-free-buyers)
+- [Memorandum of sale explained](${AS2_B}/news/memorandum-of-sale-explained)
+- [Fixtures and fittings form (TA10) explained](${AS2_B}/news/fixtures-and-fittings-form-explained)
+- [Selling a house in a flood risk area](${AS2_B}/news/selling-a-house-in-a-flood-risk-area)
+- [Selling a house with a shared driveway](${AS2_B}/news/selling-a-house-with-a-shared-driveway)
+- [Tree preservation orders when buying or selling](${AS2_B}/news/tree-preservation-orders-when-buying-or-selling)
+- [Council tax bands when buying a home](${AS2_B}/news/council-tax-bands-when-buying-a-home)
+- [Gazumping and gazundering explained](${AS2_B}/news/gazumping-and-gazundering-explained)
+- [What does sold STC mean?](${AS2_B}/news/what-does-sold-stc-mean)
+- [Selling a house with Japanese knotweed](${AS2_B}/news/selling-a-house-with-japanese-knotweed)
+- [Selling a house with solar panels](${AS2_B}/news/selling-a-house-with-solar-panels)
+- [Selling a house without building regs approval](${AS2_B}/news/selling-a-house-without-building-regulations)
+- [Selling a house with a septic tank](${AS2_B}/news/selling-a-house-with-a-septic-tank)
+- [Material information in property listings](${AS2_B}/news/material-information-property-listings)
+- [Selling a listed building: what to know](${AS2_B}/news/selling-a-listed-building)
+- [How to sell and buy a house at the same time](${AS2_B}/news/sell-and-buy-a-house-at-the-same-time)
+- [Selling a house with a mortgage: how it works](${AS2_B}/news/selling-a-house-with-a-mortgage)
+- [Selling a house to pay for care home fees](${AS2_B}/news/selling-a-house-to-pay-for-care)
+- [How long does it take to sell a house?](${AS2_B}/news/how-long-does-it-take-to-sell-a-house)
+- [What adds value to a house before you sell?](${AS2_B}/news/what-adds-value-to-a-house)
+- [Selling or buying a shared ownership home](${AS2_B}/news/shared-ownership-selling-and-buying)
+- [Selling a house to a family member: what to know](${AS2_B}/news/selling-a-house-to-a-family-member)
+- [Downsizing your home: pros, cons and costs](${AS2_B}/news/downsizing-your-home)
+- [Buying before selling: stamp duty refund rules](${AS2_B}/news/buying-before-selling-stamp-duty-refund)
+- [How to make an offer on a house in England](${AS2_B}/news/how-to-make-an-offer-on-a-house)
+- [Proof of funds and documents to buy a house](${AS2_B}/news/proof-of-funds-documents-to-buy-a-house)
+- [Right to Buy: buying and selling an ex-council home](${AS2_B}/news/right-to-buy-and-selling-an-ex-council-home)
+- [Cheapest places to buy a house in the Midlands](${AS2_B}/news/cheapest-places-to-buy-a-house-midlands)
+- [Buying a house together unmarried: what to know](${AS2_B}/news/buying-a-house-together-unmarried)
+- [Selling part of your garden as a building plot](${AS2_B}/news/selling-part-of-your-garden-building-plot)
+- [Leasehold reform: what has changed so far](${AS2_B}/news/leasehold-reform-what-has-changed)
+- [Selling a terraced house in Stoke-on-Trent](${AS2_B}/news/selling-a-terraced-house-stoke-on-trent)
+- [How to choose an estate agent in Birmingham](${AS2_B}/news/choosing-an-estate-agent-birmingham)
+- [Sole agency vs sole selling rights explained](${AS2_B}/news/sole-agency-explained)
+- [Video valuation in Birmingham: how it works](${AS2_B}/news/video-valuation-birmingham)
+- [Repossessed property sales explained](${AS2_B}/news/repossessed-property-sales-explained)
+- [House valuations explained: which one do you need?](${AS2_B}/news/house-valuations-explained)
+- [Selling a farm or smallholding: a practical guide](${AS2_B}/news/selling-a-farm-or-smallholding)
+- [How to sell a commercial property](${AS2_B}/news/how-to-sell-a-commercial-property)
+- [Buying off-plan: checks before you reserve](${AS2_B}/news/buying-off-plan-checks)
+- [Development appraisals explained](${AS2_B}/news/development-appraisal-explained)
+- [Midlands house prices: 2026 review and our 2027 outlook](${AS2_B}/news/midlands-property-market-2026-review-2027-outlook)
+- [Selling a flat in Birmingham: leases and cladding](${AS2_B}/news/sell-flat-birmingham)
+- [Online house valuations: 49,442 sales tested](${AS2_B}/news/how-accurate-are-online-house-valuations)
+- [Wolverhampton house valuation: what's it worth?](${AS2_B}/news/house-valuation-wolverhampton)
+- [Sell your house fast in Stoke-on-Trent](${AS2_B}/news/sell-house-fast-stoke-on-trent)
+
+## House prices by neighbourhood
+
+- [Birmingham house prices by area](${AS2_B}/news/birmingham-house-prices-by-area)
+- [Kidderminster, Bromsgrove and Redditch house prices by area](${AS2_B}/news/kidderminster-bromsgrove-and-redditch-house-prices-by-area)
+- [Burton and Cannock house prices by area](${AS2_B}/news/burton-and-cannock-house-prices-by-area)
+- [Shrewsbury and Telford house prices by area](${AS2_B}/news/shrewsbury-and-telford-house-prices-by-area)
+- [Worcester house prices by area](${AS2_B}/news/worcester-house-prices-by-area)
+- [Coventry house prices by area](${AS2_B}/news/coventry-house-prices-by-area)
+- [Solihull house prices by area](${AS2_B}/news/solihull-house-prices-by-area)
+- [Nuneaton and Rugby house prices by area](${AS2_B}/news/nuneaton-and-rugby-house-prices-by-area)
+- [Wolverhampton house prices by area](${AS2_B}/news/wolverhampton-house-prices-by-area)
+- [Dudley and Sandwell house prices by area](${AS2_B}/news/dudley-and-sandwell-house-prices-by-area)
+- [Walsall house prices by area](${AS2_B}/news/walsall-house-prices-by-area)
+- [Lichfield and Tamworth house prices by area](${AS2_B}/news/lichfield-and-tamworth-house-prices-by-area)
+- [Newcastle-under-Lyme house prices by area](${AS2_B}/news/newcastle-under-lyme-house-prices-by-area)
+- [Stafford house prices by area](${AS2_B}/news/stafford-house-prices-by-area)
+- [Stoke-on-Trent house prices by area](${AS2_B}/news/stoke-on-trent-house-prices-by-area)
+
+## Estate agents by neighbourhood
+
+- Birmingham: [Sheldon](${AS2_B}/estate-agents-sheldon), [Stechford and Glebe Farm](${AS2_B}/estate-agents-stechford), [Kings Heath](${AS2_B}/estate-agents-kings-heath), [Bournville](${AS2_B}/estate-agents-bournville), [Edgbaston](${AS2_B}/estate-agents-edgbaston), [Harborne](${AS2_B}/estate-agents-harborne), [Moseley](${AS2_B}/estate-agents-moseley), [Erdington](${AS2_B}/estate-agents-erdington), [Great Barr](${AS2_B}/estate-agents-great-barr), [Castle Bromwich](${AS2_B}/estate-agents-castle-bromwich), [Selly Oak](${AS2_B}/estate-agents-selly-oak), [Hall Green](${AS2_B}/estate-agents-hall-green), [Acocks Green](${AS2_B}/estate-agents-acocks-green), [Kings Norton](${AS2_B}/estate-agents-kings-norton), [Northfield and Longbridge](${AS2_B}/estate-agents-northfield), [Quinton and Bartley Green](${AS2_B}/estate-agents-quinton), [Kingstanding and Perry Common](${AS2_B}/estate-agents-kingstanding), [Shard End and Buckland End](${AS2_B}/estate-agents-shard-end), [Perry Barr and Perry Beeches](${AS2_B}/estate-agents-perry-barr), [Handsworth Wood and Birchfield](${AS2_B}/estate-agents-handsworth-wood), [Sparkhill and Tyseley](${AS2_B}/estate-agents-sparkhill), [Ladywood and Edgbaston north](${AS2_B}/estate-agents-ladywood), [Rubery, Rednal and Frankley](${AS2_B}/estate-agents-rubery)
+- Bromsgrove: [Catshill and north Bromsgrove](${AS2_B}/estate-agents-catshill), [Wythall, Hollywood and Drakes Cross](${AS2_B}/estate-agents-wythall)
+- Burton upon Trent: [Stapenhill and Winshill](${AS2_B}/estate-agents-stapenhill), [Horninglow, Shobnall and Branston](${AS2_B}/estate-agents-horninglow), [Stretton, Tutbury and Barton under Needwood](${AS2_B}/estate-agents-stretton)
+- Cannock: [Rugeley](${AS2_B}/estate-agents-rugeley), [Hednesford and Heath Hayes](${AS2_B}/estate-agents-hednesford), [Great Wyrley and Cheslyn Hay](${AS2_B}/estate-agents-great-wyrley)
+- Coventry: [Earlsdon and Allesley](${AS2_B}/estate-agents-earlsdon), [Wyken and Walsgrave](${AS2_B}/estate-agents-wyken), [Cheylesmore and Binley](${AS2_B}/estate-agents-cheylesmore), [Tile Hill and Canley](${AS2_B}/estate-agents-tile-hill), [Foleshill and Radford](${AS2_B}/estate-agents-foleshill), [Keresley, Meriden and Balsall Common](${AS2_B}/estate-agents-keresley)
+- Dudley: [Stourbridge](${AS2_B}/estate-agents-stourbridge), [Halesowen](${AS2_B}/estate-agents-halesowen), [Sedgley and Gornal](${AS2_B}/estate-agents-sedgley), [Brierley Hill](${AS2_B}/estate-agents-brierley-hill), [Kingswinford](${AS2_B}/estate-agents-kingswinford), [Netherton and Dudley Wood](${AS2_B}/estate-agents-netherton)
+- Kidderminster: [Offmore, Comberton and Spennells](${AS2_B}/estate-agents-offmore), [Franche, Habberley and Foley Park](${AS2_B}/estate-agents-franche)
+- Leamington Spa: [Lillington and north Leamington](${AS2_B}/estate-agents-lillington), [Whitnash and south Leamington](${AS2_B}/estate-agents-whitnash), [Wellesbourne, Kineton and Barford](${AS2_B}/estate-agents-wellesbourne)
+- Lichfield: [Burntwood and Chasetown](${AS2_B}/estate-agents-burntwood), [Lichfield city, Leomansley and Fradley](${AS2_B}/estate-agents-fradley), [Boley Park, Whittington and Shenstone](${AS2_B}/estate-agents-boley-park)
+- Newcastle under Lyme: [Wolstanton](${AS2_B}/estate-agents-wolstanton), [Westlands and Thistleberry](${AS2_B}/estate-agents-westlands), [Clayton](${AS2_B}/estate-agents-clayton), [Silverdale and Knutton](${AS2_B}/estate-agents-silverdale), [Chesterton](${AS2_B}/estate-agents-chesterton), [Kidsgrove and Talke](${AS2_B}/estate-agents-kidsgrove), [Madeley and Betley](${AS2_B}/estate-agents-madeley-and-betley), [Seabridge and Westbury Park](${AS2_B}/estate-agents-seabridge), [Cross Heath](${AS2_B}/estate-agents-cross-heath), [Audley and Bignall End](${AS2_B}/estate-agents-audley), [Keele and Baldwins Gate](${AS2_B}/estate-agents-baldwins-gate)
+- Nuneaton: [Bedworth](${AS2_B}/estate-agents-bedworth), [Stockingford and Camp Hill](${AS2_B}/estate-agents-stockingford), [Whitestone and St Nicolas Park](${AS2_B}/estate-agents-whitestone)
+- Redditch: [Webheath and Redditch west](${AS2_B}/estate-agents-webheath)
+- Rugby: [Hillmorton, Newbold and Brownsover](${AS2_B}/estate-agents-hillmorton), [Bilton and Cawston](${AS2_B}/estate-agents-bilton)
+- Shrewsbury: [Monkmoor and Abbey Foregate](${AS2_B}/estate-agents-monkmoor), [Meole Brace and Bayston Hill](${AS2_B}/estate-agents-meole-brace), [Castlefields, Harlescott and Shrewsbury town centre](${AS2_B}/estate-agents-castlefields)
+- Shropshire: [Shrewsbury](${AS2_B}/estate-agents-shrewsbury), [Telford](${AS2_B}/estate-agents-telford), [Oswestry](${AS2_B}/estate-agents-oswestry), [Bridgnorth](${AS2_B}/estate-agents-bridgnorth), [Ludlow](${AS2_B}/estate-agents-ludlow), [Market Drayton](${AS2_B}/estate-agents-market-drayton), [Whitchurch](${AS2_B}/estate-agents-whitchurch)
+- Solihull: [Shirley](${AS2_B}/estate-agents-shirley), [Knowle and Dorridge](${AS2_B}/estate-agents-knowle-and-dorridge), [Olton](${AS2_B}/estate-agents-olton), [Chelmsley Wood and Marston Green](${AS2_B}/estate-agents-chelmsley-wood), [Hockley Heath, Earlswood and Lapworth](${AS2_B}/estate-agents-hockley-heath)
+- Stafford: [Eccleshall](${AS2_B}/estate-agents-eccleshall), [Stone](${AS2_B}/estate-agents-stone), [Barlaston and Tittensor](${AS2_B}/estate-agents-barlaston), [Baswich and Weeping Cross](${AS2_B}/estate-agents-baswich), [Rising Brook and Highfields](${AS2_B}/estate-agents-rising-brook), [Rickerscote and Silkmore](${AS2_B}/estate-agents-rickerscote), [Holmcroft, Parkside and Stafford town](${AS2_B}/estate-agents-holmcroft), [Great Haywood, Hixon and the Stafford villages](${AS2_B}/estate-agents-great-haywood)
+- Staffordshire: [Biddulph](${AS2_B}/estate-agents-biddulph), [Leek](${AS2_B}/estate-agents-leek), [Cheadle](${AS2_B}/estate-agents-cheadle), [Uttoxeter](${AS2_B}/estate-agents-uttoxeter), [Endon and Stockton Brook](${AS2_B}/estate-agents-endon), [Werrington and Wetley Rocks](${AS2_B}/estate-agents-werrington), [Blythe Bridge and Forsbrook](${AS2_B}/estate-agents-blythe-bridge), [Tean and Checkley](${AS2_B}/estate-agents-tean), [Kingsley and Oakamoor](${AS2_B}/estate-agents-kingsley)
+- Stoke On Trent: [Hanley](${AS2_B}/estate-agents-hanley), [Burslem](${AS2_B}/estate-agents-burslem), [Tunstall](${AS2_B}/estate-agents-tunstall), [Longton](${AS2_B}/estate-agents-longton), [Fenton](${AS2_B}/estate-agents-fenton), [Trentham](${AS2_B}/estate-agents-trentham), [Penkhull and Hartshill](${AS2_B}/estate-agents-penkhull-and-hartshill), [Blurton](${AS2_B}/estate-agents-blurton), [Meir](${AS2_B}/estate-agents-meir), [Weston Coyney](${AS2_B}/estate-agents-weston-coyney), [Bucknall and Abbey Hulton](${AS2_B}/estate-agents-bucknall), [Norton and Ball Green](${AS2_B}/estate-agents-norton), [Chell](${AS2_B}/estate-agents-chell), [Milton and Baddeley Green](${AS2_B}/estate-agents-milton), [Bentilee](${AS2_B}/estate-agents-bentilee), [Stoke-upon-Trent](${AS2_B}/estate-agents-stoke-upon-trent), [Shelton and Etruria](${AS2_B}/estate-agents-shelton), [Cobridge](${AS2_B}/estate-agents-cobridge), [Birches Head and Sneyd Green](${AS2_B}/estate-agents-birches-head)
+- Sutton Coldfield: [Four Oaks](${AS2_B}/estate-agents-four-oaks), [Walmley](${AS2_B}/estate-agents-walmley), [Boldmere](${AS2_B}/estate-agents-boldmere), [Wylde Green and Maney](${AS2_B}/estate-agents-wylde-green)
+- Tamworth: [Wilnecote and Amington](${AS2_B}/estate-agents-wilnecote), [Leyfields, Gillway and Hopwas](${AS2_B}/estate-agents-leyfields), [Fazeley, Polesworth and Dordon](${AS2_B}/estate-agents-fazeley)
+- Telford: [Wellington and Hadley](${AS2_B}/estate-agents-wellington), [Donnington, St Georges and Priorslee](${AS2_B}/estate-agents-donnington), [Dawley and Lawley](${AS2_B}/estate-agents-dawley), [Madeley and Sutton Hill](${AS2_B}/estate-agents-madeley), [Telford Centre, Hollinswood and Stirchley](${AS2_B}/estate-agents-hollinswood), [Newport, Shropshire](${AS2_B}/estate-agents-newport)
+- Walsall: [Aldridge](${AS2_B}/estate-agents-aldridge), [Bloxwich and Pelsall](${AS2_B}/estate-agents-bloxwich), [Brownhills](${AS2_B}/estate-agents-brownhills), [Willenhall](${AS2_B}/estate-agents-willenhall), [Darlaston and Wednesbury](${AS2_B}/estate-agents-darlaston)
+- Warwickshire: [Warwick](${AS2_B}/estate-agents-warwick), [Stratford-upon-Avon](${AS2_B}/estate-agents-stratford-upon-avon), [Kenilworth](${AS2_B}/estate-agents-kenilworth)
+- West Bromwich: [Oldbury and Tividale](${AS2_B}/estate-agents-oldbury), [Smethwick and Bearwood](${AS2_B}/estate-agents-smethwick), [Tipton](${AS2_B}/estate-agents-tipton), [Cradley Heath](${AS2_B}/estate-agents-cradley-heath), [Rowley Regis and Blackheath](${AS2_B}/estate-agents-rowley-regis)
+- Wolverhampton: [Wednesfield](${AS2_B}/estate-agents-wednesfield), [Tettenhall](${AS2_B}/estate-agents-tettenhall), [Penn](${AS2_B}/estate-agents-penn), [Bilston and Coseley](${AS2_B}/estate-agents-bilston), [Wombourne](${AS2_B}/estate-agents-wombourne), [Codsall and Bilbrook](${AS2_B}/estate-agents-codsall), [Bushbury, Fordhouses and Oxley](${AS2_B}/estate-agents-fordhouses), [Finchfield, Castlecroft and Merridale](${AS2_B}/estate-agents-finchfield)
+- Worcester: [St Johns and Lower Wick](${AS2_B}/estate-agents-st-johns), [Warndon and Tolladine](${AS2_B}/estate-agents-warndon), [Battenhall, St Peters and Kempsey](${AS2_B}/estate-agents-st-peters)
+- Worcestershire: [Worcester](${AS2_B}/estate-agents-worcester), [Kidderminster](${AS2_B}/estate-agents-kidderminster), [Redditch](${AS2_B}/estate-agents-redditch), [Bromsgrove](${AS2_B}/estate-agents-bromsgrove), [Malvern](${AS2_B}/estate-agents-malvern), [Evesham](${AS2_B}/estate-agents-evesham), [Droitwich Spa](${AS2_B}/estate-agents-droitwich-spa)
 `;
 function as2Llms(t) {
   const at = t.indexOf("## Main pages");
