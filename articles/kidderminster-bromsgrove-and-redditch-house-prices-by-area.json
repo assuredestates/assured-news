@@ -1,0 +1,211 @@
+{
+  "slug": "kidderminster-bromsgrove-and-redditch-house-prices-by-area",
+  "title": "Kidderminster, Bromsgrove and Redditch house prices by area: what homes sell for in 6 neighbourhoods",
+  "seo_title": "Kidderminster, Bromsgrove and Redditch house prices by area",
+  "description": "Typical prices paid in 6 neighbourhoods in and around Kidderminster, Bromsgrove and Redditch, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Kidderminster, Bromsgrove and Redditch",
+  "category": "Market update",
+  "keyword": "Kidderminster, Bromsgrove and Redditch house prices by area",
+  "summary": "House prices around Kidderminster, Bromsgrove and Redditch vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Bromsgrove and Lickey End sold for £345,000, while in Redditch east and Church Hill it was £235,000. Here are typical prices paid in 6 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£240,000",
+      "label": "Typical price paid in Kidderminster",
+      "note": "Median, year to October 2026, DY10 and DY11 postcodes"
+    },
+    {
+      "value": "£325,000",
+      "label": "Typical price paid in Bromsgrove",
+      "note": "Median, year to October 2026, B60 and B61 postcodes"
+    },
+    {
+      "value": "£259,000",
+      "label": "Typical price paid in Redditch",
+      "note": "Median, year to October 2026, B97 and B98 postcodes"
+    },
+    {
+      "value": "£345,000",
+      "label": "Highest of the 6 areas: Bromsgrove and Lickey End",
+      "note": "B60"
+    },
+    {
+      "value": "£235,000",
+      "label": "Lowest of the 6 areas: Redditch east and Church Hill",
+      "note": "B98"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 6 neighbourhoods we track, the highest typical prices are in Bromsgrove and Lickey End, Catshill and north Bromsgrove and Webheath and Redditch west. The lowest are in Offmore, Comberton and Spennells, Franche, Habberley and Foley Park and Redditch east and Church Hill."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 6 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Bromsgrove and Lickey End",
+                "B60",
+                "£345,000",
+                "£255,500",
+                "£310,000",
+                "308"
+              ],
+              [
+                "Catshill and north Bromsgrove",
+                "B61",
+                "£310,000",
+                "£238,750",
+                "£300,000",
+                "313"
+              ],
+              [
+                "Webheath and Redditch west",
+                "B97",
+                "£275,000",
+                "£220,000",
+                "£260,000",
+                "397"
+              ],
+              [
+                "Offmore, Comberton and Spennells",
+                "DY10",
+                "£242,000",
+                "£190,000",
+                "£241,000",
+                "401"
+              ],
+              [
+                "Franche, Habberley and Foley Park",
+                "DY11",
+                "£235,500",
+                "£179,000",
+                "£239,000",
+                "327"
+              ],
+              [
+                "Redditch east and Church Hill",
+                "B98",
+                "£235,000",
+                "£199,000",
+                "£260,000",
+                "421"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Bromsgrove and Lickey End](/estate-agents-bromsgrove)",
+            "[Catshill and north Bromsgrove](/estate-agents-catshill)",
+            "[Webheath and Redditch west](/estate-agents-webheath)",
+            "[Offmore, Comberton and Spennells](/estate-agents-offmore)",
+            "[Franche, Habberley and Foley Park](/estate-agents-franche)",
+            "[Redditch east and Church Hill](/estate-agents-redditch)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Bromsgrove and the villages around it have more detached houses; Redditch, built largely as a new town, has more semis and terraces.",
+            "Commuting. Bromsgrove sits close to the M5 and M42 with trains into Birmingham, which keeps prices higher.",
+            "Countryside. Areas near the Lickey Hills, Habberley Valley and the Wyre Forest carry a premium.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Kidderminster?",
+      "a": "The typical (median) price paid was £240,000 in the year to October 2026, from 728 sales (DY10 and DY11 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Redditch?",
+      "a": "The typical (median) price paid was £259,000 in the year to October 2026, from 818 sales (B97 and B98 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Bromsgrove?",
+      "a": "The typical (median) price paid was £325,000 in the year to October 2026, from 621 sales (B60 and B61 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Kidderminster, Bromsgrove and Redditch?",
+      "a": "Of the 6 neighbourhoods we track, Bromsgrove and Lickey End had the highest typical price at £345,000, followed by Catshill and north Bromsgrove and Webheath and Redditch west."
+    },
+    {
+      "q": "Where are the cheapest homes around Kidderminster, Bromsgrove and Redditch?",
+      "a": "The lowest typical prices were in Redditch east and Church Hill, Franche, Habberley and Foley Park and Offmore, Comberton and Spennells. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Kidderminster house prices",
+      "href": "/house-prices/kidderminster"
+    },
+    {
+      "title": "Bromsgrove house prices",
+      "href": "/house-prices/bromsgrove"
+    },
+    {
+      "title": "Redditch house prices",
+      "href": "/house-prices/redditch"
+    },
+    {
+      "title": "Estate agents in Kidderminster",
+      "href": "/estate-agents-kidderminster"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
