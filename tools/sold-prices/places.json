@@ -892,5 +892,38 @@
       "Birches Head and Sneyd Green are residential areas about a mile north-east of Hanley city centre.",
       "Central Forest Park, one of the city's largest parks, is close by."
     ]
+  },
+  {
+    "slug": "baswich", "name": "Baswich and Weeping Cross", "full": "Baswich and Weeping Cross, Stafford",
+    "parent": "stafford", "inside": true, "agents": "stafford", "auction": "stafford",
+    "districts": ["ST17"], "sectors": {"ST17": "0"},
+    "area": "ST17 0",
+    "covers": "We count the ST17 0 postcode sector. It covers Baswich, Weeping Cross, Walton-on-the-Hill and Milford, including Baswich Lane, Cannock Road, Porlock Avenue and Brocton Road. The rest of ST17 is Rising Brook, Highfields, Rickerscote and Silkmore.",
+    "about": [
+      "Baswich and Weeping Cross are on the south-eastern side of Stafford, along the Cannock Road, with the Staffordshire and Worcestershire Canal running close by.",
+      "Milford Common, a gateway to Cannock Chase, is a few minutes away."
+    ]
+  },
+  {
+    "slug": "rising-brook", "name": "Rising Brook and Highfields", "full": "Rising Brook and Highfields, Stafford",
+    "parent": "stafford", "inside": true, "agents": "stafford", "auction": "stafford",
+    "districts": ["ST17"], "sectors": {"ST17": "9"},
+    "area": "ST17 9",
+    "covers": "We count the ST17 9 postcode sector. It covers Rising Brook, Highfields, Moss Pit and Burton Manor, including Rising Brook, Tennyson Road, Wordsworth Avenue and Burton Manor Road.",
+    "about": [
+      "Rising Brook and Highfields are on the south-western side of Stafford, about a mile from the town centre.",
+      "Stafford Castle stands on the hill to the west, and Stafford station has direct trains to London, Birmingham and Manchester."
+    ]
+  },
+  {
+    "slug": "rickerscote", "name": "Rickerscote and Silkmore", "full": "Rickerscote and Silkmore, Stafford",
+    "parent": "stafford", "inside": true, "agents": "stafford", "auction": "stafford",
+    "districts": ["ST17"], "sectors": {"ST17": "4"},
+    "area": "ST17 4",
+    "covers": "We count the ST17 4 postcode sector. It covers Rickerscote, Silkmore and Queensville, including Rickerscote Road, Silkmore Lane, Wolverhampton Road and Lichfield Road, and the newer homes around Hornbeam Way.",
+    "about": [
+      "Rickerscote, Silkmore and Queensville are on the southern side of Stafford, between the town centre and the countryside towards Penkridge.",
+      "Junction 13 of the M6 is a short drive south."
+    ]
   }
 ]
