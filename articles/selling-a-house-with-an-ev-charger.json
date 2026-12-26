@@ -1,0 +1,110 @@
+{
+  "slug": "selling-a-house-with-an-ev-charger",
+  "title": "Selling a house with an electric car charger: paperwork and what buyers ask",
+  "seo_title": "Selling a house with an EV charger",
+  "description": "How a home electric vehicle charger affects selling: whether it stays, the installation certificate, any grants used, and how to mention it on your listing.",
+  "category": "Selling",
+  "keyword": "selling a house with an ev charger",
+  "summary": "More buyers drive electric cars, so off-street parking with a home charger can be a real plus on a listing. Buyers' solicitors will ask whether the charger stays and for its installation paperwork. Here is what to gather and how to make the most of it.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If the charger is staying, list it on the fixtures and fittings form and give the buyer the installation and electrical certificates, the warranty and the app account details to transfer. If you're taking it, say so early and leave the wiring safe."
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "Paperwork to gather",
+      "blocks": [
+        {
+          "list": [
+            "The electrical installation certificate from the installer.",
+            "The charger's make, model and warranty.",
+            "Details of any government grant used for the installation.",
+            "Instructions for transferring the charger's app or account to the buyer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "heading": "On your listing",
+      "blocks": [
+        {
+          "list": [
+            "Mention off-street parking and the charger in the headline features.",
+            "Say which charger it is and its power rating if you know it.",
+            "Include a photo of the parking space with the charger."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grants",
+      "heading": "Grants",
+      "blocks": [
+        {
+          "p": "The government runs an electric vehicle chargepoint grant for some renters and flat owners. If your charger was installed with a grant, keep the paperwork, as the buyer's solicitor may ask."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does an EV charger add value to a house?",
+      "a": "It can make a home more appealing to buyers with electric cars, especially with off-street parking. It is unlikely to change the price much on its own."
+    },
+    {
+      "q": "Do I have to leave my EV charger when I sell?",
+      "a": "No, but say whether it stays on the fixtures and fittings form. If you remove it, leave the wiring safe."
+    },
+    {
+      "q": "What certificate do I need for an EV charger?",
+      "a": "Keep the electrical installation certificate from the installer. Buyers' solicitors may ask for it."
+    }
+  ],
+  "related": [
+    {
+      "title": "Fixtures and fittings form explained",
+      "href": "/news/fixtures-and-fittings-form-explained"
+    },
+    {
+      "title": "Selling a house with solar panels",
+      "href": "/news/selling-a-house-with-solar-panels"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Electric vehicle chargepoint grant for renters or flat owners",
+      "url": "https://www.gov.uk/electric-vehicle-chargepoint-grant-household",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

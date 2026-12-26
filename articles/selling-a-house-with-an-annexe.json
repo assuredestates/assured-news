@@ -1,0 +1,115 @@
+{
+  "slug": "selling-a-house-with-an-annexe",
+  "title": "Selling a house with an annexe: council tax, planning and how to market it",
+  "seo_title": "Selling a house with an annexe",
+  "description": "How to sell a home with an annexe or granny flat: planning conditions, council tax bands, mortgages, and how to market it to multi-generational buyers.",
+  "category": "Selling",
+  "keyword": "selling a house with an annexe",
+  "summary": "An annexe can be a big selling point for families who want an older parent, grown-up children or a home office close by. But buyers' solicitors and lenders will look closely at planning permission, council tax and whether the annexe can be used or let separately. Here is what to check before you sell.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Gather the planning permission and building regulations paperwork for the annexe, check how it is banded for council tax, and be clear about any planning conditions, such as it being for family use only. Then market it to buyers who want room for relatives or work."
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "heading": "Planning conditions",
+      "blocks": [
+        {
+          "p": "Many annexes were approved on condition that they are used as part of the main home, not as a separate dwelling. That affects whether a buyer can let it out or sell it off. Your solicitor will want the decision notice and any conditions."
+        }
+      ]
+    },
+    {
+      "id": "council-tax",
+      "heading": "Council tax",
+      "blocks": [
+        {
+          "p": "GOV.UK says that if a property is altered to create two or more self-contained units, such as an annexe, each unit gets its own council tax band. Discounts or exemptions can apply when an annexe is lived in by a relative. Check how yours is banded before marketing."
+        }
+      ]
+    },
+    {
+      "id": "lenders",
+      "heading": "Mortgages",
+      "blocks": [
+        {
+          "p": "Some lenders are cautious about homes with annexes, especially if the annexe has its own title, meter or address, or is let. Clear paperwork helps the buyer's lender."
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "heading": "Marketing tips",
+      "blocks": [
+        {
+          "list": [
+            "Show the annexe as its own space in photos and the floor plan.",
+            "Explain who it suits: relatives, older children, guests or a home office.",
+            "Note separate entrances, kitchens and bathrooms.",
+            "Be clear about any use restrictions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does an annexe add value to a house?",
+      "a": "It can, especially for multi-generational buyers. How much depends on its size, quality and any planning restrictions."
+    },
+    {
+      "q": "Does an annexe have its own council tax band?",
+      "a": "If it is self-contained, it usually has its own band. Discounts or exemptions can apply when a relative lives in it."
+    },
+    {
+      "q": "Can a buyer let out my annexe?",
+      "a": "Only if planning allows it. Many annexes are approved for family use only, so check the planning conditions."
+    }
+  ],
+  "related": [
+    {
+      "title": "Council tax bands when buying a home",
+      "href": "/news/council-tax-bands-when-buying-a-home"
+    },
+    {
+      "title": "Selling without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How Council Tax works",
+      "url": "https://www.gov.uk/council-tax",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

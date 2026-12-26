@@ -1,0 +1,112 @@
+{
+  "slug": "selling-a-bungalow",
+  "title": "Selling a bungalow: who buys them, what they look for and how to price yours",
+  "seo_title": "Selling a bungalow: tips and what buyers want",
+  "description": "How to sell a bungalow in Staffordshire and the West Midlands: who the buyers are, what they look for, adaptations, and why bungalows often sell quickly.",
+  "category": "Selling",
+  "keyword": "selling a bungalow",
+  "summary": "Bungalows are in short supply across the Midlands, and they attract a wide mix of buyers: downsizers, families wanting space on one level, and people who need step-free living. That usually means steady demand. Here is who buys bungalows, what they look for, and how to present and price yours.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Bungalows tend to sell well because few are built today and many buyers want single-storey living. Price from recent bungalow sales nearby rather than houses, show off the garden and parking, and point out any adaptations."
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "Who buys bungalows",
+      "blocks": [
+        {
+          "list": [
+            "Downsizers who want less upkeep and everything on one floor.",
+            "Buyers who need step-free access, now or in future.",
+            "Families who plan to extend into the loft or add rooms.",
+            "Developers and builders, where the plot is large."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-for",
+      "heading": "What buyers look for",
+      "blocks": [
+        {
+          "list": [
+            "Parking close to the front door and level access.",
+            "A manageable garden.",
+            "A modern bathroom, ideally with a walk-in shower.",
+            "Room to extend, such as loft space or a big plot.",
+            "Good heating and insulation, as bungalows can have more exposed roof and floor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Use recent bungalow sales on nearby streets to set the price.",
+            "Mention any adaptations, such as grab rails or ramps, and whether they can stay or be removed.",
+            "Keep paperwork for any extension or loft work.",
+            "Tidy the garden: it is a big part of the appeal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do bungalows sell quickly?",
+      "a": "Often, yes. Few new bungalows are built, and demand from downsizers and buyers who want single-storey living is steady."
+    },
+    {
+      "q": "Are bungalows worth more than houses?",
+      "a": "Not always. A bungalow often sells for a similar price to a house with more bedrooms, because buyers value single-storey living and a bigger plot."
+    },
+    {
+      "q": "Should I remove adaptations before selling?",
+      "a": "Not usually. Many buyers value them. Tell buyers they can be removed if they prefer."
+    }
+  ],
+  "related": [
+    {
+      "title": "Downsizing your home",
+      "href": "/news/downsizing-your-home"
+    },
+    {
+      "title": "Preparing your home for viewings",
+      "href": "/guides/preparing-your-home-for-viewings"
+    },
+    {
+      "title": "How to sell your house step by step",
+      "href": "/guides/how-to-sell-your-house-step-by-step"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
