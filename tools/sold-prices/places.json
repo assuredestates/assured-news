@@ -729,5 +729,120 @@
   {"slug": "bridgnorth", "name": "Bridgnorth", "full": "Bridgnorth, Shropshire", "parent": "shropshire", "inside": true, "agents": "shropshire", "auction": "shropshire", "districts": ["WV15", "WV16"], "area": "WV15", "covers": "WV15 and WV16 are the postcode districts for Bridgnorth and the villages around it, including Alveley, Claverley and Worfield.", "about": ["Bridgnorth is a market town on the River Severn in two parts, High Town on a sandstone cliff and Low Town by the river, linked by the Cliff Railway.", "Bridgnorth is the northern end of the Severn Valley Railway's heritage line to Kidderminster. For mainline trains, Telford and Wolverhampton are each about half an hour's drive."], "photo": false},
   {"slug": "ludlow", "name": "Ludlow", "full": "Ludlow, Shropshire", "parent": "shropshire", "inside": true, "agents": "shropshire", "auction": "shropshire", "districts": ["SY8"], "area": "SY8", "covers": "SY8 is the postcode district for Ludlow and the villages around it, including Clee Hill, Richards Castle and Onibury.", "about": ["Ludlow is a market town on the River Teme, with a medieval castle, hundreds of listed buildings and a well-known food festival.", "Ludlow station is on the Marches line, with trains to Shrewsbury, Hereford and Cardiff."], "photo": ["1722335111493-f03034b8d292", "The River Teme and Dinham Bridge below Ludlow Castle", "50% 50%"]},
   {"slug": "market-drayton", "name": "Market Drayton", "full": "Market Drayton, Shropshire", "parent": "shropshire", "inside": true, "agents": "shropshire", "auction": "shropshire", "districts": ["TF9"], "area": "TF9", "covers": "TF9 is the postcode district for Market Drayton and the villages around it, including Hinstock, Cheswardine and Hodnet.", "about": ["Market Drayton is a market town on the River Tern and the Shropshire Union Canal, known for its gingerbread, close to the Staffordshire and Cheshire borders.", "The town has no station: Stoke-on-Trent, Crewe and Shrewsbury are each around half an hour's drive, and the A53 runs to Newcastle-under-Lyme."], "photo": false},
-  {"slug": "whitchurch", "name": "Whitchurch", "full": "Whitchurch, Shropshire", "parent": "shropshire", "inside": true, "agents": "shropshire", "auction": "shropshire", "districts": ["SY13"], "area": "SY13", "covers": "SY13 is the postcode district for Whitchurch and the villages around it, including Prees and Ightfield.", "about": ["Whitchurch is a market town in north Shropshire, founded by the Romans, close to the Welsh and Cheshire borders and the Llangollen Canal.", "Whitchurch station is on the line between Shrewsbury and Crewe, and the A41 and A49 meet at the town."], "photo": false}
+  {"slug": "whitchurch", "name": "Whitchurch", "full": "Whitchurch, Shropshire", "parent": "shropshire", "inside": true, "agents": "shropshire", "auction": "shropshire", "districts": ["SY13"], "area": "SY13", "covers": "SY13 is the postcode district for Whitchurch and the villages around it, including Prees and Ightfield.", "about": ["Whitchurch is a market town in north Shropshire, founded by the Romans, close to the Welsh and Cheshire borders and the Llangollen Canal.", "Whitchurch station is on the line between Shrewsbury and Crewe, and the A41 and A49 meet at the town."], "photo": false},
+  {
+    "slug": "edgbaston", "name": "Edgbaston", "full": "Edgbaston, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B15"],
+    "sectors": {"B15": "23"},
+    "area": "B15 2 and B15 3",
+    "covers": "We count the B15 2 and B15 3 postcode sectors. They cover Edgbaston, including Harborne Road, Norfolk Road, Augustus Road, Church Road and the streets around Bell Barn Road and Lee Bank. B15 1 is the Five Ways and Broad Street edge of the city centre.",
+    "about": [
+      "Edgbaston is about a mile south-west of Birmingham city centre. It is home to the University of Birmingham, the Queen Elizabeth Hospital, Edgbaston cricket ground and the Botanical Gardens.",
+      "Much of Edgbaston is a conservation area with large Victorian and Georgian villas on wide, tree-lined roads, alongside flats and newer homes near the city."
+    ]
+  },
+  {
+    "slug": "harborne", "name": "Harborne", "full": "Harborne, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B17"],
+    "area": "B17",
+    "covers": "B17 is the postcode district for Harborne. It covers Harborne High Street, Lordswood Road, Court Oak Road and Harborne Park Road, and reaches the Hagley Road and Quinton Road edges.",
+    "about": [
+      "Harborne is a suburb about three miles south-west of Birmingham city centre. Its High Street has independent shops, cafes, pubs and restaurants.",
+      "Harborne Walkway follows an old railway line, and the Queen Elizabeth Hospital and the University of Birmingham are a short trip away."
+    ]
+  },
+  {
+    "slug": "moseley", "name": "Moseley", "full": "Moseley, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B13"],
+    "sectors": {"B13": "89"},
+    "area": "B13 8 and B13 9",
+    "covers": "We count the B13 8 and B13 9 postcode sectors. They cover Moseley, including Alcester Road, Wake Green Road, Salisbury Road and School Road. The rest of B13 is Billesley and the streets towards Yardley Wood.",
+    "about": [
+      "Moseley is a suburb about three miles south of Birmingham city centre, with a village centre of independent shops, bars and restaurants around the Alcester Road.",
+      "Much of Moseley is a conservation area with large Victorian houses, and Moseley Park, Moseley Bog and Swanshurst Park are close by."
+    ]
+  },
+  {
+    "slug": "erdington", "name": "Erdington", "full": "Erdington, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B23", "B24"],
+    "area": "B23 and B24",
+    "covers": "B23 and B24 are the postcode districts for Erdington. B23 covers Erdington High Street, Slade Road, Short Heath, Stockland Green and Perry Common. B24 covers Tyburn, Pype Hayes and the Chester Road and Kingsbury Road side of Erdington.",
+    "about": [
+      "Erdington is in north Birmingham, about five miles from the city centre, next to Sutton Coldfield.",
+      "Erdington, Gravelly Hill and Chester Road stations are on the Cross City line to Birmingham, and the M6 at Spaghetti Junction is close by."
+    ]
+  },
+  {
+    "slug": "great-barr", "name": "Great Barr", "full": "Great Barr, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B43"],
+    "area": "B43",
+    "covers": "B43 is the postcode district for Great Barr, including Hamstead, Queslett and Pheasey. It crosses the borders of Birmingham, Sandwell and Walsall.",
+    "about": [
+      "Great Barr is on the north-west side of Birmingham, between Perry Barr and Walsall. It is mostly a suburb of family houses built from the 1930s onwards.",
+      "The M6 at junction 7 is close by, and the Sandwell Valley, Red House Park and Merrions Wood are nearby green spaces."
+    ]
+  },
+  {
+    "slug": "castle-bromwich", "name": "Castle Bromwich", "full": "Castle Bromwich, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B36"],
+    "sectors": {"B36": "09"},
+    "area": "B36 0 and B36 9",
+    "covers": "We count the B36 0 and B36 9 postcode sectors. They cover Castle Bromwich, including Chester Road, Bradford Road and Water Orton Road, and the neighbouring Smith's Wood estate. B36 8 is Hodge Hill and Bromford.",
+    "about": [
+      "Castle Bromwich is on the east side of Birmingham, about six miles from the city centre, in the borough of Solihull. Castle Bromwich Hall and its restored gardens are at the heart of the old village.",
+      "The M6 and M42 are a short drive, and Birmingham Airport and the NEC are about fifteen minutes away."
+    ]
+  },
+  {
+    "slug": "selly-oak", "name": "Selly Oak", "full": "Selly Oak, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B29"],
+    "sectors": {"B29": "67"},
+    "area": "B29 6 and B29 7",
+    "covers": "We count the B29 6 and B29 7 postcode sectors. They cover Selly Oak, Bournbrook and Selly Park, including Bristol Road, Tiverton Road, Pershore Road and Umberslade Road. The rest of B29 is Weoley Castle.",
+    "about": [
+      "Selly Oak is about three miles south-west of Birmingham city centre, next to the University of Birmingham, so many homes here are let to students and hospital staff.",
+      "Selly Oak station is on the Cross City line, and the Worcester and Birmingham Canal runs through the area."
+    ]
+  },
+  {
+    "slug": "hall-green", "name": "Hall Green", "full": "Hall Green, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B28"],
+    "area": "B28",
+    "covers": "B28 is the postcode district for Hall Green. It covers both sides of the Stratford Road, including Baldwins Lane, Robin Hood Lane, Shaftmoor Lane, Fox Hollies Road and the streets towards Shirley.",
+    "about": [
+      "Hall Green is a suburb in south Birmingham, about five miles from the city centre, next to the border with Solihull.",
+      "Hall Green and Yardley Wood stations are on the line to Birmingham and Stratford-upon-Avon, and Sarehole Mill and the Cole Valley are nearby."
+    ]
+  },
+  {
+    "slug": "acocks-green", "name": "Acocks Green", "full": "Acocks Green, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B27"],
+    "area": "B27",
+    "covers": "B27 is the postcode district for Acocks Green. It covers the village centre on the Warwick Road and the streets around it, including Gospel Lane, Shirley Road, Dolphin Lane and Olton Boulevard East.",
+    "about": [
+      "Acocks Green is a suburb in south-east Birmingham, about four miles from the city centre, next to Olton and Solihull.",
+      "Acocks Green station has trains to Birmingham and Leamington Spa, and the Grand Union Canal runs along its eastern side."
+    ]
+  },
+  {
+    "slug": "kings-norton", "name": "Kings Norton", "full": "Kings Norton, Birmingham",
+    "parent": "birmingham", "inside": true, "agents": "birmingham", "auction": "birmingham",
+    "districts": ["B38"],
+    "sectors": {"B38": "89"},
+    "area": "B38 8 and B38 9",
+    "covers": "We count the B38 8 and B38 9 postcode sectors. They cover Kings Norton, including The Green, Redditch Road, Wychall Lane and Lazy Hill. B38 0 is Walkers Heath.",
+    "about": [
+      "Kings Norton is in south Birmingham, about five miles from the city centre. Its old village green, with St Nicolas' Church and the Saracen's Head, is a conservation area.",
+      "Kings Norton station is on the Cross City line, and the Worcester and Birmingham and Stratford-upon-Avon canals meet nearby."
+    ]
+  }
 ]
