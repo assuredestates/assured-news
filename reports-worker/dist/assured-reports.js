@@ -4248,14 +4248,14 @@ function meterHtml(m, place, id) {
 <b class="tmm-w">${esc5(m.word)}</b><span class="tmm-s">${m.score} out of 10 \xB7 updated monthly</span></div>
 <div class="tmm-r"><ul>${m.parts.map((p) => `<li><b>${esc5(p.k)}:</b> ${esc5(p.txt)}</li>`).join("")}${t}</ul>
 <div class="tmm-st">${["Buyers' market", "Steady", "Sellers' market", "Strong"].map((w2, i) => `<span${i === m.band ? ' class="on"' : ""}>${w2}</span>`).join("")}</div>
-<p class="tmm-cta"><a class="tmm-b" href="/track-my-home">What is my home worth?</a><a class="tmm-b tmm-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>
+<p class="tmm-cta"><a class="tmm-btn" href="/track-my-home">What is my home worth?</a><a class="tmm-btn tmm-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>
 <p class="tmm-n">A guide worked out from HM Land Registry sales and homes currently on the market, not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
 }
 var METER_CSS = `<style id="tmm-css">.tmm{margin:34px 0;padding:26px;background:#FBF7F2;border:1px solid #E6E0D6;border-radius:14px}.tmm h2{margin:0 0 16px!important;border:0!important;padding:0!important}
 .tmm-in{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}.tmm-g{background:#fff;border:1px solid #E6E0D6;border-radius:12px;padding:16px 14px;text-align:center}.tmm-g svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
 .tmm-w{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;margin-top:6px;color:#23262B}.tmm-s{display:block;font-size:13.5px;color:#5B5E66;margin-top:4px}
 .tmm-r ul{margin:0 0 14px;padding-left:20px}.tmm-r li{margin:0 0 8px;line-height:1.5}.tmm-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}.tmm-st span{background:#fff;border-radius:8px;padding:9px 4px;font-size:13px;text-align:center;color:#5B5E66}.tmm-st span.on{background:#23262B;color:#fff;font-weight:700}
-.tmm-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px!important}a.tmm-b{display:inline-block;background:#F47B20;color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:13px 20px;min-height:44px;box-sizing:border-box}a.tmm-b.tmm-wa{background:#25D366;color:#0B3D1F!important}
+.tmm-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px!important}a.tmm-btn{display:inline-block;background:#F47B20;color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:13px 20px;min-height:44px;box-sizing:border-box}a.tmm-btn.tmm-wa{background:#25D366;color:#0B3D1F!important}
 .tmm-n{font-size:13px!important;color:#5B5E66!important;margin:0!important}@media(max-width:760px){.tmm{padding:20px 16px}.tmm-in{grid-template-columns:1fr}.tmm-st{grid-template-columns:repeat(2,1fr)}}</style>`;
 function streetFor(sd, homeLabel) {
   if (!sd || !sd.streets || !homeLabel) return null;
