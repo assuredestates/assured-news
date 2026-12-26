@@ -33,7 +33,9 @@ const RPB_CSS = (() => {
     // button there; Free valuation is the one big button, with a soft warm glint across it every few seconds.
     + N + ".aef-cta{display:grid!important;grid-template-columns:1fr;gap:10px;max-width:300px}" + N + ".aef-cta>a{width:auto!important;margin:0!important;justify-content:center;text-align:center;white-space:nowrap}"
     + N + ".aef-cta .aef-val{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;justify-content:center;gap:10px;height:54px!important;min-height:54px;box-sizing:border-box;font-size:16px!important;font-weight:700!important;line-height:1!important;background:#F47B20!important;box-shadow:none!important;transition:background-color .2s ease}"
-    + N + ".aef-cta .aef-wabtn{display:flex!important;align-items:center;justify-content:center;gap:10px;height:54px!important;min-height:54px;box-sizing:border-box;font-size:16px!important;font-weight:700!important;line-height:1!important;box-shadow:none!important}"
+    + N + ".aef-cta .aef-wabtn{display:flex!important;align-items:center;justify-content:center;gap:0!important;height:54px!important;min-height:54px;box-sizing:border-box;font-size:16px!important;font-weight:700!important;line-height:1!important;box-shadow:none!important}"
+    + N + ".aef-cta .aef-wabtn::before{margin:0 8px 0 0!important;flex:none}"
+    + N + ".aef-cta .aef-wabtn::after{content:'';display:block;flex:none;width:1.2em;margin-left:8px;visibility:hidden}"
     + N + ".aef-cta .aef-val:hover{background:#E8690F!important}"
     + "@media(max-width:699px){" + N + ".aef-cta{max-width:none}}"
     + "@media(prefers-reduced-motion:reduce){" + N + ".rpb{transition:none}}";
