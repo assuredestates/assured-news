@@ -1,0 +1,181 @@
+{
+  "slug": "choosing-an-estate-agent-birmingham",
+  "title": "How to choose an estate agent in Birmingham: 8 questions to ask",
+  "seo_title": "How to choose an estate agent in Birmingham",
+  "description": "Eight questions to ask before you pick an estate agent in Birmingham, from fees and contracts to viewings and sales progress, plus the latest local prices.",
+  "area": "Birmingham",
+  "category": "Selling",
+  "keyword": "how to choose an estate agent Birmingham",
+  "summary": "The agent who gives the highest valuation is not always the one who gets the best price. GOV.UK says a valuation is not a guarantee of the selling price. These eight questions help you compare Birmingham agents on what matters: the evidence behind the price, the full cost, the contract and who does the work after an offer.",
+  "key_facts": [
+    {
+      "value": "£232,000",
+      "label": "Typical price paid for a Birmingham home",
+      "note": "Median of 6,486 sales in the year to October 2026, HM Land Registry"
+    },
+    {
+      "value": "£260,000",
+      "label": "Typical semi-detached sale",
+      "note": "Same period"
+    },
+    {
+      "value": "3",
+      "label": "Agents worth asking for a valuation",
+      "note": "A common rule of thumb for comparing"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Get two or three valuations, then compare the agents on evidence, cost and contract, not on the highest figure. Ask each one to show the recent sales behind their price. Ask what the total cost will be, including VAT and extras, and what the contract says about the agreement length, notice and withdrawal fees."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "Eight questions to ask",
+      "blocks": [
+        {
+          "steps": [
+            "Which recent sales near me support your price? A good valuation names streets and sold prices, not just a number. In Birmingham, prices change a lot from one postcode to the next.",
+            "What will I pay in total? Ask for the fee including VAT, and whether photos, floor plans, the EPC and portal listings are included.",
+            "Is it sole agency or sole selling rights? With sole selling rights you pay the agent even if you find the buyer yourself.",
+            "How long is the agreement, and what notice do I give? Also ask whether there is a fee if you take the home off the market.",
+            "Where will my home be advertised? Most buyers search the main property portals, so check which ones the agent uses.",
+            "Who does the viewings? Some agents accompany every viewing; some offer a cheaper option if you show buyers round yourself.",
+            "Who chases the sale after an offer? Between offer and completion, someone needs to keep the solicitors, buyer and lender moving.",
+            "How will you keep me updated? Agree how often you will hear about viewings, feedback and progress, and by what method."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "What Birmingham homes are selling for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Type of home",
+              "Typical price paid",
+              "Sales in the year"
+            ],
+            "rows": [
+              [
+                "Detached",
+                "£385,000",
+                "549"
+              ],
+              [
+                "Semi-detached",
+                "£260,000",
+                "2,436"
+              ],
+              [
+                "Terraced",
+                "£217,500",
+                "2,499"
+              ],
+              [
+                "Flat",
+                "£137,000",
+                "1,002"
+              ],
+              [
+                "All homes",
+                "£232,000",
+                "6,486"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Figures are median prices paid in Birmingham's core postcodes for the year to October 2026, from HM Land Registry price paid data. Our Birmingham house prices page breaks them down by postcode and street."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "heading": "Warning signs",
+      "blocks": [
+        {
+          "list": [
+            "A valuation well above every other agent's, with no sales to back it up.",
+            "Pressure to sign on the day, or a contract you are not given time to read.",
+            "Fees quoted without VAT, or extras that only appear in the small print.",
+            "A long agreement with a long notice period and no clear way out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "heading": "How we answer those questions",
+      "blocks": [
+        {
+          "p": "We value from recent sold prices on your street and postcode, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT, on a 12-week sole agency agreement, then 2 weeks' notice. Every fee is on our fees page. Between us we have over 50 years of experience in property."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many estate agents should I get valuations from?",
+      "a": "Two or three is usually enough to see a sensible range. Compare the evidence each one gives, not just the figure."
+    },
+    {
+      "q": "Should I choose the agent with the highest valuation?",
+      "a": "Not on that alone. GOV.UK points out that a valuation is not a guarantee of the selling price, and an agent may later advise a price drop."
+    },
+    {
+      "q": "Is an online agent or a high street agent better in Birmingham?",
+      "a": "Both can work. GOV.UK notes each has pros and cons: decide how much you value meeting face to face against a lower fee, and check who does viewings and chases the sale."
+    },
+    {
+      "q": "Can I negotiate an estate agent's fee?",
+      "a": "Yes. GOV.UK says not to be afraid to negotiate. Make sure you compare the full cost including VAT and any extras."
+    }
+  ],
+  "related": [
+    {
+      "title": "Estate agents in Birmingham",
+      "href": "/estate-agents-birmingham"
+    },
+    {
+      "title": "Birmingham house prices",
+      "href": "/house-prices/birmingham"
+    },
+    {
+      "title": "Estate agent fees in Birmingham",
+      "href": "/estate-agent-fees-birmingham"
+    },
+    {
+      "title": "Sole agency explained",
+      "href": "/news/sole-agency-explained"
+    },
+    {
+      "title": "Video valuations in Birmingham",
+      "href": "/news/video-valuation-birmingham"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
