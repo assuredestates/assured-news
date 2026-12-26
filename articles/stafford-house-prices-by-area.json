@@ -1,0 +1,188 @@
+{
+  "slug": "stafford-house-prices-by-area",
+  "title": "Stafford house prices by area: what homes sell for in 6 neighbourhoods",
+  "seo_title": "Stafford house prices by area",
+  "description": "Typical prices paid in 6 neighbourhoods in and around Stafford, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Stafford",
+  "category": "Market update",
+  "keyword": "Stafford house prices by area",
+  "summary": "House prices around Stafford vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Eccleshall sold for £360,000, while in Rising Brook and Highfields it was £200,000. Here are typical prices paid in 6 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£250,000",
+      "label": "Typical price paid in Stafford",
+      "note": "Median, year to October 2026, ST16, ST17 and ST18 postcodes"
+    },
+    {
+      "value": "£360,000",
+      "label": "Highest of the 6 areas: Eccleshall",
+      "note": "ST21"
+    },
+    {
+      "value": "£200,000",
+      "label": "Lowest of the 6 areas: Rising Brook and Highfields",
+      "note": "ST17 9"
+    },
+    {
+      "value": "1,050",
+      "label": "Homes sold in the year",
+      "note": "ST16, ST17 and ST18 postcodes"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 6 neighbourhoods we track, the highest typical prices are in Eccleshall, Baswich and Weeping Cross and Stone. The lowest are in Barlaston and Tittensor, Rickerscote and Silkmore and Rising Brook and Highfields."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 6 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Eccleshall",
+                "ST21",
+                "£360,000",
+                "£260,000",
+                "£240,000",
+                "77"
+              ],
+              [
+                "Baswich and Weeping Cross",
+                "ST17 0",
+                "£327,500",
+                "£252,250",
+                "£268,000",
+                "145"
+              ],
+              [
+                "Stone",
+                "ST15",
+                "£270,000",
+                "£210,000",
+                "£250,000",
+                "296"
+              ],
+              [
+                "Barlaston and Tittensor",
+                "ST12 9",
+                "£260,000",
+                "£200,000",
+                "£243,000",
+                "47"
+              ],
+              [
+                "Rickerscote and Silkmore",
+                "ST17 4",
+                "£246,750",
+                "£210,000",
+                "£250,000",
+                "156"
+              ],
+              [
+                "Rising Brook and Highfields",
+                "ST17 9",
+                "£200,000",
+                "£180,000",
+                "£195,000",
+                "117"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode sector or district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood has its own page with streets, recent sales and trends."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Baswich, Weeping Cross and the villages have more detached houses; Rising Brook and the streets nearer the town centre have more terraces and semis.",
+            "Village and market-town premium. Eccleshall and Stone are popular market towns with smaller supplies of homes.",
+            "Transport. Stafford station has direct trains to London, Birmingham and Manchester, and junctions 13 and 14 of the M6 are close by.",
+            "Countryside. Areas near Cannock Chase and the open countryside tend to sell for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Stafford?",
+      "a": "The typical (median) price paid was £250,000 in the year to October 2026, from 1,050 sales (ST16, ST17 and ST18 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Stafford?",
+      "a": "Of the 6 neighbourhoods we track, Eccleshall had the highest typical price at £360,000, followed by Baswich and Weeping Cross and Stone."
+    },
+    {
+      "q": "Where are the cheapest homes around Stafford?",
+      "a": "The lowest typical prices were in Rising Brook and Highfields, Rickerscote and Silkmore and Barlaston and Tittensor. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Stafford house prices",
+      "href": "/house-prices/stafford"
+    },
+    {
+      "title": "Estate agents in Stafford",
+      "href": "/estate-agents-stafford"
+    },
+    {
+      "title": "Estate agents in Stone",
+      "href": "/estate-agents-stone"
+    },
+    {
+      "title": "Estate agents in Baswich and Weeping Cross",
+      "href": "/estate-agents-baswich"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
