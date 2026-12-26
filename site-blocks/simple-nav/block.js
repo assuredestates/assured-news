@@ -1,7 +1,7 @@
 // ---------- Simple navigation (26 December 2026) ----------
 // The owner asked whether the site was too complicated and chose (card "Yes, but keep the two-row header") a simpler layout:
-//   computer menu: Sell, Buy, Commercial, Auctions, Advice, Contact, at most 5 links each (Lettings and News leave the menu;
-//   their pages stay); phone menu the same, opening with one big "Get a free valuation" button;
+//   computer menu: Sell, Buy, Commercial, Lettings, Auctions, Advice, News, Contact, at most 5 links each (Lettings and News keep
+//   their own menus); phone menu the same, opening with one big "Get a free valuation" button;
 //   every valuation link in the header and footer goes to /valuation (the page that lets people pick a home visit,
 //   a video call or an instant figure); the footer keeps its contact part and has five short link columns and fewer legal links,
 //   and the separate "More on this site" link index above it is removed. The top row's valuation link shows the ways we value,
@@ -16,16 +16,22 @@ const SN_DESK = [
   ["Sell", "/sell", [["/valuation", "/sell", "Free valuation", "Video call, home visit or an instant figure", "Free valuation"], ["/estate-agency", "", "How selling works", ""], "/how-we-market", "/fees", "/sold"], ["/valuation", "Free valuation", "What is your home worth?", "Get a free valuation \u2192"], "Residential"],
   ["Buy", "/buy", ["/buy", "/price-guide", "/local-data", "/areas", "/calculators"], ["/buy", "Buying", "Looking for a home?", "Register as a buyer \u2192"], "Residential"],
   ["Commercial", "/commercial", ["/commercial", "/how-we-market-commercial", ["/developers-and-land", "", "Land and development", "Sites, plots and development deals"], "/farms-and-land", "/developers"], null, "Commercial"],
+  // Lettings keeps its own menu as the site builds it; the owner asked for it back, 26 Dec 2026 17:18 UTC
+  ["Lettings", "", "keep", null, "Lettings"],
   ["Auctions", "/auctions", [["/auctions", "", "Our auction house", ""], "/auctions/appraisal", "/auctions/buying-guide", "/account/create?for=auctions", "/how-we-market-auction"], null, "Auctions"],
-  ["Advice", "/guides/", ["/guides/", ["/news", "/guides/", "Property news", "Weekly market news and local guides", "Property news"], "/calculators", "/faq", "/glossary"], null, "Resources"],
+  ["Advice", "/guides/", ["/guides/", "/calculators", "/faq", "/glossary"], null, "Resources"],
+  // News keeps its own menu as the site builds it (latest weekly editions); the owner asked for it back, 26 Dec 2026 17:18 UTC
+  ["News", "", "keep", null, "News"],
   ["Contact", "/contact", ["/contact", "tel:+441218150208", "https://wa.me/441218150208", "/about", "/our-promise"], ["/valuation", "Free valuation", "What is your home worth?", "Get a free valuation \u2192"], "Contact"],
 ];
 const SN_PHONE = [
   ["Sell", [["/valuation", "Free valuation"], ["/estate-agency", "How selling works"], ["/how-we-market", "How we market your home"], ["/fees", "Our fees"], ["/sold", "Homes that have sold"]]],
   ["Buy", [["/buy", "Buy a property"], ["/price-guide", "Price guide"], ["/local-data", "Local area facts"], ["/areas", "Areas we cover"], ["/calculators", "Calculators"]]],
   ["Commercial", [["/commercial", "Commercial property"], ["/how-we-market-commercial", "How we market commercial property"], ["/developers-and-land", "Land and development"], ["/farms-and-land", "Farms, land and smallholdings"], ["/developers", "Developers"]]],
+  ["Lettings", [["/lettings", "Our lettings service, launching soon"], ["/lettings/rental-valuation", "What rent could I get?"], ["/lettings#calculators", "Landlord calculators"], ["/lettings/guides", "Landlord guides"]]],
   ["Auctions", [["/auctions", "Our auction house"], ["/auctions/appraisal", "Free auction valuation"], ["/auctions/buying-guide", "How to buy at auction"], ["/account/create?for=auctions", "Register for auctions"], ["/how-we-market-auction", "How we market at auction"]]],
-  ["Advice", [["/guides/", "Guides"], ["/news", "Property news"], ["/calculators", "Calculators"], ["/faq", "FAQs"], ["/glossary", "Glossary"]]],
+  ["Advice", [["/guides/", "Guides"], ["/calculators", "Calculators"], ["/faq", "FAQs"], ["/glossary", "Glossary"]]],
+  ["News", [["/news", "Property news"], ["/news/guides", "Local property guides"], ["/news#email", "News by email"]]],
   ["Contact", [["/contact", "Send us a message"], ["/about", "Who we are"], ["/our-promise", "Our 12 promises"]]],
 ];
 const SN_FOOT = [
@@ -77,6 +83,7 @@ function snDesk(s) {
   let out = "";
   for (const [word, href, ls, card, from] of SN_DESK) {
     const p = by[from]; if (!p) return s;
+    if (ls === "keep") { out += p; continue; }
     const f = p.match(/<a class="nv-f"[\s\S]*?<\/a>/); if (!f) return s;
     let html = "";
     for (const l of ls) {
@@ -111,7 +118,7 @@ function snHeaderLinks(s) {
   let h = s.slice(a, b);
   h = h.split('href="/sell#form"').join('href="/valuation"').split("href=/sell#form>").join("href=/valuation>").split("a('tr-bv','/sell#form'").join("a('tr-bv','/valuation'");
   // the orange underline under the current menu word (two-row header script)
-  h = h.replace("var map={'/estate-agency':", "var map={'/sell':['/sell','/valuation','/instant-valuation','/book-a-valuation','/estate-agency','/how-we-market','/fees','/sold','/landlords-and-investors','/estate-agents-','/properties'],'/buy':['/buy','/price-guide','/local-data','/areas'],'/guides':['/guides','/news','/calculators','/faq','/glossary'],'/estate-agency':");
+  h = h.replace("var map={'/estate-agency':", "var map={'/sell':['/sell','/valuation','/instant-valuation','/book-a-valuation','/estate-agency','/how-we-market','/fees','/sold','/landlords-and-investors','/estate-agents-','/properties'],'/buy':['/buy','/price-guide','/local-data','/areas'],'/guides':['/guides','/calculators','/faq','/glossary'],'/estate-agency':");
   if (!h.includes("sn-vw")) h += SN_VJS;
   return s.slice(0, a) + h + s.slice(b);
 }
