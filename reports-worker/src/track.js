@@ -124,7 +124,7 @@ export function meterHtml(m, place, id) {
 <div class="tmm-r"><ul>${m.parts.map((p) => `<li><b>${esc(p.k)}:</b> ${esc(p.txt)}</li>`).join("")}${t}</ul>
 <div class="tmm-st">${["Buyers' market", "Steady", "Sellers' market", "Strong"].map((w, i) => `<span${i === m.band ? ' class="on"' : ""}>${w}</span>`).join("")}</div>
 <p class="tmm-cta"><a class="tmm-b" href="/track-my-home">What is my home worth?</a><a class="tmm-b tmm-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>
-<p class="tmm-n">A guide worked out from published figures (HM Land Registry and PropertyData), not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
+<p class="tmm-n">A guide worked out from HM Land Registry sales and homes currently on the market, not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
 }
 
 const METER_CSS = `<style id="tmm-css">.tmm{margin:34px 0;padding:26px;background:#FBF7F2;border:1px solid #E6E0D6;border-radius:14px}.tmm h2{margin:0 0 16px!important;border:0!important;padding:0!important}

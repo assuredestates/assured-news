@@ -2269,7 +2269,7 @@ function probatePage(index, base = "https://assuredestates.co.uk") {
   const path = "/probate-valuation", built = PROBATE_CHECKED;
   const steps = `<div class="rp-ways">
 <div><em>Step 1</em><b>Tell us about the property</b><span>Send your details with the form on this page. We will know it is about probate, and we call you for the date of death.</span><a href="/sell#form">Ask for a probate valuation</a></div>
-<div><em>Step 2</em><b>We visit</b><span>We look at the home as it is, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
+<div><em>Step 2</em><b>We visit or video call</b><span>We look at the home as it is, at the property or by video call, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
 <div><em>Step 3</em><b>Your figure in writing</b><span>The open market value at the date of death, with the sold prices behind it. Free, with no obligation to sell through us.</span><a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div>`;
   const body = `<h2 id="what">What a probate valuation is</h2>
@@ -3780,7 +3780,7 @@ function meterHtml(m, place, id) {
 <div class="tmm-r"><ul>${m.parts.map((p) => `<li><b>${esc5(p.k)}:</b> ${esc5(p.txt)}</li>`).join("")}${t}</ul>
 <div class="tmm-st">${["Buyers' market", "Steady", "Sellers' market", "Strong"].map((w2, i) => `<span${i === m.band ? ' class="on"' : ""}>${w2}</span>`).join("")}</div>
 <p class="tmm-cta"><a class="tmm-b" href="/track-my-home">What is my home worth?</a><a class="tmm-b tmm-wa" href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></p>
-<p class="tmm-n">A guide worked out from published figures (HM Land Registry and PropertyData), not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
+<p class="tmm-n">A guide worked out from HM Land Registry sales and homes currently on the market, not advice. Every home is different: a free valuation tells you what yours would sell for.</p></div></div></section>`;
 }
 var METER_CSS = `<style id="tmm-css">.tmm{margin:34px 0;padding:26px;background:#FBF7F2;border:1px solid #E6E0D6;border-radius:14px}.tmm h2{margin:0 0 16px!important;border:0!important;padding:0!important}
 .tmm-in{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}.tmm-g{background:#fff;border:1px solid #E6E0D6;border-radius:12px;padding:16px 14px;text-align:center}.tmm-g svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
