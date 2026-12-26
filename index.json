@@ -14,6 +14,8 @@
   }
  ],
  "articles": [
+  {"slug": "walsall-house-prices-by-area", "updated": "2026-12-26T15:40:00Z"},
+  {"slug": "lichfield-and-tamworth-house-prices-by-area", "updated": "2026-12-26T15:40:00Z"},
   {"slug": "newcastle-under-lyme-house-prices-by-area", "updated": "2026-12-26T13:50:00Z"},
   {"slug": "stafford-house-prices-by-area", "updated": "2026-12-26T13:50:00Z"},
   {"slug": "stoke-on-trent-house-prices-by-area", "updated": "2026-12-26T13:20:00Z"},
