@@ -1,0 +1,155 @@
+{
+  "slug": "sole-agency-explained",
+  "title": "Sole agency, sole selling rights and multi-agency: estate agent contracts explained",
+  "seo_title": "Sole agency vs sole selling rights explained",
+  "description": "What sole agency, sole selling rights and multi-agency mean in an estate agent contract, what you pay if you find your own buyer, and what to check.",
+  "category": "Selling",
+  "keyword": "sole agency vs sole selling rights",
+  "summary": "Every estate agent contract says how many agents can sell your home and when a fee is due. The three common types are sole agency, sole selling rights and multi-agency. The wording matters most if you find a buyer yourself, change agent or take the home off the market. Here is what each one means and what to check before you sign.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "With sole agency, one agent markets your home for an agreed period. You pay that agent if it, or any other agent, sells the home in that time, but not if you find a buyer entirely on your own."
+        },
+        {
+          "p": "With sole selling rights, you pay the agent even if you find the buyer yourself during the agreed period. GOV.UK's guide to selling a home warns about exactly this. With multi-agency, several agents market the home at once and only the one that sells it is paid, usually at a higher percentage."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "The three types side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Contract type",
+              "How many agents",
+              "If you find your own buyer",
+              "Typical fee level"
+            ],
+            "rows": [
+              [
+                "Sole agency",
+                "One, for an agreed period",
+                "No fee to the agent, as long as no agent introduced the buyer",
+                "Standard"
+              ],
+              [
+                "Sole selling rights",
+                "One, for an agreed period",
+                "You still pay the agent's fee",
+                "Standard, sometimes lower"
+              ],
+              [
+                "Multi-agency",
+                "Two or more at once",
+                "No fee; only the agent that sells is paid",
+                "Usually higher"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "heading": "The terms to look for in the contract",
+      "blocks": [
+        {
+          "p": "Estate agents must explain these terms to you in writing before you agree, under the Estate Agents (Provision of Information) Regulations 1991. If a term is unclear, ask for it in plain English before you sign."
+        },
+        {
+          "list": [
+            "The length of the agreement, in weeks or months, and the date it starts.",
+            "The notice you must give to end it once that period is over.",
+            "When the fee is due: on exchange, on completion, or when the agent finds a \"ready, willing and able\" buyer. The last one can mean paying even if you pull out.",
+            "Any withdrawal fee if you take the home off the market during the agreement.",
+            "Whether the fee includes VAT, and what extras cost, such as floor plans, EPCs or drone photos.",
+            "What happens if you later sell to a buyer the agent introduced, after you have changed agent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switching",
+      "heading": "Changing agent without paying twice",
+      "blocks": [
+        {
+          "p": "GOV.UK suggests checking what happens at the end of the first period: whether you can move to another agent without a penalty, how much notice you must give, and whether you could end up paying fees to both agents."
+        },
+        {
+          "p": "The usual risk is a buyer who first viewed through your old agent and then buys through the new one. Many contracts say the old agent is still owed a fee in that case, for a set time after the agreement ends. Read that clause, and give your new agent a list of everyone who viewed before."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How our agreement works",
+      "blocks": [
+        {
+          "p": "We use sole agency, not sole selling rights. The agreement runs for 12 weeks, then continues until either side gives 2 weeks' notice. Our fee for homes is 1.2% including VAT, paid on completion."
+        },
+        {
+          "p": "If you take your home off the market during the first 12 weeks, there is a withdrawal fee of £360 including VAT. Every fee we charge is listed on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between sole agency and sole selling rights?",
+      "a": "Under both, one agent markets your home. With sole agency you owe nothing if you find a buyer entirely yourself. With sole selling rights you pay the agent's fee whoever finds the buyer, during the agreed period."
+    },
+    {
+      "q": "Is multi-agency better?",
+      "a": "It puts the home in front of more agents' buyers, but the fee is usually higher and the same home listed by several agents can look harder to sell. For most homes on the main portals, one agent is enough."
+    },
+    {
+      "q": "Can I end a sole agency agreement early?",
+      "a": "Only on the terms in the contract. Most set a minimum period and a notice period, and some charge a withdrawal fee if you take the home off the market early. Ask before you sign."
+    },
+    {
+      "q": "What does \"ready, willing and able purchaser\" mean?",
+      "a": "It means the fee is due once the agent finds a buyer prepared and able to exchange contracts, even if you then decide not to sell. Watch for it in a contract and ask the agent to explain when the fee becomes payable."
+    }
+  ],
+  "related": [
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Our 12 promises",
+      "href": "/our-promise"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "How to choose an estate agent in Birmingham",
+      "href": "/news/choosing-an-estate-agent-birmingham"
+    },
+    {
+      "title": "House valuations explained",
+      "href": "/news/house-valuations-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "legislation.gov.uk: The Estate Agents (Provision of Information) Regulations 1991",
+      "url": "https://www.legislation.gov.uk/uksi/1991/859/contents",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
