@@ -61,6 +61,15 @@ const EPG_CSS = '<style id="epg-css">'
   + "html body main .epgw ul.epg-more" + EPG_X + " a:after{content:'\\2192';color:#B4500B;font-weight:700}html body main .epgw ul.epg-more" + EPG_X + " a:hover{border-color:#23262B}"
   + "html body main .epgw details.epg-src" + EPG_X + "{border:0;border-top:1px solid #E2DDD6;padding:14px 0 4px;margin:8px 0 6px}html body main .epgw details.epg-src" + EPG_X + " summary{font-size:15px;color:#5C6067}"
   + "@media (max-width:640px){html body main .epgw .epg-s" + EPG_X + "{padding:20px 18px 6px;margin:0 -4px 14px}html body main .epgw .epg-s" + EPG_X + ">h2{font-size:22px;gap:12px}html body main .epgw .epg-s" + EPG_X + ">h2>span.epg-n{width:32px;height:32px;font-size:16px}html body main .epgw .epg-s.epg-num" + EPG_X + ":not(:last-of-type):after{left:33px}html body main .epgw ul.epg-more" + EPG_X + "{grid-template-columns:1fr}}"
+  + ".epg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 30px}html body main .epg-chips a" + EPG_X + "{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #23262B;color:#23262B!important;text-decoration:none!important;font-size:14.5px;font-weight:600;background:#fff}"
+  + "html body main .epg-chips a" + EPG_X + ":hover{background:#23262B;color:#fff!important}.epg-chips b{font-size:12px;background:#F47B20;color:#1B1B1B;padding:1px 7px}"
+  + ".epg-hg{margin:0 0 40px;scroll-margin-top:120px}.epg-hp{position:relative;margin:0 0 16px;aspect-ratio:1200/260;overflow:hidden;background:#E9E4DA}.epg-hp img{width:100%;height:100%;object-fit:cover;display:block}"
+  + ".epg-hp figcaption{position:absolute;left:0;bottom:0;right:0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:40px 24px 16px;background:linear-gradient(transparent,rgba(20,20,20,.78))}"
+  + "html body main .epg-hub .epg-hp h2" + EPG_X + "{margin:0!important;color:#fff!important;font-size:30px}.epg-hp figcaption span{color:#fff;font-size:14px;font-weight:600;white-space:nowrap}"
+  + "html body main .epg-hub .epg-hl" + EPG_X + ">li{position:relative;border-top:3px solid #F47B20;padding-bottom:44px;transition:box-shadow .2s}html body main .epg-hub .epg-hl" + EPG_X + ">li:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}"
+  + ".epg-hl li em{position:absolute;left:20px;bottom:16px;font-style:normal;font-weight:700;font-size:14px;color:#B4500B}.epg-hl li em:after{content:' \\2192'}"
+  + "html body main .epg-hub .epg-hl" + EPG_X + " li>a:after{content:'';position:absolute;inset:0}"
+  + "@media (max-width:640px){.epg-hp{aspect-ratio:16/7}html body main .epg-hub .epg-hp h2" + EPG_X + "{font-size:22px}.epg-hp figcaption{padding:30px 16px 12px}}"
   + ".epg-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
   + "</style>";
 const EPG_JS = "<script id=\"epg-js\">(function(){var r=document.querySelector('.epg-rail');if(!r)return;var ls=[].slice.call(r.querySelectorAll('.epg-toc li')),bar=r.querySelector('.epg-bar i'),main=document.querySelector('.epg-grid .lg-in');"
@@ -164,12 +173,44 @@ function epgProse(s, path) {
   const out = parts.map((p) => /^<h2[^>]*>/.test(p) ? '<div class="epg-s">' + p.replace(/^(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, "$1<span>$2</span>$3") + "</div>" : p).join("");
   return s.slice(0, da) + m[0].replace('class="prose"', 'class="prose epgw"') + head + out + s.slice(de);
 }
+
+// Landlord guides list (/lettings/guides): a row of topic buttons at the top, and each topic opens with a photo and a count.
+const EPG_HUB = {
+  "Start here": ["1737442886747-9fb768b96ed2", "A hand holding house keys"],
+  "The new rules": ["1763729805496-b5dbf7f00c79", "Signing a tenancy agreement"],
+  "Rent, deposits and tenants": ["1584132214649-86e5d5f185c9", "A street of terraced houses"],
+  "Sharers and students": ["1618660920685-4505debb785a", "A row of terraced houses with coloured doors"],
+  "Safety, repairs and energy": ["1607900840367-a83dcd63296d", "The front of a brick house"],
+  "Tax": ["1648201637025-1c77b9be3013", "A calculator and pen on a desk"],
+  "Local rules, rents and costs": ["1689867373120-355ce130d485", "Terraced houses on a long street"],
+  "For tenants": ["1779372371965-25140f06eecb", "Two front doors side by side"],
+};
+function epgHub(s, path) {
+  if (path !== "/lettings/guides") return s;
+  const sa = s.indexOf('<section class="aec-w lg">'); if (sa < 0) return s;
+  const se = s.indexOf("</section>", sa); if (se < 0) return s;
+  let body = s.slice(sa, se), chips = [], n = 0;
+  body = body.replace(/<h2>([^<]+)<\/h2><ul class="lg-list">([\s\S]*?)<\/ul>/g, (m, t, list) => {
+    const p = EPG_HUB[t]; if (!p) return m;
+    n++; const id = "topic-" + n, c = (list.match(/<li>/g) || []).length;
+    chips.push('<a href="#' + id + '">' + t + " <b>" + c + "</b></a>");
+    const u = (w, h) => "https://images.unsplash.com/photo-" + p[0] + "?auto=format&amp;fit=crop&amp;w=" + w + "&amp;h=" + h + "&amp;q=70";
+    return '<div class="epg-hg" id="' + id + '"><figure class="epg-hp"><img loading="lazy" src="' + u(1200, 300) + '" srcset="' + u(600, 150) + " 600w, " + u(1200, 300) + ' 1200w" sizes="(min-width:1200px) 1136px, 100vw" alt="' + p[1] + '" width="1200" height="300"><figcaption><h2>' + t + "</h2><span>" + c + (c === 1 ? " guide" : " guides") + '</span></figcaption></figure><ul class="lg-list epg-hl">' + list.replace(/<\/span><\/li>/g, '</span><em>Read the guide</em></li>') + "</ul></div>";
+  });
+  if (n < 3) return s;
+  const cc = body.match(/<h2 id="counties">/);
+  if (cc) chips.push('<a href="#counties">By county <b>47</b></a>');
+  const nav = '<nav class="epg-chips" aria-label="Topics">' + chips.join("") + "</nav>";
+  const ce = body.indexOf("</p>", body.indexOf('class="lg-crumb"'));
+  body = ce > 0 ? body.slice(0, ce + 4) + nav + body.slice(ce + 4) : body;
+  return s.slice(0, sa) + body.replace('<section class="aec-w lg">', '<section class="aec-w lg epgw epg-hub">') + s.slice(se);
+}
 function epgPage(s, path) {
   if (!EPG_ON || s.includes('id="epg-css"')) return s;
-  if (!/^\/lettings\/(guides\/[a-z0-9-]+|letting-agents-[a-z0-9-]+)$/.test(path) && !EPG_PROSE.test(path)) return s;
+  if (!/^\/lettings\/(guides|guides\/[a-z0-9-]+|letting-agents-[a-z0-9-]+)$/.test(path) && !EPG_PROSE.test(path)) return s;
   let t = s;
-  for (const fn of [epgLettings, epgHero, epgProse]) { try { const n = fn(t, path); if (typeof n === "string" && n.length > 1000) t = n; } catch (e) {} }
-  if (t === s || !t.includes('class="epg-s')) return s;
+  for (const fn of [epgLettings, epgHero, epgProse, epgHub]) { try { const n = fn(t, path); if (typeof n === "string" && n.length > 1000) t = n; } catch (e) {} }
+  if (t === s || !(t.includes('class="epg-s') || t.includes("epg-hub"))) return s;
   const hd = t.indexOf("</head>"), bd = t.lastIndexOf("</body>");
   if (hd < 0 || bd < 0) return s;
   if (t.includes('class="epg-rail"')) t = t.slice(0, bd) + EPG_JS + t.slice(bd);
