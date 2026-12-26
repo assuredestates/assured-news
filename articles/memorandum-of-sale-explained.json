@@ -1,0 +1,119 @@
+{
+  "slug": "memorandum-of-sale-explained",
+  "title": "Memorandum of sale explained: what it is, what it includes and what happens next",
+  "seo_title": "Memorandum of sale explained",
+  "description": "What a memorandum of sale is, who sends it, the details it contains, whether it is legally binding, and the steps that follow once it reaches the solicitors.",
+  "category": "Selling",
+  "keyword": "memorandum of sale",
+  "summary": "Once an offer is accepted, the estate agent sends a memorandum of sale to the buyer, the seller and both solicitors. It confirms the price, the people involved and key details, so the legal work can start. It is not a contract, but mistakes in it can slow things down. Here is what it should contain.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "A memorandum of sale is the agent's written summary of an agreed sale. It starts the conveyancing. It is not legally binding: the sale only becomes binding when contracts are exchanged."
+        }
+      ]
+    },
+    {
+      "id": "contains",
+      "heading": "What it usually includes",
+      "blocks": [
+        {
+          "list": [
+            "The property address and tenure.",
+            "The agreed price and anything included, such as carpets or appliances.",
+            "The buyer's and seller's names, addresses and contact details.",
+            "Both solicitors' details.",
+            "The buyer's position: mortgage, cash or chain, and any broker details.",
+            "Any special conditions, such as a target date or work agreed before exchange."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "What to check when you get it",
+      "blocks": [
+        {
+          "list": [
+            "Names spelled correctly, as they appear on ID and the title.",
+            "The price and any agreed extras.",
+            "That the right solicitor is named and has your instruction.",
+            "Any dates or conditions you agreed verbally."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "heading": "What happens next",
+      "blocks": [
+        {
+          "steps": [
+            "Your solicitor opens a file and sends you forms to complete.",
+            "The seller's solicitor sends the draft contract pack.",
+            "The buyer's solicitor orders searches and raises questions.",
+            "The buyer's lender and surveyor visit.",
+            "Both sides agree a completion date and exchange contracts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a memorandum of sale legally binding?",
+      "a": "No. It records what has been agreed so the solicitors can start. Neither side is bound until contracts are exchanged."
+    },
+    {
+      "q": "Who sends the memorandum of sale?",
+      "a": "The estate agent sends it to the buyer, the seller and both solicitors, usually within a day or two of the offer being accepted."
+    },
+    {
+      "q": "What if the memorandum of sale has a mistake?",
+      "a": "Tell the agent straight away so they can send a corrected copy. Wrong names or prices can cause delays later."
+    }
+  ],
+  "related": [
+    {
+      "title": "What does sold STC mean?",
+      "href": "/news/what-does-sold-stc-mean"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    },
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "fixtures-and-fittings-form-explained",
+  "title": "The fixtures and fittings form explained: what stays, what goes and how to avoid disputes",
+  "seo_title": "Fixtures and fittings form (TA10) explained",
+  "description": "How the fixtures and fittings form works when you sell, the difference between fixtures and fittings, what to do with extras, and how to avoid moving-day disputes.",
+  "category": "Selling",
+  "keyword": "fixtures and fittings form",
+  "summary": "When you sell, your solicitor asks you to fill in a fixtures and fittings form, often called the TA10. It lists what is included in the sale, what you are taking and what is for sale separately. Getting it right avoids the classic moving-day argument over light fittings, curtains or the garden shed.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Fixtures are things fixed to the property, such as kitchen units, radiators and built-in wardrobes, and they normally stay. Fittings are free-standing, such as furniture, rugs and most appliances, and they normally go. The form makes the split clear for your buyer."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "heading": "Common examples",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Usually"
+            ],
+            "rows": [
+              [
+                "Kitchen units, sinks, radiators, boiler",
+                "Stay"
+              ],
+              [
+                "Built-in wardrobes and fitted shelves",
+                "Stay"
+              ],
+              [
+                "Light fittings and bulbs",
+                "Stay unless the form says otherwise"
+              ],
+              [
+                "Curtains, blinds and rails",
+                "Varies: list them"
+              ],
+              [
+                "Free-standing appliances",
+                "Varies: list them"
+              ],
+              [
+                "Sheds, greenhouses and garden plants",
+                "Stay unless the form says otherwise"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Decide early what you want to take, and tell the agent so buyers know at viewings.",
+            "If you remove a fixture, replace it or make good, for example leaving a working ceiling rose.",
+            "Offer extras, like furniture or a hot tub, at a separate price agreed with the buyer.",
+            "Do not leave rubbish or unwanted items: they count against you on completion day."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "Tips for buyers",
+      "blocks": [
+        {
+          "list": [
+            "Check the form against what you saw at viewings.",
+            "Ask in writing before exchange if something you expected is missing.",
+            "Do a quick check on completion day before the removal van leaves."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the TA10 form?",
+      "a": "It is the standard Law Society fixtures and fittings form that sellers fill in to show what is included in the sale, what is excluded and what is for sale separately."
+    },
+    {
+      "q": "Can I take light fittings when I move?",
+      "a": "Yes, if the form says you are taking them. Leave safe, working replacements, and tell the buyer before exchange."
+    },
+    {
+      "q": "What if the seller took something they shouldn't have?",
+      "a": "Raise it with your solicitor quickly. If the form said it was included, you may be able to claim for its value."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Memorandum of sale explained",
+      "href": "/news/memorandum-of-sale-explained"
+    },
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

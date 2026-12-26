@@ -1,0 +1,106 @@
+{
+  "slug": "selling-a-house-in-a-flood-risk-area",
+  "title": "Selling a house in a flood risk area: what to tell buyers and how insurance works",
+  "seo_title": "Selling a house in a flood risk area",
+  "description": "How flood risk affects selling a home: checking the official risk, what to tell buyers, flood insurance and Flood Re, and the records that reassure lenders.",
+  "category": "Selling",
+  "keyword": "selling a house in a flood risk area",
+  "summary": "Homes near the Trent, the Severn, the Tame and smaller brooks across the Midlands can show up on flood risk maps. That does not stop a sale, but buyers, lenders and insurers will check. Being clear about the real risk, any past flooding and what you have done about it keeps the sale on track.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Check the official long term flood risk for your area on GOV.UK before you market. If your home has flooded, say so on the property information form and share the details of any repairs, claims and protection measures."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "How to check the risk",
+      "blocks": [
+        {
+          "p": "GOV.UK's long term flood risk service shows an area's risk from rivers and the sea, surface water, reservoirs and, where data exists, groundwater. It does not say how likely an individual home is to flood, so a buyer's search or a flood report may go into more detail."
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "heading": "Insurance and Flood Re",
+      "blocks": [
+        {
+          "p": "Flood Re is a scheme that helps many homes at higher flood risk get affordable home insurance. It generally covers homes built before 2009. If yours qualifies and you have a policy, tell buyers who your insurer is, as that reassures them and their lender."
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "heading": "What to gather",
+      "blocks": [
+        {
+          "list": [
+            "Any history of flooding, with dates and what was affected.",
+            "Insurance claims and the repair work done.",
+            "Flood doors, air-brick covers, pumps or raised electrics you have fitted.",
+            "Your current buildings insurance details."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to tell buyers if my house has flooded?",
+      "a": "Yes. The property information form asks about flooding. Answer honestly and share details of repairs and claims."
+    },
+    {
+      "q": "Can you get a mortgage on a house in a flood risk area?",
+      "a": "Usually, yes, if the home can be insured. Lenders will want buildings insurance in place from exchange."
+    },
+    {
+      "q": "How do I check flood risk for a house?",
+      "a": "Use GOV.UK's long term flood risk service for the area, and ask your solicitor about an environmental or flood search for the property."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Buying a rural home in Staffordshire",
+      "href": "/guides/buying-a-rural-home-in-staffordshire"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Check the long term flood risk for an area in England",
+      "url": "https://www.gov.uk/check-long-term-flood-risk",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Flood Re",
+      "url": "https://www.gov.uk/government/organisations/flood-re",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "tree-preservation-orders-when-buying-or-selling",
+  "title": "Tree preservation orders when buying or selling a home: what you can and can't do",
+  "seo_title": "Tree preservation orders when buying or selling",
+  "description": "What a tree preservation order means for a home, trees in conservation areas, the consent needed for works, and what buyers and sellers should check.",
+  "category": "Buying",
+  "keyword": "tree preservation order buying a house",
+  "summary": "A tree preservation order, or TPO, protects a tree or group of trees. You need the council's consent before cutting, lopping or felling them, and trees in conservation areas have their own notice rules. TPOs show up on local searches, so here is what they mean for buyers and sellers.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "A TPO does not stop you buying or selling a home. It means you need council consent for most work on the protected trees. Buyers should check whether a TPO affects any plans, such as an extension or a new driveway."
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "The main rules",
+      "blocks": [
+        {
+          "list": [
+            "You need the council's consent before cutting down, topping, lopping or uprooting a protected tree.",
+            "In a conservation area, you usually need to give the council six weeks' notice before working on trees, even without a TPO.",
+            "Doing work without consent can lead to a fine and an order to replant.",
+            "There are limited exceptions, for example for dead or dangerous trees, but check with the council first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "If you are selling",
+      "blocks": [
+        {
+          "list": [
+            "Tell your solicitor about any TPOs or consents you know of.",
+            "Keep copies of any consent for past works.",
+            "Mention large trees near the house: buyers' surveyors will look at subsidence risk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "If you are buying",
+      "blocks": [
+        {
+          "list": [
+            "Your local search will show TPOs and conservation areas.",
+            "Check whether protected trees affect plans for extensions, parking or light.",
+            "Ask your surveyor about trees close to the house."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell a house with a tree preservation order?",
+      "a": "Yes. A TPO is common and does not stop a sale. It just means future owners need consent for most work on the protected trees."
+    },
+    {
+      "q": "How do I find out if a tree has a TPO?",
+      "a": "Ask the council, or check the local search your solicitor orders. Many councils also have online maps."
+    },
+    {
+      "q": "What happens if I cut down a protected tree?",
+      "a": "You can be fined and made to plant a replacement. Always check with the council first."
+    }
+  ],
+  "related": [
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Selling a listed building",
+      "href": "/news/selling-a-listed-building"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    },
+    {
+      "title": "Red flags when buying",
+      "href": "/guides/red-flags-when-buying"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Tree Preservation Orders and trees in conservation areas",
+      "url": "https://www.gov.uk/guidance/tree-preservation-orders-and-trees-in-conservation-areas",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
