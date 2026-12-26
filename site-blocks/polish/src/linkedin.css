@@ -1,0 +1,13 @@
+/* Social logos (asked 21 Dec 2026 21:12 and 21:31 UTC). Turned on and off with PO2_SOCIAL in block.js.
+   One-colour logos with see-through cut-outs: white in the dark footer, black on white pages. Holders (no address yet) look the same but are not links. */
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2) .po2-so,html.rs main .po2-so:not(#po2-x){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;margin:26px 0 0 -8px!important;padding:0!important}
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2) .po2-so-i,html.rs main .po2-so:not(#po2-x) .po2-so-i{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;color:#fff!important;background:none!important;border:0!important;text-decoration:none!important;transition:opacity .2s ease}
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2) .po2-so-i svg,html.rs main .po2-so:not(#po2-x) .po2-so-i svg{display:block!important;width:22px!important;height:22px!important;fill:currentColor!important}
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2) a.po2-so-i:hover{opacity:.7}
+html body footer#ae-foot:not(#aef-x1):not(#aef-x2) a.po2-so-i:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
+/* /contact "ways to reach us" list: black logos, lined up on the right like the other answers */
+html.rs main .po2-so.po2-so-d:not(#po2-x){margin:0 -8px 0 0!important;justify-content:flex-end!important}
+html.rs main .po2-so.po2-so-d:not(#po2-x) .po2-so-i{color:#1E2328!important}
+html.rs main .po2-so.po2-so-d:not(#po2-x) a.po2-so-i:hover{opacity:.6}
+html.rs main .po2-so.po2-so-d:not(#po2-x) a.po2-so-i:focus-visible{outline:2px solid #1E2328!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.po2-so-i{transition:none!important}}

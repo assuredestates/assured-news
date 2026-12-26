@@ -1,0 +1,22 @@
+/* Luxurious scrolling (PO2_MOTION). Only for elements motion.js marks, and only without reduced motion. One soft easing everywhere: opacity eases in gently, movement glides to rest. On fast scrolls motion.js shows things at once, with no fade, so there are never blank gaps. */
+@media (prefers-reduced-motion:no-preference){
+html.po2-m .po2-r{opacity:0;translate:0 28px}
+html.po2-m .po2-r.po2-in{opacity:1;translate:none;transition:opacity 1.2s cubic-bezier(.3,.5,.3,1) var(--po2d,0s),translate 1.6s cubic-bezier(.19,1,.22,1) var(--po2d,0s)}
+html.po2-m .po2-r .po2-z,html.po2-m img.po2-r.po2-z{scale:1.06}
+html.po2-m .po2-r.po2-in .po2-z,html.po2-m img.po2-r.po2-in.po2-z{scale:1;transition:scale 2s cubic-bezier(.19,1,.22,1) var(--po2d,0s)}
+html.po2-m img.po2-il{opacity:0}
+html.po2-m img.po2-ilt{transition:opacity 1.2s cubic-bezier(.3,.5,.3,1)}
+html.po2-m .po2-hs{animation:po2settle 2.4s cubic-bezier(.22,1,.36,1) both}
+@supports (animation-timeline:view()){
+html.po2-m .po2-px{animation:po2settle 2.4s cubic-bezier(.22,1,.36,1) both,po2drift linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+}
+html.rs .hx-home .hx-rv:not(#po2n1):not(#po2n2){transform:translateY(28px);transition:opacity 1.2s cubic-bezier(.3,.5,.3,1),transform 1.6s cubic-bezier(.19,1,.22,1)}
+html.rs .hx-home .hx-rv.hx-in-v:not(#po2n1):not(#po2n2){transform:none}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:701px){
+html.rs .hx-home .hx-rv2:not(#po2n1):not(#po2n2){transition-delay:.09s}
+html.rs .hx-home .hx-rv3:not(#po2n1):not(#po2n2){transition-delay:.18s}
+}
+@keyframes po2settle{from{scale:1.07}to{scale:1}}
+@keyframes po2drift{from{translate:0 0}to{translate:0 22%}}
+@media print{html.po2-m .po2-r{opacity:1!important;translate:none!important}html.po2-m img.po2-il{opacity:1!important}}

@@ -1,0 +1,29 @@
+/* Main buttons: orange with charcoal words. N lifts these above the older rules. */
+N :is(.aef-val,.gf-form>button,.cta>a.btn,.gc-go,.box>a.btn.block,.sx-next,.sx-b,.px-btn.px-s,.px-btn.px-w,.aup-btns>a:first-child,.aua-btn,.lb-form>button,.aap-cta>a.btn,.closer>a.btn,.iv-go,.ae-book-btn,.cx-next>a.btn:first-child,.ae-bk-show,.rp-cta>a.btn:not(.rp-ghost),.nw-btn:not(.gold),.lc-go,.hx-btn.cs-btn,.ac-btn.full,.aec-b1,.aec-b3,.us-go,.au-btn:not(.blue):not(.dark):not(.ghost):not(.plain):not(.red):not(.green)):not([href*="wa.me"]):not([href^="tel:"]),N a[style*="background: rgb(36, 39, 44)"]{background:#F47B20!important;background-color:#F47B20!important;border-color:#F47B20!important;color:#17191D!important}
+N :is(.aef-val,.gf-form>button,.cta>a.btn,.gc-go,.box>a.btn.block,.sx-next,.sx-b,.px-btn.px-s,.px-btn.px-w,.aup-btns>a:first-child,.aua-btn,.lb-form>button,.aap-cta>a.btn,.closer>a.btn,.iv-go,.ae-book-btn,.cx-next>a.btn:first-child,.ae-bk-show,.rp-cta>a.btn:not(.rp-ghost),.nw-btn:not(.gold),.lc-go,.hx-btn.cs-btn,.ac-btn.full,.aec-b1,.aec-b3,.us-go,.au-btn:not(.blue):not(.dark):not(.ghost):not(.plain):not(.red):not(.green)):not([href*="wa.me"]):not([href^="tel:"]) *{color:#17191D!important}
+N :is(.aef-val,.gf-form>button,.cta>a.btn,.gc-go,.box>a.btn.block,.sx-next,.sx-b,.px-btn.px-s,.px-btn.px-w,.aup-btns>a:first-child,.aua-btn,.lb-form>button,.aap-cta>a.btn,.closer>a.btn,.iv-go,.ae-book-btn,.cx-next>a.btn:first-child,.ae-bk-show,.rp-cta>a.btn:not(.rp-ghost),.nw-btn:not(.gold),.lc-go,.hx-btn.cs-btn,.ac-btn.full,.aec-b1,.aec-b3,.us-go,.au-btn:not(.blue):not(.dark):not(.ghost):not(.plain):not(.red):not(.green)):not([href*="wa.me"]):not([href^="tel:"]):hover,N a[style*="background: rgb(36, 39, 44)"]:hover{background:#FF9440!important;background-color:#FF9440!important;border-color:#FF9440!important;color:#17191D!important}
+/* second button on the auctions photo */
+N .aup-btns>a.s{border:1px solid rgba(255,255,255,.4)!important}
+/* sold tags, the auctions tile on the homepage and small progress bars */
+N .hx-ours-tag{background:#F47B20!important;color:#17191D!important}
+N .hx-home .hx-door.hx-door-auc,N .hx-home .hx-door.hx-door-auc *{background-color:#F47B20!important;color:#17191D!important}
+N .hx-home a.hx-door.hx-door-auc:hover,N .hx-home a.hx-door.hx-door-auc:hover *{background-color:#FF9440!important}
+N :is(#iv-bar,.dg-bar>i,.dv-bar:not(.c)>i,.plax-wk-s){background:#F47B20!important}
+html input,html progress{accent-color:#F47B20}
+/* top menu: seven headings fit from 1261px up */
+@media (min-width:1261px){N .hx-words.nv{gap:clamp(0px,calc((100vw - 1261px)*.05),12px)!important;margin-left:clamp(20px,calc(20px + (100vw - 1261px)*.15),56px)!important}
+N .nv .nv-h{padding:12px clamp(8px,calc(8px + (100vw - 1261px)*.02),13px)!important;font-size:clamp(15px,calc(15px + (100vw - 1261px)*.004),16px)!important;gap:6px!important}
+N .nv .nv-h::after{left:8px!important;right:8px!important}
+N .hx-val{white-space:nowrap!important}}
+/* footer: Lettings sits under Auctions */
+@media (min-width:1000px){N .c12-two{display:block}N .c12-two>.aef-col+.aef-col{margin-top:34px!important}}
+@media (min-width:700px) and (max-width:999px){N .c12-two>.aef-col+.aef-col{margin-top:34px!important}}
+/* chat button before the chat itself loads: the same black and orange ball as the chat */
+html .ae-chat-ph{background:radial-gradient(circle at 34% 28%,#FFA95F 0,#F47B20 46%,#E0640E 100%)!important}
+html .ae-chat-ph::before{background:conic-gradient(rgba(11,12,14,.96) 0deg,rgba(23,25,29,0) 34deg,rgba(23,25,29,0) 118deg,rgba(23,25,29,.9) 142deg,rgba(23,25,29,.75) 150deg,rgba(23,25,29,0) 186deg,rgba(23,25,29,0) 262deg,rgba(23,25,29,.55) 282deg,rgba(23,25,29,0) 306deg,rgba(11,12,14,.96) 360deg)!important;animation:c12-orb-a 11s ease-in-out infinite!important;will-change:transform}
+html .ae-chat-ph:not(.ae-busy)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(closest-side,rgba(255,255,255,0) 82%,rgba(255,240,226,.38)),conic-gradient(rgba(255,241,226,0) 20deg,rgba(255,241,226,.95) 52deg,rgba(255,200,150,0) 84deg,rgba(255,200,150,0) 196deg,rgba(255,214,172,.8) 222deg,rgba(255,200,150,0) 258deg);animation:c12-orb-b 7s ease-in-out infinite;will-change:transform}
+@keyframes c12-orb-a{0%{transform:rotate(0)}22%{transform:rotate(150deg)}40%{transform:rotate(105deg)}68%{transform:rotate(285deg)}82%{transform:rotate(250deg)}100%{transform:rotate(360deg)}}
+@keyframes c12-orb-b{0%{transform:rotate(0)}30%{transform:rotate(-130deg)}48%{transform:rotate(-70deg)}78%{transform:rotate(-275deg)}100%{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){html .ae-chat-ph::before,html .ae-chat-ph:not(.ae-busy)::after{animation:none!important}}
+/* the "Ask a question" label isn't needed once the chat is open, and it covered the Accept and Cancel buttons */
+html.c12-chat .ae-chat-tip{display:none!important}
