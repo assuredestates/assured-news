@@ -63,14 +63,34 @@ function wsPage(h, path) {
   }
   return h;
 }
+const WS_VW = [
+  ["Accompanied by us, or shown by you.", "Shown by you, or by us if you can't."],
+  ["Viewings (accompanied by us, or you show buyers round if you prefer)", "Viewings (you show buyers round, or we can if you can't)"],
+  ["viewings accompanied by us or shown by you", "viewings shown by you, or by us if you can't"],
+  ["We can accompany viewings for you, or you can show buyers round yourself.", "You show buyers round yourself, or we can do it for you."],
+  ["You choose. We can accompany viewings for you, so you do not need to be there, or you can show buyers round yourself.", "Usually you do, as you know the home best. If you can't, we can show buyers round for you."],
+  ["No, it is your choice. We can accompany viewings for you, or you can show buyers round yourself if you prefer.", "No. Most sellers do, as they know the home best, but if you can't, we can show buyers round for you."],
+  ["<span>Accompanied viewings</span>", "<span>Viewings, by you or us</span>"],
+  ["Viewings are accompanied by us or shown by you", "Viewings are shown by you, or by us if you can't"],
+  ["the main property portals and accompanied viewings.", "the main property portals and viewings by you or us."],
+  ["<li>Show buyers round, if you want us to</li>", "<li>Show buyers round, if you can't</li>"],
+  ["<li>Show buyers round yourself, or leave it to us</li>", "<li>Show buyers round yourself, as you know the home best</li>"],
+  ["We show you round, or the owner does,", "The owner usually shows you round, or we do,"],
+  ["we show buyers round, or you can if you prefer.", "you show buyers round, or we can if you can't."],
+];
+// Thanby 26 Dec 2026: the seller (or whoever lives there) shows buyers round; we do it only when they can't.
+const WS_VW_PATHS = new Set(["/sell", "/how-we-market", "/how-we-market-commercial", "/commercial", "/developers-and-land", "/estate-agency", "/faq", "/guides/choosing-an-estate-agent", "/guides/estate-agent-fees-solihull-compared", "/guides/how-to-sell-your-house-step-by-step", "/instruct", "/our-promise", "/services", "/buy", "/guides/selling-a-house-in-stoke-on-trent"]);
+function wsViewings(h) { for (const [a, b] of WS_VW) if (h.indexOf(a) >= 0) h = h.split(a).join(b); return h; }
 const WS_INNER = {
   async fetch(request, env, ctx) {
     const res = await WS_PREV.fetch(request, env, ctx);
     if (!WS_ON || request.method !== "GET" || res.status !== 200) return res;
     try {
       const path = new URL(request.url).pathname;
-      if (!["/fees", "/how-we-market", "/sell"].includes(path) || !(res.headers.get("content-type") || "").includes("text/html")) return res;
-      const t = wsPage(await res.text(), path);
+      const vw = WS_VW_PATHS.has(path);
+      if ((!vw && !["/fees", "/how-we-market", "/sell"].includes(path)) || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+      let t = wsPage(await res.text(), path);
+      if (vw) t = wsViewings(t);
       const hd = new Headers(res.headers);
       hd.delete("content-length"); hd.delete("etag");
       return new Response(t, { status: res.status, statusText: res.statusText, headers: hd });
