@@ -1,0 +1,115 @@
+{
+  "slug": "selling-a-house-with-a-septic-tank",
+  "title": "Selling a house with a septic tank: the general binding rules and what to tell buyers",
+  "seo_title": "Selling a house with a septic tank",
+  "description": "What sellers of rural homes with a septic tank or treatment plant must tell buyers, the general binding rules, and what happens if the tank drains into a stream.",
+  "category": "Selling",
+  "keyword": "selling a house with a septic tank",
+  "summary": "Many rural homes in Staffordshire, Shropshire and Worcestershire are not on mains drains. If yours has a septic tank or a small treatment plant, the Environment Agency's general binding rules apply, and you must tell the buyer about the system in writing. Here is what to check and gather before you sell.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can sell a home with a septic tank or treatment plant. You must give the buyer written details of the system, and if a septic tank drains straight into a stream, ditch or river, you and the buyer should agree who will replace or upgrade it as a condition of the sale."
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "heading": "What you must tell the buyer",
+      "blocks": [
+        {
+          "p": "GOV.UK says that when you sell, you must tell the new owner in writing that a sewage discharge is in place, including:"
+        },
+        {
+          "list": [
+            "a description of the treatment plant and drainage system",
+            "where the main parts, the drainage field and the discharge point are",
+            "any changes made to the system",
+            "how it should be maintained, with the maintenance manual if you have it",
+            "maintenance and emptying records, if you have them"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watercourse",
+      "heading": "If the tank drains into a watercourse",
+      "blocks": [
+        {
+          "p": "Septic tanks are not allowed to discharge directly into surface water such as a stream or ditch under the general binding rules. If yours does, the system needs replacing or upgrading, for example to a small sewage treatment plant or a drainage field. GOV.UK says the buyer and seller should agree who will do this as a condition of the sale, so raise it early and get quotes."
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "heading": "What to gather before marketing",
+      "blocks": [
+        {
+          "list": [
+            "Emptying receipts from a registered waste carrier.",
+            "Any installation paperwork, building regulations approval or permit.",
+            "A simple plan showing the tank, the drainage field and the outlet.",
+            "A recent inspection report, if you have one. Some buyers will commission their own drainage survey."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need to tell buyers about my septic tank?",
+      "a": "Yes. Under the general binding rules you must tell the new owner in writing about the system, where it is, how it is maintained and any changes made."
+    },
+    {
+      "q": "Can I sell a house with a septic tank that drains into a stream?",
+      "a": "Yes, but septic tanks are not allowed to discharge directly into surface water, so the system will need replacing or upgrading. Agree with the buyer who does this as a condition of the sale."
+    },
+    {
+      "q": "Will a septic tank put buyers off?",
+      "a": "Not usually for a rural home, as long as the system meets the rules and you have records. Missing paperwork or a non-compliant discharge is what slows sales down."
+    }
+  ],
+  "related": [
+    {
+      "title": "Buying a rural home in Staffordshire",
+      "href": "/guides/buying-a-rural-home-in-staffordshire"
+    },
+    {
+      "title": "Selling a farm or smallholding",
+      "href": "/news/selling-a-farm-or-smallholding"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: General binding rules: small sewage discharge to a surface water",
+      "url": "https://www.gov.uk/guidance/general-binding-rules-small-sewage-discharge-to-a-surface-water",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Permits you need for septic tanks",
+      "url": "https://www.gov.uk/permits-you-need-for-septic-tanks",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

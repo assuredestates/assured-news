@@ -1,0 +1,141 @@
+{
+  "slug": "what-does-sold-stc-mean",
+  "title": "What does sold STC mean? Sold subject to contract and under offer explained",
+  "seo_title": "What does sold STC mean?",
+  "description": "What sold STC, under offer and sale agreed mean on a property listing, whether you can still view or offer, and when a sale becomes legally binding.",
+  "category": "Buying",
+  "keyword": "what does sold stc mean",
+  "summary": "Sold STC means sold subject to contract: the seller has accepted an offer, but contracts have not been exchanged, so nothing is legally binding yet. Under offer usually means an offer is being considered or has just been accepted. Here is what each label means and whether you can still put in an offer.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Sold STC means the seller has agreed a sale, subject to contract. The buyer's solicitor, mortgage lender and surveyor still have work to do, and either side can still pull out until contracts are exchanged."
+        },
+        {
+          "p": "Under offer usually means an offer has been made and the seller is considering it, or has just accepted it. Agents use the terms slightly differently, so ask."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "heading": "The common labels side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Label",
+              "What it usually means",
+              "Is it binding?"
+            ],
+            "rows": [
+              [
+                "Under offer",
+                "An offer is being considered or has just been accepted",
+                "No"
+              ],
+              [
+                "Sold STC or sale agreed",
+                "An offer has been accepted and solicitors are instructed",
+                "No"
+              ],
+              [
+                "Exchanged",
+                "Contracts are exchanged and a completion date is set",
+                "Yes"
+              ],
+              [
+                "Sold or completed",
+                "Money has moved and keys are handed over",
+                "Yes"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "can-i-offer",
+      "heading": "Can I still view or make an offer?",
+      "blocks": [
+        {
+          "p": "Often, yes. Estate agents must pass every offer to the seller in writing until exchange, unless the seller has told them in writing not to pass on certain offers. Some sellers carry on with viewings as a back-up; others take the home off the market."
+        },
+        {
+          "p": "If you are interested, tell the agent your position: whether you are chain free, have a mortgage agreement in principle, and how quickly you could move. Agreed sales do sometimes fall through before exchange, so a ready back-up buyer can matter."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "heading": "What happens after sold STC",
+      "blocks": [
+        {
+          "steps": [
+            "The agent sends a memorandum of sale to both solicitors.",
+            "The buyer's solicitor orders searches and raises enquiries.",
+            "The buyer's lender values the home and the buyer books any survey.",
+            "Both sides agree a completion date and exchange contracts.",
+            "On completion day the money moves and the keys are handed over."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does sold STC mean I can't buy the house?",
+      "a": "Not necessarily. Nothing is binding until exchange, so the seller can still consider other offers. Ask the agent whether they are still taking viewings and offers."
+    },
+    {
+      "q": "How long does sold STC last?",
+      "a": "Until contracts are exchanged or the sale falls through. For many sales that takes a few months, depending on the chain, the mortgage and the searches."
+    },
+    {
+      "q": "What is the difference between under offer and sold STC?",
+      "a": "Under offer usually means an offer has been made or just accepted. Sold STC means a sale has been agreed and solicitors are working on it. Neither is legally binding."
+    }
+  ],
+  "related": [
+    {
+      "title": "Gazumping and gazundering explained",
+      "href": "/news/gazumping-and-gazundering-explained"
+    },
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,146 @@
+{
+  "slug": "selling-a-house-without-building-regulations",
+  "title": "Selling a house without building regulations approval: indemnity insurance or regularisation",
+  "seo_title": "Selling a house without building regs approval",
+  "description": "What to do if an extension, loft or other work has no building regulations sign-off: indemnity insurance, regularisation certificates and what buyers will ask.",
+  "category": "Selling",
+  "keyword": "selling a house without building regulations",
+  "summary": "Buyers' solicitors check that extensions, loft conversions, new windows, rewiring and other work have building regulations approval. If yours is missing, the sale can still go ahead. The usual fixes are indemnity insurance or a regularisation certificate from the council. Here is how each works and when to use which.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If work on your home has no completion certificate, tell your solicitor early. For older or minor work, a buyer may accept indemnity insurance. For larger or more recent work, or if the buyer's lender insists, you can apply to the council for retrospective approval, called regularisation."
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "The options side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "",
+              "Indemnity insurance",
+              "Regularisation"
+            ],
+            "rows": [
+              [
+                "What it does",
+                "Covers the buyer's loss if the council takes action",
+                "The council inspects and approves the work after the event"
+              ],
+              [
+                "Speed",
+                "Days",
+                "Weeks, sometimes longer"
+              ],
+              [
+                "Cost",
+                "Usually a one-off premium",
+                "Council fee, plus any work it asks for"
+              ],
+              [
+                "Does it prove the work is safe?",
+                "No",
+                "Yes, once the certificate is issued"
+              ],
+              [
+                "Catch",
+                "Invalid if the council has already been contacted about the work",
+                "Inspectors may need to open up walls or floors"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "Rules worth knowing",
+      "blocks": [
+        {
+          "list": [
+            "Only a local authority building control body can issue a regularisation certificate.",
+            "Regularisation is only possible for work carried out after 11 November 1985.",
+            "You may have to make changes before the council will approve the work.",
+            "Talking to the council about the work can rule out indemnity insurance, so speak to your solicitor before you contact them.",
+            "Some work, such as new windows, boilers and electrics, is often signed off by a registered installer instead: look for that certificate first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "heading": "Before you put the home on the market",
+      "blocks": [
+        {
+          "steps": [
+            "List all work done since you bought, with dates.",
+            "Find completion certificates, competent person certificates and planning documents.",
+            "Check the council's online building control records.",
+            "Ask your solicitor whether indemnity insurance or regularisation suits your case.",
+            "Tell your agent, so buyers hear about it at the start, not halfway through."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell my house without building regulations approval?",
+      "a": "Yes. The usual fixes are indemnity insurance or a regularisation certificate from the council. Your solicitor can advise which suits the work and the buyer's lender."
+    },
+    {
+      "q": "What is a regularisation certificate?",
+      "a": "It is retrospective approval from a local authority building control body for work done without approval. It is only available for work done after 11 November 1985, and you may need to make changes first."
+    },
+    {
+      "q": "Does indemnity insurance make the work safe?",
+      "a": "No. It only covers the buyer's financial loss if the council takes enforcement action. It does not check the work itself."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Should I renovate before selling?",
+      "href": "/guides/should-i-renovate-before-selling"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Building regulations approval",
+      "url": "https://www.gov.uk/building-regulations-approval",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
