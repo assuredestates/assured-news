@@ -1,0 +1,134 @@
+{
+  "slug": "selling-a-house-with-solar-panels",
+  "title": "Selling a house with solar panels: owned panels, roof leases and the paperwork buyers need",
+  "seo_title": "Selling a house with solar panels",
+  "description": "How solar panels affect selling your home: owned versus leased panels, the certificates buyers and lenders ask for, and how export payments move to the new owner.",
+  "category": "Selling",
+  "keyword": "selling a house with solar panels",
+  "summary": "Solar panels can help a sale, especially with energy bills high, but the paperwork matters. Buyers and lenders want to know whether you own the panels or a company leases your roof, and they will ask for certificates. Here is what to gather before you put your home on the market.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If you own the panels outright, selling is usually simple: hand over the certificates and tell your energy supplier so any export payments move to the buyer."
+        },
+        {
+          "p": "If a company owns the panels under a roof lease, often called rent-a-roof, the buyer takes on that lease. Some lenders have extra requirements for these leases, so get a copy early."
+        }
+      ]
+    },
+    {
+      "id": "owned-leased",
+      "heading": "Owned or leased?",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "",
+              "You own the panels",
+              "The roof is leased"
+            ],
+            "rows": [
+              [
+                "Who gets the export income",
+                "You, then the buyer",
+                "Often the panel company"
+              ],
+              [
+                "Lender checks",
+                "Usually just the certificates",
+                "The lease terms, which some lenders look at closely"
+              ],
+              [
+                "What passes to the buyer",
+                "The panels and any payment contract",
+                "The lease, for the rest of its term"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "Paperwork to gather",
+      "blocks": [
+        {
+          "list": [
+            "The installation certificate, such as an MCS certificate.",
+            "The building regulations certificate or competent person certificate for the installation.",
+            "Any Feed-in Tariff paperwork or Smart Export Guarantee contract.",
+            "The roof lease, if there is one, and any consent from your mortgage lender.",
+            "Warranties for the panels, inverter and any battery.",
+            "Your EPC, which may reflect the panels."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "heading": "Export payments after the sale",
+      "blocks": [
+        {
+          "p": "The Feed-in Tariff closed to new applicants in 2019. Homes with it can keep it, and the payments can move to the new owner. Newer systems usually earn through the Smart Export Guarantee, where an energy supplier pays for electricity you send to the grid. Tell your supplier you are selling, and give the buyer the details so they can set up their own arrangement."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do solar panels add value to a house?",
+      "a": "They can make a home more appealing because of lower bills, but how much buyers will pay depends on the system, its age and whether it is owned or leased. Owned panels with full paperwork are the most straightforward."
+    },
+    {
+      "q": "Can I sell a house with leased solar panels?",
+      "a": "Yes, but the buyer takes on the roof lease, and some mortgage lenders have specific requirements for it. Get a copy of the lease to your solicitor early."
+    },
+    {
+      "q": "What happens to my Feed-in Tariff when I sell?",
+      "a": "The Feed-in Tariff stays with the property and can be transferred to the new owner. Tell your supplier you are selling."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "What adds value to a house",
+      "href": "/news/what-adds-value-to-a-house"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Smart Export Guarantee (SEG)",
+      "url": "https://www.gov.uk/government/publications/smart-export-guarantee-seg-earn-money-for-exporting-the-renewable-electricity-you-have-generated",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

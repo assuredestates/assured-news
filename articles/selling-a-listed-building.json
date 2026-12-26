@@ -1,0 +1,112 @@
+{
+  "slug": "selling-a-listed-building",
+  "title": "Selling a listed building: listed building consent, past works and what buyers check",
+  "seo_title": "Selling a listed building: what to know",
+  "description": "What to know when selling a listed home: listed building consent, unauthorised past works, the paperwork buyers ask for, and how listing affects insurance and surveys.",
+  "category": "Selling",
+  "keyword": "selling a listed building",
+  "summary": "Listed homes often attract keen buyers, but their solicitors will check that past changes had listed building consent. Works done without consent can be a criminal offence and can be enforced against whoever owns the home, so buyers take it seriously. Here is what to gather and check before you sell.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Gather the listing details and every consent for past work before you market the home. If you are not sure something had consent, talk to your solicitor and a heritage specialist before contacting the council."
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "heading": "Why consent matters",
+      "blocks": [
+        {
+          "list": [
+            "Most alterations to a listed building, inside or out, need listed building consent as well as any planning permission.",
+            "Doing works without consent can be a criminal offence.",
+            "Enforcement can be taken against the current owner, even if a previous owner did the work, so buyers check carefully.",
+            "Indemnity insurance is less common for listed building issues than for other missing approvals, so do not count on it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "heading": "What to gather",
+      "blocks": [
+        {
+          "list": [
+            "The official list entry and its grade, such as Grade II.",
+            "Listed building consents, planning permissions and building regulations certificates for past work.",
+            "Any correspondence with the council's conservation officer.",
+            "Details of repairs using traditional materials, such as lime mortar.",
+            "Your buildings insurance details, as specialist cover is common for older homes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "What buyers will do",
+      "blocks": [
+        {
+          "p": "Buyers of listed homes usually commission a detailed survey from a surveyor who knows older buildings, rather than a basic report. They may also ask about damp, timber, roofs and heating, and whether changes such as replacement windows were approved."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it harder to sell a listed building?",
+      "a": "Not necessarily. Many buyers want period homes. Sales slow down when consent for past works is missing, so gather the paperwork first."
+    },
+    {
+      "q": "What if a previous owner did works without listed building consent?",
+      "a": "Enforcement can be taken against the current owner, so it matters when you sell. Ask your solicitor and a heritage specialist for advice before contacting the council."
+    },
+    {
+      "q": "Do I need listed building consent for repairs?",
+      "a": "Like-for-like repairs may not need consent, but anything that affects the building's character usually does. Check with the council's conservation officer if you are unsure."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a property that needs refurbishment",
+      "href": "/guides/selling-a-property-that-needs-refurbishment"
+    },
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Selling without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Planning permission",
+      "url": "https://www.gov.uk/planning-permission-england-wales",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
