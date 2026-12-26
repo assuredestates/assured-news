@@ -89,7 +89,24 @@ const FOOT = `<div class="ssf" aria-label="Services and sectors"><style id="ssf-
   + `<div class="aef-col ssf-s"><input type="checkbox" id="aef-c6" class="aef-tg" aria-label="Show Services links"><label for="aef-c6" class="aef-h">Services</label><ul>${fl(FOOT_S)}</ul></div>`
   + `<div class="aef-col ssf-p"><input type="checkbox" id="aef-c7" class="aef-tg" aria-label="Show Property we sell links"><label for="aef-c7" class="aef-h">Property we sell</label><ul>${fl(FOOT_P)}</ul></div></div>`;
 const MENU_OUT = ESG_ON ? MENU : MENU.slice(0, MENU.indexOf("<!--esg-off-->"));
-let src = read("src/block.js").replace("__CMENU__", () => JSON.stringify(CONSULT_ON ? CONSULT_MENU : null)).replace("__ALIAS__", () => JSON.stringify(ALIAS)).replace("__ESGLINKS__", () => JSON.stringify(ESG_ON)).replace("__FOOT__", () => JSON.stringify(FOOT)).replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU_OUT)).replace("__DATE__", DATE);
+const AREAS_ON = process.env.AREAS_ON !== "0";
+const AREA_GROUPS = [
+  ["west-midlands", "West Midlands", [["stourbridge", "Stourbridge"], ["halesowen", "Halesowen"]]],
+  ["worcestershire", "Worcestershire", [["worcester", "Worcester"], ["kidderminster", "Kidderminster"], ["redditch", "Redditch"], ["bromsgrove", "Bromsgrove"], ["malvern", "Malvern"], ["evesham", "Evesham"], ["droitwich-spa", "Droitwich Spa"]]],
+  ["shropshire", "Shropshire", [["shrewsbury", "Shrewsbury"], ["telford", "Telford"], ["oswestry", "Oswestry"], ["bridgnorth", "Bridgnorth"], ["ludlow", "Ludlow"], ["market-drayton", "Market Drayton"], ["whitchurch", "Whitchurch"]]],
+  ["warwickshire", "Warwickshire", [["stratford-upon-avon", "Stratford-upon-Avon"], ["kenilworth", "Kenilworth"], ["bedworth", "Bedworth"]]],
+  ["staffordshire", "Staffordshire", [["rugeley", "Rugeley"]]],
+];
+const MT = "html body section#more-towns:not(#mt1):not(#mt2):not(#mt3)";
+const MT_CSS = `${MT}{padding-top:8px}${MT} .mt-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin:36px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.16)}`
+  + `${MT} .mt-g h3{margin:0 0 12px;font-size:22px;line-height:1.2}${MT} .mt-g h3 a{color:#fff;text-decoration:none;border-bottom:2px solid #F47B20;padding-bottom:2px}`
+  + `${MT} .mt-g ul{list-style:none;margin:0;padding:0}${MT} .mt-g li{margin:0;padding:0}${MT} .mt-g li a{display:block;padding:7px 0;color:#D9D6D0;text-decoration:none;font-size:16px}`
+  + `${MT} .mt-g a:hover,${MT} .mt-g a:focus-visible{color:#FF9440}`
+  + `@media (max-width:1000px){${MT} .mt-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:640px){${MT} .mt-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}${MT} .mt-g li a{padding:9px 0}}`;
+const AREAS = `<section class="ar-west" id="more-towns"><style id="mt-css">${MT_CSS}</style><div class="sx-in"><div class="ar-wh"><h2>Estate agents in more towns</h2><p>Each town has its own page with local sold prices and our published fees.</p></div><div class="mt-g">`
+  + AREA_GROUPS.map(([c, n, towns]) => `<div><h3><a href="/estate-agents-${c}">${n}</a></h3><ul>${towns.map(([t, tn]) => `<li><a href="/estate-agents-${t}">${tn}</a></li>`).join("")}</ul></div>`).join("")
+  + `</div></div></section>`;
+let src = read("src/block.js").replace("__AREAS__", () => JSON.stringify(AREAS_ON ? AREAS : null)).replace("__CMENU__", () => JSON.stringify(CONSULT_ON ? CONSULT_MENU : null)).replace("__ALIAS__", () => JSON.stringify(ALIAS)).replace("__ESGLINKS__", () => JSON.stringify(ESG_ON)).replace("__FOOT__", () => JSON.stringify(FOOT)).replace("__PAGES__", () => JSON.stringify(PAGES)).replace("__MENU__", () => JSON.stringify(MENU_OUT)).replace("__DATE__", DATE);
 src += "\n";
 mkdirSync(at("dist/"), { recursive: true });
 writeFileSync(at("dist/services-sectors-block.js"), src);

@@ -41,11 +41,22 @@ const SS_MARKS = [
   ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
   ['<a href="/our-promise">Our 12 promises</a>', SS_ESG ? '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' : '<a href="/services">Our services</a>'],
   ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/sustainability">Sustainability (ESG)</a></li>' : ""],
+  // Coordinator 26 Dec 2026 00:57 UTC under Thanby's standing yes: "Site map" link at the end of the footer legal row.
+  ['<a href="/accessibility">Accessibility</a><a href="/legal">Company information</a>', '<a href="/site-map">Site map</a>'],
 ].concat(SS_CMENU ? [
   ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
   ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
 ] : []);
-function ssLinks(html) {
+// /areas: one more section (same look as its "Worcestershire and Shropshire" one) linking the 23 newer
+// /estate-agents-* pages (26 Dec 2026), placed before the page's closing valuation section.
+const SS_AREAS = "<section class=\"ar-west\" id=\"more-towns\"><style id=\"mt-css\">html body section#more-towns:not(#mt1):not(#mt2):not(#mt3){padding-top:8px}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin:36px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.16)}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g h3{margin:0 0 12px;font-size:22px;line-height:1.2}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g h3 a{color:#fff;text-decoration:none;border-bottom:2px solid #F47B20;padding-bottom:2px}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g ul{list-style:none;margin:0;padding:0}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g li{margin:0;padding:0}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g li a{display:block;padding:7px 0;color:#D9D6D0;text-decoration:none;font-size:16px}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g a:hover,html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g a:focus-visible{color:#FF9440}@media (max-width:1000px){html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:640px){html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}html body section#more-towns:not(#mt1):not(#mt2):not(#mt3) .mt-g li a{padding:9px 0}}</style><div class=\"sx-in\"><div class=\"ar-wh\"><h2>Estate agents in more towns</h2><p>Each town has its own page with local sold prices and our published fees.</p></div><div class=\"mt-g\"><div><h3><a href=\"/estate-agents-west-midlands\">West Midlands</a></h3><ul><li><a href=\"/estate-agents-stourbridge\">Stourbridge</a></li><li><a href=\"/estate-agents-halesowen\">Halesowen</a></li></ul></div><div><h3><a href=\"/estate-agents-worcestershire\">Worcestershire</a></h3><ul><li><a href=\"/estate-agents-worcester\">Worcester</a></li><li><a href=\"/estate-agents-kidderminster\">Kidderminster</a></li><li><a href=\"/estate-agents-redditch\">Redditch</a></li><li><a href=\"/estate-agents-bromsgrove\">Bromsgrove</a></li><li><a href=\"/estate-agents-malvern\">Malvern</a></li><li><a href=\"/estate-agents-evesham\">Evesham</a></li><li><a href=\"/estate-agents-droitwich-spa\">Droitwich Spa</a></li></ul></div><div><h3><a href=\"/estate-agents-shropshire\">Shropshire</a></h3><ul><li><a href=\"/estate-agents-shrewsbury\">Shrewsbury</a></li><li><a href=\"/estate-agents-telford\">Telford</a></li><li><a href=\"/estate-agents-oswestry\">Oswestry</a></li><li><a href=\"/estate-agents-bridgnorth\">Bridgnorth</a></li><li><a href=\"/estate-agents-ludlow\">Ludlow</a></li><li><a href=\"/estate-agents-market-drayton\">Market Drayton</a></li><li><a href=\"/estate-agents-whitchurch\">Whitchurch</a></li></ul></div><div><h3><a href=\"/estate-agents-warwickshire\">Warwickshire</a></h3><ul><li><a href=\"/estate-agents-stratford-upon-avon\">Stratford-upon-Avon</a></li><li><a href=\"/estate-agents-kenilworth\">Kenilworth</a></li><li><a href=\"/estate-agents-bedworth\">Bedworth</a></li></ul></div><div><h3><a href=\"/estate-agents-staffordshire\">Staffordshire</a></h3><ul><li><a href=\"/estate-agents-rugeley\">Rugeley</a></li></ul></div></div></div></section>";
+function ssAreas(html) {
+  if (!SS_AREAS || html.includes('id="more-towns"')) return html;
+  const at = html.indexOf('<section class="ar-end" id="sx-end">');
+  return at < 0 ? html : html.slice(0, at) + SS_AREAS + html.slice(at);
+}
+function ssLinks(html, path) {
+  if (path === "/areas" || path === "/areas/") html = ssAreas(html);
   for (const [mark, add] of SS_MARKS) {
     const at = html.indexOf(mark);
     if (!add || at < 0 || html.includes(add)) continue;
@@ -83,7 +94,7 @@ async function ssFetch(request, env, ctx) {
   const res = await SS_INNER.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
   if (path === "/sitemap.xml") return ssChange(res, "xml", ssSitemap);
-  return ssChange(res, "text/html", ssLinks);
+  return ssChange(res, "text/html", (t) => ssLinks(t, path));
 }
 export default Object.assign({}, SS_INNER, { fetch: ssFetch });
 // ---------- end of Services and sectors ----------

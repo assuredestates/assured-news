@@ -13,3 +13,7 @@ footer Resources list, and the three pages to /sitemap.xml.
 
 Wording rules: only services we really offer; no track record or "specialist" claims; no carbon claims; never name rivals;
 farmland card links to /farms-and-land (live since 25 Dec 2026).
+
+## Site map link and /areas "more towns" (26 Dec 2026)
+- Footer legal row gets "Site map" (/site-map) after "Company information" (SS_MARKS).
+- /areas gets a section "Estate agents in more towns" (id more-towns) before its closing valuation section, linking the 23 newer /estate-agents-* pages (AREA_GROUPS in build.mjs). Off switch: AREAS_ON=0 at build.

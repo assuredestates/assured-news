@@ -41,11 +41,22 @@ const SS_MARKS = [
   ["<em>Twelve commitments to every seller</em></span></a>", SS_MENU],
   ['<a href="/our-promise">Our 12 promises</a>', SS_ESG ? '<a href="/services">Our services</a><a href="/sustainability">Sustainability (ESG)</a>' : '<a href="/services">Our services</a>'],
   ['<li><a href="/our-promise">Our promise</a></li>', SS_ESG ? '<li><a href="/sustainability">Sustainability (ESG)</a></li>' : ""],
+  // Coordinator 26 Dec 2026 00:57 UTC under Thanby's standing yes: "Site map" link at the end of the footer legal row.
+  ['<a href="/accessibility">Accessibility</a><a href="/legal">Company information</a>', '<a href="/site-map">Site map</a>'],
 ].concat(SS_CMENU ? [
   ["<em>Sell your new homes off-plan, with a free price for each</em></span></a>", SS_CMENU],
   ['<a href="/developers">Developers</a>', '<a href="/consultancy">Property consultancy</a>'],
 ] : []);
-function ssLinks(html) {
+// /areas: one more section (same look as its "Worcestershire and Shropshire" one) linking the 23 newer
+// /estate-agents-* pages (26 Dec 2026), placed before the page's closing valuation section.
+const SS_AREAS = __AREAS__;
+function ssAreas(html) {
+  if (!SS_AREAS || html.includes('id="more-towns"')) return html;
+  const at = html.indexOf('<section class="ar-end" id="sx-end">');
+  return at < 0 ? html : html.slice(0, at) + SS_AREAS + html.slice(at);
+}
+function ssLinks(html, path) {
+  if (path === "/areas" || path === "/areas/") html = ssAreas(html);
   for (const [mark, add] of SS_MARKS) {
     const at = html.indexOf(mark);
     if (!add || at < 0 || html.includes(add)) continue;
@@ -83,7 +94,7 @@ async function ssFetch(request, env, ctx) {
   const res = await SS_INNER.fetch(request, env, ctx);
   if (request.method !== "GET") return res;
   if (path === "/sitemap.xml") return ssChange(res, "xml", ssSitemap);
-  return ssChange(res, "text/html", ssLinks);
+  return ssChange(res, "text/html", (t) => ssLinks(t, path));
 }
 export default Object.assign({}, SS_INNER, { fetch: ssFetch });
 // ---------- end of Services and sectors ----------
