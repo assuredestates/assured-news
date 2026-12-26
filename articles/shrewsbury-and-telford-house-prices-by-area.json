@@ -1,0 +1,220 @@
+{
+  "slug": "shrewsbury-and-telford-house-prices-by-area",
+  "title": "Shrewsbury and Telford house prices by area: what homes sell for in 8 neighbourhoods",
+  "seo_title": "Shrewsbury and Telford house prices by area",
+  "description": "Typical prices paid in 8 neighbourhoods in and around Shrewsbury and Telford, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Shrewsbury and Telford",
+  "category": "Market update",
+  "keyword": "Shrewsbury and Telford house prices by area",
+  "summary": "House prices around Shrewsbury and Telford vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Meole Brace and Bayston Hill sold for £314,500, while in Madeley and Sutton Hill it was £180,000. Here are typical prices paid in 8 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£272,200",
+      "label": "Typical price paid in Shrewsbury",
+      "note": "Median, year to October 2026, SY1, SY2 and SY3 postcodes"
+    },
+    {
+      "value": "£215,100",
+      "label": "Typical price paid in Telford",
+      "note": "Median, year to October 2026, TF1, TF2, TF3, TF4, TF5 and TF7 postcodes"
+    },
+    {
+      "value": "£314,500",
+      "label": "Highest of the 8 areas: Meole Brace and Bayston Hill",
+      "note": "SY3"
+    },
+    {
+      "value": "£180,000",
+      "label": "Lowest of the 8 areas: Madeley and Sutton Hill",
+      "note": "TF7"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 8 neighbourhoods we track, the highest typical prices are in Meole Brace and Bayston Hill, Monkmoor and Abbey Foregate and Dawley and Lawley. The lowest are in Wellington and Hadley, Telford town centre and Stirchley and Madeley and Sutton Hill."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 8 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Meole Brace and Bayston Hill",
+                "SY3",
+                "£314,500",
+                "£235,500",
+                "£292,000",
+                "482"
+              ],
+              [
+                "Monkmoor and Abbey Foregate",
+                "SY2",
+                "£290,000",
+                "£241,000",
+                "£273,000",
+                "271"
+              ],
+              [
+                "Dawley and Lawley",
+                "TF4",
+                "£237,500",
+                "£178,000",
+                "£206,625",
+                "282"
+              ],
+              [
+                "Shrewsbury town centre and north",
+                "SY1",
+                "£229,250",
+                "£205,000",
+                "£240,000",
+                "324"
+              ],
+              [
+                "Donnington, St Georges and Priorslee",
+                "TF2",
+                "£217,250",
+                "£175,000",
+                "£198,000",
+                "368"
+              ],
+              [
+                "Wellington and Hadley",
+                "TF1",
+                "£211,000",
+                "£175,000",
+                "£198,000",
+                "404"
+              ],
+              [
+                "Telford town centre and Stirchley",
+                "TF3",
+                "£189,750",
+                "£157,000",
+                "£217,000",
+                "218"
+              ],
+              [
+                "Madeley and Sutton Hill",
+                "TF7",
+                "£180,000",
+                "£140,250",
+                "£191,000",
+                "125"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Meole Brace and Bayston Hill](/estate-agents-meole-brace)",
+            "[Monkmoor and Abbey Foregate](/estate-agents-monkmoor)",
+            "[Dawley and Lawley](/estate-agents-dawley)",
+            "[Shrewsbury town centre and north](/estate-agents-shrewsbury)",
+            "[Donnington, St Georges and Priorslee](/estate-agents-donnington)",
+            "[Wellington and Hadley](/estate-agents-wellington)",
+            "[Telford town centre and Stirchley](/estate-agents-telford)",
+            "[Madeley and Sutton Hill](/estate-agents-madeley)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Shrewsbury's south and west have more period and detached houses; much of Telford was built as a new town, with more semis and terraces.",
+            "Shrewsbury's historic centre and river setting keep demand high and supply short.",
+            "New homes. Telford has large new estates at Lawley, Priorslee and elsewhere, adding newer, often larger, homes to the mix.",
+            "Transport. Both towns have trains to Birmingham and Wolverhampton, and the M54 links Telford to the M6."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Shrewsbury?",
+      "a": "The typical (median) price paid was £272,200 in the year to October 2026, from 1,077 sales (SY1, SY2 and SY3 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Telford?",
+      "a": "The typical (median) price paid was £215,100 in the year to October 2026, from 1,446 sales (TF1, TF2, TF3, TF4, TF5 and TF7 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Shrewsbury and Telford?",
+      "a": "Of the 8 neighbourhoods we track, Meole Brace and Bayston Hill had the highest typical price at £314,500, followed by Monkmoor and Abbey Foregate and Dawley and Lawley."
+    },
+    {
+      "q": "Where are the cheapest homes around Shrewsbury and Telford?",
+      "a": "The lowest typical prices were in Madeley and Sutton Hill, Telford town centre and Stirchley and Wellington and Hadley. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Shrewsbury house prices",
+      "href": "/house-prices/shrewsbury"
+    },
+    {
+      "title": "Telford house prices",
+      "href": "/house-prices/telford"
+    },
+    {
+      "title": "Estate agents in Shrewsbury",
+      "href": "/estate-agents-shrewsbury"
+    },
+    {
+      "title": "Estate agents in Telford",
+      "href": "/estate-agents-telford"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
