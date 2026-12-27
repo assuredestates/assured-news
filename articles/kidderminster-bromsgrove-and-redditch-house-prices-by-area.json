@@ -198,6 +198,14 @@
     {
       "title": "Book a valuation",
       "href": "/book-a-valuation"
+    },
+    {
+      "title": "Stoke-on-Trent house prices by area",
+      "href": "/news/stoke-on-trent-house-prices-by-area"
+    },
+    {
+      "title": "Worcester house prices by area",
+      "href": "/news/worcester-house-prices-by-area"
     }
   ],
   "sources": [
