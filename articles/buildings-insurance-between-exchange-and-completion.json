@@ -1,0 +1,148 @@
+{
+  "slug": "buildings-insurance-between-exchange-and-completion",
+  "title": "Buildings insurance between exchange and completion: who insures the home and when",
+  "seo_title": "Buildings insurance between exchange and completion",
+  "description": "Who is responsible for insuring a home between exchange and completion, why buyers insure from exchange, and why sellers should keep their cover too.",
+  "category": "Buying",
+  "keyword": "buildings insurance exchange of contracts",
+  "summary": "Between exchange of contracts and completion, the seller still owns and usually still lives in the home, but the buyer is legally committed to buying it. If the property is damaged in that gap, who bears the loss depends on the contract. The safe approach is simple, and it is the one solicitors and lenders expect.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Buyers should have buildings insurance in place from the moment contracts are exchanged. Sellers should keep their own buildings and contents cover running until completion. For a short time the home is insured twice, and that is intended."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why the buyer insures from exchange",
+      "blocks": [
+        {
+          "list": [
+            "Once contracts are exchanged the buyer is bound to complete.",
+            "Under many contracts the risk of damage to the property passes to the buyer at exchange. Your solicitor will tell you what yours says.",
+            "A mortgage lender will require buildings insurance to be in place, and will check before releasing funds.",
+            "Arranging it takes minutes, and the policy can start on the exchange date."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": "Who should have what",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Cover",
+              "Seller",
+              "Buyer"
+            ],
+            "rows": [
+              [
+                "Buildings insurance",
+                "Keep until completion",
+                "Start at exchange"
+              ],
+              [
+                "Contents insurance",
+                "Keep until you move out; check cover for the move itself",
+                "Start when your belongings arrive"
+              ],
+              [
+                "Leasehold flat",
+                "The building is usually insured by the landlord through the service charge",
+                "Confirm the building's policy with your solicitor; arrange contents cover"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "heading": "If the home is empty",
+      "blocks": [
+        {
+          "list": [
+            "Many policies reduce cover when a home has been unoccupied for a set period, often 30 or 60 days.",
+            "Tell your insurer if you move out before completion.",
+            "Drain down or leave heating on low in winter if the insurer asks for it.",
+            "Probate and inherited homes often need a specialist unoccupied-property policy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "damage",
+      "heading": "If something happens before completion",
+      "blocks": [
+        {
+          "list": [
+            "Tell your solicitor and your insurer straight away.",
+            "The sale normally still goes ahead, with the insurance paying for the repair.",
+            "Sellers should not cancel cover early to save a few days' premium.",
+            "Buyers should keep the policy documents to hand on completion day."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When should a buyer take out buildings insurance?",
+      "a": "From exchange of contracts. The buyer is committed from that point and the lender will expect cover to be in place."
+    },
+    {
+      "q": "Should the seller cancel insurance at exchange?",
+      "a": "No. Sellers should keep buildings and contents insurance until completion, when ownership actually passes."
+    },
+    {
+      "q": "Do I need buildings insurance for a leasehold flat?",
+      "a": "Usually the landlord or management company insures the building and you pay through the service charge. Your solicitor will confirm it. You still need your own contents insurance."
+    }
+  ],
+  "related": [
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "Completion day: what happens",
+      "href": "/news/completion-day-what-happens"
+    },
+    {
+      "title": "Cost of holding an empty property",
+      "href": "/guides/cost-of-holding-an-empty-property"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

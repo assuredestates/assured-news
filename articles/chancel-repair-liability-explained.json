@@ -1,0 +1,152 @@
+{
+  "slug": "chancel-repair-liability-explained",
+  "title": "Chancel repair liability explained: the old church repair rule that still appears in house sales",
+  "seo_title": "Chancel repair liability explained",
+  "description": "What chancel repair liability is, why a buyer's solicitor runs a chancel search, how the rules changed in 2013 and how a low-cost insurance policy deals with it.",
+  "category": "Buying",
+  "keyword": "chancel repair liability",
+  "summary": "Chancel repair liability is a centuries-old rule under which the owners of certain land in England and Wales can be asked to pay towards repairs to the chancel of a parish church. It affects only a small number of properties, but because the cost could be large, buyers' solicitors still check for it. It rarely holds up a sale, and here is why.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If a chancel search shows a possible liability, the usual answer is a one-off insurance policy, which costs little compared with the purchase. It is routine and should not delay exchange."
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "heading": "What it is",
+      "blocks": [
+        {
+          "list": [
+            "A liability attached to some land that once belonged to a parish's rectory, to help pay for repairs to the church chancel.",
+            "It attaches to the land, not to the owner's religion or whether they attend the church.",
+            "It applies only in England and Wales, and only to certain parishes.",
+            "A property does not need to be near the church to be affected."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changed",
+      "heading": "What changed in 2013",
+      "blocks": [
+        {
+          "p": "Until 13 October 2013, the liability bound a property whether or not it appeared on the title register. Since then, a church that wants to rely on it needs to protect it by an entry at HM Land Registry. A person who buys registered land for value after that date, with no such entry on the register, generally takes the property free of it. The position is less clear-cut for homes that have not been sold since 2013 and for unregistered land, which is why solicitors still check."
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "heading": "The chancel search",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Result",
+              "What usually happens"
+            ],
+            "rows": [
+              [
+                "No risk identified",
+                "Nothing more is needed"
+              ],
+              [
+                "Property is in a parish with a potential liability",
+                "The solicitor recommends an indemnity policy"
+              ],
+              [
+                "A notice of the liability is on the title register",
+                "A real liability exists: take detailed advice before proceeding"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "heading": "Chancel indemnity insurance",
+      "blocks": [
+        {
+          "list": [
+            "A single premium, paid once, usually by the buyer.",
+            "Covers the cost if a claim is made in future.",
+            "Lasts for the period stated, often for as long as you own the home, and can cover the lender too.",
+            "As with other indemnity policies, do not contact the church or the diocese first, because that can make insurance unavailable."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What sellers should know",
+      "blocks": [
+        {
+          "list": [
+            "You do not need to do anything in advance for most sales.",
+            "If you took out a chancel policy when you bought, give it to your solicitor: it may cover your buyer as well.",
+            "If there is a notice of chancel repair on your title register, tell your agent and solicitor at the start."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is chancel repair liability?",
+      "a": "It is an old legal duty on the owners of certain land in England and Wales to contribute to the cost of repairing the chancel of the parish church."
+    },
+    {
+      "q": "Do I need chancel repair insurance?",
+      "a": "Only if the chancel search shows a potential liability. If it does, a low-cost one-off policy is the usual solution and your solicitor will arrange it."
+    },
+    {
+      "q": "Did chancel repair liability end in 2013?",
+      "a": "No. Since 13 October 2013 it generally needs to be noted on the title register to bind someone who buys registered land for value, but it was not abolished and can still apply in some cases."
+    }
+  ],
+  "related": [
+    {
+      "title": "Property searches explained",
+      "href": "/news/property-searches-explained"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "Title register and title plan explained",
+      "href": "/news/title-register-and-title-plan-explained"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

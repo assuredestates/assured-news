@@ -1,0 +1,147 @@
+{
+  "slug": "selling-a-house-with-a-wood-burning-stove",
+  "title": "Selling a house with a wood-burning stove: the certificate buyers ask for and the smoke rules",
+  "seo_title": "Selling a house with a wood-burning stove",
+  "description": "What paperwork a buyer's solicitor asks for when a home has a wood burner, what to do without a certificate, and how smoke control area rules affect the sale.",
+  "category": "Selling",
+  "keyword": "selling a house with a wood burner",
+  "summary": "A wood-burning stove is a feature many buyers want. Installing one is building work, so the buyer's solicitor will ask for proof that it was done properly. In towns and cities there are also rules on what can be burned. If your stove was fitted while you owned the home, here is what to have ready.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Find the installation certificate, usually from a HETAS-registered installer, or the building control sign-off. Have the chimney swept and keep the receipt. Check with the council whether you are in a smoke control area, and if you are, whether your stove is a Defra approved appliance."
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "The paperwork buyers ask for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Certificate of compliance from a competent person scheme such as HETAS",
+                "Shows the installation was self-certified as meeting building regulations"
+              ],
+              [
+                "Building control completion certificate",
+                "The alternative if the installer was not in a scheme"
+              ],
+              [
+                "Chimney sweep receipt",
+                "Shows the flue has been maintained"
+              ],
+              [
+                "The stove's manual and data plate details",
+                "Shows the model and whether it is Defra approved"
+              ],
+              [
+                "Carbon monoxide alarm in the room",
+                "Expected with a solid fuel appliance and easy to fit if missing"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "none",
+      "heading": "If there is no certificate",
+      "blocks": [
+        {
+          "list": [
+            "Ask the installer or their scheme for a copy.",
+            "A regularisation certificate from the council's building control team is possible, after an inspection.",
+            "An indemnity policy may be accepted instead. Take your solicitor's advice before contacting the council.",
+            "A stove fitted before you owned the home is something to say you have no paperwork for, not to guess about."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "heading": "Smoke control areas",
+      "blocks": [
+        {
+          "p": "Many parts of the UK are smoke control areas. GOV.UK says that in one you cannot release smoke from a chimney, and you can only burn authorised fuel unless you use an appliance approved by Defra. In England you may have to pay a penalty of up to £300 if your chimney releases smoke in a smoke control area. Many towns and cities in the Midlands have them, and the council can confirm for your address."
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "heading": "Marketing a home with a stove",
+      "blocks": [
+        {
+          "list": [
+            "Photograph it lit, if the season suits.",
+            "Say in the listing whether it is a wood burner or multi-fuel stove, and that it has its certificate.",
+            "Leave the tools, manual and any remaining seasoned logs for the buyer if you can.",
+            "If the stove does not work or has no paperwork, say so. It is better found in the listing than in the survey."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a certificate for a wood burner when selling?",
+      "a": "A buyer's solicitor will ask for evidence the installation met building regulations, usually a HETAS certificate or building control sign-off. Without one, a regularisation certificate or an indemnity policy are the usual options."
+    },
+    {
+      "q": "Can I use a wood burner in a smoke control area?",
+      "a": "Yes, if the stove is a Defra approved appliance, or if you burn only authorised fuel. The council can tell you whether your address is in a smoke control area."
+    },
+    {
+      "q": "Does a wood-burning stove add value?",
+      "a": "It adds appeal for many buyers, particularly in period homes. A stove with its certificate and a recently swept chimney is a selling point; one with no paperwork raises questions."
+    }
+  ],
+  "related": [
+    {
+      "title": "Gas and electrical certificates when selling a house",
+      "href": "/news/gas-and-electrical-certificates-when-selling-a-house"
+    },
+    {
+      "title": "FENSA certificates when selling a house",
+      "href": "/news/fensa-certificates-when-selling-a-house"
+    },
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Selling a house in winter",
+      "href": "/news/selling-a-house-in-winter"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Smoke control areas: the rules",
+      "url": "https://www.gov.uk/smoke-control-area-rules",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Building regulations approval: use a competent person scheme",
+      "url": "https://www.gov.uk/building-regulations-approval/use-a-competent-person-scheme",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}
