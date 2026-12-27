@@ -1,0 +1,229 @@
+{
+  "slug": "staffordshire-moorlands-house-prices-by-area",
+  "title": "Staffordshire Moorlands house prices by area: what homes sell for in 10 neighbourhoods",
+  "seo_title": "Staffordshire Moorlands house prices by area",
+  "description": "Typical prices paid in 10 neighbourhoods across the Staffordshire Moorlands, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Staffordshire Moorlands",
+  "category": "Market update",
+  "keyword": "Staffordshire Moorlands house prices by area",
+  "summary": "House prices across the Staffordshire Moorlands vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Endon and Stockton Brook sold for £335,000, while in Leek it was £200,000. Here are typical prices paid in 10 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£242,500",
+      "label": "Typical price paid in Staffordshire",
+      "note": "Median, year to October 2026, all the Staffordshire postcodes we cover"
+    },
+    {
+      "value": "£335,000",
+      "label": "Highest of the 10 areas: Endon and Stockton Brook",
+      "note": "ST9 9"
+    },
+    {
+      "value": "£200,000",
+      "label": "Lowest of the 10 areas: Leek",
+      "note": "ST13"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 10 neighbourhoods we track, the highest typical prices are in Endon and Stockton Brook, Tean and Checkley and Knypersley and Biddulph Moor. The lowest are in Biddulph, Cheadle and Leek."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 10 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Endon and Stockton Brook",
+                "ST9 9",
+                "£335,000",
+                "Too few sales",
+                "£275,000",
+                "67"
+              ],
+              [
+                "Tean and Checkley",
+                "ST10 4",
+                "£272,500",
+                "£144,750",
+                "£252,250",
+                "66"
+              ],
+              [
+                "Knypersley and Biddulph Moor",
+                "ST8 7",
+                "£260,000",
+                "£151,500",
+                "£228,000",
+                "100"
+              ],
+              [
+                "Cheddleton and Leekbrook",
+                "ST13 7",
+                "£260,000",
+                "£235,000",
+                "£225,000",
+                "80"
+              ],
+              [
+                "Kingsley and Oakamoor",
+                "ST10 2",
+                "£255,000",
+                "£161,250",
+                "£231,500",
+                "54"
+              ],
+              [
+                "Blythe Bridge and Forsbrook",
+                "ST11 9",
+                "£245,000",
+                "£158,500",
+                "£212,500",
+                "103"
+              ],
+              [
+                "Werrington and Wetley Rocks",
+                "ST9 0",
+                "£230,000",
+                "£210,000",
+                "£200,000",
+                "67"
+              ],
+              [
+                "Biddulph",
+                "ST8",
+                "£225,000",
+                "£151,250",
+                "£190,000",
+                "219"
+              ],
+              [
+                "Cheadle",
+                "ST10 1",
+                "£215,000",
+                "£170,000",
+                "£203,750",
+                "147"
+              ],
+              [
+                "Leek",
+                "ST13",
+                "£200,000",
+                "£155,000",
+                "£226,250",
+                "332"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Endon and Stockton Brook](/estate-agents-endon)",
+            "[Tean and Checkley](/estate-agents-tean)",
+            "[Knypersley and Biddulph Moor](/estate-agents-knypersley)",
+            "[Cheddleton and Leekbrook](/estate-agents-cheddleton)",
+            "[Kingsley and Oakamoor](/estate-agents-kingsley)",
+            "[Blythe Bridge and Forsbrook](/estate-agents-blythe-bridge)",
+            "[Werrington and Wetley Rocks](/estate-agents-werrington)",
+            "[Biddulph](/estate-agents-biddulph)",
+            "[Cheadle](/estate-agents-cheadle)",
+            "[Leek](/estate-agents-leek)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. The villages have more detached houses, cottages and barn conversions. Leek and Biddulph have many stone and brick terraces, which lowers their typical figure.",
+            "Distance from Stoke-on-Trent. Endon, Werrington and Blythe Bridge are a short drive from the city and the A50, which suits commuters.",
+            "Countryside. Homes with views, land or a Peak District edge setting sell for more than the same house in a town street.",
+            "Fewer sales. Village figures are based on small numbers, so one or two large sales can move the typical price."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Staffordshire?",
+      "a": "The typical (median) price paid was £242,500 in the year to October 2026, from 8,488 sales (all the Staffordshire postcodes we cover), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest in the Staffordshire Moorlands?",
+      "a": "Of the 10 neighbourhoods we track, Endon and Stockton Brook had the highest typical price at £335,000, followed by Tean and Checkley and Knypersley and Biddulph Moor."
+    },
+    {
+      "q": "Where are the cheapest homes in the Staffordshire Moorlands?",
+      "a": "The lowest typical prices were in Leek, Cheadle and Biddulph. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Stoke-on-Trent house prices by area",
+      "href": "/news/stoke-on-trent-house-prices-by-area"
+    },
+    {
+      "title": "Estate agents in Leek",
+      "href": "/estate-agents-leek"
+    },
+    {
+      "title": "Estate agents in Biddulph",
+      "href": "/estate-agents-biddulph"
+    },
+    {
+      "title": "Buying a rural home in Staffordshire",
+      "href": "/guides/buying-a-rural-home-in-staffordshire"
+    },
+    {
+      "title": "Newcastle-under-Lyme house prices by area",
+      "href": "/news/newcastle-under-lyme-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
