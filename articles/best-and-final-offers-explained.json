@@ -1,0 +1,134 @@
+{
+  "slug": "best-and-final-offers-explained",
+  "title": "Best and final offers: how sealed bids work when several buyers want the same home",
+  "seo_title": "Best and final offers explained",
+  "description": "How best and final offers work when several buyers want the same home, how sellers should compare bids, and how buyers can put their strongest offer forward.",
+  "category": "Selling",
+  "keyword": "best and final offers",
+  "summary": "When several buyers want the same home, the agent may ask everyone for their best and final offer by a set time. It is sometimes called sealed bids. Each buyer gets one chance, and the seller picks the offer that suits them, which is not always the highest. Here is how it works for both sides.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Each interested buyer submits one offer in writing by a deadline, with details of their position. The seller then chooses. Price matters, but so do speed, certainty and the buyer's chain."
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "How sellers should compare offers",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "What to compare",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Price",
+                "The headline figure, but only if the sale completes"
+              ],
+              [
+                "Funding",
+                "Cash, or a mortgage with an agreement in principle and a large enough deposit"
+              ],
+              [
+                "Chain",
+                "A chain-free buyer removes a common cause of delay"
+              ],
+              [
+                "Timescale",
+                "Whether their dates fit yours"
+              ],
+              [
+                "Conditions",
+                "Any offer that depends on a survey, a sale or planning"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "Tips for buyers",
+      "blocks": [
+        {
+          "list": [
+            "Offer the most you are comfortable paying, as you won't get a second go.",
+            "Use an odd figure rather than a round one, so you are not tied with another bidder.",
+            "Include your agreement in principle, proof of deposit and solicitor's details.",
+            "Say how quickly you can move and whether you have anything to sell.",
+            "Stick to the deadline and the format the agent asks for."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "What the agent must do",
+      "blocks": [
+        {
+          "p": "The agent must treat buyers fairly, pass every offer to the seller in writing and not invent or misdescribe other offers. The seller is free to choose any offer, or none, and nothing is binding until contracts are exchanged."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the highest best and final offer always win?",
+      "a": "No. Sellers often choose the buyer most likely to complete on time, such as a cash or chain-free buyer, even at a slightly lower price."
+    },
+    {
+      "q": "Can I change my offer after best and final?",
+      "a": "The idea is one offer each. In practice nothing is binding until exchange, but most sellers and agents stick to the process to keep it fair."
+    },
+    {
+      "q": "Is best and final the same as sealed bids?",
+      "a": "They work in a very similar way: each buyer submits one offer by a deadline without seeing the others."
+    }
+  ],
+  "related": [
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Open house viewings explained",
+      "href": "/news/open-house-viewings-explained"
+    },
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

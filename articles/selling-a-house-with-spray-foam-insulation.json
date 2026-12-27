@@ -1,0 +1,133 @@
+{
+  "slug": "selling-a-house-with-spray-foam-insulation",
+  "title": "Selling a house with spray foam insulation in the loft: what lenders and buyers ask",
+  "seo_title": "Selling a house with spray foam insulation",
+  "description": "Why spray foam roof insulation can make a home harder to mortgage, the paperwork that helps, when removal is worth it, and how to sell with it in place.",
+  "category": "Selling",
+  "keyword": "selling a house with spray foam insulation",
+  "summary": "Spray foam sprayed onto the underside of a roof can make a home harder to sell. Some mortgage lenders are cautious about it, because the foam can hide the roof timbers from a surveyor and, if badly installed, trap moisture. That does not make the home unsellable. Here is what helps.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Tell your agent about spray foam at the start. Gather the installation paperwork, expect the buyer's surveyor to look closely, and be ready for some lenders to say no. The routes forward are good documentation, a specialist report, removal, or a buyer who does not need a mortgage."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why lenders are cautious",
+      "blocks": [
+        {
+          "list": [
+            "Foam on the roof timbers stops a surveyor seeing their condition.",
+            "Poorly installed foam can restrict ventilation and trap moisture.",
+            "Lender policies differ: some decline, some ask for a specialist report, some accept with full paperwork."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "Paperwork that helps",
+      "blocks": [
+        {
+          "list": [
+            "The installer's details and the product used, including whether it is open or closed cell.",
+            "Any product certification and the installation guarantee.",
+            "A pre-installation survey of the roof, if one was done.",
+            "Photos of the roof timbers before the foam went in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your options",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "When it suits"
+            ],
+            "rows": [
+              [
+                "Sell with paperwork and a specialist report",
+                "The installation was documented and the roof is sound"
+              ],
+              [
+                "Have the foam removed",
+                "Lenders keep declining; get quotes and check the roof afterwards"
+              ],
+              [
+                "Sell to a cash buyer",
+                "You want to avoid the lending question, usually at a lower price"
+              ],
+              [
+                "Sell at auction",
+                "Speed matters and buyers are comfortable with the risk"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can you get a mortgage on a house with spray foam insulation?",
+      "a": "Sometimes. Policies vary between lenders. Some decline, some want a specialist report, and some accept with full installation paperwork."
+    },
+    {
+      "q": "Should I remove spray foam before selling?",
+      "a": "It depends on the installation, the paperwork and how buyers' lenders respond. Get quotes for removal and advice from a surveyor before deciding."
+    },
+    {
+      "q": "Do I have to tell buyers about spray foam?",
+      "a": "Yes, be open about it. A surveyor will see it in the loft, and telling buyers early avoids a sale falling through later."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Is auction right for my property?",
+      "href": "/guides/is-auction-right-for-my-property"
+    },
+    {
+      "title": "Selling to a cash buyer",
+      "href": "/news/selling-to-a-cash-buyer"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

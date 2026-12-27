@@ -1,0 +1,144 @@
+{
+  "slug": "offers-over-oiro-and-guide-price-explained",
+  "title": "Offers over, OIRO and guide price: what asking price terms mean",
+  "seo_title": "Offers over, OIRO and guide price explained",
+  "description": "What offers over, offers in the region of, guide price and fixed price mean on a property listing, how much to offer, and which term suits your sale.",
+  "category": "Buying",
+  "keyword": "offers over meaning",
+  "summary": "Property listings use a handful of pricing terms: offers over, offers in the region of, guide price, offers in excess of and fixed price. They signal how the seller hopes buyers will bid. None of them is binding, and the right offer still depends on recent sales nearby. Here is what each one means.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "These terms are signals, not rules. A seller can accept any offer they like, above or below the figure. Buyers should base an offer on what similar homes nearby have sold for, and sellers should pick the term that fits how much interest they expect."
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "heading": "The terms side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Term",
+              "What it signals",
+              "How buyers often respond"
+            ],
+            "rows": [
+              [
+                "Asking price",
+                "The seller's target",
+                "Offers at, or a little below"
+              ],
+              [
+                "Offers over, or offers in excess of (OIEO)",
+                "The seller hopes for more than the figure",
+                "Offers at or above, where there is competition"
+              ],
+              [
+                "Offers in the region of (OIRO)",
+                "The seller is flexible around the figure",
+                "Offers a little either side"
+              ],
+              [
+                "Guide price",
+                "A starting point, common where value is hard to judge and at auction",
+                "Offers around or above"
+              ],
+              [
+                "Fixed price",
+                "The seller wants this figure and a quick sale",
+                "Offers at the price"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "If you are buying",
+      "blocks": [
+        {
+          "list": [
+            "Look up recent sold prices for similar homes on the street.",
+            "Ask the agent how long the home has been listed and how much interest there is.",
+            "Offer what the home is worth to you, with your position set out clearly.",
+            "Remember that offers below an offers-over figure are still passed to the seller."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "If you are selling",
+      "blocks": [
+        {
+          "list": [
+            "Offers over can work when demand is strong and the figure is realistic.",
+            "OIRO suits homes where buyers may see the value differently.",
+            "A price set too high for the term to make sense tends to sit, then be reduced.",
+            "Agree the strategy with your agent using recent sales, not other asking prices."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does offers over mean?",
+      "a": "It means the seller is hoping for offers above the stated figure. It is not binding: you can offer less, and the agent must pass your offer on."
+    },
+    {
+      "q": "What does OIRO mean?",
+      "a": "Offers in the region of. The seller expects offers close to the figure, a little above or below."
+    },
+    {
+      "q": "Can I offer below the guide price?",
+      "a": "Yes. A guide price is only an indication. Whether a lower offer is accepted depends on the seller and how much interest there is."
+    }
+  ],
+  "related": [
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Best and final offers explained",
+      "href": "/news/best-and-final-offers-explained"
+    },
+    {
+      "title": "Guide price vs reserve price",
+      "href": "/guides/guide-price-vs-reserve-price"
+    },
+    {
+      "title": "House valuations explained",
+      "href": "/news/house-valuations-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "epc-when-selling-a-house",
+  "title": "EPCs when selling a house: when you need one, how long it lasts and what the rating means",
+  "seo_title": "Do I need an EPC to sell my house?",
+  "description": "Whether you need an Energy Performance Certificate to sell a home, how to check if yours is still valid, what the A to G rating means and how to get a new one.",
+  "category": "Selling",
+  "keyword": "do i need an epc to sell my house",
+  "summary": "You need an Energy Performance Certificate to sell a home, and it must be ordered before the property is marketed. An EPC rates the home from A to G and lasts 10 years, so you may already have a valid one. Here is how to check, how to get one, and what buyers take from the rating.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Yes, you need an EPC to sell. GOV.UK says you must order one for potential buyers before you market the property. It is valid for 10 years, and you can check for an existing one free online."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "Check if you already have one",
+      "blocks": [
+        {
+          "p": "Use GOV.UK's find an energy certificate service to see whether your home has a valid EPC and download it free. If the home does not appear, or the certificate has expired, you need a new one before marketing."
+        }
+      ]
+    },
+    {
+      "id": "get",
+      "heading": "Getting a new EPC",
+      "blocks": [
+        {
+          "list": [
+            "An accredited energy assessor visits and inspects the home.",
+            "You pay the assessor; your estate agent can often arrange it.",
+            "The certificate shows the rating, typical energy costs and suggested improvements.",
+            "You can be fined if you do not get an EPC when you need one."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rating",
+      "heading": "What the rating means to buyers",
+      "blocks": [
+        {
+          "p": "The EPC rates energy efficiency from A, the most efficient, to G. Buyers use it to judge running costs, and some lenders offer better mortgage rates on more efficient homes. A low rating rarely stops a sale, but the certificate's list of improvements can prompt questions, so it helps to know what yours says."
+        }
+      ]
+    },
+    {
+      "id": "improve",
+      "heading": "Is it worth improving the rating first?",
+      "blocks": [
+        {
+          "p": "Cheap fixes such as loft insulation, draught-proofing and low-energy bulbs can help. Larger works, like a new boiler or glazing, rarely pay back in the sale price alone. If you have made improvements since your last EPC, a new certificate will show them."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an EPC to sell my house?",
+      "a": "Yes. You must order an EPC before the property is marketed. It is valid for 10 years, so check whether you already have one."
+    },
+    {
+      "q": "How long does an EPC last?",
+      "a": "An EPC is valid for 10 years. You can check and download yours free from GOV.UK's find an energy certificate service."
+    },
+    {
+      "q": "Can I sell a house with a low EPC rating?",
+      "a": "Yes. There is no minimum rating for selling a home. Buyers may ask about running costs and the improvements the certificate suggests."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Selling a house with solar panels",
+      "href": "/news/selling-a-house-with-solar-panels"
+    },
+    {
+      "title": "How to sell your house step by step",
+      "href": "/guides/how-to-sell-your-house-step-by-step"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Selling a home: Energy Performance Certificates",
+      "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Find an energy certificate",
+      "url": "https://www.gov.uk/find-energy-certificate",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}
