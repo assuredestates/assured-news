@@ -1,0 +1,143 @@
+{
+  "slug": "buyer-wants-price-reduction-after-survey",
+  "title": "When the buyer asks for a price reduction after the survey: how sellers should respond",
+  "seo_title": "Buyer wants a price reduction after survey",
+  "description": "What to do when a buyer asks to reduce the price after their survey: how to judge the request, the evidence to ask for and the options besides cutting the price.",
+  "category": "Selling",
+  "keyword": "buyer wants price reduction after survey",
+  "summary": "A survey often finds something, and some buyers then ask for money off. It is a negotiation, not a demand, and the right response depends on what was found. Asking to see the evidence and getting your own quote usually leads to a fairer result than agreeing or refusing on the spot.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Ask to see the relevant pages of the survey, get a quote from a tradesperson for anything significant, then decide. You can agree, meet part-way, offer to fix it, or hold your price."
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "heading": "Judging the request",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "What the survey found",
+              "Reasonable response"
+            ],
+            "rows": [
+              [
+                "Routine wear a buyer could see at the viewing",
+                "Usually hold the price: it was reflected in the offer"
+              ],
+              [
+                "A real defect nobody knew about",
+                "Get a quote; a reduction or a fix is often fair"
+              ],
+              [
+                "A recommendation for a further report",
+                "Agree to the specialist inspection before discussing price"
+              ],
+              [
+                "A valuation below the agreed price",
+                "Ask for the evidence; see our guide to down valuations"
+              ],
+              [
+                "A long list with a round-number reduction",
+                "Ask for it itemised against quotes"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your options",
+      "blocks": [
+        {
+          "list": [
+            "Agree the reduction, if the cost is real and well evidenced.",
+            "Split the difference.",
+            "Fix the problem before completion and keep the price.",
+            "Hold the price and let the buyer decide.",
+            "Go back to another interested buyer, if you have one."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "heading": "What to weigh up",
+      "blocks": [
+        {
+          "p": "Consider how strong your buyer is, how long a new sale would take, and whether the next buyer's surveyor would find the same thing. A defect that any survey will pick up is better dealt with once than argued over twice."
+        }
+      ]
+    },
+    {
+      "id": "avoid",
+      "heading": "Avoiding it next time",
+      "blocks": [
+        {
+          "p": "Tell your agent about known problems at the start so the price already reflects them. Buyers rarely ask for money off for something they were told about before they offered."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to reduce the price after a bad survey?",
+      "a": "No. It is a negotiation. You can agree, meet part-way, offer to fix the problem, or hold your price and let the buyer decide."
+    },
+    {
+      "q": "Can I ask to see the buyer's survey?",
+      "a": "Yes. The buyer does not have to share it, but it is reasonable to ask for the pages that support a request for a reduction."
+    },
+    {
+      "q": "Is renegotiating after a survey the same as gazundering?",
+      "a": "Not quite. Gazundering usually means cutting an offer late on without a good reason. A request backed by a new survey finding is ordinary negotiation."
+    }
+  ],
+  "related": [
+    {
+      "title": "Mortgage down valuations",
+      "href": "/news/mortgage-down-valuation-what-to-do"
+    },
+    {
+      "title": "Gazumping and gazundering explained",
+      "href": "/news/gazumping-and-gazundering-explained"
+    },
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

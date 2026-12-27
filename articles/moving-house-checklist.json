@@ -1,0 +1,144 @@
+{
+  "slug": "moving-house-checklist",
+  "title": "Moving house checklist: what to do from accepted offer to moving day",
+  "seo_title": "Moving house checklist: offer to moving day",
+  "description": "A moving house checklist from the day your offer is accepted to moving day: removals, utilities, change of address, meter readings, keys and what to leave.",
+  "category": "Buying",
+  "keyword": "moving house checklist",
+  "summary": "Most of the stress of moving comes from jobs left to the last week. Spread them out and the day itself is simple. This checklist runs from the day an offer is accepted to the day you get the keys, with the things people most often forget.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Book nothing that costs money until contracts are exchanged and the completion date is fixed, but get quotes and start sorting well before. After exchange, book removals, tell your suppliers and redirect your post."
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "The timeline",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "When",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "Offer accepted",
+                "Instruct a solicitor, arrange the mortgage and survey, start decluttering"
+              ],
+              [
+                "Before exchange",
+                "Get removal quotes, check school and GP places, arrange buildings insurance to start from exchange if you are buying"
+              ],
+              [
+                "Exchange of contracts",
+                "Confirm the completion date, book removals, give notice if you rent"
+              ],
+              [
+                "Two weeks before",
+                "Tell utilities, council, bank, employer, DVLA and insurers; set up a post redirect; arrange broadband"
+              ],
+              [
+                "The week before",
+                "Pack room by room, label boxes, defrost the freezer, confirm key arrangements with the agent"
+              ],
+              [
+                "Moving day",
+                "Read the meters, lock up, hand over all keys, collect new keys once the money has arrived"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "heading": "What to leave for the buyer",
+      "blocks": [
+        {
+          "list": [
+            "Everything listed as included on the fittings and contents form.",
+            "All keys, including windows, garage, shed and any spare sets.",
+            "Manuals and guarantees for the boiler and appliances.",
+            "Alarm codes, bin collection days and the location of the stopcock and meters.",
+            "A clean, empty home: sellers must give vacant possession unless agreed otherwise."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgot",
+      "heading": "Things people forget",
+      "blocks": [
+        {
+          "list": [
+            "Meter readings with a photo, at both homes.",
+            "TV licence, electoral roll and vehicle log book.",
+            "Cancelling or moving home insurance on the day.",
+            "Cash or card for the removal team's parking or a van permit.",
+            "Keeping kettle, chargers, documents and medication with you, not in the van."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When should I book a removal company?",
+      "a": "Get quotes early, but confirm the booking once contracts are exchanged and the completion date is fixed."
+    },
+    {
+      "q": "What time do you get the keys on completion day?",
+      "a": "Once the seller's solicitor confirms the money has arrived, the agent can release the keys. That is often around the middle of the day, but it depends on the chain."
+    },
+    {
+      "q": "Who do I need to tell when I move house?",
+      "a": "Your council, energy and water suppliers, bank, employer, GP, insurers, DVLA and TV Licensing, and set up a post redirect."
+    }
+  ],
+  "related": [
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "Fixtures and fittings form explained",
+      "href": "/news/fixtures-and-fittings-form-explained"
+    },
+    {
+      "title": "How to buy a house step by step",
+      "href": "/guides/how-to-buy-a-house-step-by-step"
+    },
+    {
+      "title": "How to sell your house step by step",
+      "href": "/guides/how-to-sell-your-house-step-by-step"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,138 @@
+{
+  "slug": "mortgage-agreement-in-principle-explained",
+  "title": "Mortgage agreement in principle: what it is, how to get one and why sellers ask for it",
+  "seo_title": "Mortgage agreement in principle explained",
+  "description": "What a mortgage agreement in principle is, how to get one, how long it lasts, whether it affects your credit file and why agents ask for it with an offer.",
+  "category": "Buying",
+  "keyword": "mortgage agreement in principle",
+  "summary": "An agreement in principle is a statement from a lender saying how much it would be prepared to lend you, based on a first look at your income and credit record. It is not a mortgage offer, but it shows sellers you are serious. Most estate agents ask to see one before they put an offer forward as proceedable.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Get an agreement in principle before you start viewing. It takes little time through a lender or a broker, and having it ready makes your offer stronger and quicker to verify."
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "heading": "Other names for it",
+      "blocks": [
+        {
+          "p": "You may see it called a decision in principle, a mortgage in principle, an AIP or a DIP. They all mean the same thing."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Agreement in principle and mortgage offer compared",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Point",
+              "Agreement in principle",
+              "Mortgage offer"
+            ],
+            "rows": [
+              [
+                "When you get it",
+                "Before you find a home",
+                "After you apply for a specific property"
+              ],
+              [
+                "Based on",
+                "Your income, outgoings and a credit check",
+                "Full documents plus the lender's valuation of the property"
+              ],
+              [
+                "Is it binding?",
+                "No",
+                "It is the lender's formal offer, subject to its conditions"
+              ],
+              [
+                "How long it lasts",
+                "Often a few months; check with the lender",
+                "Usually several months; check the expiry date"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "heading": "Does it affect your credit file?",
+      "blocks": [
+        {
+          "p": "It depends on the lender. Many use a soft search, which other lenders cannot see. Some use a hard search, which is recorded. Ask before you apply, and avoid making several hard-search applications close together."
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "heading": "Using it when you offer",
+      "blocks": [
+        {
+          "list": [
+            "Send it to the agent with your offer, with proof of your deposit.",
+            "Check the amount covers the price you are offering.",
+            "Renew it if it is close to expiring.",
+            "Remember the lender still has to value the property and check your documents."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is an agreement in principle a guarantee of a mortgage?",
+      "a": "No. It is an early indication. The lender still has to check your documents and value the property before making a formal mortgage offer."
+    },
+    {
+      "q": "How long does an agreement in principle last?",
+      "a": "It varies by lender and is often a few months. Check the expiry date and renew it if you are still looking."
+    },
+    {
+      "q": "Do I need an agreement in principle to make an offer?",
+      "a": "It is not a legal requirement, but most estate agents ask for one to confirm you can proceed, so having it ready strengthens your offer."
+    }
+  ],
+  "related": [
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    },
+    {
+      "title": "Residential and buy-to-let mortgages",
+      "href": "/guides/residential-and-buy-to-let-mortgages"
+    },
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
