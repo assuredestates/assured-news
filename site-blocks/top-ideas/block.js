@@ -391,4 +391,4 @@ const TI_INNER = {
     }
   }
 };
-export default TI_INNER;
+export default Object.assign({}, TI_PREV, TI_INNER);

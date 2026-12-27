@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const src = fs.readFileSync(new URL("../block.js", import.meta.url), "utf8");
 const TI_PREV = { fetch: (req) => fetch(new Request(req.url.replace(/^https?:\/\/[^/]+/, "https://assuredestates.co.uk"), { method: req.method, redirect: "manual" })) };
-const mod = new Function("TI_PREV", src.replace(/^export default TI_INNER;$/m, "return TI_INNER;"))(TI_PREV);
+const mod = new Function("TI_PREV", src.replace(/^export default Object\.assign\(\{\}, TI_PREV, TI_INNER\);$/m, "return Object.assign({}, TI_PREV, TI_INNER);"))(TI_PREV);
 fs.mkdirSync(new URL("./out/", import.meta.url), { recursive: true });
 const paths = ["/sale-ready", "/early-access", "/part-exchange-and-assisted-move", "/early-access/", "/buy", "/how-we-market", "/developers", "/sitemap.xml", "/glossary"];
 let bad = 0;
