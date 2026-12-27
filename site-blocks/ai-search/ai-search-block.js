@@ -67,6 +67,21 @@ const AS2_MORE = `
 - [Selling a house with power of attorney](${AS2_B}/news/selling-a-house-with-power-of-attorney)
 - [Joint tenants or tenants in common?](${AS2_B}/news/joint-tenants-or-tenants-in-common)
 - [Mortgage agreement in principle explained](${AS2_B}/news/mortgage-agreement-in-principle-explained)
+- [FENSA certificates when selling a house](${AS2_B}/news/fensa-certificates-when-selling-a-house)
+- [Gas and electrical certificates when selling a house](${AS2_B}/news/gas-and-electrical-certificates-when-selling-a-house)
+- [Selling a house in a conservation area](${AS2_B}/news/selling-a-house-in-a-conservation-area)
+- [Vacant possession explained](${AS2_B}/news/vacant-possession-explained)
+- [Property searches explained](${AS2_B}/news/property-searches-explained)
+- [Selling a house with an extension without planning permission](${AS2_B}/news/selling-a-house-with-an-extension-without-planning-permission)
+- [Gifted deposits explained](${AS2_B}/news/gifted-deposits-explained)
+- [Ground rent and service charges when selling a flat](${AS2_B}/news/ground-rent-and-service-charges-when-selling-a-flat)
+- [Using a Lifetime ISA to buy your first home](${AS2_B}/news/lifetime-isa-buying-your-first-home)
+- [Title register and title plan explained](${AS2_B}/news/title-register-and-title-plan-explained)
+- [Chancel repair liability explained](${AS2_B}/news/chancel-repair-liability-explained)
+- [Completion day: what happens and when you get the keys](${AS2_B}/news/completion-day-what-happens)
+- [Buildings insurance between exchange and completion](${AS2_B}/news/buildings-insurance-between-exchange-and-completion)
+- [Selling a house with a wood-burning stove](${AS2_B}/news/selling-a-house-with-a-wood-burning-stove)
+- [Selling a house with a lodger](${AS2_B}/news/selling-a-house-with-a-lodger)
 - [Selling a bungalow: tips and what buyers want](${AS2_B}/news/selling-a-bungalow)
 - [Selling a house with an annexe](${AS2_B}/news/selling-a-house-with-an-annexe)
 - [Selling a house in winter: tips that work](${AS2_B}/news/selling-a-house-in-winter)
@@ -231,6 +246,12 @@ function as2Html(h, path) {
   const at = h.indexOf("</head>");
   return at > 0 ? h.slice(0, at) + as2Ld(path) + h.slice(at) : h;
 }
+// 27 Dec: "Local news" link in the header News menus (computer and phone), before "Local property guides".
+const AS2_NAV_OLD = '<a href="/news/guides">Local property guides</a>';
+function as2Nav(h) {
+  if (h.includes('<a href="/news/local">Local news</a>') || !h.includes(AS2_NAV_OLD)) return h;
+  return h.split(AS2_NAV_OLD).join('<a href="/news/local">Local news</a>' + AS2_NAV_OLD);
+}
 const AS2_INNER = {
   async fetch(request, env, ctx) {
     const res = await AS2_INNER_PREV.fetch(request, env, ctx);
@@ -243,9 +264,9 @@ const AS2_INNER = {
         const t = await res.text(), h = new Headers(res.headers); h.delete("content-length");
         return new Response(as2Llms(t), { status: 200, headers: h });
       }
-      if (AS2_FAQ[path] && ct.includes("text/html")) {
+      if (ct.includes("text/html")) {
         const t = await res.text(), h = new Headers(res.headers); h.delete("content-length");
-        return new Response(as2Html(t, path), { status: 200, headers: h });
+        return new Response(as2Nav(as2Html(t, path)), { status: 200, headers: h });
       }
     } catch (e) {}
     return res;
