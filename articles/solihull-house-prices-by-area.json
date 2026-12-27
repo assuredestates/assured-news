@@ -189,6 +189,14 @@
     {
       "title": "Book a valuation",
       "href": "/book-a-valuation"
+    },
+    {
+      "title": "Coventry house prices by area",
+      "href": "/news/coventry-house-prices-by-area"
+    },
+    {
+      "title": "Birmingham house prices by area",
+      "href": "/news/birmingham-house-prices-by-area"
     }
   ],
   "sources": [

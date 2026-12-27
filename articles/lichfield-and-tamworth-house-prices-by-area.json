@@ -193,6 +193,14 @@
     {
       "title": "Book a valuation",
       "href": "/book-a-valuation"
+    },
+    {
+      "title": "Walsall house prices by area",
+      "href": "/news/walsall-house-prices-by-area"
+    },
+    {
+      "title": "Burton and Cannock house prices by area",
+      "href": "/news/burton-and-cannock-house-prices-by-area"
     }
   ],
   "sources": [
