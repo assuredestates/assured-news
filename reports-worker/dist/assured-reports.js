@@ -2201,6 +2201,33 @@ function listPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs2, faq, { h1, desc, built: t.built }) };
 }
 var TOWN_NAME_OF = (index, slug) => ((index.places || []).find((x) => x.slug === slug) || index.towns.find((t) => t.slug === slug) || {}).name || "";
+var BY_AREA_GUIDE = {
+  "stoke-on-trent": ["stoke-on-trent", "Stoke-on-Trent"],
+  "newcastle-under-lyme": ["newcastle-under-lyme", "Newcastle-under-Lyme"],
+  stafford: ["stafford", "Stafford"],
+  "burton-upon-trent": ["burton-and-cannock", "Burton and Cannock"],
+  cannock: ["burton-and-cannock", "Burton and Cannock"],
+  lichfield: ["lichfield-and-tamworth", "Lichfield and Tamworth"],
+  tamworth: ["lichfield-and-tamworth", "Lichfield and Tamworth"],
+  walsall: ["walsall", "Walsall"],
+  wolverhampton: ["wolverhampton", "Wolverhampton"],
+  shrewsbury: ["shrewsbury-and-telford", "Shrewsbury and Telford"],
+  telford: ["shrewsbury-and-telford", "Shrewsbury and Telford"],
+  dudley: ["dudley-and-sandwell", "Dudley and Sandwell"],
+  "west-bromwich": ["dudley-and-sandwell", "Dudley and Sandwell"],
+  birmingham: ["birmingham", "Birmingham"],
+  solihull: ["solihull", "Solihull"],
+  coventry: ["coventry", "Coventry"],
+  nuneaton: ["nuneaton-and-rugby", "Nuneaton and Rugby"],
+  rugby: ["nuneaton-and-rugby", "Nuneaton and Rugby"],
+  "leamington-spa": ["warwick-and-leamington", "Warwick and Leamington Spa"],
+  warwick: ["warwick-and-leamington", "Warwick and Leamington Spa"],
+  kenilworth: ["warwick-and-leamington", "Warwick and Leamington Spa"],
+  worcester: ["worcester", "Worcester"],
+  kidderminster: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  bromsgrove: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  redditch: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"]
+};
 function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf2(p.latest), name = p.name, path = placeUrl(p.slug), par = p.parent;
   const D = p.districts[0], hasReport = new Set(index.districts.map((d) => d.d));
@@ -2223,13 +2250,14 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
 </ul>
 <p>We sell homes and do not do lettings. Read <a href="/our-promise">our 12 promises to sellers</a>${county ? tlinks.length ? `, or see our pages for ${list(tlinks.map((t) => `<a href="/estate-agents-${t[0]}">${esc2(t[1])}</a>`))}` : "" : `, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc2(par.name)}</a>`}.</p>`;
   const about = `<h2 id="about">About ${esc2(name)}</h2>` + p.about.map((x) => `<p>${esc2(x)}</p>`).join("");
+  const byArea = county ? null : BY_AREA_GUIDE[p.slug] || BY_AREA_GUIDE[par.slug] || null;
   const prices = `<h2 id="prices">House prices in ${esc2(name)}</h2>
 <p>${esc2(p.covers)}</p>
 <p>${types.length === 1 ? `All ${num2(p.n)} homes sold here in the 12 months to ${month} were ${TYPE_PL[topType.t].toLowerCase()}, at a middle price of ${gbp2(topType.med)}.` : mostSold(types).length > 1 ? `${typesWord(mostSold(types))} were the joint most sold types in the 12 months to ${month}, with ${num2(topType.n)} of the ${num2(p.n)} sales each (${Math.round(topType.n / p.n * 100)}%).${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp2(dearType.med)}.` : ""}` : `${TYPE_PL[topType.t]} were the most sold type in the 12 months to ${month}: ${num2(topType.n)} of ${num2(p.n)} sales (${Math.round(topType.n / p.n * 100)}%), at a middle price of ${gbp2(topType.med)}.${dearType ? ` ${TYPE_PL[dearType.t]} sold for the most, at ${gbp2(dearType.med)}.` : ""}`}</p>` + typeChart2(types, name) + table(
     `House prices in ${name} by type of home`,
     th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
     types.map((t) => `<tr><td>${TYPE2[t.t]}</td><td class="rp-n">${gbp2(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num2(t.n)}</td></tr>`).join("")
-  ) + (types.some((t) => t.chg == null) ? `<p class="rp-note">A dash means too few sales in one of the two years for a fair comparison.</p>` : "") + thinTypeNote(types) + (few ? `<p class="rp-note">Only ${num2(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "");
+  ) + (types.some((t) => t.chg == null) ? `<p class="rp-note">A dash means too few sales in one of the two years for a fair comparison.</p>` : "") + thinTypeNote(types) + (few ? `<p class="rp-note">Only ${num2(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "") + (byArea ? `<p>See how ${esc2(name)} compares with nearby areas in our guide to <a href="/news/${byArea[0]}-house-prices-by-area">house prices by area in ${byArea[1]}</a>.</p>` : "");
   let streets = "";
   if (p.streets && p.streets.length >= 5) {
     const rep = (p.reports || []).filter((d) => hasReport.has(d));
@@ -2278,7 +2306,7 @@ function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   );
   const near = county ? `<h2 id="nearby">Towns in ${esc2(inName)}</h2><div class="rp-ch">` + tlinks.map((t) => `<a href="/estate-agents-${t[0]}">Estate agents in ${esc2(t[1])}</a>`).join("") + (index.towns.some((t) => t.slug === p.slug) ? `<a href="${townUrl(p.slug)}">${esc2(name)} house prices</a><a href="${fastUrl(p.slug)}">Sell my house fast in ${esc2(name)}</a>` : `<a href="/market-reports">House price reports</a>`) + (p.auction_page ? `<a href="${auctionUrl(p.slug)}">Property auctions in ${esc2(name)}</a>` : "") + `<a href="/areas">All the areas we cover</a></div>` : `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc2(n.name)}</a>`).join("") + (p.agents !== p.slug ? `<a href="/estate-agents-${p.agents}">Estate agents in ${esc2(TOWN_NAME_OF(index, p.agents) || par.name)}</a>` : "") + (p.auction_page ? `<a href="${auctionUrl(p.slug)}">Property auctions in ${esc2(name)}</a>` : "") + (index.towns.some((t) => t.slug === p.slug) ? `<a href="${townUrl(p.slug)}">${esc2(name)} house prices</a><a href="${fastUrl(p.slug)}">Sell my house fast in ${esc2(name)}</a>` : `<a href="${townUrl(par.slug)}">${esc2(par.name)} house prices</a><a href="${fastUrl(par.slug)}">Sell my house fast in ${esc2(par.name)}</a>`) + `</div>`;
   const h1 = p.h1 || `Estate agents in ${p.full}`;
-  const title = [h1 + ": clear fees, no sale no fee", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
+  const title = [h1 + ": free house valuation", `Estate agents in ${name}: free house valuation`, h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp2(p.med)} in the year to ${month}.`;
   const descFull = descLead + " Free written valuation within 72 hours of our visit, no sale no fee.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, no sale no fee.", 158);
