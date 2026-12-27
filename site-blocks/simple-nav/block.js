@@ -71,6 +71,7 @@ const SN_CSS = '<style id="sn-css">'
   + "html body footer#ae-foot" + SN_X + " nav.aef-cols.sn-cols>.aef-areas>.aef-h{margin:0!important;min-width:170px!important}}"
   + "html body footer#ae-foot" + SN_X + " nav.aef-cols.sn-cols>.aef-col:not(.aef-areas)>ul>li{margin:0 0 10px!important;padding:0!important;line-height:1.35!important}"
   + "html body footer#ae-foot" + SN_X + " nav.aef-cols.sn-cols a{white-space:normal!important}"
+  + "@media (max-width:999px){html body footer#ae-foot" + SN_X + " nav.aef-cols.sn-cols>.aef-areas>ul{grid-template-rows:none!important;grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:12px 20px!important}html body footer#ae-foot" + SN_X + " nav.aef-cols.sn-cols>.aef-areas>ul>li{min-width:0!important}}"
   + "html body .hx-panel nav p.sn-ways" + SN_X + "{display:flex!important;gap:8px!important;margin:-8px 0 18px!important;padding:0!important}"
   + "html body .hx-panel nav p.sn-ways" + SN_X + " a{flex:1 1 0;display:block!important;text-align:center!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;font-size:14px!important;font-weight:600!important;line-height:1.25!important;padding:10px 4px!important;text-decoration:none!important;border-radius:0!important}"
   + "html body .hx-panel nav p.sn-ways" + SN_X + " a em{display:block;font-style:normal;font-weight:500;font-size:11px;color:#F9A15C;letter-spacing:.04em}"
