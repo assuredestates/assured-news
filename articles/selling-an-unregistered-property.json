@@ -1,0 +1,143 @@
+{
+  "slug": "selling-an-unregistered-property",
+  "title": "Selling an unregistered property: what to do if your home is not on the Land Registry",
+  "seo_title": "Selling an unregistered property",
+  "description": "How to sell a home that is not registered with HM Land Registry, how to check, what the old title deeds are for and what to do if the deeds are lost.",
+  "category": "Selling",
+  "keyword": "selling an unregistered property",
+  "summary": "Most homes in England and Wales are registered with HM Land Registry, but some are not. GOV.UK says a property might not be registered if you owned it before 1990 and have not mortgaged it since. You can still sell it. The paper title deeds prove ownership, so finding them early is the key step.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can sell an unregistered home. Your solicitor proves your ownership from the original paper deeds, and the buyer registers the property after completion. Many sellers choose to register first, which makes the sale simpler."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "How to check if your home is registered",
+      "blocks": [
+        {
+          "p": "Search HM Land Registry's register on GOV.UK using the address. If nothing comes up, a search of the index map can confirm whether the land is registered. Homes owned by the same family for decades with no mortgage are the most likely to be unregistered."
+        }
+      ]
+    },
+    {
+      "id": "deeds",
+      "heading": "Finding the deeds",
+      "blocks": [
+        {
+          "list": [
+            "Check with the solicitor who handled the purchase or a relative's estate.",
+            "Ask your bank or building society: lenders used to hold deeds while there was a mortgage.",
+            "Look through family papers for a bundle of old conveyances.",
+            "Tell your solicitor early if they cannot be found."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your options side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "What it involves",
+              "Good to know"
+            ],
+            "rows": [
+              [
+                "Sell unregistered",
+                "Your solicitor sends the buyer's solicitor a summary of the deeds",
+                "Works fine, but the buyer's solicitor has more to check"
+              ],
+              [
+                "Register first, then sell",
+                "Your solicitor applies for first registration with the deeds",
+                "Takes time, so start before marketing if you can"
+              ],
+              [
+                "Deeds are lost",
+                "Your solicitor applies with statements and other evidence of ownership",
+                "Expect more questions and a longer wait"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for a smooth sale",
+      "blocks": [
+        {
+          "list": [
+            "Tell your agent the home is unregistered at the valuation.",
+            "Instruct a solicitor before you accept an offer, so the deeds are checked in advance.",
+            "Keep the original deeds safe: they cannot easily be replaced.",
+            "Allow extra time in any chain."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell a house that is not registered with the Land Registry?",
+      "a": "Yes. Your solicitor proves ownership from the original title deeds, and the buyer registers the property after they complete."
+    },
+    {
+      "q": "How do I know if my house is registered?",
+      "a": "Search the land register on GOV.UK by address. If the property does not come up, an index map search can confirm whether it is registered."
+    },
+    {
+      "q": "What if I have lost the deeds to an unregistered house?",
+      "a": "Speak to a solicitor. An application to register can be made with statements and other evidence of ownership, but it takes longer and is looked at more closely."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Selling an inherited property",
+      "href": "/guides/selling-an-inherited-property"
+    },
+    {
+      "title": "Conveyancing costs and delays",
+      "href": "/guides/conveyancing-costs-and-delays"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Registering land or property with HM Land Registry",
+      "url": "https://www.gov.uk/registering-land-or-property-with-land-registry",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

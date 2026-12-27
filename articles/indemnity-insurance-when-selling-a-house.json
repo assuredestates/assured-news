@@ -1,0 +1,137 @@
+{
+  "slug": "indemnity-insurance-when-selling-a-house",
+  "title": "Indemnity insurance when selling a house: what it covers and who pays",
+  "seo_title": "Indemnity insurance when selling a house",
+  "description": "What indemnity insurance is in a house sale, the common problems it is used for, who usually pays, and the mistakes that can stop a policy being available.",
+  "category": "Selling",
+  "keyword": "indemnity insurance when selling a house",
+  "summary": "Indemnity insurance is a one-off policy that protects a buyer, and their mortgage lender, against a legal risk with a property that cannot easily be fixed, such as missing paperwork for old building work. Solicitors use it to keep sales moving. It does not fix the problem itself, so it helps to know what it does and does not do.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If your sale hits a gap in the paperwork, your solicitor may suggest an indemnity policy. It is paid for once, lasts for future owners too, and is usually far quicker than getting the missing document."
+        }
+      ]
+    },
+    {
+      "id": "used-for",
+      "heading": "What it is commonly used for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Problem",
+              "What the policy covers"
+            ],
+            "rows": [
+              [
+                "No building regulations certificate for old work",
+                "The cost if the council takes enforcement action"
+              ],
+              [
+                "No planning permission for an old extension",
+                "The cost if the council enforces"
+              ],
+              [
+                "Breach of a restrictive covenant",
+                "Claims by whoever can enforce the covenant"
+              ],
+              [
+                "Missing deeds or a gap in the title",
+                "Loss if someone else claims a right to the property"
+              ],
+              [
+                "Possible chancel repair liability",
+                "Demands to contribute to church repairs"
+              ],
+              [
+                "No recorded right of way or drains",
+                "Loss if access or drainage is challenged"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "who-pays",
+      "heading": "Who pays?",
+      "blocks": [
+        {
+          "p": "It is negotiated. The seller often pays, because the gap is with their property, but there is no fixed rule. The price depends on the risk and the value of the home. Your solicitor arranges it, and the policy is handed over on completion."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "What it does not do",
+      "blocks": [
+        {
+          "list": [
+            "It does not make unsafe work safe: a buyer may still want a survey or an engineer's report.",
+            "It is usually not available if the council or the person who could enforce has already been contacted.",
+            "It may not suit a buyer who plans more work that would bring the issue to light.",
+            "Some lenders set their own conditions on which policies they accept."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is indemnity insurance when selling a house?",
+      "a": "It is a one-off insurance policy that protects the buyer and their lender against a specific legal risk with the property, such as missing building regulations paperwork."
+    },
+    {
+      "q": "Who pays for indemnity insurance, buyer or seller?",
+      "a": "It is up to negotiation. The seller often pays because the problem relates to their property, but there is no set rule."
+    },
+    {
+      "q": "Does indemnity insurance fix the problem?",
+      "a": "No. It covers the financial loss if the risk comes to pass. It does not make building work compliant or safe."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Restrictive covenants when selling",
+      "href": "/news/restrictive-covenants-when-selling-a-house"
+    },
+    {
+      "title": "Conveyancing costs and delays",
+      "href": "/guides/conveyancing-costs-and-delays"
+    },
+    {
+      "title": "Selling a house with a loft conversion",
+      "href": "/news/selling-a-house-with-a-loft-conversion"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
