@@ -1,0 +1,198 @@
+{
+  "slug": "warwick-and-leamington-house-prices-by-area",
+  "title": "Warwick and Leamington Spa house prices by area: what homes sell for in 7 neighbourhoods",
+  "seo_title": "Warwick and Leamington Spa house prices by area",
+  "description": "Typical prices paid in 7 neighbourhoods in and around Warwick and Leamington Spa, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Warwick and Leamington Spa",
+  "category": "Market update",
+  "keyword": "Warwick and Leamington Spa house prices by area",
+  "summary": "House prices around Warwick and Leamington Spa vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Harbury and Bishop's Tachbrook sold for £420,125, while in Whitnash and south Leamington it was £305,000. Here are typical prices paid in 7 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£330,000",
+      "label": "Typical price paid in Leamington Spa",
+      "note": "Median, year to October 2026, CV31 and CV32 postcodes"
+    },
+    {
+      "value": "£420,125",
+      "label": "Highest of the 7 areas: Harbury and Bishop's Tachbrook",
+      "note": "CV33"
+    },
+    {
+      "value": "£305,000",
+      "label": "Lowest of the 7 areas: Whitnash and south Leamington",
+      "note": "CV31"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 7 neighbourhoods we track, the highest typical prices are in Harbury and Bishop's Tachbrook, Wellesbourne, Kineton and Barford and Stratford-upon-Avon. The lowest are in Lillington and north Leamington, Warwick and Whitnash and south Leamington."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 7 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Harbury and Bishop's Tachbrook",
+                "CV33",
+                "£420,125",
+                "£278,000",
+                "£360,000",
+                "120"
+              ],
+              [
+                "Wellesbourne, Kineton and Barford",
+                "CV35",
+                "£414,437",
+                "£280,000",
+                "£332,625",
+                "308"
+              ],
+              [
+                "Stratford-upon-Avon",
+                "CV37",
+                "£379,500",
+                "£335,000",
+                "£335,000",
+                "634"
+              ],
+              [
+                "Kenilworth",
+                "CV8",
+                "£373,000",
+                "£276,000",
+                "£382,500",
+                "447"
+              ],
+              [
+                "Lillington and north Leamington",
+                "CV32",
+                "£372,500",
+                "£375,000",
+                "£429,000",
+                "403"
+              ],
+              [
+                "Warwick",
+                "CV34",
+                "£335,000",
+                "£298,000",
+                "£341,000",
+                "480"
+              ],
+              [
+                "Whitnash and south Leamington",
+                "CV31",
+                "£305,000",
+                "£293,000",
+                "£327,000",
+                "397"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Harbury and Bishop's Tachbrook](/house-prices/leamington-spa)",
+            "[Wellesbourne, Kineton and Barford](/estate-agents-wellesbourne)",
+            "[Stratford-upon-Avon](/estate-agents-stratford-upon-avon)",
+            "[Kenilworth](/estate-agents-kenilworth)",
+            "[Lillington and north Leamington](/estate-agents-lillington)",
+            "[Warwick](/estate-agents-warwick)",
+            "[Whitnash and south Leamington](/estate-agents-whitnash)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Kenilworth and the villages have more detached houses; central Leamington has many flats and Regency terraces, which lowers its typical figure.",
+            "Commuting. Stations at Leamington Spa, Warwick, Warwick Parkway and Kenilworth, plus the M40, keep demand strong from Birmingham, Coventry and London commuters.",
+            "Schools. Homes near popular schools tend to sell faster and for more.",
+            "Character. Period homes near Jephson Gardens, Warwick's old town and Kenilworth's Abbey Fields carry a premium."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Leamington Spa?",
+      "a": "The typical (median) price paid was £330,000 in the year to October 2026, from 800 sales (CV31 and CV32 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Warwick and Leamington Spa?",
+      "a": "Of the 7 neighbourhoods we track, Harbury and Bishop's Tachbrook had the highest typical price at £420,125, followed by Wellesbourne, Kineton and Barford and Stratford-upon-Avon."
+    },
+    {
+      "q": "Where are the cheapest homes around Warwick and Leamington Spa?",
+      "a": "The lowest typical prices were in Whitnash and south Leamington, Warwick and Lillington and north Leamington. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Leamington Spa house prices",
+      "href": "/house-prices/leamington-spa"
+    },
+    {
+      "title": "Estate agents in Warwick",
+      "href": "/estate-agents-warwick"
+    },
+    {
+      "title": "Estate agents in Kenilworth",
+      "href": "/estate-agents-kenilworth"
+    },
+    {
+      "title": "Coventry house prices by area",
+      "href": "/news/coventry-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
