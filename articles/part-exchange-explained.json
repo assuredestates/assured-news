@@ -1,0 +1,130 @@
+{
+  "slug": "part-exchange-explained",
+  "title": "Part exchange explained: swapping your home for a new build, and what it costs you",
+  "seo_title": "Part exchange on a house explained",
+  "description": "How house part exchange with a developer works, the price you can expect for your old home, the pros and cons, and how it compares with selling on the open market.",
+  "category": "Selling",
+  "keyword": "house part exchange",
+  "summary": "With part exchange, a housebuilder buys your current home so you can buy one of its new ones. There is no chain and no estate agent fee, which is why it appeals. The trade-off is price: the developer's offer for your home is usually below what the open market might pay. Here is how to weigh it up.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Part exchange is quick and certain, but you usually pay for that through a lower price for your old home. Get an open-market valuation before you accept, so you know the gap."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "How it works",
+      "blocks": [
+        {
+          "steps": [
+            "You reserve a new home and ask the developer about part exchange.",
+            "The developer gets valuations of your current home, often from local agents.",
+            "It makes an offer, usually based on a price for a quick sale.",
+            "If you accept, your sale and purchase run together with no chain.",
+            "You stay in your home until the new one is ready."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Pros and cons",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Pros",
+              "Cons"
+            ],
+            "rows": [
+              [
+                "No chain and a guaranteed buyer",
+                "The offer is usually below open-market value"
+              ],
+              [
+                "No estate agent fee",
+                "Often only on selected plots and price ranges"
+              ],
+              [
+                "One move, timed to the new home",
+                "Less room to negotiate the new home's price"
+              ],
+              [
+                "No viewings",
+                "Your old home usually must be worth well under the new one"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing it with an open-market sale",
+      "blocks": [
+        {
+          "p": "Work out the real difference: the developer's offer against a realistic sale price, less the agent's fee you would pay. Our fee is 1.2% including VAT, so on a £250,000 home that is £3,000. If the part-exchange offer is many thousands below market value, selling normally may leave you better off, as long as the developer will hold the plot while you sell."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is part exchange a good idea?",
+      "a": "It suits people who value speed and certainty over price. You will usually get less for your old home than on the open market, so compare the figures first."
+    },
+    {
+      "q": "How much below market value is part exchange?",
+      "a": "It varies by developer and by home. Get an independent open-market valuation so you can see the gap for yourself."
+    },
+    {
+      "q": "Can I part exchange any house?",
+      "a": "Developers set their own rules. Many only take homes worth well under the price of the new one, and may exclude some property types."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a new-build home",
+      "href": "/news/selling-a-new-build-home"
+    },
+    {
+      "title": "Buying off-plan checks",
+      "href": "/news/buying-off-plan-checks"
+    },
+    {
+      "title": "Property chains and chain-free buyers",
+      "href": "/news/property-chains-and-chain-free-buyers"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

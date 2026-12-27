@@ -1,0 +1,144 @@
+{
+  "slug": "mortgage-down-valuation-what-to-do",
+  "title": "Down valuations: what to do when the mortgage valuation is lower than the agreed price",
+  "seo_title": "Down valuation: what to do next",
+  "description": "What a mortgage down valuation is, why lenders value below the agreed price, and the options for buyers and sellers, from challenging it to renegotiating.",
+  "category": "Selling",
+  "keyword": "down valuation",
+  "summary": "A down valuation is when the buyer's mortgage lender values a home at less than the price agreed. The lender will only lend against its own figure, so the buyer suddenly has a gap to fill. It is frustrating, but it does not have to end the sale. Here are the options for both sides.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If the lender's valuer says the home is worth less than the agreed price, the buyer can pay the difference, ask the seller to reduce, challenge the valuation with evidence, or try another lender. Often the answer is a mix, with both sides meeting part-way."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why it happens",
+      "blocks": [
+        {
+          "list": [
+            "The valuer finds few recent comparable sales, or the ones nearby sold for less.",
+            "The price was pushed up by competing buyers.",
+            "The valuer spots condition issues, a short lease or non-standard construction.",
+            "The valuation was done from a desk or a drive-past, without seeing improvements inside."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "The options side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "Who acts",
+              "Good to know"
+            ],
+            "rows": [
+              [
+                "Challenge the valuation",
+                "Buyer, through their broker or lender",
+                "Needs evidence: recent sales of similar homes nearby. The agent can help supply these"
+              ],
+              [
+                "Buyer pays the difference",
+                "Buyer",
+                "Needs extra savings; the loan stays based on the lower figure"
+              ],
+              [
+                "Renegotiate the price",
+                "Both",
+                "Common outcome; sometimes split the gap"
+              ],
+              [
+                "Try a different lender",
+                "Buyer",
+                "A new valuer may take a different view, but it costs time"
+              ],
+              [
+                "Seller remarkets",
+                "Seller",
+                "A new buyer's lender may reach the same figure"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What sellers can do",
+      "blocks": [
+        {
+          "list": [
+            "Ask the agent for the comparable sales used to set the price and pass them to the buyer's broker.",
+            "Point out improvements the valuer may have missed, with invoices.",
+            "Weigh a small reduction against the cost and delay of starting again.",
+            "Consider whether a cash buyer or a buyer with a bigger deposit would be less affected."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a down valuation?",
+      "a": "It is when a mortgage lender's valuer says a home is worth less than the price the buyer and seller agreed. The lender bases its loan on the lower figure."
+    },
+    {
+      "q": "Can you challenge a down valuation?",
+      "a": "Yes. The buyer, usually through their broker, can ask the lender to review it with evidence of recent sales of similar homes nearby. It does not always succeed."
+    },
+    {
+      "q": "Does the seller have to reduce the price after a down valuation?",
+      "a": "No. It is a negotiation. But the buyer may not be able to proceed without a reduction or extra funds, and another buyer's lender may reach the same figure."
+    }
+  ],
+  "related": [
+    {
+      "title": "House valuations explained",
+      "href": "/news/house-valuations-explained"
+    },
+    {
+      "title": "How accurate are online house valuations?",
+      "href": "/news/how-accurate-are-online-house-valuations"
+    },
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "Gazumping and gazundering explained",
+      "href": "/news/gazumping-and-gazundering-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
