@@ -1,0 +1,156 @@
+{
+  "slug": "vacant-possession-explained",
+  "title": "Vacant possession explained: what you must leave, and what must go, on completion day",
+  "seo_title": "Vacant possession explained",
+  "description": "What vacant possession means when you sell a home, what has to be cleared by completion, what happens if it is not, and how to avoid a last-day problem.",
+  "category": "Selling",
+  "keyword": "vacant possession meaning",
+  "summary": "Most homes are sold with vacant possession. It means that on completion day the buyer gets a property that is empty of people and of belongings that are not part of the sale. It sounds simple, but lofts, sheds, garages and a tenant who has not moved out all cause problems on the day. Here is what it means in practice.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If your contract says vacant possession, everyone must have moved out and everything not included in the sale must be gone by the completion time. Keys are released once your solicitor confirms the money has arrived."
+        }
+      ]
+    },
+    {
+      "id": "means",
+      "heading": "What vacant possession covers",
+      "blocks": [
+        {
+          "list": [
+            "People: you, your family, lodgers and any tenants must have left.",
+            "Belongings: furniture and contents that are not on the fixtures and fittings form must be removed.",
+            "Rubbish: the loft, shed, garage and garden must be cleared too.",
+            "Access: the buyer must be able to get in and use the whole property, with all the keys."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "heading": "What stays and what goes",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Stays or goes"
+            ],
+            "rows": [
+              [
+                "Items marked as included on the fixtures and fittings form",
+                "Stay"
+              ],
+              [
+                "Items the buyer has agreed in writing to keep",
+                "Stay"
+              ],
+              [
+                "Everything else you own, including in the loft and outbuildings",
+                "Goes"
+              ],
+              [
+                "Rubbish, old paint tins and broken furniture",
+                "Goes, unless the buyer has agreed otherwise"
+              ],
+              [
+                "Keys, alarm codes, manuals and guarantees",
+                "Stay, handed over on completion"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "heading": "If vacant possession is not given",
+      "blocks": [
+        {
+          "p": "Failing to give vacant possession on time is a breach of the contract. The buyer may be able to claim their costs, such as removal charges, storage or clearance, and in a serious case to pursue the remedies the contract gives them. Your solicitor will explain the terms in your own contract."
+        }
+      ]
+    },
+    {
+      "id": "tenants",
+      "heading": "If the property is let",
+      "blocks": [
+        {
+          "list": [
+            "You can only promise vacant possession if the tenant will have left by completion.",
+            "Do not exchange contracts with vacant possession until the tenant has actually moved out.",
+            "The alternative is to sell with the tenant in place, which suits investor buyers.",
+            "Tell your agent at the start so the home is marketed the right way."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for completion day",
+      "blocks": [
+        {
+          "list": [
+            "Book removals as soon as the completion date is agreed.",
+            "Clear the loft, shed and garage the week before, not on the morning.",
+            "Take meter readings and photos of the empty rooms as you leave.",
+            "Leave all keys with the agent, labelled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does vacant possession mean?",
+      "a": "It means the property is handed over on completion empty of people and of any belongings that are not part of the sale, so the buyer can move straight in."
+    },
+    {
+      "q": "Can I leave things behind if the buyer agrees?",
+      "a": "Yes, if it is agreed in writing, usually on the fixtures and fittings form or through the solicitors. Anything not agreed must be removed."
+    },
+    {
+      "q": "What time do I have to be out on completion day?",
+      "a": "By the completion time in your contract, which is often early afternoon. In practice you hand over once your solicitor confirms the money has arrived, so aim to be packed and out by late morning."
+    }
+  ],
+  "related": [
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "The fixtures and fittings form explained",
+      "href": "/news/fixtures-and-fittings-form-explained"
+    },
+    {
+      "title": "Moving house checklist",
+      "href": "/news/moving-house-checklist"
+    },
+    {
+      "title": "Tenants in situ or vacant possession",
+      "href": "/guides/tenants-in-situ-or-vacant-possession"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,157 @@
+{
+  "slug": "ground-rent-and-service-charges-when-selling-a-flat",
+  "title": "Ground rent and service charges when selling a flat: what gets settled at completion",
+  "seo_title": "Ground rent and service charges when selling a flat",
+  "description": "How ground rent and service charges are handled when you sell a leasehold flat: arrears, apportionment, retentions, major works and what buyers check.",
+  "category": "Selling",
+  "keyword": "service charges when selling a flat",
+  "summary": "When you sell a leasehold flat, the ground rent and service charge do not simply stop on completion day. They are split between you and the buyer to the day, any arrears are cleared, and money is sometimes held back for bills that have not arrived yet. Buyers and their lenders also look closely at the level of the charges. Here is how it works.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Pay your ground rent and service charge up to date before you market. Your solicitor will apportion them at completion, and may agree a retention for the year-end balancing charge. Tell your agent the current figures and about any major works planned, because they are material information for the listing."
+        }
+      ]
+    },
+    {
+      "id": "settled",
+      "heading": "What is settled at completion",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "What happens"
+            ],
+            "rows": [
+              [
+                "Arrears",
+                "Must be cleared, usually from the sale proceeds"
+              ],
+              [
+                "Charges paid in advance",
+                "Apportioned to the day: the buyer refunds you for the period after completion"
+              ],
+              [
+                "Year-end balancing charge",
+                "A retention may be held by the solicitors until the accounts are issued"
+              ],
+              [
+                "Notice fees",
+                "The buyer usually pays the landlord's fees for registering the transfer and mortgage"
+              ],
+              [
+                "Reserve or sinking fund",
+                "Stays with the building; it is not refunded to you"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "heading": "Ground rent: what buyers and lenders check",
+      "blocks": [
+        {
+          "list": [
+            "The amount, and how and when it increases.",
+            "Ground rents that double at short intervals, or that are high for the value of the flat, can make lenders cautious.",
+            "Government guidance says that since 30 June 2022 ground rent in most new long residential leases cannot be more than a peppercorn, which means nothing is charged. Existing leases are not changed by that rule.",
+            "If your ground rent terms are a problem, a lease variation or a lease extension can deal with them before a sale."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "heading": "Service charges: what buyers and lenders check",
+      "blocks": [
+        {
+          "list": [
+            "The last three years of service charge accounts.",
+            "The current budget and what it covers.",
+            "Any major works planned or consulted on, and the estimated cost to the flat.",
+            "The size of the reserve fund.",
+            "Any dispute with the landlord or managing agent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Order the leasehold management pack as soon as you decide to sell.",
+            "Give your agent the annual ground rent and service charge for the listing.",
+            "Be open about planned major works. Buyers find out from the pack, and a late surprise costs more than an early one.",
+            "Keep paying the charges while the flat is on the market."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to pay service charge arrears before I sell?",
+      "a": "Yes. The landlord or managing agent will not confirm the account is clear until arrears are paid, and the buyer's solicitor will require it. They are normally paid from the sale proceeds at completion."
+    },
+    {
+      "q": "What is a service charge retention?",
+      "a": "It is a sum held back from the sale proceeds, by agreement, to cover your share of any balancing charge when the year-end accounts are issued. Whatever is not needed is returned to you."
+    },
+    {
+      "q": "Has ground rent been abolished?",
+      "a": "Only for most new long residential leases granted since 30 June 2022, where it cannot be more than a peppercorn. Leases granted before then still carry the ground rent set out in the lease."
+    }
+  ],
+  "related": [
+    {
+      "title": "The leasehold management pack when selling a flat",
+      "href": "/news/leasehold-management-pack-when-selling-a-flat"
+    },
+    {
+      "title": "Selling a flat with a short lease",
+      "href": "/news/selling-a-flat-with-a-short-lease"
+    },
+    {
+      "title": "Leasehold reform: what has changed",
+      "href": "/news/leasehold-reform-what-has-changed"
+    },
+    {
+      "title": "Leasehold flats: extra checks",
+      "href": "/guides/leasehold-flats-extra-checks"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Leasehold property: service charges and other expenses",
+      "url": "https://www.gov.uk/leasehold-property/service-charges-and-other-expenses",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Leasehold Reform (Ground Rent) Act 2022",
+      "url": "https://www.gov.uk/guidance/leasehold-reform-ground-rent-act-2022",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}
