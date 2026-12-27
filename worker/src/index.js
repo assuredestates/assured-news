@@ -23,7 +23,7 @@ const DAY = 86400000;
 const REVIEW_MIN = 12 * 3600000; // a guide never goes live by itself less than 12 hours after the Worker first sees it
 const ID_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/;
-const RESERVED = new Set(["guides", "api", "review", "feed", "sitemap", "news", "admin", "preview", "all", "research", "company", "reports", "search", "topic", "subscribe", "unsubscribe"]);
+const RESERVED = new Set(["guides", "api", "review", "feed", "sitemap", "news", "admin", "preview", "all", "research", "company", "local", "reports", "search", "topic", "subscribe", "unsubscribe"]);
 const okSlug = (s) => typeof s === "string" && s.length <= 90 && SLUG_RE.test(s) && !RESERVED.has(s) && !ID_RE.test(s);
 
 export const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -103,11 +103,11 @@ export function validateArticle(a) {
     if (!Array.isArray(a.key_facts) || a.key_facts.length > 6) bad("key_facts: up to 6");
     a.key_facts.forEach((f, i) => { if (!f || !str(f.label, 2, 90) || !str(f.value, 1, 40) || (f.note != null && !str(f.note, 2, 90))) bad(`key fact ${i + 1}: needs label and value`); });
   }
-  if (a.kind != null && !["guide", "research", "company"].includes(a.kind)) bad("kind must be guide, research or company");
+  if (a.kind != null && !["guide", "research", "company", "local"].includes(a.kind)) bad("kind must be guide, research, company or local");
   if (a.opinion != null && typeof a.opinion !== "boolean") bad("opinion must be true or false");
   if (a.topics != null && (!Array.isArray(a.topics) || a.topics.length > 4 || a.topics.some((t) => !TOPIC_KEYS.has(t)))) bad("topics: up to 4 of " + [...TOPIC_KEYS].join(", "));
-  const company = a.kind === "company";
-  if (!Array.isArray(a.sections) || a.sections.length < (company ? 1 : 3) || a.sections.length > 16) bad(company ? "1 to 16 sections" : "3 to 16 sections");
+  const company = a.kind === "company", minSecs = company ? 1 : a.kind === "local" ? 2 : 3; // local news is shorter than a guide
+  if (!Array.isArray(a.sections) || a.sections.length < minSecs || a.sections.length > 16) bad(`${minSecs} to 16 sections`);
   const ids = new Set();
   a.sections.forEach((s, i) => {
     const at = `section ${i + 1}`;
@@ -661,14 +661,14 @@ function articleHtml(row, banner = "", extra = {}) {
   const mins = Math.max(a.report ? 1 : 2, Math.round(words(a) / 220));
   const facts = a.key_facts && a.key_facts.length ? `<div class="nw-facts">${a.key_facts.map((f) => `<div class="nw-fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div>`).join("")}</div>` : "";
   const secs = a.sections.map((s, i) => ({ ...s, _id: secId(s, i) }));
-  const toc = secs.length > 3 && !a.report ? `<p class="nw-tocl">In this ${kindOf(a) === "guide" ? "guide" : kindOf(a) === "research" ? "report" : "update"}</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
+  const toc = secs.length > 3 && !a.report ? `<p class="nw-tocl">In this ${kindOf(a) === "guide" ? "guide" : kindOf(a) === "research" ? "report" : kindOf(a) === "local" ? "article" : "update"}</p><ul class="nw-toc">${secs.map((s) => `<li><a href="#${esc(s._id)}">${esc(short(plain(s.heading)))}</a></li>`).join("")}${a.faq && a.faq.length ? `<li><a href="#questions">Questions</a></li>` : ""}</ul>` : "";
   const body = secs.map((s, i) => `<section class="nw-st" id="${esc(s._id)}"><h2>${esc(plain(s.heading))}</h2>${s.blocks.map(block).join("")}</section>${i === 2 && secs.length > 4 && kindOf(a) !== "company" ? MID_ASK : ""}`).join("");
   const faq = a.faq && a.faq.length ? `<section class="nw-st nw-faq" id="questions"><h2>Common questions</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${inline(f.a)}</p>`).join("")}</section>` : "";
   const rel = a.related && a.related.length ? `<section class="nw-st" id="related"><h2>${a.report || kindOf(a) !== "guide" ? "More to explore" : "Related guides"}</h2><ul class="nw-rel">${a.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
   const src = `<section class="nw-st" id="sources"><h2>Sources</h2><ul class="nw-srcl">${(a.sources || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date ? ` (${shortDate(x.date)})` : ""}</li>`).join("")}</ul></section>`;
   const area = a.area || "Staffordshire and the Midlands", kind = kindOf(a);
-  const parent = kind === "company" ? ["Our news", "/news/company"] : kind === "research" ? ["Research and data", "/news/research"] : ["Local guides", "/news/guides"];
-  const kick = kind === "company" ? "Our news" : a.report ? a.category : kind === "research" ? "Research" : "Local guide";
+  const parent = PARENT[kind];
+  const kick = kind === "company" ? "Our news" : a.report ? a.category : kind === "research" ? "Research" : kind === "local" ? a.category || "Local news" : "Local guide";
   const view = a.opinion ? `<div class="nw-view" role="note"><b>Our view</b><p>Parts of this ${a.report || kind === "research" ? "report" : "article"} give our opinion of what may happen next. It is our view, not a forecast we can promise: prices and rates can move either way, and no one can guarantee what the market will do.</p></div>` : "";
   return `<div class="nw-n">${crumb([["Home", "/"], ["News and research", "/news"], parent, [short(a.title), ""]])}${banner}
 <article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(kick)}${kind === "company" ? "" : ` · ${esc(area)}`}</span><h1>${esc(a.title)}</h1>
@@ -676,7 +676,7 @@ function articleHtml(row, banner = "", extra = {}) {
 ${extra.share ? shareBar(extra.url, a.title, "top") : ""}<p class="nw-sum">${inline(a.summary)}</p>${view}
 ${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
 ${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${townBox(a.area)}${rel}${extra.share ? shareBar(extra.url, a.title, "end") : ""}${a.sources && a.sources.length ? src : ""}
-<p class="nw-note">This ${a.report || kind === "research" ? "report" : kind === "company" ? "update" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it. Please speak to a qualified professional about your own circumstances.</p></article>
+<p class="nw-note">${kind === "local" ? "This article is our own summary of local news, written from the sources listed, and is general information, not legal, tax or financial advice. Plans and dates can change, so please check the source before relying on them." : `This ${a.report || kind === "research" ? "report" : kind === "company" ? "update" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it.`} Please speak to a qualified professional about your own circumstances.</p></article>
 </div><div class="nw-w">${extra.next || ""}${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
 }
 
@@ -706,11 +706,11 @@ async function articlePage(env, req, slug) {
   }
   const a = row.art, path = "/news/" + slug, link = base + path;
   const ld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Article", "@id": link + "#article", headline: a.title.slice(0, 110), description: a.description, inLanguage: "en-GB",
+    { "@type": kindOf(a) === "local" ? "NewsArticle" : "Article", "@id": link + "#article", headline: a.title.slice(0, 110), description: a.description, inLanguage: "en-GB",
       datePublished: new Date(row.published_at).toISOString(), dateModified: new Date(modified(row)).toISOString(),
       author: ORG_FULL, publisher: ORG_FULL, mainEntityOfPage: link, ...(a.image ? { image: a.image.url } : {}),
       ...(a.area ? { about: { "@type": "Place", name: a.area } } : {}), ...(a.keyword ? { keywords: a.keyword } : {}) },
-    { "@type": "BreadcrumbList", itemListElement: [["Home", base + "/"], ["News and research", base + "/news"], kindOf(a) === "company" ? ["Our news", base + "/news/company"] : kindOf(a) === "research" ? ["Research and data", base + "/news/research"] : ["Local guides", base + "/news/guides"], [a.title, link]]
+    { "@type": "BreadcrumbList", itemListElement: [["Home", base + "/"], ["News and research", base + "/news"], [PARENT[kindOf(a)][0], base + PARENT[kindOf(a)][1]], [a.title, link]]
       .map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
     ...(a.faq && a.faq.length ? [{ "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }] : []),
   ] };
@@ -730,6 +730,8 @@ async function indexPage(env, req) {
     : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
   const guideRows = arts.filter((r) => kindOf(r.art) === "guide");
   const research = items.filter((i) => i.type === "research"), company = items.filter((i) => i.type === "company");
+  const local = items.filter((i) => i.type === "local");
+  const localRow = local.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local news</h2><a href="/news/local">All local news</a></div>${itemCards(local.slice(0, 3))}` : "";
   const rep = reports[0];
   // Research band: the weekly PDF, the newest research piece and the data pages.
   const band = rep || research.length ? `<section class="nw-rband"><div class="nw-sechd"><h2 class="nw-sec">Research and data</h2><a href="/news/research">All research</a></div><div class="nw-rgrid">
@@ -742,9 +744,9 @@ ${research.length ? "" : `<a class="nw-rcard" href="/news/research"><span class=
   const shown = guides ? Math.min(guideRows.length, 6) : 0; // the shared script counted the guide cards and these cards as one list
   const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), 0, shown)}` : "";
   const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + 3 + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
-  const rest = `${lead}${band}${guides}${ours}${arc}${subBox()}${cta}</div>`;
+  const rest = `${lead}${localRow}${band}${guides}${ours}${arc}${subBox()}${cta}</div>`;
   const hero = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", ""]])}
-<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>Property news and research</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands.</p>`;
+<div class="nw-hero"><span class="nw-k">Updated every week</span><h1>Property news and research</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands. We also cover local news on new developments, transport, schools and planning.</p>`;
   const hold = rateHold(hero + rest);
   const main = `${hero}${hold}</div>
 ${tabs("/news")}${searchBox()}<div class="nw-topics"><span class="nw-fl">Browse by topic</span>${topicChips(items)}</div>
@@ -1016,8 +1018,11 @@ async function subscribePage(env, req, p) {
 // Four kinds of item share the news pages: weekly editions, local guides, research (an article with "kind": "research",
 // or a weekly market report) and our own company news ("kind": "company"). /news shows a little of each, /news/all lists
 // everything with topic, town and type filters and a search box, /news/research and /news/company have their own lists.
-const kindOf = (a) => (a.kind === "company" ? "company" : a.kind === "research" || a.report ? "research" : "guide");
-const KIND_NAME = { weekly: "Weekly news", guide: "Local guide", research: "Research", company: "Our news" };
+// Local news (27 Dec 2026): short pieces in our own words on new developments, transport, schools and planning in the
+// towns we cover ("kind": "local", with "area" = the town and "category" = Developments, Transport, Schools or Planning).
+const kindOf = (a) => (a.kind === "company" ? "company" : a.kind === "local" ? "local" : a.kind === "research" || a.report ? "research" : "guide");
+const KIND_NAME = { weekly: "Weekly news", guide: "Local guide", research: "Research", company: "Our news", local: "Local news" };
+const PARENT = { company: ["Our news", "/news/company"], research: ["Research and data", "/news/research"], guide: ["Local guides", "/news/guides"], local: ["Local news", "/news/local"] };
 // Topics are worked out from each item's category, title and keyword (and each story, for an edition). An article may also
 // list "topics" itself, using these keys.
 const TOPICS = [
@@ -1029,6 +1034,8 @@ const TOPICS = [
   ["commercial", "Commercial", /commercial|offices?\b|shops?\b|industrial/i],
   ["new-homes", "New homes and planning", /new homes?|housebuild|planning|new-build|new build|homes plan/i],
   ["rules", "Rules and tax", /\brules?\b|\blaw\b|tax|budget|stamp duty|regulation|register/i],
+  ["transport", "Transport", /\btransport|railway|\brail\b|\btrains?\b|\bstation\b|\bmetro\b|\btram|\bHS2\b|bypass|motorway/i],
+  ["schools", "Schools", /\bschools?\b|\bcolleges?\b|universit/i],
 ];
 const TOPIC_KEYS = new Set(TOPICS.map((t) => t[0]));
 const TOWNS = ["Birmingham", "Stoke-on-Trent", "Wolverhampton", "Coventry", "Solihull", "Walsall", "Stafford", "Staffordshire", "Dudley",
@@ -1053,8 +1060,8 @@ export function itemsOf(eds, arts) {
   for (const r of arts) {
     const a = r.art, kind = kindOf(a), tagText = [a.category, a.title, a.keyword].filter(Boolean).join(" ");
     const topics = [...new Set([...(Array.isArray(a.topics) ? a.topics.filter((t) => TOPIC_KEYS.has(t)) : []), ...topicsOf(tagText)])];
-    out.push({ type: kind, href: "/news/" + r.slug, title: a.title, desc: a.description, at: r.published_at || 0, slug: r.slug,
-      kicker: kind === "guide" ? a.area || a.category || "Local guide" : KIND_NAME[kind], mins: Math.max(a.report ? 1 : 2, Math.round(words(a) / 220)), topics, towns: townsOf([a.area, a.title].filter(Boolean).join(" ")), text: artText(a) });
+    out.push({ type: kind, cat: a.category || "", href: "/news/" + r.slug, title: a.title, desc: a.description, at: r.published_at || 0, slug: r.slug,
+      kicker: kind === "guide" ? a.area || a.category || "Local guide" : kind === "local" ? [a.category, a.area].filter(Boolean).join(" · ") || "Local news" : KIND_NAME[kind], mins: Math.max(a.report ? 1 : 2, Math.round(words(a) / 220)), topics, towns: townsOf([a.area, a.title].filter(Boolean).join(" ")), text: artText(a) });
   }
   return out.sort((p, q) => q.at - p.at);
 }
@@ -1062,11 +1069,11 @@ const monthOf = (ms) => new Date(ms).toLocaleDateString("en-GB", { ...LON, month
 const dayLabel = (ms) => new Date(ms).toLocaleDateString("en-GB", { ...LON, day: "numeric", month: "long", year: "numeric" });
 
 // Tabs under the heading of every list page. "here" is the address of the page being shown.
-const TABS = [["/news", "Latest"], ["/news/all?type=weekly", "Weekly news"], ["/news/research", "Research and data"], ["/news/guides", "Local guides"], ["/news/company", "Our news"], ["/news/all", "Browse all"]];
+const TABS = [["/news", "Latest"], ["/news/all?type=weekly", "Weekly news"], ["/news/local", "Local news"], ["/news/research", "Research and data"], ["/news/guides", "Local guides"], ["/news/company", "Our news"], ["/news/all", "Browse all"]];
 const tabs = (here) => `<nav class="nw-tabs" aria-label="News sections"><ul>${TABS.map(([h, t]) => `<li><a href="${h}"${h === here ? ' aria-current="page"' : ""}>${esc(t)}</a></li>`).join("")}</ul></nav>`;
 const searchBox = (q = "", hidden = {}) => `<form class="nw-find" method="get" action="/news/all" role="search"><label class="nw-vh" for="nw-q">Search our news, research and guides</label><input id="nw-q" type="search" name="q" value="${esc(q)}" maxlength="60" placeholder="Search our news and guides" autocomplete="off">${Object.entries(hidden).filter(([, v]) => v).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join("")}<button class="nw-btn" type="submit">Search</button></form>`;
 const topicChips = (items) => { const have = new Set(items.flatMap((i) => i.topics)); return `<ul class="nw-chips">${TOPICS.filter(([k]) => have.has(k)).map(([k, t]) => `<li><a href="/news/all?topic=${k}">${esc(t)}</a></li>`).join("")}</ul>`; };
-const itemCards = (items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`;
+const itemCards = (items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" || it.type === "local" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`;
 
 // The weekly Midlands Property Report PDFs, newest first, from reports/index.json beside the feed (only those already public).
 async function reportList(env, now = Date.now()) {
@@ -1129,7 +1136,7 @@ const POPULAR = ["interest rates", "stamp duty", "flats", "auction", "landlord r
 
 async function allPage(env, req) {
   const url = new URL(req.url), sp = url.searchParams;
-  const type = ["weekly", "guide", "research", "company"].includes(sp.get("type")) ? sp.get("type") : "";
+  const type = ["weekly", "local", "guide", "research", "company"].includes(sp.get("type")) ? sp.get("type") : "";
   const topic = TOPIC_KEYS.has(sp.get("topic")) ? sp.get("topic") : "";
   const town = TOWN_BY_SLUG.has(sp.get("town")) ? sp.get("town") : "";
   const q = String(sp.get("q") || "").trim().slice(0, 60);
@@ -1143,7 +1150,7 @@ async function allPage(env, req) {
   const row = (label, key, opts) => { const live = opts.filter(([k]) => k === "" || items.some((it) => match(it, key) && (key === "type" ? it.type === k : key === "topic" ? it.topics.includes(k) : it.towns.includes(k))));
     const cur = { type, topic, town }[key];
     return `<div class="nw-frow"><span class="nw-fl">${label}</span><ul class="nw-chips">${live.map(([k, t]) => `<li><a href="${esc(link({ [key]: k }))}"${k === cur ? ' aria-current="true"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>`; };
-  const filters = `<div class="nw-filters">${row("Type", "type", [["", "Everything"], ["weekly", "Weekly news"], ["research", "Research"], ["guide", "Local guides"], ["company", "Our news"]])}
+  const filters = `<div class="nw-filters">${row("Type", "type", [["", "Everything"], ["weekly", "Weekly news"], ["local", "Local news"], ["research", "Research"], ["guide", "Local guides"], ["company", "Our news"]])}
 ${row("Topic", "topic", [["", "All topics"], ...TOPICS.map(([k, t]) => [k, t])])}
 ${row("Town", "town", [["", "All towns"], ...TOWNS.map((t) => [townSlug(t), t])])}</div>`;
   const groups = [];
@@ -1189,6 +1196,32 @@ ${subBox("r")}${cta}</div>`;
   return render(env, req, "Property research and data for the Midlands | Assured Estates", main, { path: "/news/research", nx: "nx",
     desc: "Free property research for Staffordshire and the Midlands: the weekly Midlands Property Report, monthly house prices by town and our yearly market review.",
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Property research and data", publisher: ORG } });
+}
+
+// Local news: everything of kind "local", newest first, with a row of towns and a row of subjects to narrow it down.
+const LOCAL_SUBJECTS = ["Developments", "Transport", "Schools", "Planning"];
+async function localPage(env, req) {
+  const { items } = await allData(env), base = origin(env, req), sp = new URL(req.url).searchParams;
+  const all = items.filter((i) => i.type === "local");
+  const towns = TOWNS.filter((t) => all.some((i) => i.towns.includes(townSlug(t))));
+  const subjects = LOCAL_SUBJECTS.filter((c) => all.some((i) => i.cat === c));
+  const town = towns.map(townSlug).includes(sp.get("town")) ? sp.get("town") : "";
+  const subject = subjects.find((c) => c.toLowerCase() === sp.get("subject")) || "";
+  const posts = all.filter((i) => (!town || i.towns.includes(town)) && (!subject || i.cat === subject));
+  const link = (o) => { const v = { town, subject: subject.toLowerCase(), ...o }, q = new URLSearchParams(); for (const k of ["subject", "town"]) if (v[k]) q.set(k, v[k]); const x = q.toString(); return "/news/local" + (x ? "?" + x : ""); };
+  const row = (label, cur, list) => (list.length > 2 ? `<div class="nw-frow"><span class="nw-fl">${label}</span><ul class="nw-chips">${list.map(([h, t, k]) => `<li><a href="${esc(h)}"${k === cur ? ' aria-current="true"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>` : "");
+  const filtered = !!(town || subject);
+  const what = [subject, town && TOWN_BY_SLUG.get(town)].filter(Boolean).join(", ");
+  const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Local news", ""]])}
+<div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local news for home owners and buyers</h1><p>New developments, transport, schools and planning decisions in the towns and cities we cover, and what each one could mean for people who own, sell or buy a home nearby. Written by us in our own words, with a link to every source.</p></div>
+${tabs("/news/local")}<div class="nw-filters">${row("Subject", subject, [[link({ subject: "" }), "All subjects", ""], ...subjects.map((c) => [link({ subject: c.toLowerCase() }), c, c])])}${row("Town", town, [[link({ town: "" }), "All towns", ""], ...towns.map((t) => [link({ town: townSlug(t) }), t, townSlug(t)])])}</div>
+${filtered ? `<p class="nw-count" role="status">${posts.length === 1 ? "1 article" : posts.length + " articles"} in ${esc(what)} · <a href="/news/local">Clear</a></p>` : ""}
+${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">${all.length ? `Nothing matches that yet. <a href="/news/local">See all local news</a>.` : "Our first local news is on its way. Check back soon."}</div>`}
+<p style="margin:0 0 40px">Looking for prices? See <a href="/market-reports">house price reports for every town</a>, <a href="/local-data">schools, crime and council tax by area</a> and <a href="/areas">every area we cover</a>.</p>${subBox()}${cta}</div>`;
+  return render(env, req, filtered ? `${what} | Local news | Assured Estates` : "Local news: developments, transport, schools and planning | Assured Estates", main, { path: "/news/local", nx: "nx", noindexKeep: filtered,
+    desc: "Local news for Staffordshire and the Midlands: new housing developments, transport, schools and planning decisions, and what they mean for home owners and buyers.",
+    ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Local news for Staffordshire and the Midlands", publisher: ORG,
+      hasPart: all.slice(0, 50).map((i) => ({ "@type": "NewsArticle", headline: i.title, url: base + i.href })) } });
 }
 
 async function companyPage(env, req) {
@@ -1298,7 +1331,7 @@ async function sitemap(env, req) {
   const newest = Math.max(0, ...eds.map((r) => r.published_at || 0), ...arts.map((r) => r.published_at || 0));
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u(base + "/news", newest ? d(newest) : "")}` +
     (arts.length ? u(base + "/news/guides", d(Math.max(...arts.map((r) => r.published_at || 0)))) : "") +
-    u(base + "/news/research", "") + u(base + "/news/all", newest ? d(newest) : "") +
+    u(base + "/news/research", "") + (arts.some((r) => kindOf(r.art) === "local") ? u(base + "/news/local", d(Math.max(...arts.filter((r) => kindOf(r.art) === "local").map((r) => r.published_at || 0)))) : "") + u(base + "/news/all", newest ? d(newest) : "") +
     (arts.some((r) => kindOf(r.art) === "company") ? u(base + "/news/company", d(Math.max(...arts.filter((r) => kindOf(r.art) === "company").map((r) => r.published_at || 0)))) : "") +
     arts.map((r) => u(`${base}/news/${r.slug}`, d(modified(r)))).join("") +
     eds.map((r) => u(`${base}/news/${r.id}`, d(modified(r)))).join("") + `</urlset>`;
@@ -1343,6 +1376,7 @@ export default {
       if (p === "/news/all") return allPage(env, req);
       if (p === "/news/research") return researchPage(env, req);
       if (p === "/news/company") return companyPage(env, req);
+      if (p === "/news/local") return localPage(env, req);
       if (p === "/news/search") return Response.redirect(origin(env, req) + "/news/all" + url.search, 301);
       const rf = /^\/news\/reports\/([a-z0-9-]+\.pdf)$/.exec(p);
       if (rf) return reportFile(env, req, rf[1]);
