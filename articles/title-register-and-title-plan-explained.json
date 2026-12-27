@@ -1,0 +1,151 @@
+{
+  "slug": "title-register-and-title-plan-explained",
+  "title": "Title register and title plan explained: what they show and how to get yours",
+  "seo_title": "Title register and title plan explained",
+  "description": "What a title register and title plan are, what each section shows, how to download them from HM Land Registry and why your agent and solicitor need them.",
+  "category": "Selling",
+  "keyword": "title register and title plan",
+  "summary": "The title register and title plan are HM Land Registry's official record of a property. Between them they show who owns it, what was paid, what rights and restrictions affect it and where the boundaries broadly run. Your solicitor needs them to sell, and reading them before you market is the simplest way to spot a problem early.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Download your title register and title plan from HM Land Registry before you put your home on the market. Check the names, the mortgage entries and anything unusual in the charges section, and give copies to your agent and solicitor."
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "heading": "What the title register shows",
+      "blocks": [
+        {
+          "p": "GOV.UK says the title register includes the title number, who owns the property, what they paid for it where available, any rights of way, and whether a mortgage on it has been discharged. It is set out in three parts."
+        },
+        {
+          "table": {
+            "head": [
+              "Part",
+              "What it covers"
+            ],
+            "rows": [
+              [
+                "A: Property register",
+                "The address, whether it is freehold or leasehold, and rights that benefit the property"
+              ],
+              [
+                "B: Proprietorship register",
+                "The owners' names, the price paid where recorded, and restrictions on selling"
+              ],
+              [
+                "C: Charges register",
+                "Mortgages, and covenants or rights that burden the property"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "heading": "What the title plan shows",
+      "blocks": [
+        {
+          "list": [
+            "The property outlined in red on an Ordnance Survey map.",
+            "Other colours or hatching for areas with rights of way or other matters mentioned in the register.",
+            "General boundaries only. It does not show exactly where the legal boundary runs or who owns a fence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get",
+      "heading": "How to get them",
+      "blocks": [
+        {
+          "list": [
+            "Search HM Land Registry's online register by address.",
+            "Each document is a small fee to download.",
+            "If the property does not appear, it may be unregistered or filed under a different address. HM Land Registry can search the index map.",
+            "HM Land Registry does not store original paper deeds, but may hold scanned copies of documents that are marked as filed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "What to check before you sell",
+      "blocks": [
+        {
+          "list": [
+            "The owners' names are right and up to date, for example after marriage or a death.",
+            "An old mortgage that was paid off has been removed.",
+            "Restrictions in part B, such as one needing a lender's or another person's consent.",
+            "Covenants in part C that affect extensions, use or parking.",
+            "The red line matches what you are selling, including the garage, drive and garden."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between a title register and title deeds?",
+      "a": "The title register is HM Land Registry's current official record of ownership. Title deeds are the older paper documents that show how the property changed hands. For registered property the register is what proves ownership."
+    },
+    {
+      "q": "Does the title plan show my exact boundary?",
+      "a": "No. Title plans show general boundaries. They do not fix the exact legal line or say who owns a fence or wall."
+    },
+    {
+      "q": "What if my property is not on the register?",
+      "a": "It may be unregistered, which is common if it has not changed hands for decades. It can still be sold, using the paper deeds, and your solicitor may suggest registering it first."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling an unregistered property",
+      "href": "/news/selling-an-unregistered-property"
+    },
+    {
+      "title": "Property boundaries when selling",
+      "href": "/news/property-boundaries-when-selling"
+    },
+    {
+      "title": "Restrictive covenants when selling a house",
+      "href": "/news/restrictive-covenants-when-selling-a-house"
+    },
+    {
+      "title": "Rights of way and easements when selling",
+      "href": "/news/rights-of-way-and-easements-when-selling"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Search for land and property information",
+      "url": "https://www.gov.uk/search-property-information-land-registry",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

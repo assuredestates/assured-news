@@ -1,0 +1,165 @@
+{
+  "slug": "lifetime-isa-buying-your-first-home",
+  "title": "Using a Lifetime ISA to buy your first home: the rules, the bonus and the timing",
+  "seo_title": "Using a Lifetime ISA to buy your first home",
+  "description": "How a Lifetime ISA works for first-time buyers: the 25% bonus, the £450,000 price limit, the 12-month rule and how the money reaches your solicitor.",
+  "category": "Buying",
+  "keyword": "lifetime isa first time buyer",
+  "summary": "A Lifetime ISA lets first-time buyers save up to £4,000 a year and receive a 25% government bonus on top. The money can go towards a first home, but only if the purchase meets the rules, and the withdrawal has to be handled by your solicitor. Getting the timing wrong can cost you a 25% charge. Here are the rules as GOV.UK sets them out.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can use a Lifetime ISA towards your first home if the account has been open at least 12 months since your first payment, the home costs £450,000 or less, you are buying with a mortgage and a solicitor or conveyancer acts for you. Tell your solicitor about the ISA at the start so the withdrawal is requested in good time."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "How a Lifetime ISA works",
+      "blocks": [
+        {
+          "list": [
+            "You must be 18 or over but under 40 to open one.",
+            "You can put in up to £4,000 each year, until you are 50.",
+            "The government adds a 25% bonus, up to a maximum of £1,000 a year.",
+            "The £4,000 counts towards your annual ISA limit.",
+            "It can hold cash, stocks and shares, or both."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "The rules for using it on a first home",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Rule",
+              "What GOV.UK says"
+            ],
+            "rows": [
+              [
+                "Timing",
+                "You buy at least 12 months after your first payment into the Lifetime ISA"
+              ],
+              [
+                "Price",
+                "No withdrawal charge for properties costing £450,000 and under; over that, a withdrawal charge applies"
+              ],
+              [
+                "Mortgage",
+                "You must be buying with a mortgage"
+              ],
+              [
+                "Solicitor",
+                "A conveyancer or solicitor acts for you, and the ISA provider pays the funds directly to them"
+              ],
+              [
+                "Who lends",
+                "You cannot use it with a private mortgage from a relative or your spouse or civil partner"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "charge",
+      "heading": "The withdrawal charge",
+      "blocks": [
+        {
+          "p": "If you take money out for any reason other than buying a first home, being aged 60 or over, or terminal illness, GOV.UK says you pay a withdrawal charge of 25%. Because the charge is taken from the whole amount including the bonus, you can get back less than you paid in. That is why the 12-month rule and the price limit matter."
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "heading": "Buying with someone else",
+      "blocks": [
+        {
+          "list": [
+            "If you are both first-time buyers, you can each use your own Lifetime ISA towards the same home.",
+            "If one of you has owned a home before, only the first-time buyer can use theirs without a charge.",
+            "The price limit applies to the property, not to each buyer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for the purchase",
+      "blocks": [
+        {
+          "list": [
+            "Tell your mortgage broker and solicitor about the Lifetime ISA when you instruct them.",
+            "Ask your ISA provider how long a withdrawal takes and allow for it before exchange.",
+            "Keep the first-payment date to hand: the 12 months run from then.",
+            "If a purchase falls through, the money can go back into the ISA. Ask your solicitor how."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use a Lifetime ISA for my deposit?",
+      "a": "Yes. The ISA provider pays the money to your solicitor or conveyancer, who uses it towards the purchase. It can be used for the exchange deposit as long as the rules are met."
+    },
+    {
+      "q": "What is the maximum house price for a Lifetime ISA?",
+      "a": "GOV.UK says there is no withdrawal charge for properties costing £450,000 and under. Above that price a withdrawal charge applies."
+    },
+    {
+      "q": "How long must a Lifetime ISA be open before I can buy?",
+      "a": "You must buy at least 12 months after you make your first payment into the Lifetime ISA."
+    }
+  ],
+  "related": [
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    },
+    {
+      "title": "Gifted deposits explained",
+      "href": "/news/gifted-deposits-explained"
+    },
+    {
+      "title": "Mortgage agreement in principle explained",
+      "href": "/news/mortgage-agreement-in-principle-explained"
+    },
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    },
+    {
+      "title": "How to buy a house step by step",
+      "href": "/guides/how-to-buy-a-house-step-by-step"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Lifetime ISA",
+      "url": "https://www.gov.uk/lifetime-isa",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Lifetime ISA: withdrawing money",
+      "url": "https://www.gov.uk/lifetime-isa/withdrawing-money",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

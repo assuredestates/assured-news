@@ -1,0 +1,178 @@
+{
+  "slug": "completion-day-what-happens",
+  "title": "Completion day: what happens, in what order, and when you get the keys",
+  "seo_title": "Completion day: what happens and when you get the keys",
+  "description": "A step-by-step guide to completion day for sellers and buyers: how the money moves, when keys are released, what can cause a delay and how to prepare.",
+  "category": "Selling",
+  "keyword": "what happens on completion day",
+  "summary": "Completion day is when the money is paid, ownership passes and the keys are handed over. The date is fixed when contracts are exchanged. On the day itself, most of the work is done by the solicitors and the banks, and everyone else waits for a phone call. Knowing the order of events makes that wait easier.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "The buyer's solicitor sends the purchase money to the seller's solicitor by bank transfer. When it arrives, the sale is complete and the seller's solicitor tells the estate agent to release the keys. On a straightforward sale this is often around the middle of the day."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "The order of events",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Step",
+              "Who does it"
+            ],
+            "rows": [
+              [
+                "Mortgage funds and the buyer's own money are with the buyer's solicitor",
+                "Buyer's lender and buyer, usually the day before"
+              ],
+              [
+                "Purchase money is sent by bank transfer",
+                "Buyer's solicitor"
+              ],
+              [
+                "Money arrives and completion is confirmed",
+                "Seller's solicitor"
+              ],
+              [
+                "Agent is told to release the keys",
+                "Seller's solicitor"
+              ],
+              [
+                "Seller's mortgage is repaid and the agent's fee is paid",
+                "Seller's solicitor"
+              ],
+              [
+                "Balance is sent to the seller",
+                "Seller's solicitor"
+              ],
+              [
+                "Stamp duty return is filed and the change of ownership is registered",
+                "Buyer's solicitor, after completion"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "heading": "What time does it happen?",
+      "blocks": [
+        {
+          "list": [
+            "The contract gives a latest time for completion, often early afternoon.",
+            "With no chain, completion can happen in the morning.",
+            "In a chain, the money passes from the bottom to the top, so homes further up complete later.",
+            "Fridays and the end of the month are the busiest days for bank transfers."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What sellers should do",
+      "blocks": [
+        {
+          "list": [
+            "Be packed and ready to leave by late morning.",
+            "Take final meter readings and photos of them.",
+            "Leave every key, including window, shed and garage keys, with the agent.",
+            "Leave manuals, alarm codes and bin collection details in the kitchen.",
+            "Keep your phone on: your solicitor will call when the money is in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "What buyers should do",
+      "blocks": [
+        {
+          "list": [
+            "Make sure your solicitor has all the money they asked for, in cleared funds, the day before.",
+            "Have buildings insurance in place. It is normally needed from exchange.",
+            "Book removals with some slack. You cannot collect keys until completion is confirmed.",
+            "Check the property when you arrive and tell your solicitor quickly if anything agreed is missing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "heading": "If completion is late",
+      "blocks": [
+        {
+          "p": "If the money does not arrive by the time in the contract, completion is treated as happening the next working day and the party at fault may owe interest and costs under the contract. It is uncommon. When it happens, it is usually a banking delay or a problem further along the chain, and the solicitors sort it out the same or next day."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What time do you get the keys on completion day?",
+      "a": "As soon as the seller's solicitor confirms the money has arrived and tells the agent to release them. On a simple sale that is often around midday. In a long chain it can be mid-afternoon."
+    },
+    {
+      "q": "Can exchange and completion happen on the same day?",
+      "a": "Yes, it is possible and is sometimes done for cash purchases with no chain. It leaves no gap to book removals with certainty, so most sales have at least a week or two between the two."
+    },
+    {
+      "q": "When does the seller get the money?",
+      "a": "The seller's solicitor repays the mortgage and pays the agreed fees, then sends the balance, usually the same day or the next working day."
+    }
+  ],
+  "related": [
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "Vacant possession explained",
+      "href": "/news/vacant-possession-explained"
+    },
+    {
+      "title": "Moving house checklist",
+      "href": "/news/moving-house-checklist"
+    },
+    {
+      "title": "Property chains and chain-free buyers",
+      "href": "/news/property-chains-and-chain-free-buyers"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Buildings insurance between exchange and completion",
+      "href": "/news/buildings-insurance-between-exchange-and-completion"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
