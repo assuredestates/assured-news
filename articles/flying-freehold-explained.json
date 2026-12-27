@@ -1,0 +1,147 @@
+{
+  "slug": "flying-freehold-explained",
+  "title": "Flying freeholds: what they are and how they affect selling and mortgages",
+  "seo_title": "Flying freehold explained",
+  "description": "What a flying freehold is, where they are common, why some mortgage lenders are cautious about them and how to prepare before selling a home that has one.",
+  "category": "Selling",
+  "keyword": "flying freehold",
+  "summary": "A flying freehold is where part of a freehold home sits over or under a neighbour's property. A bedroom above a shared passageway between two terraced houses is the classic example. They are common in older terraces across the Midlands. Most sell without trouble, but lenders look at them case by case.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "A small flying freehold with clear rights of support and access in the deeds is usually acceptable to lenders. A large one, or one with nothing in the deeds, can narrow the choice of lenders, so check your title early."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "heading": "Where you find them",
+      "blocks": [
+        {
+          "list": [
+            "A room built over a shared entry or passage between terraced houses.",
+            "A room that extends over a neighbour's ground-floor room.",
+            "A cellar that runs under the house next door.",
+            "A balcony that overhangs neighbouring land."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why lenders are cautious",
+      "blocks": [
+        {
+          "p": "Your home depends on the part of the building below or above for support and shelter, but with freehold there is no lease setting out who must repair what. If the neighbour let their part fall into disrepair, enforcing repairs could be hard. Lenders therefore look at how much of the home is affected and what rights the deeds give."
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "heading": "What a buyer's solicitor looks for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Check",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "How much of the home is flying",
+                "Lenders are more relaxed about a small share"
+              ],
+              [
+                "Rights of support and shelter",
+                "So the structure below must be kept in place"
+              ],
+              [
+                "Rights of access for repairs",
+                "So you can go next door to maintain your part"
+              ],
+              [
+                "Buildings insurance",
+                "That the whole structure is properly covered"
+              ],
+              [
+                "Indemnity insurance",
+                "Sometimes used where the deeds are silent"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Tell your agent, so the listing is accurate from the start.",
+            "Ask your solicitor to check what rights the deeds contain before you find a buyer.",
+            "Suggest buyers speak to a mortgage broker early.",
+            "Keep records of any repairs agreed with the neighbour."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a flying freehold?",
+      "a": "It is where part of a freehold property is built over or under part of a neighbouring property, such as a bedroom above a shared passageway."
+    },
+    {
+      "q": "Can you get a mortgage on a flying freehold?",
+      "a": "Often, yes. Lenders decide case by case, looking at how much of the home is affected and whether the deeds give rights of support and access."
+    },
+    {
+      "q": "Is a flying freehold a problem when selling?",
+      "a": "Usually not for a small one with good rights in the deeds. Checking the title early and telling buyers up front avoids delays."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a terraced house in Stoke-on-Trent",
+      "href": "/news/selling-a-terraced-house-stoke-on-trent"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Selling a house with a shared driveway",
+      "href": "/news/selling-a-house-with-a-shared-driveway"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

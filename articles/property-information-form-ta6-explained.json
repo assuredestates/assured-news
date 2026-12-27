@@ -1,0 +1,150 @@
+{
+  "slug": "property-information-form-ta6-explained",
+  "title": "The property information form (TA6): what sellers are asked and how to answer",
+  "seo_title": "Property information form (TA6) explained",
+  "description": "What the TA6 property information form asks sellers, from boundaries and disputes to building work and services, and how to answer accurately and avoid delays.",
+  "category": "Selling",
+  "keyword": "ta6 property information form",
+  "summary": "Once you accept an offer, your solicitor asks you to fill in a property information form, usually the Law Society's TA6. It asks about boundaries, disputes, building work, services and more, and the buyer relies on your answers. Filling it in early and accurately is one of the easiest ways to speed up a sale.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Answer every question honestly from what you know, attach the documents you have, and say so where you do not know. Do not guess. A wrong or misleading answer can lead to a claim from the buyer after completion."
+        }
+      ]
+    },
+    {
+      "id": "covers",
+      "heading": "What the form covers",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Section",
+              "Typical questions"
+            ],
+            "rows": [
+              [
+                "Boundaries",
+                "Who maintains each side; whether any have moved"
+              ],
+              [
+                "Disputes and complaints",
+                "Any disagreement with neighbours, past or present"
+              ],
+              [
+                "Notices and proposals",
+                "Letters from the council or neighbours about plans nearby"
+              ],
+              [
+                "Alterations and planning",
+                "Building work done, with permissions and certificates"
+              ],
+              [
+                "Guarantees and warranties",
+                "Damp proofing, windows, roofing, boiler and similar"
+              ],
+              [
+                "Environmental matters",
+                "Flooding, radon, Japanese knotweed, the EPC"
+              ],
+              [
+                "Rights and informal arrangements",
+                "Shared drives, rights of way, access for repairs"
+              ],
+              [
+                "Services and connections",
+                "Boiler servicing, electrics, drainage, septic tanks"
+              ],
+              [
+                "Occupiers and completion",
+                "Who lives there and whether the home will be empty on completion"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for filling it in",
+      "blocks": [
+        {
+          "list": [
+            "Start as soon as you instruct a solicitor, not after an offer.",
+            "Gather certificates: gas, electrical, windows, building regulations, guarantees.",
+            "If you do not know, say you do not know.",
+            "Mention things a buyer would want to know, even if the question is not exact.",
+            "Tell your solicitor if anything changes before exchange."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-forms",
+      "heading": "The other forms",
+      "blocks": [
+        {
+          "p": "You will usually also complete a fittings and contents form saying what is included in the sale, and for a flat, a leasehold information form about service charges, ground rent and the managing agent."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a TA6 form?",
+      "a": "It is the property information form a seller completes for the buyer's solicitor. It covers boundaries, disputes, building work, services, guarantees and other details about the home."
+    },
+    {
+      "q": "What happens if I answer the TA6 wrongly?",
+      "a": "The buyer relies on your answers. If one is wrong or misleading, they may be able to claim compensation after the sale, so answer carefully and never guess."
+    },
+    {
+      "q": "When should I fill in the property information form?",
+      "a": "As early as you can. Completing it when you first instruct a solicitor, before you have a buyer, can save weeks."
+    }
+  ],
+  "related": [
+    {
+      "title": "Fixtures and fittings form explained",
+      "href": "/news/fixtures-and-fittings-form-explained"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

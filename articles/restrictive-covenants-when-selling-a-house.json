@@ -1,0 +1,133 @@
+{
+  "slug": "restrictive-covenants-when-selling-a-house",
+  "title": "Restrictive covenants: what they are and how they affect selling your home",
+  "seo_title": "Restrictive covenants when selling a house",
+  "description": "What restrictive covenants are, where to find them on your title, common examples, and what to do if one has been broken before you sell your home.",
+  "category": "Selling",
+  "keyword": "restrictive covenants",
+  "summary": "A restrictive covenant is a rule written into a property's title that limits what the owner can do, such as building an extension, running a business or parking a caravan. They pass from owner to owner. Most cause no trouble, but a breach can worry a buyer's solicitor. Here is how to check yours before you sell.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Read your title register before you market. If a covenant has been broken, for example by an extension built without the consent it required, your solicitor can usually deal with it, often with an indemnity insurance policy."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "heading": "Common examples",
+      "blocks": [
+        {
+          "list": [
+            "No building or alterations without the consent of the original developer or seller.",
+            "Use as a single private home only.",
+            "No business or trade to be run from the property.",
+            "No caravans, boats or commercial vehicles on the drive.",
+            "Fences or hedges to be kept to a set height, or front gardens kept open."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Where to find them",
+      "blocks": [
+        {
+          "p": "Covenants are listed in the charges section of the title register, or in an older deed the register refers to. You can download the register from HM Land Registry on GOV.UK. Homes on estates built by one developer often share the same set."
+        }
+      ]
+    },
+    {
+      "id": "breach",
+      "heading": "If a covenant has been broken",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "When it suits"
+            ],
+            "rows": [
+              [
+                "Indemnity insurance",
+                "The breach is old and nobody has complained; usually quick and paid for once"
+              ],
+              [
+                "Ask for retrospective consent",
+                "The person with the benefit of the covenant is known and likely to agree"
+              ],
+              [
+                "Apply to have it changed or removed",
+                "The covenant is out of date and blocks a real plan; slow and needs legal advice"
+              ],
+              [
+                "Do nothing",
+                "The covenant plainly no longer matters, and the buyer's solicitor agrees"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Speak to your solicitor before contacting anyone about a breach. Raising it with the person who could enforce the covenant can make insurance unavailable."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a restrictive covenant on a house?",
+      "a": "It is a legally binding rule in the property's title that limits what the owner can do, such as altering the building or running a business from it. It passes to each new owner."
+    },
+    {
+      "q": "Can I sell a house if a covenant has been breached?",
+      "a": "Usually, yes. Solicitors often deal with an old breach using an indemnity insurance policy, which protects the buyer and their lender if anyone tries to enforce it."
+    },
+    {
+      "q": "How do I find out if my house has restrictive covenants?",
+      "a": "Download your title register from HM Land Registry. Covenants are in the charges section or in an older deed that the register refers to."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}
