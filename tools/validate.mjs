@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 const ID_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/;
-const RESERVED = new Set(["guides", "api", "review", "feed", "sitemap", "news", "admin", "preview"]);
+const RESERVED = new Set(["guides", "api", "review", "feed", "sitemap", "news", "admin", "preview", "all", "research", "company", "local", "reports", "search", "topic", "subscribe", "unsubscribe"]);
 const okSlug = (s) => typeof s === "string" && s.length <= 90 && SLUG_RE.test(s) && !RESERVED.has(s) && !ID_RE.test(s);
 const isUrl = (u) => typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u);
 // ---------- checking a local guide ----------
@@ -24,7 +24,9 @@ export function validateArticle(a) {
     if (!Array.isArray(a.key_facts) || a.key_facts.length > 6) bad("key_facts: up to 6");
     a.key_facts.forEach((f, i) => { if (!f || !str(f.label, 2, 90) || !str(f.value, 1, 40) || (f.note != null && !str(f.note, 2, 90))) bad(`key fact ${i + 1}: needs label and value`); });
   }
-  if (!Array.isArray(a.sections) || a.sections.length < 3 || a.sections.length > 16) bad("3 to 16 sections");
+  if (a.kind != null && !["guide", "research", "company", "local"].includes(a.kind)) bad("kind must be guide, research, company or local");
+  const minSecs = a.kind === "company" ? 1 : a.kind === "local" ? 2 : 3;
+  if (!Array.isArray(a.sections) || a.sections.length < minSecs || a.sections.length > 16) bad(`${minSecs} to 16 sections`);
   const ids = new Set();
   a.sections.forEach((s, i) => {
     const at = `section ${i + 1}`;
