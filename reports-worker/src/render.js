@@ -1812,6 +1812,23 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
 // (p.whole says which, p.covers says exactly what is counted). opt.live holds the live figures by district.
 // The name of a town report or a neighbourhood/county page, from the index ("" if neither).
 const TOWN_NAME_OF = (index, slug) => ((index.places || []).find((x) => x.slug === slug) || index.towns.find((t) => t.slug === slug) || {}).name || "";
+// The "house prices by area" guide on /news that covers each town: [guide slug prefix, name used in the link].
+const BY_AREA_GUIDE = {
+  "stoke-on-trent": ["stoke-on-trent", "Stoke-on-Trent"], "newcastle-under-lyme": ["newcastle-under-lyme", "Newcastle-under-Lyme"],
+  stafford: ["stafford", "Stafford"], "burton-upon-trent": ["burton-and-cannock", "Burton and Cannock"], cannock: ["burton-and-cannock", "Burton and Cannock"],
+  lichfield: ["lichfield-and-tamworth", "Lichfield and Tamworth"], tamworth: ["lichfield-and-tamworth", "Lichfield and Tamworth"],
+  walsall: ["walsall", "Walsall"], wolverhampton: ["wolverhampton", "Wolverhampton"],
+  shrewsbury: ["shrewsbury-and-telford", "Shrewsbury and Telford"], telford: ["shrewsbury-and-telford", "Shrewsbury and Telford"],
+  dudley: ["dudley-and-sandwell", "Dudley and Sandwell"], "west-bromwich": ["dudley-and-sandwell", "Dudley and Sandwell"],
+  birmingham: ["birmingham", "Birmingham"], solihull: ["solihull", "Solihull"], coventry: ["coventry", "Coventry"],
+  nuneaton: ["nuneaton-and-rugby", "Nuneaton and Rugby"], rugby: ["nuneaton-and-rugby", "Nuneaton and Rugby"],
+  "leamington-spa": ["warwick-and-leamington", "Warwick and Leamington Spa"], warwick: ["warwick-and-leamington", "Warwick and Leamington Spa"],
+  kenilworth: ["warwick-and-leamington", "Warwick and Leamington Spa"], worcester: ["worcester", "Worcester"],
+  kidderminster: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  bromsgrove: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  redditch: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+};
+
 export function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(p.latest), name = p.name, path = placeUrl(p.slug), par = p.parent;
   const D = p.districts[0], hasReport = new Set(index.districts.map((d) => d.d));
@@ -1842,6 +1859,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     : `, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>`}.</p>`;
 
   const about = `<h2 id="about">About ${esc(name)}</h2>` + p.about.map((x) => `<p>${esc(x)}</p>`).join("");
+  const byArea = county ? null : BY_AREA_GUIDE[p.slug] || BY_AREA_GUIDE[par.slug] || null;
 
   const prices = `<h2 id="prices">House prices in ${esc(name)}</h2>
 <p>${esc(p.covers)}</p>
@@ -1852,7 +1870,8 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     table(`House prices in ${name} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
       types.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")) +
     (types.some((t) => t.chg == null) ? `<p class="rp-note">A dash means too few sales in one of the two years for a fair comparison.</p>` : "") + thinTypeNote(types) +
-    (few ? `<p class="rp-note">Only ${num(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "");
+    (few ? `<p class="rp-note">Only ${num(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "") +
+    (byArea ? `<p>See how ${esc(name)} compares with nearby areas in our guide to <a href="/news/${byArea[0]}-house-prices-by-area">house prices by area in ${byArea[1]}</a>.</p>` : "");
 
   let streets = "";
   if (p.streets && p.streets.length >= 5) {
