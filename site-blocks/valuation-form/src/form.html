@@ -1,0 +1,72 @@
+<form class="vf" id="vf" novalidate aria-label="Book a free valuation">
+<div class="vf-prog" aria-hidden="true"><span class="vf-bar"><i></i></span><ol><li>Property</li><li>About it</li><li>Your plans</li><li>Your details</li></ol></div>
+<p class="vf-count" id="vf-count" aria-live="polite">Step 1 of 4. It takes about 2 minutes to fill in.</p>
+
+<fieldset class="vf-step" data-step="1"><legend>Where is the property?</legend>
+<div class="vf-pcrow"><div class="vf-f"><label for="vf-pc">Postcode</label><input id="vf-pc" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="For example ST4 4DT" enterkeyhint="search"></div>
+<button type="button" class="vf-find" id="vf-find">Find address</button></div>
+<div class="vf-f vf-listbox" id="vf-lb"><label for="vf-list">Choose your address</label><select id="vf-list"><option value="">Choose your address</option></select></div>
+<p class="vf-hint" id="vf-lbmsg" aria-live="polite"></p>
+<div class="vf-f vf-manual" id="vf-man"><label for="vf-addr">House number or name, and street</label><input id="vf-addr" name="address" autocomplete="address-line1" placeholder="For example 12 High Street"><label for="vf-town" class="vf-l2">Town</label><input id="vf-town" name="town" autocomplete="address-level2"></div>
+<button type="button" class="vf-link" id="vf-typeit">Type my address instead</button>
+<div class="vf-picked" id="vf-picked" aria-live="polite"></div>
+</fieldset>
+
+<fieldset class="vf-step" data-step="2" hidden><legend>Tell us about the property</legend>
+<div class="vf-q" data-q="type" data-req="1"><span class="vf-ql">Type of property</span><div class="vf-opts vf-opts3" role="radiogroup" aria-label="Type of property">
+<button type="button" role="radio" aria-checked="false" data-v="Detached house">Detached house</button><button type="button" role="radio" aria-checked="false" data-v="Semi-detached house">Semi-detached</button><button type="button" role="radio" aria-checked="false" data-v="Terraced house">Terraced</button><button type="button" role="radio" aria-checked="false" data-v="Bungalow">Bungalow</button><button type="button" role="radio" aria-checked="false" data-v="Flat or maisonette">Flat or maisonette</button><button type="button" role="radio" aria-checked="false" data-v="Other (land, commercial, mixed use)">Something else</button></div></div>
+<div class="vf-q" data-q="beds" data-req="1"><span class="vf-ql">Bedrooms</span><div class="vf-opts vf-num" role="radiogroup" aria-label="Bedrooms">
+<button type="button" role="radio" aria-checked="false" data-v="Studio">Studio</button><button type="button" role="radio" aria-checked="false" data-v="1">1</button><button type="button" role="radio" aria-checked="false" data-v="2">2</button><button type="button" role="radio" aria-checked="false" data-v="3">3</button><button type="button" role="radio" aria-checked="false" data-v="4">4</button><button type="button" role="radio" aria-checked="false" data-v="5">5</button><button type="button" role="radio" aria-checked="false" data-v="6+">6+</button></div></div>
+<div class="vf-two">
+<div class="vf-q" data-q="baths"><span class="vf-ql">Bathrooms</span><div class="vf-opts vf-num" role="radiogroup" aria-label="Bathrooms">
+<button type="button" role="radio" aria-checked="false" data-v="1">1</button><button type="button" role="radio" aria-checked="false" data-v="2">2</button><button type="button" role="radio" aria-checked="false" data-v="3">3</button><button type="button" role="radio" aria-checked="false" data-v="4+">4+</button></div></div>
+<div class="vf-q" data-q="recs"><span class="vf-ql">Living rooms</span><div class="vf-opts vf-num" role="radiogroup" aria-label="Living rooms">
+<button type="button" role="radio" aria-checked="false" data-v="1">1</button><button type="button" role="radio" aria-checked="false" data-v="2">2</button><button type="button" role="radio" aria-checked="false" data-v="3">3</button><button type="button" role="radio" aria-checked="false" data-v="4+">4+</button></div></div>
+</div>
+<div class="vf-q" data-q="cond"><span class="vf-ql">Condition</span><div class="vf-opts vf-opts4" role="radiogroup" aria-label="Condition">
+<button type="button" role="radio" aria-checked="false" data-v="Needs work">Needs work</button><button type="button" role="radio" aria-checked="false" data-v="Good">Good</button><button type="button" role="radio" aria-checked="false" data-v="Very good">Very good</button><button type="button" role="radio" aria-checked="false" data-v="Newly done up">Newly done up</button></div></div>
+<div class="vf-q" data-q="extras" data-multi="1"><span class="vf-ql">Anything that adds value? <small>Tick all that apply</small></span><div class="vf-opts vf-chips" role="group" aria-label="Features">
+<button type="button" aria-pressed="false" data-v="Garden">Garden</button><button type="button" aria-pressed="false" data-v="Driveway or parking">Driveway or parking</button><button type="button" aria-pressed="false" data-v="Garage">Garage</button><button type="button" aria-pressed="false" data-v="Extension">Extension</button><button type="button" aria-pressed="false" data-v="Loft conversion">Loft conversion</button><button type="button" aria-pressed="false" data-v="Conservatory">Conservatory</button><button type="button" aria-pressed="false" data-v="New kitchen or bathroom">New kitchen or bathroom</button><button type="button" aria-pressed="false" data-v="Solar panels">Solar panels</button></div></div>
+<div class="vf-two">
+<div class="vf-f"><label for="vf-ten">Freehold or leasehold?</label><select id="vf-ten" name="tenure"><option value="">Choose one</option><option>Freehold</option><option>Leasehold</option><option>Share of freehold</option><option>Not sure</option></select></div>
+<div class="vf-f"><label for="vf-occ">Who lives there now?</label><select id="vf-occ" name="occupied"><option value="">Choose one</option><option>I live there</option><option>Tenants</option><option>It is empty</option><option>Inherited or probate</option></select></div>
+</div>
+</fieldset>
+
+<fieldset class="vf-step" data-step="3" hidden><legend>Your plans</legend>
+<div class="vf-q" data-q="why" data-req="1"><span class="vf-ql">What is the valuation for?</span><div class="vf-opts vf-opts2" role="radiogroup" aria-label="What is the valuation for">
+<button type="button" role="radio" aria-checked="false" data-v="Ready to sell">Ready to sell</button><button type="button" role="radio" aria-checked="false" data-v="Thinking about selling">Thinking about selling</button><button type="button" role="radio" aria-checked="false" data-v="Selling to buy another home">Selling to buy another home</button><button type="button" role="radio" aria-checked="false" data-v="Probate or inherited home">Probate or inherited home</button><button type="button" role="radio" aria-checked="false" data-v="Remortgage or just curious">Remortgage or just curious</button><button type="button" role="radio" aria-checked="false" data-v="Selling a rented home">Selling a rented home</button></div></div>
+<div class="vf-two">
+<div class="vf-f"><label for="vf-when">When might you sell?</label><select id="vf-when" name="timescale"><option value="">Choose one</option><option>As soon as possible</option><option>Within 3 months</option><option>In 3 to 6 months</option><option>In 6 to 12 months</option><option>Not sure yet</option></select></div>
+<div class="vf-f"><label for="vf-mkt">Is it on the market now?</label><select id="vf-mkt" name="market"><option value="">Choose one</option><option>No</option><option>Yes, with another agent</option><option>It was, but it did not sell</option></select></div>
+</div>
+<div class="vf-q" data-q="method" data-req="1"><span class="vf-ql">How would you like your free valuation?</span><div class="vf-ways" role="radiogroup" aria-label="How would you like your valuation">
+<button type="button" role="radio" aria-checked="false" data-v="video"><em>Recommended</em><b>Video call</b><span>About half an hour, from your sofa, by WhatsApp video, FaceTime, Zoom or Google Meet.</span></button>
+<button type="button" role="radio" aria-checked="false" data-v="visit"><em>Most detailed</em><b>Home visit</b><span>About an hour, Monday to Saturday. Your written valuation comes 72 hours after the visit, so it takes longer.</span></button></div>
+<p class="vf-hint">Both are free. A video call is the quickest way to your written valuation. Just want a quick figure? <a href="/instant-valuation">Get an instant estimate</a>.</p></div>
+<div class="vf-two vf-when2">
+<div class="vf-f"><label for="vf-day">Best day</label><select id="vf-day" name="day"><option value="">Any day</option></select></div>
+<div class="vf-f"><label for="vf-time">Best time</label><select id="vf-time" name="time"><option>Any time</option><option>Morning, 8am to 12pm</option><option>Afternoon, 12pm to 4pm</option><option>Late afternoon, 4pm to 6pm</option></select></div>
+</div>
+<div class="vf-f vf-app"><label for="vf-app">How would you like to video call?</label><select id="vf-app" name="app"><option>WhatsApp video</option><option>FaceTime</option><option>Zoom</option><option>Google Meet</option><option>Not sure, help me choose</option></select></div>
+</fieldset>
+
+<fieldset class="vf-step" data-step="4" hidden><legend>Where should we send your valuation?</legend>
+<div class="vf-sum" id="vf-sum"></div>
+<div class="vf-two">
+<div class="vf-f"><label for="vf-name">Your name</label><input id="vf-name" name="name" autocomplete="name" enterkeyhint="next"></div>
+<div class="vf-f"><label for="vf-phone">Phone</label><input id="vf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+</div>
+<div class="vf-f"><label for="vf-email">Email</label><input id="vf-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+<div class="vf-q" data-q="contact"><span class="vf-ql">Best way to reach you</span><div class="vf-opts vf-opts3" role="radiogroup" aria-label="Best way to reach you">
+<button type="button" role="radio" aria-checked="false" data-v="Phone call">Phone call</button><button type="button" role="radio" aria-checked="false" data-v="WhatsApp">WhatsApp</button><button type="button" role="radio" aria-checked="false" data-v="Email">Email</button></div></div>
+<div class="vf-f"><label for="vf-msg">Anything else we should know? <small>Optional</small></label><textarea id="vf-msg" name="message" rows="3" maxlength="400" placeholder="For example access, a tenant's notice, or a date you need to move by"></textarea></div>
+<label class="vf-tick"><input type="checkbox" data-me value="monthly-enquiry"><span>Email me a monthly update on house prices in my area (optional). One email a month, unsubscribe any time.</span></label>
+<input class="vf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="vf-ts"></div>
+</fieldset>
+
+<p class="vf-err" role="alert"></p>
+<div class="vf-nav"><button type="button" class="vf-back" id="vf-back" hidden>Back</button><button type="submit" class="vf-next" id="vf-next">Next</button></div>
+<p class="vf-small">Free, with no obligation to sell with us. We use your details to arrange your valuation. See our <a href="/privacy">privacy notice</a>.</p>
+</form>

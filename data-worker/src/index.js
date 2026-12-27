@@ -4,6 +4,7 @@
 //                                    "Data hook" block); it draws the parts listed in AD_ON
 //   /ae-data/rates.json              Bank of England base rate + typical mortgage rates (2/3/5-year fixed, 95%, variable)
 //   /ae-data/address/find?q=&pc=     address suggestions while typing (Ideal Postcodes, free)
+//   /ae-data/address/list?pc=        every address at one full postcode, sorted (valuation forms' address list; free)
 //   /ae-data/address/get?id=         the full address for a picked suggestion (one Ideal Postcodes lookup)
 //   /ae-data/epc/home?pc=&a=&u=      a visitor's own home's energy rating (government EPC register)
 //   /ae-data/drive/street?d=&s=, /ae-data/drive?p=  drive times (clear roads) to Birmingham, the airport and the nearest motorway (drive.js)
@@ -92,7 +93,7 @@ import { sanctionsCheck, chName } from "./sanctions.js";
 import { googleReviews } from "./reviews.js";
 import { getRates } from "./rates.js";
 import { evFor } from "./ev.js";
-import { suggest, resolve } from "./address.js";
+import { suggest, resolve, listPostcode } from "./address.js";
 import { home, streetCounts, cleanDistrict, commercial } from "./epc.js";
 import { driveForStreet, driveForPlace } from "./drive.js";
 import { lhaAll, ltTown, hmoForHome, lhaForPostcode, roomsFor, rentEstimate } from "./lettings.js";
@@ -203,6 +204,12 @@ async function handle(request, env, ctx) {
     if (!fromOurSite(request)) return json({ hits: [] }, 403);
     if (!(await allowance(request, "find", 400))) return json({ hits: [], limit: true }, 429);
     return json(await suggest(env, q("q"), q("pc")));
+  }
+
+  if (path === "/ae-data/address/list") {
+    if (!fromOurSite(request)) return json({ hits: [] }, 403);
+    if (!(await allowance(request, "list", 200))) return json({ hits: [], limit: true }, 429);
+    return json(await listPostcode(env, q("pc")), 200, 86400);
   }
 
   if (path === "/ae-data/address/get") {

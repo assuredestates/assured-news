@@ -29,6 +29,31 @@ export async function suggest(env, q, pc, fetchImpl) {
   } catch (e) { return { hits: [] }; }
 }
 
+// Every address at one full postcode (up to 100), for the "pick your address" lists on the valuation forms.
+// Ideal Postcodes answers a full-postcode query with every address there; suggestions are free, and we only use
+// the suggestion text (no paid lookup). Sorted by house number, then name.
+export function sortKey(s) {
+  const first = String(s || "").split(",")[0];
+  const m = /(\d+)/.exec(first);
+  return [m ? parseInt(m[1], 10) : 1e9, first.toLowerCase(), String(s || "").toLowerCase()];
+}
+export async function listPostcode(env, pc, fetchImpl) {
+  if (!env.IDEAL_KEY) return { hits: [] };
+  const pcode = String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pcode)) return { hits: [], bad: true };
+  const p = new URLSearchParams({ query: pcode, postcode: pcode, limit: "100", context: "GBR" });
+  try {
+    const r = await idealGet(env, "/autocomplete/addresses?" + p.toString(), fetchImpl);
+    if (!r.ok) return { hits: [], status: r.status };
+    const j = await r.json();
+    const seen = new Set();
+    const hits = ((j && j.result && j.result.hits) || []).map((h) => ({ id: String(h.id || ""), s: String(h.suggestion || "") }))
+      .filter((h) => h.id && h.s && !seen.has(h.s) && seen.add(h.s)).slice(0, 100);
+    hits.sort((a, b) => { const x = sortKey(a.s), y = sortKey(b.s); return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0); });
+    return { hits };
+  } catch (e) { return { hits: [] }; }
+}
+
 export async function resolve(env, id, fetchImpl) {
   if (!env.IDEAL_KEY) return null;
   const sid = String(id || "");

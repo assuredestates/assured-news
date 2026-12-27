@@ -5527,6 +5527,31 @@ async function suggest(env, q, pc, fetchImpl) {
     return { hits: [] };
   }
 }
+function sortKey(s) {
+  const first = String(s || "").split(",")[0];
+  const m = /(\d+)/.exec(first);
+  return [m ? parseInt(m[1], 10) : 1e9, first.toLowerCase(), String(s || "").toLowerCase()];
+}
+async function listPostcode(env, pc, fetchImpl) {
+  if (!env.IDEAL_KEY) return { hits: [] };
+  const pcode = String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pcode)) return { hits: [], bad: true };
+  const p = new URLSearchParams({ query: pcode, postcode: pcode, limit: "100", context: "GBR" });
+  try {
+    const r = await idealGet(env, "/autocomplete/addresses?" + p.toString(), fetchImpl);
+    if (!r.ok) return { hits: [], status: r.status };
+    const j = await r.json();
+    const seen = /* @__PURE__ */ new Set();
+    const hits = (j && j.result && j.result.hits || []).map((h) => ({ id: String(h.id || ""), s: String(h.suggestion || "") })).filter((h) => h.id && h.s && !seen.has(h.s) && seen.add(h.s)).slice(0, 100);
+    hits.sort((a, b) => {
+      const x = sortKey(a.s), y = sortKey(b.s);
+      return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0);
+    });
+    return { hits };
+  } catch (e) {
+    return { hits: [] };
+  }
+}
 async function resolve(env, id, fetchImpl) {
   if (!env.IDEAL_KEY) return null;
   const sid = String(id || "");
@@ -6735,6 +6760,11 @@ async function handle(request, env, ctx) {
     if (!fromOurSite(request)) return json({ hits: [] }, 403);
     if (!await allowance(request, "find", 400)) return json({ hits: [], limit: true }, 429);
     return json(await suggest(env, q("q"), q("pc")));
+  }
+  if (path === "/ae-data/address/list") {
+    if (!fromOurSite(request)) return json({ hits: [] }, 403);
+    if (!await allowance(request, "list", 200)) return json({ hits: [], limit: true }, 429);
+    return json(await listPostcode(env, q("pc")), 200, 86400);
   }
   if (path === "/ae-data/address/get") {
     if (!fromOurSite(request)) return json({ error: "site" }, 403);
