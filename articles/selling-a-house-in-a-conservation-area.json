@@ -1,0 +1,148 @@
+{
+  "slug": "selling-a-house-in-a-conservation-area",
+  "title": "Selling a house in a conservation area: what changes and what buyers ask",
+  "seo_title": "Selling a house in a conservation area",
+  "description": "What a conservation area means when you sell: the extra planning controls, the rule on trees, the paperwork buyers ask for and how to market the home.",
+  "category": "Selling",
+  "keyword": "selling a house in a conservation area",
+  "summary": "A conservation area is a place the council has designated for its special architectural or historic interest. Homes in one often sell well, because the street is protected from unsympathetic change. The same protection means extra planning controls, and a buyer's solicitor will ask whether past work had the right consent. Here is what that means for your sale.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Being in a conservation area does not stop you selling and is usually a selling point. Check that any work you have done to the outside of the home had the consents it needed, find the paperwork, and say in the listing that the home is in a conservation area."
+        }
+      ]
+    },
+    {
+      "id": "different",
+      "heading": "What is different in a conservation area",
+      "blocks": [
+        {
+          "list": [
+            "Permitted development rights are narrower, so some work that would not need planning permission elsewhere does need it here.",
+            "The council can remove more of those rights with an Article 4 direction, for example for replacement windows, front doors, roof coverings or front walls.",
+            "Demolishing a building, and in some cases a wall or gate, needs planning permission.",
+            "Work to trees needs notice. Government guidance says you must give the council 6 weeks' notice before carrying out work on a tree in a conservation area, unless an exception applies."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "What a buyer's solicitor checks",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Check",
+              "What they look for"
+            ],
+            "rows": [
+              [
+                "Local authority search",
+                "Confirms the conservation area and any Article 4 direction"
+              ],
+              [
+                "Planning history",
+                "Permission for extensions, dormers, replacement windows, cladding and satellite dishes"
+              ],
+              [
+                "Trees",
+                "Notice given for felling or heavy pruning"
+              ],
+              [
+                "Building regulations",
+                "Certificates for the work itself, which are separate from planning"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "heading": "If work was done without consent",
+      "blocks": [
+        {
+          "list": [
+            "Tell your solicitor before you market, not when the buyer's enquiries arrive.",
+            "A retrospective planning application or a lawful development certificate may settle it.",
+            "An indemnity policy is sometimes accepted for older work.",
+            "Do not ask the council informally first if you may want insurance, because that can rule the policy out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "heading": "Marketing a conservation area home",
+      "blocks": [
+        {
+          "list": [
+            "Say it is in a conservation area: it is material information and most buyers see it as a plus.",
+            "Show original features such as sash windows, fireplaces, brickwork and tiles in the photos.",
+            "If you have planning permission for an extension that has not been built, include it.",
+            "Check the council's website for the conservation area appraisal, which describes what makes the area special and is useful for the listing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does being in a conservation area affect house value?",
+      "a": "It usually helps. Buyers value the protected character of the street. The trade-off is less freedom to alter the outside of the home, which matters to some buyers more than others."
+    },
+    {
+      "q": "Do I need permission to replace windows in a conservation area?",
+      "a": "It depends on whether the council has made an Article 4 direction covering windows, and on whether the home is a house or a flat. Check with the council's planning team before replacing them."
+    },
+    {
+      "q": "Is a conservation area the same as a listed building?",
+      "a": "No. A conservation area protects the character of an area, mainly the outside of buildings. Listing protects an individual building, inside and out, and needs listed building consent for changes."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a listed building",
+      "href": "/news/selling-a-listed-building"
+    },
+    {
+      "title": "Tree preservation orders when buying or selling",
+      "href": "/news/tree-preservation-orders-when-buying-or-selling"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Historic environment",
+      "url": "https://www.gov.uk/guidance/conserving-and-enhancing-the-historic-environment",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Tree Preservation Orders and trees in conservation areas",
+      "url": "https://www.gov.uk/guidance/tree-preservation-orders-and-trees-in-conservation-areas",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

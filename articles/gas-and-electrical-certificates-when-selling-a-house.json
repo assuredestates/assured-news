@@ -1,0 +1,158 @@
+{
+  "slug": "gas-and-electrical-certificates-when-selling-a-house",
+  "title": "Gas and electrical certificates when selling a house: what sellers do and do not need",
+  "seo_title": "Gas and electrical certificates when selling a house",
+  "description": "Sellers do not need a gas safety certificate or an electrical report to sell a home, but buyers ask for boiler and electrical paperwork. What to have ready.",
+  "category": "Selling",
+  "keyword": "do i need a gas safety certificate to sell my house",
+  "summary": "Landlords must have gas and electrical safety checks done for their tenants, and many sellers assume the same rules apply to them. They do not. You can sell your own home without a gas safety certificate or an electrical report. What the buyer's solicitor will ask for is the paperwork for work that has been done: a new boiler, a rewire, a new consumer unit. Here is what to have ready.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "There is no legal requirement for a seller to provide a gas safety certificate or an electrical installation condition report. You should have the building regulations certificates for any boiler or electrical work done while you owned the home, and a record of boiler servicing if you have one."
+        }
+      ]
+    },
+    {
+      "id": "asked",
+      "heading": "What the buyer's solicitor asks for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Is it required to sell?",
+              "Why it is asked for"
+            ],
+            "rows": [
+              [
+                "Building regulations certificate for a boiler fitted since April 2005",
+                "Not required by law, but expected",
+                "Shows the installation was notified by a Gas Safe registered engineer"
+              ],
+              [
+                "Certificate for notifiable electrical work since January 2005",
+                "Not required by law, but expected",
+                "Shows a rewire, new circuit or new consumer unit met building regulations"
+              ],
+              [
+                "Boiler service record",
+                "No",
+                "Reassures the buyer the boiler has been looked after"
+              ],
+              [
+                "Gas safety certificate (CP12)",
+                "No, unless the home is let",
+                "It is a landlord's duty to tenants, not a seller's duty"
+              ],
+              [
+                "Electrical installation condition report (EICR)",
+                "No, unless the home is let",
+                "A buyer can commission one if they want it"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "heading": "Where the paperwork comes from",
+      "blocks": [
+        {
+          "list": [
+            "GOV.UK says an installer registered with a competent person scheme can self-certify their work and gives you a certificate within 8 weeks of completion.",
+            "For gas work, the certificate is posted to the address after the engineer notifies the installation. A copy can be ordered from Gas Safe Register.",
+            "For electrical work, the certificate comes from the electrician's scheme, such as NICEIC or NAPIT, along with the electrician's own installation certificate.",
+            "If the installer was not in a scheme, the council's building control team should have signed the work off."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "If a certificate is missing",
+      "blocks": [
+        {
+          "list": [
+            "Ask the scheme or the installer for a copy first.",
+            "A regularisation certificate from the council is possible for work that was never signed off.",
+            "An indemnity policy may be accepted instead. Take your solicitor's advice before contacting the council.",
+            "A buyer may ask for a current gas or electrical check at their own cost. You do not have to agree, but refusing can worry a buyer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Put the boiler manual, service record and certificates in one folder for your solicitor.",
+            "If the boiler has not been serviced for years, a service before marketing is cheap reassurance.",
+            "Be accurate on the property information form. Do not say work was certified unless you have the certificate.",
+            "Tell your agent if the home is let, because the landlord rules then apply and the tenant should already have the certificates."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a gas safety certificate to sell my house?",
+      "a": "No. A gas safety certificate is a legal duty for landlords, not for owner-occupiers who are selling. Buyers will ask for the building regulations certificate if the boiler was fitted while you owned the home."
+    },
+    {
+      "q": "Do I need an electrical certificate to sell my house?",
+      "a": "There is no legal requirement to provide an electrical condition report. You should have the building regulations certificate for any notifiable electrical work, such as a rewire or a new consumer unit."
+    },
+    {
+      "q": "Can a buyer insist on a gas or electrical inspection?",
+      "a": "A buyer can ask to have one carried out at their own cost. It is your choice whether to allow it, but most sellers do, because it helps the sale go through."
+    }
+  ],
+  "related": [
+    {
+      "title": "FENSA certificates when selling a house",
+      "href": "/news/fensa-certificates-when-selling-a-house"
+    },
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "The property information form (TA6) explained",
+      "href": "/news/property-information-form-ta6-explained"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Building regulations approval: use a competent person scheme",
+      "url": "https://www.gov.uk/building-regulations-approval/use-a-competent-person-scheme",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Electrical safety: Approved Document P",
+      "url": "https://www.gov.uk/government/publications/electrical-safety-approved-document-p",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}
