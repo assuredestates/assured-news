@@ -11,7 +11,8 @@
 const LB_ON = true;
 const LB_MAP_RE = /^\/(estate-agents|property-auction)-[a-z-]+$/;
 const LB_FEES_CSS = '<style id="lb-fees">@media(max-width:820px){.ws-g{grid-template-columns:minmax(0,1fr)!important}.ws-f,.ws-card{min-width:0;max-width:100%;box-sizing:border-box}.ws-in{min-width:0}.ws-in input{min-width:0;width:100%;box-sizing:border-box}}</style>';
-const LB_TAP_CSS = '<style id="lb-tap">@media(max-width:820px){.hx-cta{padding-top:9px!important;margin-top:11px!important;position:relative}.hx-cta::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px}.vf-link{padding-top:10px!important;padding-bottom:10px!important;margin-top:2px!important;margin-bottom:-10px!important}}</style>';
+const LB_AU_RE = /^\/auctions\/(lots|residential|commercial|results|buying-guide)$/;
+const LB_TAP_CSS = '<style id="lb-tap">@media(max-width:820px){.hx-cta{padding-top:9px!important;margin-top:11px!important;position:relative}.hx-cta::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px}.vf-link{padding-top:10px!important;padding-bottom:10px!important;margin-top:2px!important;margin-bottom:-10px!important}.nw-opts select{font-size:16px!important}a.au-btn.sm[href="/auctions/appraisal"]{min-height:44px;box-sizing:border-box}}</style>';
 const LB_CONTACT_CSS = '<style id="lb-contact">#aec-form>.vf-2m{grid-column:1/-1;margin:0;padding:22px 48px 0}@media(max-width:900px){#aec-form>.vf-2m{padding:16px 20px 0}}</style>';
 const LB_IDS = {
   "/lettings/guides/buy-to-let-limited-company-or-own-name": [['<h2 id="main"><span>The main differences', '<h2 id="main-differences"><span>The main differences'], ['href="#main">The main differences', 'href="#main-differences">The main differences']],
@@ -24,12 +25,12 @@ export default Object.assign({}, LB_PREV, {
     if (!LB_ON || request.method !== "GET" || res.status !== 200) return res;
     try {
       const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
-      const fees = p === "/fees", map = LB_MAP_RE.test(p), contact = p === "/contact", ids = LB_IDS[p], tap = p === "/" || p === "/valuation";
+      const fees = p === "/fees", map = LB_MAP_RE.test(p), contact = p === "/contact", ids = LB_IDS[p], tap = p === "/" || p === "/valuation" || p === "/news" || LB_AU_RE.test(p);
       if (!fees && !map && !contact && !ids && !tap) return res;
       if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
       let h = await res.text();
       if (ids) for (const [a, b] of ids) h = h.split(a).join(b);
-      const add = tap ? (h.includes("hx-cta") || h.includes("vf-link") ? LB_TAP_CSS : "") : fees ? (h.includes("ws-card") ? LB_FEES_CSS : "") : contact ? (h.includes("vf-2m") ? LB_CONTACT_CSS : "") : map && h.includes("acm-m") ? LB_MAP_JS : "";
+      const add = tap ? (h.includes("hx-cta") || h.includes("vf-link") || h.includes("nw-opts") || h.includes("au-btn sm") ? LB_TAP_CSS : "") : fees ? (h.includes("ws-card") ? LB_FEES_CSS : "") : contact ? (h.includes("vf-2m") ? LB_CONTACT_CSS : "") : map && h.includes("acm-m") ? LB_MAP_JS : "";
       const at = h.lastIndexOf("</body>");
       if (add && at >= 0) h = h.slice(0, at) + add + h.slice(at);
       const hd = new Headers(res.headers);
