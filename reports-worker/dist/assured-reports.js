@@ -2226,7 +2226,27 @@ var BY_AREA_GUIDE = {
   worcester: ["worcester", "Worcester"],
   kidderminster: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
   bromsgrove: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
-  redditch: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"]
+  redditch: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  "sutton-coldfield": ["sutton-coldfield", "Sutton Coldfield"],
+  leek: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  biddulph: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  cheadle: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  endon: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  werrington: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  knypersley: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  cheddleton: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  kingsley: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  tean: ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  "blythe-bridge": ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  shifnal: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  broseley: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  ironbridge: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  "much-wenlock": ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  bridgnorth: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  ludlow: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  oswestry: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  "market-drayton": ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+  whitchurch: ["shropshire-market-towns", "Shropshire\u2019s market towns"]
 };
 function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf2(p.latest), name = p.name, path = placeUrl(p.slug), par = p.parent;
