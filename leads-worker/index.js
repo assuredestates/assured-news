@@ -1,6 +1,6 @@
 // assured-leads: wording layer over the main site (lettings fees, "lettings opening soon", search titles).
 // Any failure returns the main site's own page untouched. To undo everything, delete this Worker's routes.
-const VERSION = "2026-12-28.1";
+const VERSION = "2026-12-28.2";
 
 // Finds text whether the page writes ’ and £ as characters or as entities.
 const rx = (s) => new RegExp(
@@ -140,7 +140,7 @@ export function rewrite(path, h, now = Date.now()) {
   if (path.startsWith("/estate-agents-")) {
     const town = (h.match(/<title>(?:Independent estate agents|Estate agents) in ([^:<]+)/) || [])[1];
     if (town) h = head(h, `Estate agents in ${town.replace(/&amp;/g, "&").trim()}: 1.2% fee, no sale no fee`);
-    return swap(h, [["Sales only, no lettings.",
+    return swap(h, [[/Estate agency (?:&middot;|·) sales only/gi, "Estate agency"], ["Sales only, no lettings.",
       `Already on the market? See ${link("/news/why-is-my-house-not-selling", "why a house is not selling")}. Letting instead? ${link("/lettings", "Our lettings service is opening soon")}.`]]);
   }
   if (path.startsWith("/property-auction-"))

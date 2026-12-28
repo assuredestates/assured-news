@@ -9,6 +9,8 @@ preview_urls = false
 routes = [
   { pattern = "assuredestates.co.uk/lettings*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/estate-agents-*", zone_name = "assuredestates.co.uk" },
+  # The reports Worker holds /estate-agents-warwick*, which also catches Warwickshire, so it needs its own route.
+  { pattern = "assuredestates.co.uk/estate-agents-warwickshire", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/property-auction-*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/calculators/*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/landlords-and-investors*", zone_name = "assuredestates.co.uk" },
