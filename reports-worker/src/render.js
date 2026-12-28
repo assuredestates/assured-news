@@ -372,7 +372,9 @@ const goBar = (index, key) => (!index || !index.districts ? "" : `<form class="r
 const OPEN_IDS = new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "other-streets", "more-data", "prices", "towns"]);
 export function foldBody(body) {
   let n = 0;
-  return body.split(/(?=<h2 id=")/).map((part) => {
+  // The calculator is one piece: never cut its box in two at the heading, and never fold it away.
+  return body.split(/(?=<h2 id="(?!rp-net-h"))|(?=<style id="rp-net-css">)/).map((part) => {
+    if (part.startsWith('<style id="rp-net-css">')) { n++; return part; }
     const m = /^<h2 id="([^"]+)">[\s\S]*?<\/h2>/.exec(part);
     if (!m) return part;
     n++;
