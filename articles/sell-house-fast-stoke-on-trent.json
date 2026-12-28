@@ -123,10 +123,52 @@
           "p": "Stoke-on-Trent homes averaged **£150,767** in September 2026, according to the UK House Price Index. That's about half the England average of £293,000, and 0.6% lower than a year earlier. With prices flat, buyers have time to compare, so an optimistic asking price usually means a slow sale."
         },
         {
+          "table": {
+            "head": [
+              "Type of home",
+              "Middle sold price",
+              "Change in a year",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Detached",
+                "£276,000",
+                "Up 4.2%",
+                "445"
+              ],
+              [
+                "Semi-detached",
+                "£172,000",
+                "Up 1.2%",
+                "1,045"
+              ],
+              [
+                "Terraced",
+                "£118,000",
+                "Down 1.7%",
+                "722"
+              ],
+              [
+                "Flat",
+                "£84,000",
+                "Up 9.1%",
+                "82"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The table shows the middle prices of homes sold in Stoke-on-Trent in the 12 months to October 2026, from HM Land Registry's sales records. Semi-detached and terraced homes made up most of the sales, so buyers for those have the most to compare yours with."
+        },
+        {
           "p": "Price from what similar homes on your street have actually sold for, not from what's on the market. An overpriced home can sit unsold and need a price cut later, which costs you time as well as money."
         },
         {
-          "p": "Our [Stoke-on-Trent house prices guide](/guides/stoke-on-trent-house-prices) breaks the figures down, and our [selling costs calculator](/calculators) shows what you'd take home."
+          "p": "Our [Stoke-on-Trent house prices guide](/house-prices/stoke-on-trent) breaks the figures down, and our [selling costs calculator](/calculators) shows what you'd take home."
+        },
+        {
+          "p": "For a quick first figure, use our [instant online valuation](/instant-valuation). Our [Stoke-on-Trent house price report](/house-prices/stoke-on-trent) shows sales on your own street."
         }
       ]
     },
@@ -220,7 +262,7 @@
     },
     {
       "title": "Stoke-on-Trent house prices",
-      "href": "/guides/stoke-on-trent-house-prices"
+      "href": "/house-prices/stoke-on-trent"
     },
     {
       "title": "Property auctions in Stoke-on-Trent",
