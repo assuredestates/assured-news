@@ -1,0 +1,22 @@
+name = "assured-leads"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+# A thin layer over the main site Worker. It changes wording on the pages below and passes everything else through.
+# Roll back by deleting these routes: the main site then answers on its own, exactly as before.
+routes = [
+  { pattern = "assuredestates.co.uk/lettings*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/estate-agents-*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/property-auction-*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/calculators/*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/landlords-and-investors*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/areas*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/faq*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/legal*", zone_name = "assuredestates.co.uk" },
+]
+
+[[services]]
+binding = "SITE"
+service = "site-contact-details"
