@@ -1299,7 +1299,7 @@ function townBox(area) {
   return `<aside class="nw-townbox"><span class="nw-k">More on ${esc(name)}</span><ul>${links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></aside>`;
 }
 __name(townBox, "townBox");
-var MID_ASK = `<aside class="nw-ask"><div><b>What is your home worth today?</b><span>A free instant price range from recent sales near you, then a written valuation within 72 hours of our visit if you want one. Or <a href="/calculators/cost-of-selling-a-house" data-umami-event="News mid-article calculator">work out what you would walk away with</a>.</span></div><a class="nw-btn" href="/instant-valuation" data-umami-event="News mid-article valuation">Get an instant valuation</a></aside>`;
+var MID_ASK = `<aside class="nw-ask"><div><b>What is your home worth today?</b><span>A free instant price range from recent sales near you, then a written valuation within 72 hours of our visit if you want one. Or <a href="/calculators/cost-of-selling-a-house" data-umami-event="News mid-article calculator" style="color:#fff!important;text-decoration:underline">work out what you would walk away with</a>.</span></div><a class="nw-btn" href="/instant-valuation" data-umami-event="News mid-article valuation">Get an instant valuation</a></aside>`;
 var POPULAR = ["interest rates", "stamp duty", "flats", "auction", "landlord register", "probate", "Stoke-on-Trent", "Birmingham"];
 async function allPage(env, req) {
   const url = new URL(req.url), sp = url.searchParams;
