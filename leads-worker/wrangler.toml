@@ -12,6 +12,9 @@ routes = [
   # The reports Worker holds /estate-agents-warwick*, which also catches Warwickshire, so it needs its own route.
   { pattern = "assuredestates.co.uk/estate-agents-warwickshire", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/property-auction-*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/instant-valuation*", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/sitemap.xml", zone_name = "assuredestates.co.uk" },
+  { pattern = "assuredestates.co.uk/guides/stoke-on-trent-house-prices*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/calculators/*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/landlords-and-investors*", zone_name = "assuredestates.co.uk" },
   { pattern = "assuredestates.co.uk/areas*", zone_name = "assuredestates.co.uk" },

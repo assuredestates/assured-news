@@ -1,6 +1,6 @@
 // assured-leads: wording layer over the main site (lettings fees, "lettings opening soon", search titles).
 // Any failure returns the main site's own page untouched. To undo everything, delete this Worker's routes.
-const VERSION = "2026-12-28.3";
+const VERSION = "2026-12-28.4";
 
 // Finds text whether the page writes ’ and £ as characters or as entities.
 const rx = (s) => new RegExp(
@@ -121,7 +121,8 @@ const GUIDES = {
   ]),
   "/lettings/guides/landlord-database-register-rental-property": (h) => head(h, "PRS Landlord Database: How to Register by 14 March 2027",
     "How to register on the private rented sector (PRS) landlord database in the West Midlands region: who must register, what you need, the fee, the fines and a fee calculator."),
-  "/lettings/guides/selling-a-house-with-a-tenant": (h) => head(h, "Selling a House With Tenants: Who Buys and How It Works"),
+  "/lettings/guides/selling-a-house-with-a-tenant": (h) => tenantSale(head(h, "Selling a House With Tenants: Who Buys and How It Works",
+    "How to sell a tenanted property with the tenant in place: the steps, the papers, the notice rules and a worked example. Free written valuation.")),
 };
 
 /* ---------- landlord fee calculator: lettings town pages and the landlord database pages for counties we cover ---------- */
@@ -152,6 +153,73 @@ function rentCalc(path, h) {
 ` + h.slice(at);
 }
 
+/* ---------- pages merged into a stronger page on the same subject ---------- */
+const MERGED = {
+  "/property-auction-stoke-on-trent": "/guides/property-auctions-stoke-on-trent",
+  "/guides/stoke-on-trent-house-prices": "/house-prices/stoke-on-trent",
+};
+
+/* ---------- selling a house with tenants ---------- */
+const tenantSale = (h) => {
+  const cta = (t, p, ev) => `<div class="ts-b"><b>${t}</b><p>${p}</p><a class="aec-b aec-btn" href="/sell#form" data-umami-event="${ev}">Get my free sale valuation</a> <a href="https://wa.me/441218150208" target="_blank" rel="noopener">Or WhatsApp us</a></div>`;
+  const top = `<style>.ts-b{margin:0 0 28px;padding:20px 22px;border:1px solid #E2DDD6;border-top:3px solid #F47B20;background:#fff}.ts-b b{display:block;font-size:20px;line-height:1.3;margin:0 0 6px}.ts-b p{margin:0 0 14px}</style>`
+    + cta("What is your property worth with the tenant in place?", "We give you two figures in writing, with the tenant staying and with the property empty, so you can see which leaves you more. It is free, and we send it within 72 hours of our visit.", "Tenanted sale valuation top");
+  const steps = `<div class="epg-s"><h2 id="steps"><span>How to sell with the tenant in place, step by step</span></h2><ol>
+<li><b>Get both values.</b> Compare the price with the tenant staying against the price empty, less the rent you would lose while you wait.</li>
+<li><b>Put the file together.</b> The tenancy agreement, rent statement, deposit details and safety certificates are what a buyer asks for first.</li>
+<li><b>Speak to the tenant.</b> Tell them before the advert goes live, and agree how viewings will work.</li>
+<li><b>Advertise to investors.</b> Buyers look at the rent, the yield, the condition and how long the tenant has been there.</li>
+<li><b>Agree the details in the contract.</b> Who gets any unpaid rent, what happens to the deposit, and the date the rent changes hands.</li>
+<li><b>Complete and write to the tenant</b> with the new landlord’s name and where to pay the rent.</li></ol></div>
+<div class="epg-s"><h2 id="sums"><span>With the tenant or empty: a worked example</span></h2>
+<p>Say a house lets for £800 a month. Four months’ notice, then two more months empty while it is prepared and advertised, costs two months of rent, or £1,600, plus council tax and bills while nobody lives there. If the tenant does not leave when the notice ends, you would need to go to court, which takes longer and costs more.</p>
+<p>So an empty sale only pays if the higher price is worth more than the lost rent, the bills and the wait. On a well-let terrace in an area where investors buy, it may not be. On a family home on a sought-after street, it often is. <a href="/calculators/cost-of-selling-a-house">Work out what you would walk away with</a> at each price.</p></div>
+`;
+  const q = [["How much notice do I give if I want to sell empty?", "Four months, and the notice cannot end until the tenant has been there for 12 months. After using that ground you cannot let the property again for 12 months."],
+    ["Can I sell several rental properties together?", "Yes. You can sell a portfolio in one sale or one property at a time. We value each one and tell you which route is likely to leave you more."]];
+  const a = h.indexOf('<div class="epg-s"><h2 id="choice"'), b = h.indexOf('<div class="epg-s"><h2 id="papers"'), c = h.indexOf('<div class="epg-s epg-faq"');
+  if (a < 0 || b < a || c < b) return h;
+  const faq = `<div class="epg-s"><h2 id="also"><span>Also asked by landlords who are selling</span></h2>${q.map(([x, y]) => `<h3>${x}</h3><p>${y}</p>`).join("")}</div>`;
+  return h.slice(0, a) + top + h.slice(a, b) + steps + h.slice(b, c) + faq + cta("Ready to find out?", "Tell us the address and the rent, and we will do the rest.", "Tenanted sale valuation end") + h.slice(c);
+};
+
+/* ---------- instant valuation: the price range first, contact details after ---------- */
+// The page's own script stays in charge. One step changes: after the property questions it works the figure out and
+// shows the range, and the details form then opens the full estimate. If the figure cannot be worked out (or the
+// security check has not passed in ten seconds) the visitor carries on exactly as before.
+function rangeFirst(h) {
+  const step = /\$\("iv-teaser"\)\.innerHTML = "We work your estimate out from <b>"[\s\S]*?catch \(x\) \{\s*\} \}, 50\);/g;
+  const found = h.match(step);
+  // The security check starts when the visitor reaches the form, so it has usually passed by the time they press Next.
+  const opts = 'opts("iv-type", "type"); opts("iv-beds", "beds");';
+  if (!found || found.length !== 1 || !h.includes("function figure(cb)") || h.split(opts).length !== 2) return h;
+  const now = `b.disabled = true; b.textContent = "Working out your estimate...";
+      early();
+      figure(function (err) {
+        b.disabled = false; b.textContent = "Next";
+        var e = !err && st.res && st.res.est, f2 = $("iv-2"), h3 = f2.querySelector("h3"), sub = f2.querySelector(".iv-sub");
+        if (e) {
+          $("iv-teaser").innerHTML = '<span class="iv-r0">Your estimate</span><b class="iv-r1">' + gbp(e.lo) + " to " + gbp(e.hi) + "</b>From " + e.n + " " + TL[st.type] + " homes sold within a quarter of a mile of " + esc(pc) + ".";
+          if (h3) h3.textContent = "See the full estimate";
+          if (sub) sub.textContent = "Add your details for the typical price, the nearby sales behind it and what is for sale near you now. We email you a copy too.";
+          $("iv-send").textContent = "Show the full estimate"; track("Instant range shown");
+        } else {
+          $("iv-teaser").innerHTML = "We work your estimate out from <b>" + TL[st.type] + " homes sold within a quarter of a mile</b> of " + esc(pc) + ", and nothing further away.";
+          if (h3) h3.textContent = "Nearly there";
+          if (sub) sub.textContent = "Tell us who it is for. If enough homes like yours have sold nearby, we show your estimate straight away. If not, we work your valuation out by hand within 72 hours.";
+          $("iv-send").textContent = "Show my estimate";
+        }
+        step(2); try { history.pushState({ aeIv: 2 }, ""); } catch (x) {}
+        if (!e) setTimeout(function () { try { $("iv-name").focus({ preventScroll: true }); } catch (x) {} }, 50);
+      });`;
+  h = h.replace(step, () => now).replace(opts, () => opts + `
+  function early() { var tb = $("iv-ts"); if (tb && st.w == null && tb.parentNode === $("iv-2")) $("iv-1").parentNode.insertBefore(tb, $("iv-1")); ts(); }
+  $("iv-1").addEventListener("focusin", early, { once: true }); $("iv-1").addEventListener("click", early, { once: true });`);
+  h = swap(h, [["We ask for your name, phone number and email before we show the figure. Then book a free valuation visit for a figure you can rely on.",
+    "You see a price range first, with no contact details needed. Add your details if you want the full estimate, then book a free valuation visit for a figure you can rely on."]]);
+  return h.replace("</head>", () => `<style>.iv-r0{display:block;font-size:14px;font-weight:600}.iv-r1{display:block;font-size:30px;line-height:1.25;margin:2px 0 4px}#iv #iv-ts:not(:empty){margin:0 0 12px}</style></head>`);
+}
+
 /* ---------- calculators ---------- */
 const CALC = {
   "/calculators/cost-of-selling-a-house": ["Cost of Selling a House Calculator UK: Fees and Net Cash", ""],
@@ -160,6 +228,7 @@ const CALC = {
 
 export function rewrite(path, h, now = Date.now()) {
   if (path === "/lettings") return lettings(h);
+  if (path === "/instant-valuation") return rangeFirst(h);
   if (RENT_PAGES.test(path)) h = rentCalc(path, h);
   if (GUIDES[path]) return GUIDES[path](h);
   if (path.startsWith("/lettings/guides/landlord-database-"))
@@ -185,8 +254,16 @@ export function rewrite(path, h, now = Date.now()) {
 
 export default {
   async fetch(request, env, ctx) {
+    const at = new URL(request.url), here = at.pathname.replace(/(.)\/$/, "$1");
+    if (Object.hasOwn(MERGED, here) && (request.method === "GET" || request.method === "HEAD"))
+      return new Response(null, { status: 301, headers: { location: MERGED[here] + at.search, "cache-control": "public, max-age=3600" } });
     if (request.method !== "GET") return env.SITE.fetch(request);
     const res = await env.SITE.fetch(request);
+    if (here === "/sitemap.xml" && res.status === 200) {
+      const xml = await res.text(), h2 = new Headers(res.headers);
+      for (const k of ["content-length", "content-encoding", "etag"]) h2.delete(k);
+      return new Response(xml.replace(/\s*<url>\s*<loc>https:\/\/assuredestates\.co\.uk([^<]*)<\/loc>[\s\S]*?<\/url>/g, (all, u) => (Object.hasOwn(MERGED, u) ? "" : all)), { status: 200, headers: h2 });
+    }
     if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
     const before = await res.text();
     const headers = new Headers(res.headers);
