@@ -1061,7 +1061,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     top: plainBox(t, name, index.towns, "towns and counties", coreLive(t, index, opt.live), month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
       mapBox(opt.mapKey, `${name}, UK`, name),
     next: nextTown ? { area: [townUrl(nextTown.slug), "Nearby", `${nextTown.name} house prices`, nextTown.slug] } : undefined,
-    body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
+    body: typeSection(t, name) + netCalc(`${t.county ? "across" : "in"} ${esc(name)}`, t.med) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") +
       faqHtml(faq) + ldSec + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
@@ -1164,7 +1164,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
       (few ? `<p class="rp-note">Only ${num(d.n)} homes sold in ${D} in the year, so the figures here move with the mix of homes sold as well as with prices.</p>` : "") +
       mapBox(opt.mapKey, `${D}, ${inTown ? d.town_name + ", " : ""}UK`, D),
     next: { area: [townUrl(d.town), inTown ? "The whole area" : "Nearby", `${d.town_name} house prices`, d.town] },
-    body: typeSection(d, D) + chartSection(d, D) + cmpSec + nowSec + streetSec + (local ? local.html : "") + recentSection(d, {}, D) +
+    body: typeSection(d, D) + netCalc(`in ${D}`, d.med) + chartSection(d, D) + cmpSec + nowSec + streetSec + (local ? local.html : "") + recentSection(d, {}, D) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + faqHtml(faq) + near + sourceNote(d.built),
     toc, cta: [`Selling in ${D}?`, "Start with a free valuation and our recommendation."],
@@ -1271,7 +1271,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
       `<div><b>${gbpK(s.lo)} to ${gbpK(s.hi)}</b><span>lowest and highest sale in those two years</span></div></div>` +
       `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="${distUrl(D)}">All ${D} house prices</a></div>` +
       mapBox(opt.mapKey, `${S}, ${s.pc || D}, UK`, S, s),
-    body: salesSec + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
+    body: salesSec + netCalc(`on ${esc(S)}`, s.med) + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
     toc, cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."],
   });
   // Thin street pages (fewer than STREET_MIN sales in two years) stay open to visitors but are kept out of Google.
@@ -1442,6 +1442,34 @@ function feeChart(name, M, rows) {
 // ---------- sell my house fast in <town>: /sell-my-house-fast-<town> ----------
 // The honest version of a "sell fast" page: the three real routes, how quickly homes are going under offer in each
 // postcode today (opt.live, when we hold it), and what speeds a sale up. No fee figures and no promise of a time.
+// ---------- "What would you walk away with?" (28 Dec 2026) ----------
+// A short selling-costs calculator, set to the area's middle sold price. The same sums and starting figures as
+// /calculators/cost-of-selling-a-house: our 1.2% fee, a solicitor estimate of 1,200, and the mortgage left to pay.
+const NET_CSS = `<style id="rp-net-css">
+.rp .rp-net{margin:28px 0;padding:20px;background:#fff;border:1px solid #D8DDE2;border-top:3px solid #F47B20}
+.rp .rp-net h2{margin:0 0 4px;font-size:25px;line-height:1.2}
+.rp .rp-net>p{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.rp-net-f{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rp-net-f label{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.rp-net-f input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid #8A939C;border-radius:0;font:inherit;font-size:17px;background:#fff;color:#1E2328}
+.rp-net-r{margin:14px 0;padding:14px 16px;background:#F4F6F7}
+.rp-net-r span{display:block;font-size:15px}.rp-net-r b{display:block;font-size:32px;line-height:1.2;color:#1E2328}
+.rp .rp-net .rp-note{margin:10px 0 0}
+@media(max-width:600px){.rp-net-f{grid-template-columns:1fr}.rp .rp-net{padding:16px 14px}}
+</style>`;
+const NET_JS = `<script>(function(){var b=document.getElementById("rp-net");if(!b)return;var q=function(i){return document.getElementById(i)},v=function(i){return Math.max(0,parseFloat(q(i).value.replace(/[^0-9.]/g,""))||0)},g=function(n){return (n<0?"-":"")+"\u00a3"+Math.abs(Math.round(n)).toLocaleString("en-GB")};function d(){var p=v("rp-net-p"),f=p*0.012,n=p-f-v("rp-net-s")-v("rp-net-m");q("rp-net-o").textContent=g(n);q("rp-net-e").textContent="Our fee would be "+g(f)+", paid only when your home sells."}b.addEventListener("input",d);d()})();</script>`;
+function netCalc(where, med) {
+  if (!(med > 0)) return "";
+  const p = Math.round(med / 1000) * 1000, fee = p * 0.012;
+  const box = (id, label, val) => `<label for="${id}">${label}<input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${num(val)}"></label>`;
+  return NET_CSS + `<section class="rp-net" id="rp-net" aria-labelledby="rp-net-h"><h2 id="rp-net-h">What would you walk away with?</h2>
+<p>We have started with the middle price ${where}. Change it to the price you hope for.</p>
+<div class="rp-net-f">${box("rp-net-p", "Sale price (\u00a3)", p)}${box("rp-net-m", "Mortgage to pay off (\u00a3)", 0)}${box("rp-net-s", "Solicitor, estimate (\u00a3)", 1200)}</div>
+<div class="rp-net-r" aria-live="polite"><span>You could walk away with about</span><b id="rp-net-o">${gbp(Math.round(p - fee - 1200))}</b><span id="rp-net-e">Our fee would be ${gbp(Math.round(fee))}, paid only when your home sells.</span></div>
+<div class="rp-cta"><a class="btn" href="/sell#form" data-umami-event="Walk away calculator valuation">Get my free valuation</a><a class="btn rp-ghost" href="/calculators/cost-of-selling-a-house">Open the full calculator</a></div>
+<p class="rp-note">A guide, not a quote, and before any capital gains tax, which does not usually apply to your own home.</p></section>` + NET_JS;
+}
+
 // ---------- estate agent fees in a town: our fee and the usual alternatives, worked out on local sold prices ----------
 // The comparison ranges are the ones the site already publishes (/guides/estate-agent-fees-solihull-compared).
 export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
@@ -1542,7 +1570,7 @@ export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = 
     lede: `Our fee is 1.2% including VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))}. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
     top: `<div class="rp-cta"><a class="btn" href="${valUrl(t.slug)}">Get a free valuation</a><a class="btn rp-ghost" href="/fees">See all our fees</a></div>`,
-    body: cmp + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
+    body: cmp + netCalc(esc(inName), M) + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
     toc: [["compare", "Costs compared"], ...(byType ? [["by-type", "Our fee by type of home"]] : []), ...(byArea ? [["by-area", "Fees by postcode"]] : []), ...(recent ? [["recent", "Recent sales"]] : []), ["included", "What is included"], ["faq", "Questions people ask"]],
     cta: [`Selling ${inName}?`, "Start with a free valuation and a fee you know in advance."],
   }).replace('class="px-hero px-k-rep"><!--px-photo:fees:top-->', () => (ph ? 'class="px-hero px-k-rep">' + pxStatic(ph[0], esc(ph[1]), ph[2]) : 'class="px-hero px-k-rep px-nop">'));
@@ -1629,7 +1657,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
     lede: `There are three real ways to sell a house fast ${esc(inName)}: auction, an estate agent who prices it right, or a cash buyer. Each trades speed against price differently, so here is what each one gives you, and how quickly homes are selling here now.`,
     meta: metaLine(t.built, t.latest),
     top: ways,
-    body: speed + worth + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
+    body: speed + worth + netCalc(esc(inName), t.med) + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
     toc, cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and our recommendation on the fastest route."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
@@ -1951,7 +1979,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     lede: `We sell homes ${county ? "across" : "in"} ${esc(inName)} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + (county ? "" : mapBox(opt.mapKey, `${p.full}, UK`, name)),
-    body: sell + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
+    body: sell + netCalc(`${county ? "across" : "in"} ${esc(inName)}`, p.med) + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
     toc, cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: p.built }) };
@@ -2005,7 +2033,8 @@ export function auctionPlacePage(p, index, base = "https://assuredestates.co.uk"
 <li><b>Inherited homes.</b> Executors get a fixed timetable and a committed buyer. Read about <a href="/probate-property-auction">probate property auctions</a>.</li>
 <li><b>Land, plots and mixed-use.</b> Property that is hard to value can find its price in open bidding${county || p.slug === "shropshire" ? `, and we also sell <a href="/farms-and-land">farms, land and smallholdings</a>` : ""}.</li>
 </ul>
-<p>Not every home suits auction. A well-presented family home with mortgage buyers will often sell for more on the open market, through our <a href="${placeUrl(p.slug)}">estate agency ${inW}</a>. ${g("is-auction-right-for-my-property", "Is auction right for your property?")}</p>`;
+<p>Not every home suits auction. A well-presented family home with mortgage buyers will often sell for more on the open market, through our <a href="${placeUrl(p.slug)}">estate agency ${inW}</a>. ${g("is-auction-right-for-my-property", "Is auction right for your property?")}</p>
+<div class="rp-cta"><a class="btn rp-ghost" href="/calculators/auction-or-estate-agent">Calculate which route leaves you more</a></div>`;
 
   const others = Object.entries(AUCTION_NAMES).filter(([s2]) => s2 !== p.slug && ((p.slug === "worcestershire" || p.parent.slug === "worcestershire") ? ["worcester", "kidderminster", "redditch", "bromsgrove", "worcestershire"].includes(s2) : ["shrewsbury", "telford", "shropshire"].includes(s2)));
   const near = `<h2 id="nearby">Auctions nearby</h2><div class="rp-ch">` + others.map(([s2, n]) => `<a href="${placeAuctionUrl(s2)}">Property auctions in ${esc(n)}</a>`).join("") +
