@@ -25,7 +25,7 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, siteMapPage, editorialPage, TYPE_ROOT, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { MERGED, hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, siteMapPage, editorialPage, TYPE_ROOT, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
@@ -336,6 +336,7 @@ export default {
     if (!mine) return pass();
 
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (Object.hasOwn(MERGED, p) && (req.method === "GET" || req.method === "HEAD")) return redirect(MERGED[p] + url.search);
     if (p === "/house-prices/fu/add") return fu.add(env, req);
     if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
     if (p === "/track-my-home/save") return tk.save(env, req);
