@@ -404,3 +404,12 @@ test("Worcestershire and Shropshire reports use their own photos and never link 
   assert.ok(p.main.includes('href="/estate-agents-worcester"') && p.main.includes('href="/property-auction-worcester"'));
   assert.ok(index.places.some((x) => x.slug === "worcester" && x.ap), "the page it links to exists");
 });
+
+test("the walk-away calculator is never folded or cut in two", async () => {
+  const { foldBody } = await import("../src/render.js");
+  const calc = '<style id="rp-net-css"></style><section class="rp-net" id="rp-net"><h2 id="rp-net-h">Walk away</h2><input id="rp-net-p"></section><p>after</p>';
+  const out = foldBody('<h2 id="a">A</h2>1<h2 id="b">B</h2>2<h2 id="c">C</h2>3' + calc + '<h2 id="d">D</h2>4');
+  assert.ok(out.includes(calc));
+  assert.equal((out.match(/<details/g) || []).length, 2);
+  assert.ok(out.indexOf("</details>") < out.indexOf('<section class="rp-net"'));
+});
