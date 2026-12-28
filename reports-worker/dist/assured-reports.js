@@ -554,6 +554,13 @@ var dSort = (a, b) => a.d.replace(/\d+/, "").localeCompare(b.d.replace(/\d+/, ""
 var list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 var townUrl = (slug) => "/house-prices/" + slug;
 var distUrl = (d) => "/house-prices/" + d.toLowerCase();
+var MERGED = {
+  "/house-valuation-wolverhampton": "/news/house-valuation-wolverhampton",
+  "/sell-my-house-fast-stoke-on-trent": "/news/sell-house-fast-stoke-on-trent",
+  "/property-auction-stoke-on-trent": "/guides/property-auctions-stoke-on-trent",
+  "/guides/stoke-on-trent-house-prices": "/house-prices/stoke-on-trent"
+};
+var mergedLinks = (h) => h.replace(/href="(\/[a-z0-9\/-]+)"/g, (all, u) => Object.hasOwn(MERGED, u) ? `href="${MERGED[u]}"` : all);
 var valUrl = (slug) => "/house-valuation-" + slug;
 var fastUrl = (slug) => "/sell-my-house-fast-" + slug;
 var feesUrl = (slug) => "/estate-agent-fees-" + slug;
@@ -2481,31 +2488,42 @@ function probatePage(index, base = "https://assuredestates.co.uk") {
 <p><b>For less than the probate value.</b> If the property is sold within four years of the death for less than the probate value, the executors may be able to claim relief so that inheritance tax is worked out on the lower sale price.</p>
 <p>This is why a realistic figure matters more than a low one.</p>
 
-<h2 id="selling">Selling an inherited property</h2>
-<p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
+<h2 id="selling">Selling a probate house, step by step</h2>
+<p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. GOV.UK says probate usually arrives within 12 weeks of applying, and longer if more information is needed, so the two jobs can run side by side.</p>
+<ol><li><b>Make the house safe.</b> Tell the insurer it is empty, turn off or drain the water in winter, and redirect the post. Many policies change or stop once a home has been empty for 30 to 60 days.</li>
+<li><b>Get the value at the date of death</b> for the probate application, and today's asking price for the sale. They can be different, and we give you both.</li>
+<li><b>Apply for probate.</b> Choose the solicitor for the sale at the same time, so the papers are ready when a buyer is found.</li>
+<li><b>Agree the plan with the family.</b> Everyone named as an executor on the grant needs to agree to the sale and sign.</li>
+<li><b>Go on the market.</b> We say that the home is a probate sale and where the application has got to, so buyers know what to expect. You do not need to clear the house first.</li>
+<li><b>Complete once the grant is issued.</b> The money goes to the estate, and the executors settle any debts before sharing it out.</li></ol>
+${table("Open market or auction for a probate house", th("Question") + th("Open market") + th("Auction"), [["Who it suits", "A home in fair condition, where the best price matters most", "A home needing work, or a family that wants a fixed date"], ["When the buyer is committed", "At exchange of contracts, usually some months after the offer", "When bidding ends, in a traditional auction"], ["What you pay us", "1.2%, only when it sells", "See our fees page"], ["Available", "Now", "Our first online auction is around mid 2027"]].map((r) => `<tr><td class="rp-s">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(""))}
+<p>Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
+${netCalc("across Staffordshire", (index.towns.find((t) => t.slug === "staffordshire") || {}).med)}
 <p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our first online auction is around mid 2027. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     ["How much does a probate valuation cost?", "Ours is free, and there is no obligation to sell through us. A formal valuation by a RICS registered valuer is charged for by the valuer."],
     ["Is an estate agent's valuation accepted for probate?", "For an estate where no inheritance tax is due it is commonly used. Where tax is due, or the estate is close to a threshold, HMRC may check the figure with the Valuation Office Agency, so a valuation by a RICS registered valuer is the safer choice."],
     ["What date is the property valued at?", "The date of death, even if the valuation is carried out months later. We use sold prices from around that date and the condition of the home as it was then."],
     ["Can a property be sold before probate is granted?", "It can be put on the market and a sale agreed, but the sale cannot complete until the grant of probate has been issued."],
+    ["How long does it take to sell a probate house?", "Finding a buyer can start straight away. The sale completes once probate has been granted, which GOV.UK says is usually within 12 weeks of applying, and the buyer's legal work is done. Many probate sales take several months from start to finish."],
+    ["Do all the executors have to agree to sell?", "The executors named on the grant act together, so in practice all of them need to agree and sign. Ask the estate's solicitor what to do if one of them cannot act."],
     ["When does inheritance tax have to be paid?", "By the end of the sixth month after the person died. Interest is charged after that."],
     ["Which areas do you cover?", "Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Wolverhampton, Solihull and Coventry."]
   ];
-  const h1 = "Probate valuation of a house or flat";
-  const title = "Probate valuation of a house: free and in writing";
-  const desc = "A free written probate valuation for executors in Staffordshire and the Midlands: the open market value at the date of death.";
+  const h1 = "Probate valuation and selling a probate house";
+  const title = "Probate House Valuation and Sale: Free, in Writing";
+  const desc = "A free written probate valuation for executors in Staffordshire and the Midlands, and help selling the house: the steps, the timing and what you would keep.";
   const crumbs2 = [["Home", "/"], ["Sell", "/sell"], ["Probate valuation", path]];
   const near = `<h2 id="nearby">More for executors</h2><div class="rp-ch"><a href="/probate-property-auction">Probate property auctions</a><a href="/guides/inheriting-with-siblings">Inheriting with siblings</a><a href="/guides/cost-of-holding-an-empty-property">The cost of an empty property</a><a href="/instant-valuation">Instant online estimate</a></div>`;
   const main = frame({
     index,
     crumbs: crumbs2,
     h1,
-    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead.",
+    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead. If you then decide to sell, we handle the house sale from clearing to completion.",
     meta: [`<b>Updated:</b> ${builtMonth(built)}`, "England and Wales", "Free, no obligation"],
     top: steps,
     body: body + faqHtml(faq) + near + `<p class="rp-note">General information for England and Wales, not legal or tax advice. Inheritance tax thresholds are from GOV.UK and were checked in ${builtMonth(built)}.</p>`,
-    toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling an inherited property"], ["faq", "Questions people ask"]],
+    toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling a probate house"], ["faq", "Questions people ask"]],
     cta: ["Need a probate valuation?", "Free and in writing, with our view on the best way to sell."]
   });
   return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs2, faq, { h1, desc: clip(desc, 158), built }) };
@@ -2803,7 +2821,7 @@ function sitemapXml(index, base = "https://assuredestates.co.uk", streets = {}, 
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-` + urls.map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `
+` + urls.filter(([u]) => !Object.hasOwn(MERGED, u)).map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `
 </urlset>
 `;
 }
@@ -2833,7 +2851,7 @@ function merge(shell2, page2, base = "https://assuredestates.co.uk") {
   const main = card ? page2.main.replace('<aside class="side">', '<aside class="side gf-side">').replace(/<div class="box" data-rp-form>[\s\S]*?<\/div>/, () => card) : page2.main;
   tail = tail.replace(/<template id="px-feed">[\s\S]*?<\/template>/, "");
   const skipTag = /<a\b[^>]*\bclass="po2-skip"[^>]*>/.exec(head3), skipTo = skipTag ? /\bhref="#([A-Za-z][\w-]*)"/.exec(skipTag[0]) : null;
-  return head3 + `<main${skipTo ? ` tabindex="-1" id="${skipTo[1]}"` : ""}>${pxFill(main, pxFeedOf(shell2))}</main>` + tail;
+  return head3 + `<main${skipTo ? ` tabindex="-1" id="${skipTo[1]}"` : ""}>${mergedLinks(pxFill(main, pxFeedOf(shell2)))}</main>` + tail;
 }
 var FORM_SMALL = 'We use these details to arrange your valuation and contact you about it. See our <a href="/privacy">privacy notice</a>.';
 var FORM_SMALL_OTHER = 'We use these details to contact you about your enquiry. See our <a href="/privacy">privacy notice</a>.';
@@ -4820,6 +4838,7 @@ var index_default = {
     const pass = () => env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 });
     if (!mine) return pass();
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (Object.hasOwn(MERGED, p) && (req.method === "GET" || req.method === "HEAD")) return redirect(MERGED[p] + url.search);
     if (p === "/house-prices/fu/add") return add(env, req);
     if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
     if (p === "/track-my-home/save") return save(env, req);
