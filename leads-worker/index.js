@@ -1,6 +1,6 @@
 // assured-leads: wording layer over the main site (lettings fees, "lettings opening soon", search titles).
 // Any failure returns the main site's own page untouched. To undo everything, delete this Worker's routes.
-const VERSION = "2026-12-28.2";
+const VERSION = "2026-12-28.3";
 
 // Finds text whether the page writes ’ and £ as characters or as entities.
 const rx = (s) => new RegExp(
@@ -124,6 +124,34 @@ const GUIDES = {
   "/lettings/guides/selling-a-house-with-a-tenant": (h) => head(h, "Selling a House With Tenants: Who Buys and How It Works"),
 };
 
+/* ---------- landlord fee calculator: lettings town pages and the landlord database pages for counties we cover ---------- */
+const RENT_PAGES = /^\/lettings\/(letting-agents-[a-z-]+|guides\/landlord-database-(staffordshire|west-midlands|warwickshire|worcestershire|shropshire))$/;
+function rentCalc(path, h) {
+  const at = h.lastIndexOf('<section class="aec-w"><div class="aec-band">');
+  if (at < 0) return h;
+  // Town pages start at the area's own average rent. County pages list several councils, so they start at a round figure.
+  const m = path.includes("letting-agents-") && h.match(/average private rent(?:(?!<\/p>)[\s\S]){0,160}?(?:£|&pound;)([\d,]+) a month/);
+  const avg = m ? +m[1].replace(/,/g, "") : 0, rent = Math.min(2500, Math.max(400, Math.round((avg || 850) / 25) * 25));
+  const gbp = (v) => "£" + Math.round(v).toLocaleString("en-GB"), fee = Math.max(60, rent * 0.12);
+  return h.slice(0, at) + `<section class="aec-w"><style>
+.rf{padding:26px 28px;border:1px solid #E2DDD6;border-top:3px solid #F47B20;background:#fff}
+.rf h2{margin:0 0 6px}.rf p{margin:0 0 16px;line-height:1.55}
+.rf-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}.rf-t output{font-size:28px}
+.rf input{display:block;width:100%;height:44px;margin:4px 0 14px;accent-color:#F47B20}
+.rf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}.rf-g div{padding:14px 16px;background:#FBF7F2}
+.rf-g b{display:block;font-size:26px;line-height:1.2}.rf-g span{font-size:15px}
+@media(max-width:640px){.rf{padding:20px 16px}.rf-g{grid-template-columns:1fr}}
+</style><div class="rf" id="rf"><h2>What would full management cost you?</h2>
+<p>${avg ? "We have started near the average rent for this area. " : ""}Slide to your own rent to see our fee and what you would keep.</p>
+<div class="rf-t"><label for="rf-r">Monthly rent</label><output id="rf-o" for="rf-r">${gbp(rent)}</output></div>
+<input type="range" id="rf-r" min="400" max="2500" step="25" value="${rent}">
+<div class="rf-g" aria-live="polite"><div><b id="rf-f">${gbp(fee)}</b><span>our fee a month, 12% of the rent</span></div><div><b id="rf-1">${gbp(rent * 12 - fee * 12 - 300)}</b><span>you keep in the first year, after the £300 set-up</span></div><div><b id="rf-2">${gbp(rent * 12 - fee * 12)}</b><span>you keep each year after that</span></div></div>
+<div class="aec-cta"><a class="aec-b aec-btn" href="/lettings#interest" data-umami-event="Landlord fee calculator register">Register your interest</a> <a href="/lettings#fees">See every fee</a></div>
+<p style="margin:14px 0 0;font-size:15px">A guide, not a quote, with the property let all year. Our lettings service is opening soon. The minimum fee is £60 a month.</p></div>
+<script>(function(){var q=function(i){return document.getElementById(i)},r=q("rf-r");if(!r)return;var g=function(v){return "\\u00a3"+Math.round(v).toLocaleString("en-GB")};r.addEventListener("input",function(){var v=+r.value,f=Math.max(60,v*0.12);q("rf-o").textContent=g(v);q("rf-f").textContent=g(f);q("rf-1").textContent=g(v*12-f*12-300);q("rf-2").textContent=g(v*12-f*12)})})();</script></section>
+` + h.slice(at);
+}
+
 /* ---------- calculators ---------- */
 const CALC = {
   "/calculators/cost-of-selling-a-house": ["Cost of Selling a House Calculator UK: Fees and Net Cash", ""],
@@ -132,6 +160,7 @@ const CALC = {
 
 export function rewrite(path, h, now = Date.now()) {
   if (path === "/lettings") return lettings(h);
+  if (RENT_PAGES.test(path)) h = rentCalc(path, h);
   if (GUIDES[path]) return GUIDES[path](h);
   if (path.startsWith("/lettings/guides/landlord-database-"))
     // Each region opens on its own date, so the wording turns itself over on the day.
