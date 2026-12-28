@@ -735,7 +735,7 @@ function marketNow(s, D, intro, sold) {
       table(`Asking rents in ${D} by number of bedrooms`, th("Bedrooms") + th("Middle asking rent a month", "rp-n") + th("Homes advertised", "rp-n"),
         s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join(""));
   }
-  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " We sell homes and do not let or manage them, so these rents are a guide for buyers, not a service we offer." : ""}</p>`;
+  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " These rents are a guide only. Our own lettings service is opening soon." : ""}</p>`;
   h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals and change every day.${s.ask != null && s.fs != null ? " The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale." : ""}` +
     (s.sqf != null ? ` Price per square foot is from ${num(s.sqn)} Land Registry sales${s.sqm ? ` in the last ${s.sqm} months` : ""}, matched to the floor areas on energy certificates.` : "") + ` We refresh these figures about once a month.</p>`;
   return h;
@@ -1298,7 +1298,7 @@ export function investFragment(t, index, live = {}) {
 <p>For investors weighing up an auction lot: the middle asking price, the middle asking rent and the typical gross yield in ${all.length > TOP ? `the ${TOP} ${esc(name)} postcodes with the highest yields` : `each ${esc(name)} postcode`}.</p>
 <div class="gi-sc" role="region" tabindex="0" aria-label="Rents and yields in ${esc(name)} by postcode"><table><thead><tr><th scope="col">Postcode</th><th scope="col" class="gi-h">Area</th><th scope="col" class="gi-n">Middle asking price</th><th scope="col" class="gi-n">Middle rent a month</th><th scope="col" class="gi-n">Gross yield</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
 <p>${best.d} (${esc(best.name)}) has the highest typical gross yield, at ${live[best.d].y.toFixed(1)}%. Gross yield is a year's rent as a share of the price, before costs, empty months and tax. Test a lot with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a> and add up the <a href="/calculators/auction-buying-costs">costs of buying at auction</a>. Sold prices street by street are in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>
-<p class="gi-note">Asking prices and rents are gathered from the main property portals and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
+<p class="gi-note">Asking prices and rents are gathered from the main property portals and refreshed about once a month. They are a guide, not advice. We sell property, and our lettings service is opening soon.</p></section>`;
 }
 
 // ---------- hub ----------
@@ -1857,7 +1857,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
 <li><b>Call or WhatsApp, whichever suits you.</b> <a href="tel:+441218150208">Call 0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</li>
 </ul>
-<p>We sell homes and do not do lettings. Read <a href="/our-promise">our 12 promises to sellers</a>${county
+<p>We sell homes now, and our lettings service is opening soon. Read <a href="/our-promise">our 12 promises to sellers</a>${county
     ? (tlinks.length ? `, or see our pages for ${list(tlinks.map((t) => `<a href="/estate-agents-${t[0]}">${esc(t[1])}</a>`))}` : "")
     : `, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>`}.</p>`;
 
@@ -1947,7 +1947,7 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
   toc.push(["latest", "Latest sales"], ["worth", "Free house valuation"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only", img: p.photo },
+    crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency", img: p.photo },
     lede: `We sell homes ${county ? "across" : "in"} ${esc(inName)} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
     top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + (county ? "" : mapBox(opt.mapKey, `${p.full}, UK`, name)),
@@ -2481,7 +2481,7 @@ export function typePage(slug, tt, base = "https://assuredestates.co.uk") {
 <li><b>Land and development sites.</b> ${tyG("selling-land-without-planning", "Selling land without planning")}, ${tyG("selling-a-development-site-with-planning", "selling a site with planning")} and <a href="/farms-and-land">farms, land and smallholdings</a>.</li>
 <li><b>Commercial property.</b> <a href="/commercial">Selling commercial property with us</a>.</li>
 </ul>`;
-    const faq = [["Do you sell every kind of home?", "We sell houses, flats, bungalows, period homes, homes bought new, mixed-use property, land and commercial property across Staffordshire and the Midlands. We do not do lettings yet."],
+    const faq = [["Do you sell every kind of home?", "We sell houses, flats, bungalows, period homes, homes bought new, mixed-use property, land and commercial property across Staffordshire and the Midlands. Our lettings service is opening soon."],
       ["Is auction better for unusual property?", "Sometimes. Auction suits property that is hard to value or hard to mortgage, such as a home that needs work, a short lease flat or a mixed-use building. We value for both routes and tell you which suits it."],
       ["Does the fee change with the kind of property?", "Our fee for homes is 1.2% of the sale price including VAT, no sale no fee. Commercial property has its own published fee. See our fees page."]];
     return tyPage({ path: TYPE_ROOT, h1: "Selling by property type", title: "Selling by Property Type: Bungalows, Listed, New-Build", crumbs: crumbs.slice(0, 2).concat([["By property type", TYPE_ROOT]]),
