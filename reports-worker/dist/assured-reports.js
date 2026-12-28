@@ -887,7 +887,11 @@ var goBar = (index, key) => !index || !index.districts ? "" : `<form class="rp-g
 var OPEN_IDS = /* @__PURE__ */ new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "other-streets", "more-data", "prices", "towns"]);
 function foldBody(body) {
   let n = 0;
-  return body.split(/(?=<h2 id=")/).map((part) => {
+  return body.split(/(?=<h2 id="(?!rp-net-h"))|(?=<style id="rp-net-css">)/).map((part) => {
+    if (part.startsWith('<style id="rp-net-css">')) {
+      n++;
+      return part;
+    }
     const m = /^<h2 id="([^"]+)">[\s\S]*?<\/h2>/.exec(part);
     if (!m) return part;
     n++;
