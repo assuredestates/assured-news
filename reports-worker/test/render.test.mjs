@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, editorialPage, siteMapPage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
+import { MERGED, hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, editorialPage, siteMapPage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, sitemapXml, merge, esc, gbp, pxKey, agentsUrl } from "../src/render.js";
 import * as R from "../src/render.js";
 import worker from "../src/index.js";
 import { CHARTS_V2 } from "../src/charts2.js";
@@ -179,8 +179,9 @@ test("the hub opens with a price chart and town cards, with the postcodes in one
 
 test("sitemap lists every report once", () => {
   const xml = sitemapXml(index, undefined, streets);
-  assert.equal((xml.match(/<loc>/g) || []).length, pages.length);
-  for (const p of pages) assert.ok(xml.includes(`<loc>https://assuredestates.co.uk${p.path}</loc>`));
+  const live = pages.filter((p) => !Object.hasOwn(MERGED, p.path));   // pages merged into another are left out
+  assert.equal((xml.match(/<loc>/g) || []).length, live.length); assert.equal(pages.length - live.length, 2);
+  for (const p of live) assert.ok(xml.includes(`<loc>https://assuredestates.co.uk${p.path}</loc>`));
   assert.ok(xml.includes(`<lastmod>${index.built}</lastmod>`));
 });
 
@@ -212,13 +213,15 @@ test("worker serves the reports and leaves everything else to the main site", as
     assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/house-prices/st4");
     r = await get("/house-prices/st4/");
     assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/house-prices/st4");
+    r = await get("/house-valuation-wolverhampton?x=1");
+    assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/news/house-valuation-wolverhampton?x=1");
     r = await get("/house-prices");
     assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/market-reports");
     r = await get("/house-prices/zz99");
     assert.equal(r.status, 404); assert.equal(r.headers.get("x-robots-tag"), "noindex");
     r = await get("/house-prices/sitemap.xml");
     assert.equal(r.status, 200); const thinN = Object.values(read("street/thin.json")).reduce((a, v) => a + v.length, 0);
-    assert.ok(thinN > 0); assert.equal(((await r.text()).match(/<loc>/g) || []).length, pages.length - thinN + 1);   // + /track-my-home
+    assert.ok(thinN > 0); assert.equal(((await r.text()).match(/<loc>/g) || []).length, pages.length - thinN + 1 - 2);   // + /track-my-home
     r = await get("/glossary");
     assert.equal(await r.text(), SHELL, "other addresses go to the main site untouched");
     r = await get("/house-prices-guide");
@@ -244,7 +247,7 @@ test("worker serves the reports and leaves everything else to the main site", as
     r = await get("/estate-agents-stoke-on-trent", env(), { method: "POST" });
     assert.equal(await r.text(), "MAIN SITE /estate-agents-stoke-on-trent", "whatever the method");
     r = await get("/probate-valuation");
-    assert.equal(r.status, 200); assert.match(await r.text(), /<h1>Probate valuation of a house or flat<\/h1>/);
+    assert.equal(r.status, 200); assert.match(await r.text(), /<h1>Probate valuation and selling a probate house<\/h1>/);
     r = await get("/probate-valuation/");
     assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "/probate-valuation");
     const before = dataCalls;
