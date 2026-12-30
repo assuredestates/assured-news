@@ -22,7 +22,7 @@ Used when Search Console can't be checked, in this order. Search figures: Google
 - done | general guide gap, 26 Dec 2026 | buying-a-house-together-unmarried
 - done | general guide gap, 26 Dec 2026 | selling-part-of-your-garden-building-plot
 - done | general guide gap, 26 Dec 2026 | leasehold-reform-what-has-changed
-- todo | selling an inherited house in Birmingham | probate timings (GOV.UK probate statistics), empty-home council tax, HMO rules
+- done | selling an inherited house in Birmingham | selling-an-inherited-house-birmingham
 - todo | Birmingham house prices by area | UK HPI for Birmingham, link the Birmingham area page
 - todo | Coventry house prices and selling in Coventry | whole-city additional HMO licensing to May 2030
 - todo | cost of selling a house in Stoke-on-Trent | agent fee, conveyancing, EPC, removals; worked example on the Stoke average
