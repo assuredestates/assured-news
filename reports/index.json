@@ -1,6 +1,12 @@
 {
   "reports": [
     {
+      "date": "2026-12-31",
+      "title": "Buyers have more choice",
+      "file": "midlands-property-report-31-december-2026.pdf",
+      "from": "2027-01-01T07:00:00+00:00"
+    },
+    {
       "date": "2026-12-24",
       "title": "One in four homes has a buyer",
       "file": "midlands-property-report-24-december-2026.pdf",

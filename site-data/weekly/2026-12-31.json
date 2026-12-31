@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-31",
+ "all": {
+  "for_sale": 8102,
+  "under_offer": 2307,
+  "sales_month": 1237,
+  "offer_pct": 22,
+  "months": 6.5
+ },
+ "towns": {
+  "birmingham": {
+   "for_sale": 1343,
+   "under_offer": 447,
+   "sales_month": 233,
+   "offer_pct": 25,
+   "months": 5.8
+  },
+  "coventry": {
+   "for_sale": 1912,
+   "under_offer": 411,
+   "sales_month": 240,
+   "offer_pct": 18,
+   "months": 8
+  },
+  "newcastle-under-lyme": {
+   "for_sale": 417,
+   "under_offer": 121,
+   "sales_month": 72,
+   "offer_pct": 22,
+   "months": 5.8
+  },
+  "solihull": {
+   "for_sale": 1008,
+   "under_offer": 342,
+   "sales_month": 152,
+   "offer_pct": 25,
+   "months": 6.6
+  },
+  "stafford": {
+   "for_sale": 691,
+   "under_offer": 149,
+   "sales_month": 104,
+   "offer_pct": 18,
+   "months": 6.6
+  },
+  "stoke-on-trent": {
+   "for_sale": 1021,
+   "under_offer": 384,
+   "sales_month": 196,
+   "offer_pct": 27,
+   "months": 5.2
+  },
+  "walsall": {
+   "for_sale": 593,
+   "under_offer": 150,
+   "sales_month": 89,
+   "offer_pct": 20,
+   "months": 6.7
+  },
+  "wolverhampton": {
+   "for_sale": 1117,
+   "under_offer": 303,
+   "sales_month": 151,
+   "offer_pct": 21,
+   "months": 7.4
+  }
+ }
+}
