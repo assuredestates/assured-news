@@ -1,0 +1,105 @@
+{
+  "slug": "how-to-make-an-offer-on-a-house",
+  "title": "How to make an offer on a house: a buyer's guide",
+  "seo_title": "How to make an offer on a house in England",
+  "description": "How to make an offer on a house in England: working out what to offer, what the agent needs from you, how sellers compare offers, and what happens once it's accepted.",
+  "category": "Buying",
+  "keyword": "how to make an offer on a house",
+  "summary": "Making an offer on a house in England is informal. You tell the estate agent your price and your position, and they pass it to the seller. Nothing is legally binding until contracts are exchanged. A strong offer is about more than price: sellers also look at how ready you are to proceed. Here is how to pitch it, what to have ready, and what happens next.",
+  "key_facts": [
+    {"value": "In writing", "label": "Agents must pass every offer to the seller promptly", "note": "Estate Agents (Undesirable Practices) Order 1991"},
+    {"value": "Exchange", "label": "When an offer becomes legally binding", "note": "In England and Wales"},
+    {"value": "£60", "label": "Our ID check for buyers, once per purchase", "note": "Including VAT"},
+    {"value": "1 in 3", "label": "Sales that fall through", "note": "Government figure, June 2026"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Call, email or WhatsApp the estate agent with your offer, and give your position at the same time: whether you need to sell, how you are paying, and whether you have a mortgage agreement in principle. The agent must pass every offer to the seller promptly and in writing, unless the seller has said in writing they don't want certain kinds."},
+        {"p": "If the seller accepts, the home is \"sold subject to contract\". Either side can still pull out until contracts are exchanged, so move quickly with your solicitor, survey and mortgage."}
+      ]
+    },
+    {
+      "id": "how-much",
+      "heading": "Working out what to offer",
+      "blocks": [
+        {"list": [
+          "**Check sold prices nearby.** Asking prices are a guide. What similar homes actually sold for is better evidence. Use our [sold prices tool](/price-guide).",
+          "**Look at how long it's been on the market.** A home listed for months, or recently reduced, may have more room to negotiate.",
+          "**Factor in work needed.** Get rough quotes for anything big you spotted at the viewing. Our [what to check at a viewing](/guides/what-to-check-at-a-viewing) list helps.",
+          "**Understand the wording.** \"Offers over\" or \"offers in excess of\" invites bids above the figure; a \"guide price\" is an estimate, not a minimum. See our [glossary](/glossary).",
+          "**Set your top price in advance.** Decide your limit before you start, so you don't get carried away."
+        ]}
+      ]
+    },
+    {
+      "id": "position",
+      "heading": "What makes an offer strong",
+      "blocks": [
+        {"table": {
+          "head": ["Buyer position", "How sellers usually see it"],
+          "rows": [
+            ["Cash buyer, funds ready", "Strongest. No mortgage or chain"],
+            ["First-time buyer with a mortgage agreement in principle", "Strong. No chain"],
+            ["Own home sold, or sale agreed", "Good. Chain is already moving"],
+            ["Own home on the market, not yet sold", "Weaker. The seller may wait for your sale"],
+            ["Not yet on the market", "Weakest. Many sellers won't accept until you are"]
+          ]
+        }},
+        {"p": "A slightly lower offer from a proceedable buyer often beats a higher one from someone who still has to sell. Our guide to [proof of funds and the documents you'll need](/news/proof-of-funds-documents-to-buy-a-house) explains what to have ready."}
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Making the offer, step by step",
+      "blocks": [
+        {"steps": [
+          "**Tell the agent your offer.** Include your price, your position, how you will pay, and any conditions, such as fixtures you want included or the timing you need.",
+          "**Expect questions.** The agent will ask about your deposit, mortgage and any home you need to sell. Be honest; it will be checked.",
+          "**Wait for the seller's answer.** They may accept, reject or come back with a counter-offer.",
+          "**Agree a price.** Once accepted, ask the agent to take the home off the market. Not every seller will agree, but many do.",
+          "**Complete ID and money checks.** Estate agents must check buyers' identity and source of funds under the money laundering rules.",
+          "**Instruct a solicitor and book a survey.** The agent sends a memorandum of sale to both solicitors and the legal work starts."
+        ]}
+      ]
+    },
+    {
+      "id": "risks",
+      "heading": "Gazumping, gazundering and other risks",
+      "blocks": [
+        {"p": "Because offers aren't binding until exchange, a seller can accept a higher offer from someone else (gazumping) and a buyer can lower their offer late on (gazundering). Some sellers and buyers use a reservation agreement to show commitment. Our guide to [reservation agreements](/guides/reservation-agreement-explained) explains how they work."},
+        {"p": "The government has announced plans for earlier binding agreements and upfront sales packs to cut fall-throughs, but these are not yet law."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Offering on a home we're selling",
+      "blocks": [
+        {"p": "You can make an offer on any home we market by phone, email or WhatsApp on 0121 815 0208. We pass every offer to the seller promptly and in writing, with your position, and tell you the answer. Buyers who go ahead pay a £60 ID check, including VAT, once per purchase. Registering and viewing are free."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "How much below the asking price should I offer?", "a": "There is no set rule. Base it on sold prices of similar homes nearby, how long the home has been for sale, and any work it needs."},
+    {"q": "Is an accepted offer legally binding?", "a": "No. In England and Wales, neither side is bound until contracts are exchanged. Until then, either can pull out."},
+    {"q": "Do I have to make my offer in writing?", "a": "You can make it by phone or message. The agent must pass it to the seller in writing. Following up by email or WhatsApp gives you a record."},
+    {"q": "Can the seller keep viewing other buyers after accepting my offer?", "a": "Yes, unless they agree to take the home off the market. Ask the agent at the time."}
+  ],
+  "related": [
+    {"title": "How to buy a house step by step", "href": "/guides/how-to-buy-a-house-step-by-step"},
+    {"title": "What to check at a viewing", "href": "/guides/what-to-check-at-a-viewing"},
+    {"title": "Proof of funds and the documents you need", "href": "/news/proof-of-funds-documents-to-buy-a-house"},
+    {"title": "Red flags when buying", "href": "/guides/red-flags-when-buying"},
+    {"title": "Sold prices near you", "href": "/price-guide"},
+    {"title": "Homes for sale", "href": "/properties"}
+  ],
+  "sources": [
+    {"name": "legislation.gov.uk: Estate Agents (Undesirable Practices) (No. 2) Order 1991, Schedule 3", "url": "https://www.legislation.gov.uk/uksi/1991/1032/schedule/3/made"},
+    {"name": "GOV.UK: Homebuying shake-up to slash delays, cut costs and stop sales falling through", "url": "https://www.gov.uk/government/news/homebuying-shake-up-to-slash-delays-cut-costs-and-stop-sales-falling-through", "date": "2026-06-18"},
+    {"name": "GOV.UK: Your responsibilities under money laundering supervision", "url": "https://www.gov.uk/guidance/money-laundering-regulations-your-responsibilities"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"}
+  ],
+  "publish_now": true
+}

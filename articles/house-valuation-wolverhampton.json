@@ -1,7 +1,7 @@
 {
   "slug": "house-valuation-wolverhampton",
   "title": "Wolverhampton house prices: what is my home worth?",
-  "seo_title": "House valuation in Wolverhampton: what's my home worth?",
+  "seo_title": "Wolverhampton house valuation: what's it worth?",
   "description": "What is your Wolverhampton home worth? The latest prices by property type, five ways to value a house, and the local rules that change what buyers pay.",
   "area": "Wolverhampton",
   "category": "Selling",
@@ -85,6 +85,74 @@
         },
         {
           "p": "Semi-detached prices rose 2.9% in the year to September 2026, while flats and maisonettes fell 1.1%. So a semi has done better than the headline figure suggests, and a flat a little worse. For comparison, the West Midlands average was £250,000."
+        }
+      ]
+    },
+    {
+      "id": "by-area",
+      "heading": "What homes sell for in each part of Wolverhampton",
+      "blocks": [
+        {
+          "p": "These are the middle prices of homes sold in each postcode district in the 12 months to October 2026, from HM Land Registry's sales records. They count every sale one by one, so they differ a little from the official averages above."
+        },
+        {
+          "table": {
+            "head": [
+              "Area",
+              "Middle price",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Tettenhall (WV6)",
+                "£265,000",
+                "403"
+              ],
+              [
+                "Compton and Finchfield (WV3)",
+                "£262,000",
+                "226"
+              ],
+              [
+                "Penn (WV4)",
+                "£258,000",
+                "239"
+              ],
+              [
+                "Pendeford (WV9)",
+                "£232,500",
+                "58"
+              ],
+              [
+                "Bushbury and Fallings Park (WV10)",
+                "£230,000",
+                "385"
+              ],
+              [
+                "Wednesfield (WV11)",
+                "£230,000",
+                "309"
+              ],
+              [
+                "Bilston and Coseley (WV14)",
+                "£205,000",
+                "274"
+              ],
+              [
+                "Blakenhall (WV2)",
+                "£191,000",
+                "75"
+              ],
+              [
+                "Wolverhampton city centre (WV1)",
+                "£175,000",
+                "73"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Want the figure for your street? Our [Wolverhampton house price report](/house-prices/wolverhampton) lists every postcode and street, and the [instant online valuation](/instant-valuation) uses sales within a quarter of a mile of your home."
         }
       ]
     },
@@ -199,6 +267,9 @@
         },
         {
           "p": "If you sell with us, our fee is 1.2% including VAT, paid only when the sale completes, with nothing upfront. On a £216,000 sale, close to the city average, that's £2,592. If your home needs a lot of work, we'll also tell you whether our online auctions, which start around mid 2027, could suit it better. See our [Wolverhampton estate agents page](/estate-agents-wolverhampton) or [our fees](/fees)."
+        },
+        {
+          "p": "To see what you would be left with after the fee, the solicitor and your mortgage, use our [cost of selling calculator](/calculators/cost-of-selling-a-house)."
         }
       ]
     }
@@ -247,8 +318,8 @@
       "href": "/guides/handling-offers"
     },
     {
-      "title": "Property calculators",
-      "href": "/calculators"
+      "title": "Wolverhampton house prices by street",
+      "href": "/house-prices/wolverhampton"
     }
   ],
   "sources": [

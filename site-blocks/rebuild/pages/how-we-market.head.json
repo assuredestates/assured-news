@@ -1,0 +1,38 @@
+{
+ "path": "/how-we-market",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "mk-inc"
+ ],
+ "drop": [],
+ "title": "How we market your home | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Photos, a floor plan, viewings and a Friday update. We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/how-we-market\">",
+  "<meta property=\"og:title\" content=\"How we market your home | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Photos, a floor plan, viewings and a Friday update. We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/how-we-market\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og/share.jpg?v=1\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og/share.jpg?v=1\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"name\":\"How we market your home\",\"description\":\"Photos, a floor plan, viewings and a Friday update. We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk.\",\"url\":\"https://assuredestates.co.uk/how-we-market\",\"dateModified\":\"2026-12-21\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"How we market your home\",\"item\":\"https://assuredestates.co.uk/how-we-market\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do I pay anything up front?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. There is nothing to pay when you instruct us. The photographs and the floor plan are included in our fee, which is paid from the sale money on completion, and if we do not sell your home you do not pay us.\"}},{\"@type\":\"Question\",\"name\":\"Where will my home be advertised?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk, alongside our own website.\"}},{\"@type\":\"Question\",\"name\":\"Can I see the listing before it goes live?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. You see the photographs, the floor plan and the description, and nothing is advertised until you have approved it.\"}},{\"@type\":\"Question\",\"name\":\"Do I have to show buyers round?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, it is your choice. We can accompany viewings for you, or you can show buyers round yourself if you prefer. Either way, within one working day you hear what the buyer thought.\"}},{\"@type\":\"Question\",\"name\":\"How much is drone footage?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Drone footage is an optional extra and costs more. Ask us and we will give you a price before anything is booked.\"}},{\"@type\":\"Question\",\"name\":\"What if my home is not getting viewings?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your Friday update shows the week's viewings and enquiries, so you can see how the listing is doing. If we think something should change, such as the asking price, we show you the evidence first and you decide.\"}},{\"@type\":\"Question\",\"name\":\"How long do I sign up for?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our sole agency agreement runs for 12 weeks, with a two-week notice period after that. Sole agency means we are the only agent selling your home during the agreement. If you take your home off the market during the 12 weeks, there is a withdrawal fee of £360. If your home does not sell, you pay us nothing.\"}},{\"@type\":\"Question\",\"name\":\"What if I sell at auction instead?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"At auction, a £350 entry fee covers photographs and marketing, and your solicitor prepares the legal pack. Every lot has its own page, and the catalogue is published four to six weeks before the auction. Our first auction is around mid 2027.\"}}]}]}</script>"
+ ],
+ "noscriptCss": ""
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "material-information-property-listings",
+  "title": "Material information in property listings: what sellers and buyers should expect to see",
+  "seo_title": "Material information in property listings",
+  "description": "What material information estate agents must give buyers up front, such as council tax band, tenure, utilities and flood risk, and what sellers need to supply.",
+  "category": "Selling",
+  "keyword": "material information property listings",
+  "summary": "Estate agents must not leave out information a buyer needs to make a decision. That is called material information, and it now appears on most listings: price, council tax band, tenure, utilities, parking, flood risk and more. Here is what it covers, what sellers need to provide, and why it speeds up sales.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Under consumer protection law, an estate agent must not mislead buyers, including by leaving out information they need. Trading standards guidance groups this material information into three parts, and portals now ask for it on listings."
+        },
+        {
+          "p": "For sellers, it means gathering facts about your home before it goes on the market. That usually saves time later, because fewer surprises come up once a sale is agreed."
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "heading": "What it usually covers",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Group",
+              "Examples"
+            ],
+            "rows": [
+              [
+                "Basics",
+                "Price, council tax band, tenure, and for leasehold the lease length, ground rent and service charge"
+              ],
+              [
+                "About the home",
+                "Property type, construction, number and type of rooms, electricity, water, sewerage, heating, broadband, mobile signal, parking"
+              ],
+              [
+                "Things that may affect it",
+                "Building safety, restrictions, rights and easements, flood risk, planning permissions nearby, accessibility, coal mining"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What sellers will be asked for",
+      "blocks": [
+        {
+          "list": [
+            "Your council tax band, and your lease details if the home is leasehold.",
+            "Whether you are on mains water, drainage and gas.",
+            "Your heating type and broadband, and any known mobile signal issues.",
+            "Any flooding, works done, planning permissions, rights of way or shared drives.",
+            "Whether the home is in a coal mining area, which is common around Stoke-on-Trent and the Black Country."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "heading": "Is anything changing?",
+      "blocks": [
+        {
+          "p": "The government consulted in late 2025 on new guidance for estate agents about material information. Check our guides for updates. Whatever the final wording, the principle stays the same: buyers should get the important facts up front."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is material information in property?",
+      "a": "It is information a buyer needs to make an informed decision, such as the price, council tax band, tenure, utilities, parking and flood risk. Estate agents must not leave it out of listings."
+    },
+    {
+      "q": "Do sellers have to provide material information?",
+      "a": "The legal duty is on the agent, but the agent needs the facts from you. Giving them up front helps buyers and reduces the chance of a sale falling through."
+    },
+    {
+      "q": "Is coal mining material information?",
+      "a": "It can be. In former mining areas such as Stoke-on-Trent, buyers will want to know whether a coal mining search shows any issues."
+    }
+  ],
+  "related": [
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Coal mining searches in Stoke-on-Trent",
+      "href": "/guides/coal-mining-searches-stoke-on-trent"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "How to sell your house step by step",
+      "href": "/guides/how-to-sell-your-house-step-by-step"
+    },
+    {
+      "title": "Selling a house in a flood risk area",
+      "href": "/news/selling-a-house-in-a-flood-risk-area"
+    },
+    {
+      "title": "Council tax bands when buying a home",
+      "href": "/news/council-tax-bands-when-buying-a-home"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Material information in property listings (consultation)",
+      "url": "https://www.gov.uk/government/consultations/material-information-in-property-listings",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

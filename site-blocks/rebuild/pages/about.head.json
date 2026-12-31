@@ -1,0 +1,46 @@
+{
+ "path": "/about",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "story",
+  "projects",
+  "why",
+  "different",
+  "s3v",
+  "s3"
+ ],
+ "drop": [
+  "plr3-css"
+ ],
+ "title": "About Assured Estates: Why We Started It | Assured Estates",
+ "meta": [
+  "<meta name=\"description\" content=\"Started by three landlords. Between us we have over 30 years of experience in property. Our story, our own projects and how we work.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/about\">",
+  "<meta property=\"og:title\" content=\"About Assured Estates: Why We Started It | Assured Estates\">",
+  "<meta property=\"og:description\" content=\"Started by three landlords. Between us we have over 30 years of experience in property. Our story, our own projects and how we work.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/about\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og-share.jpg?v=c12\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"AboutPage\",\"name\":\"About Assured Estates\",\"url\":\"https://assuredestates.co.uk/about\",\"description\":\"Assured Estates was started by three landlords who were let down by estate agents and auctioneers. Published fees, written valuations, one named person. Staffordshire and the Midlands.\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"email\":\"enquiries@assuredestates.co.uk\",\"telephone\":\"+441218150208\"}}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"About us\",\"item\":\"https://assuredestates.co.uk/about\"}]}</script>"
+ ],
+ "noscriptCss": ""
+}

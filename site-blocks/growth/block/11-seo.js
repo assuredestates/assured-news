@@ -56,7 +56,7 @@ const GS_TITLES = {
   "/sold": "Recently Sold Homes and Commercial Property",
   // Search Console 21 Dec 2026 (28 days to 19 Dec): words people searched with, put in the title.
   "/estate-agents-stoke-on-trent": "Independent Estate Agents in Stoke-on-Trent",
-  "/guides/auction-seller-fees-compared": "Auction Fees for Sellers: Auctioneer Commission Compared",
+  "/guides/auction-seller-fees-compared": "How Much Does It Cost to Auction a House? Seller Fees",
   "/guides/first-time-buyer-guide": "What Is a First-Time Buyer? A Plain-English Guide",
   "/guides/how-to-buy-a-house-step-by-step": "How to Buy a House in England: Step by Step",
 };
@@ -129,7 +129,8 @@ const GS_ANS = {
 const GS_H1 = { "/estate-agents-staffordshire": ["Estate agents in Staffordshire", "Independent estate agents in Staffordshire"],
   "/estate-agents-stoke-on-trent": ["Estate agents in Stoke-on-Trent and Staffordshire", "Independent estate agents in Stoke-on-Trent"],
   "/property-auction-stoke-on-trent": ["Property auctions in Stoke-on-Trent", "Sell your house at auction in Stoke-on-Trent"],
-  "/property-auction-staffordshire": ["Property auctions in Staffordshire", "Sell your house at auction in Staffordshire"] };
+  "/property-auction-staffordshire": ["Property auctions in Staffordshire", "Sell your house at auction in Staffordshire"],
+  "/guides/auction-seller-fees-compared": ["Auction seller fees compared", "How much does it cost to auction a house?"] };
 
 const GS_CSS = '<style id="gs-css">.gs-ans{margin:0 0 26px;padding:18px 20px;background:#F3F5F7;border-left:3px solid #2F4558;border-radius:6px}.gs-ans h2{margin:0 0 8px!important;font-size:20px!important;line-height:1.3}.gs-ans p{margin:0;font-size:16px;line-height:1.6}.gs-pick{margin:0 0 22px;padding:12px 16px;border:1px solid #D5DCE3;border-radius:6px;font-size:15px;line-height:1.55;background:#fff}.gs-pick a{font-weight:600}.gs-wrap{max-width:860px;margin:28px auto 0;padding:0 20px}</style>';
 

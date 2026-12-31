@@ -1,0 +1,124 @@
+{
+  "slug": "property-chains-and-chain-free-buyers",
+  "title": "Property chains explained: what a chain is and why chain-free buyers matter",
+  "seo_title": "Property chains and chain-free buyers explained",
+  "description": "What a property chain is, why chains slow sales down or break, what chain free really means, and how sellers and buyers can keep a chain moving.",
+  "category": "Selling",
+  "keyword": "property chain explained",
+  "summary": "A property chain is a line of linked sales, where each buyer needs to sell before they can buy. The longer the chain, the more can go wrong. Chain-free buyers, such as first-time buyers or people already renting, are popular because they remove a link. Here is how chains work and how to keep one moving.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "If you are selling and buying, you are in a chain. Every sale in it has to be ready to exchange on the same day, so one slow mortgage, survey or search can hold everyone up."
+        },
+        {
+          "p": "A chain-free buyer has nothing to sell, so they can usually move faster. That can be worth more to a seller than a slightly higher offer from someone with a long chain."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": "Who counts as chain free",
+      "blocks": [
+        {
+          "list": [
+            "First-time buyers.",
+            "People renting, living with family, or who have already sold.",
+            "Cash buyers and investors, as long as their funds are ready.",
+            "Buyers whose own sale has completed and money is in the bank."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-break",
+      "heading": "Why chains break",
+      "blocks": [
+        {
+          "list": [
+            "A buyer's mortgage is declined or delayed.",
+            "A survey finds a problem and a price can't be agreed.",
+            "Someone at the top of the chain can't find a home to buy.",
+            "Slow searches or leasehold packs push dates out until someone gives up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-moving",
+      "heading": "How to keep a chain moving",
+      "blocks": [
+        {
+          "steps": [
+            "Check each buyer's position before accepting an offer.",
+            "Have your paperwork and solicitor ready before you market.",
+            "Agree a target exchange date across the chain early.",
+            "Ask your agent to track every link and chase weekly.",
+            "Consider moving into rented or using a bridging loan if the top of the chain is stuck."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does chain free mean?",
+      "a": "It means the buyer or seller does not depend on another sale or purchase. A chain-free buyer has nothing to sell; a chain-free seller has nowhere they need to buy before moving out."
+    },
+    {
+      "q": "Should I accept a lower offer from a chain-free buyer?",
+      "a": "It can be worth it if speed and certainty matter to you. Check the buyer's mortgage or proof of funds first, and talk it through with your agent."
+    },
+    {
+      "q": "How long does a chain take to complete?",
+      "a": "It depends on the slowest link. Short chains with ready buyers move fastest; long chains with leasehold homes or new mortgages take longer."
+    }
+  ],
+  "related": [
+    {
+      "title": "Sell and buy at the same time",
+      "href": "/news/sell-and-buy-a-house-at-the-same-time"
+    },
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "What does sold STC mean?",
+      "href": "/news/what-does-sold-stc-mean"
+    },
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    },
+    {
+      "title": "Selling to a cash buyer: what to check",
+      "href": "/news/selling-to-a-cash-buyer"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

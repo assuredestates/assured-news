@@ -1,0 +1,42 @@
+{
+ "slug": "supporting-st-basils-and-brighter-futures",
+ "kind": "company",
+ "title": "Proudly supporting St Basils and Brighter Futures",
+ "description": "Assured Estates donates regularly to St Basils in Birmingham and Brighter Futures in Stoke-on-Trent, who help people who are homeless or at risk of losing their home.",
+ "summary": "We donate regularly to two local organisations that help people who are homeless or at risk of losing their home: St Basils in Birmingham and Brighter Futures in Stoke-on-Trent.",
+ "category": "Community",
+ "sections": [
+  {
+   "heading": "Why these two",
+   "blocks": [
+    {
+     "p": "We work in homes every day, so we wanted to support people who help others keep one. St Basils is a Birmingham charity that works with young people aged 16 to 25 across the West Midlands. Brighter Futures is a non-profit housing association that has supported people in Stoke-on-Trent since 1974."
+    },
+    {
+     "p": "You will see both organisations at the bottom of every page of our website. If you would like to support them too, you can find out more on their own websites."
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "title": "About us",
+   "href": "/about"
+  },
+  {
+   "title": "Our 12 promises",
+   "href": "/our-promise"
+  }
+ ],
+ "sources": [
+  {
+   "name": "St Basils",
+   "url": "https://stbasils.org.uk"
+  },
+  {
+   "name": "Brighter Futures",
+   "url": "https://brighter-futures.org.uk"
+  }
+ ],
+ "publish_now": true
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "leasehold-management-pack-when-selling-a-flat",
+  "title": "The leasehold management pack: what it is and why to order it early when selling a flat",
+  "seo_title": "Leasehold management pack when selling a flat",
+  "description": "What the leasehold management pack (LPE1) is when selling a flat, what it contains, who provides it, and why ordering it early can save weeks on your sale.",
+  "category": "Selling",
+  "keyword": "leasehold management pack",
+  "summary": "When you sell a leasehold flat, the buyer's solicitor needs information that only your landlord or managing agent holds: service charges, ground rent, insurance and planned works. It comes in a management pack, often built around a form called the LPE1. Waiting for it is a common cause of delay, so order it early.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Ask your solicitor to order the management pack as soon as you decide to sell, not after you find a buyer. The landlord or managing agent charges for it and can take weeks to produce it."
+        }
+      ]
+    },
+    {
+      "id": "contains",
+      "heading": "What the pack usually contains",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Why the buyer needs it"
+            ],
+            "rows": [
+              [
+                "Service charge accounts and budget",
+                "To see what the flat costs to run each year"
+              ],
+              [
+                "Ground rent details",
+                "The amount, when it is due and any review terms"
+              ],
+              [
+                "Buildings insurance schedule",
+                "Proof the block is insured, as lenders require"
+              ],
+              [
+                "Planned major works",
+                "Any large bills coming, such as a new roof or lift"
+              ],
+              [
+                "Reserve fund balance",
+                "Whether money is set aside for future works"
+              ],
+              [
+                "Arrears and disputes",
+                "Whether anything is owed or contested on the flat"
+              ],
+              [
+                "Fees and requirements on a sale",
+                "Notice fees, deeds of covenant or consents needed"
+              ],
+              [
+                "Fire risk and building safety information",
+                "Especially for taller blocks"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": "Who provides it",
+      "blocks": [
+        {
+          "p": "The freeholder, the managing agent, or the residents' management company, depending on how the block is run. Some flats have more than one, for example a freeholder who collects ground rent and a separate agent for the service charge, and each may issue its own pack."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Check who manages the block and who collects the ground rent.",
+            "Make sure your service charge and ground rent are paid up to date.",
+            "Keep your last three years of service charge demands.",
+            "Tell your agent about any planned major works: buyers will find out anyway.",
+            "For a share of freehold, find your share certificate and the company's contact details."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is an LPE1 form?",
+      "a": "It is a standard leasehold property enquiries form. The landlord or managing agent completes it to give the buyer's solicitor information about service charges, ground rent, insurance and planned works."
+    },
+    {
+      "q": "Who pays for the leasehold management pack?",
+      "a": "The seller normally pays the landlord or managing agent for it. The price is set by whoever provides it."
+    },
+    {
+      "q": "How long does a management pack take?",
+      "a": "It varies between managing agents and can take several weeks, which is why ordering it before you have a buyer saves time."
+    }
+  ],
+  "related": [
+    {
+      "title": "How to sell a flat in Birmingham",
+      "href": "/news/sell-flat-birmingham"
+    },
+    {
+      "title": "Selling a flat with a short lease",
+      "href": "/news/selling-a-flat-with-a-short-lease"
+    },
+    {
+      "title": "Leasehold flats: extra checks",
+      "href": "/guides/leasehold-flats-extra-checks"
+    },
+    {
+      "title": "Conveyancing costs and delays",
+      "href": "/guides/conveyancing-costs-and-delays"
+    },
+    {
+      "title": "Ground rent and service charges when selling a flat",
+      "href": "/news/ground-rent-and-service-charges-when-selling-a-flat"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Leasehold property",
+      "url": "https://www.gov.uk/leasehold-property",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Leasehold property: service charges and other expenses",
+      "url": "https://www.gov.uk/leasehold-property/service-charges-and-other-expenses",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

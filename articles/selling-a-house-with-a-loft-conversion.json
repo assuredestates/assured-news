@@ -1,0 +1,120 @@
+{
+  "slug": "selling-a-house-with-a-loft-conversion",
+  "title": "Selling a house with a loft conversion: paperwork, bedroom counts and value",
+  "seo_title": "Selling a house with a loft conversion",
+  "description": "How to sell a home with a loft conversion: building regulations and planning paperwork, when it counts as a bedroom, fire safety, and how it affects value.",
+  "category": "Selling",
+  "keyword": "selling a house with a loft conversion",
+  "summary": "A good loft conversion can add a bedroom and real value, especially on Midlands semis and terraces. But buyers will only count it as a bedroom if it was done properly. Their solicitor will ask for building regulations sign-off, and possibly planning paperwork. Here is what to gather before you market.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Find the building regulations completion certificate for the conversion. Without it, the room is often marketed as a loft room or hobby room rather than a bedroom, and buyers may want indemnity insurance or regularisation."
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "Paperwork buyers will ask for",
+      "blocks": [
+        {
+          "list": [
+            "The building regulations completion certificate.",
+            "Planning permission, or confirmation that it was permitted development.",
+            "A party wall agreement, if one was needed with neighbours.",
+            "Electrical and any window or glazing certificates.",
+            "Guarantees for the work, if you have them."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "heading": "When it counts as a bedroom",
+      "blocks": [
+        {
+          "list": [
+            "It has building regulations approval.",
+            "It has a proper fixed staircase.",
+            "It has a safe means of escape in a fire, which building regulations set out.",
+            "It has enough headroom to use the room comfortably."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "heading": "Value",
+      "blocks": [
+        {
+          "p": "A signed-off loft bedroom with an en suite can add significant value compared with similar homes on the street. Ask your agent to compare your home with recent sales of homes with and without a conversion nearby."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell a house with a loft conversion without building regs?",
+      "a": "Yes, but the room may not be marketed as a bedroom, and the buyer may want indemnity insurance or a regularisation certificate. See our guide to selling without building regulations approval."
+    },
+    {
+      "q": "Does a loft conversion need planning permission?",
+      "a": "Often it is permitted development, but not always, for example in conservation areas or with large dormers. Keep any planning paperwork."
+    },
+    {
+      "q": "How much value does a loft conversion add?",
+      "a": "It depends on the street and the quality of the work. Compare recent sales of similar homes with and without a conversion."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Should I renovate before selling?",
+      "href": "/guides/should-i-renovate-before-selling"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Selling a house with spray foam insulation",
+      "href": "/news/selling-a-house-with-spray-foam-insulation"
+    },
+    {
+      "title": "What adds value to a house before you sell?",
+      "href": "/news/what-adds-value-to-a-house"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Building regulations approval",
+      "url": "https://www.gov.uk/building-regulations-approval",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Planning permission",
+      "url": "https://www.gov.uk/planning-permission-england-wales",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "selling-a-non-standard-construction-house",
+  "title": "Selling a non-standard construction house: concrete, steel-frame and timber homes",
+  "seo_title": "Selling a non-standard construction house",
+  "description": "How to sell a home of non-standard construction, such as concrete, steel-frame or timber-frame: what lenders ask, repair certificates and who buys them.",
+  "category": "Selling",
+  "keyword": "selling a non-standard construction house",
+  "summary": "Most homes are brick or stone walls under a tiled or slate roof. Anything else is called non-standard construction, and the Midlands has plenty: post-war concrete and steel-framed houses built quickly by councils. Lenders treat them case by case. Here is how to find out what you have and how to sell it.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Find out exactly what type of construction your home is and whether any repair scheme was carried out, with certificates. That decides which lenders will consider it, and so who can buy it."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "Common types",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Type",
+              "Typical examples",
+              "How lenders often treat it"
+            ],
+            "rows": [
+              [
+                "Precast reinforced concrete (PRC)",
+                "Post-war council houses built from concrete panels or columns",
+                "Often only with an approved repair certificate"
+              ],
+              [
+                "Steel-framed",
+                "Post-war steel-frame houses, often with steel or rendered upper walls",
+                "Case by case; many lenders will consider them"
+              ],
+              [
+                "In-situ concrete",
+                "Homes with concrete walls cast on site",
+                "Case by case"
+              ],
+              [
+                "Timber-framed",
+                "Older or modern timber-frame homes",
+                "Modern ones are widely accepted; older ones vary"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "find-out",
+      "heading": "How to find out what you have",
+      "blocks": [
+        {
+          "list": [
+            "Check your own purchase survey and title documents.",
+            "Ask the council, if the home was built as council housing.",
+            "Ask a surveyor: they can usually identify the system from the outside and the loft.",
+            "Look for a repair certificate if neighbours' homes have been rebuilt in brick."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "Selling tips",
+      "blocks": [
+        {
+          "list": [
+            "State the construction type on the listing: it is material information.",
+            "Have any repair certificate and structural report ready for the buyer's lender.",
+            "Expect the buyer's lender to ask whether adjoining homes have been repaired too.",
+            "Cash buyers and investors are a bigger share of buyers, and auction can suit homes that are hard to mortgage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is non-standard construction?",
+      "a": "It means a home not built with brick or stone walls and a tiled or slate roof. Examples are concrete panel, steel-frame and timber-frame houses."
+    },
+    {
+      "q": "Can you get a mortgage on a non-standard construction house?",
+      "a": "Often, yes, but it depends on the type and the lender. Some concrete types need an approved repair certificate."
+    },
+    {
+      "q": "Is a non-standard construction house harder to sell?",
+      "a": "It can take longer because fewer lenders will consider it. Clear paperwork about the type and any repairs makes a big difference."
+    }
+  ],
+  "related": [
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Selling a house with structural problems",
+      "href": "/guides/selling-a-house-with-structural-problems"
+    },
+    {
+      "title": "Is auction right for my property?",
+      "href": "/guides/is-auction-right-for-my-property"
+    },
+    {
+      "title": "Mortgage down valuations",
+      "href": "/news/mortgage-down-valuation-what-to-do"
+    },
+    {
+      "title": "Selling a house with asbestos",
+      "href": "/news/selling-a-house-with-asbestos"
+    },
+    {
+      "title": "Right to Buy: buying and selling an ex-council home",
+      "href": "/news/right-to-buy-and-selling-an-ex-council-home"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

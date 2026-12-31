@@ -1,0 +1,250 @@
+{
+  "slug": "dudley-and-sandwell-house-prices-by-area",
+  "title": "Dudley and Sandwell house prices by area: what homes sell for in 10 neighbourhoods",
+  "seo_title": "Dudley and Sandwell house prices by area",
+  "description": "Typical prices paid in 10 neighbourhoods in and around Dudley and Sandwell, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Dudley and Sandwell",
+  "category": "Market update",
+  "keyword": "Dudley and Sandwell house prices by area",
+  "summary": "House prices around Dudley and Sandwell vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Kingswinford sold for £280,500, while in Netherton it was £205,000. Here are typical prices paid in 10 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£225,000",
+      "label": "Typical price paid in Dudley",
+      "note": "Median, year to October 2026, DY1, DY2 and DY3 postcodes"
+    },
+    {
+      "value": "£225,000",
+      "label": "Typical price paid in West Bromwich",
+      "note": "Median, year to October 2026, B70 and B71 postcodes"
+    },
+    {
+      "value": "£280,500",
+      "label": "Highest of the 10 areas: Kingswinford",
+      "note": "DY6"
+    },
+    {
+      "value": "£205,000",
+      "label": "Lowest of the 10 areas: Netherton",
+      "note": "DY2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 10 neighbourhoods we track, the highest typical prices are in Kingswinford, Stourbridge and Halesowen. The lowest are in Brierley Hill, Smethwick and Bearwood and Netherton."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 10 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Kingswinford",
+                "DY6",
+                "£280,500",
+                "£227,500",
+                "£266,300",
+                "316"
+              ],
+              [
+                "Stourbridge",
+                "DY8 and DY9",
+                "£269,000",
+                "£230,000",
+                "£265,000",
+                "833"
+              ],
+              [
+                "Halesowen",
+                "B62 and B63",
+                "£260,000",
+                "£220,000",
+                "£270,000",
+                "601"
+              ],
+              [
+                "Sedgley and Gornal",
+                "DY3",
+                "£250,000",
+                "£210,000",
+                "£250,000",
+                "311"
+              ],
+              [
+                "Oldbury and Tividale",
+                "B68 and B69",
+                "£235,000",
+                "£211,000",
+                "£240,000",
+                "409"
+              ],
+              [
+                "Dudley town",
+                "DY1",
+                "£220,000",
+                "£205,000",
+                "£210,000",
+                "219"
+              ],
+              [
+                "Tipton",
+                "DY4",
+                "£215,000",
+                "£207,000",
+                "£228,000",
+                "265"
+              ],
+              [
+                "Brierley Hill",
+                "DY5",
+                "£209,250",
+                "£183,000",
+                "£210,000",
+                "340"
+              ],
+              [
+                "Smethwick and Bearwood",
+                "B66 and B67",
+                "£205,500",
+                "£195,000",
+                "£245,000",
+                "251"
+              ],
+              [
+                "Netherton",
+                "DY2",
+                "£205,000",
+                "£180,000",
+                "£215,000",
+                "221"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Kingswinford](/estate-agents-kingswinford)",
+            "[Stourbridge](/estate-agents-stourbridge)",
+            "[Halesowen](/estate-agents-halesowen)",
+            "[Sedgley and Gornal](/estate-agents-sedgley)",
+            "[Oldbury and Tividale](/estate-agents-oldbury)",
+            "[Dudley town](/house-prices/dudley)",
+            "[Tipton](/estate-agents-tipton)",
+            "[Brierley Hill](/estate-agents-brierley-hill)",
+            "[Smethwick and Bearwood](/estate-agents-smethwick)",
+            "[Netherton](/house-prices/dudley)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Kingswinford, Stourbridge and Halesowen have more detached and semi-detached houses; Tipton, Netherton and the town centres have more terraces.",
+            "Green space. Areas on the edge of the countryside, such as Kingswinford and Sedgley, tend to sell for more than those in the middle of the towns.",
+            "Transport. Stourbridge Junction, Smethwick and Sandwell and Dudley stations have trains into Birmingham, and the M5 runs through Oldbury.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Dudley?",
+      "a": "The typical (median) price paid was £225,000 in the year to October 2026, from 751 sales (DY1, DY2 and DY3 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in West Bromwich?",
+      "a": "The typical (median) price paid was £225,000 in the year to October 2026, from 325 sales (B70 and B71 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Dudley and Sandwell?",
+      "a": "Of the 10 neighbourhoods we track, Kingswinford had the highest typical price at £280,500, followed by Stourbridge and Halesowen."
+    },
+    {
+      "q": "Where are the cheapest homes around Dudley and Sandwell?",
+      "a": "The lowest typical prices were in Netherton, Smethwick and Bearwood and Brierley Hill. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Dudley house prices",
+      "href": "/house-prices/dudley"
+    },
+    {
+      "title": "West Bromwich house prices",
+      "href": "/house-prices/west-bromwich"
+    },
+    {
+      "title": "Estate agents in Dudley",
+      "href": "/estate-agents-dudley"
+    },
+    {
+      "title": "Estate agents in West Bromwich",
+      "href": "/estate-agents-west-bromwich"
+    },
+    {
+      "title": "Estate agents in Kingswinford",
+      "href": "/estate-agents-kingswinford"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Birmingham house prices by area",
+      "href": "/news/birmingham-house-prices-by-area"
+    },
+    {
+      "title": "Shrewsbury and Telford house prices by area",
+      "href": "/news/shrewsbury-and-telford-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

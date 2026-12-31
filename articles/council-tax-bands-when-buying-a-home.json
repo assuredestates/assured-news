@@ -1,0 +1,113 @@
+{
+  "slug": "council-tax-bands-when-buying-a-home",
+  "title": "Council tax bands when buying a home: how bands work and when you can challenge one",
+  "seo_title": "Council tax bands when buying a home",
+  "description": "How council tax bands work in England, how to check a home's band before you buy, when you can challenge it, and how extensions affect the band.",
+  "category": "Buying",
+  "keyword": "council tax band when buying a house",
+  "summary": "Council tax is a big part of the running costs of a home, and it varies by band and by council. In England, bands are based on what a home would have been worth on 1 April 1991. Here is how to check a band before you offer, when you can challenge it, and how extensions affect it.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Check the band on GOV.UK before you offer, then look up that council's charge for the band. Estate agents should show the band on listings as material information."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "How bands work",
+      "blocks": [
+        {
+          "list": [
+            "In England there are eight bands, A to H.",
+            "Bands are based on the home's value on 1 April 1991, not today's price.",
+            "Each council sets its own charge for each band, so the same band costs different amounts in Stoke-on-Trent, Birmingham or Lichfield.",
+            "Discounts can apply, for example a single person discount of 25%."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "heading": "When you can challenge a band",
+      "blocks": [
+        {
+          "p": "You have a legal right to challenge your band if you have been paying council tax on the home for less than six months, or if the Valuation Office changed the band in the last six months. You can also challenge if something has changed that affects the property, such as it being split or merged. Challenges go to the Valuation Office."
+        },
+        {
+          "p": "A challenge can also lead to a higher band, so compare with similar homes on the street first."
+        }
+      ]
+    },
+    {
+      "id": "extensions",
+      "heading": "Extensions and bands",
+      "blocks": [
+        {
+          "p": "Extending a home does not usually change its band straight away. The band can be reviewed when the home is next sold, so buyers of extended homes should check whether a review is likely."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I find a property's council tax band?",
+      "a": "Use GOV.UK's council tax band checker with the address, then check that council's charges for the band."
+    },
+    {
+      "q": "Can I challenge my council tax band after buying?",
+      "a": "Yes, within six months of starting to pay council tax on the home. The band could go down or up, so compare similar homes first."
+    },
+    {
+      "q": "Does an extension change the council tax band?",
+      "a": "Not usually straight away. The band can be reviewed when the home is next sold."
+    }
+  ],
+  "related": [
+    {
+      "title": "How to buy a house step by step",
+      "href": "/guides/how-to-buy-a-house-step-by-step"
+    },
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Stamp duty in England",
+      "href": "/guides/stamp-duty-in-england"
+    },
+    {
+      "title": "Selling a house with an annexe",
+      "href": "/news/selling-a-house-with-an-annexe"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Challenge your Council Tax band",
+      "url": "https://www.gov.uk/challenge-council-tax-band",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Check your Council Tax band",
+      "url": "https://www.gov.uk/council-tax-bands",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

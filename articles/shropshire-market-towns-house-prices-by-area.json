@@ -1,0 +1,220 @@
+{
+  "slug": "shropshire-market-towns-house-prices-by-area",
+  "title": "Shropshire market towns: house prices in 9 towns compared",
+  "seo_title": "Shropshire market towns house prices by area",
+  "description": "Typical prices paid in 9 towns across Shropshire, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Shropshire market towns",
+  "category": "Market update",
+  "keyword": "Shropshire market towns house prices by area",
+  "summary": "House prices in Shropshire's market towns vary a lot from one town to the next. In the year to October 2026 the typical home in Much Wenlock sold for £375,000, while in Oswestry it was £225,000. Here are typical prices paid in 9 towns, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£262,000",
+      "label": "Typical price paid in Shropshire",
+      "note": "Median, year to October 2026, all the Shropshire postcodes we cover"
+    },
+    {
+      "value": "£375,000",
+      "label": "Highest of the 9 areas: Much Wenlock",
+      "note": "TF13"
+    },
+    {
+      "value": "£225,000",
+      "label": "Lowest of the 9 areas: Oswestry",
+      "note": "SY11"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 9 towns we track, the highest typical prices are in Much Wenlock, Ironbridge and Coalbrookdale and Shifnal. The lowest are in Ludlow, Broseley and Oswestry."
+        },
+        {
+          "p": "A town's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 9 towns",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Town",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Much Wenlock",
+                "TF13",
+                "£375,000",
+                "£285,000",
+                "£215,000",
+                "38"
+              ],
+              [
+                "Ironbridge and Coalbrookdale",
+                "TF8",
+                "£321,250",
+                "£234,500",
+                "£262,500",
+                "38"
+              ],
+              [
+                "Shifnal",
+                "TF11",
+                "£297,500",
+                "£250,000",
+                "£262,250",
+                "148"
+              ],
+              [
+                "Market Drayton",
+                "TF9",
+                "£288,000",
+                "£190,000",
+                "£225,000",
+                "306"
+              ],
+              [
+                "Whitchurch",
+                "SY13",
+                "£275,000",
+                "£182,500",
+                "£240,000",
+                "254"
+              ],
+              [
+                "Bridgnorth",
+                "WV15 and WV16",
+                "£270,000",
+                "£229,950",
+                "£260,000",
+                "276"
+              ],
+              [
+                "Ludlow",
+                "SY8",
+                "£270,000",
+                "£211,500",
+                "£240,000",
+                "281"
+              ],
+              [
+                "Broseley",
+                "TF12",
+                "£243,000",
+                "£202,500",
+                "£232,500",
+                "55"
+              ],
+              [
+                "Oswestry",
+                "SY11",
+                "£225,000",
+                "£168,000",
+                "£211,000",
+                "326"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each town links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Much Wenlock](/estate-agents-much-wenlock)",
+            "[Ironbridge and Coalbrookdale](/estate-agents-ironbridge)",
+            "[Shifnal](/estate-agents-shifnal)",
+            "[Market Drayton](/estate-agents-market-drayton)",
+            "[Whitchurch](/estate-agents-whitchurch)",
+            "[Bridgnorth](/estate-agents-bridgnorth)",
+            "[Ludlow](/estate-agents-ludlow)",
+            "[Broseley](/estate-agents-broseley)",
+            "[Oswestry](/estate-agents-oswestry)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Much Wenlock and Ironbridge have many period cottages and few sales, so their typical figures are higher and move more from year to year.",
+            "Commuting. Shifnal has a station on the Shrewsbury to Birmingham line and quick access to the M54, which supports prices there.",
+            "Size of town. Oswestry, Ludlow and Bridgnorth have a wider mix, from terraces to new estates, which pulls their typical figure towards the middle.",
+            "Setting. Homes in the Severn Gorge, the Shropshire Hills and around Wenlock Edge carry a premium for their surroundings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The town figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Shropshire?",
+      "a": "The typical (median) price paid was £262,000 in the year to October 2026, from 5,631 sales (all the Shropshire postcodes we cover), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest among Shropshire's market towns?",
+      "a": "Of the 9 towns we track, Much Wenlock had the highest typical price at £375,000, followed by Ironbridge and Coalbrookdale and Shifnal."
+    },
+    {
+      "q": "Where are the cheapest homes among Shropshire's market towns?",
+      "a": "The lowest typical prices were in Oswestry, Broseley and Ludlow. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our town pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Shrewsbury and Telford house prices by area",
+      "href": "/news/shrewsbury-and-telford-house-prices-by-area"
+    },
+    {
+      "title": "Estate agents in Shropshire",
+      "href": "/estate-agents-shropshire"
+    },
+    {
+      "title": "Estate agents in Bridgnorth",
+      "href": "/estate-agents-bridgnorth"
+    },
+    {
+      "title": "Estate agents in Ludlow",
+      "href": "/estate-agents-ludlow"
+    },
+    {
+      "title": "Wolverhampton house prices by area",
+      "href": "/news/wolverhampton-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

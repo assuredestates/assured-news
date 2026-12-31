@@ -33,6 +33,10 @@ const dSort = (a, b) => a.d.replace(/\d+/, "").localeCompare(b.d.replace(/\d+/, 
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const townUrl = (slug) => "/house-prices/" + slug;
 const distUrl = (d) => "/house-prices/" + d.toLowerCase();
+// Pages merged into a stronger page on the same subject (28 Dec 2026): Google ranked the guide well above each of these.
+export const MERGED = { "/house-valuation-wolverhampton": "/news/house-valuation-wolverhampton", "/sell-my-house-fast-stoke-on-trent": "/news/sell-house-fast-stoke-on-trent",
+  "/property-auction-stoke-on-trent": "/guides/property-auctions-stoke-on-trent", "/guides/stoke-on-trent-house-prices": "/house-prices/stoke-on-trent" };
+export const mergedLinks = (h) => h.replace(/href="(\/[a-z0-9\/-]+)"/g, (all, u) => (Object.hasOwn(MERGED, u) ? `href="${MERGED[u]}"` : all));
 const valUrl = (slug) => "/house-valuation-" + slug;
 const fastUrl = (slug) => "/sell-my-house-fast-" + slug;
 export const feesUrl = (slug) => "/estate-agent-fees-" + slug;
@@ -368,7 +372,9 @@ const goBar = (index, key) => (!index || !index.districts ? "" : `<form class="r
 const OPEN_IDS = new Set(["auction-suits", "auction-guides", "auction-near", "types", "postcodes", "trend", "streets", "compare", "faq", "nearby", "other-streets", "more-data", "prices", "towns"]);
 export function foldBody(body) {
   let n = 0;
-  return body.split(/(?=<h2 id=")/).map((part) => {
+  // The calculator is one piece: never cut its box in two at the heading, and never fold it away.
+  return body.split(/(?=<h2 id="(?!rp-net-h"))|(?=<style id="rp-net-css">)/).map((part) => {
+    if (part.startsWith('<style id="rp-net-css">')) { n++; return part; }
     const m = /^<h2 id="([^"]+)">[\s\S]*?<\/h2>/.exec(part);
     if (!m) return part;
     n++;
@@ -380,9 +386,9 @@ export function foldBody(body) {
 // Three picture cards at the end of a page, so no page is a dead end. A town card only ever shows that town's own photo.
 // Towns with an estate agency page of their own on the main site. Others (the Worcestershire and Shropshire
 // reports) link to the general estate agency page until the main site has one for them.
-const AGENT_TOWNS = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+const AGENT_TOWNS = new Set(["worcester", "shrewsbury", "telford", "kidderminster", "redditch", "bromsgrove", "worcestershire", "shropshire", "birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
 // Only these towns and counties have a /property-auction-<place> page on the main site; others link to /auctions.
-const AUCTION_PLACES = new Set(["birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
+const AUCTION_PLACES = new Set(["worcester", "shrewsbury", "telford", "kidderminster", "redditch", "bromsgrove", "worcestershire", "shropshire", "birmingham", "burton-upon-trent", "cannock", "coventry", "dudley", "leamington-spa", "lichfield", "newcastle-under-lyme", "nuneaton", "rugby", "solihull", "stafford", "staffordshire", "stoke-on-trent", "sutton-coldfield", "tamworth", "walsall", "warwickshire", "west-bromwich", "wolverhampton"]);
 // Our auction fees for sellers, shown INCLUDING VAT (Thanby 22 Dec 2026 13:47 UK: consumer prices with VAT already in, no
 // "+ VAT"; 13:48 UK rounded figures): a £350 entry fee on every lot, then 1.5% (minimum £2,100) for a traditional auction;
 // a conditional auction is the entry fee only, with no commission (13:26 UK). No entry fee for a home already on the market
@@ -573,7 +579,7 @@ function barChart(caption, rows, hue, what, note) {
 const SWING_NOTE = "A very big rise or fall in one postcode usually means a different mix of homes sold, such as a block of new flats or a few large houses, not that every home there changed in value by that much.";
 const bigSwing = (d) => d.chg != null && Math.abs(d.chg) >= 10;
 function changeChart(dists, name, link) {
-  if (C2.CHARTS_V2) return C2.changeChart(dists, name, link);
+  if (C2.CHARTS_V2) return C2.changeChart(dists, name, link, SWING_NOTE);
   const rows = dists.filter((d) => d.chg != null).sort((a, b) => b.chg - a.chg);
   if (rows.length < 3) return "";
   const show = rows.length > 14 ? rows.slice(0, 7).concat(rows.slice(-7)) : rows;
@@ -735,7 +741,7 @@ function marketNow(s, D, intro, sold) {
       table(`Asking rents in ${D} by number of bedrooms`, th("Bedrooms") + th("Middle asking rent a month", "rp-n") + th("Homes advertised", "rp-n"),
         s.rb.map(([b, pcm, n]) => `<tr><td>${BEDS[b]}</td><td class="rp-n">${gbp(pcm)}</td><td class="rp-n">${num(n)}</td></tr>`).join(""));
   }
-  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " We sell homes and do not let or manage them, so these rents are a guide for buyers, not a service we offer." : ""}</p>`;
+  if (s.y != null) h += `<p>Buying to let in ${D}? A gross yield of ${s.y.toFixed(1)}% means a year's rent is about ${s.y.toFixed(1)}% of the price, before costs. Test a property with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a>.${rents ? " These rents are a guide only. Our own lettings service is opening soon." : ""}</p>`;
   h += `<p class="rp-note">Homes for sale, asking prices and rents are gathered from the main property portals and change every day.${s.ask != null && s.fs != null ? " The asking prices come from a separate sample of listings, so their number differs from the count of homes for sale." : ""}` +
     (s.sqf != null ? ` Price per square foot is from ${num(s.sqn)} Land Registry sales${s.sqm ? ` in the last ${s.sqm} months` : ""}, matched to the floor areas on energy certificates.` : "") + ` We refresh these figures about once a month.</p>`;
   return h;
@@ -898,7 +904,10 @@ const PX_STATIC = {
 function pxTop(o) {
   const cta = /<div class="rp-cta">([\s\S]*?)<\/div>/.exec(o.top || ""), found = cta ? [...cta[1].matchAll(/<a class="btn[^"]*" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]) : [];
   const btns = (found.length ? found.slice(0, 2) : o.px.btns || []).map(([href, text], i) => `<a class="px-btn ${i ? "px-o" : "px-w"}" href="${href}">${text}</a>`).join("");
-  return `<style id="px-css">${PX_CSS}</style><section class="px-hero px-k-rep"><!--px-photo:${o.px.key}:${o.px.kind}--><div class="px-hero-in"><p class="px-crumbs">` +
+  // px.img: the page's own photo of the place (a neighbourhood page with a photo of that town); px.img === false:
+  // no photo, rather than one of somewhere else. Otherwise the main site's regional photo is slotted in by pxFill.
+  const ph = o.px.img ? `<section class="px-hero px-k-rep">${pxStatic(o.px.img[0], esc(o.px.img[1]), o.px.img[2] || "50% 50%")}` : o.px.img === false ? `<section class="px-hero px-k-rep px-nop">` : `<section class="px-hero px-k-rep"><!--px-photo:${o.px.key}:${o.px.kind}-->`;
+  return `<style id="px-css">${PX_CSS}</style>${ph}<div class="px-hero-in"><p class="px-crumbs">` +
     o.crumbs.map(([name, href], i) => (i < o.crumbs.length - 1 ? `<a href="${href}">${esc(name)}</a><span>/</span>` : esc(name))).join("") + `</p><p class="px-kick">${o.px.kick}</p><h1>${esc(o.h1)}</h1>
 <p class="px-lede">${o.lede}</p>${btns ? `<div class="px-btns">${btns}</div>` : ""}<ul class="px-facts">${o.meta.map((m) => `<li>${m.replace(/<[^>]+>/g, "")}</li>`).join("")}</ul></div></section>`;
 }
@@ -915,7 +924,7 @@ function frame(o) {
   // o: crumbs, h1, lede, meta, top (tiles + buttons), body, toc, cta [h, p], px (optional: photo top and sold homes)
   if (o.px) return `${pxTop(o)}<div class="wrap rp">${CSS}${C2.C2_HEAD}
 <div class="layout"><article>
-${goBar(o.index, o.px && o.px.key)}${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
+${o.noGo ? "" : goBar(o.index, o.px && o.px.key)}${(o.top || "").replace(/<div class="rp-cta">[\s\S]*?<\/div>/, "")}
 <div class="rp-body">
 ${foldBody(o.body)}
 </div></article>
@@ -1058,7 +1067,7 @@ export function townPage(t, index, base = "https://assuredestates.co.uk", opt = 
     top: plainBox(t, name, index.towns, "towns and counties", coreLive(t, index, opt.live), month) + `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="/price-guide">Check your own street</a></div>` +
       mapBox(opt.mapKey, `${name}, UK`, name),
     next: nextTown ? { area: [townUrl(nextTown.slug), "Nearby", `${nextTown.name} house prices`, nextTown.slug] } : undefined,
-    body: typeSection(t, name) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
+    body: typeSection(t, name) + netCalc(`${t.county ? "across" : "in"} ${esc(name)}`, t.med) + postcodes + chartSection(t, name) + cmpSec + nowSec + streets + localSec + recentSection(t, names, name) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + (t.places && t.places.length ? `<p>Selling in one part of ${esc(name)}? Read about our ${placeLinks(t.places)}.</p>` : "") +
       faqHtml(faq) + ldSec + near + sourceNote(t.built, t.county && t.slug === "staffordshire" ? "Stoke-on-Trent has its own report and is not counted here. " : ""),
@@ -1107,7 +1116,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
 
   const selling = `<h2 id="selling">What this means if you are selling in ${D}</h2>
 <p>Two homes on the same street can sell tens of thousands of pounds apart, so price from what has sold near you in the last few months, not from the postcode average. We send a free written valuation within 72 hours of our visit, built from the same sold prices you see here.</p>
-<p>See how to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">${agentsWords(d.town, `selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "how our estate agency works")}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>.</p>` +
+<p>See how to get a <a href="${valUrl(d.town)}">house valuation ${inTown ? "in" : "in and around"} ${esc(d.town_name)}</a>. Read more about <a href="${agentsUrl(d.town)}">${agentsWords(d.town, `selling with our estate agents ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "how our estate agency works")}</a>, or <a href="/which-route">answer five questions to see whether estate agency or auction fits you</a>. For a home that needs work, a rented home or a probate sale, read about <a href="${auctionUrl(d.town)}">${auctionWords(d.town, `selling at auction ${inTown ? "in" : "in and around"} ${esc(d.town_name)}`, "selling at auction")}</a>.</p>` +
     (d.places && d.places.length ? `<p>We also have a page for our ${placeLinks(d.places)}.</p>` : "");
 
   const topType = d.types.filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
@@ -1161,7 +1170,7 @@ export function districtPage(d, index, base = "https://assuredestates.co.uk", op
       (few ? `<p class="rp-note">Only ${num(d.n)} homes sold in ${D} in the year, so the figures here move with the mix of homes sold as well as with prices.</p>` : "") +
       mapBox(opt.mapKey, `${D}, ${inTown ? d.town_name + ", " : ""}UK`, D),
     next: { area: [townUrl(d.town), inTown ? "The whole area" : "Nearby", `${d.town_name} house prices`, d.town] },
-    body: typeSection(d, D) + chartSection(d, D) + cmpSec + nowSec + streetSec + (local ? local.html : "") + recentSection(d, {}, D) +
+    body: typeSection(d, D) + netCalc(`in ${D}`, d.med) + chartSection(d, D) + cmpSec + nowSec + streetSec + (local ? local.html : "") + recentSection(d, {}, D) +
       `<p>Want a figure for your own home? <a href="/instant-valuation">Get an instant online valuation</a> from these sales.</p>` +
       selling + faqHtml(faq) + near + sourceNote(d.built),
     toc, cta: [`Selling in ${D}?`, "Start with a free valuation and our recommendation."],
@@ -1268,7 +1277,7 @@ export function streetPage(sd, slug, index, base = "https://assuredestates.co.uk
       `<div><b>${gbpK(s.lo)} to ${gbpK(s.hi)}</b><span>lowest and highest sale in those two years</span></div></div>` +
       `<div class="rp-cta"><a class="btn" href="/instant-valuation">What is my home worth?</a><a class="btn rp-ghost" href="${distUrl(D)}">All ${D} house prices</a></div>` +
       mapBox(opt.mapKey, `${S}, ${s.pc || D}, UK`, S, s),
-    body: salesSec + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
+    body: salesSec + netCalc(`on ${esc(S)}`, s.med) + typeSec + yearSec + cmpSec + selling + faqHtml(faq) + near + sourceNote(sd.built, "House numbers are left out. "),
     toc, cta: [`Selling on ${S}?`, "Start with a free valuation and our recommendation."],
   });
   // Thin street pages (fewer than STREET_MIN sales in two years) stay open to visitors but are kept out of Google.
@@ -1295,7 +1304,7 @@ export function investFragment(t, index, live = {}) {
 <p>For investors weighing up an auction lot: the middle asking price, the middle asking rent and the typical gross yield in ${all.length > TOP ? `the ${TOP} ${esc(name)} postcodes with the highest yields` : `each ${esc(name)} postcode`}.</p>
 <div class="gi-sc" role="region" tabindex="0" aria-label="Rents and yields in ${esc(name)} by postcode"><table><thead><tr><th scope="col">Postcode</th><th scope="col" class="gi-h">Area</th><th scope="col" class="gi-n">Middle asking price</th><th scope="col" class="gi-n">Middle rent a month</th><th scope="col" class="gi-n">Gross yield</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
 <p>${best.d} (${esc(best.name)}) has the highest typical gross yield, at ${live[best.d].y.toFixed(1)}%. Gross yield is a year's rent as a share of the price, before costs, empty months and tax. Test a lot with our <a href="/calculators/rental-yield-calculator">rental yield calculator</a> and add up the <a href="/calculators/auction-buying-costs">costs of buying at auction</a>. Sold prices street by street are in the <a href="${townUrl(t.slug)}">${esc(name)} house price report</a>.</p>
-<p class="gi-note">Asking prices and rents are gathered from the main property portals and refreshed about once a month. They are a guide, not advice. We sell property and do not let or manage it.</p></section>`;
+<p class="gi-note">Asking prices and rents are gathered from the main property portals and refreshed about once a month. They are a guide, not advice. We sell property, and our lettings service is opening soon.</p></section>`;
 }
 
 // ---------- hub ----------
@@ -1366,16 +1375,17 @@ export function valuationPage(t, index, base = "https://assuredestates.co.uk", o
   const descFull = descLead + " Free instant estimate or a valuation visit.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, two ways.", 158);
   const crumbs = [["Home", "/"], ["Sell", "/sell"], [h1, path]];
-  const toc = [["worth", "What homes sell for"], ["moves", "What moves the value"]];
+  const how = `<h2 id="how">How a house valuation in ${esc(name)} works</h2><ol><li><b>Book a visit.</b> Use the form on this page, call us or message us on WhatsApp. Give us the address and a time that suits you.</li><li><b>A RICS accredited valuer visits your home.</b> We look at its size, layout, condition and position, and at anything you have improved.</li><li><b>We back it with real data.</b> We compare your home with homes that have actually sold near you, so the figure rests on evidence and not on asking prices.</li><li><b>You get it in writing.</b> Within 72 hours of our visit we send a written valuation with the data behind it, to give you certainty. It is free, and you are under no obligation to sell.</li></ol><p><a href="#gf">Book a free valuation</a> or call <a href="tel:+441218150208">0121 815 0208</a>.</p>`;
+  const toc = [["how", "How a valuation works"], ["worth", "What homes sell for"], ["moves", "What moves the value"]];
   if (nowSec) toc.push(["now", "The market right now"]);
   toc.push(["which", "Which valuation you need"], ["selling", "If you decide to sell"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
     crumbs, h1, px: { key: pxKey(t.slug), kind: "val", kick: "House valuation", btns: [["/instant-valuation", "Get an instant estimate"], ["/sell#form", "Book a written valuation"]] },
-    lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. Start with a free instant estimate online, or book a free visit and we send your figure in writing.`,
+    lede: `Homes ${esc(inName)} sold for a middle price of ${gbp(t.med)} in the 12 months to ${month}${t.chg == null ? "" : ", " + pctWords(t.chg) + " the year before"}. What yours is worth depends on its type, size, street and condition. Start with a free instant estimate online, or book a free visit and we send your figure in writing. A RICS accredited valuer provides a valuation backed by real data, to give you certainty.`,
     meta: metaLine(t.built, t.latest),
     top: ways + mapBox(opt.mapKey, `${name}, UK`, name),
-    body: worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
+    body: how + worth + moves + nowSec + which + selling + faqHtml(faq) + near + sourceNote(t.built),
     toc, cta: [`What is your home ${inName} worth?`, "Start with a free valuation and our recommendation."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
@@ -1438,6 +1448,34 @@ function feeChart(name, M, rows) {
 // ---------- sell my house fast in <town>: /sell-my-house-fast-<town> ----------
 // The honest version of a "sell fast" page: the three real routes, how quickly homes are going under offer in each
 // postcode today (opt.live, when we hold it), and what speeds a sale up. No fee figures and no promise of a time.
+// ---------- "What would you walk away with?" (28 Dec 2026) ----------
+// A short selling-costs calculator, set to the area's middle sold price. The same sums and starting figures as
+// /calculators/cost-of-selling-a-house: our 1.2% fee, a solicitor estimate of 1,200, and the mortgage left to pay.
+const NET_CSS = `<style id="rp-net-css">
+.rp .rp-net{margin:28px 0;padding:20px;background:#fff;border:1px solid #D8DDE2;border-top:3px solid #F47B20}
+.rp .rp-net h2{margin:0 0 4px;font-size:25px;line-height:1.2}
+.rp .rp-net>p{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.rp-net-f{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rp-net-f label{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.rp-net-f input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid #8A939C;border-radius:0;font:inherit;font-size:17px;background:#fff;color:#1E2328}
+.rp-net-r{margin:14px 0;padding:14px 16px;background:#F4F6F7}
+.rp-net-r span{display:block;font-size:15px}.rp-net-r b{display:block;font-size:32px;line-height:1.2;color:#1E2328}
+.rp .rp-net .rp-note{margin:10px 0 0}
+@media(max-width:600px){.rp-net-f{grid-template-columns:1fr}.rp .rp-net{padding:16px 14px}}
+</style>`;
+const NET_JS = `<script>(function(){var b=document.getElementById("rp-net");if(!b)return;var q=function(i){return document.getElementById(i)},v=function(i){return Math.max(0,parseFloat(q(i).value.replace(/[^0-9.]/g,""))||0)},g=function(n){return (n<0?"-":"")+"\u00a3"+Math.abs(Math.round(n)).toLocaleString("en-GB")};function d(){var p=v("rp-net-p"),f=p*0.012,n=p-f-v("rp-net-s")-v("rp-net-m");q("rp-net-o").textContent=g(n);q("rp-net-e").textContent="Our fee would be "+g(f)+", paid only when your home sells."}b.addEventListener("input",d);d()})();</script>`;
+function netCalc(where, med) {
+  if (!(med > 0)) return "";
+  const p = Math.round(med / 1000) * 1000, fee = p * 0.012;
+  const box = (id, label, val) => `<label for="${id}">${label}<input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${num(val)}"></label>`;
+  return NET_CSS + `<section class="rp-net" id="rp-net" aria-labelledby="rp-net-h"><h2 id="rp-net-h">What would you walk away with?</h2>
+<p>We have started with the middle price ${where}. Change it to the price you hope for.</p>
+<div class="rp-net-f">${box("rp-net-p", "Sale price (\u00a3)", p)}${box("rp-net-m", "Mortgage to pay off (\u00a3)", 0)}${box("rp-net-s", "Solicitor, estimate (\u00a3)", 1200)}</div>
+<div class="rp-net-r" aria-live="polite"><span>You could walk away with about</span><b id="rp-net-o">${gbp(Math.round(p - fee - 1200))}</b><span id="rp-net-e">Our fee would be ${gbp(Math.round(fee))}, paid only when your home sells.</span></div>
+<div class="rp-cta"><a class="btn" href="/sell#form" data-umami-event="Walk away calculator valuation">Get my free valuation</a><a class="btn rp-ghost" href="/calculators/cost-of-selling-a-house">Open the full calculator</a></div>
+<p class="rp-note">A guide, not a quote, and before any capital gains tax, which does not usually apply to your own home.</p></section>` + NET_JS;
+}
+
 // ---------- estate agent fees in a town: our fee and the usual alternatives, worked out on local sold prices ----------
 // The comparison ranges are the ones the site already publishes (/guides/estate-agent-fees-solihull-compared).
 export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = {}) {
@@ -1538,7 +1576,7 @@ export function feesPage(t, index, base = "https://assuredestates.co.uk", opt = 
     lede: `Our fee is 1.2% including VAT, paid only when your home sells. On a home at ${esc(name)}'s middle sold price of ${gbp(M)}, that is ${gbp(round10(ours(M)))}. Here is how it compares with the other ways to sell.`,
     meta: metaLine(t.built, t.latest),
     top: `<div class="rp-cta"><a class="btn" href="${valUrl(t.slug)}">Get a free valuation</a><a class="btn rp-ghost" href="/fees">See all our fees</a></div>`,
-    body: cmp + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
+    body: cmp + netCalc(esc(inName), M) + mkt + byType + byArea + recent + ends + incl + faqHtml(faq) + near + sourceNote(t.built),
     toc: [["compare", "Costs compared"], ...(byType ? [["by-type", "Our fee by type of home"]] : []), ...(byArea ? [["by-area", "Fees by postcode"]] : []), ...(recent ? [["recent", "Recent sales"]] : []), ["included", "What is included"], ["faq", "Questions people ask"]],
     cta: [`Selling ${inName}?`, "Start with a free valuation and a fee you know in advance."],
   }).replace('class="px-hero px-k-rep"><!--px-photo:fees:top-->', () => (ph ? 'class="px-hero px-k-rep">' + pxStatic(ph[0], esc(ph[1]), ph[2]) : 'class="px-hero px-k-rep px-nop">'));
@@ -1625,7 +1663,7 @@ export function sellFastPage(t, index, base = "https://assuredestates.co.uk", op
     lede: `There are three real ways to sell a house fast ${esc(inName)}: auction, an estate agent who prices it right, or a cash buyer. Each trades speed against price differently, so here is what each one gives you, and how quickly homes are selling here now.`,
     meta: metaLine(t.built, t.latest),
     top: ways,
-    body: speed + worth + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
+    body: speed + worth + netCalc(esc(inName), t.med) + tips + cash + faqHtml(faq) + near + sourceNote(t.built),
     toc, cta: [`Need to sell ${inName} quickly?`, "Start with a free valuation and our recommendation on the fastest route."],
   });
   return { path, title, desc, h1, built: t.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: t.built }) };
@@ -1749,7 +1787,7 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
   const fs = rows.reduce((a, d) => a + (live[d.d].fs || 0), 0), latest = rows.length ? Math.max(...rows.map((d) => live[d.d].t)) : 0;
 
   const steps = `<h2 id="steps">How your home gets listed</h2><ol class="rp-pts">
-<li><b>A free valuation.</b> We visit, look at what has sold near you and send a written figure within 72 hours.</li>
+<li><b>A free valuation.</b> We visit or video call, look at what has sold near you and send a written figure within 72 hours.</li>
 <li><b>Our terms, in writing.</b> 1.2%, no sale no fee, nothing to pay upfront. It is a 12-week sole agency agreement, then two weeks' notice. If you take your home off the market during the 12 weeks there is a \u00a3360 withdrawal fee.</li>
 <li><b>ID checks.</b> Money laundering rules mean we must confirm who you are and that the home is yours to sell before we market it.</li>
 <li><b>EPC, photos and floor plan.</b> A home must have an Energy Performance Certificate before it is marketed. We arrange it, with professional photos and a floor plan, all included in the fee.</li>
@@ -1806,18 +1844,46 @@ export function listPage(t, index, base = "https://assuredestates.co.uk", opt = 
 // ---------- neighbourhood page: /estate-agents-<place> ----------
 // p is site-data/reports/place/<slug>.json: one postcode district, or the sectors of one that make up the place
 // (p.whole says which, p.covers says exactly what is counted). opt.live holds the live figures by district.
+// The name of a town report or a neighbourhood/county page, from the index ("" if neither).
+const TOWN_NAME_OF = (index, slug) => ((index.places || []).find((x) => x.slug === slug) || index.towns.find((t) => t.slug === slug) || {}).name || "";
+// The "house prices by area" guide on /news that covers each town: [guide slug prefix, name used in the link].
+const BY_AREA_GUIDE = {
+  "stoke-on-trent": ["stoke-on-trent", "Stoke-on-Trent"], "newcastle-under-lyme": ["newcastle-under-lyme", "Newcastle-under-Lyme"],
+  stafford: ["stafford", "Stafford"], "burton-upon-trent": ["burton-and-cannock", "Burton and Cannock"], cannock: ["burton-and-cannock", "Burton and Cannock"],
+  lichfield: ["lichfield-and-tamworth", "Lichfield and Tamworth"], tamworth: ["lichfield-and-tamworth", "Lichfield and Tamworth"],
+  walsall: ["walsall", "Walsall"], wolverhampton: ["wolverhampton", "Wolverhampton"],
+  shrewsbury: ["shrewsbury-and-telford", "Shrewsbury and Telford"], telford: ["shrewsbury-and-telford", "Shrewsbury and Telford"],
+  dudley: ["dudley-and-sandwell", "Dudley and Sandwell"], "west-bromwich": ["dudley-and-sandwell", "Dudley and Sandwell"],
+  birmingham: ["birmingham", "Birmingham"], solihull: ["solihull", "Solihull"], coventry: ["coventry", "Coventry"],
+  nuneaton: ["nuneaton-and-rugby", "Nuneaton and Rugby"], rugby: ["nuneaton-and-rugby", "Nuneaton and Rugby"],
+  "leamington-spa": ["warwick-and-leamington", "Warwick and Leamington Spa"], warwick: ["warwick-and-leamington", "Warwick and Leamington Spa"],
+  kenilworth: ["warwick-and-leamington", "Warwick and Leamington Spa"], worcester: ["worcester", "Worcester"],
+  kidderminster: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  bromsgrove: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  redditch: ["kidderminster-bromsgrove-and-redditch", "Kidderminster, Bromsgrove and Redditch"],
+  "sutton-coldfield": ["sutton-coldfield", "Sutton Coldfield"],
+  leek: ["staffordshire-moorlands", "the Staffordshire Moorlands"], biddulph: ["staffordshire-moorlands", "the Staffordshire Moorlands"], cheadle: ["staffordshire-moorlands", "the Staffordshire Moorlands"], endon: ["staffordshire-moorlands", "the Staffordshire Moorlands"], werrington: ["staffordshire-moorlands", "the Staffordshire Moorlands"], knypersley: ["staffordshire-moorlands", "the Staffordshire Moorlands"], cheddleton: ["staffordshire-moorlands", "the Staffordshire Moorlands"], kingsley: ["staffordshire-moorlands", "the Staffordshire Moorlands"], tean: ["staffordshire-moorlands", "the Staffordshire Moorlands"], "blythe-bridge": ["staffordshire-moorlands", "the Staffordshire Moorlands"],
+  shifnal: ["shropshire-market-towns", "Shropshire\u2019s market towns"], broseley: ["shropshire-market-towns", "Shropshire\u2019s market towns"], ironbridge: ["shropshire-market-towns", "Shropshire\u2019s market towns"], "much-wenlock": ["shropshire-market-towns", "Shropshire\u2019s market towns"], bridgnorth: ["shropshire-market-towns", "Shropshire\u2019s market towns"], ludlow: ["shropshire-market-towns", "Shropshire\u2019s market towns"], oswestry: ["shropshire-market-towns", "Shropshire\u2019s market towns"], "market-drayton": ["shropshire-market-towns", "Shropshire\u2019s market towns"], whitchurch: ["shropshire-market-towns", "Shropshire\u2019s market towns"],
+};
+
 export function placePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
   const month = monthOf(p.latest), name = p.name, path = placeUrl(p.slug), par = p.parent;
   const D = p.districts[0], hasReport = new Set(index.districts.map((d) => d.d));
+  // county: a county page (Worcestershire, Shropshire, the West Midlands), counted over all its postcodes.
+  // multi: a town counted over several postcode districts (Worcester = WR1 to WR5); the live and local figures are
+  // for its first district only, so they are labelled as such.
+  const county = !!p.county, multi = !county && p.districts.length > 1;
+  const inName = county ? (p.h1 || "").replace(/^Estate agents in /, "") || name : name;   // "the West Midlands"
+  const tlinks = (p.towns || []).filter((t) => t[0] !== p.slug);
   const types = p.types.filter((x) => x.n > 0), topType = types.slice().sort((a, b) => b.n - a.n)[0];
   const dearType = types.filter((x) => x.n >= 5 && x.t !== topType.t && x.med > topType.med).sort((a, b) => b.med - a.med)[0];   // a dearer type with enough sales to say so
   const parWord = p.inside ? `${par.name} as a whole` : `nearby ${par.name}`;
   const diff = par.med ? Math.round((p.med / par.med - 1) * 100) : null;
-  const cmp = diff == null ? "" : Math.abs(diff) < 2 ? ` That is in line with ${esc(parWord)} (${gbp(par.med)}).`
+  const cmp = diff == null || county ? "" : Math.abs(diff) < 2 ? ` That is in line with ${esc(parWord)} (${gbp(par.med)}).`
     : ` That is ${Math.abs(diff)}% ${diff > 0 ? "above" : "below"} the middle price for ${esc(parWord)} (${gbp(par.med)}).`;
   const few = p.n < 100;
 
-  const sell = `<h2 id="sell">Selling a home in ${esc(name)} with us</h2>
+  const sell = `<h2 id="sell">Sell your house in ${esc(name)} with us</h2>
 <p>We are an independent estate agent, owned and run by its founders. We sell homes in ${esc(name)} on the open market, and this is what you can expect from us.</p>
 <ul class="rp-pts">
 <li><b>A free written valuation within 72 hours of our visit.</b> We compare your home with what has sold near it and give you the figure with the reasons behind it.</li>
@@ -1825,9 +1891,12 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
 <li><b>One named person from valuation to completion,</b> with an update every Friday.</li>
 <li><b>Call or WhatsApp, whichever suits you.</b> <a href="tel:+441218150208">Call 0121 815 0208</a> or <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a>.</li>
 </ul>
-<p>We sell homes and do not do lettings. Read <a href="/our-promise">our 12 promises to sellers</a>, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>.</p>`;
+<p>We sell homes now, and our lettings service is opening soon. Read <a href="/our-promise">our 12 promises to sellers</a>${county
+    ? (tlinks.length ? `, or see our pages for ${list(tlinks.map((t) => `<a href="/estate-agents-${t[0]}">${esc(t[1])}</a>`))}` : "")
+    : `, or how we work as <a href="/estate-agents-${p.agents}">estate agents ${p.inside ? "across" : "in and around"} ${esc(par.name)}</a>`}.</p>`;
 
   const about = `<h2 id="about">About ${esc(name)}</h2>` + p.about.map((x) => `<p>${esc(x)}</p>`).join("");
+  const byArea = county ? null : BY_AREA_GUIDE[p.slug] || BY_AREA_GUIDE[par.slug] || null;
 
   const prices = `<h2 id="prices">House prices in ${esc(name)}</h2>
 <p>${esc(p.covers)}</p>
@@ -1838,7 +1907,8 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
     table(`House prices in ${name} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
       types.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")) +
     (types.some((t) => t.chg == null) ? `<p class="rp-note">A dash means too few sales in one of the two years for a fair comparison.</p>` : "") + thinTypeNote(types) +
-    (few ? `<p class="rp-note">Only ${num(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "");
+    (few ? `<p class="rp-note">Only ${num(p.n)} homes sold here in the year, so these figures move with the mix of homes sold as well as with prices.</p>` : "") +
+    (byArea ? `<p>See how ${esc(name)} compares with nearby areas in our guide to <a href="/news/${byArea[0]}-house-prices-by-area">house prices by area in ${byArea[1]}</a>.</p>` : "");
 
   let streets = "";
   if (p.streets && p.streets.length >= 5) {
@@ -1853,57 +1923,149 @@ export function placePage(p, index, base = "https://assuredestates.co.uk", opt =
         `<div><h3 id="low">Most affordable streets in ${esc(name)}</h3><ol class="rp-rank">${p.low.map(li).join("")}</ol></div></div>
 <p class="rp-note">Of the ${num(p.streets_n)} streets with at least three sales in two years.</p>`;
     }
-    if (rep.length) streets += `<p>${rep.map((d) => `The <a href="${distUrl(d)}">${d} house price report</a> lists every street${p.whole ? "" : ` in ${d}`}, in A to Z order.`).join(" ")} To see each sale on your own street, use the <a href="/price-guide">price guide</a>.</p>`;
+    if (county) streets += `<p>${index.towns.some((t) => t.slug === p.slug) ? `The <a href="${townUrl(p.slug)}">${esc(name)} house price report</a> has every postcode in the county, each with its own report.` : `Each town has its own <a href="/market-reports">house price report</a>, with a report for every postcode.`} To see each sale on your own street, use the <a href="/price-guide">price guide</a>.</p>`;
+    else if (rep.length) streets += `<p>${rep.map((d) => `The <a href="${distUrl(d)}">${d} house price report</a> lists every street${p.whole ? "" : ` in ${d}`}, in A to Z order.`).join(" ")} To see each sale on your own street, use the <a href="/price-guide">price guide</a>.</p>`;
   }
 
-  const live = (opt.live || {})[D];
-  const nowSec = marketNow(live, D, p.whole
+  const live = county ? null : (opt.live || {})[D];
+  const nowSec = marketNow(live, D, multi
+    ? `What is on the market today in ${D}, one of the postcode districts that make up ${esc(name)}. The sold prices above are for all of ${esc(name)}.`
+    : p.whole
     ? `What is on the market today in ${D}, the postcode district for ${esc(name)}.`
     : `These live figures are for the whole of ${D}, which is wider than ${esc(name)}. The sold prices above are for ${esc(name)} alone.`, p.whole ? p.med : undefined);
 
-  const worth = `<h2 id="worth">What is your home in ${esc(name)} worth?</h2>
-<p>There are two free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself. Your written valuation follows within 72 hours of our visit.</p>
-<p>More on each: <a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
+  const worth = `<h2 id="worth">Free house valuation in ${esc(name)}</h2>
+<p>What is your home in ${esc(name)} worth? There are two free ways to find out. The <a href="/instant-valuation">instant online estimate</a> takes about a minute and uses sold prices within a quarter of a mile of your home. A <a href="/sell#form">valuation visit</a> gives the figure to rely on before you sell, because we see the condition, the layout and the street itself. Your written valuation follows within 72 hours of our visit.</p>
+<p>More on each: ${p.val ? `<a href="${valUrl(p.val)}">house valuation ${county && p.val !== p.slug ? "in " + esc(TOWN_NAME_OF(index, p.val)) : (county ? "across " : "in ") + esc(inName)}</a>` : `<a href="${valUrl(par.slug)}">house valuation ${p.inside ? (par.county ? "across" : "in") : "in and around"} ${esc(par.name)}</a>`}. Valuing a home for an estate? Read about <a href="/probate-valuation">probate valuations</a>.</p>`;
 
   const auction = `<h2 id="auction">Selling at auction in ${esc(name)}</h2>
-<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when bidding ends. Our first online auction is around mid 2027. We value your home for both routes and tell you which suits it. Read about <a href="${auctionUrl(p.auction)}">${auctionWords(p.auction, `selling at auction ${p.inside ? "in" : "in and around"} ${esc(par.name)}`, "selling at auction")}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
+<p>For a home that needs work, a tenanted property or a probate sale, an auction gives you a fixed date and a buyer who is committed when bidding ends. Our first online auction is around mid 2027. We value your home for both routes and tell you which suits it. Read about <a href="${auctionUrl(p.auction)}">${auctionWords(p.auction, p.auction === p.slug ? `selling at auction ${county ? "across" : "in"} ${esc(inName)}` : `selling at auction ${p.inside ? "in" : "in and around"} ${esc(TOWN_NAME_OF(index, p.auction) || par.name)}`, "selling at auction")}</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
 
-  const faq = [[`Do you cover ${name}?`, `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
+  const faq = [[`Do you cover ${name}?`, county ? `Yes. We sell homes across ${inName}${tlinks.length ? `, including ${list(tlinks.slice(0, 6).map((t) => t[1]))}` : ""}. A valuation is free and there is no obligation to sell with us.`
+    : `Yes. We sell homes in ${name} and ${p.inside ? `across the rest of ${par.name}` : `across the ${par.name} area`}. A valuation is free and there is no obligation to sell with us.`],
     [`How much are houses in ${name}?`, `Homes in ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered so far with HM Land Registry. ${TYPE_PL[topType.t]}, ${mostWord(types, topType)}, went for a middle price of ${gbp(topType.med)}.`]];
   if (p.chg != null) faq.push([`Are house prices in ${name} going up or down?`,
     (p.chg === 0 ? `The middle sold price is level with the 12 months before, at ${gbp(p.med)}.` : `The middle sold price is ${p.chg > 0 ? "up" : "down"} ${pctAbs(p.chg)} on the 12 months before: ${gbp(p.prev)} then, ${gbp(p.med)} now.`) +
     (few ? ` With ${num(p.n)} sales in the year, the figure moves with the mix of homes sold as well as with prices.` : "")]);
+  faq.push([`How do I sell my house in ${name}?`, `Book a free valuation visit, and your written valuation follows within 72 hours of our visit. If you go ahead, we take the photos and floor plan, put your home on the major property portals, including Rightmove and Zoopla, arrange viewings and handle the sale through to completion. Our fee is 1.2% including VAT, paid only when the sale completes.`]);
   faq.push([`How much is my house in ${name} worth?`, `Start with our instant online estimate, which uses sold prices within a quarter of a mile of your home and gives a range. For a figure, book a free visit, and we send a written valuation within 72 hours of our visit.`]);
   if (p.top && p.top.length) faq.push([`Which is the most expensive street in ${name}?`,
     `Of streets with at least three sales in the last two years, ${p.top[0].s} had the highest middle price, at ${gbp(p.top[0].med)}.` + (p.top[0].new ? " Most of those sales were brand-new homes." : "")]);
   if (nowSec) faq.push(...marketFaq(live, D).slice(0, 1));
-  const local = localSection({ D, label: name, loc: (opt.loc || {})[D], sectors: (p.sectors || {})[D] || "", flood: opt.flood, wider: !p.whole });
+  const local = county ? null : localSection({ D, label: multi ? D : name, loc: (opt.loc || {})[D], sectors: (p.sectors || {})[D] || "", flood: opt.flood, wider: !p.whole });
   if (local) faq.push(...local.faq);
   faq.push([`Are you an independent estate agent?`, "Yes. Assured Estates is an independent estate agent, owned and run by its founders. We are not part of a chain or a franchise."],
     ["Do you charge anything upfront?", "No. We work on a no sale, no fee basis, and every fee is published before you sign anything."]);
 
-  const near = `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc(n.name)}</a>`).join("") +
-    `<a href="/estate-agents-${p.agents}">Estate agents in ${esc(par.name)}</a><a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a><a href="${fastUrl(par.slug)}">Sell my house fast in ${esc(par.name)}</a></div>`;
+  const near = county
+    ? `<h2 id="nearby">Towns in ${esc(inName)}</h2><div class="rp-ch">` + tlinks.map((t) => `<a href="/estate-agents-${t[0]}">Estate agents in ${esc(t[1])}</a>`).join("") +
+      (index.towns.some((t) => t.slug === p.slug) ? `<a href="${townUrl(p.slug)}">${esc(name)} house prices</a><a href="${fastUrl(p.slug)}">Sell my house fast in ${esc(name)}</a>` : `<a href="/market-reports">House price reports</a>`) +
+      (p.auction_page ? `<a href="${auctionUrl(p.slug)}">Property auctions in ${esc(name)}</a>` : "") + `<a href="/areas">All the areas we cover</a></div>`
+    : `<h2 id="nearby">Nearby areas</h2><div class="rp-ch">` + (p.near || []).map((n) => `<a href="${placeUrl(n.slug)}">Estate agents in ${esc(n.name)}</a>`).join("") +
+    (p.agents !== p.slug ? `<a href="/estate-agents-${p.agents}">Estate agents in ${esc(TOWN_NAME_OF(index, p.agents) || par.name)}</a>` : "") +
+    (p.auction_page ? `<a href="${auctionUrl(p.slug)}">Property auctions in ${esc(name)}</a>` : "") +
+    (index.towns.some((t) => t.slug === p.slug) ? `<a href="${townUrl(p.slug)}">${esc(name)} house prices</a><a href="${fastUrl(p.slug)}">Sell my house fast in ${esc(name)}</a>` : `<a href="${townUrl(par.slug)}">${esc(par.name)} house prices</a><a href="${fastUrl(par.slug)}">Sell my house fast in ${esc(par.name)}</a>`) + `</div>`;
 
-  const h1 = `Estate agents in ${p.full}`;
-  const title = [h1 + ": clear fees, no sale no fee", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
+  const h1 = p.h1 || `Estate agents in ${p.full}`;
+  // Valuation searches ("house valuation hanley", "value my property edgbaston") are what people type for these places.
+  const title = [h1 + ": free house valuation", `Estate agents in ${name}: free house valuation`, h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
   const descLead = `Selling a home in ${name}? Homes here sold for a middle price of ${gbp(p.med)} in the year to ${month}.`;
   const descFull = descLead + " Free written valuation within 72 hours of our visit, no sale no fee.";
   const desc = descFull.length <= 158 ? descFull : clip(descLead + " Free valuation, no sale no fee.", 158);
-  const crumbs = [["Home", "/"], ["Areas we cover", "/areas"], [par.name, `/estate-agents-${p.agents}`], [name, path]];
+  const crumbs = county || p.agents === p.slug ? [["Home", "/"], ["Areas we cover", "/areas"], [cap1(name), path]]
+    : [["Home", "/"], ["Areas we cover", "/areas"], [TOWN_NAME_OF(index, p.agents) || par.name, `/estate-agents-${p.agents}`], [name, path]];
   const toc = [["sell", "Selling with us"], ["about", `About ${name}`], ["prices", "House prices"]];
   if (streets) toc.push(["streets", "Where homes sell"]);
   if (nowSec) toc.push(["now", "The market right now"]);
   if (local) toc.push(["local", local.title]);
-  toc.push(["latest", "Latest sales"], ["worth", "What your home is worth"], ["faq", "Questions people ask"]);
+  toc.push(["latest", "Latest sales"], ["worth", "Free house valuation"], ["faq", "Questions people ask"]);
   const main = frame({
     index,
-    crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency &middot; sales only" },
-    lede: `We sell homes in ${esc(name)} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
+    crumbs, h1, px: { key: pxKey(par.slug, D), kind: "val", kick: "Estate agency", img: p.photo },
+    lede: `We sell homes ${county ? "across" : "in"} ${esc(inName)} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}${p.chg == null ? "" : ", " + pctWords(p.chg) + " the year before"}.${cmp}`,
     meta: metaLine(p.built, p.latest),
-    top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + mapBox(opt.mapKey, `${p.full}, UK`, name),
-    body: sell + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
+    top: tiles(p, month) + `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>` + (county ? "" : mapBox(opt.mapKey, `${p.full}, UK`, name)),
+    body: sell + netCalc(`${county ? "across" : "in"} ${esc(inName)}`, p.med) + about + prices + chartSection(p, name) + streets + nowSec + (local ? local.html : "") + recentSection(p, {}, name) + worth + auction + faqHtml(faq) + near + sourceNote(p.built),
     toc, cta: [`Selling in ${name}?`, "Start with a free valuation and our recommendation."],
+  });
+  return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: p.built }) };
+}
+
+// ---------- /property-auction-<place>: auction pages for places served here (Worcestershire and Shropshire, 25 Dec 2026) ----------
+// Built from the same figures as the neighbourhood page (place/<slug>.json, "auction_page": true in places.json). The main
+// site has its own auction pages for the other towns; only places in the index with "ap" are answered here.
+export const placeAuctionUrl = (slug) => "/property-auction-" + slug;
+export function auctionPlacePage(p, index, base = "https://assuredestates.co.uk", opt = {}) {
+  const month = monthOf(p.latest), name = p.name, path = placeAuctionUrl(p.slug), county = !!p.county;
+  const inW = county ? `across ${esc(name)}` : `in ${esc(name)}`;
+  const types = p.types.filter((x) => x.n > 0);
+  const tf = types.filter((x) => x.t === "T" || x.t === "F").reduce((a, x) => a + x.n, 0), tfPct = p.n ? Math.round((tf / p.n) * 100) : 0;
+  const cheap = (p.low || []).slice(0, 3);
+  const flats = types.find((x) => x.t === "F");
+  const cta = `<div class="rp-cta"><a class="btn" href="/auctions/appraisal">Book a free appraisal</a><a class="btn rp-ghost" href="/sell-at-auction">How selling at auction works</a></div>`;
+  const g = (u, t) => `<a href="/guides/${u}">${t}</a>`;
+
+  const why = `<h2 id="why">Selling at auction ${inW}</h2>
+<p>Our auctions are timed and online, so buyers bid from anywhere in England and Wales and you are not limited to people who can get to a saleroom. Buyers do their checks before they bid, so when the countdown ends you have a committed buyer and a fixed timetable. Our first auction is around mid 2027, and you can book a free appraisal now.</p>
+<p>${tf ? `Terraced homes and flats made up ${tfPct}% of the ${num(p.n)} sales ${inW} in the 12 months to ${month}. Smaller homes like these, and anything that needs work, are what auction investors look for most.` : ""}${cheap.length >= 3 ? ` The most affordable streets with regular sales were ${list(cheap.map((x) => `${esc(x.s)} (${gbp(x.med)})`))}, which is where cash buyers and landlords often look.` : ""}</p>`;
+
+  const how = AUC_CSS + `<h2 id="how">How it works</h2>
+<ul class="rp-pts">
+<li><b>Free appraisal.</b> We give you a guide price for auction and a figure for the open market, so you can compare the two routes.</li>
+<li><b>Catalogue and legal pack.</b> Your solicitor prepares the legal pack. We list the lot in our online catalogue, market it and show buyers round, usually for four to six weeks.</li>
+<li><b>Timed online bidding.</b> Each lot has its own countdown. When it ends, the highest bid above your reserve wins.</li>
+<li><b>Traditional or conditional.</b> In a traditional auction contracts exchange when bidding ends and the sale normally completes about 28 days later. In a conditional auction the buyer has 28 days to exchange, which lets buyers with a mortgage take part. ${g("traditional-vs-modern-method-auction", "Traditional or modern method")}.</li>
+</ul>`;
+
+  const fees = `<h2 id="cost">What it costs</h2>
+<p>Our auction fee is ${AUC_TEXT}.</p>
+<div class="rp-fee-w"><div class="rp-fee">
+<div><em>Every lot</em><b>${aucG(AUC.entry)}</b><span>Entry fee, paid when your lot is listed. ${AUC_AGENCY}</span></div>
+<div><em>Traditional auction</em><b>${AUC_T}</b><span>Of the sale price, minimum ${AUC_TM}, paid only when the property sells.</span></div>
+<div><em>Conditional auction</em><b>${AUC_C}</b><span>No commission: you pay the entry fee only.</span></div>
+</div></div>
+<p>On a home at the ${esc(name)} middle price of ${gbp(p.med)}, a traditional auction would cost you ${gbp(aucT(p.med))} in all, including VAT, and only if it sells. Your solicitor charges separately for handling the sale. ${g("auction-seller-fees-compared", "See how our seller fee compares")}.</p>`;
+
+  const prices = `<h2 id="prices">Sold prices ${inW}</h2>
+<p>${esc(p.covers)}</p>` + typeChart(types, name) +
+    table(`House prices ${county ? "across" : "in"} ${name} by type of home`, th("Type") + th("Middle price", "rp-n") + th("Change in a year", "rp-n") + th("Sales", "rp-n"),
+      types.map((t) => `<tr><td>${TYPE[t.t]}</td><td class="rp-n">${gbp(t.med)}</td>${chgCell(t.chg)}<td class="rp-n">${num(t.n)}</td></tr>`).join("")) +
+    `<p>Buyers: check what similar homes sold for before you bid, with the <a href="/price-guide">price guide</a>${index.towns.some((t) => t.slug === p.slug) ? ` or the <a href="${townUrl(p.slug)}">${esc(name)} house price report</a>` : ""}.</p>`;
+
+  const suits = `<h2 id="auction-suits">Which properties suit auction</h2>
+<ul class="rp-pts">
+<li><b>Homes that need work.</b> Many lenders will not lend on a home without a working kitchen or bathroom, so cash buyers at auction are often the best market.</li>
+<li><b>Tenanted homes.</b> Investors buy with the tenant in place. ${g("tenants-in-situ-or-vacant-possession", "Tenants in situ or vacant possession")}.</li>
+<li><b>Inherited homes.</b> Executors get a fixed timetable and a committed buyer. Read about <a href="/probate-property-auction">probate property auctions</a>.</li>
+<li><b>Land, plots and mixed-use.</b> Property that is hard to value can find its price in open bidding${county || p.slug === "shropshire" ? `, and we also sell <a href="/farms-and-land">farms, land and smallholdings</a>` : ""}.</li>
+</ul>
+<p>Not every home suits auction. A well-presented family home with mortgage buyers will often sell for more on the open market, through our <a href="${placeUrl(p.slug)}">estate agency ${inW}</a>. ${g("is-auction-right-for-my-property", "Is auction right for your property?")}</p>
+<div class="rp-cta"><a class="btn rp-ghost" href="/calculators/auction-or-estate-agent">Calculate which route leaves you more</a></div>`;
+
+  const others = Object.entries(AUCTION_NAMES).filter(([s2]) => s2 !== p.slug && ((p.slug === "worcestershire" || p.parent.slug === "worcestershire") ? ["worcester", "kidderminster", "redditch", "bromsgrove", "worcestershire"].includes(s2) : ["shrewsbury", "telford", "shropshire"].includes(s2)));
+  const near = `<h2 id="nearby">Auctions nearby</h2><div class="rp-ch">` + others.map(([s2, n]) => `<a href="${placeAuctionUrl(s2)}">Property auctions in ${esc(n)}</a>`).join("") +
+    `<a href="${placeUrl(p.slug)}">Estate agents ${inW}</a><a href="/auctions/buying-guide">Buying at auction</a><a href="/auctions">All our auctions</a></div>`;
+
+  const faq = [
+    [`Do you hold property auctions ${county ? "across" : "in"} ${name}?`, `Yes. Our auctions are timed and online, so you can sell a property ${county ? "anywhere in" : "in"} ${name} and buyers can bid from anywhere in England and Wales. Our first auction is around mid 2027, and appraisals are free now.`],
+    [`How much does it cost to sell at auction ${county ? "in" : "in"} ${name}?`, `Our fee is ${AUC_TEXT}. On a ${gbp(p.med)} sale, the ${name} middle price, a traditional auction costs ${gbp(aucT(p.med))} in all, paid only if it sells.`],
+    [`How long does an auction sale take?`, "Usually eight to ten weeks from instruction to completion: four to six weeks of marketing, exchange when bidding ends, then completion about 28 days later in a traditional auction."],
+    [`What do homes sell for ${county ? "across" : "in"} ${name}?`, `Homes ${county ? "across" : "in"} ${name} sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}, from ${num(p.n)} sales registered with HM Land Registry.`],
+  ];
+  if (flats && flats.n >= 10) faq.push([`Can I sell a flat at auction in ${name}?`, `Yes. Flats sold for a middle price of ${gbp(flats.med)} ${county ? "across" : "in"} ${name} in the 12 months to ${month}. A leasehold flat needs the lease and service charge details in the legal pack, so buyers can bid with confidence.`]);
+
+  const h1 = `Property auctions in ${name}`;
+  const title = [h1 + ": sell at online auction", h1 + " | Assured Estates", h1].find((x) => x.length <= 62) || h1;
+  const desc = clip(`Sell a property in ${name} at a timed online auction. Free appraisal, a fixed date and a committed buyer. Homes here sold for a middle price of ${gbp(p.med)}.`, 158);
+  const crumbs = [["Home", "/"], ["Auctions", "/auctions"], [cap1(name), path]];
+  const toc = [["why", "Selling at auction"], ["how", "How it works"], ["cost", "What it costs"], ["prices", "Sold prices"], ["auction-suits", "Which properties suit auction"], ["latest", "Latest sales"], ["faq", "Questions people ask"]];
+  const main = frame({
+    index, crumbs, h1, px: { key: pxKey(p.parent.slug, p.districts[0]), kind: "val", kick: "Property auctions &middot; timed online", img: p.photo },
+    lede: `Sell a property ${inW} at a timed online auction, with a fixed date and a buyer who is committed when bidding ends. Our first auction is around mid 2027. Homes here sold for a middle price of ${gbp(p.med)} in the 12 months to ${month}.`,
+    meta: [`<b>Updated:</b> ${builtMonth(p.built)}`, `Sales to ${month}`, "First auction around mid 2027"],
+    top: tiles(p, month) + cta,
+    body: why + how + fees + prices + recentSection(p, {}, name) + suits + faqHtml(faq) + near + sourceNote(p.built),
+    toc, cta: [`Selling ${inW}?`, "A free appraisal gives you a guide price for auction and a figure for the open market.", "/auctions/appraisal", "Book a free appraisal"],
   });
   return { path, title, desc, h1, built: p.built, main, ld: ld(base, path, crumbs, faq, { h1, desc, built: p.built }) };
 }
@@ -1916,7 +2078,7 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
   const path = "/probate-valuation", built = PROBATE_CHECKED;
   const steps = `<div class="rp-ways">
 <div><em>Step 1</em><b>Tell us about the property</b><span>Send your details with the form on this page. We will know it is about probate, and we call you for the date of death.</span><a href="/sell#form">Ask for a probate valuation</a></div>
-<div><em>Step 2</em><b>We visit</b><span>We look at the home as it is, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
+<div><em>Step 2</em><b>We visit or video call</b><span>We look at the home as it is, at the property or by video call, and ask about anything that has changed since the date of death.</span><a href="tel:+441218150208">Call 0121 815 0208</a></div>
 <div><em>Step 3</em><b>Your figure in writing</b><span>The open market value at the date of death, with the sold prices behind it. Free, with no obligation to sell through us.</span><a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div>`;
   const body = `<h2 id="what">What a probate valuation is</h2>
@@ -1947,38 +2109,50 @@ export function probatePage(index, base = "https://assuredestates.co.uk") {
 <p><b>For less than the probate value.</b> If the property is sold within four years of the death for less than the probate value, the executors may be able to claim relief so that inheritance tax is worked out on the lower sale price.</p>
 <p>This is why a realistic figure matters more than a low one.</p>
 
-<h2 id="selling">Selling an inherited property</h2>
-<p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
+<h2 id="selling">Selling a probate house, step by step</h2>
+<p>You can put the property on the market and agree a sale before the grant arrives, but the sale cannot complete until it has been issued. GOV.UK says probate usually arrives within 12 weeks of applying, and longer if more information is needed, so the two jobs can run side by side.</p>
+<ol><li><b>Make the house safe.</b> Tell the insurer it is empty, turn off or drain the water in winter, and redirect the post. Many policies change or stop once a home has been empty for 30 to 60 days.</li>
+<li><b>Get the value at the date of death</b> for the probate application, and today's asking price for the sale. They can be different, and we give you both.</li>
+<li><b>Apply for probate.</b> Choose the solicitor for the sale at the same time, so the papers are ready when a buyer is found.</li>
+<li><b>Agree the plan with the family.</b> Everyone named as an executor on the grant needs to agree to the sale and sign.</li>
+<li><b>Go on the market.</b> We say that the home is a probate sale and where the application has got to, so buyers know what to expect. You do not need to clear the house first.</li>
+<li><b>Complete once the grant is issued.</b> The money goes to the estate, and the executors settle any debts before sharing it out.</li></ol>
+${table("Open market or auction for a probate house", th("Question") + th("Open market") + th("Auction"), [["Who it suits", "A home in fair condition, where the best price matters most", "A home needing work, or a family that wants a fixed date"], ["When the buyer is committed", "At exchange of contracts, usually some months after the offer", "When bidding ends, in a traditional auction"], ["What you pay us", "1.2%, only when it sells", "See our fees page"], ["Available", "Now", "Our first online auction is around mid 2027"]].map((r) => `<tr><td class="rp-s">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(""))}
+<p>Our guides cover <a href="/guides/probate-sales-steps-for-executors">the steps for executors</a>, <a href="/guides/selling-before-probate-is-granted">selling before probate is granted</a> and <a href="/guides/selling-an-inherited-property">selling an inherited property</a>.</p>
+${netCalc("across Staffordshire", (index.towns.find((t) => t.slug === "staffordshire") || {}).med)}
 <p>We sell inherited homes on the open market and, for a fixed date and a committed buyer, at auction. Our first online auction is around mid 2027. Read about <a href="/probate-property-auction">probate property auctions</a>, or <a href="/which-route">answer five questions to see which route fits</a>.</p>`;
   const faq = [
     ["How much does a probate valuation cost?", "Ours is free, and there is no obligation to sell through us. A formal valuation by a RICS registered valuer is charged for by the valuer."],
     ["Is an estate agent's valuation accepted for probate?", "For an estate where no inheritance tax is due it is commonly used. Where tax is due, or the estate is close to a threshold, HMRC may check the figure with the Valuation Office Agency, so a valuation by a RICS registered valuer is the safer choice."],
     ["What date is the property valued at?", "The date of death, even if the valuation is carried out months later. We use sold prices from around that date and the condition of the home as it was then."],
     ["Can a property be sold before probate is granted?", "It can be put on the market and a sale agreed, but the sale cannot complete until the grant of probate has been issued."],
+    ["How long does it take to sell a probate house?", "Finding a buyer can start straight away. The sale completes once probate has been granted, which GOV.UK says is usually within 12 weeks of applying, and the buyer's legal work is done. Many probate sales take several months from start to finish."],
+    ["Do all the executors have to agree to sell?", "The executors named on the grant act together, so in practice all of them need to agree and sign. Ask the estate's solicitor what to do if one of them cannot act."],
     ["When does inheritance tax have to be paid?", "By the end of the sixth month after the person died. Interest is charged after that."],
     ["Which areas do you cover?", "Staffordshire and the Midlands, including Stoke-on-Trent, Birmingham, Wolverhampton, Solihull and Coventry."],
   ];
-  const h1 = "Probate valuation of a house or flat";
-  const title = "Probate valuation of a house: free and in writing";
-  const desc = "A free written probate valuation for executors in Staffordshire and the Midlands: the open market value at the date of death.";
+  const h1 = "Probate valuation and selling a probate house";
+  const title = "Probate House Valuation and Sale: Free, in Writing";
+  const desc = "A free written probate valuation for executors in Staffordshire and the Midlands, and help selling the house: the steps, the timing and what you would keep.";
   const crumbs = [["Home", "/"], ["Sell", "/sell"], ["Probate valuation", path]];
   const near = `<h2 id="nearby">More for executors</h2><div class="rp-ch"><a href="/probate-property-auction">Probate property auctions</a><a href="/guides/inheriting-with-siblings">Inheriting with siblings</a><a href="/guides/cost-of-holding-an-empty-property">The cost of an empty property</a><a href="/instant-valuation">Instant online estimate</a></div>`;
   const main = frame({
     index,
     crumbs, h1,
-    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead.",
+    lede: "A probate valuation is the open market value of a property on the day its owner died. We give executors that figure in writing, free of charge, across Staffordshire and the Midlands, and we tell you when HMRC is likely to want a RICS valuer instead. If you then decide to sell, we handle the house sale from clearing to completion.",
     meta: [`<b>Updated:</b> ${builtMonth(built)}`, "England and Wales", "Free, no obligation"],
     top: steps,
     body: body + faqHtml(faq) + near +
       `<p class="rp-note">General information for England and Wales, not legal or tax advice. Inheritance tax thresholds are from GOV.UK and were checked in ${builtMonth(built)}.</p>`,
-    toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling an inherited property"], ["faq", "Questions people ask"]],
+    toc: [["what", "What it is"], ["which", "Estate agent or RICS valuer"], ["tax", "The thresholds in brief"], ["look", "What we look at"], ["sold", "If the property is sold"], ["selling", "Selling a probate house"], ["faq", "Questions people ask"]],
     cta: ["Need a probate valuation?", "Free and in writing, with our view on the best way to sell."],
   });
   return { path, title, desc: clip(desc, 158), h1, built, main, ld: ld(base, path, crumbs, faq, { h1, desc: clip(desc, 158), built }) };
 }
 
 // ---------- /sell-at-auction: the pillar page for selling at auction (SEO plan, thanby 21 Dec 2026) ----------
-const AUCTION_NAMES = { "birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry", "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield", "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull", "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent", "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire", "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton" };
+const AUCTION_NAMES = { "birmingham": "Birmingham", "burton-upon-trent": "Burton upon Trent", "cannock": "Cannock", "coventry": "Coventry", "dudley": "Dudley", "leamington-spa": "Leamington Spa", "lichfield": "Lichfield", "newcastle-under-lyme": "Newcastle-under-Lyme", "nuneaton": "Nuneaton", "rugby": "Rugby", "solihull": "Solihull", "stafford": "Stafford", "staffordshire": "Staffordshire", "stoke-on-trent": "Stoke-on-Trent", "sutton-coldfield": "Sutton Coldfield", "tamworth": "Tamworth", "walsall": "Walsall", "warwickshire": "Warwickshire", "west-bromwich": "West Bromwich", "wolverhampton": "Wolverhampton",
+  "worcester": "Worcester", "kidderminster": "Kidderminster", "redditch": "Redditch", "bromsgrove": "Bromsgrove", "worcestershire": "Worcestershire", "shrewsbury": "Shrewsbury", "telford": "Telford", "shropshire": "Shropshire" };
 const SELL_AUCTION_CHECKED = "2026-12-22";
 // Page lift (22 Dec 2026): the page read like a leaflet, with no photo until the cards at the very end. It now opens with
 // a street photo, has buttons straight under the intro, draws the sale as a timeline and shows the seller fees as cards
@@ -2246,12 +2420,13 @@ export function sitemapXml(index, base = "https://assuredestates.co.uk", streets
   const added = index.added || {}, at = (k) => (added[k] && added[k] > index.built ? added[k] : index.built);
   const urls = [["/market-reports", index.built], ...index.towns.map((t) => [townUrl(t.slug), at("t:" + t.slug)]), ...index.districts.map((d) => [distUrl(d.d), at("d:" + d.d)]),
     ...index.towns.map((t) => [valUrl(t.slug), at("t:" + t.slug)]), ...index.towns.map((t) => [fastUrl(t.slug), at("t:" + t.slug)]), ...index.towns.filter((t) => t.slug !== "solihull").map((t) => [feesUrl(t.slug), at("t:" + t.slug)]),
-    ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]), ["/probate-valuation", index.built], ["/sell-at-auction", "2026-12-21"],
+    ...(index.places || []).map((x) => [placeUrl(x.slug), at("p:" + x.slug)]), ...(index.places || []).filter((x) => x.ap).map((x) => [placeAuctionUrl(x.slug), at("p:" + x.slug)]), ["/probate-valuation", index.built], ["/sell-at-auction", "2026-12-21"],
+    [TYPE_ROOT, "2026-12-26"], ...["bungalows", "period-and-listed-homes", "new-build-resales", "mixed-use-and-flats-above-shops", "short-lease-flats"].map((x) => [TYPE_ROOT + "/" + x, "2026-12-26"]), ["/how-we-write-our-guides", EDITORIAL_CHECKED], ["/site-map", index.built],
     ...index.towns.filter((t) => CASH_TOWNS.has(t.slug)).map((t) => [cashUrl(t.slug), at("t:" + t.slug) > "2026-12-21" ? at("t:" + t.slug) : "2026-12-21"]),
     ...index.towns.filter((t) => LIST_TOWNS.has(t.slug)).map((t) => [listUrl(t.slug), at("t:" + t.slug) > "2026-12-21" ? at("t:" + t.slug) : "2026-12-21"]),
     ...Object.keys(streets).flatMap((d) => streets[d].filter((u) => !(thin[d] || []).includes(u)).map((u) => [streetUrl(d.toLowerCase() + "/" + u), at("d:" + d)]))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
+    urls.filter(([u]) => !Object.hasOwn(MERGED, u)).map(([u, m]) => `<url><loc>${base}${u}</loc><lastmod>${m}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
 }
 
 // ---------- put a page inside the site's own header and footer ----------
@@ -2281,7 +2456,7 @@ export function merge(shell, page, base = "https://assuredestates.co.uk") {
   // The borrowed header's "Skip to content" link points at the id of the main part (po2-main on the main site).
   // Our <main> had no id, so the link did nothing on every report page. It now carries the id the link names.
   const skipTag = /<a\b[^>]*\bclass="po2-skip"[^>]*>/.exec(head), skipTo = skipTag ? /\bhref="#([A-Za-z][\w-]*)"/.exec(skipTag[0]) : null;
-  return head + `<main${skipTo ? ` tabindex="-1" id="${skipTo[1]}"` : ""}>${pxFill(main, pxFeedOf(shell))}</main>` + tail;
+  return head + `<main${skipTo ? ` tabindex="-1" id="${skipTo[1]}"` : ""}>${mergedLinks(pxFill(main, pxFeedOf(shell)))}</main>` + tail;
 }
 
 // Privacy (22 Dec 2026, W20): the borrowed form's small print must never say we never share the details. The main
@@ -2304,4 +2479,281 @@ export function formCard(mainHtml) {
   if (e < 0 || e - s > 8000) return "";
   const card = mainHtml.slice(s, e + 6);
   return card.includes('id="gf-form"') && !/<script|<style|<aside|<main/i.test(card) ? card : "";
+}
+
+// ---------- /sell-by-property-type: selling guides by kind of property (SEO gaps, 25 Dec 2026) ----------
+// One hub and five pages, each with figures from HM Land Registry where the register records the thing (new homes,
+// flats and their tenure). Bungalows and listed homes are not recorded as such, so those pages say so and give no
+// figure for them. General information only; the site's other pages carry the fees and the 12-week agreement.
+export const TYPE_ROOT = "/sell-by-property-type";
+const tyUrl = (slug) => TYPE_ROOT + (slug ? "/" + slug : "");
+const tyG = (u, t) => `<a href="/guides/${u}">${t}</a>`;
+const TY_LIST = [
+  ["bungalows", "Bungalows", "Who buys bungalows, how to price one and what to have ready."],
+  ["period-and-listed-homes", "Period and listed homes", "Consents, surveys and selling an older home's character."],
+  ["new-build-resales", "Homes bought new", "Selling a home a few years after you bought it from the builder."],
+  ["mixed-use-and-flats-above-shops", "Mixed-use and flats above shops", "A shop or office with a home above or behind it."],
+  ["short-lease-flats", "Short lease flats", "Selling a flat with fewer than about 80 years left on the lease."],
+];
+const tyRows = (tt, f, keep) => tt.towns.filter((t) => !t.county && keep(t)).sort((a, b) => b.n - a.n).slice(0, 12).map(f).join("");
+function tyFrame(o, tt) {
+  const month = monthOf(tt.latest);
+  return frame({ index: { towns: [], districts: [] }, crumbs: o.crumbs, h1: o.h1, noGo: true,
+    px: { key: "mix", kind: "val", kick: "Estate agency &middot; selling guide", img: false },
+    lede: o.lede, meta: [`<b>Updated:</b> ${builtMonth(tt.built)}`, `Sales to ${month}`, "Source: HM Land Registry"],
+    top: `<div class="rp-cta"><a class="btn" href="/sell#form">Book a free valuation</a><a class="btn rp-ghost" href="/instant-valuation">Get an instant estimate</a></div>`,
+    body: o.body + faqHtml(o.faq) + `<h2 id="more">Selling other kinds of property</h2><div class="rp-ch">` +
+      TY_LIST.filter((x) => tyUrl(x[0]) !== o.path).map((x) => `<a href="${tyUrl(x[0])}">${esc(x[1])}</a>`).join("") +
+      `<a href="${TYPE_ROOT}">All property types</a><a href="/fees">Our fees</a></div>` + sourceNote(tt.built),
+    toc: o.toc.concat([["faq", "Questions people ask"]]), cta: [o.cta || "Thinking of selling?", "Start with a free valuation and our recommendation."] });
+}
+const tyPage = (o, tt, base) => {
+  const desc = clip(o.desc, 158), crumbs = o.crumbs;
+  return { path: o.path, title: o.title, desc, h1: o.h1, built: tt.built, main: tyFrame(o, tt), ld: ld(base, o.path, crumbs, o.faq, { h1: o.h1, desc, built: tt.built }) };
+};
+
+export function typePage(slug, tt, base = "https://assuredestates.co.uk") {
+  const month = monthOf(tt.latest), crumbs = [["Home", "/"], ["Selling", "/sell"], ["By property type", TYPE_ROOT]];
+  if (!slug) {
+    const body = `<h2 id="types">Choose your kind of property</h2>
+<p>Most homes sell the same way: a valuation, good photos and a floor plan, the major property portals, viewings and a sale handled through to completion. Some kinds of property need more: different buyers, extra paperwork or a different route to market. These pages cover those.</p>
+<ul class="rp-pts">` + TY_LIST.map((x) => `<li><b><a href="${tyUrl(x[0])}">${esc(x[1])}</a>.</b> ${esc(x[2])}</li>`).join("") + `</ul>
+<h2 id="also">Our other guides by kind of property</h2>
+<ul class="rp-pts">
+<li><b>Flats and HMOs.</b> ${tyG("selling-a-house-flat-or-hmo", "Selling a house, flat or HMO")} and ${tyG("leasehold-flats-extra-checks", "the extra checks on a leasehold flat")}.</li>
+<li><b>Homes with tenants.</b> ${tyG("tenants-in-situ-or-vacant-possession", "Tenants in situ or vacant possession")}.</li>
+<li><b>Homes that need work.</b> ${tyG("selling-a-property-that-needs-refurbishment", "Selling a property that needs refurbishment")} and ${tyG("selling-a-house-with-structural-problems", "selling a house with structural problems")}.</li>
+<li><b>Inherited homes.</b> ${tyG("probate-sales-steps-for-executors", "Probate sales: steps for executors")}.</li>
+<li><b>Land and development sites.</b> ${tyG("selling-land-without-planning", "Selling land without planning")}, ${tyG("selling-a-development-site-with-planning", "selling a site with planning")} and <a href="/farms-and-land">farms, land and smallholdings</a>.</li>
+<li><b>Commercial property.</b> <a href="/commercial">Selling commercial property with us</a>.</li>
+</ul>`;
+    const faq = [["Do you sell every kind of home?", "We sell houses, flats, bungalows, period homes, homes bought new, mixed-use property, land and commercial property across Staffordshire and the Midlands. Our lettings service is opening soon."],
+      ["Is auction better for unusual property?", "Sometimes. Auction suits property that is hard to value or hard to mortgage, such as a home that needs work, a short lease flat or a mixed-use building. We value for both routes and tell you which suits it."],
+      ["Does the fee change with the kind of property?", "Our fee for homes is 1.2% of the sale price including VAT, no sale no fee. Commercial property has its own published fee. See our fees page."]];
+    return tyPage({ path: TYPE_ROOT, h1: "Selling by property type", title: "Selling by Property Type: Bungalows, Listed, New-Build", crumbs: crumbs.slice(0, 2).concat([["By property type", TYPE_ROOT]]),
+      desc: "How to sell a bungalow, a period or listed home, a home bought new, a mixed-use building or a short lease flat: buyers, paperwork and the best route.",
+      lede: "Some property needs a different approach: other buyers, extra paperwork or a different route to market. Pick your kind of property for what to get ready and how we would sell it.",
+      body, faq, toc: [["types", "Kinds of property"], ["also", "Our other guides"]] }, tt, base);
+  }
+  const me = TY_LIST.find((x) => x[0] === slug);
+  if (!me) return null;
+  const path = tyUrl(slug), cr = crumbs.concat([[me[1], path]]);
+  if (slug === "bungalows") {
+    const body = `<h2 id="buyers">Who buys bungalows</h2>
+<p>Bungalows are in short supply because few have been built for decades, and demand comes from several kinds of buyer at once:</p>
+<ul class="rp-pts">
+<li><b>Downsizers</b> who want everything on one level, a manageable garden and parking at the door.</li>
+<li><b>People planning ahead</b> for mobility, who value level access, wide doorways and a ground-floor bathroom.</li>
+<li><b>Families and builders</b> who see a large plot or a roof space with room to extend, subject to planning or permitted development rights.</li>
+</ul>
+<h2 id="price">How a bungalow is priced</h2>
+<p>HM Land Registry records a bungalow as detached, semi-detached or terraced, not as a bungalow, so area averages do not single them out. We value a bungalow against other bungalows that have sold nearby, which we find street by street, then adjust for the plot, the condition and any room to extend. That is one reason a visit matters more than an online estimate for a bungalow.</p>
+<p>For context, detached homes of every kind sold for these middle prices in the 12 months to ${month}:</p>` +
+      table("Middle price of detached homes by town", th("Town") + th("Detached middle price", "rp-n") + th("Detached sales", "rp-n"),
+        tyRows(tt, (t) => `<tr><td><a href="/house-prices/${t.slug}">${esc(t.name)}</a></td><td class="rp-n">${gbp(t.det_med)}</td><td class="rp-n">${num(t.det_n)}</td></tr>`, (t) => t.det_n >= 30)) + `
+<h2 id="ready">What to have ready</h2>
+<ul class="rp-pts">
+<li><b>Any extension or loft paperwork:</b> planning permission or a lawful development certificate, and building regulations sign-off.</li>
+<li><b>Adaptations:</b> details and guarantees for a stairlift, wet room, ramps or a level-access shower. Some buyers will want them kept; others will want them removed, so say which can stay.</li>
+<li><b>Boundaries and the plot:</b> a large garden is a selling point, so know where the boundaries are and whether any part is unregistered.</li>
+</ul>
+<h2 id="market">How we market a bungalow</h2>
+<p>We lead with the things these buyers search for: single-storey living, the plot, parking and any room to extend. A floor plan matters even more than usual, because buyers want to see how every room connects. We put the home on the major property portals and accompany viewings, or you can show buyers round yourself.</p>`;
+    const faq = [["Do bungalows sell for more than houses?", "Not always. A bungalow usually has less floor space than a house on the same plot, but short supply and demand from downsizers often mean it sells for more per square foot. The plot and room to extend make a big difference."],
+      ["Should I sell my bungalow at auction?", "Usually not, unless it needs a lot of work. A bungalow in reasonable condition tends to attract plenty of mortgage and cash buyers on the open market."],
+      ["Can I find bungalow sold prices?", "Not from HM Land Registry alone, because it does not record bungalows as a separate type. We find bungalow sales by checking the homes behind the figures, and show you the ones we used in your written valuation."]];
+    return tyPage({ path, h1: "Selling a bungalow", title: "Selling a Bungalow: Buyers, Pricing and What to Prepare", crumbs: cr,
+      desc: "How to sell a bungalow in Staffordshire and the Midlands: who buys them, how they are priced against nearby sales and what paperwork to have ready.",
+      lede: "Bungalows are in short supply and wanted by downsizers, people planning ahead and families who see room to extend. Here is how to price and sell one well.",
+      body, faq, toc: [["buyers", "Who buys bungalows"], ["price", "How they are priced"], ["ready", "What to have ready"], ["market", "How we market one"]], cta: "Selling a bungalow?" }, tt, base);
+  }
+  if (slug === "period-and-listed-homes") {
+    const body = `<h2 id="listed">Is your home listed?</h2>
+<p>A listed building is on the National Heritage List for England. Listing covers the whole building, inside and out, and often outbuildings and boundary walls too. You can check any address free on <a href="https://historicengland.org.uk/listing/the-list/" rel="noopener">Historic England's list</a>. A home can also be in a conservation area, which limits some changes without the building itself being listed; your council's website shows the boundaries.</p>
+<h2 id="consent">Consents buyers will ask for</h2>
+<p>Most changes to a listed building, including many inside, need listed building consent from the council. Carrying out works without it is a criminal offence, and the liability can pass to the next owner, so a buyer's solicitor will ask for consents for any alterations. Gather them before you go on the market:</p>
+<ul class="rp-pts">
+<li>listed building consent and planning permission for extensions, new windows, removed walls or a new kitchen or bathroom that changed the fabric;</li>
+<li>building regulations sign-off where it applied;</li>
+<li>any guarantees for damp, timber or roof work, and what was used (lime mortar and breathable paints matter to buyers of older homes).</li>
+</ul>
+<p>If something was done without consent, talk to your solicitor early. It is usually better to know before a buyer's survey finds it.</p>
+<h2 id="survey">Surveys and mortgages</h2>
+<p>Buyers of older homes are usually advised to get a RICS Level 3 survey (a building survey), which takes longer and goes deeper than a standard report. Most lenders lend on listed homes, though some want extra detail, and specialist insurance can cost more. Being ready with the paperwork keeps those steps from slowing the sale.</p>
+<h2 id="market">How we market a period home</h2>
+<p>Character sells: original features, ceiling heights, fireplaces, windows and the history of the house. We photograph for those, write up what is genuinely special and say plainly what the listing means for a buyer. Buyers searching for period homes filter for them on the portals, so the listing has to name the age and features clearly.</p>`;
+    const faq = [["Does being listed lower the value?", "Not necessarily. Many buyers want a listed or period home and pay for the character. The limits on alterations and higher upkeep put some buyers off, so the right marketing matters more than the listing itself."],
+      ["What if work was done without listed building consent?", "Tell your solicitor early. The council can require work to be put right, and the liability can pass to the next owner, so buyers will ask. Options include applying for consent for the work after the event; your solicitor and the council's conservation officer can advise."],
+      ["Do I need a special survey to sell?", "No, the buyer arranges their survey. Buyers of older homes are usually advised to get a RICS Level 3 building survey, so expect detailed questions afterwards and have your paperwork ready."]];
+    return tyPage({ path, h1: "Selling a period or listed home", title: "Selling a Listed or Period Home: Consents and Surveys", crumbs: cr,
+      desc: "Selling a listed or period home: checking if it is listed, the consents buyers ask for, surveys and mortgages, and how to market an older home's character.",
+      lede: "Older homes have buyers who want exactly what they offer, and solicitors who will ask about every alteration. Here is what to gather before you sell a period or listed home.",
+      body, faq, toc: [["listed", "Is it listed?"], ["consent", "Consents buyers ask for"], ["survey", "Surveys and mortgages"], ["market", "How we market one"]], cta: "Selling an older home?" }, tt, base);
+  }
+  if (slug === "new-build-resales") {
+    const rows = tyRows(tt, (t) => `<tr><td><a href="/house-prices/${t.slug}">${esc(t.name)}</a></td><td class="rp-n">${gbp(t.new_house_med)}</td><td class="rp-n">${gbp(t.resale_house_med)}</td><td class="rp-n">${num(t.new_n)}</td></tr>`, (t) => t.new_n >= 15 && t.new_house_med && t.resale_house_med);
+    const body = `<h2 id="premium">The new-build premium</h2>
+<p>A brand-new home usually costs more than a similar older one, because buyers pay for being first, for the warranty and for builders' incentives. When you sell a few years later, your home is compared with other second-hand homes and with the new ones still being built nearby, so the premium you paid may not all come back. We value against both.</p>` +
+      (rows ? `<p>Middle prices of brand-new and second-hand houses (not flats) registered in the 12 months to ${month}, where at least 15 new houses were registered:</p>` +
+        table("New and second-hand house prices by town", th("Town") + th("New houses", "rp-n") + th("Second-hand houses", "rp-n") + th("New sales", "rp-n"), rows) +
+        `<p class="rp-note">New homes are often registered with HM Land Registry months after they are sold, and the mix of homes on new estates differs from older streets, so treat the gap as a guide, not a rule.</p>` : "") + `
+<h2 id="ready">What to have ready</h2>
+<ul class="rp-pts">
+<li><b>The warranty.</b> Most new homes come with a ten-year structural warranty, such as NHBC Buildmark, and what is left of it passes to your buyer. Have the certificate and policy number to hand.</li>
+<li><b>Estate charges.</b> Many new estates have a management company that charges for roads, play areas or green spaces that the council has not adopted. Buyers and their lenders will want the latest bill and the company's details.</li>
+<li><b>Leasehold houses and ground rent.</b> If your house is leasehold, find your lease and any ground rent terms. Rising ground rents can put lenders off, so check early with your solicitor.</li>
+<li><b>Snagging and the builder's paperwork.</b> Completion certificates, any outstanding snags and the building control sign-off.</li>
+</ul>
+<h2 id="compete">Competing with the builder</h2>
+<p>If the builder is still selling on your estate, buyers will compare. Your advantages are real: no wait for completion, a finished garden, an established street and often a lower price than the show home. We make those points in the marketing and price so buyers can see the difference.</p>`;
+    const faq = [["Will I get back what I paid for my new-build?", "Not always in the first few years, because the price of a brand-new home includes a premium for being new. Prices in the area since you bought matter too. A valuation compares your home with second-hand and new homes nearby."],
+      ["Does the new-build warranty pass to the buyer?", "Yes. Structural warranties such as NHBC Buildmark usually last ten years from completion and pass to each new owner for the time that is left."],
+      ["What are estate charges?", "Fees paid to a management company for shared areas on an estate, such as roads or green spaces that the council has not adopted. Buyers will ask for the latest bill, so have it ready."]];
+    return tyPage({ path, h1: "Selling a home you bought new", title: "Selling a New-Build Home: Premium, Warranty, Charges", crumbs: cr,
+      desc: "Selling a home you bought from the builder: the new-build premium, passing on the warranty, estate charges, leasehold houses and competing with the show home.",
+      lede: "Selling a few years after buying from the builder brings its own questions: the premium you paid, the warranty, estate charges and the show home down the road.",
+      body, faq, toc: [["premium", "The new-build premium"], ["ready", "What to have ready"], ["compete", "Competing with the builder"]], cta: "Selling a home you bought new?" }, tt, base);
+  }
+  if (slug === "mixed-use-and-flats-above-shops") {
+    const body = `<h2 id="what">What counts as mixed-use</h2>
+<p>A mixed-use property has a commercial part and a home in the same building or on the same title: a shop with a flat above, a pub with living quarters, an office with a house behind it. They are common on high streets and parades across the Midlands, and they sell to a different set of buyers from either homes or shops alone.</p>
+<h2 id="buyers">Who buys them</h2>
+<ul class="rp-pts">
+<li><b>Investors</b> who want two incomes from one building, often with the shop and the flat let separately.</li>
+<li><b>Owner-occupiers</b> who want to run a business and live on site.</li>
+<li><b>Developers</b> who see a chance to convert or add flats, subject to planning.</li>
+</ul>
+<p>Many buyers need a commercial mortgage rather than a home loan, and some buy with cash, which is one reason mixed-use property often does well at <a href="/sell-at-auction">auction</a>.</p>
+<h2 id="ready">What to have ready</h2>
+<ul class="rp-pts">
+<li><b>Leases and tenancies</b> for the shop and the flat, with the rent, the term and any arrears.</li>
+<li><b>Business rates and council tax:</b> the commercial part pays business rates and the flat pays council tax.</li>
+<li><b>Planning and use class</b> for the commercial part, and any permissions for the flat.</li>
+<li><b>Safety certificates</b> for the flat (gas, electrics, EPC) and an EPC for the commercial part.</li>
+</ul>
+<h2 id="tax">Stamp duty for the buyer</h2>
+<p>In England, a buyer of a mixed-use property normally pays Stamp Duty Land Tax at the non-residential rates, which are lower than residential rates at most prices. That can make mixed-use property attractive to buyers; their solicitor will confirm what applies. See <a href="https://www.gov.uk/stamp-duty-land-tax/nonresidential-and-mixed-rates" rel="noopener">GOV.UK on non-residential and mixed rates</a>.</p>
+<h2 id="route">Agency or auction</h2>
+<p>We sell mixed-use property both ways. On the open market it goes on the commercial and residential portals; at auction it reaches investors and cash buyers with a fixed date. We value for both and recommend one. See how we sell <a href="/commercial">commercial property</a>.</p>`;
+    const faq = [["Can I get a normal mortgage on a flat above a shop?", "Some lenders will lend on a flat above a shop with a residential mortgage, but many will not, especially above a takeaway or pub. A whole mixed-use building usually needs a commercial mortgage. That narrows the buyers, which is why cash buyers and auction matter here."],
+      ["What stamp duty does a buyer pay on mixed-use property?", "In England a mixed-use purchase is normally charged at the non-residential rates of Stamp Duty Land Tax. The buyer's solicitor confirms what applies."],
+      ["Do you charge the commercial fee or the home fee?", "It depends on the property, and we tell you before you sign. Our fees are published on our fees page."]];
+    return tyPage({ path, h1: "Selling a mixed-use property or a flat above a shop", title: "Selling Mixed-Use Property and Flats Above Shops", crumbs: cr,
+      desc: "How to sell a shop with a flat above, a pub with living quarters or another mixed-use building: buyers, paperwork, stamp duty and auction or agency.",
+      lede: "A shop with a flat above, a pub with living quarters or an office with a house behind it sells to investors and owner-occupiers, often with a commercial mortgage or cash.",
+      body, faq, toc: [["what", "What counts as mixed-use"], ["buyers", "Who buys them"], ["ready", "What to have ready"], ["tax", "Stamp duty for the buyer"], ["route", "Agency or auction"]], cta: "Selling a mixed-use property?" }, tt, base);
+  }
+  if (slug === "short-lease-flats") {
+    const rows = tyRows(tt, (t) => `<tr><td><a href="/house-prices/${t.slug}">${esc(t.name)}</a></td><td class="rp-n">${gbp(t.flat_med)}</td><td class="rp-n">${num(t.flat_n)}</td><td class="rp-n">${Math.round((t.flat_lease_n / t.flat_n) * 100)}%</td></tr>`, (t) => t.flat_n >= 40);
+    const body = `<h2 id="why">Why the lease length matters</h2>
+<p>A leasehold flat is owned for a fixed number of years. As the years left fall, the flat becomes harder to sell and worth less. Two points matter most:</p>
+<ul class="rp-pts">
+<li><b>Mortgage lenders</b> usually want a set number of years left on the lease when the loan ends, so many will not lend on a short lease. Fewer mortgage buyers means fewer buyers.</li>
+<li><b>About 80 years</b> is a common turning point: below it, extending the lease has historically cost noticeably more.</li>
+</ul>` + (rows ? `<p>Almost every flat sold in our area is leasehold. Flats sold in the 12 months to ${month}:</p>` +
+      table("Flat prices and leasehold share by town", th("Town") + th("Middle price of flats", "rp-n") + th("Flats sold", "rp-n") + th("Leasehold", "rp-n"), rows) : "") + `
+<h2 id="options">Your options</h2>
+<ul class="rp-pts">
+<li><b>Extend before you sell.</b> If you have owned the flat for at least two years, you can usually ask the freeholder for a lease extension. It costs money and takes time, but it widens the market to mortgage buyers.</li>
+<li><b>Start the extension and pass it on.</b> Your solicitor can serve the formal notice and pass the benefit of it to your buyer when you sell, so the buyer finishes the extension.</li>
+<li><b>Sell as it is.</b> To a cash buyer or investor, often at <a href="/sell-at-auction">auction</a>, priced for the short lease.</li>
+</ul>
+<p>The rules on lease extensions are changing under the Leasehold and Freehold Reform Act 2024 as its parts come into force, so check <a href="https://www.gov.uk/leasehold-property/extending-changing-or-ending-a-lease" rel="noopener">GOV.UK</a> or a specialist solicitor for what applies today, and see the free advice at <a href="https://www.lease-advice.org/" rel="noopener">The Leasehold Advisory Service</a>.</p>
+<h2 id="ready">What to have ready</h2>
+<ul class="rp-pts">
+<li>the lease, with the start date and the number of years granted;</li>
+<li>the latest service charge and ground rent bills, and any planned major works;</li>
+<li>the managing agent's details, because the buyer's solicitor will need a leasehold information pack from them;</li>
+<li>any building safety information for the block.</li>
+</ul>
+<p>More in our guide to ${tyG("leasehold-flats-extra-checks", "the extra checks on a leasehold flat")}.</p>`;
+    const faq = [["How many years left is a short lease?", "There is no fixed line, but below about 80 years extending gets dearer, and many lenders will not lend once the years left drop well below that. Check your lease for the start date and the term to work out the years left."],
+      ["Can I sell a flat with a short lease?", "Yes. You can extend first, start the extension and pass it to the buyer, or sell as it is to a cash buyer, often at auction. We value for each route."],
+      ["Who pays for a lease extension?", "The leaseholder who applies pays the premium to the freeholder and both sides' reasonable legal and valuation costs under the current rules. The Leasehold and Freehold Reform Act 2024 changes some of this as it comes into force, so check what applies today."]];
+    return tyPage({ path, h1: "Selling a short lease flat", title: "Selling a Short Lease Flat: Extend First or Sell As It Is", crumbs: cr,
+      desc: "Selling a flat with a short lease: why the years left matter, extending before you sell, passing the extension to the buyer, or selling as it is at auction.",
+      lede: "A flat with fewer than about 80 years left on the lease is harder to mortgage and worth less. Here are your three options and what to have ready.",
+      body, faq, toc: [["why", "Why the lease matters"], ["options", "Your options"], ["ready", "What to have ready"]], cta: "Selling a leasehold flat?" }, tt, base);
+  }
+  return null;
+}
+
+// ---------- /site-map: every page a visitor can use, grouped (SEO gaps, 25 Dec 2026) ----------
+// urls: paths from the site's sitemaps (main, news, local data, reports). Street and postcode reports are left out
+// (there are thousands; the market reports hub lists them), and so are pages kept out of search.
+export function siteMapPage(urls, index, base = "https://assuredestates.co.uk") {
+  const names = new Map([...index.towns.map((t) => [t.slug, t.name]), ...(index.places || []).map((x) => [x.slug, x.name])]);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const words = (slug) => names.get(slug) || slug.split("-").map((w, i) => (i && /^(on|upon|under|in|and|the|of|a|to|for|or|vs|at|with)$/.test(w) ? w : cap(w))).join(" ");
+  const sent = (slug) => cap(slug.replace(/-/g, " ")).replace(/\b(uk|hmo|hmos|epc|aml|id|isa|sdlt|cgt)\b/gi, (m) => m.toUpperCase());
+  const G = [["Main pages", []], ["Estate agents by area", []], ["Auctions", []], ["Auctions by area", []], ["Guides", []], ["House prices and valuations", []], ["Sell fast, fees and selling options by town", []], ["Lettings and landlords", []], ["Developers, commercial and land", []], ["News and research", []], ["Local data", []], ["Policies", []]];
+  const put = (i, href, t) => G[i][1].push([href, t]);
+  const POL = new Set(["/privacy", "/cookies", "/terms", "/legal", "/terms-of-business", "/auction-terms", "/anti-harassment", "/complaints", "/vulnerable-customers", "/anti-money-laundering", "/acceptable-use", "/accessibility", "/bidder-code-of-conduct"]);
+  const seen = new Set();
+  for (const u of urls) {
+    if (seen.has(u) || u === "/site-map") continue; seen.add(u);
+    let m;
+    if (/^\/house-prices\/[a-z]{1,2}\d/.test(u)) continue;                                   // postcode and street reports: via the hub
+    if (POL.has(u)) put(11, u, sent(u.slice(1)));
+    else if ((m = /^\/estate-agents-(.+)$/.exec(u))) put(1, u, "Estate agents in " + words(m[1]));
+    else if ((m = /^\/property-auction-(.+)$/.exec(u))) put(3, u, "Property auctions in " + words(m[1]));
+    else if (/^\/(auctions|auction-|sell-at-auction|probate-property-auction|traditional-or-conditional)/.test(u)) put(2, u, u === "/auctions" ? "Auctions" : sent(u.slice(1).replace(/\//g, " ")));
+    else if ((m = /^\/guides\/(.+)$/.exec(u))) put(4, u, sent(m[1]));
+    else if (u === "/guides" || u === "/guides/") put(4, "/guides/", "All guides");
+    else if ((m = /^\/house-prices\/(.+)$/.exec(u))) put(5, u, words(m[1]) + " house prices");
+    else if ((m = /^\/house-valuation-(.+)$/.exec(u))) put(5, u, "House valuation in " + words(m[1]));
+    else if (/^\/(market-reports|price-guide|instant-valuation|probate-valuation|book-a-valuation|sold)/.test(u)) put(5, u, sent(u.slice(1).replace(/\//g, " ")));
+    else if ((m = /^\/(sell-my-house-fast|estate-agent-fees|cash-house-buyers|list-my-house)-(.+)$/.exec(u))) put(6, u, sent(m[1]) + " in " + words(m[2]));
+    else if (/^\/lettings/.test(u) || u === "/landlords-and-investors") put(7, u, u === "/lettings" ? "Lettings" : sent(u.replace(/^\/lettings\/(guides\/)?/, "").replace(/^\//, "")));
+    else if (/^\/(developers|off-plan|commercial|farms-and-land|how-we-market-commercial|properties\/commercial|consultancy)/.test(u)) put(8, u, sent(u.slice(1).replace(/\//g, " ")));
+    else if (/^\/news/.test(u)) put(9, u, u === "/news" ? "News and research" : sent(u.slice(6) || "news"));
+    else if (/^\/local-data/.test(u)) put(10, u, u === "/local-data" ? "Local area facts" : sent(u.slice(12)));
+    else if (/^\/sell-by-property-type/.test(u)) put(4, u, u === TYPE_ROOT ? "Selling by property type" : "Selling: " + sent(u.slice(TYPE_ROOT.length + 1)).toLowerCase());
+    else put(0, u, u === "/" ? "Home" : sent(u.slice(1).replace(/\//g, " ")));
+  }
+  const body = G.filter(([, a]) => a.length).map(([h, a], i) => {
+    const id = "g" + i, big = a.length > 40;
+    a.sort((x, y) => (x[0] === "/" ? -1 : y[0] === "/" ? 1 : x[1].localeCompare(y[1])));
+    const ul = `<ul class="rp-sm">${a.map(([href, t]) => `<li><a href="${esc(href)}">${esc(t)}</a></li>`).join("")}</ul>`;
+    return big ? `<details class="rp-fold"><summary><h2 id="${id}">${esc(h)} (${a.length})</h2></summary>${ul}</details>` : `<h2 id="${id}">${esc(h)}</h2>${ul}`;
+  }).join("") + `<p>Street and postcode house price reports are listed on the <a href="/market-reports">market reports</a> page.</p>
+<style>.rp ul.rp-sm{columns:2 280px;column-gap:32px;margin:0 0 24px;padding:0 0 0 18px}.rp ul.rp-sm li{break-inside:avoid;margin:0 0 6px}</style>`;
+  const path = "/site-map", h1 = "Site map", desc = "Every page on the Assured Estates website in one place: estate agency and auction pages by area, guides, house prices, lettings, news and policies.";
+  const crumbs = [["Home", "/"], ["Site map", path]];
+  const main = `<div class="wrap rp">${CSS}${crumbsHtml(crumbs)}<div class="layout"><article><h1>${h1}</h1><p class="lede">Every page on our website, grouped by what it covers.</p><div class="rp-body">${body}</div></article></div></div>`;
+  return { path, title: "Site map | Assured Estates", desc, h1, built: index.built, main, ld: ld(base, path, crumbs, null, { h1, desc, built: index.built }) };
+}
+
+// ---------- /how-we-write-our-guides: editorial standards (SEO gaps, 25 Dec 2026) ----------
+// Only facts the site already states: who we are, where figures come from, dates, corrections. No names (thanby's rule).
+export const EDITORIAL_CHECKED = "2026-12-26";
+export function editorialPage(base = "https://assuredestates.co.uk") {
+  const path = "/how-we-write-our-guides", h1 = "How we write and check our guides", built = EDITORIAL_CHECKED;
+  const body = `<h2 id="who">Who writes them</h2>
+<p>Our guides, area pages and house price reports are prepared by the Assured Estates team: an independent estate agency and online auction house for Staffordshire and the Midlands, owned and run by its founders. Between us we have over 50 years of experience in property, development and development finance, and we are backed by chartered surveyor expertise (MRICS). <a href="/about">Read about us</a>.</p>
+<h2 id="sources">Where the facts come from</h2>
+<p>We use official and primary sources, and link to them where it helps:</p>
+<ul class="rp-pts">
+<li><b>Sold prices:</b> HM Land Registry Price Paid Data, refreshed every month. Figures are middle prices (medians) of standard sales.</li>
+<li><b>Rules, tax and the law:</b> GOV.UK and legislation.gov.uk, HMRC, the Leasehold Advisory Service and the Property Ombudsman's guidance.</li>
+<li><b>Local facts:</b> the Office for National Statistics and Census, Ofsted and the Department for Education, police.uk, the Environment Agency, Ofcom and the Bank of England.</li>
+<li><b>Market listings:</b> live asking prices and listings data from PropertyData, labelled as such.</li>
+</ul>
+<h2 id="dates">Dates and updates</h2>
+<p>Every report shows when it was updated and the month its sales run to. Guides that depend on tax thresholds or rules carry the date they were checked, and we check them again when the rules change, for example at a Budget or when a new law comes into force.</p>
+<h2 id="rules">What we will not do</h2>
+<ul class="rp-pts">
+<li>We do not publish figures we cannot source, or round them to make a point.</li>
+<li>We do not claim sales we have not made, or use other agents' photos or descriptions.</li>
+<li>We do not name or criticise other agents in our guides.</li>
+<li>We say when something is our opinion, and when a page is general information rather than legal, tax or financial advice.</li>
+</ul>
+<h2 id="fix">Spotted a mistake?</h2>
+<p>Tell us at <a href="mailto:enquiries@assuredestates.co.uk">enquiries@assuredestates.co.uk</a> or on <a href="https://wa.me/441218150208" target="_blank" rel="noopener">WhatsApp</a>. We check every report and correct the page if we got it wrong.</p>`;
+  const desc = "How Assured Estates writes and checks its property guides and house price reports: who prepares them, the official sources we use, dates, and corrections.";
+  const crumbs = [["Home", "/"], ["About us", "/about"], ["How we write our guides", path]];
+  const main = `<div class="wrap rp">${CSS}${crumbsHtml(crumbs)}<div class="layout"><article><h1>${h1}</h1><p class="lede">Where our figures come from, how we keep pages up to date, and what to do if you spot a mistake.</p><div class="meta"><span><b>Updated:</b> ${builtMonth(built)}</span></div><div class="rp-body">${body}</div></article></div></div>`;
+  const g = ld(base, path, crumbs, null, { h1, desc, built });
+  g["@graph"][1]["@type"] = "AboutPage";
+  return { path, title: "How We Write and Check Our Guides | Assured Estates", desc, h1, built, main, ld: g };
 }

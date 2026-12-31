@@ -1,0 +1,150 @@
+{
+  "slug": "rights-of-way-and-easements-when-selling",
+  "title": "Rights of way and easements: selling a home where others have rights over your land",
+  "seo_title": "Rights of way and easements when selling",
+  "description": "How rights of way and other easements affect selling a home, where to find them on your title, common examples and what buyers and their lenders will ask.",
+  "category": "Selling",
+  "keyword": "right of way over my property selling",
+  "summary": "An easement is a right for someone else to use part of your land, or for you to use theirs. A neighbour's right of way across the back of a terrace is a common one, as are rights for pipes and cables. They stay with the property when it is sold. Buyers mainly want to know they exist and work in practice.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Check your title register and plan for rights over your land and rights you rely on over someone else's. Tell your agent about both, and tell your solicitor about any informal arrangement that is not written down."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "Common easements",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Easement",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Right of way on foot",
+                "Neighbours crossing the back yards of a terrace to reach the street"
+              ],
+              [
+                "Vehicle right of way",
+                "Using a shared or private drive to reach a garage"
+              ],
+              [
+                "Drainage and services",
+                "Pipes and cables running under next door's garden"
+              ],
+              [
+                "Right of support",
+                "A semi-detached house relying on the shared wall"
+              ],
+              [
+                "Right of access for repairs",
+                "Going onto the neighbour's land to maintain a wall or gutter"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Where to find them",
+      "blocks": [
+        {
+          "p": "GOV.UK says the title register shows who owns the property and any rights of way. Rights are set out in the register or in older deeds it refers to. Some rights are not written down at all and arise from many years of use, which is why solicitors ask how the property is used in practice."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "What buyers will ask",
+      "blocks": [
+        {
+          "list": [
+            "Is the route clear and in use, or has it been blocked?",
+            "Who pays to maintain a shared path or drive?",
+            "Is the right you rely on for access written in the title?",
+            "Have there been any disagreements about it?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "If a right you need is not recorded",
+      "blocks": [
+        {
+          "p": "If your only access, or your drains, cross land you do not own and nothing is recorded, your solicitor may suggest a statement about long use, a formal deed with the neighbour, or an indemnity policy. Raise it early: it is one of the more common causes of delay."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a right of way affect the value of a house?",
+      "a": "It depends on how intrusive it is. A rarely used footpath at the end of a garden matters little; a shared drive past the front window matters more. Clear paperwork helps either way."
+    },
+    {
+      "q": "Can I block or remove a right of way before selling?",
+      "a": "Not on your own. A legal right of way can only be ended or moved with the agreement of the person who has it, or by a formal legal process. Take advice first."
+    },
+    {
+      "q": "How do I find out if there is a right of way over my property?",
+      "a": "Download your title register and plan from HM Land Registry. Rights are listed there or in older deeds the register refers to."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a house with a shared driveway",
+      "href": "/news/selling-a-house-with-a-shared-driveway"
+    },
+    {
+      "title": "Property boundaries when selling",
+      "href": "/news/property-boundaries-when-selling"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Selling an unregistered property",
+      "href": "/news/selling-an-unregistered-property"
+    },
+    {
+      "title": "Selling a house on an unadopted road",
+      "href": "/news/selling-a-house-on-an-unadopted-road"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

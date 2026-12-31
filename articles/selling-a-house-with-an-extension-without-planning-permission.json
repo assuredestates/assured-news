@@ -1,0 +1,175 @@
+{
+  "slug": "selling-a-house-with-an-extension-without-planning-permission",
+  "title": "Selling a house with an extension that has no planning permission: your options",
+  "seo_title": "Selling a house with an extension without planning permission",
+  "description": "How to sell a home where an extension or outbuilding has no planning permission: permitted development, the time limits, certificates and indemnity cover.",
+  "category": "Selling",
+  "keyword": "selling a house with extension without planning permission",
+  "summary": "Many extensions never needed planning permission, because they were built under permitted development rights. Others needed it and did not get it. Either way, a buyer's solicitor will ask for proof. The answer depends on what was built, when it was finished and whether the council has ever raised it. Here are the routes to a sale.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "First check whether the extension needed permission at all. If it did and none was given, the age of the work matters: after a set period the council can no longer enforce. A lawful development certificate proves the position, and an indemnity policy is the usual alternative when time is short."
+        }
+      ]
+    },
+    {
+      "id": "needed",
+      "heading": "Did it need planning permission?",
+      "blocks": [
+        {
+          "list": [
+            "Many single-storey rear extensions, loft conversions, porches and outbuildings fall within permitted development, subject to size and position limits.",
+            "Those rights are narrower for flats, listed buildings and homes in conservation areas, and can be removed by a planning condition or an Article 4 direction.",
+            "Planning permission and building regulations are separate. An extension that did not need planning permission almost always still needed building regulations approval.",
+            "If you are not sure, the council can confirm in writing with a lawful development certificate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "The time limits on enforcement",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "When the building work was substantially completed",
+              "When the council can no longer enforce, in most cases"
+            ],
+            "rows": [
+              [
+                "Before 25 April 2024",
+                "4 years after substantial completion"
+              ],
+              [
+                "On or after 25 April 2024",
+                "10 years after substantial completion"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "These are the periods in government guidance for building work in England. They do not protect work that was deliberately concealed, and they do not apply to listed building consent, which has no time limit."
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your options when you sell",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "How it works",
+              "Good to know"
+            ],
+            "rows": [
+              [
+                "Lawful development certificate",
+                "The council confirms the work is lawful, either as permitted development or because the time limit has passed",
+                "The strongest answer for a buyer and lender; takes weeks and needs evidence of dates"
+              ],
+              [
+                "Retrospective planning application",
+                "You apply for permission for what was built",
+                "Can be refused, which would make matters worse; take advice first"
+              ],
+              [
+                "Indemnity policy",
+                "Insurance against the cost of enforcement",
+                "Quick and cheap, but only available if the council has not been contacted about the work"
+              ],
+              [
+                "Sell as it is",
+                "Price to reflect the risk",
+                "Buyers are more likely to be cash buyers; auction can suit"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "heading": "Evidence that helps",
+      "blocks": [
+        {
+          "list": [
+            "Dated photographs, invoices and builder's quotes.",
+            "Building regulations completion certificate, which also dates the work.",
+            "Council tax or valuation records that mention the extension.",
+            "Old sales particulars or surveys showing the extension in place."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell a house with an extension that has no planning permission?",
+      "a": "Yes. Many extensions did not need permission. Where one did, a lawful development certificate, a retrospective application or an indemnity policy can settle it, or you can sell with the issue disclosed and priced in."
+    },
+    {
+      "q": "How long before an extension without planning permission becomes lawful?",
+      "a": "In England, government guidance says building work completed before 25 April 2024 becomes immune from enforcement 4 years after substantial completion, and work completed on or after that date after 10 years, in most cases."
+    },
+    {
+      "q": "Is planning permission the same as building regulations approval?",
+      "a": "No. Planning permission is about whether something can be built. Building regulations are about how it is built. A buyer's solicitor asks for evidence of both."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "Selling a house with a loft conversion",
+      "href": "/news/selling-a-house-with-a-loft-conversion"
+    },
+    {
+      "title": "Selling a house in a conservation area",
+      "href": "/news/selling-a-house-in-a-conservation-area"
+    },
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Enforcement and post-permission matters",
+      "url": "https://www.gov.uk/guidance/ensuring-effective-enforcement",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Lawful development certificates",
+      "url": "https://www.gov.uk/guidance/lawful-development-certificates",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Planning permission",
+      "url": "https://www.gov.uk/planning-permission-england-wales",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

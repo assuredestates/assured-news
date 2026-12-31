@@ -129,14 +129,35 @@ export async function signup(env, req, base, send, now = Date.now()) {
   const x = clean(await unseal(env, await req.json().catch(() => null), now));
   if (!x || x.src !== "signup") return json({ error: "bad" }, 403);
   const h = await hashOf(x.e);
-  if (await env.PD.get("ml:" + h)) return json({ ok: true, state: "already" });
+  // Track my home (track.js) saves the home as tp:<h> just before this. Its owner confirms by email even when the
+  // address is already on the list, so nobody can attach a home to somebody else's monthly email.
+  const tracking = await env.PD.get("tp:" + h, "json").catch(() => null);
+  if (!tracking && (await env.PD.get("ml:" + h))) return json({ ok: true, state: "already" });
   // One confirm email per address a day. An address that unsubscribed before can ask again: only its own Confirm
   // press, from its own inbox, puts it back on the list.
   const waiting = await env.PD.get("mp:" + h, "json").catch(() => null);
-  if (waiting && now - Date.parse(waiting.at) < DAY * 1000) return json({ ok: true, state: "sent" });
-  await env.PD.put("mp:" + h, JSON.stringify({ ...x, at: new Date(now).toISOString() }), { expirationTtl: ML_PENDING });
-  const ok = await send(x.e, confirmMail(x, await link(env, base, "confirm", h), base)).catch(() => false);
+  if (waiting && now - Date.parse(waiting.at) < DAY * 1000 && !(tracking && !waiting.tk)) return json({ ok: true, state: "sent" });
+  await env.PD.put("mp:" + h, JSON.stringify({ ...x, ...(tracking ? { tk: 1, first: x.first || tracking.first || "" } : {}), at: new Date(now).toISOString() }), { expirationTtl: ML_PENDING });
+  const url = await link(env, base, "confirm", h);
+  const ok = await send(x.e, tracking ? trackConfirmMail(tracking, url) : confirmMail(x, url, base)).catch(() => false);
   return ok ? json({ ok: true, state: "sent" }) : json({ error: "send" }, 502);
+}
+
+export function trackConfirmMail(home, url) {
+  const what = (home.home ? home.home + ", " : "") + home.pc;
+  const subject = "Please confirm: track your home's value";
+  const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
+  const text = [subject, "", "Someone, we hope you, asked us to email the value of " + what + " once a month from assuredestates.co.uk, with local house prices.", "", "Confirm here: " + url, "", "If it was not you, ignore this email and you will not hear from us again.", "", legal].join("\n");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const f = "font-family:Inter,Arial,Helvetica,sans-serif;";
+  const html = '<div style="max-width:560px;margin:0 auto;padding:24px 20px;' + f + 'color:#23262B">'
+    + '<p style="margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:.2em">ASSURED<br><span style="font-size:12px;font-weight:400;letter-spacing:.42em;color:#F47B20">ESTATES</span></p>'
+    + '<h1 style="margin:0 0 12px;font-size:23px;line-height:1.25">Confirm and we will track your home</h1>'
+    + '<p style="margin:0 0 16px;font-size:16px;line-height:1.55">Someone, we hope you, asked us to email the value of <b>' + esc(what) + '</b> once a month from assuredestates.co.uk, with local house prices.</p>'
+    + '<p style="margin:0 0 18px"><a href="' + esc(url) + '" style="display:inline-block;padding:13px 22px;background:#F47B20;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;border-radius:999px">Confirm and start tracking</a></p>'
+    + '<p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#56606A">If it was not you, ignore this email and you will not hear from us again.</p>'
+    + '<p style="margin:0;font-size:12px;line-height:1.5;color:#56606A">' + legal + '</p></div>';
+  return { subject, text, html };
 }
 
 export function confirmMail(x, url, base) {
@@ -160,14 +181,19 @@ export async function confirm(env, req, url, now = Date.now()) {
   if (!env.PD) return { state: "bad" };
   const h = await linkOk(env, "confirm", url);
   if (!h) return { state: "bad" };
-  if (await env.PD.get("ml:" + h)) return { state: "done" };
   const p = await env.PD.get("mp:" + h, "json").catch(() => null);
+  if (!p || !p.tk) { if (await env.PD.get("ml:" + h)) return { state: "done" }; }
   if (!p) return { state: "expired" };
   if (req.method !== "POST") return { state: "ask" };
   await env.PD.delete("mx:" + h);   // pressing Confirm from their own inbox is a fresh request
-  await keep(env, h, clean(p), now);
+  const rec = await keep(env, h, clean(p), now);
+  let tracker = null;
+  if (p.tk) {
+    const home = await env.PD.get("tp:" + h, "json").catch(() => null);
+    if (home) { tracker = { ...home, since: new Date(now).toISOString() }; await env.PD.put("tk:" + h, JSON.stringify(tracker)); await env.PD.delete("tp:" + h); }
+  }
   await env.PD.delete("mp:" + h);
-  return { state: "done" };
+  return { state: "done", tracker, h, e: rec.e, first: rec.first };
 }
 
 // What opening an unsubscribe link (GET) shows. Changes nothing. false = the link is not genuine; "ask" = show the
@@ -190,6 +216,8 @@ export async function stop(env, url) {
   await env.PD.put("mx:" + h, "1");
   await env.PD.delete("ml:" + h);
   await env.PD.delete("mp:" + h);
+  await env.PD.delete("tk:" + h);
+  await env.PD.delete("tp:" + h);
   return true;
 }
 
@@ -297,7 +325,9 @@ async function build(env, base, deps, rec, month, h) {
   if (district && district.town !== town.slug) district = null;
   const hh = h === "preview" ? "0".repeat(40) : h;
   const since = new Date(rec.since || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
-  return monthlyMail({ town, district, base, month, news: (await deps.news(slug).catch(() => [])) || [],
+  let home = null;
+  if (deps.home) home = await deps.home(h === "preview" ? null : h, rec).catch(() => null);
+  return monthlyMail({ town, district, base, month, home, news: (await deps.news(slug).catch(() => [])) || [],
     sub: { first: rec.first || "", since, stop: await link(env, base, "stop", hh), change: await link(env, base, "area", hh) } });
 }
 

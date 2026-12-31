@@ -1,0 +1,160 @@
+{
+  "slug": "gifted-deposits-explained",
+  "title": "Gifted deposits explained: what buyers, parents and sellers need to know",
+  "seo_title": "Gifted deposits explained",
+  "description": "How a gifted deposit works when buying a home: the gift letter, the checks on the person giving the money, the tax position and what it means for sellers.",
+  "category": "Buying",
+  "keyword": "gifted deposit",
+  "summary": "A gifted deposit is money given to a buyer, usually by a parent or grandparent, to put towards a home. Lenders accept them, but they and the buyer's solicitor need to be sure the money is a true gift and where it came from. Getting the paperwork ready early avoids one of the most common delays in a purchase.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Tell your mortgage broker and solicitor about the gift at the start. The person giving the money signs a letter confirming it is a gift, and provides ID and evidence of where the money came from. Have those ready before you offer."
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "heading": "What the gift letter says",
+      "blocks": [
+        {
+          "list": [
+            "Who is giving the money and their relationship to the buyer.",
+            "The amount.",
+            "That it is a gift, not a loan, and does not have to be repaid.",
+            "That the giver will have no share in, or rights over, the property.",
+            "Lenders often have their own wording, so ask for the lender's form."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "heading": "The checks on the giver",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Check",
+              "What is asked for"
+            ],
+            "rows": [
+              [
+                "Identity",
+                "Photo ID and proof of address for the person giving the money"
+              ],
+              [
+                "Source of funds",
+                "Bank statements showing the money and how it built up, or evidence of a sale, inheritance or savings"
+              ],
+              [
+                "Solvency",
+                "Some solicitors ask the giver to confirm they are not in financial difficulty"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "These are anti-money laundering checks that solicitors must carry out. They apply to the giver as well as the buyer, so warn the giver early."
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "heading": "The tax position",
+      "blocks": [
+        {
+          "p": "There is normally no tax for the buyer to pay on receiving a gift. For the giver, GOV.UK says there is no Inheritance Tax due on gifts if you live for 7 years after giving them, unless the gift is part of a trust. Gifts made in the 7 years before death may count towards the estate. The giver should keep a record of the gift and take advice if the sum is large."
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "heading": "If the money is really a loan",
+      "blocks": [
+        {
+          "list": [
+            "Say so. A loan must be declared to the lender, who will count the repayments in its affordability check.",
+            "Some lenders will not accept a deposit that is borrowed.",
+            "A giver who wants a share of the property is not making a gift. That needs a declaration of trust and the lender's consent.",
+            "Describing a loan as a gift on a mortgage application is a serious matter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What it means for sellers",
+      "blocks": [
+        {
+          "list": [
+            "A buyer with a gifted deposit is a normal buyer. Most first-time purchases involve some family help.",
+            "Ask, through your agent, whether the gift letter and the giver's ID are already with the buyer's solicitor.",
+            "A buyer who has this ready is in a better position than one who has not started."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a gifted deposit?",
+      "a": "It is money given to a buyer, usually by a family member, to use as all or part of their deposit, with no requirement to repay it and no share in the property for the giver."
+    },
+    {
+      "q": "Do I have to pay tax on a gifted deposit?",
+      "a": "The buyer does not normally pay tax on receiving a gift. For the giver, no Inheritance Tax is due if they live for 7 years after making it, unless the gift is part of a trust."
+    },
+    {
+      "q": "Who can give a gifted deposit?",
+      "a": "Each lender sets its own rules. Parents and close family are accepted by most lenders. Gifts from friends or more distant relatives are accepted by fewer."
+    }
+  ],
+  "related": [
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    },
+    {
+      "title": "Mortgage agreement in principle explained",
+      "href": "/news/mortgage-agreement-in-principle-explained"
+    },
+    {
+      "title": "First-time buyer guide",
+      "href": "/guides/first-time-buyer-guide"
+    },
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Using a Lifetime ISA to buy your first home",
+      "href": "/news/lifetime-isa-buying-your-first-home"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Inheritance Tax: gifts",
+      "url": "https://www.gov.uk/inheritance-tax/gifts",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

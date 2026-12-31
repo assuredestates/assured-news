@@ -1,0 +1,132 @@
+{
+  "slug": "open-house-viewings-explained",
+  "title": "Open house viewings: how they work and whether they suit your sale",
+  "seo_title": "Open house viewings explained",
+  "description": "What an open house viewing is, the pros and cons for sellers, how to prepare, and when one-to-one viewings work better for a home.",
+  "category": "Selling",
+  "keyword": "open house viewing",
+  "summary": "An open house puts lots of buyers through your home in a few hours, often on a weekend. It can create competition and save you weeks of one-off viewings, but it does not suit every home. Here is how open houses work, the pros and cons, and how to prepare.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "An open house suits homes that will attract lots of interest, such as well-priced family homes and first-time buyer flats. For unusual or high-value homes, one-to-one viewings often work better."
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Pros and cons",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Pros",
+              "Cons"
+            ],
+            "rows": [
+              [
+                "Many buyers see the home in one go",
+                "Less time with each buyer"
+              ],
+              [
+                "Creates a sense of competition",
+                "Can feel busy for some buyers"
+              ],
+              [
+                "Fewer disruptions to your week",
+                "Harder to keep track of who viewed without registration"
+              ],
+              [
+                "Offers can come in quickly",
+                "Not ideal for homes with fewer likely buyers"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "heading": "How to prepare",
+      "blocks": [
+        {
+          "list": [
+            "Ask buyers to register in advance, with their position and finance.",
+            "Clean, declutter and make the home warm and bright.",
+            "Have the floor plan, EPC and key facts ready to hand out.",
+            "Set a date for best offers if interest is high."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "heading": "After the open house",
+      "blocks": [
+        {
+          "p": "Your agent should follow up with every visitor, collect feedback and pass on every offer in writing. If several buyers are interested, a best-and-final-offers deadline can help, but check each buyer's position as well as the price."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do open houses work in the UK?",
+      "a": "They can work well for homes with broad appeal. They save time and can create competition between buyers."
+    },
+    {
+      "q": "Should I be at home during an open house?",
+      "a": "Usually not. Buyers talk more freely and look around more comfortably when the seller is out."
+    },
+    {
+      "q": "How long does an open house last?",
+      "a": "Often two to three hours, usually on a weekend morning."
+    }
+  ],
+  "related": [
+    {
+      "title": "Preparing your home for viewings",
+      "href": "/guides/preparing-your-home-for-viewings"
+    },
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "Gazumping and gazundering explained",
+      "href": "/news/gazumping-and-gazundering-explained"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Selling a house in winter: tips that work",
+      "href": "/news/selling-a-house-in-winter"
+    },
+    {
+      "title": "Best and final offers explained",
+      "href": "/news/best-and-final-offers-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

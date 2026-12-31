@@ -136,7 +136,7 @@ test("asking rents are shown for buyers, with no lettings service implied", () =
   const live = { ST6: { t: NOW, fs: 100, so: 20, sp: 17, ask: 150000, an: 120, y: 6.1, rv: 1, rt: 750, rn: 140, rb: [[2, 700, 80], [3, 850, 40]] } };
   const p = districtPage(d, index, undefined, { live }).main;
   for (const want of ['<h3 id="rents">Asking rents in ST6 by number of bedrooms</h3>', "the 140 homes advertised to let in ST6 is \u00a3750 a month", '<td>3 bedrooms</td><td class="rp-n">\u00a3850</td><td class="rp-n">40</td>',
-    "We sell homes and do not let or manage them", "What is the average rent in ST6?"]) assert.ok(p.includes(want), want);
+    "Our own lettings service is opening soon", "What is the average rent in ST6?"]) assert.ok(p.includes(want), want);
   assert.ok(!districtPage(d, index, undefined, { live: { ST6: { ...live.ST6, rt: undefined, rb: undefined } } }).main.includes('id="rents"'));
 });
 
@@ -165,7 +165,7 @@ test("the investor block for the auction pages needs yields and implies no letti
   const live = { ST1: { t: NOW, fs: 50, ask: 140000, y: 6.3 }, ST6: { t: NOW, fs: 90, ask: 150000, y: 6.0, rv: 1, rt: 750, rn: 140 } };
   const h = investFragment(t, index, live);
   assert.ok(h.startsWith('<section class="gi"') && h.endsWith("</section>"));
-  for (const want of ["Buying to let in Stoke-on-Trent: rents and yields by postcode", '<a href="/house-prices/st6#now">ST6</a>', '<td class="gi-n">\u00a3750</td><td class="gi-n">6.0%</td>', "ST1 (Hanley) has the highest typical gross yield, at 6.3%", "We sell property and do not let or manage it."]) assert.ok(h.includes(want), want);
+  for (const want of ["Buying to let in Stoke-on-Trent: rents and yields by postcode", '<a href="/house-prices/st6#now">ST6</a>', '<td class="gi-n">\u00a3750</td><td class="gi-n">6.0%</td>', "ST1 (Hanley) has the highest typical gross yield, at 6.3%", "We sell property, and our lettings service is opening soon."]) assert.ok(h.includes(want), want);
   assert.ok(!/undefined|NaN|\bnull\b/.test(h));
   assert.equal(investFragment(t, index, { ST1: live.ST1 }), "", "one postcode of several is too little");
   assert.equal(investFragment(t, index, {}), "");

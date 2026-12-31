@@ -1,0 +1,47 @@
+{
+ "path": "/calculators",
+ "htmlClass": "",
+ "shared": [
+  "plv"
+ ],
+ "need": [
+  "me-shim",
+  "po2-js",
+  "plr4m-js",
+  "plr4f-js",
+  "ae-foot",
+  "gf",
+  "gf-form",
+  "stamp-duty",
+  "selling-costs",
+  "auction-or-agency",
+  "auction-buying-costs",
+  "rental-yield",
+  "mortgage"
+ ],
+ "noscriptCss": "",
+ "title": "Property calculators: stamp duty, selling costs and yield",
+ "meta": [
+  "<meta name=\"description\" content=\"Free property calculators for England: stamp duty, what you keep when you sell, auction or estate agency compared, auction buying costs and rental yield.\">",
+  "<link rel=\"canonical\" href=\"https://assuredestates.co.uk/calculators\">",
+  "<meta property=\"og:title\" content=\"Property calculators: stamp duty, selling costs and yield\">",
+  "<meta property=\"og:description\" content=\"Free property calculators for England: stamp duty, what you keep when you sell, auction or estate agency compared, auction buying costs and rental yield.\">",
+  "<meta property=\"og:type\" content=\"website\">",
+  "<meta property=\"og:url\" content=\"https://assuredestates.co.uk/calculators\">",
+  "<meta property=\"og:site_name\" content=\"Assured Estates\">",
+  "<meta property=\"og:image\" content=\"https://assuredestates.co.uk/og/guides.jpg?v=1\">",
+  "<meta property=\"og:image:width\" content=\"1200\">",
+  "<meta property=\"og:image:height\" content=\"630\">",
+  "<meta property=\"og:locale\" content=\"en_GB\">",
+  "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "<meta name=\"twitter:image\" content=\"https://assuredestates.co.uk/og/guides.jpg?v=1\">"
+ ],
+ "ld": [
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Property calculators\",\"url\":\"https://assuredestates.co.uk/calculators\",\"description\":\"Free property calculators for England: stamp duty, what you'll walk away with when you sell, auction or estate agency compared, auction buying costs and rental yield. Rates checked 1 December 2026.\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Assured Estates\",\"url\":\"https://assuredestates.co.uk/\",\"email\":\"enquiries@assuredestates.co.uk\",\"telephone\":\"+441218150208\"}}</script>",
+  "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://assuredestates.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Calculators\",\"item\":\"https://assuredestates.co.uk/calculators\"}]}</script>"
+ ],
+ "drop": [
+  "cleg-css",
+  "plr3-css"
+ ]
+}

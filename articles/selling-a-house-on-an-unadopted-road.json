@@ -1,0 +1,138 @@
+{
+  "slug": "selling-a-house-on-an-unadopted-road",
+  "title": "Selling a house on an unadopted or private road: what buyers and lenders ask",
+  "seo_title": "Selling a house on an unadopted road",
+  "description": "How to sell a home on an unadopted or private road: who maintains it, the rights of access buyers need, what searches show and the paperwork to get ready.",
+  "category": "Selling",
+  "keyword": "selling a house on an unadopted road",
+  "summary": "An unadopted road is one the council does not maintain at public expense. The owners, often the residents whose homes front it, are responsible for its upkeep. Plenty of homes on private roads sell well. Buyers and lenders simply want to know who pays for repairs and that there is a legal right to use it.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Find out who owns the road, confirm your right of access over it, and gather anything showing how repairs are organised and paid for. Those three answers settle most buyers' questions."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "The questions you will be asked",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Question",
+              "Where the answer comes from"
+            ],
+            "rows": [
+              [
+                "Is the road adopted?",
+                "The buyer's local authority search"
+              ],
+              [
+                "Who owns it?",
+                "HM Land Registry title for the road, if registered"
+              ],
+              [
+                "Do you have a right of way over it?",
+                "Your title register and deeds"
+              ],
+              [
+                "Who maintains it and how is it paid for?",
+                "A residents' association, management company or informal arrangement"
+              ],
+              [
+                "Are any costs due or works planned?",
+                "Accounts, minutes or letters from the group that runs it"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "newbuild",
+      "heading": "New estates",
+      "blocks": [
+        {
+          "p": "On newer estates the roads may be waiting to be adopted by the council, or may be kept private and run by a management company funded by a yearly charge from each household. Have the latest charge and the company's details ready: buyers' solicitors ask for them."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Tell your agent the road is private, so the listing is accurate.",
+            "Collect receipts for any contributions you have made to repairs.",
+            "Get contact details for the residents' group or management company.",
+            "Note the condition of the road: buyers will look at potholes and drainage.",
+            "If your right of access is not recorded, speak to your solicitor before marketing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is an unadopted road?",
+      "a": "It is a road that the council does not maintain at public expense. The owners, often the residents whose homes front it, are responsible for its upkeep."
+    },
+    {
+      "q": "Can you get a mortgage on a house on an unadopted road?",
+      "a": "Usually, yes. Lenders want to see a legal right of access and some arrangement for maintenance. Their solicitor checks both."
+    },
+    {
+      "q": "Who pays for repairs to a private road?",
+      "a": "The owners of the road, which is often the residents. It may be organised through a residents' association or management company, or informally between neighbours."
+    }
+  ],
+  "related": [
+    {
+      "title": "Rights of way and easements when selling",
+      "href": "/news/rights-of-way-and-easements-when-selling"
+    },
+    {
+      "title": "Selling a house with a shared driveway",
+      "href": "/news/selling-a-house-with-a-shared-driveway"
+    },
+    {
+      "title": "Material information in property listings",
+      "href": "/news/material-information-property-listings"
+    },
+    {
+      "title": "Selling a new-build home",
+      "href": "/news/selling-a-new-build-home"
+    },
+    {
+      "title": "Selling a house with a septic tank",
+      "href": "/news/selling-a-house-with-a-septic-tank"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

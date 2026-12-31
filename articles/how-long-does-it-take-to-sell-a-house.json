@@ -1,0 +1,103 @@
+{
+  "slug": "how-long-does-it-take-to-sell-a-house",
+  "title": "How long does it take to sell a house in the Midlands?",
+  "seo_title": "How long does it take to sell a house?",
+  "description": "How long selling a house takes, stage by stage: valuation, finding a buyer, the legal work and completion, with what slows sales down in the Midlands and Staffordshire.",
+  "category": "Selling",
+  "keyword": "how long does it take to sell a house",
+  "summary": "Selling a house in England usually takes several months from the day you put it on the market to the day you hand over the keys. Finding a buyer is often the quicker part. Most of the time goes on the legal work after an offer is accepted, which the government puts at around 120 days on average. Here is where the time goes, and how to cut it.",
+  "key_facts": [
+    {"value": "About 120 days", "label": "Average time for a home purchase in England", "note": "Government figure, June 2026"},
+    {"value": "1 in 3", "label": "Sales that fall through before completion", "note": "Government figure, June 2026"},
+    {"value": "72 hours", "label": "Our valuation turnaround", "note": "From your request"},
+    {"value": "About 28 days", "label": "Usual completion time after a traditional auction", "note": "Buyer committed on the day"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Plan on several months. A well-priced home can find a buyer in a few weeks, but the conveyancing that follows, the searches, surveys, mortgage offer and questions between solicitors, takes the longest. The government says the average purchase takes around 120 days and one in three sales falls through."},
+        {"p": "You can't control everything, but you can control your price, your paperwork and how quickly you answer questions. Those three things make the biggest difference."}
+      ]
+    },
+    {
+      "id": "stages",
+      "heading": "Where the time goes",
+      "blocks": [
+        {"table": {
+          "head": ["Stage", "What happens", "What affects the time"],
+          "rows": [
+            ["Valuation and getting ready", "Agree a price, photos, floor plan, EPC, listing", "We value within 72 hours. Missing certificates add time"],
+            ["Finding a buyer", "Viewings, offers, negotiating", "Price, condition, time of year and how many similar homes are for sale"],
+            ["Sale agreed to exchange", "Searches, survey, mortgage offer, enquiries between solicitors", "The longest stage. Chains, leasehold packs and slow answers hold it up"],
+            ["Exchange to completion", "Contracts are binding, moving date set", "Often one to two weeks, or a date agreed by the whole chain"]
+          ]
+        }}
+      ]
+    },
+    {
+      "id": "local",
+      "heading": "What slows sales down in our area",
+      "blocks": [
+        {"list": [
+          "**Older terraced homes.** Stoke-on-Trent, the Black Country and parts of Birmingham have many Victorian and pre-war terraces. Surveys often pick up damp, roofs or shared drains. Having receipts and guarantees to hand saves weeks.",
+          "**Coal mining searches.** Much of North Staffordshire and the Black Country sits on old coalfields, so buyers' solicitors usually order a mining search. It is routine, but order delays can add days. See [coal mining searches in Stoke-on-Trent](/guides/coal-mining-searches-stoke-on-trent).",
+          "**Leasehold flats.** City-centre flats in Birmingham and Coventry need a leasehold pack from the managing agent, and sometimes building safety paperwork. Ask for it as soon as you decide to sell. Our guide on [selling a flat in Birmingham](/news/sell-flat-birmingham) explains what's needed.",
+          "**Probate.** If you're selling a relative's home, you can market it before probate is granted, but you can't complete until it is.",
+          "**Long chains.** The more linked sales, the more chances of delay. A first-time buyer or cash buyer can shorten things a lot."
+        ]}
+      ]
+    },
+    {
+      "id": "speed-up",
+      "heading": "Seven ways to sell faster",
+      "blocks": [
+        {"steps": [
+          "**Price it right from day one.** Homes that sit unsold for months often end up reduced anyway. Check recent sold prices on our [price guide](/price-guide).",
+          "**Instruct a solicitor before you accept an offer.** They can request your title and send out forms early.",
+          "**Fill in the property forms early.** The property information and fittings forms take time to complete properly.",
+          "**Gather certificates.** FENSA for windows, Gas Safe for boilers, building regulations sign-off for extensions, and any guarantees.",
+          "**Weigh up buyer position, not just price.** A proceedable buyer with a mortgage agreed is often worth more than a slightly higher offer from a long chain.",
+          "**Answer questions the same day.** Most delays are questions sitting unanswered.",
+          "**Keep in touch.** We chase the chain and keep you updated every Friday. You can also WhatsApp us on 0121 815 0208."
+        ]}
+      ]
+    },
+    {
+      "id": "auction",
+      "heading": "If speed matters most",
+      "blocks": [
+        {"p": "At a traditional auction, contracts exchange when bidding ends and completion usually follows about 28 days later. The trade-off is that the price is set by bidding on the day. Our own online auctions are launching soon, with the first planned for late June 2027. Our guide to [selling a property fast](/guides/how-to-sell-a-property-fast) compares the routes."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Our fees",
+      "blocks": [
+        {"p": "We charge 1.2% including VAT, only when you sell, with nothing upfront. On a £200,000 sale that is £2,400. Sellers sign a 12-week sole agency agreement, then two weeks' notice, with a £360 withdrawal fee if they take the home off the market during the 12 weeks. See [our fees](/fees)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "How long does it take to sell a house in the UK?", "a": "Usually several months from listing to completion. The government's figure for the average purchase in England is around 120 days, and that is after a buyer has been found."},
+    {"q": "What is the longest part of selling a house?", "a": "The legal work between an offer being accepted and contracts being exchanged. Searches, surveys, mortgage offers and questions between solicitors all happen in this stage."},
+    {"q": "Is it quicker to sell to a cash buyer?", "a": "Often, because there is no mortgage and usually no chain. But cash house-buying companies typically offer well below market value. A cash buyer on the open market can be just as quick without the discount."},
+    {"q": "Does the time of year matter?", "a": "It can affect how many buyers are looking, but price and condition matter far more. Homes sell in every month of the year."}
+  ],
+  "related": [
+    {"title": "How to sell a property fast", "href": "/guides/how-to-sell-a-property-fast"},
+    {"title": "Paperwork to get ready before marketing", "href": "/guides/paperwork-before-marketing"},
+    {"title": "Conveyancing costs and delays", "href": "/guides/conveyancing-costs-and-delays"},
+    {"title": "How to sell and buy a house at the same time", "href": "/news/sell-and-buy-a-house-at-the-same-time"},
+    {"title": "House price guide", "href": "/price-guide"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Homebuying shake-up to slash delays, cut costs and stop sales falling through", "url": "https://www.gov.uk/government/news/homebuying-shake-up-to-slash-delays-cut-costs-and-stop-sales-falling-through", "date": "2026-06-18"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"},
+    {"name": "GOV.UK: Find out if a property is affected by coal mining", "url": "https://www.gov.uk/check-if-property-is-affected-by-coal-mining"},
+    {"name": "GOV.UK: Energy Performance Certificates when buying or selling", "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"}
+  ],
+  "publish_now": true
+}

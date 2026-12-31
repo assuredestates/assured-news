@@ -1,0 +1,152 @@
+{
+  "slug": "selling-a-house-with-a-lodger",
+  "title": "Selling a house with a lodger: notice, viewings and completion",
+  "seo_title": "Selling a house with a lodger",
+  "description": "How to sell your home when you have a lodger: how much notice to give, how to handle viewings, and why the room must be empty before you exchange contracts.",
+  "category": "Selling",
+  "keyword": "selling a house with a lodger",
+  "summary": "A lodger rents a room in the home you live in and shares it with you. That is a different arrangement from a tenant renting a whole property, and it is simpler to end. If you are selling, your buyer will almost always want the house empty, so the lodger's move needs to be planned alongside the sale.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Tell your lodger early, give proper notice, and make sure they have moved out before you exchange contracts. Tell your agent and solicitor that you have a lodger, because the property information form asks who lives in the home."
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "heading": "How much notice a lodger needs",
+      "blocks": [
+        {
+          "p": "GOV.UK says that if your lodger is an excluded occupier, which is usually the case when they share living space with you, you only need to give reasonable notice to quit. Usually this means the length of the rental payment period, so a lodger who pays weekly gets one week's notice. If your lodger has basic protection instead, you must serve a written notice to quit, and the period is often at least 4 weeks. If there is a written agreement with a longer notice period, follow it."
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "Fitting it around the sale",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Stage of the sale",
+              "What to do about the lodger"
+            ],
+            "rows": [
+              [
+                "Before marketing",
+                "Tell them you are selling and agree how viewings will work"
+              ],
+              [
+                "Offer accepted",
+                "Give a likely moving date and keep them updated"
+              ],
+              [
+                "Before exchange",
+                "Give notice so they have left before you exchange contracts"
+              ],
+              [
+                "Completion",
+                "The room must be empty, with their belongings and keys gone"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "viewings",
+      "heading": "Viewings with a lodger at home",
+      "blocks": [
+        {
+          "list": [
+            "Give notice of viewings, as a matter of courtesy and because a tidy room photographs and shows better.",
+            "Ask if they are happy for their room to be photographed, or photograph it after they leave.",
+            "Block viewings together where you can.",
+            "A lodger who knows the plan is far more likely to help."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solicitor",
+      "heading": "What your solicitor needs to know",
+      "blocks": [
+        {
+          "list": [
+            "The lodger's name and age, for the question about occupiers on the property information form.",
+            "Whether there is a written agreement.",
+            "That any deposit will be returned when they leave.",
+            "The buyer's solicitor may ask an adult occupier to confirm they will leave on completion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "heading": "If the buyer wants the lodger to stay",
+      "blocks": [
+        {
+          "p": "It is unusual, but a buyer who plans to live in the home may be happy to keep a lodger. That is a new arrangement between the two of them. Your own agreement with the lodger still ends when you move out."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much notice do I have to give a lodger?",
+      "a": "If the lodger shares living space with you, reasonable notice is enough, which usually means the rental payment period: a week for weekly rent, a month for monthly rent. Follow any longer period in a written agreement."
+    },
+    {
+      "q": "Do I have to tell my estate agent about a lodger?",
+      "a": "Yes. The property information form asks about everyone aged 17 or over living in the home, and the buyer will expect the house to be empty on completion."
+    },
+    {
+      "q": "Can I sell with the lodger still living there?",
+      "a": "You can market the home while the lodger is there. They should have moved out before you exchange contracts, unless the buyer has agreed otherwise."
+    }
+  ],
+  "related": [
+    {
+      "title": "Vacant possession explained",
+      "href": "/news/vacant-possession-explained"
+    },
+    {
+      "title": "Tenants in situ or vacant possession",
+      "href": "/guides/tenants-in-situ-or-vacant-possession"
+    },
+    {
+      "title": "The property information form (TA6) explained",
+      "href": "/news/property-information-form-ta6-explained"
+    },
+    {
+      "title": "Preparing your home for viewings",
+      "href": "/guides/preparing-your-home-for-viewings"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Rent a room in your home: ending a letting",
+      "url": "https://www.gov.uk/rent-room-in-your-home/ending-a-letting",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

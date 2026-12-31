@@ -1,0 +1,131 @@
+{
+  "slug": "selling-a-house-with-japanese-knotweed",
+  "title": "Selling a house with Japanese knotweed: what to declare and how to still sell",
+  "seo_title": "Selling a house with Japanese knotweed",
+  "description": "How to sell a home with Japanese knotweed: what you must tell buyers, how lenders view it, treatment plans and guarantees, and the legal rules on spreading it.",
+  "category": "Selling",
+  "keyword": "selling a house with japanese knotweed",
+  "summary": "Japanese knotweed does not stop a sale, but it has to be handled properly. Sellers are asked about it on the property information form, lenders want to see a professional treatment plan, and it is an offence to let it spread into the wild. Here is what to do if you find it, and how to sell with it.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can sell a house with Japanese knotweed. Be honest about it on the property information form, get a specialist survey and treatment plan, and ideally an insurance-backed guarantee that passes to the buyer."
+        },
+        {
+          "p": "Hiding it is the real risk. A buyer who finds it after completion may be able to claim against you for misrepresentation."
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "heading": "What the law says",
+      "blocks": [
+        {
+          "list": [
+            "You do not legally have to remove knotweed from your land unless it is causing a nuisance, but you must stop it spreading off your property.",
+            "You can be prosecuted for causing it to spread into the wild.",
+            "Soil or plant material containing knotweed may be classed as controlled waste, so it must be disposed of properly.",
+            "GOV.UK advises using a specialist rather than treating it yourself, and says chemical treatment usually takes at least three years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "declare",
+      "heading": "What to tell buyers",
+      "blocks": [
+        {
+          "p": "The standard seller's property information form asks whether the property is affected by Japanese knotweed. If you know it is, say so. If you are not sure, say you do not know rather than no, and consider a specialist survey."
+        },
+        {
+          "p": "Give buyers the specialist's report, the treatment plan, and details of any guarantee. That is what their lender and solicitor will ask for."
+        }
+      ]
+    },
+    {
+      "id": "lenders",
+      "heading": "How lenders view it",
+      "blocks": [
+        {
+          "p": "Most lenders will lend on a home with knotweed if there is a professional management plan in place, often backed by an insurance-backed guarantee. Surveyors assess how close it is to the house and whether it is on your land or next door, using RICS guidance. Knotweed far from the house is usually less of a concern than knotweed against walls or drains."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Steps to take before you sell",
+      "blocks": [
+        {
+          "steps": [
+            "Get a survey from a specialist knotweed company, ideally a member of a trade body.",
+            "Start a treatment plan and keep the paperwork.",
+            "Ask whether the guarantee is insurance-backed and transferable to a buyer.",
+            "Tell your agent and solicitor at the start so it is handled openly.",
+            "Price the home with the agent, taking into account any treatment still to do."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to declare Japanese knotweed when selling?",
+      "a": "Yes. The property information form asks about it. Answer honestly, and if you do not know, say so rather than answering no. Giving a false answer can lead to a claim after completion."
+    },
+    {
+      "q": "Can a buyer get a mortgage on a house with knotweed?",
+      "a": "Usually, yes, if there is a professional treatment plan, often with an insurance-backed guarantee. The lender's surveyor will look at how close it is to the house."
+    },
+    {
+      "q": "Is it illegal to have Japanese knotweed in your garden?",
+      "a": "No, but you must stop it spreading off your land, and causing it to spread into the wild is an offence."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Selling a house with structural problems",
+      "href": "/guides/selling-a-house-with-structural-problems"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Selling a house with damp",
+      "href": "/news/selling-a-house-with-damp"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Prevent Japanese knotweed from spreading",
+      "url": "https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

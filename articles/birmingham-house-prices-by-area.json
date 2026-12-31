@@ -1,0 +1,347 @@
+{
+  "slug": "birmingham-house-prices-by-area",
+  "title": "Birmingham house prices by area: what homes sell for in 23 neighbourhoods",
+  "seo_title": "Birmingham house prices by area",
+  "description": "Typical prices paid in 23 neighbourhoods in and around Birmingham, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Birmingham",
+  "category": "Market update",
+  "keyword": "Birmingham house prices by area",
+  "summary": "House prices around Birmingham vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Harborne sold for £350,000, while in Sparkhill and Tyseley it was £200,000. Here are typical prices paid in 23 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£232,000",
+      "label": "Typical price paid in Birmingham",
+      "note": "Median, year to October 2026, Birmingham city postcodes B1 to B44"
+    },
+    {
+      "value": "£350,000",
+      "label": "Highest of the 23 areas: Harborne",
+      "note": "B17"
+    },
+    {
+      "value": "£200,000",
+      "label": "Lowest of the 23 areas: Sparkhill and Tyseley",
+      "note": "B11"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 23 neighbourhoods we track, the highest typical prices are in Harborne, Edgbaston and Hall Green. The lowest are in Stechford and Glebe Farm, Kingstanding and Perry Common and Sparkhill and Tyseley."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 23 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Harborne",
+                "B17",
+                "£350,000",
+                "£347,000",
+                "£431,000",
+                "207"
+              ],
+              [
+                "Edgbaston",
+                "B15 2 and B15 3",
+                "£345,000",
+                "£388,250",
+                "£685,000",
+                "91"
+              ],
+              [
+                "Hall Green",
+                "B28",
+                "£300,000",
+                "£260,000",
+                "£321,000",
+                "279"
+              ],
+              [
+                "Kings Heath",
+                "B14 6 and B14 7",
+                "£299,500",
+                "£298,000",
+                "£320,000",
+                "194"
+              ],
+              [
+                "Bournville",
+                "B30 1 and B30 2",
+                "£290,000",
+                "£277,500",
+                "£342,500",
+                "201"
+              ],
+              [
+                "Castle Bromwich",
+                "B36 0 and B36 9",
+                "£285,000",
+                "£205,000",
+                "£308,825",
+                "211"
+              ],
+              [
+                "Great Barr",
+                "B43",
+                "£260,000",
+                "£235,000",
+                "£270,000",
+                "262"
+              ],
+              [
+                "Selly Oak",
+                "B29 6 and B29 7",
+                "£260,000",
+                "£255,000",
+                "£285,000",
+                "124"
+              ],
+              [
+                "Handsworth Wood and Birchfield",
+                "B20",
+                "£260,000",
+                "£205,000",
+                "£280,000",
+                "135"
+              ],
+              [
+                "Moseley",
+                "B13 8 and B13 9",
+                "£258,500",
+                "£292,499",
+                "£550,000",
+                "169"
+              ],
+              [
+                "Rubery, Rednal and Frankley",
+                "B45",
+                "£252,500",
+                "£211,000",
+                "£276,250",
+                "342"
+              ],
+              [
+                "Quinton and Bartley Green",
+                "B32",
+                "£242,500",
+                "£210,000",
+                "£272,500",
+                "227"
+              ],
+              [
+                "Sheldon",
+                "B26 3",
+                "£240,000",
+                "£255,000",
+                "£250,000",
+                "125"
+              ],
+              [
+                "Kings Norton",
+                "B38 8 and B38 9",
+                "£240,000",
+                "£209,000",
+                "£264,000",
+                "181"
+              ],
+              [
+                "Northfield and Longbridge",
+                "B31",
+                "£235,000",
+                "£221,000",
+                "£260,000",
+                "519"
+              ],
+              [
+                "Ladywood and Edgbaston north",
+                "B16",
+                "£234,500",
+                "£265,000",
+                "£375,000",
+                "102"
+              ],
+              [
+                "Acocks Green",
+                "B27",
+                "£231,000",
+                "£225,000",
+                "£253,500",
+                "190"
+              ],
+              [
+                "Perry Barr and Perry Beeches",
+                "B42",
+                "£225,000",
+                "£220,000",
+                "£227,500",
+                "216"
+              ],
+              [
+                "Erdington",
+                "B23 and B24",
+                "£215,000",
+                "£210,000",
+                "£240,000",
+                "517"
+              ],
+              [
+                "Shard End and Buckland End",
+                "B34",
+                "£214,500",
+                "£212,500",
+                "£230,000",
+                "160"
+              ],
+              [
+                "Stechford and Glebe Farm",
+                "B33 8 and B33 9",
+                "£214,250",
+                "£208,750",
+                "£224,500",
+                "128"
+              ],
+              [
+                "Kingstanding and Perry Common",
+                "B44",
+                "£212,500",
+                "£200,000",
+                "£225,000",
+                "285"
+              ],
+              [
+                "Sparkhill and Tyseley",
+                "B11",
+                "£200,000",
+                "£190,000",
+                "£260,000",
+                "153"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Harborne](/estate-agents-harborne)",
+            "[Edgbaston](/estate-agents-edgbaston)",
+            "[Hall Green](/estate-agents-hall-green)",
+            "[Kings Heath](/estate-agents-kings-heath)",
+            "[Bournville](/estate-agents-bournville)",
+            "[Castle Bromwich](/estate-agents-castle-bromwich)",
+            "[Great Barr](/estate-agents-great-barr)",
+            "[Selly Oak](/estate-agents-selly-oak)",
+            "[Handsworth Wood and Birchfield](/estate-agents-handsworth-wood)",
+            "[Moseley](/estate-agents-moseley)",
+            "[Rubery, Rednal and Frankley](/estate-agents-rubery)",
+            "[Quinton and Bartley Green](/estate-agents-quinton)",
+            "[Sheldon](/estate-agents-sheldon)",
+            "[Kings Norton](/estate-agents-kings-norton)",
+            "[Northfield and Longbridge](/estate-agents-northfield)",
+            "[Ladywood and Edgbaston north](/estate-agents-ladywood)",
+            "[Acocks Green](/estate-agents-acocks-green)",
+            "[Perry Barr and Perry Beeches](/estate-agents-perry-barr)",
+            "[Erdington](/estate-agents-erdington)",
+            "[Shard End and Buckland End](/estate-agents-shard-end)",
+            "[Stechford and Glebe Farm](/estate-agents-stechford)",
+            "[Kingstanding and Perry Common](/estate-agents-kingstanding)",
+            "[Sparkhill and Tyseley](/estate-agents-sparkhill)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Edgbaston, Harborne and Moseley have more large Victorian and Edwardian houses; much of east and north Birmingham is terraces and semis.",
+            "Flats. Areas near the city centre, such as Ladywood, sell many apartments, which pulls the typical price down even where houses cost more.",
+            "Green space. Homes near Sutton Park, the Lickey Hills, Cannon Hill Park and the city's reservoirs tend to sell for more.",
+            "Transport. The Cross City line from Longbridge to Lichfield, and the Metro, make some suburbs easier to commute from.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Birmingham?",
+      "a": "The typical (median) price paid was £232,000 in the year to October 2026, from 6,486 sales in Birmingham city postcodes (B1 to B44), from HM Land Registry data."
+    },
+    {
+      "q": "Where are house prices highest around Birmingham?",
+      "a": "Of the 23 neighbourhoods we track, Harborne had the highest typical price at £350,000, followed by Edgbaston and Hall Green."
+    },
+    {
+      "q": "Where are the cheapest homes around Birmingham?",
+      "a": "The lowest typical prices were in Sparkhill and Tyseley, Kingstanding and Perry Common and Stechford and Glebe Farm. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Birmingham house prices",
+      "href": "/house-prices/birmingham"
+    },
+    {
+      "title": "Estate agents in Birmingham",
+      "href": "/estate-agents-birmingham"
+    },
+    {
+      "title": "Solihull house prices by area",
+      "href": "/news/solihull-house-prices-by-area"
+    },
+    {
+      "title": "Choosing an estate agent in Birmingham",
+      "href": "/news/choosing-an-estate-agent-birmingham"
+    },
+    {
+      "title": "Dudley and Sandwell house prices by area",
+      "href": "/news/dudley-and-sandwell-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

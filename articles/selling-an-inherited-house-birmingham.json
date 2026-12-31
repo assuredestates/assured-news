@@ -1,0 +1,310 @@
+{
+  "slug": "selling-an-inherited-house-birmingham",
+  "title": "Selling an inherited house in Birmingham: probate, council tax and timings",
+  "seo_title": "Selling an inherited house in Birmingham: probate and council tax",
+  "description": "Selling an inherited house in Birmingham? How long probate takes, council tax on an empty home, local rules buyers ask about, tax and the steps to a sale.",
+  "area": "Birmingham",
+  "category": "Selling",
+  "keyword": "selling an inherited house Birmingham",
+  "image": {
+    "url": "https://images.unsplash.com/photo-1548860258-be5cfff4f165?w=1600&q=75&auto=format&fit=crop",
+    "alt": "The Selfridges building at the Bullring, Birmingham"
+  },
+  "summary": "If you've inherited a house in Birmingham, or you're the executor selling one, most of the work happens before a buyer is found: the grant of probate, the council tax on an empty home, the paperwork and the price. Here is how long each step takes, what the council charges while the house is empty, the local rules buyers ask about and the tax to plan for.",
+  "key_facts": [
+    {
+      "value": "About 4.9 weeks",
+      "label": "Average wait for a grant of probate after applying",
+      "note": "July to September 2026, HM Courts and Tribunals"
+    },
+    {
+      "value": "6 months",
+      "label": "Council tax exemption after probate while the home stays empty",
+      "note": "Birmingham City Council"
+    },
+    {
+      "value": "£234,548",
+      "label": "Average price of a Birmingham home",
+      "note": "October 2026, down 0.7% in a year"
+    },
+    {
+      "value": "60 days",
+      "label": "To report and pay any Capital Gains Tax on most UK property sales",
+      "note": "GOV.UK"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Until the house is transferred to someone, it's the executors (or the administrators, if there's no will) who sell it, and they can't exchange contracts or complete until the grant of probate or letters of administration is issued. GOV.UK's advice is not to put property on the market until you've got probate."
+        },
+        {
+          "p": "The grant itself is often a matter of weeks. Grants took about 4.9 weeks on average after the application went in between July and September 2026, although applications that were stopped for more information took 13 weeks, against 2 weeks for those that weren't. Use that time to get the house ready: a written valuation, the paperwork, the council tax and the insurance."
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "From probate to sale: how long each step takes",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Stage",
+              "How long",
+              "What helps"
+            ],
+            "rows": [
+              [
+                "Valuing the estate and any Inheritance Tax",
+                "If Inheritance Tax is owed, the estate's value must be reported within a year, and you can't apply for probate until that's done",
+                "A written valuation of the house at the date of death"
+              ],
+              [
+                "Probate application to grant",
+                "About 4.9 weeks on average (July to September 2026); 13 weeks if the application is stopped",
+                "Sending everything asked for first time, so the application isn't stopped"
+              ],
+              [
+                "Finding a buyer",
+                "A few weeks if the price is right",
+                "The house cleared, the certificates found and a price based on recent local sales"
+              ],
+              [
+                "Offer to completion",
+                "About 120 days on average for a home purchase, the government says",
+                "Answering the buyer's solicitor quickly, with all the executors ready to sign"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "council-tax",
+      "heading": "Council tax on an empty inherited home in Birmingham",
+      "blocks": [
+        {
+          "list": [
+            "**Until probate, and six months after.** Birmingham City Council says a home is exempt from council tax when the owner or tenant dies, until probate is granted or letters of administration are obtained, and for up to 6 months after that if it stays empty. The exemption doesn't apply if someone else has a legal interest in the home, such as a co-owner.",
+            "**After that, the normal bill.** Once the exemption ends, council tax is due as usual, even if nobody is living there.",
+            "**The empty homes premium.** Since 1 April 2024, Birmingham has charged extra on homes that have been empty and substantially unfurnished for one year or more: a premium of 100% after one year, 200% after five years and 300% after ten. The council says the premium stays with the property even if it's sold.",
+            "**Exceptions for probate and for sale.** Since 1 April 2025, the premium doesn't apply for up to 12 months from the date probate or letters of administration are issued. There's also an exception for up to 12 months while a home is actively marketed for sale, which the same owner can use only once for each property."
+          ]
+        },
+        {
+          "p": "Tell the council as soon as the person dies, and again when the grant comes through. Our guide to [what an empty house costs each month](/guides/cost-of-holding-an-empty-property) shows how the bills add up while it waits."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "What Birmingham homes are selling for",
+      "blocks": [
+        {
+          "p": "These are the latest official averages for Birmingham, from HM Land Registry and the Office for National Statistics. They cover October 2026 and are provisional. The figures by property type are rounded to the nearest £1,000."
+        },
+        {
+          "table": {
+            "head": [
+              "Property type",
+              "Average price, October 2026"
+            ],
+            "rows": [
+              [
+                "All homes",
+                "£234,548"
+              ],
+              [
+                "Detached",
+                "£445,000"
+              ],
+              [
+                "Semi-detached",
+                "£276,000"
+              ],
+              [
+                "Terraced",
+                "£223,000"
+              ],
+              [
+                "Flat or maisonette",
+                "£144,000"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Prices of all Birmingham homes fell 0.7% in the year to October 2026, and flats fell 4.0%, while semi-detached prices stayed about the same. An inherited house has often not been updated for years, so the price it can fetch depends on its condition as much as its street. A valuation from recent sales of similar homes nearby is the place to start."
+        }
+      ]
+    },
+    {
+      "id": "local-rules",
+      "heading": "Birmingham rules that buyers ask about",
+      "blocks": [
+        {
+          "list": [
+            "**Turning a house into a shared house.** A city-wide Article 4 Direction means planning permission is needed throughout Birmingham to convert a family house into a small house in multiple occupation for three to six people. Investors can't assume a conversion will be allowed, which affects what they will offer.",
+            "**Letting it out instead.** If the family decides to keep the house and rent it out, check whether it's in one of the 25 of Birmingham's 69 wards covered by the council's selective licensing scheme, which started on 5 June 2023. Private landlords there need a licence, which the council says costs £700. Our [lettings service](/lettings) is opening soon.",
+            "**Older paperwork.** Buyers' solicitors will ask for the sign-off for any extension, new windows, boiler or rewiring. If the person who died kept the paperwork, it's worth finding before the house is cleared. Our guide to [FENSA certificates](/news/fensa-certificates-when-selling-a-house) explains the windows certificate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "heading": "Tax to plan for",
+      "blocks": [
+        {
+          "p": "GOV.UK says you may have to pay Capital Gains Tax if you make a profit when you sell a property that isn't your home, and it lists inherited property as an example. The gain is worked out from the home's value when it was inherited (the Inheritance Tax value, or its market value if you don't know that figure), not from what the person who died paid for it. Individuals have a £3,000 tax-free allowance, and any tax on most sales of UK property must be reported and paid within 60 days."
+        },
+        {
+          "p": "Whether the estate or the beneficiaries pay depends on who sells and when, so ask the solicitor or accountant dealing with the estate before you agree a price. This is general information, not tax advice."
+        }
+      ]
+    },
+    {
+      "id": "while-you-wait",
+      "heading": "What to do while you wait for probate",
+      "blocks": [
+        {
+          "steps": [
+            "Tell Birmingham City Council about the death, so the council tax exemption starts, and tell the home insurer the house is empty. Empty homes often have their own policy conditions.",
+            "Get a written valuation of the house at the date of death. The estate needs it for probate and for any Inheritance Tax, and it's the starting point for the sale.",
+            "Find the deeds, or check the title register with HM Land Registry. If the house was never registered, the sale takes extra steps: see [selling an unregistered property](/news/selling-an-unregistered-property).",
+            "Gather the certificates for any building work, the boiler and the windows.",
+            "Check for a valid Energy Performance Certificate. GOV.UK says you must order one before you market a home.",
+            "If several people inherit, agree the price and the route to a sale in writing before you start. Our guide to [inheriting with siblings](/guides/inheriting-with-siblings) explains how."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "with-us",
+      "heading": "Selling an inherited house with us",
+      "blocks": [
+        {
+          "p": "We give executors a written [probate valuation](/probate-valuation) free of charge, and a written valuation for the sale within 72 hours of our visit, based on recent sales near you. If you decide to sell with us, our fee is 1.2% including VAT, paid only when the sale completes, with nothing upfront. On a £235,000 sale, close to the Birmingham average, that's £2,820. You sign a 12-week sole agency agreement, and our [fees page](/fees) sets out the details."
+        },
+        {
+          "p": "If the house needs a lot of work, we'll also tell you whether our online auctions, which start around mid 2027, could suit it better: see [probate property auctions](/probate-property-auction). Call or message us on WhatsApp on 0121 815 0208, or see our [Birmingham estate agents page](/estate-agents-birmingham)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell an inherited house in Birmingham before probate is granted?",
+      "a": "You can't exchange contracts or complete until the grant of probate or letters of administration is issued. GOV.UK advises not to put property on the market until you've got probate. Some executors start marketing once the application is in and tell buyers the timing, so ask the solicitor dealing with the estate what suits yours."
+    },
+    {
+      "q": "How long does probate take?",
+      "a": "Grants took about 4.9 weeks on average after the application was submitted between July and September 2026. Applications that were stopped for more information took 13 weeks on average, against 2 weeks for those that weren't. If Inheritance Tax is owed, the estate's value must be reported first."
+    },
+    {
+      "q": "Do I pay council tax on an empty inherited house in Birmingham?",
+      "a": "Not at first. Birmingham City Council exempts the home until probate is granted and for up to 6 months after, if it stays empty and nobody else has a legal interest in it. After that the normal bill is due. The extra charge on long-term empty homes doesn't apply for up to 12 months from the grant."
+    },
+    {
+      "q": "Do I pay tax when I sell an inherited house?",
+      "a": "You may pay Capital Gains Tax if it sells for more than its value when it was inherited. Individuals have a £3,000 tax-free allowance, and tax on most UK property sales must be reported and paid within 60 days. Ask the estate's solicitor or accountant how it applies to you."
+    }
+  ],
+  "related": [
+    {
+      "title": "Probate valuation, free and in writing",
+      "href": "/probate-valuation"
+    },
+    {
+      "title": "Selling a probate property: steps for executors",
+      "href": "/guides/probate-sales-steps-for-executors"
+    },
+    {
+      "title": "Selling an inherited house with siblings",
+      "href": "/guides/inheriting-with-siblings"
+    },
+    {
+      "title": "What does an empty house cost each month?",
+      "href": "/guides/cost-of-holding-an-empty-property"
+    },
+    {
+      "title": "Capital Gains Tax when you sell an inherited home",
+      "href": "/guides/capital-gains-tax-when-you-sell"
+    },
+    {
+      "title": "Estate agents in Birmingham",
+      "href": "/estate-agents-birmingham"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Ministry of Justice: Family Court Statistics Quarterly, July to September 2026 (probate section)",
+      "url": "https://www.gov.uk/government/statistics/family-court-statistics-quarterly-july-to-september-2026/family-court-statistics-quarterly-july-to-september-2026",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "GOV.UK: Applying for probate",
+      "url": "https://www.gov.uk/applying-for-probate"
+    },
+    {
+      "name": "Birmingham City Council: Empty and unoccupied properties",
+      "url": "https://www.birmingham.gov.uk/info/20144/exemptions_and_discounts/807/empty_and_unoccupied_properties",
+      "date": "2025-03-10"
+    },
+    {
+      "name": "Birmingham City Council: Premium charges",
+      "url": "https://www.birmingham.gov.uk/info/20005/council_tax/3040/premium_charges",
+      "date": "2026-05-01"
+    },
+    {
+      "name": "Birmingham City Council: Premium charge exceptions",
+      "url": "https://www.birmingham.gov.uk/info/20005/council_tax/3040/premium_charges/2",
+      "date": "2026-05-01"
+    },
+    {
+      "name": "Birmingham City Council: City-wide Article 4 Direction relating to HMOs",
+      "url": "https://www.birmingham.gov.uk/info/20054/local_plan_documents/1933/city-wide_article_4_direction_relating_to_houses_in_multiple_occupation_hmos",
+      "date": "2025-05-16"
+    },
+    {
+      "name": "Birmingham City Council: Selective licensing",
+      "url": "https://www.birmingham.gov.uk/info/20175/private_housing/2649/selective_licensing",
+      "date": "2026-06-18"
+    },
+    {
+      "name": "ONS: Housing prices in Birmingham",
+      "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "HM Land Registry: UK House Price Index England, October 2026",
+      "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026"
+    },
+    {
+      "name": "GOV.UK: Tax when you sell property",
+      "url": "https://www.gov.uk/tax-sell-property"
+    },
+    {
+      "name": "GOV.UK: Tax when you sell property, work out your gain",
+      "url": "https://www.gov.uk/tax-sell-property/work-out-your-gain"
+    },
+    {
+      "name": "GOV.UK: Capital Gains Tax allowances",
+      "url": "https://www.gov.uk/capital-gains-tax/allowances"
+    },
+    {
+      "name": "GOV.UK: Homebuying shake-up to slash delays, cut costs and stop sales falling through",
+      "url": "https://www.gov.uk/government/news/homebuying-shake-up-to-slash-delays-cut-costs-and-stop-sales-falling-through",
+      "date": "2026-06-18"
+    },
+    {
+      "name": "GOV.UK: Energy Performance Certificates when buying or selling",
+      "url": "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"
+    }
+  ],
+  "publish_now": true
+}

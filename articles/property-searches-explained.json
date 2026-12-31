@@ -1,0 +1,170 @@
+{
+  "slug": "property-searches-explained",
+  "title": "Property searches explained: what a buyer's solicitor checks and how long it takes",
+  "seo_title": "Property searches explained",
+  "description": "The searches a buyer's solicitor orders on a home: local authority, water and drainage, environmental and coal mining. What each shows and what sellers can do.",
+  "category": "Buying",
+  "keyword": "property searches when buying a house",
+  "summary": "After an offer is accepted, the buyer's solicitor orders searches. These are enquiries to the council, the water company and other bodies about things a viewing cannot show: planning history, road adoption, drains, flood risk and old mine workings. A mortgage lender will insist on them. Here is what each one covers, and why some take longer than others.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Most purchases have three main searches: local authority, water and drainage, and environmental. In coalfield areas, including Stoke-on-Trent and much of Staffordshire and the Black Country, a coal mining search is added. The buyer pays for them, and the time they take depends mainly on the council."
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "heading": "The main searches",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Search",
+              "Who answers it",
+              "What it shows"
+            ],
+            "rows": [
+              [
+                "Local authority",
+                "The council and HM Land Registry",
+                "Planning and building control history, road adoption, conservation areas, tree preservation orders and local land charges"
+              ],
+              [
+                "Water and drainage",
+                "The water company",
+                "Whether the home is on mains water and sewer, and where public pipes run"
+              ],
+              [
+                "Environmental",
+                "A search provider using public data",
+                "Flood risk, past industrial use and possible contaminated land"
+              ],
+              [
+                "Coal mining (CON29M)",
+                "The Mining Remediation Authority",
+                "Past, present and planned mining, recorded mine entries and subsidence claims"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "heading": "Searches added when needed",
+      "blocks": [
+        {
+          "list": [
+            "Chancel repair, where an old liability to a parish church may exist.",
+            "Flood reports, when the environmental search shows a higher risk.",
+            "Brine or other mineral searches in areas where those were worked.",
+            "Planning searches on neighbouring land, when the buyer is worried about development nearby."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "heading": "How long searches take",
+      "blocks": [
+        {
+          "p": "Water and environmental searches usually come back within days. The local authority search varies from a few days to several weeks depending on the council and the time of year. HM Land Registry is moving local land charges for each council on to a national register, which gives an instant result for that part of the search."
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "heading": "Do cash buyers need searches?",
+      "blocks": [
+        {
+          "p": "A cash buyer can choose to buy without searches, because there is no lender to insist on them. It is rarely wise. Search indemnity insurance is sometimes used instead when time is very short, for example at auction, but it does not tell you what the search would have found."
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "What sellers can do",
+      "blocks": [
+        {
+          "list": [
+            "Reply to your solicitor's forms quickly, so the buyer's solicitor can raise enquiries as soon as the searches are back.",
+            "Have planning and building regulations paperwork ready for anything the local search will show.",
+            "If you are in a mining area, expect the mining search and find any past reports you hold.",
+            "For an auction sale, the searches are normally in the legal pack, paid for by the seller up front."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What searches are done when buying a house?",
+      "a": "The usual three are a local authority search, a water and drainage search and an environmental search. A coal mining search is added in coalfield areas, and others, such as chancel repair or a flood report, when needed."
+    },
+    {
+      "q": "Who pays for property searches?",
+      "a": "The buyer pays for searches on a normal sale, through their solicitor. At auction the seller usually pays for the searches in the legal pack, and the special conditions may ask the buyer to refund the cost."
+    },
+    {
+      "q": "How long do searches take?",
+      "a": "Water and environmental searches usually take a few days. Local authority searches vary by council, from a few days to several weeks."
+    }
+  ],
+  "related": [
+    {
+      "title": "Coal mining searches in Stoke-on-Trent",
+      "href": "/guides/coal-mining-searches-stoke-on-trent"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    },
+    {
+      "title": "Conveyancing costs and delays",
+      "href": "/guides/conveyancing-costs-and-delays"
+    },
+    {
+      "title": "Selling a house in a flood risk area",
+      "href": "/news/selling-a-house-in-a-flood-risk-area"
+    },
+    {
+      "title": "What is in an auction legal pack",
+      "href": "/guides/what-is-in-an-auction-legal-pack"
+    },
+    {
+      "title": "Chancel repair liability explained",
+      "href": "/news/chancel-repair-liability-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: Search for local land charges",
+      "url": "https://www.gov.uk/search-local-land-charges",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Using coal mining information",
+      "url": "https://www.gov.uk/guidance/using-coal-mining-information",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

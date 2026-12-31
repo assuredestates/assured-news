@@ -110,6 +110,15 @@ export async function crimeFor(env, place, fetchImpl) {
 }
 
 // ---------- Schools ----------
+// GCSE (key stage 4) and SATs (key stage 2) results by URN, from our copy of the DfE performance tables
+// (site-data/area/results.json): adds "x" to each school that has one, and returns the school years they are for.
+export async function withResults(env, list, fetchImpl) {
+  const res = await dataJson(env, "area/results.json", fetchImpl);
+  if (!res || !res.r) return null;
+  let n = 0;
+  for (const s of list) { const x = res.r[String(s.u)]; if (x) { s.x = x; n++; } }
+  return n ? { ks4: res.ks4 ? res.ks4.y : "", ks2: res.ks2 ? res.ks2.y : "" } : null;
+}
 export function inSectors(pc, sectors) {
   if (!sectors) return true;
   const m = String(pc || "").match(/\s(\d)[A-Z]{2}$/);
@@ -133,7 +142,8 @@ export async function schoolsFor(env, place, fetchImpl) {
   const rank = (s) => (s.t === "Independent" ? 5 : s.t === "Special" ? 6 : { S: 0, A: 1, P: 2, "16": 3, N: 4 }[s.p] ?? 7);
   const list = all.sort((a, b) => rank(a) - rank(b) || (b.pu || 0) - (a.pu || 0) || (a.n < b.n ? -1 : 1))
     .slice(0, 60).map((s) => ({ u: s.u, n: s.n, p: s.p, t: s.t, a: s.a, pu: s.pu, g: s.g, rel: s.rel, o: s.o }));
-  return { name: place.name, n: all.length, counts, schools: list };
+  const ry = await withResults(env, list, fetchImpl);
+  return Object.assign({ name: place.name, n: all.length, counts, schools: list }, ry ? { ry } : {});
 }
 
 // ---------- Air quality ----------

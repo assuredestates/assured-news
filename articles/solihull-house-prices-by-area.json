@@ -1,0 +1,210 @@
+{
+  "slug": "solihull-house-prices-by-area",
+  "title": "Solihull house prices by area: what homes sell for in 7 neighbourhoods",
+  "seo_title": "Solihull house prices by area",
+  "description": "Typical prices paid in 7 neighbourhoods in and around Solihull, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Solihull",
+  "category": "Market update",
+  "keyword": "Solihull house prices by area",
+  "summary": "House prices around Solihull vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Hockley Heath sold for £605,000, while in Chelmsley Wood and Marston Green it was £219,000. Here are typical prices paid in 7 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£365,000",
+      "label": "Typical price paid in Solihull",
+      "note": "Median, year to October 2026, B90, B91, B92, B93 and B94 postcodes"
+    },
+    {
+      "value": "£605,000",
+      "label": "Highest of the 7 areas: Hockley Heath",
+      "note": "B94"
+    },
+    {
+      "value": "£219,000",
+      "label": "Lowest of the 7 areas: Chelmsley Wood and Marston Green",
+      "note": "B37"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 7 neighbourhoods we track, the highest typical prices are in Hockley Heath, Knowle and Dorridge and Solihull town. The lowest are in Olton, Castle Bromwich and Chelmsley Wood and Marston Green."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 7 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Hockley Heath",
+                "B94",
+                "£605,000",
+                "£485,000",
+                "£505,000",
+                "69"
+              ],
+              [
+                "Knowle and Dorridge",
+                "B93",
+                "£570,000",
+                "£337,500",
+                "£490,000",
+                "215"
+              ],
+              [
+                "Solihull town",
+                "B91",
+                "£500,000",
+                "£345,500",
+                "£481,500",
+                "381"
+              ],
+              [
+                "Shirley",
+                "B90",
+                "£340,000",
+                "£319,000",
+                "£352,500",
+                "635"
+              ],
+              [
+                "Olton",
+                "B92",
+                "£312,250",
+                "£280,000",
+                "£332,000",
+                "452"
+              ],
+              [
+                "Castle Bromwich",
+                "B36",
+                "£285,000",
+                "£205,000",
+                "£308,825",
+                "211"
+              ],
+              [
+                "Chelmsley Wood and Marston Green",
+                "B37",
+                "£219,000",
+                "£194,850",
+                "£253,252",
+                "246"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Hockley Heath](/house-prices/solihull)",
+            "[Knowle and Dorridge](/estate-agents-knowle-and-dorridge)",
+            "[Solihull town](/house-prices/solihull)",
+            "[Shirley](/estate-agents-shirley)",
+            "[Olton](/estate-agents-olton)",
+            "[Castle Bromwich](/estate-agents-castle-bromwich)",
+            "[Chelmsley Wood and Marston Green](/estate-agents-chelmsley-wood)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Knowle, Dorridge, Hockley Heath and much of Solihull town have large detached houses; Chelmsley Wood and Castle Bromwich have more terraces and semis.",
+            "Villages and Green Belt. Knowle, Dorridge and Hockley Heath are surrounded by countryside and in short supply.",
+            "Transport. Solihull, Dorridge and Shirley stations have trains into Birmingham, and the M42, Birmingham Airport and the NEC are close by.",
+            "Schools. Several popular schools draw families to particular parts of Solihull."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Solihull?",
+      "a": "The typical (median) price paid was £365,000 in the year to October 2026, from 1,752 sales (B90, B91, B92, B93 and B94 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Solihull?",
+      "a": "Of the 7 neighbourhoods we track, Hockley Heath had the highest typical price at £605,000, followed by Knowle and Dorridge and Solihull town."
+    },
+    {
+      "q": "Where are the cheapest homes around Solihull?",
+      "a": "The lowest typical prices were in Chelmsley Wood and Marston Green, Castle Bromwich and Olton. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Solihull house prices",
+      "href": "/house-prices/solihull"
+    },
+    {
+      "title": "Estate agents in Solihull",
+      "href": "/estate-agents-solihull"
+    },
+    {
+      "title": "Estate agents in Shirley",
+      "href": "/estate-agents-shirley"
+    },
+    {
+      "title": "Estate agents in Knowle and Dorridge",
+      "href": "/estate-agents-knowle-and-dorridge"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Coventry house prices by area",
+      "href": "/news/coventry-house-prices-by-area"
+    },
+    {
+      "title": "Birmingham house prices by area",
+      "href": "/news/birmingham-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "selling-a-house-with-asbestos",
+  "title": "Selling a house with asbestos: what sellers should know and tell buyers",
+  "seo_title": "Selling a house with asbestos",
+  "description": "How asbestos affects selling an older home: where it is often found, whether to remove it, what to tell buyers, and how surveys and lenders treat it.",
+  "category": "Selling",
+  "keyword": "selling a house with asbestos",
+  "summary": "Many homes built or refurbished before 2000 contain some asbestos, often in textured ceilings, old floor tiles, garage roofs or pipe lagging. It does not stop a sale. Buyers mainly want to know where it is, what condition it is in, and whether any has been removed safely.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can sell a house with asbestos. Tell buyers what you know, share any survey or removal paperwork, and don't disturb it yourself. Asbestos in good condition and left alone is often lower risk than removing it badly."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "heading": "Where it is often found",
+      "blocks": [
+        {
+          "list": [
+            "Textured ceiling coatings such as Artex.",
+            "Old vinyl floor tiles and their adhesive.",
+            "Cement garage roofs, sheds, soffits and gutters.",
+            "Pipe lagging, old boilers and flues.",
+            "Panels behind fireplaces and in airing cupboards."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your options",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "When it suits"
+            ],
+            "rows": [
+              [
+                "Leave it and declare it",
+                "Material is in good condition and won't be disturbed"
+              ],
+              [
+                "Get an asbestos survey",
+                "You are not sure what you have and want to reassure buyers"
+              ],
+              [
+                "Have it removed by a licensed contractor",
+                "It is damaged, or the buyer plans works that would disturb it"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "What buyers and lenders do",
+      "blocks": [
+        {
+          "p": "Surveyors often note possible asbestos in older homes and recommend further checks. That is common and does not usually stop a mortgage. Paperwork from a survey or safe removal helps buyers decide quickly."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to tell buyers about asbestos?",
+      "a": "If you know about it, say so when asked and share any reports. Hiding a known issue can lead to a claim after completion."
+    },
+    {
+      "q": "Can you get a mortgage on a house with asbestos?",
+      "a": "Usually, yes. Lenders may want more information if it is damaged or extensive."
+    },
+    {
+      "q": "Should I remove asbestos before selling?",
+      "a": "Not always. Asbestos in good condition is often left in place. If it is damaged, use a licensed contractor where the law requires one."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Selling a property that needs refurbishment",
+      "href": "/guides/selling-a-property-that-needs-refurbishment"
+    },
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Selling a house with damp",
+      "href": "/news/selling-a-house-with-damp"
+    },
+    {
+      "title": "Selling a non-standard construction house",
+      "href": "/news/selling-a-non-standard-construction-house"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Health and Safety Executive: Asbestos",
+      "url": "https://www.hse.gov.uk/asbestos/",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

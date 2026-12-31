@@ -1,0 +1,129 @@
+{
+  "slug": "selling-a-house-with-a-shared-driveway",
+  "title": "Selling a house with a shared driveway or right of way: what buyers and lenders check",
+  "seo_title": "Selling a house with a shared driveway",
+  "description": "How shared driveways, rights of way and shared access affect a sale: what the title deeds should say, maintenance agreements, disputes, and what to tell buyers.",
+  "category": "Selling",
+  "keyword": "selling a house with a shared driveway",
+  "summary": "Shared drives, back alleys and rights of way are common on Midlands terraces and semis. Buyers' solicitors will want to see that the right to use them is written into the title, and who pays for upkeep. Most cases are routine, but gaps or disputes can slow a sale. Here is what to check first.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Check your title deeds and plan with your solicitor before you market. If your right to use a shared drive or path is written down, the sale is usually straightforward. If it is not, there are standard fixes, such as a statutory declaration or indemnity insurance."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "What buyers' solicitors check",
+      "blocks": [
+        {
+          "list": [
+            "That the title gives a right of way over the shared area, and to whom.",
+            "Who owns the shared drive or path.",
+            "Who is responsible for repairs and how costs are shared.",
+            "Whether anyone else has rights over your land, such as a neighbour's access.",
+            "Any disputes or complaints, which you must declare on the property information form."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixes",
+      "heading": "If something is missing",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Problem",
+              "Usual fix"
+            ],
+            "rows": [
+              [
+                "Right of way used for years but not written down",
+                "A statutory declaration of use, or indemnity insurance"
+              ],
+              [
+                "No maintenance agreement",
+                "A simple written agreement with the neighbours"
+              ],
+              [
+                "Unclear boundaries",
+                "A plan agreed with neighbours, or a surveyor's report"
+              ],
+              [
+                "An ongoing dispute",
+                "Try to resolve it before marketing, and declare it honestly"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a shared driveway affect house value?",
+      "a": "It can a little, depending on how it is used and whether rights and upkeep are clear. Clear paperwork reduces any effect."
+    },
+    {
+      "q": "Do I have to declare a neighbour dispute when selling?",
+      "a": "Yes. The property information form asks about disputes and complaints. Not declaring one can lead to a claim after completion."
+    },
+    {
+      "q": "What if my right of way isn't in the deeds?",
+      "a": "Your solicitor may suggest a statutory declaration about long use, or indemnity insurance. Speak to them before contacting neighbours or the Land Registry."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Selling part of your garden",
+      "href": "/news/selling-part-of-your-garden-building-plot"
+    },
+    {
+      "title": "Selling a house on an unadopted road",
+      "href": "/news/selling-a-house-on-an-unadopted-road"
+    },
+    {
+      "title": "Rights of way and easements when selling",
+      "href": "/news/rights-of-way-and-easements-when-selling"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

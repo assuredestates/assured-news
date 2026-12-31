@@ -64,7 +64,34 @@ export const TOWNS = {
   "worcester": ["Worcester", "Worcester South", "Worcester", "WR1"],
   "shrewsbury": ["Shrewsbury", "Shropshire", "Shrewsbury", "SY1"],
   "telford": ["Telford", "Shropshire", "Telford", "TF3"],
+  // Added 24 December 2026 with the 22 new town pages. The fifth field marks towns that show the free figures only
+  // (housing benefit rates): how quickly homes let and room rents cost data credits, so they are looked up for these
+  // towns only when "ltpaid" is in AD_ON. Whitchurch's centre is in Shropshire, a mile or two from South Cheshire.
+  "leek": ["Leek", "Staffordshire North", "Leek", "ST13", 1],
+  "stone": ["Stone", "Mid Staffs", "Stone", "ST15", 1],
+  "rugeley": ["Rugeley", "Mid Staffs", "Rugeley", "WS15", 1],
+  "uttoxeter": ["Uttoxeter", "Eastern Staffordshire", "Uttoxeter", "ST14", 1],
+  "sutton-coldfield": ["Sutton Coldfield", "Birmingham", "Sutton Coldfield", "B72", 1],
+  "stourbridge": ["Stourbridge", "Black Country", "Stourbridge", "DY8", 1],
+  "halesowen": ["Halesowen", "Black Country", "Halesowen", "B63", 1],
+  "warwick": ["Warwick", "Warwickshire South", "Warwick", "CV34", 1],
+  "stratford-upon-avon": ["Stratford-upon-Avon", "Warwickshire South", "Stratford-upon-Avon", "CV37", 1],
+  "kenilworth": ["Kenilworth", "Warwickshire South", "Kenilworth", "CV8", 1],
+  "bedworth": ["Bedworth", "Coventry", "Bedworth", "CV12", 1],
+  "kidderminster": ["Kidderminster", "Worcester North", "Kidderminster", "DY10", 1],
+  "redditch": ["Redditch", "Worcester North", "Redditch", "B97", 1],
+  "bromsgrove": ["Bromsgrove", "Worcester North", "Bromsgrove", "B61", 1],
+  "malvern": ["Malvern", "Worcester South", "Malvern", "WR14", 1],
+  "evesham": ["Evesham", "Worcester South", "Evesham", "WR11", 1],
+  "droitwich-spa": ["Droitwich Spa", "Worcester South", "Droitwich", "WR9", 1],
+  "oswestry": ["Oswestry", "Shropshire", "Oswestry", "SY11", 1],
+  "bridgnorth": ["Bridgnorth", "Shropshire", "Bridgnorth", "WV16", 1],
+  "ludlow": ["Ludlow", "Shropshire", "Ludlow", "SY8", 1],
+  "market-drayton": ["Market Drayton", "Shropshire", "Market Drayton", "TF9", 1],
+  "whitchurch": ["Whitchurch", "Shropshire", "Whitchurch", "SY13", 1],
 };
+// Towns marked free-only stay free until "ltpaid" is switched on.
+const paidOk = (env, t) => !t[4] || String(env.AD_ON || "").split(",").map((x) => x.trim()).includes("ltpaid");
 
 export function lhaAll() {
   return { year: LHA_YEAR, since: LHA_FROZEN_SINCE, groups: LHA_GROUPS.map(([county, areas]) => ({ county, areas: areas.map((a) => ({ name: a, r: LHA[a] })) })) };
@@ -97,7 +124,7 @@ export async function ltTown(env, slug, fetchImpl, wantAll) {
   const out = await ltTownBase(env, slug, fetchImpl);
   if (!out) return out;
   const on = String(env.AD_ON || "").split(",").map((x) => x.trim());
-  if (!on.includes("rooms") && !wantAll) return out;
+  if ((!on.includes("rooms") && !wantAll) || !paidOk(env, TOWNS[slug])) return out;
   const r = await roomsFor(env, TOWNS[slug][3], fetchImpl);
   if (r && !r.none) out.rooms = r;
   return out;
@@ -109,7 +136,7 @@ async function ltTownBase(env, slug, fetchImpl) {
   const key = "lt:dem:" + slug;
   const rec = await kvGet(env, key);
   if (isFresh(rec, KEEP)) { if (rec.v && !rec.v.none) out.demand = rec.v; return out; }
-  if (!env.PROPERTYDATA_KEY) return out;
+  if (!env.PROPERTYDATA_KEY || !paidOk(env, t)) return out;
   for (const ask of ["town=" + encodeURIComponent(t[2]), "postcode=" + encodeURIComponent(t[3])]) {
     if (!(await spendDay(env, "lt", "LT_DAY", 2))) { if (rec && rec.v && !rec.v.none) out.demand = rec.v; return out; }
     const j = await pdGet(env, "demand-rent?" + ask, fetchImpl);

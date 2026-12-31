@@ -1,0 +1,150 @@
+{
+  "slug": "property-boundaries-when-selling",
+  "title": "Property boundaries when selling: who owns the fence and what buyers will ask",
+  "seo_title": "Property boundaries when selling a house",
+  "description": "How boundaries work when you sell a home: what the title plan shows, who is responsible for fences, how to handle a boundary disagreement and what to disclose.",
+  "category": "Selling",
+  "keyword": "property boundaries when selling",
+  "summary": "Buyers and their solicitors always ask about boundaries: where they are, who looks after which fence and whether there has been any disagreement. GOV.UK says there is usually no record of the exact boundary between two properties, or of who owns the hedge, wall or fence. Here is what you can check and what to tell buyers.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Your title plan shows the general position of the boundaries, not the exact line. Check it against what is on the ground, gather anything that shows who maintains each side, and be open about any disagreement with a neighbour."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "heading": "What the title plan shows",
+      "blocks": [
+        {
+          "p": "You can download the title plan and register for a registered property from HM Land Registry. Most title plans do not show exact boundaries, and you usually do not need the exact line recorded anywhere. If you think there is a mistake on the plan, you can apply to have it corrected."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": "Who owns which fence?",
+      "blocks": [
+        {
+          "p": "There is no general rule that you own the fence on one particular side. Sometimes the deeds say who is responsible, often with a T mark on a plan. Where they are silent, sellers usually explain what has happened in practice, for example who last replaced each fence."
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "heading": "What you will be asked",
+      "blocks": [
+        {
+          "list": [
+            "Which boundaries you maintain or treat as yours.",
+            "Whether any boundary has been moved.",
+            "Whether you have had a disagreement with a neighbour about a boundary.",
+            "Whether any part of the property sits outside the title plan, such as a strip of garden."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "heading": "If something does not match",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Situation",
+              "Usual way forward"
+            ],
+            "rows": [
+              [
+                "Fence is slightly off the plan line",
+                "Often nothing: plans show general boundaries only"
+              ],
+              [
+                "You and the neighbour want it recorded",
+                "A boundary agreement, which can be noted on both titles"
+              ],
+              [
+                "You need the exact line fixed",
+                "An application for a determined boundary, with a surveyor's plan"
+              ],
+              [
+                "Active disagreement",
+                "Tell your solicitor and the buyer early; try to settle it before selling"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the title plan show my exact boundary?",
+      "a": "Usually not. Most title plans show general boundaries only. The exact line is not normally recorded unless a determined boundary or a boundary agreement has been registered."
+    },
+    {
+      "q": "Which fence am I responsible for?",
+      "a": "There is no fixed rule about left or right. Check your deeds for any mention or a T mark on a plan. If they are silent, explain what has happened in practice."
+    },
+    {
+      "q": "Do I have to tell a buyer about a boundary dispute?",
+      "a": "Yes. The property information form asks about disagreements with neighbours, and giving a wrong answer can lead to a claim after the sale."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Selling a house with a shared driveway",
+      "href": "/news/selling-a-house-with-a-shared-driveway"
+    },
+    {
+      "title": "Fixtures and fittings form explained",
+      "href": "/news/fixtures-and-fittings-form-explained"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Selling an unregistered property",
+      "href": "/news/selling-an-unregistered-property"
+    },
+    {
+      "title": "Tree preservation orders when buying or selling",
+      "href": "/news/tree-preservation-orders-when-buying-or-selling"
+    },
+    {
+      "title": "Title register and title plan explained",
+      "href": "/news/title-register-and-title-plan-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Your property boundaries",
+      "url": "https://www.gov.uk/your-property-boundaries",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Get information about property and land",
+      "url": "https://www.gov.uk/get-information-about-property-and-land",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

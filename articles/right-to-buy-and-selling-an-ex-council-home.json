@@ -1,0 +1,114 @@
+{
+  "slug": "right-to-buy-and-selling-an-ex-council-home",
+  "title": "Right to Buy in the West Midlands: buying your council home and selling it later",
+  "seo_title": "Right to Buy: buying and selling an ex-council home",
+  "description": "Right to Buy explained for West Midlands and Staffordshire tenants: discounts, the £26,000 cap, repaying the discount if you sell, first refusal and the changes coming.",
+  "category": "Buying",
+  "keyword": "right to buy selling ex council house",
+  "summary": "Right to Buy lets most council tenants in England buy their home at a discount. In the West Midlands region the discount is capped at £26,000. If you sell within five years you pay some of it back, and for ten years the council gets first refusal. Bigger changes are going through Parliament. Here is how it works now, what's planned, and how selling an ex-council home works.",
+  "key_facts": [
+    {"value": "£26,000", "label": "Maximum Right to Buy discount, West Midlands region", "note": "Since 21 November 2024"},
+    {"value": "3 years", "label": "Public sector tenancy needed to apply now", "note": "Planned to rise to 10 years"},
+    {"value": "5 years", "label": "Period you may repay the discount if you sell", "note": "Planned to rise to 10 years"},
+    {"value": "10 years", "label": "Former landlord's right of first refusal", "note": "Planned to become permanent"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "If you are a secure council tenant and have had a public sector landlord for at least three years, you can usually apply to buy your home at a discount. In the West Midlands region, which includes Birmingham, the Black Country, Coventry, Solihull, Staffordshire and Stoke-on-Trent, the discount is capped at £26,000, or 70% of the value if that is lower."},
+        {"p": "If you sell within five years, you repay some or all of the discount. If you sell within ten years, you must first offer the home to your old landlord or another social landlord in the area."},
+        {"note": "The government's Social Housing Bill would raise the qualifying period to 10 years, cut discounts to between 5% and 15% of the value (still capped), and extend the repayment period. As of December 2026 the Bill has not become law. Applications made before it does are dealt with under the current rules.", "title": "Changes are coming"}
+      ]
+    },
+    {
+      "id": "discount",
+      "heading": "How the discount works now",
+      "blocks": [
+        {"table": {
+          "head": ["Home type", "Starting discount (3 to 5 years as a tenant)", "Then", "Cap"],
+          "rows": [
+            ["House", "35%", "+1% for each extra year", "70% of value or £26,000 in the West Midlands, whichever is lower"],
+            ["Flat", "50%", "+2% for each extra year", "70% of value or £26,000 in the West Midlands, whichever is lower"]
+          ]
+        }},
+        {"p": "With average West Midlands prices well above £26,000, most buyers here will hit the cash cap. The discount can be lower if your landlord has spent money building or maintaining the home in the last 30 years."}
+      ]
+    },
+    {
+      "id": "buying-steps",
+      "heading": "Buying your council home, step by step",
+      "blocks": [
+        {"steps": [
+          "**Send the RTB1 application form to your landlord.** They have 4 weeks to say yes or no (8 weeks if they have been your landlord for less than 3 years).",
+          "**Receive the offer.** Within 8 weeks for a freehold house or 12 weeks for a leasehold flat. It shows the price, discount, and for flats, estimated service charges for five years.",
+          "**Decide within 12 weeks.** If you think the value is too high, ask in writing within 3 months for an independent valuation by the district valuer.",
+          "**Arrange a mortgage and a solicitor.** Speak to a mortgage adviser; we don't give mortgage advice.",
+          "**Complete the purchase.** You become the owner. For flats, you become a leaseholder and still pay service charges."
+        ]}
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "Selling a Right to Buy home",
+      "blocks": [
+        {"table": {
+          "head": ["When you sell", "Discount to repay (current rules)"],
+          "rows": [
+            ["Within year 1", "100%"],
+            ["Year 2", "80%"],
+            ["Year 3", "60%"],
+            ["Year 4", "40%"],
+            ["Year 5", "20%"],
+            ["After 5 years", "Nothing"]
+          ]
+        }},
+        {"p": "The repayment is a percentage of the home's value when you sell, not of the original discount amount. GOV.UK gives this example: a home worth £100,000 bought with a 40% discount, sold after 18 months for £120,000. 40% of £120,000 is £48,000, and in year two you repay 80% of that, £38,400."},
+        {"list": [
+          "**First refusal for 10 years.** You must first offer the home to your former landlord or another local social landlord at full market price. If they don't agree to buy within 8 weeks, you can sell to anyone.",
+          "**Family transfers.** You may not have to repay the discount if you transfer the home to a family member, but agree it with your landlord first.",
+          "**Rural homes.** In national parks, Areas of Outstanding Natural Beauty or designated rural areas, your landlord may limit who you can sell to."
+        ]}
+      ]
+    },
+    {
+      "id": "buying-ex-council",
+      "heading": "Buying an ex-council home on the open market",
+      "blocks": [
+        {"list": [
+          "**Houses.** Many ex-council houses across Stoke-on-Trent, Birmingham, Walsall and Wolverhampton are solidly built and good value. Check for non-traditional construction such as concrete or steel frames, which some lenders won't lend on.",
+          "**Flats.** Check the lease length, service charges and any planned major works. The council may still be the freeholder and can bill leaseholders for repairs.",
+          "**Resale restrictions.** Ask the seller's solicitor whether any repayment or first refusal still applies."
+        ]}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Selling with us",
+      "blocks": [
+        {"p": "We sell ex-council homes across Staffordshire and the West Midlands. Our fee is 1.2% including VAT, only when you sell, with nothing upfront: £2,400 on a £200,000 sale. Sellers sign a 12-week sole agency agreement, with two weeks' notice after it and a £360 withdrawal fee if they take the home off the market during the 12 weeks. We value within 72 hours of your request. See [our fees](/fees)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "What is the maximum Right to Buy discount in the West Midlands?", "a": "£26,000, or 70% of the home's value if that is lower, for applications made since 21 November 2024."},
+    {"q": "Do I have to pay back my Right to Buy discount if I sell?", "a": "Under the current rules, yes, if you sell within five years: all of it in the first year, then 80%, 60%, 40% and 20%. The planned changes would extend this to ten years."},
+    {"q": "Can I sell my ex-council house to anyone?", "a": "Within ten years of buying, you must first offer it to your former landlord or another social landlord. If they don't agree to buy within 8 weeks, you can sell on the open market."},
+    {"q": "Has the 10-year Right to Buy rule started?", "a": "Not as of December 2026. It is part of the Social Housing Bill, which still has to finish its passage through Parliament."}
+  ],
+  "related": [
+    {"title": "First-time buyer guide", "href": "/guides/first-time-buyer-guide"},
+    {"title": "Leasehold flats: extra checks", "href": "/guides/leasehold-flats-extra-checks"},
+    {"title": "Cheapest places to buy in Staffordshire and the Midlands", "href": "/news/cheapest-places-to-buy-a-house-midlands"},
+    {"title": "Estate agents in Stoke-on-Trent", "href": "/estate-agents-stoke-on-trent"},
+    {"title": "Estate agents in Birmingham", "href": "/estate-agents-birmingham"},
+    {"title": "Our fees", "href": "/fees"}
+  ],
+  "sources": [
+    {"name": "GOV.UK: Right to Buy, buying your council home", "url": "https://www.gov.uk/right-to-buy-buying-your-council-home"},
+    {"name": "GOV.UK: Right to Buy reforms, information for tenants", "url": "https://www.gov.uk/government/publications/right-to-buy-reforms-information-for-tenants/right-to-buy-reforms-information-for-tenants", "date": "2026-11-03"},
+    {"name": "UK Parliament: Social Housing Bill", "url": "https://bills.parliament.uk/bills/4126"}
+  ],
+  "publish_now": true
+}

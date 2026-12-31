@@ -1,0 +1,228 @@
+{
+  "slug": "walsall-house-prices-by-area",
+  "title": "Walsall house prices by area: what homes sell for in 9 neighbourhoods",
+  "seo_title": "Walsall house prices by area",
+  "description": "Typical prices paid in 9 neighbourhoods in and around Walsall, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Walsall",
+  "category": "Market update",
+  "keyword": "Walsall house prices by area",
+  "summary": "House prices around Walsall vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Walsall south sold for £322,500, while in Walsall west it was £171,000. Here are typical prices paid in 9 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£210,000",
+      "label": "Typical price paid in Walsall",
+      "note": "Median, year to October 2026, WS1, WS2, WS3, WS4 and WS5 postcodes"
+    },
+    {
+      "value": "£322,500",
+      "label": "Highest of the 9 areas: Walsall south",
+      "note": "WS5"
+    },
+    {
+      "value": "£171,000",
+      "label": "Lowest of the 9 areas: Walsall west",
+      "note": "WS2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 9 neighbourhoods we track, the highest typical prices are in Walsall south, Aldridge and Rushall. The lowest are in Bloxwich and Pelsall, Walsall town centre and Walsall west."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 9 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Walsall south",
+                "WS5",
+                "£322,500",
+                "£230,000",
+                "£270,000",
+                "156"
+              ],
+              [
+                "Aldridge",
+                "WS9",
+                "£291,250",
+                "£240,000",
+                "£303,000",
+                "272"
+              ],
+              [
+                "Rushall",
+                "WS4",
+                "£226,062",
+                "£200,000",
+                "£231,000",
+                "174"
+              ],
+              [
+                "Willenhall",
+                "WV12 and WV13",
+                "£220,000",
+                "£185,000",
+                "£225,000",
+                "331"
+              ],
+              [
+                "Darlaston and Wednesbury",
+                "WS10",
+                "£220,000",
+                "£200,000",
+                "£230,000",
+                "270"
+              ],
+              [
+                "Brownhills",
+                "WS8",
+                "£215,000",
+                "£204,000",
+                "£216,500",
+                "145"
+              ],
+              [
+                "Bloxwich and Pelsall",
+                "WS3",
+                "£207,750",
+                "£188,750",
+                "£208,000",
+                "396"
+              ],
+              [
+                "Walsall town centre",
+                "WS1",
+                "£175,000",
+                "£165,000",
+                "£253,500",
+                "127"
+              ],
+              [
+                "Walsall west",
+                "WS2",
+                "£171,000",
+                "£162,500",
+                "£193,000",
+                "184"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Walsall south](/house-prices/walsall)",
+            "[Aldridge](/estate-agents-aldridge)",
+            "[Rushall](/house-prices/walsall)",
+            "[Willenhall](/estate-agents-willenhall)",
+            "[Darlaston and Wednesbury](/estate-agents-darlaston)",
+            "[Brownhills](/estate-agents-brownhills)",
+            "[Bloxwich and Pelsall](/estate-agents-bloxwich)",
+            "[Walsall town centre](/house-prices/walsall)",
+            "[Walsall west](/house-prices/walsall)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Aldridge and the Walsall south side have more detached and semi-detached houses; the town centre, Darlaston and Willenhall have more terraces.",
+            "Space and green land. Aldridge, Pelsall and Brownhills sit next to commons, country parks and the Green Belt, which buyers pay more for.",
+            "Transport. Walsall and Bloxwich are on the Chase Line, and junctions 7 to 10 of the M6 run along the borough's western and southern edges.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Walsall?",
+      "a": "The typical (median) price paid was £210,000 in the year to October 2026, from 1,037 sales (WS1, WS2, WS3, WS4 and WS5 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Walsall?",
+      "a": "Of the 9 neighbourhoods we track, Walsall south had the highest typical price at £322,500, followed by Aldridge and Rushall."
+    },
+    {
+      "q": "Where are the cheapest homes around Walsall?",
+      "a": "The lowest typical prices were in Walsall west, Walsall town centre and Bloxwich and Pelsall. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Walsall house prices",
+      "href": "/house-prices/walsall"
+    },
+    {
+      "title": "Estate agents in Walsall",
+      "href": "/estate-agents-walsall"
+    },
+    {
+      "title": "Estate agents in Aldridge",
+      "href": "/estate-agents-aldridge"
+    },
+    {
+      "title": "Estate agents in Bloxwich and Pelsall",
+      "href": "/estate-agents-bloxwich"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Wolverhampton house prices by area",
+      "href": "/news/wolverhampton-house-prices-by-area"
+    },
+    {
+      "title": "Lichfield and Tamworth house prices by area",
+      "href": "/news/lichfield-and-tamworth-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

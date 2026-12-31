@@ -1,0 +1,137 @@
+{
+  "slug": "gazumping-and-gazundering-explained",
+  "title": "Gazumping and gazundering: what they are and how to protect yourself",
+  "seo_title": "Gazumping and gazundering explained",
+  "description": "What gazumping and gazundering mean, why they are legal in England until exchange, and the practical steps buyers and sellers can take to avoid them.",
+  "category": "Buying",
+  "keyword": "gazumping and gazundering",
+  "summary": "In England an accepted offer is not legally binding until contracts are exchanged. Until then a seller can accept a higher offer (gazumping) and a buyer can cut their offer at the last minute (gazundering). Both are legal, both are stressful, and both are easier to avoid than to fix. Here is how they happen and what you can do.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Gazumping is when a seller accepts an offer, then accepts a higher one from someone else before exchange. Gazundering is the reverse: a buyer lowers their offer just before exchange, knowing the seller may struggle to walk away."
+        },
+        {
+          "p": "Neither is illegal in England, because the sale only becomes binding at exchange of contracts. The best protection is a quick, well-prepared sale and clear agreements early on."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why it happens",
+      "blocks": [
+        {
+          "list": [
+            "Rising prices or a second buyer appearing after the sale is agreed.",
+            "A long gap between offer and exchange, often caused by slow searches, mortgages or chains.",
+            "A survey that finds a problem, which a buyer may use, fairly or not, to renegotiate.",
+            "A seller or buyer who has already committed to their next move and feels under pressure."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "heading": "If you are buying",
+      "blocks": [
+        {
+          "list": [
+            "Ask the seller to take the home off the market once your offer is accepted, and get that in writing from the agent.",
+            "Have your mortgage agreement in principle, proof of deposit and solicitor ready before you offer.",
+            "Book your survey and searches straight away.",
+            "Ask whether the seller will sign a reservation agreement or lock-out agreement, where both sides commit for an agreed period.",
+            "Keep in touch with the agent so you hear early if anything changes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "heading": "If you are selling",
+      "blocks": [
+        {
+          "list": [
+            "Check the buyer's position before you accept: mortgage, deposit, chain and timescales.",
+            "Get your paperwork ready before marketing, so your solicitor can send the contract pack quickly.",
+            "If a survey finds something, ask for the report or a quote before agreeing any reduction.",
+            "Agree a target exchange date early and keep both solicitors to it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "heading": "What the agent must do",
+      "blocks": [
+        {
+          "p": "Estate agents must pass on every offer to the seller in writing, promptly, until contracts are exchanged, unless the seller has told them in writing not to pass on certain offers. That is a legal duty, so a later offer reaching the seller is not wrong in itself. What the seller does with it is their choice."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is gazumping illegal?",
+      "a": "No. In England an offer is not legally binding until contracts are exchanged, so a seller can accept a higher offer before then. It is legal but can be avoided with clear agreements and a quick process."
+    },
+    {
+      "q": "What is gazundering?",
+      "a": "Gazundering is when a buyer lowers their offer just before exchange of contracts. It is also legal before exchange. Sellers can reduce the risk by checking the buyer's position early and keeping the sale moving."
+    },
+    {
+      "q": "How do I stop being gazumped?",
+      "a": "Ask for the home to be taken off the market, get your finance and solicitor ready, move quickly on surveys and searches, and consider a reservation or lock-out agreement."
+    }
+  ],
+  "related": [
+    {
+      "title": "Handling offers",
+      "href": "/guides/handling-offers"
+    },
+    {
+      "title": "Reservation agreements explained",
+      "href": "/guides/reservation-agreement-explained"
+    },
+    {
+      "title": "How to make an offer on a house",
+      "href": "/news/how-to-make-an-offer-on-a-house"
+    },
+    {
+      "title": "Exchange and completion explained",
+      "href": "/guides/exchange-and-completion-explained"
+    },
+    {
+      "title": "Offers over, OIRO and guide price explained",
+      "href": "/news/offers-over-oiro-and-guide-price-explained"
+    },
+    {
+      "title": "Buyer wants a price reduction after survey",
+      "href": "/news/buyer-wants-price-reduction-after-survey"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

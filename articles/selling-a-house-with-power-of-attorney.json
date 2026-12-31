@@ -1,0 +1,152 @@
+{
+  "slug": "selling-a-house-with-power-of-attorney",
+  "title": "Selling a house with power of attorney: what attorneys need to know",
+  "seo_title": "Selling a house with power of attorney",
+  "description": "How to sell a home on someone's behalf using a lasting power of attorney: what the attorney can do, the paperwork buyers' solicitors ask for, and deputyship.",
+  "category": "Selling",
+  "keyword": "selling a house with power of attorney",
+  "summary": "If a parent or relative can no longer manage their affairs, you may need to sell their home for them. A registered lasting power of attorney for property and financial affairs lets an attorney do that. The sale itself works the same way; the difference is the paperwork and the duty to act in the owner's interests.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You need a property and financial affairs lasting power of attorney that is registered with the Office of the Public Guardian. With it, you can instruct an agent and a solicitor and sign the sale documents on the owner's behalf."
+        }
+      ]
+    },
+    {
+      "id": "can",
+      "heading": "What an attorney can do",
+      "blocks": [
+        {
+          "p": "GOV.UK says a property and financial affairs attorney makes, or helps the donor make, decisions about things like property and investments. You can act while the donor still has mental capacity only if the LPA says you can and they give permission. Otherwise you act once they no longer have capacity."
+        }
+      ]
+    },
+    {
+      "id": "duties",
+      "heading": "Your duties when selling",
+      "blocks": [
+        {
+          "list": [
+            "Act in the donor's best interests, and involve them in the decision as far as they are able.",
+            "Discuss where the donor will live with their health and welfare attorney, if they have one.",
+            "Keep the sale money separate from your own.",
+            "Follow any instructions or restrictions written in the LPA.",
+            "Sell at a proper market price and keep records of the valuations and offers."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "What the solicitor will ask for",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Item",
+              "Why"
+            ],
+            "rows": [
+              [
+                "The registered LPA, or an access code or certified copy",
+                "To prove you can act"
+              ],
+              [
+                "ID for each attorney and the donor",
+                "Anti-money laundering checks"
+              ],
+              [
+                "Whether attorneys act jointly or separately",
+                "It decides who must sign"
+              ],
+              [
+                "Title documents for the home",
+                "As with any sale"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-lpa",
+      "heading": "If there is no power of attorney",
+      "blocks": [
+        {
+          "p": "If the owner has lost mental capacity and no LPA was made, nobody can simply sell for them. A relative usually has to apply to the Court of Protection to become a deputy, which takes time. If the home is jointly owned and one owner has lost capacity, there is a separate process: speak to a solicitor early."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell my mother's house with power of attorney?",
+      "a": "Yes, if you hold a registered lasting power of attorney for property and financial affairs and the sale is in her best interests. Any restrictions in the LPA must be followed."
+    },
+    {
+      "q": "Can a health and welfare attorney sell a house?",
+      "a": "No. Selling property needs a property and financial affairs LPA. The two attorneys should talk to each other about where the donor will live."
+    },
+    {
+      "q": "What if there is no power of attorney and the owner has lost capacity?",
+      "a": "Someone usually needs to apply to the Court of Protection to be appointed as a deputy before the home can be sold."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling an inherited property",
+      "href": "/guides/selling-an-inherited-property"
+    },
+    {
+      "title": "Downsizing your home",
+      "href": "/news/downsizing-your-home"
+    },
+    {
+      "title": "How to sell your house step by step",
+      "href": "/guides/how-to-sell-your-house-step-by-step"
+    },
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Joint tenants or tenants in common?",
+      "href": "/news/joint-tenants-or-tenants-in-common"
+    },
+    {
+      "title": "Selling a house to a family member: what to know",
+      "href": "/news/selling-a-house-to-a-family-member"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Manage a lasting power of attorney",
+      "url": "https://www.gov.uk/lasting-power-attorney-duties",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Deputies: make decisions for someone who lacks capacity",
+      "url": "https://www.gov.uk/become-deputy",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Joint property ownership: selling when an owner has lost mental capacity",
+      "url": "https://www.gov.uk/joint-property-ownership/selling-when-an-owner-has-lost-mental-capacity",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

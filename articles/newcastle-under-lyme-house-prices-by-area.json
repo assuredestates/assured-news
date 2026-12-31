@@ -1,0 +1,232 @@
+{
+  "slug": "newcastle-under-lyme-house-prices-by-area",
+  "title": "Newcastle-under-Lyme house prices by area: what homes sell for in 11 neighbourhoods",
+  "seo_title": "Newcastle-under-Lyme house prices by area",
+  "description": "Typical prices paid in 11 neighbourhoods in and around Newcastle-under-Lyme, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Newcastle-under-Lyme",
+  "category": "Market update",
+  "keyword": "Newcastle-under-Lyme house prices by area",
+  "summary": "House prices around Newcastle-under-Lyme vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Keele and Baldwins Gate sold for £433,000, while in Silverdale and Knutton it was £165,000. Here are typical prices paid in 11 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£195,000",
+      "label": "Typical price paid in Newcastle-under-Lyme",
+      "note": "Median, year to October 2026, ST5 postcode district"
+    },
+    {
+      "value": "£433,000",
+      "label": "Highest of the 11 areas: Keele and Baldwins Gate",
+      "note": "ST5 5"
+    },
+    {
+      "value": "£165,000",
+      "label": "Lowest of the 11 areas: Silverdale and Knutton",
+      "note": "ST5 6"
+    },
+    {
+      "value": "850",
+      "label": "Homes sold in the year",
+      "note": "ST5 postcode district"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 11 neighbourhoods we track, the highest typical prices are in Keele and Baldwins Gate, Clayton and Madeley and Betley. The lowest are in Chesterton, Wolstanton and Silverdale and Knutton."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 11 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Keele and Baldwins Gate",
+                "ST5 5",
+                "£433,000",
+                "£273,000",
+                "£305,000",
+                "29"
+              ],
+              [
+                "Clayton",
+                "ST5 3",
+                "£265,000",
+                "£185,000",
+                "£250,000",
+                "101"
+              ],
+              [
+                "Madeley and Betley",
+                "CW3 9",
+                "£252,500",
+                "£191,250",
+                "£205,000",
+                "76"
+              ],
+              [
+                "Seabridge and Westbury Park",
+                "ST5 4",
+                "£240,000",
+                "£158,000",
+                "£190,000",
+                "81"
+              ],
+              [
+                "Westlands and Thistleberry",
+                "ST5 2",
+                "£230,000",
+                "£156,000",
+                "£230,000",
+                "84"
+              ],
+              [
+                "Audley and Bignall End",
+                "ST7 8",
+                "£198,500",
+                "£148,000",
+                "£210,000",
+                "82"
+              ],
+              [
+                "Cross Heath",
+                "ST5 9",
+                "£195,000",
+                "£131,500",
+                "£210,000",
+                "84"
+              ],
+              [
+                "Kidsgrove and Talke",
+                "ST7 1 and ST7 4",
+                "£190,000",
+                "£139,000",
+                "£178,000",
+                "278"
+              ],
+              [
+                "Chesterton",
+                "ST5 7",
+                "£185,000",
+                "£120,000",
+                "£163,500",
+                "99"
+              ],
+              [
+                "Wolstanton",
+                "ST5 0 and ST5 8",
+                "£180,000",
+                "£140,000",
+                "£202,000",
+                "245"
+              ],
+              [
+                "Silverdale and Knutton",
+                "ST5 6",
+                "£165,000",
+                "£137,750",
+                "£165,500",
+                "96"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode sector or district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood has its own page with streets, recent sales and trends."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Clayton, Westlands and Seabridge have more semi-detached and detached houses; Silverdale, Knutton and Chesterton have more terraces.",
+            "History. Silverdale and Chesterton grew up around coal mining, and many homes there are older and smaller.",
+            "Keele. Homes near Keele University and the countryside around Baldwins Gate are fewer and larger, so typical prices are higher.",
+            "Transport. Junctions 15 and 16 of the M6 are close by, which helps support prices on the western and southern sides."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Newcastle-under-Lyme?",
+      "a": "The typical (median) price paid was £195,000 in the year to October 2026, from 850 sales (ST5 postcode district), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Newcastle-under-Lyme?",
+      "a": "Of the 11 neighbourhoods we track, Keele and Baldwins Gate had the highest typical price at £433,000, followed by Clayton and Madeley and Betley."
+    },
+    {
+      "q": "Where are the cheapest homes around Newcastle-under-Lyme?",
+      "a": "The lowest typical prices were in Silverdale and Knutton, Wolstanton and Chesterton. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Newcastle-under-Lyme house prices",
+      "href": "/house-prices/newcastle-under-lyme"
+    },
+    {
+      "title": "Estate agents in Newcastle-under-Lyme",
+      "href": "/estate-agents-newcastle-under-lyme"
+    },
+    {
+      "title": "Stoke-on-Trent house prices by area",
+      "href": "/news/stoke-on-trent-house-prices-by-area"
+    },
+    {
+      "title": "Estate agents in Clayton",
+      "href": "/estate-agents-clayton"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Stafford house prices by area",
+      "href": "/news/stafford-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

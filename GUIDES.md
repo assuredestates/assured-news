@@ -30,7 +30,8 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
 ## 3. House rules (thanby's)
 - Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.
 - Never name or criticise other estate agents, auctioneers or quick-sale companies; describe them generically.
-- Sales only: no lettings services. Auctions are "launching soon".
+- Sales are open now. Lettings and property management are "opening soon", never "open", until the owner confirms the redress
+  scheme and client money protection are in place (28 Dec 2026). Link to /lettings. Auctions are "launching soon".
 - Fees: homes 1.2% including VAT, only when you sell, nothing upfront. Sellers sign a 12-week sole agency agreement with
   two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market within the 12 weeks. Never write
   "no tie-in" or "no withdrawal fee". Portals: "we use the major property portals, including Rightmove, Zoopla,

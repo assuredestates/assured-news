@@ -25,12 +25,15 @@
 //           the view from above and the Street View buttons: all the free Maps Embed API).
 // The sold-price figures are small ready-made JSON files (tools/sold-prices/reports.py builds them once a month),
 // so a request costs at most two fetches and very little CPU: fine on the free plan.
-import { hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
+import { MERGED, hubPage, townPage, districtPage, streetPage, valuationPage, sellFastPage, feesPage, placePage, auctionPlacePage, typePage, siteMapPage, editorialPage, TYPE_ROOT, probatePage, sellAuctionPage, cashPage, listPage, CASH_TOWNS, LIST_TOWNS, notFoundPage, stopPage, sitemapXml, merge, investFragment } from "./render.js";
 import { forPage, refresh, show } from "./market.js";
 import { localFor, whereIs, tidyPc } from "./local.js";
 import * as fu from "./followup.js";
 import * as ml from "./mlist.js";
 import * as mlp from "./mlpages.js";
+import * as tk from "./track.js";
+import { AREA_BAR_JS } from "./track.js";
+import { sign, verify } from "./followup.js";
 
 const DATA_DEFAULT = "https://raw.githubusercontent.com/assuredestates/assured-news/main/site-data/reports";
 const DATA_TTL = 10 * 60 * 1000, SHELL_TTL = 60 * 1000, SHELL_EDGE = 600;   // SHELL_EDGE: seconds a borrowed page frame is kept at the edge
@@ -172,6 +175,32 @@ function withBox(env, page, name, slug, d) {
   if (env.ML_BOX === "0" || !slug || !page.main.includes('<h2 id="types">')) return page;
   return { ...page, main: page.main.replace('<h2 id="types">', () => mlp.signupBox(name, slug, d) + '<h2 id="types">') };
 }
+// The "good time to sell?" meter goes just before the prices by type (and before the sign-up box when there is one).
+function withMeter(page, m, place) {
+  if (!m || env_off(page)) return page;
+  const html = tk.meterHtml(m, place);
+  const at = page.main.indexOf('<div class="ml-box"') >= 0 ? page.main.indexOf('<style id="ml-css">') : page.main.indexOf('<h2 id="types">');
+  if (at < 0) return page;
+  return { ...page, main: page.main.slice(0, at) + html + page.main.slice(at) };
+}
+const env_off = (page) => !page || !page.main;
+
+// Track my home: the figure, the street and the meter for one home (track.js).
+async function trackApi(env, ctx, req, url, index) {
+  const pcs = tk.splitPc(url.searchParams.get("pc"));
+  if (!pcs) return jsonOut({ ok: false, error: "pc" }, 400, 0);
+  const dist = index.districts.find((x) => x.d === pcs.d);
+  if (!dist) return jsonOut({ ok: false, error: "area" }, 404, 3600);
+  const t = tk.TYPES[url.searchParams.get("t")] ? url.searchParams.get("t") : "";
+  const price = Math.round(+url.searchParams.get("p") || 0), ym = Math.round(+url.searchParams.get("ym") || 0);
+  const sale = price > 10000 && price < 20000000 && ym >= 199501 && ym <= 210012 ? { price, ym, type: t } : null;
+  const home = String(url.searchParams.get("home") || "").replace(/[^A-Za-z0-9 ,.'\/-]/g, "").slice(0, 80);
+  const [h, d, sd] = await Promise.all([data(env, `hpi/${dist.d}.json`).catch(() => null), data(env, `district/${dist.d}.json`), data(env, `street/${dist.d}.json`).catch(() => null)]);
+  if (!h) return jsonOut({ ok: false, error: "area" }, 404, 600);
+  const m = await forPage(env, [dist.d], Math.floor(Date.now() / 1000)).catch(() => ({ live: {} }));
+  return jsonOut(tk.apiResult({ pc: pcs.pc, t, sale, home, h, d, sd, live: (m.live || {})[dist.d] }), 200, 0);
+}
+
 // One email out through the main site (which holds the mail settings). True when it went.
 function mlSend(env, base) {
   return async (to, mail) => {
@@ -205,6 +234,19 @@ function mlDeps(env, base) {
       const a = (await articles(slug)).find((x) => x.image && x.image.url);
       return a ? { ...t, photo: { url: a.image.url.replace(/w=\d+/, "w=1200"), alt: a.image.alt || "" } } : t;
     },
+    // Track my home: the person's saved home (tk:<h>) worked out on this month's figures. The office preview
+    // (h = null) shows the first tracked home there is, so the office sees what the block looks like.
+    home: async (h) => {
+      if (!env.PD) return null;
+      let key = h ? "tk:" + h : (((await env.PD.list({ prefix: "tk:", limit: 1 })).keys || [])[0] || {}).name;
+      if (!key) return null;
+      const rec = await env.PD.get(key, "json").catch(() => null);
+      if (!rec || !rec.d) return null;
+      const hd = await data(env, `hpi/${rec.d}.json`).catch(() => null);
+      const out = tk.homeForMail(rec, hd);
+      if (out) { const hh = key.slice(3); out.url = base + "/track-my-home/me?h=" + hh + "&s=" + (await sign(env, "tkme|" + hh)); }
+      return out;
+    },
     news: async (slug) => (await articles(slug)).map((a) => ({ title: a.title, href: a.href }))
       .concat([{ title: "Estate agency or auction? The two-minute check", href: base + "/which-route" }]).slice(0, 3),
   };
@@ -224,7 +266,27 @@ async function monthlyRoute(env, req, url, p) {
   const base = origin(env, req);
   if (p === "/house-prices/ml/add") return ml.add(env, req, Date.now(), ((await data(env, "index.json").catch(() => ({}))).towns) || []);
   if (p === "/house-prices/ml/signup") return ml.signup(env, req, base, mlSend(env, base));
-  if (p === "/house-prices/ml/confirm") return respond(env, req, mlp.confirmPage(await ml.confirm(env, req, url).catch(() => ({ state: "bad" }))));
+  if (p === "/house-prices/ml/confirm") {
+    const r = await ml.confirm(env, req, url).catch(() => ({ state: "bad" }));
+    if (r.tracker) {
+      // A new home tracker is a lead: tell the office, and send the person to their home's page.
+      const me = base + "/track-my-home/me?h=" + r.h + "&s=" + (await sign(env, "tkme|" + r.h));
+      const hd = await data(env, `hpi/${r.tracker.d}.json`).catch(() => null);
+      const fig = tk.homeForMail(r.tracker, hd);
+      const lines = ["New home tracker (confirmed): someone asked us to email their home's value every month.", "",
+        "Name: " + (r.first || "(not given)"), "Email: " + r.e, "Home: " + (r.tracker.home ? r.tracker.home + ", " : "") + r.tracker.pc,
+        "Type: " + (tk.TYPES[r.tracker.t] || "not given"),
+        r.tracker.p ? "Last sold: " + tk.gbp(r.tracker.p) + " in " + String(r.tracker.ym).slice(0, 4) + " (HM Land Registry)" : "Last sold: not found since 1995",
+        fig ? "Our guide figure now: " + tk.gbp(fig.lo) + " to " + tk.gbp(fig.hi) : "", "", "Their page: " + me, "",
+        "They asked for the monthly email only. A short personal note offering a free valuation is fine; please do not add them to anything else."];
+      const text = lines.filter((x, i) => x !== "" || i).join("\n");
+      const esc2 = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      await mlSend(env, base)(ML_OFFICE, { subject: "New home tracker: " + r.tracker.pc + (fig ? " (" + tk.gbp(fig.lo) + " to " + tk.gbp(fig.hi) + ")" : ""), text,
+        html: '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#23262B">' + lines.map((x) => esc2(x)).join("<br>") + "</div>" }).catch(() => false);
+      return new Response(null, { status: 303, headers: { location: me, "cache-control": "no-store" } });
+    }
+    return respond(env, req, mlp.confirmPage(r));
+  }
   // Opening the unsubscribe link only shows a button. The press (a POST) unsubscribes, and so does a mail program's
   // one-click unsubscribe, which posts to the same address. A link scanner that opens the link changes nothing.
   // Opening the link again after the press says "unsubscribed" (stopState gives true) and does not ask again.
@@ -242,20 +304,42 @@ async function monthlyRoute(env, req, url, p) {
   return respond(env, req, notFoundPage());
 }
 
+// Every page address for /site-map: the main site's sitemap (through the SITE binding), the news and local data
+// sitemaps where the main site hands them over, the news articles from the repository as a fallback, and this
+// Worker's own pages. Any source that fails is left out rather than failing the page.
+async function siteUrls(env, req, index, base) {
+  const locs = (xml) => [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => { try { return new URL(m[1]).pathname; } catch (e) { return ""; } }).filter(Boolean);
+  const viaSite = async (p) => { try { if (!env.SITE) return []; const r = await env.SITE.fetch(new Request(base + p, { headers: { accept: "application/xml" } })); return r.ok && /<urlset/.test(await r.clone().text()) ? locs(await r.text()) : []; } catch (e) { return []; } };
+  const [main, news, ld] = await Promise.all([viaSite("/sitemap.xml"), viaSite("/news/sitemap.xml"), viaSite("/local-data/sitemap.xml")]);
+  let arts = [];
+  if (!news.length) {
+    try {
+      const feed = (env.DATA_URL || DATA_DEFAULT).replace(/\/site-data\/reports\/?$/, "");
+      const r = await fetch(feed + "/index.json", { cf: { cacheTtl: 600, cacheEverything: true } });
+      if (r.ok) arts = ["/news", ...((await r.json()).articles || []).map((a) => "/news/" + a.slug)];
+    } catch (e) { /* left out */ }
+  }
+  const own = locs(sitemapXml(index, base)).concat([TYPE_ROOT, ...["bungalows", "period-and-listed-homes", "new-build-resales", "mixed-use-and-flats-above-shops", "short-lease-flats"].map((x) => TYPE_ROOT + "/" + x), "/how-we-write-our-guides"]);
+  return [...new Set([...main, ...news, ...arts, ...ld, ...own])];
+}
+
 const jsonOut = (o, status, age) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${age}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), raw = url.pathname;
     const agents = /^\/estate-agents-[a-z0-9-]+\/?$/i.test(raw);     // ours only when it is one of the places in the index
+    const aucPl = /^\/property-auction-[a-z0-9-]+\/?$/i.test(raw);   // ours only when a place in the index has "ap" (Worcestershire, Shropshire)
     const mine = raw === "/market-reports" || raw.startsWith("/market-reports/") || raw === "/house-prices" || raw.startsWith("/house-prices/") || /^\/house-valuation-[a-z0-9-]+\/?$/i.test(raw) || /^\/sell-my-house-fast-[a-z0-9-]+\/?$/i.test(raw) || /^\/estate-agent-fees-[a-z0-9-]+\/?$/i.test(raw) || /^\/(cash-house-buyers|list-my-house)-[a-z0-9-]+\/?$/i.test(raw) ||
-      agents || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw);
+      agents || aucPl || /^\/sell-by-property-type(\/[a-z-]+)?\/?$/i.test(raw) || /^\/(site-map|how-we-write-our-guides)\/?$/i.test(raw) || /^\/probate-valuation\/?$/i.test(raw) || /^\/sell-at-auction\/?$/i.test(raw) || raw === "/track-my-home" || raw.startsWith("/track-my-home/");
     const pass = () => (env.SITE ? env.SITE.fetch(req) : new Response("Not found", { status: 404 }));
     if (!mine) return pass();
 
     const p = raw.replace(/\/+$/, "").toLowerCase();
+    if (Object.hasOwn(MERGED, p) && (req.method === "GET" || req.method === "HEAD")) return redirect(MERGED[p] + url.search);
     if (p === "/house-prices/fu/add") return fu.add(env, req);
     if (p.startsWith("/house-prices/ml/")) return monthlyRoute(env, req, url, p);
+    if (p === "/track-my-home/save") return tk.save(env, req);
     if (p === "/house-prices/fu/stop") return respond(env, req, stopPage(req.method === "POST" ? await fu.stop(env, url).catch(() => false) : await fu.stopState(env, url).catch(() => false)));
     if (req.method === "GET" && env.PD && env.SITE && env.PROPERTYDATA_KEY && ctx && ctx.waitUntil && Date.now() - fuLast > FU_EVERY * 1000) {
       fuLast = Date.now();
@@ -265,11 +349,11 @@ export default {
       mlLast = Date.now();
       ctx.waitUntil(monthlyRun(env, origin(env, req), mlLast).catch((e) => console.log("monthly run fail", String(e))));
     }
-    if (agents) {
+    if (agents || aucPl) {
       // A town page of the main site (/estate-agents-stoke-on-trent) must never depend on this Worker's data:
       // unless the index is at hand and lists the place, the request goes to the main site untouched.
       let known = false, blind = false;
-      try { known = ((await data(env, "index.json")).places || []).some((x) => "/estate-agents-" + x.slug === p); } catch (e) { blind = true; console.log("index fail", String(e)); }
+      try { known = ((await data(env, "index.json")).places || []).some((x) => (agents ? "/estate-agents-" + x.slug === p : x.ap && "/property-auction-" + x.slug === p)); } catch (e) { blind = true; console.log("index fail", String(e)); }
       if (!known) {
         const r = await pass();
         // With no index we cannot tell a neighbourhood page from a mistyped address, so "not found" from the main
@@ -285,17 +369,40 @@ export default {
       const base = origin(env, req);
       const index = await data(env, "index.json");
       if (p === "/probate-valuation") return respond(env, req, probatePage(index, base));
+      if (p === "/track-my-home") return respond(env, req, tk.trackPage(base));
+      if (p === "/track-my-home/api") return trackApi(env, ctx, req, url, index);
+      if (p === "/track-my-home/me") {
+        const h = String(url.searchParams.get("h") || "");
+        const rec = /^[0-9a-f]{40}$/.test(h) && env.PD && (await verify(env, "tkme|" + h, url.searchParams.get("s"))) ? await env.PD.get("tk:" + h, "json").catch(() => null) : null;
+        return respond(env, req, rec ? tk.trackPage(base, { me: rec }) : { ...tk.trackPage(base), noindex: true });
+      }
+      if (p === "/house-prices/area-bar.js") return new Response(AREA_BAR_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" } });
+      if (p === "/house-prices/api/area") {
+        const D = String(url.searchParams.get("d") || "").toUpperCase();
+        const dist = tk.DIST.test(D) && index.districts.find((x) => x.d === D);
+        if (!dist) return jsonOut({ ok: false }, 404, 3600);
+        return jsonOut({ ok: true, d: dist.d, name: dist.name, med: dist.med, chg: dist.chg, url: "/house-prices/" + dist.d.toLowerCase() }, 200, 3600);
+      }
       if (p === "/sell-at-auction") return respond(env, req, sellAuctionPage(index, base));
-      if (agents) {
-        const pl = await data(env, `place/${p.slice("/estate-agents-".length)}.json`);
+      if (p === TYPE_ROOT || p.startsWith(TYPE_ROOT + "/")) {
+        const pg = typePage(p.slice(TYPE_ROOT.length + 1), await data(env, "types.json"), base);
+        return respond(env, req, pg || notFoundPage());
+      }
+      if (p === "/how-we-write-our-guides") return respond(env, req, editorialPage(base));
+      if (p === "/site-map") return respond(env, req, siteMapPage(await siteUrls(env, req, index, base), index, base));
+      if (agents || aucPl) {
+        const pl = await data(env, `place/${p.slice((agents ? "/estate-agents-" : "/property-auction-").length)}.json`);
+        if (aucPl) return respond(env, req, auctionPlacePage(pl, index, base, {}));
         const has = new Set(index.districts.map((d) => d.d));
-        const st = {}, ds = pl.districts.filter((d) => has.has(d));
+        // Live and local figures: only the first postcode is shown, so only that one is looked up (a county page
+        // shows none, which keeps PropertyData credits for the pages that use them).
+        const st = {}, ds = pl.county ? [] : pl.districts.filter((d) => has.has(d)).slice(0, 1);
         const live = await market(env, ctx, req, ds, false, st);
-        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: { slug: pl.slug, streets: pl.streets } }, st);
+        const l = await local(env, ctx, req, { districts: ds.slice(0, 1), place: pl.county ? null : { slug: pl.slug, streets: pl.streets } }, st);
         return respond(env, req, placePage(pl, index, base, { live, loc: l.loc, flood: l.flood, mapKey: env.GMAPS_KEY || "" }));
       }
       if (p === "/market-reports") return respond(env, req, hubPage(index, base));
-      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({})), await data(env, "street/thin.json").catch(() => ({}))), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (p === "/house-prices/sitemap.xml") return new Response(sitemapXml(index, base, await data(env, "street/index.json").catch(() => ({})), await data(env, "street/thin.json").catch(() => ({}))).replace("</urlset>", () => `<url><loc>${base}/track-my-home</loc></url>\n</urlset>`), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       const sf = /^\/sell-my-house-fast-([a-z0-9-]+)$/.exec(p);
       if (sf) {
         const town = index.towns.find((t) => t.slug === sf[1]);
@@ -375,7 +482,9 @@ export default {
           const st = {}, ds = t.dists.filter((d) => d.core && has.has(d.d)).map((d) => d.d);
           const live = await market(env, ctx, req, ds, false, st);
           const l = await local(env, ctx, req, { districts: ds, table: true }, st);
-          return respond(env, req, withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""));
+          const th = await data(env, `hpi/town/${town.slug}.json`).catch(() => null);
+          const tm = th ? tk.meter(th, t.chg, tk.liveOf(live, ds)) : null;
+          return respond(env, req, withMeter(withBox(env, townPage(t, index, base, { live, all: l.all, mapKey }), t.name, t.slug, ""), tm, t.name));
         }
         const dist = index.districts.find((d) => d.d.toLowerCase() === m[1]);
         if (dist) {
@@ -383,7 +492,9 @@ export default {
           const st = {};
           const live = await market(env, ctx, req, [dist.d], true, st);
           const l = await local(env, ctx, req, { districts: [dist.d] }, st);
-          return respond(env, req, withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d));
+          const dh = await data(env, `hpi/${dist.d}.json`).catch(() => null);
+          const dm = dh ? tk.meter(dh, d.chg, live && live[dist.d]) : null;
+          return respond(env, req, withMeter(withBox(env, districtPage(d, index, base, { live, loc: l.loc, mapKey }), d.d, d.town || "", d.d), dm, d.d));
         }
       }
       return respond(env, req, notFoundPage());

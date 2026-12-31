@@ -1,0 +1,133 @@
+{
+  "slug": "why-is-my-house-not-selling",
+  "title": "Why is my house not selling? What to check and when to change agent",
+  "seo_title": "Why is my house not selling? 7 checks to make",
+  "description": "House not selling? Work out whether it is the price, the advert or the agent, what to change first, and how to switch estate agent without paying two fees.",
+  "category": "Selling",
+  "keyword": "why is my house not selling",
+  "summary": "Most homes that sit unsold are priced above what buyers will pay, but the price is not the only cause. What is happening with your clicks, viewings and offers tells you what to fix first. Here is how to read the signs, what to change, and how to move to a new agent without paying two fees.",
+  "key_facts": [
+    { "value": "44%", "label": "Homes listed that did not sell", "note": "UK, past three years, Zoopla, May 2026" },
+    { "value": "50%", "label": "Sellers in the West Midlands who sold", "note": "Against 56% across the UK, same research" },
+    { "value": "39 days", "label": "To find a buyer when priced right at the start", "note": "Rightmove, October 2026" },
+    { "value": "119 days", "label": "When the price had to be cut later", "note": "Rightmove, October 2026" }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        { "p": "If your home has been on the market for more than a month with few viewings, the asking price is the first thing to check. If people are viewing but nobody offers, something they see on the day is putting them off, or the home does not feel worth the price once they are inside." },
+        { "p": "You are not alone. Zoopla found that **44%** of UK homes listed in the past three years did not sell, and named unrealistic pricing as the main cause. In the West Midlands, half of the sellers it surveyed completed a sale, against 56% across the UK." }
+      ]
+    },
+    {
+      "id": "signs",
+      "heading": "What the signs are telling you",
+      "blocks": [
+        { "p": "Ask your agent for three numbers: how many people have seen the advert, how many have viewed, and how many have offered. Where the numbers drop off shows you where the problem is." },
+        { "table": {
+          "head": ["What is happening", "Most likely cause", "What to do first"],
+          "rows": [
+            ["Few people open the advert", "Price band, or a weak main photo", "Compare your price with recent sales, then change the first photo"],
+            ["Plenty of clicks, few viewings", "Photos, floor plan or missing details", "Add a floor plan, clear room sizes and the facts buyers ask for"],
+            ["Viewings but no offers", "Price against condition, or something seen on the day", "Read the feedback together and fix what comes up twice"],
+            ["Offers, all well below asking", "Buyers agree on a lower value", "Take it as evidence of the price, and decide whether it works for you"],
+            ["Sales agreed that fall through", "Buyer checks, survey or slow legal work", "Ask for proof of funds and get your paperwork ready now"]
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "price",
+      "heading": "Check the price against what has sold",
+      "blocks": [
+        { "p": "Look at what similar homes near you have sold for, not at what is still for sale. Homes that are still for sale have not been tested yet. You can look up your own road in our [house prices pages](/house-prices), which use HM Land Registry sales." },
+        { "p": "Starting too high costs time. Rightmove says homes priced correctly from the start found a buyer in 39 days on average, and homes that later needed a cut took 119 days. Zoopla puts it another way: pricing 5% above similar homes nearby lowers your chance of selling by about 5%." },
+        { "list": [
+          "**Think in price bands.** Buyers search with a limit, such as up to £200,000. A home at £205,000 is hidden from everyone who stopped there.",
+          "**Make one proper change.** A single cut to the right figure brings in new buyers. Several small ones can make people wait for the next.",
+          "**Work out your own floor.** Our [cost of selling calculator](/calculators/cost-of-selling-a-house) shows what you would have left after fees and your mortgage."
+        ] }
+      ]
+    },
+    {
+      "id": "seven-checks",
+      "heading": "Seven checks to make this week",
+      "blocks": [
+        { "steps": [
+          "**Read your own advert on a phone.** That is how many buyers will see it. The first photo and first two lines do most of the work.",
+          "**Look for anything missing:** floor plan, room sizes, council tax band, energy rating, parking, and for a flat the lease length and yearly charges.",
+          "**Check it is on the main portals**, and that the postcode and property type are right.",
+          "**Ask for written feedback** from every viewing so far, and count what comes up more than once.",
+          "**Walk in as a buyer would.** Front door, smells, light, clutter and small repairs all shape the first minute.",
+          "**Make viewings easy**, with some evening and Saturday times.",
+          "**Get your papers ready.** Certificates, guarantees and the forms your solicitor needs can be done before there is a buyer. Our guide to [paperwork before marketing](/guides/paperwork-before-marketing) has the list."
+        ] }
+      ]
+    },
+    {
+      "id": "agent",
+      "heading": "Is it the home or the agent?",
+      "blocks": [
+        { "p": "Give your agent the chance to answer first. A good answer has numbers in it and a plan. These are the questions to ask:" },
+        { "list": [
+          "Which sales is our asking price based on, and has anything sold nearby since?",
+          "How many buyers have you contacted about our home in the past two weeks?",
+          "What have viewers said, and what would you change because of it?",
+          "What happens next if we have no offer in the next fortnight?"
+        ] },
+        { "p": "If you cannot get clear replies, or nobody has called you for weeks, changing agent is reasonable. If the replies are clear and point to the price, a new agent at the same price may bring the same result." }
+      ]
+    },
+    {
+      "id": "changing-agent",
+      "heading": "How to change agent without paying two fees",
+      "blocks": [
+        { "steps": [
+          "**Read your contract.** Look for the sole agency period, the notice you must give, any withdrawal charge, and whether it says sole agency or sole selling rights.",
+          "**Give notice in writing** and ask for the end date to be confirmed by email.",
+          "**Ask for a list of everyone they introduced.** This is the step that protects you.",
+          "**Show that list to your new agent before you sign**, so they do not claim a fee for the same buyer.",
+          "**Do not start with the new agent until the old agreement has ended**, unless both have agreed to it in writing."
+        ] },
+        { "note": "In a case The Property Ombudsman published in April 2026, a seller changed agents and the same buyers came back through the second one. The fee belonged to the first agent, who had introduced them. The seller was awarded £11,160, the fee she had paid the second agent, because that agent had not made the right checks.", "title": "Why the list matters" }
+      ]
+    },
+    {
+      "id": "other-routes",
+      "heading": "If it still does not sell",
+      "blocks": [
+        { "p": "You have other choices. You can take the home off the market and return with new photos and a new price. If you have a deadline, our guide on [how to sell a property fast](/guides/how-to-sell-a-property-fast) compares the quicker routes and what each one costs you." },
+        { "p": "Auction can suit homes that need work, have a short lease or are hard to mortgage. Our first online auction will be around mid 2027, and our [auction or estate agent calculator](/calculators/auction-or-estate-agent) compares what you might keep from each." }
+      ]
+    },
+    {
+      "id": "with-us",
+      "heading": "Get a second opinion from us",
+      "blocks": [
+        { "p": "If your home in Staffordshire or the Midlands is not selling, we can look at it with fresh eyes. We give you a [free valuation](/valuation) in writing within 72 hours of our visit, with the sales it is based on and what we would change. You can ask for it while you are still with another agent. We will not ask you to break an agreement you have signed." },
+        { "p": "Our fee is 1.2% including VAT, only when you sell, with nothing upfront. Our sole agency period is 12 weeks, then two weeks' notice, and there is a £360 charge if you withdraw within those 12 weeks. We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk. You can also message us on WhatsApp on 0121 815 0208." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How long should I wait before I reduce the price?", "a": "Look at it after about four weeks. If there have been few viewings by then, the price is probably too high for what buyers can see. If there have been plenty of viewings and no offers, read the feedback first, because the cause may be something you can fix." },
+    { "q": "Is it bad to change estate agents?", "a": "No. It is common, and a new advert with better photos and the right price can bring back buyers who passed it by. Check your contract first, give notice in writing and get a list of the buyers your first agent introduced." },
+    { "q": "Will I have to pay two estate agents?", "a": "You could, if a buyer introduced by your first agent goes on to buy through the second. Ask your first agent for a written list of everyone they introduced, and give it to the new agent before you sign." },
+    { "q": "Can I get a valuation while I am with another agent?", "a": "Yes. A valuation does not commit you to anything. Before you sign with a new agent, check when your current agreement ends." }
+  ],
+  "related": [
+    { "title": "How long does it take to sell a house?", "href": "/news/how-long-does-it-take-to-sell-a-house" },
+    { "title": "How to sell a property fast", "href": "/guides/how-to-sell-a-property-fast" },
+    { "title": "Paperwork to get ready before marketing", "href": "/guides/paperwork-before-marketing" },
+    { "title": "Cost of selling a house calculator", "href": "/calculators/cost-of-selling-a-house" },
+    { "title": "Estate agents in Staffordshire", "href": "/estate-agents-staffordshire" }
+  ],
+  "sources": [
+    { "name": "Zoopla: Half of UK homes aren't selling", "url": "https://business.zoopla.co.uk/why-half-of-uk-homes-arent-selling", "date": "2026-05-14" },
+    { "name": "Rightmove: Setting the right asking price", "url": "https://www.rightmove.co.uk/guides/seller/preparing-to-sell/setting-right-asking-price/", "date": "2026-10-23" },
+    { "name": "The Property Ombudsman: When two agents claim the same commission", "url": "https://www.tpos.co.uk/case-studies/when-two-agents-claim-the-same-commission/", "date": "2026-04-20" }
+  ],
+  "publish_now": true
+}

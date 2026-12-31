@@ -1,0 +1,154 @@
+{
+  "slug": "selling-to-a-cash-buyer",
+  "title": "Selling to a cash buyer: what cash really means and how to check it",
+  "seo_title": "Selling to a cash buyer: what to check",
+  "description": "What counts as a genuine cash buyer, how to check proof of funds, how much faster a cash sale can be, and when a lower cash offer is worth accepting.",
+  "category": "Selling",
+  "keyword": "selling to a cash buyer",
+  "summary": "A cash buyer has the money to buy without a mortgage or needing to sell first. That removes two of the biggest causes of delay. But the word gets used loosely: someone waiting for their own sale to complete is not a cash buyer yet. Here is how to check, and when a cash offer is worth taking.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "A genuine cash buyer can show the full purchase price in accessible funds today. Ask for proof before you accept, and weigh the speed and certainty against any difference in price."
+        }
+      ]
+    },
+    {
+      "id": "genuine",
+      "heading": "What counts as cash",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Buyer says",
+              "Is it really cash?"
+            ],
+            "rows": [
+              [
+                "Money in the bank, shown on statements",
+                "Yes"
+              ],
+              [
+                "Selling another home first",
+                "Not until that sale completes"
+              ],
+              [
+                "Using a bridging loan",
+                "No: it is borrowing, with its own checks"
+              ],
+              [
+                "Gift from family",
+                "Possibly, once the giver's funds and a gift letter are shown"
+              ],
+              [
+                "Mortgage agreed in principle",
+                "No"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "heading": "Checks to expect",
+      "blocks": [
+        {
+          "list": [
+            "Proof of funds, such as recent bank or investment statements.",
+            "Where the money came from: agents and solicitors must check this under anti-money laundering rules.",
+            "ID checks on the buyer.",
+            "A solicitor instructed and ready to start."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worth-it",
+      "heading": "Is a lower cash offer worth it?",
+      "blocks": [
+        {
+          "p": "A cash sale has no lender's valuation and no mortgage offer to wait for, so it can complete in weeks if both solicitors are ready. If you need to move quickly, or your own purchase depends on it, that certainty can be worth more than a slightly higher offer with a mortgage and a chain. If time is not pressing, the higher offer may still be right."
+        }
+      ]
+    },
+    {
+      "id": "careful",
+      "heading": "A word on quick-sale firms",
+      "blocks": [
+        {
+          "p": "Some companies advertise cash purchases well below market value, and some reduce their offer late on. Compare any such offer with an open-market valuation first."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I know a cash buyer is genuine?",
+      "a": "Ask for proof of funds, such as recent bank statements showing the full amount, before accepting the offer. Your agent should check this for you."
+    },
+    {
+      "q": "How quickly can a cash sale complete?",
+      "a": "With no mortgage involved, a cash sale can complete in a few weeks if both solicitors are ready and there is no chain. Leasehold homes and searches can add time."
+    },
+    {
+      "q": "Do cash buyers still have a survey?",
+      "a": "Many do. There is no lender's valuation, but a sensible buyer still commissions a survey."
+    }
+  ],
+  "related": [
+    {
+      "title": "Proof of funds documents",
+      "href": "/news/proof-of-funds-documents-to-buy-a-house"
+    },
+    {
+      "title": "Property chains and chain-free buyers",
+      "href": "/news/property-chains-and-chain-free-buyers"
+    },
+    {
+      "title": "Beware of quick-sale companies",
+      "href": "/guides/beware-of-quick-sale-companies"
+    },
+    {
+      "title": "How to sell a property fast",
+      "href": "/guides/how-to-sell-a-property-fast"
+    },
+    {
+      "title": "Repossessed property sales explained",
+      "href": "/news/repossessed-property-sales-explained"
+    },
+    {
+      "title": "Sell your house fast in Stoke-on-Trent",
+      "href": "/news/sell-house-fast-stoke-on-trent"
+    },
+    {
+      "title": "Part exchange on a house explained",
+      "href": "/news/part-exchange-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

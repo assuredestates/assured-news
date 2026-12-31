@@ -34,13 +34,13 @@ function tag(href, base, campaign) {
   return path + (path.includes("?") ? "&" : "?") + "utm_source=monthly-email&utm_medium=email&utm_campaign=" + campaign + (hash ? "#" + hash : "");
 }
 
-export function monthlyMail({ town, district, sub, news, month, base }) {
+export function monthlyMail({ town, district, sub, news, month, base, home }) {
   const campaign = "prices-" + month.toLowerCase().replace(/\s+/g, "-");
   const L = (href) => esc(tag(href, base, campaign));
   const place = town.name, D = district ? district.d : null;
   const upTo = monthYear(town.latest); // sales registered up to the end of this month
   const hello = sub.first ? "Hello " + sub.first + "," : "Hello,";
-  const subject = place + " house prices: " + month;
+  const subject = home ? "Your home's value: " + month : place + " house prices: " + month;
   const lead = district
     ? "Homes in " + D + " sold for a middle price of " + gbp(district.med) + " in the last year, " + change(district.chg) + "."
     : "Homes in " + place + " sold for a middle price of " + gbp(town.med) + " in the last year, " + change(town.chg) + ".";
@@ -58,15 +58,20 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
   const townReport = base + "/house-prices/" + town.slug;
   const vsTown = district && district.med !== town.med ? "That is " + gbp(Math.abs(district.med - town.med)) + (district.med > town.med ? " more" : " less") + " than the middle price for " + place + " as a whole." : "";
   const fewNote = types.some((t) => t.n < FEW) ? "Types with fewer than " + FEW + " sales can swing a long way from one year to the next." : "";
-  const foot = "You are getting this because you ticked the box for monthly house price updates on our website on " + sub.since + ". We send one email a month.";
+  const foot = home ? "You are getting this because you asked us to track your home's value on our website (first asked on " + sub.since + "). We send one email a month."
+    : "You are getting this because you ticked the box for monthly house price updates on our website on " + sub.since + ". We send one email a month.";
+  // Track my home (track.js homeForMail): their home's figure opens the email.
+  const homeLine = home ? (home.typical ? "Homes like yours (" + home.typeWord + "s in " + home.d + ") sold for " + gbp(home.lo) + " to " + gbp(home.hi) + " in the last 12 months."
+    : "Your home, " + home.label + ", is likely worth " + gbp(home.lo) + " to " + gbp(home.hi) + " this month" + (home.gain != null && home.paidYm ? ", about " + gbp(Math.abs(home.gain)) + (home.gain >= 0 ? " more" : " less") + " than the " + gbp(home.paid) + " paid in " + Math.floor(home.paidYm / 100) : "") + ".") : "";
   const legal = "Assured Estates is a trading name of Assured Estates Group Limited, company number 17612381. Registered office: Osbourne Suite, 2.08 Imperial and Whitehall, 23 Colmore Row, Birmingham, B3 2BS.";
   const data = "Middle price means half of homes sold for more and half for less (the median), over the 12 months to the end of " + upTo + ", compared with the 12 months before. Contains HM Land Registry data \u00a9 Crown copyright and database right " + ymd(town.latest).y + ", licensed under the Open Government Licence v3.0.";
 
   // ---- plain text version ----
   const text = [
-    subject, "", hello, "", intro, "",
+    subject, "", hello, "",
+  ].concat(home ? [homeLine, "See your home's page: " + tag(home.url, base, campaign), "A guide from HM Land Registry figures, not a valuation. For an exact price, book a free valuation: " + tag(base + "/book-a-valuation", base, campaign), ""] : []).concat([intro, "",
     place + ": middle price " + gbp(town.med) + ", " + change(town.chg) + " on the year before, " + town.n.toLocaleString("en-GB") + " homes sold.",
-  ].concat(district ? [D + " (" + district.name + "): middle price " + gbp(district.med) + ", " + change(district.chg) + ", " + district.n.toLocaleString("en-GB") + " homes sold. " + vsTown] : [])
+  ]).concat(district ? [D + " (" + district.name + "): middle price " + gbp(district.med) + ", " + change(district.chg) + ", " + district.n.toLocaleString("en-GB") + " homes sold. " + vsTown] : [])
     .concat(["", "By type of home in " + place + ":"], types.map((t) => "- " + TYPE[t.t] + ": " + gbp(t.med) + ", " + change(t.chg) + " (" + t.n.toLocaleString("en-GB") + " sales)"))
     .concat(recent.length ? ["", "Recent sales in " + (D || place) + ":"].concat(recent.map((r) => "- " + r.street + ", " + r.d + ", " + TYPE1[r.t] + ", " + shortMonth(r.date) + ": " + gbp(r.price))) : [])
     .concat(["", "Every street in " + (D || place) + ": " + tag(report, base, campaign), "",
@@ -119,7 +124,15 @@ export function monthlyMail({ town, district, sub, news, month, base }) {
     + photo
     + '<tr><td style="padding:26px 24px 8px">'
     + '<h1 style="margin:0 0 14px;' + font + 'font-size:27px;line-height:1.2;color:' + INK + '">' + esc(place) + " house prices: " + esc(month) + "</h1>"
-    + p(esc(hello)) + p(esc(intro))
+    + p(esc(hello))
+    + (home ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#FFF1E4;border:1px solid #F5C9A3"><tr><td style="padding:18px 18px 10px;' + font + '">'
+      + '<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + '">' + (home.typical ? "Homes like yours" : "Your home this month") + '</div>'
+      + '<div style="font-size:15px;color:' + INK + ';margin:4px 0 2px">' + esc(home.label) + '</div>'
+      + '<div style="font-size:28px;line-height:1.2;font-weight:700;color:' + INK + ';margin:4px 0 6px">' + gbp(home.lo) + " to " + gbp(home.hi) + '</div>'
+      + p(esc(homeLine), "font-size:15px;margin:0 0 12px")
+      + btn(home.url, "See your home's page", "#F47B20", "#ffffff") + btn(base + "/book-a-valuation", "Get an exact price", "#ffffff", INK, INK)
+      + '<div style="font-size:12.5px;color:' + MUTED + ';margin:2px 0 8px">A guide from HM Land Registry figures, not a valuation.</div></td></tr></table>' : "")
+    + p(esc(intro))
     + tiles([tile("Middle price", gbp(town.med), esc(place) + ", last 12 months"), tile("On a year ago", move(town.chg), (town.chg > 0 ? "Up from " : town.chg < 0 ? "Down from " : "Also ") + gbp(town.prev) + ", " + town.n.toLocaleString("en-GB") + " homes sold")])
     + (district ? h2("Your postcode area: " + esc(D) + ", " + esc(district.name))
       + tiles([tile("Middle price", gbp(district.med), esc(D) + ", last 12 months"), tile("On a year ago", move(district.chg), (district.chg > 0 ? "Up from " : district.chg < 0 ? "Down from " : "Also ") + gbp(district.prev) + ", " + district.n.toLocaleString("en-GB") + " homes sold")])

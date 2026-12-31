@@ -83,7 +83,7 @@ export function parseHmo(j, street, today) {
   return v;
 }
 
-async function pdGet(env, path, fetchImpl) {
+export async function pdGet(env, path, fetchImpl) {
   try {
     const r = await (fetchImpl || fetchWithTimeout)(PD_BASE + path, { headers: { "X-API-Key": env.PROPERTYDATA_KEY, accept: "application/json" } }, 9000);
     return await r.json();
@@ -91,7 +91,7 @@ async function pdGet(env, path, fetchImpl) {
 }
 
 // The street's postcodes in order (most sales first); PropertyData doesn't know every postcode (X07), so try two.
-async function forStreet(env, kind, capVar, key, postcodes, ask, parse, fetchImpl) {
+export async function forStreet(env, kind, capVar, key, postcodes, ask, parse, fetchImpl) {
   const rec = await kvGet(env, key);
   if (isFresh(rec, KEEP)) return rec.v;
   if (!env.PROPERTYDATA_KEY) return { none: true };

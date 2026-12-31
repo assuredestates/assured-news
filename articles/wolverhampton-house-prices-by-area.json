@@ -1,0 +1,228 @@
+{
+  "slug": "wolverhampton-house-prices-by-area",
+  "title": "Wolverhampton house prices by area: what homes sell for in 9 neighbourhoods",
+  "seo_title": "Wolverhampton house prices by area",
+  "description": "Typical prices paid in 9 neighbourhoods in and around Wolverhampton, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Wolverhampton",
+  "category": "Market update",
+  "keyword": "Wolverhampton house prices by area",
+  "summary": "House prices around Wolverhampton vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Wombourne sold for £315,000, while in Blakenhall it was £191,000. Here are typical prices paid in 9 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£237,750",
+      "label": "Typical price paid in Wolverhampton",
+      "note": "Median, year to October 2026, WV1, WV2, WV3, WV4, WV6, WV9, WV10 and WV11 postcodes"
+    },
+    {
+      "value": "£315,000",
+      "label": "Highest of the 9 areas: Wombourne",
+      "note": "WV5"
+    },
+    {
+      "value": "£191,000",
+      "label": "Lowest of the 9 areas: Blakenhall",
+      "note": "WV2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 9 neighbourhoods we track, the highest typical prices are in Wombourne, Codsall and Tettenhall. The lowest are in Bushbury and Fallings Park, Bilston and Coseley and Blakenhall."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 9 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Wombourne",
+                "WV5",
+                "£315,000",
+                "£264,975",
+                "£279,950",
+                "163"
+              ],
+              [
+                "Codsall",
+                "WV8",
+                "£273,000",
+                "£215,000",
+                "£259,975",
+                "147"
+              ],
+              [
+                "Tettenhall",
+                "WV6",
+                "£265,000",
+                "£205,000",
+                "£246,112",
+                "403"
+              ],
+              [
+                "Compton and Finchfield",
+                "WV3",
+                "£262,000",
+                "£186,500",
+                "£278,500",
+                "226"
+              ],
+              [
+                "Penn",
+                "WV4",
+                "£258,000",
+                "£210,000",
+                "£250,000",
+                "239"
+              ],
+              [
+                "Wednesfield",
+                "WV11",
+                "£230,000",
+                "£200,000",
+                "£232,000",
+                "309"
+              ],
+              [
+                "Bushbury and Fallings Park",
+                "WV10",
+                "£230,000",
+                "£195,000",
+                "£229,975",
+                "385"
+              ],
+              [
+                "Bilston and Coseley",
+                "WV14",
+                "£205,000",
+                "£190,000",
+                "£210,000",
+                "274"
+              ],
+              [
+                "Blakenhall",
+                "WV2",
+                "£191,000",
+                "£172,000",
+                "£212,500",
+                "75"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Wombourne](/estate-agents-wombourne)",
+            "[Codsall](/house-prices/wolverhampton)",
+            "[Tettenhall](/estate-agents-tettenhall)",
+            "[Compton and Finchfield](/house-prices/wolverhampton)",
+            "[Penn](/estate-agents-penn)",
+            "[Wednesfield](/estate-agents-wednesfield)",
+            "[Bushbury and Fallings Park](/house-prices/wolverhampton)",
+            "[Bilston and Coseley](/estate-agents-bilston)",
+            "[Blakenhall](/house-prices/wolverhampton)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Tettenhall, Compton and Finchfield have more large detached and semi-detached houses; Blakenhall, Bilston and the streets near the city centre have more terraces.",
+            "The villages. Wombourne and Codsall, just outside the city in South Staffordshire, carry a premium for countryside on the doorstep.",
+            "Transport. Wolverhampton station has direct trains to London and Birmingham, and the West Midlands Metro runs through Bilston to Birmingham.",
+            "Schools. Homes near popular schools tend to sell faster and for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Wolverhampton?",
+      "a": "The typical (median) price paid was £237,750 in the year to October 2026, from 1,768 sales (WV1, WV2, WV3, WV4, WV6, WV9, WV10 and WV11 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Wolverhampton?",
+      "a": "Of the 9 neighbourhoods we track, Wombourne had the highest typical price at £315,000, followed by Codsall and Tettenhall."
+    },
+    {
+      "q": "Where are the cheapest homes around Wolverhampton?",
+      "a": "The lowest typical prices were in Blakenhall, Bilston and Coseley and Bushbury and Fallings Park. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Wolverhampton house prices",
+      "href": "/house-prices/wolverhampton"
+    },
+    {
+      "title": "Estate agents in Wolverhampton",
+      "href": "/estate-agents-wolverhampton"
+    },
+    {
+      "title": "Estate agents in Tettenhall",
+      "href": "/estate-agents-tettenhall"
+    },
+    {
+      "title": "Estate agents in Penn",
+      "href": "/estate-agents-penn"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Shrewsbury and Telford house prices by area",
+      "href": "/news/shrewsbury-and-telford-house-prices-by-area"
+    },
+    {
+      "title": "Walsall house prices by area",
+      "href": "/news/walsall-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

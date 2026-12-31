@@ -1,0 +1,110 @@
+{
+  "slug": "selling-a-house-to-pay-for-care",
+  "title": "Selling a house to pay for care: what families need to know",
+  "seo_title": "Selling a house to pay for care home fees",
+  "description": "Do you have to sell your home to pay for a care home? When the home counts, the 12-week disregard, deferred payments, and how to sell calmly if you need to.",
+  "category": "Selling",
+  "keyword": "selling house to pay for care",
+  "summary": "If you or a parent is moving into a care home in England, the home may count towards paying the fees, but not always and not straight away. There is a 12-week breathing space, a council scheme that can delay the sale, and cases where the home isn't counted at all. Here is how it works and how to handle a sale if one is needed.",
+  "key_facts": [
+    {"value": "£23,250", "label": "Above this, you usually pay your own care home fees", "note": "England capital limit"},
+    {"value": "£14,250", "label": "Below this, your capital isn't counted", "note": "England lower limit"},
+    {"value": "12 weeks", "label": "Home not counted after a permanent move to a care home", "note": "The property disregard"},
+    {"value": "0", "label": "Home counted for care in your own home", "note": "Only a care home move counts it"}
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {"p": "Your home is only taken into account if you move permanently into a care home. It is not counted if you receive care in your own home. Even then, it is not counted for the first 12 weeks, and it is ignored altogether if your partner, or in some cases a relative aged 60 or over or a disabled relative, still lives there."},
+        {"p": "If the home does count, you don't always have to sell straight away. Councils offer deferred payment agreements, where the council pays the fees and is repaid later, usually when the home is sold."},
+        {"note": "This is general information, not financial or legal advice. Rules are complex and each case is different. Speak to your council's adult social care team, Age UK, or a specialist care fees adviser regulated by the Financial Conduct Authority before making decisions.", "title": "Get advice first"}
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "How the council works out who pays",
+      "blocks": [
+        {"table": {
+          "head": ["Your capital (savings, investments, and your home if it counts)", "What usually happens in England"],
+          "rows": [
+            ["More than £23,250", "You pay the full fees yourself (you are a \"self-funder\")"],
+            ["Between £14,250 and £23,250", "The council helps. You pay from your income plus £1 a week for every £250 above £14,250"],
+            ["Less than £14,250", "The council helps. You pay from your income only, and your capital isn't counted"]
+          ]
+        }},
+        {"p": "These limits come from Age UK's guide to paying for a care home, updated April 2026. Councils carry out a financial assessment, so ask for one before deciding anything about the house."}
+      ]
+    },
+    {
+      "id": "when-not-counted",
+      "heading": "When the home isn't counted",
+      "blocks": [
+        {"list": [
+          "**Care at home.** Only a permanent move into a care home brings the house into the assessment.",
+          "**The first 12 weeks.** After a permanent move, the value of the main home is ignored for 12 weeks. This gives the family time to plan.",
+          "**A partner still lives there.** The home stays disregarded for as long as they live in it.",
+          "**Certain relatives live there.** It may also be disregarded if a family member living there is aged 60 or over or is disabled.",
+          "**Temporary stays.** Respite care and trial stays are treated differently from a permanent move."
+        ]}
+      ]
+    },
+    {
+      "id": "deferred",
+      "heading": "Deferred payment agreements",
+      "blocks": [
+        {"p": "If most of your money is tied up in the home, the council may agree to pay the care home fees for you and take a legal charge over the property. The debt is repaid later, when the home is sold or from the estate after death. Interest and admin charges usually apply."},
+        {"p": "A deferred payment can take the pressure off. It can mean you sell when the time is right, or rent the home out in the meantime, rather than accept the first offer. Ask your council whether you qualify."}
+      ]
+    },
+    {
+      "id": "gifting",
+      "heading": "Giving the home away before care",
+      "blocks": [
+        {"p": "Families sometimes ask whether they can transfer the house to children to protect it. Councils can treat this as \"deprivation of assets\" and assess you as if you still owned the home. It can also have tax effects. Don't do this without independent legal advice. Our guide to [selling or giving a house to a family member](/news/selling-a-house-to-a-family-member) explains the tax side."}
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you decide to sell",
+      "blocks": [
+        {"steps": [
+          "**Check who can sign.** If the owner can no longer manage their affairs, a registered lasting power of attorney for property and financial affairs, or a deputy appointed by the Court of Protection, is needed to sell.",
+          "**Get a valuation.** We value homes within 72 hours of your request. A realistic price helps you plan the fees.",
+          "**Clear and prepare gently.** Homes don't need to be emptied before marketing. We can advise on what matters to buyers and what doesn't.",
+          "**Decide on viewings.** We can carry out viewings for you, which helps when family live away or the owner has moved out.",
+          "**Keep the council and care home updated.** Tell them a sale is under way and when completion is expected."
+        ]},
+        {"p": "We follow a policy for customers in vulnerable circumstances, and we are happy to deal with family members or attorneys. See [how we support vulnerable customers](/vulnerable-customers)."}
+      ]
+    },
+    {
+      "id": "our-part",
+      "heading": "Our fees",
+      "blocks": [
+        {"p": "Our fee is 1.2% including VAT, paid only when the sale completes, with nothing upfront. That is £2,640 on a £220,000 sale. Sellers sign a 12-week sole agency agreement with two weeks' notice after it, and a £360 withdrawal fee if they take the home off the market during the 12 weeks. If the house is empty and needs work, an auction can also be an option once ours open in 2027. Ask us about [which route suits](/which-route)."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Will I have to sell my house to pay for care?", "a": "Not if you receive care at home, and not if your partner still lives in the house. If you move permanently into a care home and the home counts, you may still be able to delay a sale with a deferred payment agreement."},
+    {"q": "What is the 12-week property disregard?", "a": "When you move permanently into a care home, the value of your main home is ignored for the first 12 weeks. The council may help with fees during that time if your other savings are below the limit."},
+    {"q": "Can my children sell the house for me?", "a": "Only if they have legal authority, such as a registered lasting power of attorney for property and finances, or a Court of Protection deputyship. Otherwise the owner must sign."},
+    {"q": "Can I rent the house out instead of selling?", "a": "Sometimes. Rental income will usually count in the financial assessment. Check with the council and an adviser first."}
+  ],
+  "related": [
+    {"title": "Downsizing your home", "href": "/news/downsizing-your-home"},
+    {"title": "Selling an inherited property", "href": "/guides/selling-an-inherited-property"},
+    {"title": "Probate sales: steps for executors", "href": "/guides/probate-sales-steps-for-executors"},
+    {"title": "Supporting vulnerable customers", "href": "/vulnerable-customers"},
+    {"title": "Book a valuation", "href": "/book-a-valuation"}
+  ],
+  "sources": [
+    {"name": "Age UK: Paying for a care home", "url": "https://www.ageuk.org.uk/information-advice/care/paying-for-care/paying-for-a-care-home/", "date": "2026-04-09"},
+    {"name": "NHS: Paying for your own care (self-funding)", "url": "https://www.nhs.uk/social-care-and-support/money-work-and-benefits/paying-for-your-own-care-self-funding/", "date": "2026-04-17"},
+    {"name": "GOV.UK: Make, register or end a lasting power of attorney", "url": "https://www.gov.uk/power-of-attorney"},
+    {"name": "GOV.UK: Inheritance Tax", "url": "https://www.gov.uk/inheritance-tax"}
+  ],
+  "publish_now": true
+}

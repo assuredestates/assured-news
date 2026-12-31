@@ -1,0 +1,139 @@
+{
+  "slug": "selling-a-house-with-damp",
+  "title": "Selling a house with damp: what to fix, what to declare and what buyers' surveys find",
+  "seo_title": "Selling a house with damp",
+  "description": "How to sell a home with damp or condensation: the common causes, which fixes are worth doing first, what to tell buyers, and how surveys report damp.",
+  "category": "Selling",
+  "keyword": "selling a house with damp",
+  "summary": "Damp is one of the most common things a buyer's survey flags, especially in older Midlands terraces. Most of it has simple causes: condensation, blocked gutters, high ground levels or failed seals. Fixing the cause before you sell, and being open about it, usually costs far less than a nervous buyer's price cut.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "You can sell a house with damp. Find the cause, fix what is cheap and obvious, keep the receipts, and answer the property information form honestly. Covering up damp with fresh paint just before viewings is a risk: surveyors use damp meters, and hidden problems can lead to claims after completion."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "The common types",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Type",
+              "Usual signs",
+              "Usual causes"
+            ],
+            "rows": [
+              [
+                "Condensation",
+                "Black mould on cold walls, wet windows, musty smell",
+                "Not enough ventilation or heating, drying clothes indoors"
+              ],
+              [
+                "Penetrating damp",
+                "Patches after rain, often high on walls",
+                "Blocked gutters, cracked render, roof or pointing problems"
+              ],
+              [
+                "Rising damp",
+                "Tide marks low on ground-floor walls",
+                "Bridged or failed damp-proof course, raised ground or path levels"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "heading": "Fixes worth doing before you sell",
+      "blocks": [
+        {
+          "list": [
+            "Clear gutters and downpipes and repair leaks.",
+            "Lower soil or paving that sits above the damp-proof course.",
+            "Add or fix extractor fans in kitchens and bathrooms.",
+            "Repoint or repair render where water gets in.",
+            "Treat and repaint mould only after the cause is fixed.",
+            "Keep invoices and any guarantees to give to the buyer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surveys",
+      "heading": "What buyers' surveys say",
+      "blocks": [
+        {
+          "p": "A surveyor will often recommend a specialist damp report if readings are high. Some damp specialists also sell treatments, so an independent surveyor's view can help. If a survey flags damp, ask to see the wording, get your own quote, and agree any price change on the cost of the fix, not a guess."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to declare damp when selling?",
+      "a": "If you know about damp, answer the property information form honestly and share any reports or guarantees. Saying no when you know there is a problem can lead to a claim after completion."
+    },
+    {
+      "q": "Will damp stop a buyer getting a mortgage?",
+      "a": "Usually not on its own. A lender may ask for a specialist report or hold back part of the loan until work is done if the damp is serious."
+    },
+    {
+      "q": "Is it worth fixing damp before selling?",
+      "a": "Fixing the cause, such as gutters, ventilation or ground levels, is often cheap and stops buyers worrying. Large works are less clear-cut, so get a quote and talk to your agent."
+    }
+  ],
+  "related": [
+    {
+      "title": "Do I have to disclose problems?",
+      "href": "/guides/do-i-have-to-disclose-problems"
+    },
+    {
+      "title": "Selling a house with structural problems",
+      "href": "/guides/selling-a-house-with-structural-problems"
+    },
+    {
+      "title": "Should I renovate before selling?",
+      "href": "/guides/should-i-renovate-before-selling"
+    },
+    {
+      "title": "Choosing the right survey",
+      "href": "/guides/choosing-the-right-survey"
+    },
+    {
+      "title": "Selling a house with asbestos",
+      "href": "/news/selling-a-house-with-asbestos"
+    },
+    {
+      "title": "Selling a house with Japanese knotweed",
+      "href": "/news/selling-a-house-with-japanese-knotweed"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

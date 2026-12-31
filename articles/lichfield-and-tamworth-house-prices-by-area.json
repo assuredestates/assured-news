@@ -1,0 +1,214 @@
+{
+  "slug": "lichfield-and-tamworth-house-prices-by-area",
+  "title": "Lichfield and Tamworth house prices by area: what homes sell for in 6 neighbourhoods",
+  "seo_title": "Lichfield and Tamworth house prices by area",
+  "description": "Typical prices paid in 6 neighbourhoods in and around Lichfield and Tamworth, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Lichfield and Tamworth",
+  "category": "Market update",
+  "keyword": "Lichfield and Tamworth house prices by area",
+  "summary": "House prices around Lichfield and Tamworth vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Lichfield south sold for £398,500, while in Wilnecote and Amington it was £247,500. Here are typical prices paid in 6 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£335,000",
+      "label": "Typical price paid in Lichfield",
+      "note": "Median, year to October 2026, WS13 and WS14 postcodes"
+    },
+    {
+      "value": "£250,000",
+      "label": "Typical price paid in Tamworth",
+      "note": "Median, year to October 2026, B77, B78 and B79 postcodes"
+    },
+    {
+      "value": "£398,500",
+      "label": "Highest of the 6 areas: Lichfield south",
+      "note": "WS14"
+    },
+    {
+      "value": "£247,500",
+      "label": "Lowest of the 6 areas: Wilnecote and Amington",
+      "note": "B77"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 6 neighbourhoods we track, the highest typical prices are in Lichfield south, Lichfield north and Burntwood and Chasetown. The lowest are in Fazeley and Polesworth, Tamworth town and Wilnecote and Amington."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 6 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Lichfield south",
+                "WS14",
+                "£398,500",
+                "£270,000",
+                "£310,000",
+                "208"
+              ],
+              [
+                "Lichfield north",
+                "WS13",
+                "£320,000",
+                "£271,000",
+                "£312,500",
+                "384"
+              ],
+              [
+                "Burntwood and Chasetown",
+                "WS7",
+                "£267,000",
+                "£226,475",
+                "£250,000",
+                "315"
+              ],
+              [
+                "Fazeley and Polesworth",
+                "B78",
+                "£261,750",
+                "£195,000",
+                "£263,000",
+                "318"
+              ],
+              [
+                "Tamworth town",
+                "B79",
+                "£256,000",
+                "£215,000",
+                "£254,000",
+                "294"
+              ],
+              [
+                "Wilnecote and Amington",
+                "B77",
+                "£247,500",
+                "£196,000",
+                "£240,000",
+                "592"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Lichfield south](/estate-agents-lichfield)",
+            "[Lichfield north](/estate-agents-lichfield)",
+            "[Burntwood and Chasetown](/estate-agents-burntwood)",
+            "[Fazeley and Polesworth](/estate-agents-tamworth)",
+            "[Tamworth town](/estate-agents-tamworth)",
+            "[Wilnecote and Amington](/estate-agents-wilnecote)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Lichfield and the villages around it have more detached houses; Tamworth town and Wilnecote have more terraces and semis.",
+            "The city premium. Lichfield's cathedral city centre and conservation areas are in short supply and in demand.",
+            "Transport. Lichfield Trent Valley and Tamworth stations have direct trains to London, and Lichfield City and Tamworth have trains to Birmingham. The A38, A5 and M42 are close by.",
+            "Countryside. Areas near Cannock Chase and the villages tend to sell for more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Lichfield?",
+      "a": "The typical (median) price paid was £335,000 in the year to October 2026, from 592 sales (WS13 and WS14 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "What is the average house price in Tamworth?",
+      "a": "The typical (median) price paid was £250,000 in the year to October 2026, from 1,204 sales (B77, B78 and B79 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Lichfield and Tamworth?",
+      "a": "Of the 6 neighbourhoods we track, Lichfield south had the highest typical price at £398,500, followed by Lichfield north and Burntwood and Chasetown."
+    },
+    {
+      "q": "Where are the cheapest homes around Lichfield and Tamworth?",
+      "a": "The lowest typical prices were in Wilnecote and Amington, Tamworth town and Fazeley and Polesworth. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Lichfield house prices",
+      "href": "/house-prices/lichfield"
+    },
+    {
+      "title": "Tamworth house prices",
+      "href": "/house-prices/tamworth"
+    },
+    {
+      "title": "Estate agents in Lichfield",
+      "href": "/estate-agents-lichfield"
+    },
+    {
+      "title": "Estate agents in Tamworth",
+      "href": "/estate-agents-tamworth"
+    },
+    {
+      "title": "Estate agents in Burntwood and Chasetown",
+      "href": "/estate-agents-burntwood"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Walsall house prices by area",
+      "href": "/news/walsall-house-prices-by-area"
+    },
+    {
+      "title": "Burton and Cannock house prices by area",
+      "href": "/news/burton-and-cannock-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

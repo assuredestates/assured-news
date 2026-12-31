@@ -1,0 +1,304 @@
+{
+  "slug": "stoke-on-trent-house-prices-by-area",
+  "title": "Stoke-on-Trent house prices by area: what homes sell for in 19 neighbourhoods",
+  "seo_title": "Stoke-on-Trent house prices by area",
+  "description": "Typical prices paid in 19 Stoke-on-Trent neighbourhoods, from Trentham and Meir to Shelton and Fenton, with terraced and semi-detached prices for each.",
+  "area": "Stoke-on-Trent",
+  "category": "Market update",
+  "keyword": "Stoke-on-Trent house prices by area",
+  "summary": "House prices in Stoke-on-Trent change a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Trentham sold for £261,000, while in Shelton and Etruria it was £98,000. Here are typical prices paid in 19 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£165,000",
+      "label": "Typical price paid across Stoke-on-Trent",
+      "note": "Median, year to October 2026"
+    },
+    {
+      "value": "£261,000",
+      "label": "Highest of the 19 areas: Trentham",
+      "note": "ST4 8"
+    },
+    {
+      "value": "£98,000",
+      "label": "Lowest of the 19 areas: Shelton and Etruria",
+      "note": "ST1 3 and ST1 4"
+    },
+    {
+      "value": "2,294",
+      "label": "Homes sold in the city's core postcodes",
+      "note": "Year to October 2026"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "The dearest neighbourhoods are on the southern and eastern edges of the city: Trentham, Meir and Milton and Baddeley Green. The lowest typical prices are in and around the older central areas, such as Cobridge, Fenton and Shelton and Etruria, where terraced houses and flats make up more of the sales."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 19 Stoke-on-Trent neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Trentham",
+                "ST4 8",
+                "£261,000",
+                "£214,000",
+                "£232,500",
+                "175"
+              ],
+              [
+                "Meir",
+                "ST3 7",
+                "£244,000",
+                "£140,000",
+                "£197,500",
+                "125"
+              ],
+              [
+                "Milton and Baddeley Green",
+                "ST2 7",
+                "£200,000",
+                "£155,000",
+                "£199,950",
+                "93"
+              ],
+              [
+                "Norton and Ball Green",
+                "ST6 8",
+                "£180,000",
+                "£155,500",
+                "£165,000",
+                "120"
+              ],
+              [
+                "Weston Coyney",
+                "ST3 5 and ST3 6",
+                "£175,000",
+                "£145,000",
+                "£170,000",
+                "246"
+              ],
+              [
+                "Chell",
+                "ST6 7",
+                "£175,000",
+                "£146,000",
+                "£173,750",
+                "80"
+              ],
+              [
+                "Longton",
+                "ST3 1, ST3 2 and ST3 4",
+                "£169,750",
+                "£119,000",
+                "£172,000",
+                "196"
+              ],
+              [
+                "Penkhull and Hartshill",
+                "ST4 5, ST4 6 and ST4 7",
+                "£160,000",
+                "£140,000",
+                "£181,500",
+                "207"
+              ],
+              [
+                "Bucknall and Abbey Hulton",
+                "ST2 8 and ST2 9",
+                "£160,000",
+                "£115,000",
+                "£160,000",
+                "136"
+              ],
+              [
+                "Blurton",
+                "ST3 3",
+                "£160,000",
+                "£155,750",
+                "£160,000",
+                "53"
+              ],
+              [
+                "Birches Head and Sneyd Green",
+                "ST1 6",
+                "£160,000",
+                "£115,000",
+                "£172,250",
+                "121"
+              ],
+              [
+                "Tunstall",
+                "ST6 5 and ST6 6",
+                "£145,000",
+                "£105,000",
+                "£150,000",
+                "228"
+              ],
+              [
+                "Bentilee",
+                "ST2 0",
+                "£140,000",
+                "£145,000",
+                "£140,000",
+                "51"
+              ],
+              [
+                "Hanley",
+                "ST1",
+                "£130,000",
+                "£107,000",
+                "£172,000",
+                "251"
+              ],
+              [
+                "Stoke-upon-Trent",
+                "ST4 1 and ST4 4",
+                "£128,750",
+                "£113,000",
+                "£176,000",
+                "88"
+              ],
+              [
+                "Burslem",
+                "ST6 1 to ST6 4",
+                "£116,000",
+                "£105,000",
+                "£172,000",
+                "159"
+              ],
+              [
+                "Cobridge",
+                "ST1 5",
+                "£115,000",
+                "£96,125",
+                "£193,750",
+                "35"
+              ],
+              [
+                "Fenton",
+                "ST4 3",
+                "£106,000",
+                "£97,000",
+                "£155,000",
+                "60"
+              ],
+              [
+                "Shelton and Etruria",
+                "ST1 3 and ST1 4",
+                "£98,000",
+                "£96,500",
+                "£180,000",
+                "73"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode sector. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood has its own page with streets, recent sales and trends."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Trentham, Meir and Milton have more semi-detached and detached houses. Hanley, Shelton and Fenton have more Victorian terraces and flats.",
+            "Age and condition. Many central streets were built for pottery workers more than a century ago, and homes needing work sell for less.",
+            "Transport. Quick access to the A50, A500 and M6 helps support prices in places like Trentham and Meir.",
+            "Landlord demand. Areas near Staffordshire University and the Royal Stoke University Hospital attract buy-to-let buyers."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Stoke-on-Trent?",
+      "a": "The typical (median) price paid was £165,000 in the year to October 2026, from 2,294 sales in the city's core postcodes, according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest in Stoke-on-Trent?",
+      "a": "Of the 19 neighbourhoods we track, Trentham had the highest typical price at £261,000, followed by Meir and Milton and Baddeley Green."
+    },
+    {
+      "q": "Where are the cheapest houses in Stoke-on-Trent?",
+      "a": "The lowest typical prices were in Shelton and Etruria, Fenton and Cobridge, where more of the homes sold are terraces and flats. Individual streets vary widely."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Stoke-on-Trent house prices",
+      "href": "/house-prices/stoke-on-trent"
+    },
+    {
+      "title": "Estate agents in Stoke-on-Trent",
+      "href": "/estate-agents-stoke-on-trent"
+    },
+    {
+      "title": "Selling a terraced house in Stoke-on-Trent",
+      "href": "/news/selling-a-terraced-house-stoke-on-trent"
+    },
+    {
+      "title": "Estate agents in Trentham",
+      "href": "/estate-agents-trentham"
+    },
+    {
+      "title": "Estate agents in Hanley",
+      "href": "/estate-agents-hanley"
+    },
+    {
+      "title": "Book a valuation",
+      "href": "/book-a-valuation"
+    },
+    {
+      "title": "Newcastle-under-Lyme house prices by area",
+      "href": "/news/newcastle-under-lyme-house-prices-by-area"
+    },
+    {
+      "title": "Kidderminster, Bromsgrove and Redditch house prices by area",
+      "href": "/news/kidderminster-bromsgrove-and-redditch-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

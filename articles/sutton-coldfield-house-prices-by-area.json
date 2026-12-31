@@ -1,0 +1,180 @@
+{
+  "slug": "sutton-coldfield-house-prices-by-area",
+  "title": "Sutton Coldfield house prices by area: what homes sell for in 5 neighbourhoods",
+  "seo_title": "Sutton Coldfield house prices by area",
+  "description": "Typical prices paid in 5 neighbourhoods in and around Sutton Coldfield, with terraced and semi-detached prices for each, from HM Land Registry data.",
+  "area": "Sutton Coldfield",
+  "category": "Market update",
+  "keyword": "Sutton Coldfield house prices by area",
+  "summary": "House prices around Sutton Coldfield vary a lot from one neighbourhood to the next. In the year to October 2026 the typical home in Four Oaks sold for £425,000, while in Boldmere it was £330,000. Here are typical prices paid in 5 neighbourhoods, from HM Land Registry figures, and what drives the gaps.",
+  "key_facts": [
+    {
+      "value": "£377,500",
+      "label": "Typical price paid in Sutton Coldfield",
+      "note": "Median, year to October 2026, B72, B73, B74, B75 and B76 postcodes"
+    },
+    {
+      "value": "£425,000",
+      "label": "Highest of the 5 areas: Four Oaks",
+      "note": "B74 4"
+    },
+    {
+      "value": "£330,000",
+      "label": "Lowest of the 5 areas: Boldmere",
+      "note": "B73 5"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Of the 5 neighbourhoods we track, the highest typical prices are in Four Oaks and in Mere Green and Rectory. The lowest are in Walmley and Boldmere, with Wylde Green and Maney in between."
+        },
+        {
+          "p": "A neighbourhood's typical price mostly reflects the mix of homes sold there. An area with many detached houses will show a higher figure than one made up mainly of terraces, even if similar homes cost about the same in both."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "Typical prices in 5 neighbourhoods",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Neighbourhood",
+              "Postcodes counted",
+              "All homes",
+              "Terraced",
+              "Semi-detached",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "Four Oaks",
+                "B74 4",
+                "£425,000",
+                "£357,500",
+                "£412,500",
+                "139"
+              ],
+              [
+                "Mere Green and Rectory",
+                "B75",
+                "£400,000",
+                "£285,000",
+                "£365,000",
+                "325"
+              ],
+              [
+                "Wylde Green and Maney",
+                "B72",
+                "£385,000",
+                "£287,500",
+                "£406,250",
+                "117"
+              ],
+              [
+                "Walmley",
+                "B76 1 and 2",
+                "£350,000",
+                "£270,000",
+                "£335,000",
+                "214"
+              ],
+              [
+                "Boldmere",
+                "B73 5",
+                "£330,000",
+                "£310,000",
+                "£372,000",
+                "165"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Median prices paid in the year to October 2026, from HM Land Registry price paid data, by postcode district. Areas with fewer sales can move a lot from year to year, so treat them as a guide. Each neighbourhood links to its own page with streets, recent sales and trends."
+        },
+        {
+          "list": [
+            "[Four Oaks](/estate-agents-four-oaks)",
+            "[Mere Green and Rectory](/house-prices/sutton-coldfield)",
+            "[Wylde Green and Maney](/estate-agents-wylde-green)",
+            "[Walmley](/estate-agents-walmley)",
+            "[Boldmere](/estate-agents-boldmere)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "What drives the differences",
+      "blocks": [
+        {
+          "list": [
+            "The type of home. Four Oaks and Mere Green have many large detached houses, including the private roads of the Four Oaks Estate. Boldmere has more terraces and smaller semis.",
+            "Sutton Park. Streets that back on to or sit close to the park carry a premium.",
+            "Schools. The grammar schools and well-regarded primaries draw families from across Birmingham and keep demand strong.",
+            "Stations. The Cross-City line at Wylde Green, Sutton Coldfield, Four Oaks and Butlers Lane gives a direct train into Birmingham New Street."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "If you're thinking of selling",
+      "blocks": [
+        {
+          "p": "The neighbourhood figure is a starting point, not a valuation. What matters is what similar homes on your street have sold for. We value from those sales, by video call or a visit, and send it in writing. Our fee for homes is 1.2% including VAT."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the average house price in Sutton Coldfield?",
+      "a": "The typical (median) price paid was £377,500 in the year to October 2026, from 1,337 sales (B72, B73, B74, B75 and B76 postcodes), according to HM Land Registry."
+    },
+    {
+      "q": "Where are house prices highest around Sutton Coldfield?",
+      "a": "Of the 5 neighbourhoods we track, Four Oaks had the highest typical price at £425,000, followed by Mere Green and Rectory and Wylde Green and Maney."
+    },
+    {
+      "q": "Where are the cheapest homes around Sutton Coldfield?",
+      "a": "The lowest typical prices were in Boldmere, Walmley and Wylde Green and Maney. Individual streets vary widely, so check recent sales on the street itself."
+    },
+    {
+      "q": "How often are these figures updated?",
+      "a": "Our neighbourhood pages update each month when HM Land Registry publishes new sales."
+    }
+  ],
+  "related": [
+    {
+      "title": "Sutton Coldfield house prices",
+      "href": "/house-prices/sutton-coldfield"
+    },
+    {
+      "title": "Birmingham house prices by area",
+      "href": "/news/birmingham-house-prices-by-area"
+    },
+    {
+      "title": "Lichfield and Tamworth house prices by area",
+      "href": "/news/lichfield-and-tamworth-house-prices-by-area"
+    },
+    {
+      "title": "Walsall house prices by area",
+      "href": "/news/walsall-house-prices-by-area"
+    }
+  ],
+  "sources": [
+    {
+      "name": "HM Land Registry: Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

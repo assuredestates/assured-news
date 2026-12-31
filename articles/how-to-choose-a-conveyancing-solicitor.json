@@ -1,0 +1,151 @@
+{
+  "slug": "how-to-choose-a-conveyancing-solicitor",
+  "title": "How to choose a conveyancing solicitor or conveyancer when you sell or buy",
+  "seo_title": "How to choose a conveyancing solicitor",
+  "description": "How to choose a solicitor or licensed conveyancer for a house sale or purchase: what to compare in quotes, the questions to ask and when to instruct them.",
+  "category": "Selling",
+  "keyword": "how to choose a conveyancing solicitor",
+  "summary": "The legal work in a sale or purchase is called conveyancing. A solicitor or a licensed conveyancer can do it. The right choice can take weeks off a move, and the cheapest quote is not always the cheapest bill. Here is what to compare and what to ask before you instruct anyone.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Get two or three written quotes, compare them like for like, and choose on communication and experience as well as price. Instruct before you market or start viewing, so the early paperwork is done when an offer is agreed."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": "Solicitor or licensed conveyancer?",
+      "blocks": [
+        {
+          "p": "Both are regulated and both can handle a sale or purchase. Solicitors are regulated by the Solicitors Regulation Authority and licensed conveyancers by the Council for Licensed Conveyancers. If you are buying with a mortgage, check the firm is on your lender's approved panel."
+        }
+      ]
+    },
+    {
+      "id": "quotes",
+      "heading": "Comparing quotes",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Check",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Legal fee and what it includes",
+                "Some quotes leave out leasehold work, mortgages or new-build extras"
+              ],
+              [
+                "Disbursements",
+                "Searches, Land Registry fees and bank transfer fees are paid on top"
+              ],
+              [
+                "Extra charges",
+                "Fees for ID checks, gifted deposits, indemnity policies or expedited work"
+              ],
+              [
+                "What happens if the sale falls through",
+                "Some firms charge for work done; some offer no sale, no fee"
+              ],
+              [
+                "VAT",
+                "Check whether figures include it"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "heading": "Questions to ask",
+      "blocks": [
+        {
+          "list": [
+            "Who will handle my file day to day, and how do I reach them?",
+            "How many files does that person run at once?",
+            "Do you use an online portal or email for updates?",
+            "How quickly do you usually send out the contract pack after instruction?",
+            "Have you handled this type of property before: leasehold, new build, auction or unregistered?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "heading": "When to instruct",
+      "blocks": [
+        {
+          "p": "Sellers who instruct at the point of listing can complete the property forms, order leasehold packs and have ID checks done before a buyer is found. Buyers who have a firm ready can give its details with their offer, which makes the offer look stronger."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a solicitor better than a licensed conveyancer?",
+      "a": "Not necessarily. Both are regulated and qualified to do conveyancing. Choose on experience with your type of property, communication and a clear quote."
+    },
+    {
+      "q": "Do I have to use the solicitor my estate agent recommends?",
+      "a": "No. You are free to choose your own. If an agent recommends a firm, they should tell you about any referral fee they receive."
+    },
+    {
+      "q": "When should I instruct a solicitor when selling?",
+      "a": "As early as possible, ideally when you put the home on the market, so the forms and ID checks are ready when you accept an offer."
+    }
+  ],
+  "related": [
+    {
+      "title": "Conveyancing for sellers",
+      "href": "/guides/conveyancing-for-sellers"
+    },
+    {
+      "title": "Conveyancing for buyers",
+      "href": "/guides/conveyancing-for-buyers"
+    },
+    {
+      "title": "Conveyancing costs and delays",
+      "href": "/guides/conveyancing-costs-and-delays"
+    },
+    {
+      "title": "The property information form (TA6)",
+      "href": "/news/property-information-form-ta6-explained"
+    },
+    {
+      "title": "How long does it take to sell a house?",
+      "href": "/news/how-long-does-it-take-to-sell-a-house"
+    },
+    {
+      "title": "Property searches explained",
+      "href": "/news/property-searches-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

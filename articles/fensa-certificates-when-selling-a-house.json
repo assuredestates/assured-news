@@ -1,0 +1,155 @@
+{
+  "slug": "fensa-certificates-when-selling-a-house",
+  "title": "FENSA certificates when selling a house: what you need for replacement windows and doors",
+  "seo_title": "FENSA certificates when selling a house",
+  "description": "Why a buyer's solicitor asks for a FENSA or building control certificate for replacement windows and doors, and what to do if you cannot find one.",
+  "category": "Selling",
+  "keyword": "fensa certificate selling house",
+  "summary": "If windows or external doors in your home have been replaced since April 2002, the buyer's solicitor will ask for proof that the work met building regulations. That proof is usually a certificate from a competent person scheme such as FENSA or Certass, or a completion certificate from the council's building control team. A missing certificate is common and can be put right. Here is how.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Find the certificate for any windows or doors replaced since 1 April 2002 before you go on the market. If it is missing, you can usually order a copy from the scheme the installer belonged to. If the work was never certified, the options are a regularisation certificate from the council or an indemnity policy, and your solicitor will advise which fits."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why the certificate matters",
+      "blocks": [
+        {
+          "list": [
+            "Replacing windows and external doors is building work, so it has to meet building regulations.",
+            "GOV.UK says an installer registered with a competent person scheme can self-certify the work and gives you a certificate within 8 weeks of completion.",
+            "That certificate shows up in solicitors' searches when you sell.",
+            "The property information form (TA6) asks whether windows and doors have been replaced and asks for the paperwork."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which",
+      "heading": "Which paperwork counts",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Who did the work",
+              "Paperwork to look for"
+            ],
+            "rows": [
+              [
+                "Installer in a competent person scheme, such as FENSA or Certass",
+                "The scheme's certificate of compliance"
+              ],
+              [
+                "Installer not in a scheme, or you fitted them yourself",
+                "A building regulations completion certificate from building control"
+              ],
+              [
+                "Windows fitted before 1 April 2002",
+                "No certificate is needed for the installation"
+              ],
+              [
+                "A new-build or an extension",
+                "The completion certificate for the whole build normally covers them"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "If you cannot find the certificate",
+      "blocks": [
+        {
+          "list": [
+            "Ask the scheme for a copy. FENSA and Certass both let you search by address and order a replacement for a small fee.",
+            "Ask the installer, if they are still trading.",
+            "If the work was never certified, the council can inspect and issue a regularisation certificate. This takes time and may need work opened up.",
+            "An indemnity policy is often the quickest route, but it only covers the cost of enforcement and you must not have contacted the council about the work first."
+          ]
+        },
+        {
+          "p": "Take your solicitor's advice before you contact the council, because doing so can rule out the insurance route."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Gather certificates for windows, doors, the boiler and any electrical work at the same time.",
+            "Keep guarantees as well: buyers like to see them, even though they are separate from the certificate.",
+            "Tell your agent about any windows in a listed building or conservation area, where different consents can apply.",
+            "Raise a missing certificate early so it does not hold up exchange."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a FENSA certificate to sell my house?",
+      "a": "You need evidence that windows and external doors replaced since 1 April 2002 met building regulations. A FENSA certificate is one form of that evidence. A Certass certificate or a building control completion certificate also does the job."
+    },
+    {
+      "q": "What if I have lost my FENSA certificate?",
+      "a": "You can order a replacement from FENSA using the property's address, for a small fee. If the installer used a different scheme, ask that scheme instead."
+    },
+    {
+      "q": "Can I sell a house without a FENSA certificate?",
+      "a": "Yes. If no certificate exists, the usual options are a regularisation certificate from the council or an indemnity policy. Your solicitor will advise which the buyer and their lender are likely to accept."
+    }
+  ],
+  "related": [
+    {
+      "title": "Selling a house without building regulations approval",
+      "href": "/news/selling-a-house-without-building-regulations"
+    },
+    {
+      "title": "Indemnity insurance when selling a house",
+      "href": "/news/indemnity-insurance-when-selling-a-house"
+    },
+    {
+      "title": "The property information form (TA6) explained",
+      "href": "/news/property-information-form-ta6-explained"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Selling a house with a wood-burning stove",
+      "href": "/news/selling-a-house-with-a-wood-burning-stove"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Building regulations approval: use a competent person scheme",
+      "url": "https://www.gov.uk/building-regulations-approval/use-a-competent-person-scheme",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: Building regulations approval",
+      "url": "https://www.gov.uk/building-regulations-approval",
+      "date": "2026-12-27"
+    }
+  ],
+  "publish_now": true
+}

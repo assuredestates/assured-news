@@ -1,0 +1,151 @@
+{
+  "slug": "joint-tenants-or-tenants-in-common",
+  "title": "Joint tenants or tenants in common: how you own a home together and why it matters",
+  "seo_title": "Joint tenants or tenants in common?",
+  "description": "The difference between joint tenants and tenants in common, what happens when one owner dies or you separate, how to check which you are and how to change it.",
+  "category": "Buying",
+  "keyword": "joint tenants or tenants in common",
+  "summary": "When two or more people own a home, they hold it in one of two ways: as joint tenants or as tenants in common. The choice decides what happens to the home if one owner dies and how shares are treated if you separate or sell. It is made when you buy, but it can be changed later.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Joint tenants own the whole home together, and it passes automatically to the surviving owner. Tenants in common each own a share, which can be unequal and can be left in a will."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Side by side",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Question",
+              "Joint tenants",
+              "Tenants in common"
+            ],
+            "rows": [
+              [
+                "Shares",
+                "Equal rights to the whole property",
+                "Can own different shares"
+              ],
+              [
+                "If one owner dies",
+                "Passes automatically to the other owners",
+                "The share does not pass automatically"
+              ],
+              [
+                "Can you leave it in a will?",
+                "No",
+                "Yes"
+              ],
+              [
+                "Often chosen by",
+                "Married couples and civil partners",
+                "Friends, relatives, or partners who paid in unequal amounts"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "How to check which you are",
+      "blocks": [
+        {
+          "p": "Look at your title register from HM Land Registry. Tenants in common normally have a restriction on the register saying that a sole surviving owner cannot sell without another trustee or a court order. If there is no such restriction, you are probably joint tenants."
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "heading": "Changing it",
+      "blocks": [
+        {
+          "p": "GOV.UK says you can change from joint tenants to tenants in common, for example if you divorce or separate and want to leave your share to someone else, and from tenants in common to joint tenants, for example if you marry. Changing to tenants in common is called severance and one owner can do it without the other agreeing."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "heading": "What it means when you sell",
+      "blocks": [
+        {
+          "list": [
+            "All owners must agree to the sale and sign the documents, whichever way you own.",
+            "Tenants in common split the proceeds in their shares; a declaration of trust records these.",
+            "If a joint tenant has died, the survivor sells with the death certificate.",
+            "If a tenant in common has died, their share is dealt with through their estate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between joint tenants and tenants in common?",
+      "a": "Joint tenants have equal rights to the whole property and it passes automatically to the survivor. Tenants in common own separate shares, which can be unequal and can be left in a will."
+    },
+    {
+      "q": "Can I change from joint tenants to tenants in common?",
+      "a": "Yes. It is called severing the joint tenancy. It can be done without the other owner's agreement, and HM Land Registry is told so the register is updated."
+    },
+    {
+      "q": "Do both owners have to agree to sell a jointly owned house?",
+      "a": "Yes. All registered owners must sign. If one refuses, the other can ask a court to order a sale, which is a last resort."
+    }
+  ],
+  "related": [
+    {
+      "title": "Buying a house together when unmarried",
+      "href": "/news/buying-a-house-together-unmarried"
+    },
+    {
+      "title": "Divorce: options for the family home",
+      "href": "/guides/divorce-options-for-the-family-home"
+    },
+    {
+      "title": "Inheriting with siblings",
+      "href": "/guides/inheriting-with-siblings"
+    },
+    {
+      "title": "How to buy a house step by step",
+      "href": "/guides/how-to-buy-a-house-step-by-step"
+    },
+    {
+      "title": "Selling a house with power of attorney",
+      "href": "/news/selling-a-house-with-power-of-attorney"
+    },
+    {
+      "title": "Selling a house to a family member: what to know",
+      "href": "/news/selling-a-house-to-a-family-member"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Joint property ownership",
+      "url": "https://www.gov.uk/joint-property-ownership",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

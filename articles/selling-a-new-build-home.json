@@ -1,0 +1,115 @@
+{
+  "slug": "selling-a-new-build-home",
+  "title": "Selling a new-build home after a few years: warranties, management fees and competing with developers",
+  "seo_title": "Selling a new-build home: what to know",
+  "description": "How to resell a new-build home: competing with developer incentives, transferring the warranty, estate management charges, and paperwork buyers will ask for.",
+  "category": "Selling",
+  "keyword": "selling a new build house",
+  "summary": "Reselling a home bought new has a few quirks. You may be competing with the developer's incentives on the same estate, the buyer will want the warranty details, and many new estates have management charges. Here is how to price and present a nearly-new home so it sells.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Price from resale prices on your estate, not the developer's list prices. Gather the warranty, the estate management details and any snagging records, and make the most of what you have that a brand-new home doesn't: a finished garden, curtains, flooring and a settled street."
+        }
+      ]
+    },
+    {
+      "id": "compete",
+      "heading": "Competing with the developer",
+      "blocks": [
+        {
+          "list": [
+            "Developers may offer incentives such as paid fees or extras on new homes nearby.",
+            "Buyers compare your price with these offers, so be realistic.",
+            "Point out what is already done: flooring, turf, fences, blinds and no waiting for completion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "heading": "Paperwork to gather",
+      "blocks": [
+        {
+          "list": [
+            "The new-home warranty certificate and policy details. Many warranties last around ten years and pass to the next owner.",
+            "Any snagging lists and how they were fixed.",
+            "Estate management company details and the yearly charge.",
+            "Leasehold details if the home is leasehold.",
+            "The EPC, which is often high on newer homes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charges",
+      "heading": "Estate management charges",
+      "blocks": [
+        {
+          "p": "Many new estates have a management company that looks after roads, green spaces or play areas, paid for by a yearly charge. Buyers' solicitors will ask for the amount, what it covers and any arrears. Get a recent statement ready."
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I sell a new-build house straight away?",
+      "a": "Yes, though you may sell for less than you paid if you bought with a premium or incentives. Check recent resale prices on your estate first."
+    },
+    {
+      "q": "Does the new-build warranty transfer to the buyer?",
+      "a": "Usually, yes. Most new-home warranties stay with the property for their full term. Give the buyer the policy details."
+    },
+    {
+      "q": "What are estate management charges?",
+      "a": "They are yearly fees paid to a management company to maintain shared areas on some new estates. Buyers will ask what they cost and cover."
+    }
+  ],
+  "related": [
+    {
+      "title": "Buying off-plan checks",
+      "href": "/news/buying-off-plan-checks"
+    },
+    {
+      "title": "Leasehold reform: what has changed",
+      "href": "/news/leasehold-reform-what-has-changed"
+    },
+    {
+      "title": "Paperwork before marketing",
+      "href": "/guides/paperwork-before-marketing"
+    },
+    {
+      "title": "Our fees",
+      "href": "/fees"
+    },
+    {
+      "title": "Part exchange on a house explained",
+      "href": "/news/part-exchange-explained"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How to sell a home",
+      "url": "https://www.gov.uk/government/publications/how-to-sell-a-home",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "GOV.UK: How to buy a home",
+      "url": "https://www.gov.uk/government/publications/how-to-buy-a-home",
+      "date": "2026-12-26"
+    }
+  ],
+  "publish_now": true
+}

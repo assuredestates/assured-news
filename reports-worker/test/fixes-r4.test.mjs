@@ -10,6 +10,9 @@ import { CENTRES } from "../src/centres.js";
 import * as ml from "../src/mlist.js";
 import * as mlp from "../src/mlpages.js";
 import * as fu from "../src/followup.js";
+import { CHARTS_V2 } from "../src/charts2.js";
+// These tests read the markup of the old charts; test/charts2.test.mjs and test/charts2-pages.test.mjs cover the new ones.
+const OLD_CHARTS = { skip: CHARTS_V2 && "the new charts are on" };
 
 const { townPage, districtPage, streetPage, placePage, hubPage, valuationPage, sellFastPage, feesPage, cashPage, listPage, merge } = R;
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -612,10 +615,10 @@ test("journeys-13: a full postcode opens the sold prices for that postcode, and 
 });
 
 test("journeys-5: every neighbourhood page gives the fee in its first lines", () => {
-  assert.equal(index.places.length, 49);
+  assert.equal(index.places.length, 182);
   for (const x of index.places) {
     const p = placePage(read(`place/${x.slug}.json`), index), t = text(p.main);
-    assert.ok(t.includes(`We sell homes in ${x.name} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit.`), x.slug + ": the first lines");
+    assert.ok(t.includes(`We sell homes ${x.county ? "across" : "in"} ${x.name} on the open market for 1.2%, no sale no fee (\u00a3360 only if you withdraw in the first 12 weeks), with a free written valuation within 72 hours of our visit.`), x.slug + ": the first lines");
     assert.ok(p.main.includes('<li><b>Our fee is 1.2% of the sale price, including VAT.</b> No sale, no fee. <a href="/fees">See our fees</a>.</li>'), x.slug + ": the list");
     assert.ok(!/every fee published/i.test(p.main) && !/\+ ?VAT/i.test(p.main), x.slug);
   }
@@ -641,7 +644,7 @@ test("journeys-15: the button to the price guide promises the latest sales, not 
 });
 
 test("links-7: a link is worded as a local page only where the main site has that town's page", () => {
-  const GENERAL = ["bromsgrove", "kidderminster", "redditch", "shrewsbury", "shropshire", "telford", "worcester", "worcestershire"];
+  const GENERAL = [];   // since 25 Dec 2026 every town report has an agency and an auction page
   const link = (m, href) => [...m.matchAll(new RegExp(`<a href="${href}">([^<]*)</a>`, "g"))].map((x) => x[1]);
   for (const t of index.towns) {
     const town = T(t.slug), general = GENERAL.includes(t.slug), nm = town.name;
@@ -664,12 +667,12 @@ test("links-7: a link is worded as a local page only where the main site has tha
   }
   // postcode and street pages follow their town
   const tf4 = districtPage(Dj("TF4"), index).main, tf4s = streetOf("TF4", streetIndex.TF4[0]).main, b18 = districtPage(Dj("B18"), index).main;
-  assert.deepEqual(link(tf4, "/estate-agency"), ["how our estate agency works"]); assert.ok(link(tf4s, "/estate-agency").includes("how our estate agency works"));
+  assert.ok(link(tf4, "/estate-agents-telford").includes("selling with our estate agents in Telford")); assert.ok(link(tf4s, "/estate-agents-telford").length > 0);
   assert.ok(link(b18, "/estate-agents-birmingham").includes("selling with our estate agents in Birmingham"));
-  assert.ok(text(tf4).includes("Read more about how our estate agency works") && text(tf4s).includes("or read about how our estate agency works"));
+
 });
 
-test("a11y-13: the change-by-postcode chart is not marked as one picture, so its links are read as links", () => {
+test("a11y-13: the change-by-postcode chart is not marked as one picture, so its links are read as links", OLD_CHARTS, () => {
   let n = 0;
   for (const t of index.towns) {
     const m = townPage(T(t.slug), index).main, fig = /<figure class="rp-viz"[^>]*><figcaption>Change in a year by postcode<\/figcaption>[\s\S]*?<\/figure>/.exec(m);

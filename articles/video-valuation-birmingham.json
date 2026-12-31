@@ -1,0 +1,89 @@
+{
+  "slug": "video-valuation-birmingham",
+  "title": "Video valuations in Birmingham: how an online estate agent valuation works",
+  "seo_title": "Video valuation in Birmingham: how it works",
+  "description": "How a video valuation of your Birmingham home works, what to show on the call, when a home visit is better, and the latest Birmingham prices.",
+  "area": "Birmingham",
+  "category": "Selling",
+  "keyword": "video valuation estate agent Birmingham",
+  "image": {"url": "https://images.unsplash.com/photo-1548860258-be5cfff4f165?w=1600&q=75&auto=format&fit=crop", "alt": "The Selfridges building at the Bullring, Birmingham"},
+  "summary": "A video valuation is an estate agent's valuation done over a live video call instead of a visit. You walk the agent round your home on your phone, they ask questions, and they compare what they see with recent sales nearby. Here is how it works, how to get the most from the call, when a visit is still the better choice, and what homes in Birmingham are selling for.",
+  "key_facts": [
+    {"value": "£234,548", "label": "Average price of a Birmingham home", "note": "October 2026, UK House Price Index"},
+    {"value": "Down 0.7%", "label": "Change on a year earlier", "note": "October 2026"},
+    {"value": "3 agents", "label": "How many valuations GOV.UK suggests getting", "note": "GOV.UK, How to sell a home"},
+    {"value": "72 hours", "label": "Our written valuation after the call or visit", "note": "Free, no obligation"}
+  ],
+  "sections": [
+    {"id": "short-answer", "heading": "The short answer", "blocks": [
+      {"p": "A video valuation works the same way as a home visit, just on a screen. The agent looks at the rooms, the condition, the outside space and the street, asks about anything you've changed, and then values the home against what similar homes nearby have actually sold for."},
+      {"p": "It suits sellers who are busy, live away from the property, or want a figure quickly. It is not a formal survey: GOV.UK points out that an estate agent's valuation is an opinion of the likely selling price, and that a surveyor gives a formal valuation. Whichever way you're valued, ask for the evidence behind the figure."}
+    ]},
+    {"id": "how-it-works", "heading": "How a video valuation works", "blocks": [
+      {"steps": [
+        "Book a time. Tell the agent the address, the type of home and anything unusual, such as an extension, a loft conversion or a short lease.",
+        "Join the call. A video call on your phone, for example on WhatsApp, is easiest because you can walk from room to room.",
+        "Walk the agent round. Start outside with the front of the house and the street, then each room, the garden, parking and any outbuildings.",
+        "Answer a few questions. The agent will ask about the boiler and windows, the tenure, work you've done and why you're selling.",
+        "Get the figure in writing. A good agent sends a written valuation with the comparable sales behind it, a suggested asking price and a likely timetable."
+      ]}
+    ]},
+    {"id": "get-it-right", "heading": "How to get an accurate figure on a video call", "blocks": [
+      {"list": [
+        "Use daylight and turn the lights on, so rooms and finishes show properly.",
+        "Hold the phone in landscape and move slowly; pause in each corner of a room.",
+        "Show the things that move the price: the kitchen and bathroom, the boiler, the windows, the garden and any parking.",
+        "Point out work you've done, with rough dates: a new roof, rewiring, an extension. Have planning or building control papers to hand.",
+        "Be open about problems such as damp, subsidence or a past flood. GOV.UK says agents must pass on material information that could affect a buyer's decision, so it's better the figure allows for it now than a buyer finds it later.",
+        "Know your tenure. If the home is leasehold, have the years left on the lease, the ground rent and the service charge ready."
+      ]}
+    ]},
+    {"id": "video-or-visit", "heading": "Video call or home visit?", "blocks": [
+      {"p": "Both should end with the same thing: a figure backed by real sales. Video is quicker to arrange; a visit lets the agent judge things a camera can flatten, such as room sizes, light and noise."},
+      {"table": {"head": ["Situation", "Video call", "Home visit"], "rows": [
+        ["You live away from the property, or it's tenanted", "Good fit", "Possible, needs access"],
+        ["Standard house or flat in good order", "Good fit", "Good fit"],
+        ["You want a figure this week", "Easier to book", "Depends on diaries"],
+        ["Major work needed, or structural issues", "Starting point only", "Better"],
+        ["Unusual home, large plot or development potential", "Starting point only", "Better"],
+        ["Probate or a sale between family members", "Possible", "Often preferred"]
+      ]}},
+      {"p": "If the video call leaves questions, a good agent will say so and offer a visit before putting a figure in writing."}
+    ]},
+    {"id": "prices", "heading": "What Birmingham homes are selling for", "blocks": [
+      {"p": "These are the latest official averages for Birmingham from HM Land Registry and the Office for National Statistics. They cover October 2026 and are provisional. The figures by property type are rounded to the nearest £1,000."},
+      {"table": {"head": ["Property type", "Average price, October 2026"], "rows": [
+        ["All homes", "£234,548"], ["Detached", "£445,000"], ["Semi-detached", "£276,000"], ["Terraced", "£223,000"], ["Flat or maisonette", "£144,000"], ["First-time buyer purchase", "£212,000"]
+      ]}},
+      {"p": "Prices of all homes in Birmingham fell 0.7% over the year, while the England average rose 0.6% to £292,415. Flats fell 4.0%. Averages hide big differences between neighbourhoods, so a valuation should rely on sales in your street and the streets around it. You can look these up first in our [Birmingham house price report](/house-prices/birmingham) and our neighbourhood pages, such as [Edgbaston](/estate-agents-edgbaston), [Harborne](/estate-agents-harborne) and [Moseley](/estate-agents-moseley)."}
+    ]},
+    {"id": "after", "heading": "After the valuation", "blocks": [
+      {"p": "GOV.UK suggests asking three different agents to value your home, asking each for the evidence behind their figure, and not simply choosing the highest valuation, because a valuation doesn't guarantee the price you'll get. Pricing well above the evidence usually means a longer wait and price cuts later."},
+      {"p": "Before you sign with anyone, ask for every fee in writing, how long the agreement lasts and what it costs to leave it."}
+    ]},
+    {"id": "with-us", "heading": "A video valuation with us", "blocks": [
+      {"p": "We value homes across Birmingham at your home or by video call, whichever suits you, and send a written valuation within 72 hours, with the sold prices behind it and our recommendation for the open market or auction. It's free, with no obligation. [Book a valuation](/book-a-valuation) and choose a video call, or message us on WhatsApp on 0121 815 0208."},
+      {"p": "If you sell with us, our fee is 1.2% including VAT, paid only when the sale completes, with nothing upfront: £2,815 on a £234,548 sale, the Birmingham average. You sign a 12-week sole agency agreement, then two weeks' notice, and there's a £360 withdrawal fee only if you take the home off the market within the 12 weeks. We use the major property portals, including Rightmove, Zoopla, PrimeLocation, OnTheMarket and Home.co.uk."}
+    ]}
+  ],
+  "faq": [
+    {"q": "Is a video valuation as accurate as a home visit?", "a": "For a typical house or flat in good order, it can be, because the figure comes from recent sales nearby, not from the visit itself. Homes that need major work, have structural issues or have development potential are better seen in person, and a good agent will offer a visit if the call leaves questions."},
+    {"q": "Is a video valuation free?", "a": "Estate agents' valuations, by video or in person, are usually free and carry no obligation. Ours are free, with a written valuation within 72 hours."},
+    {"q": "Can I use a video valuation for a mortgage or probate?", "a": "A mortgage lender instructs its own surveyor, so an agent's valuation is not used for the mortgage. For probate, an agent's written valuation of the open market value at the date of death is often used; see our [probate valuation](/probate-valuation) page, and check with the estate's solicitor if the estate may owe Inheritance Tax."},
+    {"q": "What do I need for a video valuation?", "a": "A phone with a camera and a good connection, daylight, and a few details to hand: the tenure, any work done with rough dates, and, for a leasehold flat, the years left on the lease, the ground rent and the service charge."}
+  ],
+  "related": [
+    {"title": "Book a valuation", "href": "/book-a-valuation"},
+    {"title": "Estate agents in Birmingham", "href": "/estate-agents-birmingham"},
+    {"title": "House valuation in Birmingham", "href": "/house-valuation-birmingham"},
+    {"title": "Instant online valuation", "href": "/instant-valuation"},
+    {"title": "House valuations explained", "href": "/news/house-valuations-explained"},
+    {"title": "Our fees", "href": "/fees"}
+  ],
+  "sources": [
+    {"name": "HM Land Registry: UK House Price Index England, October 2026", "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026/uk-house-price-index-england-october-2026"},
+    {"name": "ONS: Housing prices in Birmingham", "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/", "date": "2026-12-16"},
+    {"name": "GOV.UK: How to sell a home", "url": "https://www.gov.uk/government/publications/how-to-sell-a-home/how-to-sell-a-home"}
+  ],
+  "publish_now": true
+}

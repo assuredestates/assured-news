@@ -13,7 +13,8 @@ test("lettings: every town has a rate area with five rates, and every area is in
     assert.ok(inPicker.has(t[1]), t[1] + " is in the picker");
     assert.match(t[3], /^[A-Z]{1,2}\d{1,2}$/);
   }
-  assert.equal(Object.keys(TOWNS).length, 20);
+  assert.equal(Object.keys(TOWNS).length, 42);
+  assert.equal(Object.values(TOWNS).filter((t) => t[4]).length, 22, "the 22 new towns are free-only");
   assert.equal(inPicker.size, Object.keys(LHA).length);
   const all = lhaAll();
   assert.equal(all.groups.length, 5);
@@ -44,6 +45,21 @@ test("lettings town: town lookup first, district if the town has too little, kep
   assert.equal(again.demand.days, 70);
   assert.equal(log.length, 2, "second visit uses KV, no credit");
   assert.equal(await ltTown(env, "nowhere"), null);
+});
+
+test("lettings town: the new towns show the free rates and spend no credits until ltpaid is on", async () => {
+  const log = stubFetch([["demand-rent", () => res(200, { status: "success", total_for_rent: 30, days_on_market: 40 })], ["rents-hmo", () => res(200, { status: "error" })]]);
+  const env = { AD: kv(), PROPERTYDATA_KEY: "k", AD_ON: "lettings,rooms" };
+  const v = await ltTown(env, "kidderminster");
+  assert.equal(v.name, "Kidderminster");
+  assert.equal(v.area, "Worcester North");
+  assert.deepEqual(v.lha, LHA["Worcester North"]);
+  assert.equal(v.demand, undefined);
+  assert.equal(v.rooms, undefined);
+  assert.equal(log.length, 0);
+  const w = await ltTown({ AD: kv(), PROPERTYDATA_KEY: "k", AD_ON: "lettings,ltpaid" }, "kidderminster");
+  assert.equal(w.demand.days, 40);
+  assert.equal(log.length, 1);
 });
 
 test("lettings town: no key or over the daily cap still gives the rates", async () => {
@@ -113,7 +129,11 @@ test("lettings LHA: the hand table matches the generated GOV.UK figures", () => 
 
 test("lettings LHA: town centres fall in the rate areas the town pages name", () => {
   const centres = { "stoke-on-trent": [53.0246, -2.1774], lichfield: [52.6817, -1.8262], tamworth: [52.6336, -1.6958], "burton-upon-trent": [52.8019, -1.6366],
-    birmingham: [52.4796, -1.9026], nuneaton: [52.523, -1.4652], telford: [52.6784, -2.4453], rugby: [52.3709, -1.265], worcester: [52.192, -2.22], solihull: [52.4118, -1.7776] };
+    birmingham: [52.4796, -1.9026], nuneaton: [52.523, -1.4652], telford: [52.6784, -2.4453], rugby: [52.3709, -1.265], worcester: [52.192, -2.22], solihull: [52.4118, -1.7776],
+    leek: [53.105, -2.0236], stone: [52.904, -2.147], rugeley: [52.759, -1.936], uttoxeter: [52.898, -1.865], "sutton-coldfield": [52.563, -1.822], stourbridge: [52.456, -2.147],
+    halesowen: [52.449, -2.05], warwick: [52.282, -1.585], "stratford-upon-avon": [52.192, -1.707], kenilworth: [52.349, -1.581], bedworth: [52.479, -1.47], kidderminster: [52.388, -2.25],
+    redditch: [52.306, -1.945], bromsgrove: [52.335, -2.061], malvern: [52.111, -2.325], evesham: [52.092, -1.947], "droitwich-spa": [52.267, -2.153], oswestry: [52.86, -3.053],
+    bridgnorth: [52.535, -2.42], ludlow: [52.367, -2.718], "market-drayton": [52.904, -2.484], whitchurch: [52.969, -2.682] };
   for (const [slug, [la, lo]] of Object.entries(centres)) assert.equal(areaAt(la, lo).area, TOWNS[slug][1], slug);
   assert.equal(areaAt(51.5074, -0.1278), null, "London is outside the areas we carry");
 });

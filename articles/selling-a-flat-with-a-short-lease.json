@@ -1,0 +1,155 @@
+{
+  "slug": "selling-a-flat-with-a-short-lease",
+  "title": "Selling a flat with a short lease: your options when fewer than 80 years are left",
+  "seo_title": "Selling a flat with a short lease",
+  "description": "How a short lease affects selling a flat, why 80 years matters, and the options: extend first, start the extension and pass it on, or sell as it is.",
+  "category": "Selling",
+  "keyword": "selling a flat with a short lease",
+  "summary": "The number of years left on a lease affects what a flat is worth and who can get a mortgage on it. GOV.UK says that when there are 80 years or less remaining, the cost of extending increases significantly. If your lease is getting short, you have three main routes to a sale. Here is how they compare.",
+  "sections": [
+    {
+      "id": "short-answer",
+      "heading": "The short answer",
+      "blocks": [
+        {
+          "p": "Check the lease length before you market. If it is near or below 80 years, get a quote for extending and decide whether to extend first, start the process and pass it to the buyer, or sell as it is at a price that reflects the lease."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "heading": "Why lease length matters",
+      "blocks": [
+        {
+          "list": [
+            "The shorter the lease, the less the flat is worth compared with the same flat on a long lease.",
+            "Mortgage lenders set their own minimum lease lengths, so a short lease narrows the pool of buyers.",
+            "Once a lease reaches 80 years or less, extending it costs significantly more.",
+            "Buyers' solicitors check the lease length early, so it will come up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "heading": "Your three options",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Option",
+              "How it works",
+              "Good to know"
+            ],
+            "rows": [
+              [
+                "Extend before selling",
+                "You agree or claim an extension with the landlord, then sell with a long lease",
+                "Takes months and you pay up front, but opens the sale to the most buyers"
+              ],
+              [
+                "Start the extension and pass it on",
+                "You serve the formal notice and transfer the benefit to the buyer on completion",
+                "The buyer pays for the extension; needs solicitors who know leasehold work"
+              ],
+              [
+                "Sell as it is",
+                "Price the flat to reflect the lease",
+                "Quickest; buyers are more likely to be cash buyers or investors, and auction can suit very short leases"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "heading": "Your right to extend",
+      "blocks": [
+        {
+          "p": "GOV.UK says you can ask the landlord to extend your lease at any time, and you might be able to extend by 90 years on a flat if you qualify. Since 31 January 2025 you no longer need to have owned the flat for two years first. The Leasehold Advisory Service has a free calculator that gives a guide to the cost."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "Tips for sellers",
+      "blocks": [
+        {
+          "list": [
+            "Find the lease length on your title register or the lease itself.",
+            "Get a lease extension valuation from a surveyor who does this work.",
+            "Order the managing agent's information pack early.",
+            "Be clear in the listing about the years remaining: it is material information."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "heading": "How we help",
+      "blocks": [
+        {
+          "p": "We value from recent sales on your street, by video call or a visit, and tell you up front about anything that could put a buyer off or slow the sale. Our fee for homes is 1.2% including VAT, paid on completion, and every fee is on our fees page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What counts as a short lease?",
+      "a": "There is no single definition, but 80 years is the key mark: at 80 years or less the cost of extending rises significantly, and many lenders become cautious below that."
+    },
+    {
+      "q": "Can I sell a flat with a lease under 80 years?",
+      "a": "Yes. You can extend first, start the extension and pass it to the buyer, or sell as it is at a price that reflects the lease length."
+    },
+    {
+      "q": "Do I need to own a flat for two years before extending the lease?",
+      "a": "No. Since 31 January 2025 the two-year ownership rule no longer applies, so a buyer can start an extension soon after buying."
+    }
+  ],
+  "related": [
+    {
+      "title": "Leasehold reform: what has changed",
+      "href": "/news/leasehold-reform-what-has-changed"
+    },
+    {
+      "title": "Leasehold flats: extra checks",
+      "href": "/guides/leasehold-flats-extra-checks"
+    },
+    {
+      "title": "How to sell a flat in Birmingham",
+      "href": "/news/sell-flat-birmingham"
+    },
+    {
+      "title": "Is auction right for my property?",
+      "href": "/guides/is-auction-right-for-my-property"
+    },
+    {
+      "title": "Selling or buying a shared ownership home",
+      "href": "/news/shared-ownership-selling-and-buying"
+    },
+    {
+      "title": "Leasehold management pack when selling a flat",
+      "href": "/news/leasehold-management-pack-when-selling-a-flat"
+    },
+    {
+      "title": "Ground rent and service charges when selling a flat",
+      "href": "/news/ground-rent-and-service-charges-when-selling-a-flat"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Leasehold property: extending, changing or ending a lease",
+      "url": "https://www.gov.uk/leasehold-property/extending-changing-or-ending-a-lease",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "Leasehold Advisory Service: Abolition of the two-year rule",
+      "url": "https://www.lease-advice.org/news/leasehold-reform-abolition-of-the-two-year-rule/",
+      "date": "2025-01-23"
+    }
+  ],
+  "publish_now": true
+}

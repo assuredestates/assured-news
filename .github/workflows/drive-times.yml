@@ -1,0 +1,45 @@
+name: Refresh drive times
+on:
+  push:
+    paths:
+      - tools/drive/build.py
+      - .github/workflows/drive-times.yml
+  schedule:
+    - cron: "0 4 10 1,4,7,10 *"   # 10 January, April, July and October: roads change slowly
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install osmium pyproj
+      - name: Download roads for the counties we cover and their neighbours (OpenStreetMap, Geofabrik) and join them
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          for c in west-midlands staffordshire warwickshire worcestershire shropshire derbyshire cheshire; do
+            curl -sSfL --retry 3 -o /tmp/osm-$c.osm.pbf https://download.geofabrik.de/europe/united-kingdom/england/$c-latest.osm.pbf
+          done
+          ls -la /tmp/osm-*.osm.pbf
+          osmium merge /tmp/osm-*.osm.pbf -o /tmp/wm.osm.pbf --overwrite && ls -la /tmp/wm.osm.pbf
+      - name: Build the OSRM car routing graph
+        run: |
+          docker run --rm -v /tmp:/data ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-extract -p /opt/car.lua /data/wm.osm.pbf
+          docker run --rm -v /tmp:/data ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-partition /data/wm.osrm
+          docker run --rm -v /tmp:/data ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-customize /data/wm.osrm
+          docker run -d --name osrm -p 5000:5000 -v /tmp:/data ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-routed --algorithm mld --max-table-size 1000 /data/wm.osrm
+          for i in $(seq 1 30); do curl -sf "http://127.0.0.1:5000/route/v1/driving/-1.899,52.478;-1.734,52.453?overview=false" >/dev/null && break; sleep 2; done
+      - run: python3 tools/drive/build.py --pbf /tmp/wm.osm.pbf --inspect
+      - run: |
+          git config user.name "drive-times bot"
+          git config user.email "drive-times@users.noreply.github.com"
+          git add site-data/area/drive
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Drive times: refreshed from OpenStreetMap"
+          git pull --rebase
+          git push
