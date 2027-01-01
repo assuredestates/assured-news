@@ -6,7 +6,7 @@ const map={'/valuation':'_valuation.html','/virtual-staging':'_virtual-staging.h
 for (const [name,ctxo] of [['computer',{viewport:{width:1440,height:900},deviceScaleFactor:dsf}],['iphone',{...devices['iPhone 14']}]]) {
  const c=await b.newContext(ctxo); await c.addInitScript(()=>{try{localStorage.setItem('aeConsent','no')}catch(e){}});
  await c.route(/assuredestates\.co\.uk\/(valuation|virtual-staging|sell|instruct)(\?.*)?$/, r=>{const p=new URL(r.request().url()).pathname; r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(OUT,map[p]))});});
- await c.route(/assuredestates\.co\.uk\/_vc\//, r=>r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(path.join(OUT,'__vc_ee3824e_instant-phone.jpg.jpg'))}));
+ await c.route(/assuredestates\.co\.uk\/_vc\//, r=>r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(path.join(__dirname,'../../../site-media/vc',path.basename(new URL(r.request().url()).pathname)))}));
  for (const p of ['/valuation','/virtual-staging']) {
   const pg=await c.newPage(); await pg.goto('https://assuredestates.co.uk'+p,{waitUntil:'networkidle'}).catch(()=>{});
   await pg.addStyleTag({content:'[class*=chat],[id*=chat]{display:none!important}'});

@@ -16,12 +16,21 @@ const VC_SHA = "ee3824ef51d58467dabe71f349e69bd45fa86260";
 const VC_MEDIA = "/_vc/" + VC_SHA.slice(0, 7) + "/";
 const VC_RAW = "https://raw.githubusercontent.com/assuredestates/assured-news/" + VC_SHA + "/site-media/vc/";
 const VC_FILES = { "instant-phone.jpg": "image/jpeg", "instant-phone-640.jpg": "image/jpeg" };
+// Virtual staging example pair (1 Jan 2027, Thanby approved). The room itself is computer-made: never call it a real room.
+const VC_ST_SHA = "403e5c4c9a2203be172cf6cf6057e13c032b9db0";
+const VC_ST_MEDIA = "/_vc/" + VC_ST_SHA.slice(0, 7) + "/";
+const VC_ST_RAW = VC_RAW.replace(VC_SHA, VC_ST_SHA);
+const VC_ST_FILES = { "staging-before.jpg": "image/jpeg", "staging-before-800.jpg": "image/jpeg", "staging-after.jpg": "image/jpeg", "staging-after-800.jpg": "image/jpeg" };
 const VC_SK = "0x4AAAAAAGbGdV-0Ls9gjPTq";
 
 function vcEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function vcU(id, w, h, extra) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + h + "&q=70" + (extra || ""); }
 function vcImg(id, alt, extra) {
   return '<img src="' + vcU(id, 800, 520, extra) + '" srcset="' + vcU(id, 480, 312, extra) + ' 480w, ' + vcU(id, 800, 520, extra) + ' 800w, ' + vcU(id, 1200, 780, extra) + ' 1200w" sizes="(max-width: 900px) 100vw, 380px" width="1200" height="780" alt="' + vcEsc(alt) + '" loading="lazy" decoding="async">';
+}
+
+function vcStage(f, label, alt, load) {
+  return '<figure><img src="' + VC_ST_MEDIA + f + '.jpg" srcset="' + VC_ST_MEDIA + f + '-800.jpg 800w, ' + VC_ST_MEDIA + f + '.jpg 1536w" sizes="(max-width: 760px) 100vw, 620px" width="1536" height="1024" alt="' + vcEsc(alt) + '" loading="' + load + '" decoding="async"><figcaption>' + vcEsc(label) + '</figcaption></figure>';
 }
 
 const VC_CSS = `<style id="vc-css">
@@ -74,14 +83,18 @@ const VC_CSS = `<style id="vc-css">
 .vc-rules{border:1px solid #E2DDD6;background:#FBF8F4;padding:24px 26px}
 .vc-rules ul{margin:10px 0 0;padding-left:20px;line-height:1.6}
 .vc-rules li{margin:0 0 6px}
-.vc-hero{margin:0 0 40px;aspect-ratio:12/5;overflow:hidden;background:#F3EEE7}
-.vc-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.vc-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 14px}
+.vc-ba figure{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:#F3EEE7}
+.vc-ba img{display:block;width:100%;height:100%;object-fit:cover}
+.vc-ba figcaption{position:absolute;left:14px;bottom:14px;margin:0;padding:8px 14px;background:#23262B;color:#fff;font-size:15px;line-height:1.3;font-weight:700}
+.vc .vc-ban{margin:0 0 40px;max-width:720px;font-size:15px;line-height:1.5;color:#5C6067}
+@media (max-width:760px){.vc-ba{grid-template-columns:1fr;gap:12px}}
 .vc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vc-faq details{border-top:1px solid #E2DDD6;padding:14px 0}
 .vc-faq summary{cursor:pointer;font-weight:700;font-size:17px}
 .vc-faq details p{margin:10px 0 0;line-height:1.6}
 @media (max-width:980px){.vc-cards{grid-template-columns:1fr;gap:20px}.vc-card figure{aspect-ratio:16/9}.vc-two{grid-template-columns:1fr;gap:28px}.vc-steps{grid-template-columns:1fr}}
-@media (max-width:640px){.vc .vc-lede{font-size:18px;margin-bottom:24px}.vc-card h2{font-size:27px}.vc-card .vc-in{padding:20px 18px 22px}.vc-fm{grid-template-columns:1fr}.vc-fm button{justify-self:stretch}.vc-band{flex-direction:column;align-items:stretch;padding:24px 20px}.vc-band .btn{text-align:center;white-space:normal}.vc-tbl thead{display:none}.vc-tbl,.vc-tbl tbody,.vc-tbl tr,.vc-tbl th,.vc-tbl td{display:block;width:auto}.vc-tbl tr{border-top:1px solid #E2DDD6;padding:10px 0}.vc-tbl tbody th{border:0;padding:4px 0;width:auto!important;background:none!important;font-size:17px}.vc-tbl td{border:0;padding:4px 0}.vc-tbl td:before{content:attr(data-h) ": ";font-weight:700}.vc-hero{aspect-ratio:3/2}}
+@media (max-width:640px){.vc .vc-lede{font-size:18px;margin-bottom:24px}.vc-card h2{font-size:27px}.vc-card .vc-in{padding:20px 18px 22px}.vc-fm{grid-template-columns:1fr}.vc-fm button{justify-self:stretch}.vc-band{flex-direction:column;align-items:stretch;padding:24px 20px}.vc-band .btn{text-align:center;white-space:normal}.vc-tbl thead{display:none}.vc-tbl,.vc-tbl tbody,.vc-tbl tr,.vc-tbl th,.vc-tbl td{display:block;width:auto}.vc-tbl tr{border-top:1px solid #E2DDD6;padding:10px 0}.vc-tbl tbody th{border:0;padding:4px 0;width:auto!important;background:none!important;font-size:17px}.vc-tbl td{border:0;padding:4px 0}.vc-tbl td:before{content:attr(data-h) ": ";font-weight:700}}
 </style>`;
 
 const VC_MAIN_VAL = `<main tabindex="-1" id="po2-main">${VC_CSS}<div class="wrap vc">
@@ -148,7 +161,11 @@ const VC_MAIN_STAGE = `<main tabindex="-1" id="po2-main">${VC_CSS}<div class="wr
 <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/sell">Sell</a><span>/</span>Virtual staging</div>
 <h1>Free virtual staging for empty rooms</h1>
 <p class="vc-lede">Empty rooms look smaller and colder in photos, and buyers scroll past them. If your home is empty, we can furnish up to three rooms digitally, free, so buyers can see how it would feel to live there.</p>
-<figure class="vc-hero"><img src="${vcU("1757742690834-aa581b9f53b2", 1600, 667)}" srcset="${vcU("1757742690834-aa581b9f53b2", 800, 533)} 800w, ${vcU("1757742690834-aa581b9f53b2", 1600, 667)} 1600w" sizes="100vw" width="1600" height="667" alt="An empty room with wooden floorboards and tall windows" loading="eager" decoding="async"></figure>
+<div class="vc-ba">
+${vcStage("staging-before", "Example room, empty", "An empty living room with a bay window, a fireplace and a wood-effect floor", "eager")}
+${vcStage("staging-after", "Virtually staged", "The same living room with a sofa, armchair, rug, coffee table and plants added digitally", "eager")}
+</div>
+<p class="vc-ban">This is an example. The room and the furniture were both made on a computer to show how staging looks. For your home, we start from a real photo of your room.</p>
 <section aria-labelledby="vc-hw"><h2 id="vc-hw">How it works</h2>
 <ol class="vc-steps">
 <li><b>We photograph your home</b>Our professional photographer takes the photos as normal, including the empty rooms.</li>
@@ -267,16 +284,17 @@ function vcLinks(h, path) {
 
 async function vcMedia(request, path, ctx) {
   if (path.indexOf("/_vc/") !== 0) return null;
-  if (path.indexOf(VC_MEDIA) !== 0) return new Response("Not found", { status: 404 });
-  const rel = path.slice(VC_MEDIA.length);
-  if (!VC_FILES[rel]) return new Response("Not found", { status: 404 });
+  const st = path.indexOf(VC_ST_MEDIA) === 0;
+  if (!st && path.indexOf(VC_MEDIA) !== 0) return new Response("Not found", { status: 404 });
+  const rel = path.slice((st ? VC_ST_MEDIA : VC_MEDIA).length), files = st ? VC_ST_FILES : VC_FILES;
+  if (!Object.prototype.hasOwnProperty.call(files, rel)) return new Response("Not found", { status: 404 });
   const key = new Request(new URL(request.url).origin + path);
   let cache = null, hit = null;
   try { cache = caches.default; hit = await cache.match(key); } catch (e) { /* no cache */ }
   if (hit) return hit;
-  const r = await fetch(VC_RAW + rel, { cf: { cacheTtl: 2592000, cacheEverything: true } });
+  const r = await fetch((st ? VC_ST_RAW : VC_RAW) + rel, { cf: { cacheTtl: 2592000, cacheEverything: true } });
   if (!r.ok) return new Response("Not available", { status: 502, headers: { "cache-control": "no-store" } });
-  const out = new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": VC_FILES[rel], "cache-control": "public, max-age=2592000, immutable", "x-content-type-options": "nosniff" } });
+  const out = new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": files[rel], "cache-control": "public, max-age=2592000, immutable", "x-content-type-options": "nosniff" } });
   try { if (cache) { const p = cache.put(key, out.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } } catch (e) { /* served anyway */ }
   return out;
 }

@@ -5,7 +5,7 @@ const VC_PREV = { fetch: (req) => fetch(new Request(req.url.replace(/^https?:\/\
 globalThis.caches = { default: { match: async () => null, put: async () => {} } };
 const mod = new Function("VC_PREV", src.replace(/^export default VC_INNER;$/m, "return VC_INNER;"))(VC_PREV);
 fs.mkdirSync(new URL("./out/", import.meta.url), { recursive: true });
-const paths = ["/valuation", "/virtual-staging", "/valuation/", "/sell", "/instruct", "/how-we-market", "/instant-valuation", "/sitemap.xml", "/glossary", "/_vc/ee3824e/instant-phone.jpg", "/_vc/ee3824e/nope.jpg"];
+const paths = ["/valuation", "/virtual-staging", "/valuation/", "/sell", "/instruct", "/how-we-market", "/instant-valuation", "/sitemap.xml", "/glossary", "/_vc/ee3824e/instant-phone.jpg", "/_vc/ee3824e/nope.jpg", "/_vc/403e5c4/staging-before.jpg", "/_vc/403e5c4/staging-after.jpg", "/_vc/403e5c4/staging-after-800.jpg", "/_vc/403e5c4/nope.jpg"];
 let bad = 0;
 for (const p of paths) {
   const r = await mod.fetch(new Request("https://assuredestates.co.uk" + p), {}, { waitUntil() {} });
@@ -23,6 +23,7 @@ const checks = [
   ["valuation no glossary ld", !t("_valuation.html").includes("DefinedTermSet")],
   ["valuation form", t("_valuation.html").includes('id="vc-form"')],
   ["staging page", t("_virtual-staging.html").includes("<h1>Free virtual staging for empty rooms</h1>")],
+  ["staging pair labelled", ["Example room, empty", "Virtually staged"].every((l) => t("_virtual-staging.html").includes("<figcaption>" + l + "</figcaption>"))],
   ["sell link", t("_sell.html").includes('<a href="/valuation">at your home or by video call</a>')],
   ["sell staging", t("_sell.html").includes("<dt>Empty rooms</dt>")],
   ["iv link", t("_instant-valuation.html").includes('<a href="/valuation">at your home or by video call</a>')],
