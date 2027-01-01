@@ -33,6 +33,19 @@ function vcStage(f, label, alt, load) {
   return '<figure><img src="' + VC_ST_MEDIA + f + '.jpg" srcset="' + VC_ST_MEDIA + f + '-800.jpg 800w, ' + VC_ST_MEDIA + f + '.jpg 1536w" sizes="(max-width: 760px) 100vw, 620px" width="1536" height="1024" alt="' + vcEsc(alt) + '" loading="' + load + '" decoding="async"><figcaption>' + vcEsc(label) + '</figcaption></figure>';
 }
 
+// The before and after pair on /sell, after "Every room at its best" (owner's pick, 1 Jan 2027). /sell has no vc-css, so the section brings its own.
+const VC_SELL = `<section class="sx-sec sx-show vc-st"><style>.vc-st .vc-sp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vc-st figure{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:#F3EEE7}.vc-st figure img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.vc-st figcaption{position:absolute;left:14px;bottom:14px;margin:0;padding:8px 14px;background:#23262B;color:#fff;font-size:15px;line-height:1.3;font-weight:700}@media (max-width:600px){.vc-st .vc-sp{grid-template-columns:1fr;gap:6px;margin:0 -20px}}</style>
+<div class="sx-in">
+<div class="sx-head"><h2>Empty rooms, furnished on screen</h2><a class="sx-go" href="/virtual-staging">How virtual staging works</a></div>
+<p class="sx-eg">Free for up to three empty rooms. This example room was made on a computer. For your home, we start from a real photo.</p>
+<div class="vc-sp">
+${vcStage("staging-before", "Example room, empty", "An empty living room with a bay window, a fireplace and a wood-effect floor", "lazy")}
+${vcStage("staging-after", "Virtually staged", "The same living room with a sofa, armchair, rug, coffee table and plants added digitally", "lazy")}
+</div>
+</div>
+</section>
+`;
+
 const VC_CSS = `<style id="vc-css">
 .vc{padding-top:8px;padding-bottom:56px}
 .vc .vc-lede{font-size:20px;line-height:1.5;max-width:720px;margin:0 0 34px;color:#4A4F57}
@@ -271,7 +284,8 @@ function vcPage(frame, path) {
 function vcLinks(h, path) {
   if (path === "/sell") {
     h = h.replace('<p class="sx-lede">Free valuation in Staffordshire and the Midlands, at your home or by video call.', '<p class="sx-lede">Free valuation in Staffordshire and the Midlands, <a href="/valuation">at your home or by video call</a>.');
-    if (VC_STAGING) h = h.replace('<div><dt>Floor plan</dt><dd>Included.</dd></div>', '<div><dt>Floor plan</dt><dd>Included.</dd></div><div><dt>Empty rooms</dt><dd>Free <a href="/virtual-staging">virtual staging</a>, up to three rooms.</dd></div>');
+    if (VC_STAGING && !h.includes("<dt>Empty rooms</dt>")) h = h.replace('<div><dt>Floor plan</dt><dd>Included.</dd></div>', '<div><dt>Floor plan</dt><dd>Included.</dd></div><div><dt>Empty rooms</dt><dd>Free <a href="/virtual-staging">virtual staging</a>, up to three rooms.</dd></div>');
+    if (VC_STAGING && !h.includes("vc-st\"")) h = h.replace('<section class="sx-sec sx-how">', () => VC_SELL + '<section class="sx-sec sx-how">');
   } else if (path === "/instant-valuation") {
     h = h.replace("we always do a proper valuation, for free, at your home or by video call.</p>", 'we always do a proper valuation, for free, <a href="/valuation">at your home or by video call</a>.</p>');
   } else if (path === "/instruct" && VC_STAGING) {

@@ -26,6 +26,7 @@ const checks = [
   ["staging pair labelled", ["Example room, empty", "Virtually staged"].every((l) => t("_virtual-staging.html").includes("<figcaption>" + l + "</figcaption>"))],
   ["sell link", t("_sell.html").includes('<a href="/valuation">at your home or by video call</a>')],
   ["sell staging", t("_sell.html").includes("<dt>Empty rooms</dt>")],
+  ["sell staging pair", (t("_sell.html").match(/<section class="sx-sec sx-show vc-st">/g) || []).length === 1 && t("_sell.html").includes("staging-after.jpg")],
   ["iv link", t("_instant-valuation.html").includes('<a href="/valuation">at your home or by video call</a>')],
   ["instruct staging", t("_instruct.html").includes("<b>Free virtual staging.</b>")],
   ["hwm staging", t("_how-we-market.html").includes("<summary>What if my home is empty?</summary>")],
