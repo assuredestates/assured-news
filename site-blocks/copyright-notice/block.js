@@ -13,7 +13,7 @@ const CPN_TERMS = [
   ["<span>Updated 6 December 2026</span>", "<span>Updated 1 January 2027</span>"],
   ["<p>Last updated 6 December 2026.</p>", "<p>Last updated 1 January 2027.</p>"],
 ];
-const CPN_SRC = "https://raw.githubusercontent.com/assuredestates/assured-news/__SHA__/site-blocks/copyright-notice/pdf/";
+const CPN_SRC = "https://raw.githubusercontent.com/assuredestates/assured-news/0db133f9b5e1b6884b79f339e95dbdc1ceefa885/site-blocks/copyright-notice/pdf/";
 const CPN_PDFS = {
   "/bidder-code-of-conduct.pdf": "bidder-code-of-conduct.pdf",
   "/complaints.pdf": "complaints.pdf",
