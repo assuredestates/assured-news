@@ -5,7 +5,7 @@ const VC_PREV = { fetch: (req) => fetch(new Request(req.url.replace(/^https?:\/\
 globalThis.caches = { default: { match: async () => null, put: async () => {} } };
 const mod = new Function("VC_PREV", src.replace(/^export default VC_INNER;$/m, "return VC_INNER;"))(VC_PREV);
 fs.mkdirSync(new URL("./out/", import.meta.url), { recursive: true });
-const paths = ["/valuation", "/virtual-staging", "/valuation/", "/sell", "/instruct", "/how-we-market", "/instant-valuation", "/sitemap.xml", "/glossary", "/_vc/ee3824e/instant-phone.jpg", "/_vc/ee3824e/nope.jpg", "/_vc/403e5c4/staging-before.jpg", "/_vc/403e5c4/staging-after.jpg", "/_vc/403e5c4/staging-after-800.jpg", "/_vc/403e5c4/nope.jpg"];
+const paths = ["/valuation", "/virtual-staging", "/valuation/", "/sell", "/instruct", "/how-we-market", "/instant-valuation", "/sitemap.xml", "/glossary", "/_vc/63bb00a/instant-phone.jpg", "/_vc/63bb00a/nope.jpg", "/_vc/403e5c4/staging-before.jpg", "/_vc/403e5c4/staging-after.jpg", "/_vc/403e5c4/staging-after-800.jpg", "/_vc/403e5c4/nope.jpg"];
 let bad = 0;
 for (const p of paths) {
   const r = await mod.fetch(new Request("https://assuredestates.co.uk" + p), {}, { waitUntil() {} });

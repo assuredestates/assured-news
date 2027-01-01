@@ -12,7 +12,7 @@ const VC_ON = true;
 const VC_LINKS = true;
 const VC_STAGING = true;
 const VC_B = "https://assuredestates.co.uk";
-const VC_SHA = "ee3824ef51d58467dabe71f349e69bd45fa86260";
+const VC_SHA = "63bb00a59f87ec8ced2a1186db4744c464d2e984";
 const VC_MEDIA = "/_vc/" + VC_SHA.slice(0, 7) + "/";
 const VC_RAW = "https://raw.githubusercontent.com/assuredestates/assured-news/" + VC_SHA + "/site-media/vc/";
 const VC_FILES = { "instant-phone.jpg": "image/jpeg", "instant-phone-640.jpg": "image/jpeg" };
@@ -34,7 +34,7 @@ function vcStage(f, label, alt, load) {
 }
 
 const VC_CSS = `<style id="vc-css">
-.vc{padding:8px 0 56px}
+.vc{padding-top:8px;padding-bottom:56px}
 .vc .vc-lede{font-size:20px;line-height:1.5;max-width:720px;margin:0 0 34px;color:#4A4F57}
 .vc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 0 56px}
 .vc-card{display:flex;flex-direction:column;border:1px solid #E2DDD6;background:#fff}
