@@ -2,7 +2,7 @@
 // Thanby 2 Jan 2027: cover the five points another local agent shows on its homepage.
 //  * Homepage: "Why sell with us", five panels that open, after "Selling with us, in three steps".
 //  * /refer-a-friend: how the reward works, a form for the friend, the rules. Built on the /glossary frame.
-//  * Sitemap entry.
+//  * Sitemap entry. Also fixes missing side margins on phones on three live pages (RF_EDGE).
 // OFF SWITCHES: RF_ON (everything), RF_REFER (the reward: page, panel and links).
 // The reward amount lives only in RF_AMT. Never add carbon or "green" claims here: the sustainability page is off at Thanby's request.
 const RF_ON = true;
@@ -157,7 +157,10 @@ function rfPage(h) {
   h = h.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"BreadcrumbList"[\s\S]*?<\/script>/, () => '<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ["Sell", "/sell"], ["Refer a friend", RF_PAGE]].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: RF_B + c[1] })) }) + "</script>");
   return h.replace(/ aria-current="page"(?=[^>]*href="\/glossary")/g, "").replace(/(href="\/glossary"[^>]*?) aria-current="page"/g, "$1");
 }
+// These three live pages have text touching the screen edge on phones (their padding rule wipes the side margin).
+const RF_EDGE = ["/sale-ready", "/early-access", "/part-exchange-and-assisted-move"];
 function rfEdit(h, path) {
+  if (RF_EDGE.includes(path)) return h.replace(".ti{padding:8px 0 56px}", ".ti{padding-top:8px;padding-bottom:56px}");
   if (path === "/") { const m = '<section class="hx-areas">', i = h.indexOf(m); return i < 0 || h.includes('id="why-us"') ? h : h.slice(0, i) + rfHome() + h.slice(i); }
   if (path === "/sitemap.xml" && RF_REFER && !h.includes(RF_B + RF_PAGE + "<")) { const i = h.lastIndexOf("</urlset>"); return i < 0 ? h : h.slice(0, i) + "<url><loc>" + RF_B + RF_PAGE + "</loc><lastmod>2027-01-02</lastmod></url>\n" + h.slice(i); }
   return h;
@@ -169,7 +172,7 @@ export default Object.assign({}, RF_PREV, {
     if (page && u.pathname !== RF_PAGE) return Response.redirect(RF_B + RF_PAGE + u.search, 301);
     const res = await RF_PREV.fetch(page ? new Request(u.origin + "/glossary", { method: "GET", headers: request.headers }) : request, env, ctx);
     try {
-      if (!page && ((path !== "/" && path !== "/sitemap.xml") || request.method !== "GET")) return res;
+      if (!page && ((path !== "/" && path !== "/sitemap.xml" && !RF_EDGE.includes(path)) || request.method !== "GET")) return res;
       if (res.status !== 200) return res;
       const h = await res.clone().text(), out = page ? rfPage(h) : rfEdit(h, path);
       if (!out || out === h) return page ? RF_PREV.fetch(request, env, ctx) : res;
