@@ -34,9 +34,10 @@ await Promise.all([1440, 390].map(async (w) => {
     ok(t + " no page errors", !errs.length, errs.join("|"));
   }));
 }));
-const e = await b.newPage({ viewport: { width: 390, height: 800 } });
-for (const path of ["/sale-ready", "/early-access", "/part-exchange-and-assisted-move"]) {
-  await e.setContent(await (await W.fetch(new Request(S + path))).text(), { waitUntil: "domcontentloaded" }); await e.waitForTimeout(800);
+await Promise.all(["/sale-ready", "/early-access", "/part-exchange-and-assisted-move"].map(async (path) => {
+  const e = await b.newPage({ viewport: { width: 390, height: 800 } }), body = await (await W.fetch(new Request(S + path))).text();
+  await e.route((u) => u.origin === S && u.pathname === path, (r) => r.fulfill({ contentType: "text/html", body }));
+  await e.goto(S + path, { waitUntil: "domcontentloaded" }); await e.waitForTimeout(1200);
   const x = await e.evaluate(() => document.querySelector("h1").getBoundingClientRect().left); ok("phone margin " + path, x >= 15, x);
-}
+}));
 await b.close(); process.exit(bad ? 1 : 0);
