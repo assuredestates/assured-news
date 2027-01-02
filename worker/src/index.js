@@ -15,6 +15,7 @@
 //           NOTIFY_EMAIL, SITE_ORIGIN, INDEXNOW_KEY (public key, served at /news/<key>.txt)
 // Secrets:  NEWS_KEY (signs the preview/publish/hold links and guards /news/api/*),
 //           SCRIPT_URL, SCRIPT_KEY (the "Website registrations" Apps Script mail relay)
+import { ecWrap } from "./edge-cache.js";
 import { BUILT_IN, cleanPool, photoIdOf, picker } from "./photos.js";
 
 const PHONE = "0121 815 0208";
@@ -1350,7 +1351,7 @@ async function sitemap(env, req) {
 }
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 1), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-export default {
+const NEWS = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
@@ -1412,3 +1413,5 @@ export default {
     ctx.waitUntil(sync(env, env.SITE_ORIGIN || "https://assuredestates.co.uk").then((r) => console.log("news sync", JSON.stringify(r))));
   },
 };
+// Logged-out visitors get a copy up to a minute old (edge-cache.js).
+export default ecWrap(NEWS, (p) => (p === "/news" || p.startsWith("/news/")) && !/(subscribe|confirm|unsub|api|admin|preview|sync|email|feed|\.pdf$|\.json$|\.xml$)/i.test(p), null);
