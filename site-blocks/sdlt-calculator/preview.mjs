@@ -4,7 +4,10 @@ import fs from "node:fs"; import { createRequire } from "node:module";
 const { chromium } = createRequire("/opt/node22/lib/node_modules/")("playwright");
 const out = process.argv[2], widths = process.argv.slice(3).map(Number); if (!widths.length) widths.push(1440, 390);
 const src = fs.readFileSync(new URL("./block.js", import.meta.url), "utf8").replace("export default Object.assign({}, SQ_PREV, {", "const SQ_OUT = Object.assign({}, {}, {");
-const { sqPage } = new Function(src + "\nreturn { sqPage };")();
+const { sqPage: put } = new Function(src + "\nreturn { sqPage };")();
+// The live page already carries an older copy of this calculator: take that out first, so the copy here is the one tested.
+const strip = (h) => h.replace(/<style id="sq-css">[\s\S]*?<\/style>/, "").replace(/<span id="gc"[^>]*><\/span><section class="sq"[\s\S]*?<\/section><script>\(function SQ_CLIENT[\s\S]*?<\/script>/, '<section class="gc" id="gc" data-k="sdlt"></section>').replace(/<section class="sq"[\s\S]*?<\/section><script>\(function SQ_CLIENT[\s\S]*?<\/script>/, "");
+const sqPage = (h, path) => put(strip(h), path);
 const LIVE = process.env.LIVE === "1", S = "https://assuredestates.co.uk";
 const pages = ["/calculators/stamp-duty-calculator", "/guides/stamp-duty-in-england", "/guides/first-time-buyer-guide", "/guides/leasehold-flats-extra-checks", "/guides/choosing-the-right-survey", "/guides/conveyancing-for-buyers", "/guides/how-to-buy-a-house-step-by-step", "/guides/buying-a-rural-home-in-staffordshire", "/guides/buying-a-home-in-stoke-on-trent", "/guides/commercial-property-costs-tax-and-checks", "/lettings/guides/stamp-duty-buy-to-let-second-property", "/guides/buying-commercial-property-use-classes-and-leases", "/lettings/guides/buy-to-let-limited-company-or-own-name", "/calculators", "/buy"];
 const b = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
@@ -21,7 +24,7 @@ async function one(w, path, c) {
   if (path === pages[0]) {
     const tap = (k, v) => p.locator(`.sq button[data-sq="${k}"][data-v="${v}"]`).click(), val = () => p.locator("#sq-out").textContent(), is = async (n, want) => { const g = await val(); if (g !== want) no(w, n, g, want); else console.log("ok", n, g); };
     await is("starts", "\u00a32,500"); await p.fill("#sq-price", "600000"); await tap("who", "co"); await is("company", "\u00a350,000"); await tap("biz", "0"); await is("company, 17%", "\u00a3102,000"); await tap("nr", "1"); await is("and non-UK", "\u00a3114,000"); await tap("nr", "0");
-    await tap("who", "add"); await tap("rep", "later"); await p.fill("#sq-date", "2027-02-02"); const say = await p.locator(".sq-r").innerText(); if (!/claim back \u00a330,000/.test(say) || !/16 February 2027/.test(say)) no("claim back / due date", say);
+    await tap("who", "add"); await tap("rep", "later"); await p.selectOption("#sq-dd", "31"); await p.selectOption("#sq-dm", "2"); await p.selectOption("#sq-dy", "2027"); if (await p.inputValue("#sq-dd") !== "28") no("31 February not corrected"); await p.selectOption("#sq-dd", "2"); const say = await p.locator(".sq-r").innerText(); if (!/claim back \u00a330,000/.test(say) || !/16 February 2027/.test(say)) no("claim back / due date", say);
     await p.locator(".sq").screenshot({ path: out + "/add-" + w + ".png" });
     await tap("use", "com"); await p.fill("#sq-price", "400000"); await is("shop", "\u00a39,500"); await tap("vat", "1"); await is("shop with VAT", "\u00a313,500"); await tap("vat", "0");
     await p.locator(".sq-fine summary").click(); await tap("lease", "1"); await p.fill("#sq-rent", "30000"); await is("shop, new lease", "\u00a310,494"); await p.locator(".sq").screenshot({ path: out + "/com-" + w + ".png" });

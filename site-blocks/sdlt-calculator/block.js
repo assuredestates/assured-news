@@ -65,11 +65,12 @@ function SQ_CLIENT(TAX, PAGE) {
   function band(p) { return (p.from === 0 ? (p.last ? "The whole amount" : "Up to " + gbp(p.to)) : gbp(p.from + 1) + " to " + gbp(p.to)) + " at " + p.rate + "%"; }
   function say(list) { var b = q(".sq-say"); b.textContent = ""; list.forEach(function (t) { var p = D.createElement("p"); p.textContent = t; b.appendChild(p); }); b.hidden = !list.length; }
   function due() {
-    var v = q("#sq-date").value, m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v), days = F.at === "eng" ? 14 : 30;
-    if (!m || +m[1] < 2000) return text(".sq-due", F.at === "eng" ? "The return and the tax are due within 14 days of completion. Your solicitor usually deals with both." : "The return and the tax are due within 30 days of completion. Your solicitor usually deals with both.");
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + days));
+    var dd = q("#sq-dd"), mm = +q("#sq-dm").value, yy = +q("#sq-dy").value, days = F.at === "eng" ? 14 : 30, last = mm ? new Date(Date.UTC(yy || 2028, mm, 0)).getUTCDate() : 31;
+    for (var n = 29; n !== 32; n++) dd.options[n].hidden = dd.options[n].disabled = n > last;
+    if (+dd.value > last) dd.value = String(last);
+    if (!+dd.value || !mm || !yy) return text(".sq-due", F.at === "eng" ? "The return and the tax are due within 14 days of completion. Your solicitor usually deals with both." : "The return and the tax are due within 30 days of completion. Your solicitor usually deals with both.");
+    var d = new Date(Date.UTC(yy, mm - 1, +dd.value + days));
     text(".sq-due", "Return and tax due by " + d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + ".");
-    if (F.at === "eng" && v < "2025-04-01") text(".sq-due", "These are the rates for completions from 1 April 2025. Earlier purchases had different rates: use the HMRC calculator.");
   }
   var note = "";
   function draw() {
@@ -127,7 +128,7 @@ function SQ_CLIENT(TAX, PAGE) {
   });
   root.addEventListener("input", function (e) {
     var t = e.target, id = t.id;
-    if (id === "sq-r") { F.price = +t.value; box("price", F.price); } else if (id === "sq-price") F.price = num(t.value); else if (id === "sq-rent") F.rent = num(t.value); else if (id === "sq-years") F.years = Math.min(num(t.value), 999); else if (id !== "sq-date") return;
+    if (id === "sq-r") { F.price = +t.value; box("price", F.price); } else if (id === "sq-price") F.price = num(t.value); else if (id === "sq-rent") F.rent = num(t.value); else if (id === "sq-years") F.years = Math.min(num(t.value), 999); else if (!/^sq-d[dmy]$/.test(id)) return;
     draw();
   });
   root.addEventListener("focusout", function (e) { var id = (e.target.id || "").slice(3); if (id === "price" || id === "rent" || id === "years") { if (id === "years" && !F.years) F.years = 1; e.target.value = F[id].toLocaleString("en-GB"); draw(); } });
@@ -145,6 +146,7 @@ function SQ_CLIENT(TAX, PAGE) {
     if (F.use === "com" && !/[?&]years=/.test(location.search)) F.years = 10;
     if (F.at !== "eng" || F.lease === "1") q(".sq-fine").open = true;
   } catch (x) {}
+  (function () { var y = new Date().getFullYear(); [y - 1, y, y + 1, y + 2].forEach(function (x) { var o = D.createElement("option"); o.value = o.textContent = String(x); q("#sq-dy").appendChild(o); }); })();
   box("price", F.price); box("rent", F.rent); box("years", F.years); draw();
 }
 
@@ -183,8 +185,10 @@ const SQ_CSS = `<style id="sq-css">
 .sq-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
 .sq .sq-box{display:flex;align-items:center;height:46px;border:1px solid #CFC9C1;background:#fff;padding:0 12px;gap:4px;font-size:16px;font-weight:400}
 .sq-box:focus-within{border-color:#F47B20;box-shadow:0 0 0 2px #F47B20}.sq .sq-box input:focus-visible,.sq .sq-price input:focus-visible{outline:0!important;box-shadow:none!important}
-.sq .sq-box input,.sq input[type=date]{font:inherit;font-size:16px;color:#23262B;border:0;background:transparent;box-shadow:none;width:100%;min-width:0;height:100%;padding:0;margin:0;outline:0;border-radius:0}
-.sq input[type=date]{display:block;border:1px solid #CFC9C1;background:#fff;height:46px;padding:0 12px;-webkit-appearance:none;appearance:none}
+.sq .sq-box input{font:inherit;font-size:16px;color:#23262B;border:0;background:transparent;box-shadow:none;width:100%;min-width:0;height:100%;padding:0;margin:0;outline:0;border-radius:0}
+.sq-date{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.15fr);gap:8px}
+.sq .sq-date select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:46px;margin:0;padding:0 24px 0 12px;font:inherit;font-size:16px;line-height:1.3;color:#23262B;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2323262B' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center;border:1px solid #CFC9C1;border-radius:0;box-shadow:none;cursor:pointer;text-overflow:ellipsis}
+.sq .sq-date select:focus-visible{outline:2px solid #F47B20;outline-offset:2px}
 .sq-r{min-width:0;background:#FBF7F2;padding:22px}
 .sq .sq-big{margin:0;font-size:16px;font-weight:600;line-height:1.3;color:#23262B}.sq-big b{display:block;font-size:42px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-top:2px}
 .sq .sq-eff{margin:4px 0 0;font-size:16px;line-height:1.45;color:#23262B;max-width:none}
@@ -209,6 +213,8 @@ const SQ_CSS = `<style id="sq-css">
 @media (prefers-reduced-motion:reduce){.sq *{transition:none!important}}
 </style>`;
 
+const SQ_DATE = [["dd", "Day", Array.from({ length: 31 }, (x, n) => n + 1)], ["dm", "Month", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")], ["dy", "Year", []]]
+  .map(([id, name, list]) => '<select id="sq-' + id + '" aria-label="' + name + '" autocomplete="off"><option value="">' + name + "</option>" + list.map((x, n) => '<option value="' + (n + 1) + '">' + x + "</option>").join("") + "</select>").join("");
 const sqBtn = (k, v, t) => '<button type="button" data-sq="' + k + '" data-v="' + v + '" aria-pressed="false">' + t + "</button>";
 const sqSet = (when, legend, k, opts) => "<fieldset" + (when ? ' data-sq-when="' + when + '"' : "") + "><legend>" + legend + '</legend><div class="sq-ch">' + opts.map((o) => sqBtn(k, o[0], o[1])).join("") + "</div></fieldset>";
 const sqWho = (v, t) => '<button type="button" data-sq="who" data-v="' + v + '" aria-pressed="false"><span>' + t + '</span><b data-sq-amt="' + v + '"></b></button>';
@@ -230,7 +236,7 @@ function sqHtml(o) {
     + '<div class="sq-two" data-sq-when="lease"><label><span class="sq-lab">Rent a year</span><span class="sq-box"><i style="font-style:normal">&pound;</i><input type="text" inputmode="numeric" autocomplete="off" id="sq-rent" value="0"></span></label><label><span class="sq-lab">Length of lease</span><span class="sq-box"><input type="text" inputmode="numeric" autocomplete="off" id="sq-years" value="125"><i style="font-style:normal">years</i></span></label></div>'
     + "</div></details></div>"
     + '<div class="sq-r"><div aria-live="polite" aria-atomic="true"><p class="sq-big"><span id="sq-tl">Stamp duty to pay</span><b id="sq-out">&pound;0</b></p><p class="sq-eff" id="sq-eff"></p></div><div class="sq-bar" aria-hidden="true"></div><ul class="sq-rows"></ul><div class="sq-say" hidden></div>'
-    + '<div class="sq-when"><label class="sq-lab" for="sq-date">When do you complete? <small>Optional</small></label><input type="date" id="sq-date"><p class="sq-due"></p></div>'
+    + '<div class="sq-when"><fieldset><legend>When do you complete? <small>Optional. See the date your tax is due</small></legend><div class="sq-date">' + SQ_DATE + '</div></fieldset><p class="sq-due"></p></div>'
     + '<div class="sq-next"><a class="sq-go" id="sq-go" href="/buy#gf">Register with us as a buyer</a><button type="button" class="sq-share"><span>Share this result</span></button><p class="sq-more">' + (o.more || '<a href="' + SQ_PAGE + '">Open on its own page</a> &middot; <a href="/calculators">All calculators</a>') + "</p></div></div></div>"
     + '<p class="sq-small">A guide, not advice or a quote. Rates checked ' + SQ_CHECKED + ' against <a href="https://www.gov.uk/stamp-duty-land-tax" target="_blank" rel="noopener">GOV.UK</a>, the Scottish Government and the Welsh Government. Your solicitor will confirm the exact figure.</p></div></section>'
     + "<script>(" + SQ_CLIENT.toString() + ")(" + SQ_TAX.toString() + "," + JSON.stringify(SQ_PAGE) + ")</script>";
