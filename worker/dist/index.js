@@ -1,6 +1,55 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
+// src/edge-cache.js
+var EC_ON = true;
+var EC_TTL = 60;
+var EC_COOKIES = /(?:^|;\s*)(?:__Host-ae_s|ae_s|ae_in|au_pv|pl_pv)=/;
+function ecWrap(inner, ok, unsafeHtml) {
+  return Object.assign(Object.create(Object.getPrototypeOf(inner)), inner, {
+    async fetch(req, env, ctx) {
+      const run = /* @__PURE__ */ __name(() => inner.fetch(req, env, ctx), "run");
+      if (!EC_ON || req.method !== "GET" || EC_COOKIES.test(req.headers.get("cookie") || "") || req.headers.get("authorization")) return run();
+      let u;
+      try {
+        u = new URL(req.url);
+      } catch (e) {
+        return run();
+      }
+      const path = u.pathname.replace(/\/+$/, "") || "/";
+      if (!ok(path) || typeof caches === "undefined") return run();
+      const key = new Request(u.origin + path + u.search + (u.search ? "&" : "?") + "__ec=1", { method: "GET" });
+      const cache = caches.default;
+      try {
+        const hit = await cache.match(key);
+        if (hit) {
+          const h = new Headers(hit.headers);
+          h.set("cache-control", h.get("x-ec-cc") || "no-store");
+          h.delete("x-ec-cc");
+          h.set("x-ec", "hit");
+          return new Response(hit.body, { status: 200, headers: h });
+        }
+      } catch (e) {
+      }
+      const res = await run();
+      try {
+        if (res.status !== 200 || res.headers.has("set-cookie") || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+        const html = await res.clone().text();
+        if (unsafeHtml && unsafeHtml.test(html)) return res;
+        const h = new Headers(res.headers);
+        h.set("x-ec-cc", res.headers.get("cache-control") || "no-store");
+        h.set("cache-control", "public, max-age=" + EC_TTL);
+        h.delete("content-length");
+        ctx.waitUntil(cache.put(key, new Response(html, { status: 200, headers: h })).catch(() => {
+        }));
+      } catch (e) {
+      }
+      return res;
+    }
+  });
+}
+__name(ecWrap, "ecWrap");
+
 // ../photos.json
 var photos_default = {
   note: "Photo pool for the News pages. Every article, weekly edition and weekly story gets its own photo from here (see worker/src/photos.js). Real photos from images.unsplash.com under the free Unsplash License only, no plus.unsplash.com, no computer drawings. Add new ids at the END of a list; never remove or reorder. Town lists hold photos of that exact town only. Check with: node tools/photos.mjs",
@@ -1979,7 +2028,7 @@ async function sitemap(env, req) {
 }
 __name(sitemap, "sitemap");
 var json = /* @__PURE__ */ __name((o, s = 200) => new Response(JSON.stringify(o, null, 1), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } }), "json");
-var index_default = {
+var NEWS = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
@@ -2039,6 +2088,7 @@ var index_default = {
     ctx.waitUntil(sync(env, env.SITE_ORIGIN || "https://assuredestates.co.uk").then((r) => console.log("news sync", JSON.stringify(r))));
   }
 };
+var index_default = ecWrap(NEWS, (p) => (p === "/news" || p.startsWith("/news/")) && !/(subscribe|confirm|unsub|api|admin|preview|sync|email|feed|\.pdf$|\.json$|\.xml$)/i.test(p), null);
 export {
   index_default as default,
   dropUnconfirmed,
