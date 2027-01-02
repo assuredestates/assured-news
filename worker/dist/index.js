@@ -1,6 +1,440 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
+// ../photos.json
+var photos_default = {
+  note: "Photo pool for the News pages. Every article, weekly edition and weekly story gets its own photo from here (see worker/src/photos.js). Real photos from images.unsplash.com under the free Unsplash License only, no plus.unsplash.com, no computer drawings. Add new ids at the END of a list; never remove or reorder. Town lists hold photos of that exact town only. Check with: node tools/photos.mjs",
+  pool: {
+    birmingham: [
+      "1548860258-be5cfff4f165",
+      "1719669753130-38c2245c014b",
+      "1602230986242-b0e2b80e1ce5",
+      "1596319412178-4e62171b4b4f",
+      "1773311431955-d435ec296fc2",
+      "1615105424797-5682a0bf3999",
+      "1587995430048-dff2c324ce2f",
+      "1777367474294-f3ff178e2974",
+      "1589352511666-341e33517a0b",
+      "1781200596688-4ce0e249eaa2",
+      "1653372082494-75e2eeb3b044",
+      "1610818647551-866cce9f06d5",
+      "1777367215256-22b88ae826b2",
+      "1610818648166-c25a926453fb",
+      "1741846562658-833add670241"
+    ],
+    station: [
+      "1589352559931-e83bbebd4961"
+    ],
+    stoke: [
+      "1584132214649-86e5d5f185c9",
+      "1616874677279-3ef0e41027e5",
+      "1572797983231-57de5753975e",
+      "1555356342-45ae4c759e0f"
+    ],
+    wolverhampton: [
+      "1706608936557-58e29826a511",
+      "1509881511796-3a0c5a059ec1",
+      "1706608936535-d8e9a6be1c73",
+      "1706608936527-b18d91b1b359"
+    ],
+    coventry: [
+      "1597585444434-9d80cad08290",
+      "1651589198784-5c9ddca3ceee",
+      "1586359163388-af633310fe13",
+      "1597585444106-9f9b034b9b53",
+      "1631007672856-6911b8fa92bb",
+      "1680884878023-d41ee0049b6c",
+      "1605531067714-5aace0d6c1c6",
+      "1631007664567-58bb51531da6",
+      "1692180255797-7480f481b3e9",
+      "1556658460-f9d61230460e",
+      "1603823254085-cb0592ecf970",
+      "1631557622935-f27d08f231a9"
+    ],
+    shrewsbury: [
+      "1666557648114-ba1f9975f0c5",
+      "1625129184888-b7346b570bc5",
+      "1636049470714-34eb842d6e3b",
+      "1757425181160-c7a237ff63a1",
+      "1603859867324-82825e8ecc28"
+    ],
+    telford: [
+      "1632059683920-496ee032a5f8"
+    ],
+    lichfield: [
+      "1775883513933-c497c933821d",
+      "1670483111853-97511f96ab2f",
+      "1670483113676-01371126c768"
+    ],
+    staffordshire: [
+      "1629845964841-7e4287c36c71",
+      "1631018744278-8a1a6375038c",
+      "1665656447244-94c575421f09",
+      "1631018746841-8be4771b9432",
+      "1622922218873-6ad3396e1f58",
+      "1705770669288-366b2e8d6085"
+    ],
+    leamington: [
+      "1771153607888-b144a86a2d8f",
+      "1688047397637-5fb8b5491e2e",
+      "1729710306763-02aec7a16f30"
+    ],
+    keys: [
+      "1722487631997-cf1e0f92c2c4",
+      "1733244766159-f58f4184fd38",
+      "1643804926339-e94f0a655185",
+      "1677951570313-b0750351c461",
+      "1685886069739-c1b96bba7953",
+      "1604445415362-2a9840bd5ff6",
+      "1729855637715-99192904aac5",
+      "1737442886747-9fb768b96ed2",
+      "1741156386380-0236c72eb6f9",
+      "1744782351841-9cc6b86a5add"
+    ],
+    sign: [
+      "1643224781823-5a6ed8e0835c",
+      "1521791055366-0d553872125f",
+      "1450101499163-c8848c66ca85",
+      "1564846824194-346b7871b855",
+      "1632152133952-98b268dc4b86",
+      "1627518788331-b3b7fdaa382f",
+      "1642522029691-029b5a432954",
+      "1763729805496-b5dbf7f00c79",
+      "1664463760781-f159dfe3af30",
+      "1775163024488-e88e4a71179f"
+    ],
+    bank: [
+      "1754208490992-6ca3ab4db21a",
+      "1669251921941-ae3645715017"
+    ],
+    boxes: [
+      "1730154838368-c37b1fdebcf6",
+      "1663625318264-695d2d04f11a",
+      "1624137527136-66e631bdaa0e"
+    ],
+    stove: [
+      "1605357625516-575fec3e086b",
+      "1678274909137-ae0677d24a9b"
+    ],
+    ev: [
+      "1646753005675-bb29b53507f5",
+      "1600490819528-42405785433a",
+      "1766507679659-30076abc8c95"
+    ],
+    solar: [
+      "1783858828529-6f5354095c60",
+      "1754015782879-85b3b3b8104d"
+    ],
+    church: [
+      "1659800397764-0be4ba9bbfb5",
+      "1704311904307-f0cfec831709",
+      "1594731411534-d45b713faa04",
+      "1586191453418-1e153ad0e612",
+      "1642101741972-ebe88b146a75"
+    ],
+    farm: [
+      "1591631076744-debfa0be9419",
+      "1642285107312-0bd44c0de456",
+      "1742071853809-32a2a1c70429",
+      "1767493559599-dce3dd768b29",
+      "1611496522874-7f8d66e9f98d"
+    ],
+    tree: [
+      "1594309142274-16fd9963cdca",
+      "1728865478217-2776af84f4e0"
+    ],
+    fence: [
+      "1645791498650-2509fad63992"
+    ],
+    money: [
+      "1703437874457-560d410f82fa",
+      "1628872767006-cf4247d1d857",
+      "1628873690006-344e1f0b2b96",
+      "1700047614820-0f32080db6f8"
+    ],
+    calc: [
+      "1611125832047-1d7ad1e8e48f",
+      "1625225233840-695456021cde",
+      "1709880945165-d2208c6ad2ec",
+      "1648201188793-418f2b9b4b32",
+      "1768839720849-fef976b3ffff",
+      "1709534486708-fb8f94150d0a",
+      "1642043175009-5997b3a078d8",
+      "1668930185267-1f3c19851b5b"
+    ],
+    build: [
+      "1699021565888-473cb9491837",
+      "1641119268504-0d6e26aa81f8",
+      "1610650394144-a778795cf585"
+    ],
+    flat: [
+      "1745354834180-203f6cfc3dd8",
+      "1591091421729-01e9cebccfc8",
+      "1660551552588-a86fb2b2e9c2",
+      "1626010935539-710125f7e294"
+    ],
+    high: [
+      "1625931988043-6101f77905b5"
+    ],
+    snow: [
+      "1678486974828-9ce92b4025ba",
+      "1678486974839-e86355cec962",
+      "1607210801437-1be824e465ec",
+      "1642803090791-5540b019a281",
+      "1610962901127-b252642af3fd"
+    ],
+    cottage: [
+      "1682516086739-c3fbf844529b",
+      "1564357645071-9726b526a8f2",
+      "1761207299621-8babf85422f3",
+      "1760805015867-a2269b0dddf5",
+      "1654445112674-85c94a3eae7b",
+      "1603196555254-654954281698",
+      "1590151142931-510be840d603"
+    ],
+    bungalow: [
+      "1687125373556-31fbade60fdd",
+      "1703634869882-a5743664565a"
+    ],
+    gavel: [
+      "1589391886645-d51941baf7fb",
+      "1676181739678-47d76dc38a87",
+      "1767972463877-b64ba4283cd0",
+      "1654588833369-5174f4640cd2",
+      "1769029265788-d7921a103403"
+    ],
+    office: [
+      "1785308269633-d4df5e40f942",
+      "1542081403278-ba5973c25c7a",
+      "1602419521193-e62f11155a17",
+      "1676679879918-700f13372796",
+      "1615469309844-c6146a57332c"
+    ],
+    tablet: [
+      "1734417511653-252ab0709e32",
+      "1721988571872-d4447a5be582",
+      "1713947503717-b5b1deec8a0d"
+    ],
+    glass: [
+      "1783587354871-029252330061"
+    ],
+    terrace: [
+      "1759403478100-92a1acc2d07e",
+      "1782024743342-32025f4c0000",
+      "1604062215216-f417b2778726",
+      "1604775567578-712a3acce497",
+      "1792036829813-e84b6e272f84",
+      "1632301820155-d76aeaab01a5",
+      "1618660920685-4505debb785a",
+      "1562235366-71082ae38803",
+      "1657991782715-57b6023f332d",
+      "1642799829852-4049c0a74d97"
+    ],
+    estate: [
+      "1784641337755-52a47cb15214",
+      "1784641337425-0791ab5f92f9",
+      "1783858825531-cbd863fc4839",
+      "1784641337381-c51243c1e36c",
+      "1596292748295-1ab106b1f5a2",
+      "1632301819487-d4677ed93fe2",
+      "1761509844483-38db3cfab696"
+    ],
+    aerial: [
+      "1639088653908-f27007196f20",
+      "1639088654067-8175a8f45ef6",
+      "1639088653528-b5854b189c3a",
+      "1790685648296-edd85ffc4f43",
+      "1642169969290-9e59a497ed95",
+      "1636914719120-6e4e07a5ae3d",
+      "1642169953871-6721806dfaf8",
+      "1642169958347-f163c14ebc6e",
+      "1639088653566-0434c047faed",
+      "1790685648282-50377b02785e",
+      "1790685648157-7869fa42ecad"
+    ],
+    home: [
+      "1761474909885-f363cdbcb1a3",
+      "1763634707223-69ddc2c18273",
+      "1732721176854-4d03a05d292f",
+      "1732983989209-ae2fa3d1a9fc",
+      "1570006876036-1a475a48a4df",
+      "1609321579345-4a972804c911",
+      "1763236606269-605e56dc1381",
+      "1682431504386-25cf997484ad",
+      "1539081628726-fabb7960a9e0",
+      "1547638599-d4bf222cf5d1",
+      "1547638600-6a225c984679",
+      "1592405747869-6da5c742b1ab",
+      "1606312253676-05aa1d174c1a",
+      "1654522003210-3a862b908a19",
+      "1661936134570-9b21f69e427c",
+      "1669306021375-51f740968e2c",
+      "1672349134778-d4fe200b114d",
+      "1676759527459-f6a622cdcb94",
+      "1683401456263-c72ac22fe857",
+      "1716318984742-99284700aea7",
+      "1732721176410-6c532cf429a3",
+      "1732721176808-e01cde012bc9",
+      "1732721176814-c0bc82db3971",
+      "1761474910102-8759abf4771b",
+      "1761474911445-3e5b46b50f3f",
+      "1762523454393-517bd0d99729",
+      "1773536291669-37163d1279e3",
+      "1773665230660-161c58f76c5f",
+      "1774156720905-11b4f15b284d",
+      "1776109205025-e8ed7f730ad0",
+      "1776163656886-825a1923c743",
+      "1666560900588-324c2b398117",
+      "1753198412280-b4a9729c1c51",
+      "1652953374145-2db436dd01f1",
+      "1623241187960-4a57f68560ea",
+      "1732721176490-426bbe858bf9",
+      "1763238638505-76f22e816560",
+      "1789420909825-f8d59d54b8eb",
+      "1595751100377-9954f1f99bad",
+      "1642721321037-a99fba8b4bc8",
+      "1732984606700-79232b2be284",
+      "1680276553511-ba211ae1527a",
+      "1659647475972-22674b51e9aa"
+    ],
+    solihull: [
+      "1697055783300-c9b593501aa7"
+    ],
+    walsall: [
+      "1653478344992-f6766a5c985f"
+    ],
+    stafford: [
+      "1682627251313-647981b6c333",
+      "1453170274705-39f988a5b1ec"
+    ],
+    warwick: [
+      "1698515497507-31ea92e47607",
+      "1552908572-ce19926c3b54"
+    ],
+    sutton: [
+      "1642193928196-5d6f07892e53"
+    ],
+    dudley: [
+      "1615469309092-35a9530b2da0"
+    ],
+    nuneaton: [
+      "1618255191442-b5e9c217c8a2"
+    ],
+    cannock: [
+      "1525892043143-384347a039f3"
+    ]
+  }
+};
+
+// src/photos.js
+var ID = /^\d{9,13}-[0-9a-f]{12}$/;
+var TOWNS = [
+  [/new street/i, ["station", "birmingham"]],
+  [/stoke|burslem|hanley|longton|tunstall|fenton/i, ["stoke"]],
+  [/birmingham/i, ["birmingham"]],
+  [/solihull/i, ["solihull"]],
+  [/coventry/i, ["coventry"]],
+  [/wolverhampton/i, ["wolverhampton"]],
+  [/walsall/i, ["walsall"]],
+  [/lichfield/i, ["lichfield"]],
+  [/sutton coldfield/i, ["sutton"]],
+  [/warwick\b|warwickshire/i, ["warwick", "leamington"]],
+  [/leamington/i, ["leamington"]],
+  [/dudley/i, ["dudley"]],
+  [/nuneaton/i, ["nuneaton"]],
+  [/cannock/i, ["cannock"]],
+  [/shrewsbury|shropshire/i, ["shrewsbury"]],
+  [/telford|ironbridge/i, ["telford"]],
+  [/\bstafford\b/i, ["stafford"]],
+  [/staffordshire(?! and the)/i, ["staffordshire"]]
+];
+var SUBJECTS = [
+  [/\bauction/i, ["gavel"]],
+  [/solar/i, ["solar"]],
+  [/stove|wood.burn/i, ["stove"]],
+  [/car charger|electric car/i, ["ev"]],
+  [/church|chancel/i, ["church"]],
+  [/farm|smallholding|septic/i, ["farm"]],
+  [/\btrees?\b|knotweed/i, ["tree"]],
+  [/fence|boundar|garden|driveway/i, ["fence", "farm"]],
+  [/winter|christmas/i, ["snow"]],
+  [/listed building|conservation|timber/i, ["cottage"]],
+  [/bungalow|annexe/i, ["bungalow", "cottage"]],
+  [/town cent|high street/i, ["high"]],
+  [/commercial/i, ["office"]],
+  [/extension|conservatory|windows|fensa/i, ["glass"]],
+  [/new.build|new homes|off.plan|development|building regulations|loft/i, ["build", "estate"]],
+  [/leasehold|\bflats?\b|ground rent|flying freehold/i, ["flat"]],
+  [/video|online|charger|digital/i, ["tablet"]],
+  [/interest rate|bank rate|base rate/i, ["bank", "money", "calc"]],
+  [/mortgage|lender/i, ["calc", "keys"]],
+  [/moving|vacant|downsiz|lodger|at the same time/i, ["boxes"]],
+  [/first.time|first home|completion|keys|sold stc|landlord|lettings/i, ["keys"]],
+  [/\btax|stamp duty|deposit|proof of funds|economy|price reduction|down valuation|value\b|care\b/i, ["calc", "money"]],
+  [/form\b|register|title|searches|insurance|covenant|solicitor|contract|memorandum|attorney|tenants|rights of way|certificate|agreement|offer|information|unregistered|agency|epc/i, ["sign"]],
+  [/terraced/i, ["terrace"]],
+  [/house prices|market|survey|cheapest/i, ["aerial"]],
+  [/shared ownership|right to buy|unadopted|non-standard/i, ["estate"]]
+];
+var GENERAL = ["home", "terrace", "estate", "aerial", "cottage"];
+var cleanPool = /* @__PURE__ */ __name((j) => {
+  const o = {};
+  for (const [k, v] of Object.entries(j && j.pool || {})) if (Array.isArray(v)) {
+    const l = v.filter((x) => typeof x === "string" && ID.test(x));
+    if (l.length) o[k] = l;
+  }
+  return o;
+}, "cleanPool");
+var BUILT_IN = cleanPool(photos_default);
+var photoIdOf = /* @__PURE__ */ __name((url) => {
+  const m = /^https:\/\/images\.unsplash\.com\/photo-(\d{9,13}-[0-9a-f]{12})(?:\?|$)/.exec(url || "");
+  return m ? m[1] : "";
+}, "photoIdOf");
+var mix = /* @__PURE__ */ __name((pool) => {
+  const ls = GENERAL.map((k) => pool[k] || []), out = [];
+  for (let i = 0; i < Math.max(...ls.map((l) => l.length)); i++) for (const l of ls) if (l[i]) out.push(l[i]);
+  return out;
+}, "mix");
+var listsFor = /* @__PURE__ */ __name((town, text) => {
+  const t = TOWNS[0][0].test(text) && TOWNS[0] || TOWNS.find(([re]) => re.test(town)) || TOWNS.find(([re]) => re.test(text)), s = SUBJECTS.find(([re]) => re.test(text));
+  return [...t ? t[1] : [], ...s ? s[1] : []];
+}, "listsFor");
+function wants(eds, arts) {
+  const out = [];
+  for (const r of eds) {
+    out.push({ key: "/news/" + r.id, at: r.published_at || Infinity, town: "", text: "", own: r.ed.photo });
+    r.ed.stories.forEach((s) => out.push({ key: `/news/${r.id}#${s.slug}`, at: r.published_at || Infinity, town: s.category, text: s.category + " " + s.headline, own: s.photo }));
+  }
+  for (const r of arts) out.push({ key: "/news/" + r.slug, at: r.published_at || Infinity, town: r.art.area || "", text: r.art.title, own: photoIdOf(r.art.image && r.art.image.url) });
+  return out.map((w, i) => [w, i]).sort((a, b) => a[0].at === b[0].at ? a[0].key < b[0].key ? -1 : 1 : a[0].at - b[0].at).map((x) => x[0]);
+}
+__name(wants, "wants");
+function assign(list, pool = BUILT_IN) {
+  const general = mix(pool), last = /* @__PURE__ */ new Map(), times = /* @__PURE__ */ new Map(), by = /* @__PURE__ */ new Map();
+  const n = /* @__PURE__ */ __name((id) => times.get(id) || 0, "n");
+  list.forEach((w, i) => {
+    let id = ID.test(w.own || "") && !n(w.own) ? w.own : "";
+    const mine = listsFor(w.town, w.text).flatMap((k) => pool[k] || []);
+    if (!id) id = mine.find((x) => !n(x)) || general.find((x) => !n(x)) || "";
+    if (!id) id = [...mine, ...general].sort((a, b) => n(a) - n(b) || last.get(a) - last.get(b))[0];
+    times.set(id, n(id) + 1);
+    last.set(id, i);
+    by.set(w.key, id);
+  });
+  return { by, general };
+}
+__name(assign, "assign");
+function picker(eds, arts, pool) {
+  const { by, general } = assign(wants(eds, arts), pool), seen = /* @__PURE__ */ new Set(), taken = new Set(by.values());
+  return (key) => {
+    let id = by.get(key);
+    if (!id || seen.has(id)) id = general.find((x) => !seen.has(x) && !taken.has(x)) || general.find((x) => !seen.has(x)) || id || general[0];
+    seen.add(id);
+    return id;
+  };
+}
+__name(picker, "picker");
+
 // src/index.js
 var WA = "https://wa.me/441218150208?text=" + encodeURIComponent("Hello, I'd like a free valuation please.");
 var LON = { timeZone: "Europe/London" };
@@ -622,32 +1056,27 @@ var CSS = `<style>
 .nw-ask{display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#23262B;color:#fff;padding:20px 22px;margin:18px 0 26px}.nw-ask b{display:block;font-family:var(--sf)!important;font-weight:400;font-size:22px;line-height:1.2;color:#fff}.nw-ask span{display:block;color:#D5D7DA;font-size:15px;line-height:1.45;margin-top:4px;max-width:440px}.nw-ask .nw-btn{background:#F47B20;border-color:#F47B20;color:#17191D!important}
 @media print{.nw-ask{display:none!important}}
 </style>`;
-var NX_P = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5", terrace: "1562235366-71082ae38803", estate: "1642799829852-4049c0a74d97", newroad: "1703634869882-a5743664565a", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", green2: "1716318984742-99284700aea7", brum1: "1741846562658-833add670241", brum2: "1784641337381-c51243c1e36c", brum3: "1610818648166-c25a926453fb", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729" };
-var NX_T = [
-  [/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"],
-  [/birmingham/i, "birmingham"],
-  [/solihull/i, "solihull"],
-  [/coventry/i, "coventry"],
-  [/wolverhampton/i, "wolverhampton"],
-  [/walsall/i, "walsall"],
-  [/lichfield/i, "lichfield"],
-  [/sutton/i, "sutton"],
-  [/leamington/i, "leamington"],
-  [/warwick/i, "warwick"],
-  [/stafford/i, "staffordshire"],
-  [/auction/i, "row"],
-  [/landlord|rent|let/i, "terrace"],
-  [/mortgage|lend/i, "keys"],
-  [/interest|rate|bank/i, "doors"],
-  [/price/i, "brickst"],
-  [/market|survey/i, "aerial"],
-  [/rule|law|tax|budget/i, "door"]
-];
-var NX_R = ["estate", "bay", "doors2", "newroad", "terrace", "row", "culdesac", "brum2", "green2"];
-var nxKey = /* @__PURE__ */ __name((t, n) => {
-  for (const [re, k] of NX_T) if (re.test(t)) return k;
-  return NX_R[(n || 0) % NX_R.length];
-}, "nxKey");
+async function photoPool(env) {
+  if (!env.FEED_URL) return BUILT_IN;
+  try {
+    const r = await fetch(env.FEED_URL.replace(/[^/]*$/, "") + "photos.json", { headers: { "user-agent": "assured-news" }, cf: { cacheTtl: 600, cacheEverything: true } });
+    const p = r.ok ? cleanPool(await r.json()) : null;
+    return p && p.home && p.home.length ? p : BUILT_IN;
+  } catch (e) {
+    console.log("photo list", String(e));
+    return BUILT_IN;
+  }
+}
+__name(photoPool, "photoPool");
+var previewPics = /* @__PURE__ */ __name(async (env, extra) => {
+  const { eds, arts } = await allData(env);
+  return pagePics(env, eds, arts, extra);
+}, "previewPics");
+async function pagePics(env, eds, arts, extra = {}) {
+  const pool = await photoPool(env);
+  return picker([...eds, ...extra.ed ? [extra.ed] : []], [...arts, ...extra.art ? [extra.art] : []], pool);
+}
+__name(pagePics, "pagePics");
 var NX_KIND = {
   lead: { ws: [800, 1200, 1600, 2e3], src: 1200, sizes: "(max-width:900px) 100vw, 600px" },
   // big photo beside the lead story on /news
@@ -658,8 +1087,8 @@ var NX_KIND = {
   card: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:600px) 100vw, (max-width:900px) 46vw, 360px", lazy: true }
   // guide and edition cards
 };
-function nxImg(k, cls, kind, eager) {
-  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + NX_P[k] + "?q=72&auto=format&fit=crop&w=";
+function nxImg(id, cls, kind, eager) {
+  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + id + "?q=72&auto=format&fit=crop&w=";
   return `<img class="${cls}" alt="" sizes="${o.sizes}" srcset="${o.ws.map((w) => `${esc(u + w)} ${w}w`).join(", ")}" src="${esc(u + o.src)}"${o.lazy && !eager ? ' loading="lazy"' : ""}${kind === "lead" || kind === "top" ? ' fetchpriority="high"' : ""}>`;
 }
 __name(nxImg, "nxImg");
@@ -726,7 +1155,8 @@ function block(b) {
   return "";
 }
 __name(block, "block");
-function articleHtml(row, banner = "", extra = {}) {
+function articleHtml(row, pic, banner = "", extra = {}) {
+  const photo = pic("/news/" + row.slug);
   const a = row.art;
   const pubDay = row.published_at ? msDay(row.published_at) : null;
   const modDay = row.published_at && row.updated_at && row.updated_at - row.published_at > DAY ? msDay(row.updated_at) : null;
@@ -746,7 +1176,7 @@ function articleHtml(row, banner = "", extra = {}) {
 <article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(kick)}${kind === "company" ? "" : ` \xB7 ${esc(area)}`}</span><h1>${esc(a.title)}</h1>
 <p class="nw-meta">By the Assured Estates team${pubDay ? ` \xB7 Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` \xB7 Updated ${esc(longDate(modDay))}` : ""} \xB7 ${mins} min read</p>
 ${extra.share ? shareBar(extra.url, a.title, "top") : ""}<p class="nw-sum">${inline(a.summary)}</p>${view}
-${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
+${a.image && (!photoIdOf(a.image.url) || photoIdOf(a.image.url) === photo) ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(photo, "nw-img nx-top", "top")}
 ${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${townBox(a.area)}${rel}${extra.share ? shareBar(extra.url, a.title, "end") : ""}${a.sources && a.sources.length ? src : ""}
 <p class="nw-note">${kind === "local" ? "This article is our own summary of local news, written from the sources listed, and is general information, not legal, tax or financial advice. Plans and dates can change, so please check the source before relying on them." : `This ${a.report || kind === "research" ? "report" : kind === "company" ? "update" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it.`} Please speak to a qualified professional about your own circumstances.</p></article>
 </div><div class="nw-w">${extra.next || ""}${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
@@ -771,7 +1201,7 @@ async function articlePage(env, req, slug) {
     const state = row.status === "held" ? `<b>On hold.</b> This guide is not on the website and won't go live until you press Publish now.` : row.publish_at == null ? `<b>Preview.</b> This guide isn't on the website yet. It goes live when you press Publish now.` : `<b>Preview.</b> This guide isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
     const canHold = row.status === "pending" && row.publish_at != null;
     const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${canHold ? `<a class="nw-btn warn" href="${hold}">Hold</a>` : ""}</div></div>`;
-    return render(env, req, `Preview: ${row.art.title}`, articleHtml(row, banner), { noindex: true });
+    return render(env, req, `Preview: ${row.art.title}`, articleHtml(row, await previewPics(env, { art: row }), banner), { noindex: true });
   }
   const a = row.art, path = "/news/" + slug, link = base + path;
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -793,24 +1223,24 @@ async function articlePage(env, req, slug) {
     { "@type": "BreadcrumbList", itemListElement: [["Home", base + "/"], ["News and research", base + "/news"], [PARENT[kindOf(a)][0], base + PARENT[kindOf(a)][1]], [a.title, link]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
     ...a.faq && a.faq.length ? [{ "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }] : []
   ] };
-  const { items } = await allData(env);
-  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row, "", { share: true, url: link, next: readNext(items, path) }), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld, tailJs: HELP_JS });
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts), own = pic("/news/" + slug);
+  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row, () => own, "", { share: true, url: link, next: readNext(items, path, pic) }), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld, tailJs: HELP_JS });
 }
 __name(articlePage, "articlePage");
-var guideCards = /* @__PURE__ */ __name((rows, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => {
+var guideCards = /* @__PURE__ */ __name((rows, pic, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => {
   const k = r.art.area || r.art.category || "Local guide";
-  return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}${newTag(r.published_at)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span>${cardMeta(r.published_at, Math.max(2, Math.round(words(r.art) / 220)))}</a></li>`;
+  return `<li><a href="/news/${r.slug}">${nxImg(pic("/news/" + r.slug), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}${newTag(r.published_at)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span>${cardMeta(r.published_at, Math.max(2, Math.round(words(r.art) / 220)))}</a></li>`;
 }).join("")}</ul>`, "guideCards");
 async function indexPage(env, req) {
   const [{ eds, arts, items }, reports] = await Promise.all([allData(env), reportList(env)]);
-  const [latest, ...older] = eds;
-  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg("street", "nx-img", "lead")}</a><div><span class="nw-k">Latest \xB7 ${esc(weekLabel(latest.ed))}</span>
+  const [latest, ...older] = eds, pic = await pagePics(env, eds, arts);
+  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg(pic("/news/" + latest.id), "nx-img", "lead")}</a><div><span class="nw-k">Latest \xB7 ${esc(weekLabel(latest.ed))}</span>
 <h2><a href="/news/${latest.id}">${esc(latest.ed.title)}</a></h2><p>${esc(latest.ed.summary)}</p><a class="nw-btn" href="/news/${latest.id}">Read this week's news</a></div>
-<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(nxKey(s.category, 0), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>` : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
+<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(pic(`/news/${latest.id}#${s.slug}`), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>` : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
   const guideRows = arts.filter((r) => kindOf(r.art) === "guide");
   const research = items.filter((i) => i.type === "research"), company = items.filter((i) => i.type === "company");
   const local = items.filter((i) => i.type === "local");
-  const localRow = local.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local news</h2><a href="/news/local">All local news</a></div>${itemCards(local.slice(0, 3))}` : "";
+  const localRow = local.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local news</h2><a href="/news/local">All local news</a></div>${itemCards(local.slice(0, 3), pic)}` : "";
   const rep = reports[0];
   const band = rep || research.length ? `<section class="nw-rband"><div class="nw-sechd"><h2 class="nw-sec">Research and data</h2><a href="/news/research">All research</a></div><div class="nw-rgrid">
 
@@ -818,10 +1248,9 @@ ${research.slice(0, 1).map((it) => `<a class="nw-rcard" href="${esc(it.href)}"><
 <a class="nw-rcard" href="/market-reports"><span class="nw-k">Every month</span><b>House price reports</b><span>What homes sold for in 28 towns and counties and 205 postcodes.</span></a>
 ${research.length ? "" : `<a class="nw-rcard" href="/news/research"><span class="nw-k">Every week</span><b>The Midlands Property Report</b><span>${rep ? esc(rep.title) + ". " : ""}Prices, demand and mortgage costs in eight towns. Free PDF.</span></a>`}
 <a class="nw-rcard" href="/local-data"><span class="nw-k">Kept up to date</span><b>Local area facts</b><span>Schools, crime, council tax, broadband and planning for each town.</span></a></div></section>` : "";
-  const guides = guideRows.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local guides</h2>${guideRows.length > 6 ? `<a href="/news/guides">All ${guideRows.length} local guides</a>` : ""}</div>${guideCards(guideRows.slice(0, 6))}` : "";
-  const shown = guides ? Math.min(guideRows.length, 6) : 0;
-  const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), 0, shown)}` : "";
-  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + 3 + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
+  const guides = guideRows.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local guides</h2>${guideRows.length > 6 ? `<a href="/news/guides">All ${guideRows.length} local guides</a>` : ""}</div>${guideCards(guideRows.slice(0, 6), pic)}` : "";
+  const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), pic)}` : "";
+  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(pic("/news/" + r.id), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
   const rest = `${lead}${localRow}${band}${guides}${ours}${arc}${subBox()}${cta}</div>`;
   const hero = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", ""]])}
 <div class="nw-hero"><span class="nw-k">Updated every week</span><h1>Property news and research</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands. We also cover local news on new developments, transport, schools and planning.</p>`;
@@ -839,11 +1268,12 @@ ${rest}`;
 }
 __name(indexPage, "indexPage");
 async function guidesPage(env, req) {
-  const arts = (await publishedArts(env)).filter((r) => kindOf(r.art) === "guide");
+  const all = await allData(env), pic = await pagePics(env, all.eds, all.arts);
+  const arts = all.arts.filter((r) => kindOf(r.art) === "guide");
   const base = origin(env, req);
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Local guides", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
-${tabs("/news/guides")}${arts.length ? guideCards(arts, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
+${tabs("/news/guides")}${arts.length ? guideCards(arts, pic, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
 <p style="margin:0 0 40px">Looking for more? We also have <a href="/guides/">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
   return render(env, req, "Local property guides for Staffordshire and the Midlands", main, {
     path: "/news/guides",
@@ -859,7 +1289,7 @@ ${tabs("/news/guides")}${arts.length ? guideCards(arts, 3) : `<div class="nw-emp
   });
 }
 __name(guidesPage, "guidesPage");
-function editionHtml(row, prev, next, banner = "", extra = {}) {
+function editionHtml(row, pic, prev, next, banner = "", extra = {}) {
   const ed = row.ed;
   const pubDay = row.published_at ? new Date(row.published_at).toISOString().slice(0, 10) : null;
   const stories = ed.stories.map((s, i) => `${i === 3 ? MID_ASK : ""}<section class="nw-st" id="${esc(s.slug)}"><span class="nw-k">${esc(s.category)}</span><h2>${esc(s.headline)}</h2>
@@ -868,7 +1298,7 @@ ${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
 <p class="nw-src">Source${s.sources.length > 1 ? "s" : ""}: ${s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date && ID_RE.test(x.date) ? ` (${shortDate(x.date)})` : ""}`).join("; ")}</p></section>`).join("");
   const up = ed.coming_up && ed.coming_up.length ? `<div class="nw-up"><h3>Coming up</h3><ul>${ed.coming_up.map((c) => `<li>${c.date && ID_RE.test(c.date) ? `<b>${esc(shortDate(c.date))}:</b> ` : ""}${esc(c.text)}</li>`).join("")}</ul></div>` : "";
   const body = `<p class="nw-sum">${esc(ed.summary)}</p>
-${nxImg(nxKey(ed.title, 0), "nw-img nx-top", "top")}
+${nxImg(pic("/news/" + row.id), "nw-img nx-top", "top")}
 <div class="nw-quick"><b>This week in 30 seconds</b><ol>${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}"><span>${esc(s.category)}</span>${esc(s.headline)}</a></li>`).join("")}</ol></div>
 ${stories}${up}`;
   const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
@@ -891,13 +1321,13 @@ async function editionPage(env, req, id) {
     const [pub, hold] = await Promise.all([actionUrl(env, base, id, "publish"), actionUrl(env, base, id, "hold")]);
     const state = row.status === "held" ? `<b>On hold.</b> This edition is not on the website and won't go live until you press Publish now.` : `<b>Preview.</b> This edition isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
     const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${row.status === "held" ? "" : `<a class="nw-btn warn" href="${hold}">Hold</a>`}</div></div>`;
-    return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, null, null, banner), { noindex: true });
+    return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, await previewPics(env, { ed: row }), null, null, banner), { noindex: true });
   }
-  const { eds, items } = await allData(env);
+  const { eds, arts, items } = await allData(env), pic = await pagePics(env, eds, arts), own = pic("/news/" + id);
   const i = eds.findIndex((r) => r.id === id);
   const pubIso = new Date(row.published_at).toISOString();
-  const extra = { share: true, url: `${origin(env, req)}/news/${id}`, next: readNext(items, "/news/" + id) };
-  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, eds[i + 1], eds[i - 1], "", extra), {
+  const extra = { share: true, url: `${origin(env, req)}/news/${id}`, next: readNext(items, "/news/" + id, pic) };
+  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, () => own, eds[i + 1], eds[i - 1], "", extra), {
     path: "/news/" + id,
     desc: ((s) => s.length <= 160 ? s : s.slice(0, 160).lastIndexOf(". ") > 80 ? s.slice(0, s.slice(0, 160).lastIndexOf(". ") + 1) : s.slice(0, s.slice(0, 160).lastIndexOf(" ")) + "\u2026")(String(row.ed.summary || "")),
     article: true,
@@ -1158,7 +1588,7 @@ var TOPICS = [
   ["schools", "Schools", /\bschools?\b|\bcolleges?\b|universit/i]
 ];
 var TOPIC_KEYS = new Set(TOPICS.map((t) => t[0]));
-var TOWNS = [
+var TOWNS2 = [
   "Birmingham",
   "Stoke-on-Trent",
   "Wolverhampton",
@@ -1187,9 +1617,9 @@ var TOWNS = [
   "Redditch"
 ];
 var townSlug = /* @__PURE__ */ __name((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), "townSlug");
-var TOWN_BY_SLUG = new Map(TOWNS.map((t) => [townSlug(t), t]));
+var TOWN_BY_SLUG = new Map(TOWNS2.map((t) => [townSlug(t), t]));
 var townRe = /* @__PURE__ */ __name((t) => new RegExp("\\b" + (t === "Burton upon Trent" ? "Burton" : t.replace(/-/g, "[- ]")) + (t === "Stafford" ? "(?!shire)" : "") + "\\b", "i"), "townRe");
-var TOWN_RES = TOWNS.map((t) => [townSlug(t), townRe(t)]);
+var TOWN_RES = TOWNS2.map((t) => [townSlug(t), townRe(t)]);
 var topicsOf = /* @__PURE__ */ __name((text) => TOPICS.filter(([, , re]) => re.test(text)).map(([k]) => k), "topicsOf");
 var townsOf = /* @__PURE__ */ __name((text) => TOWN_RES.filter(([, re]) => re.test(text)).map(([k]) => k), "townsOf");
 var artText = /* @__PURE__ */ __name((a) => [a.title, a.summary, a.description, ...a.sections.flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => b.p || b.note || b.list || b.steps || (b.table ? b.table.rows.flat() : []))]), ...(a.faq || []).flatMap((f) => [f.q, f.a])].map(plain).join(" "), "artText");
@@ -1241,7 +1671,7 @@ var topicChips = /* @__PURE__ */ __name((items) => {
   const have = new Set(items.flatMap((i) => i.topics));
   return `<ul class="nw-chips">${TOPICS.filter(([k]) => have.has(k)).map(([k, t]) => `<li><a href="/news/all?topic=${k}">${esc(t)}</a></li>`).join("")}</ul>`;
 }, "topicChips");
-var itemCards = /* @__PURE__ */ __name((items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" || it.type === "local" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`, "itemCards");
+var itemCards = /* @__PURE__ */ __name((items, pic, eager = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(pic(it.href), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" || it.type === "local" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`, "itemCards");
 async function reportList(env, now = Date.now()) {
   if (!env.FEED_URL) return [];
   try {
@@ -1281,12 +1711,12 @@ if(n&&navigator.share){n.hidden=false;n.addEventListener("click",function(){navi
 var top=document.createElement("a");top.href="#po2-main";top.className="nw-top";top.setAttribute("aria-label","Back to the top");top.innerHTML="&uarr;";document.body.appendChild(top);
 var on=false;addEventListener("scroll",function(){var s=scrollY>1600;if(s!==on){on=s;top.classList.toggle("on",s)}},{passive:true});
 top.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})})})();<\/script>`;
-function readNext(items, self) {
+function readNext(items, self, pic) {
   const me = items.find((i) => i.href === self);
   if (!me) return "";
   const score = /* @__PURE__ */ __name((i) => i.topics.filter((t) => me.topics.includes(t)).length * 2 + i.towns.filter((t) => me.towns.includes(t)).length * 3 + (i.type === me.type ? 1 : 0), "score");
   const pick = items.filter((i) => i.href !== self).map((i) => [score(i), i]).sort((a, b) => b[0] - a[0] || b[1].at - a[1].at).slice(0, 3).map((x) => x[1]);
-  return pick.length ? `<section class="nw-next"><div class="nw-sechd"><h2 class="nw-sec">Read next</h2><a href="/news/all">Browse everything</a></div>${itemCards(pick)}</section>` : "";
+  return pick.length ? `<section class="nw-next"><div class="nw-sechd"><h2 class="nw-sec">Read next</h2><a href="/news/all">Browse everything</a></div>${itemCards(pick, pic)}</section>` : "";
 }
 __name(readNext, "readNext");
 var AGENT_TOWNS = /* @__PURE__ */ new Set(["birmingham", "stoke-on-trent", "wolverhampton", "coventry", "solihull", "walsall", "stafford"]);
@@ -1307,7 +1737,7 @@ async function allPage(env, req) {
   const topic = TOPIC_KEYS.has(sp.get("topic")) ? sp.get("topic") : "";
   const town = TOWN_BY_SLUG.has(sp.get("town")) ? sp.get("town") : "";
   const q = String(sp.get("q") || "").trim().slice(0, 60);
-  const { items } = await allData(env);
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts);
   const words2 = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
   const match = /* @__PURE__ */ __name((it, skip) => (skip === "type" || !type || it.type === type) && (skip === "topic" || !topic || it.topics.includes(topic)) && (skip === "town" || !town || it.towns.includes(town)) && (!words2.length || words2.every((w) => (it.title + " " + it.desc + " " + it.text).toLowerCase().includes(w))), "match");
   const shown = items.filter((it) => match(it));
@@ -1325,7 +1755,7 @@ async function allPage(env, req) {
   }, "row");
   const filters = `<div class="nw-filters">${row("Type", "type", [["", "Everything"], ["weekly", "Weekly news"], ["local", "Local news"], ["research", "Research"], ["guide", "Local guides"], ["company", "Our news"]])}
 ${row("Topic", "topic", [["", "All topics"], ...TOPICS.map(([k, t]) => [k, t])])}
-${row("Town", "town", [["", "All towns"], ...TOWNS.map((t) => [townSlug(t), t])])}</div>`;
+${row("Town", "town", [["", "All towns"], ...TOWNS2.map((t) => [townSlug(t), t])])}</div>`;
   const groups = [];
   for (const it of shown) {
     const m = it.at ? monthOf(it.at) : "Earlier";
@@ -1334,7 +1764,7 @@ ${row("Town", "town", [["", "All towns"], ...TOWNS.map((t) => [townSlug(t), t])]
   }
   let n = 0;
   const list = shown.length ? groups.map((g) => {
-    const h = `<h2 class="nw-month" id="m-${esc(townSlug(g.m))}">${esc(g.m)}</h2>${itemCards(g.list, n < 3 ? 3 - n : 0, n)}`;
+    const h = `<h2 class="nw-month" id="m-${esc(townSlug(g.m))}">${esc(g.m)}</h2>${itemCards(g.list, pic, n < 3 ? 3 - n : 0)}`;
     n += g.list.length;
     return h;
   }).join("") : `<div class="nw-empty">Nothing matches that yet. <a href="/news/all">See everything</a> or try other words.</div>`;
@@ -1356,7 +1786,7 @@ ${tabs(here)}${searchBox(q, { type, topic, town })}${q ? "" : `<div class="nw-po
 }
 __name(allPage, "allPage");
 async function researchPage(env, req) {
-  const [{ items }, reports] = await Promise.all([allData(env), reportList(env)]);
+  const [{ items, eds, arts }, reports] = await Promise.all([allData(env), reportList(env)]), pic = await pagePics(env, eds, arts);
   const research = items.filter((i) => i.type === "research");
   const monthly = items.filter((i) => i.type === "guide" && i.topics.includes("house-prices") && /house prices: [a-z]+ \d{4}/i.test(i.title));
   const [latest, ...past] = reports;
@@ -1374,8 +1804,8 @@ ${past.length ? `<details class="nw-past"><summary>Earlier reports (${past.lengt
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Research and data", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Property research and data</h1><p>Our own research on the local property market: a free weekly report, monthly house prices for each town, a yearly review with our view of what comes next, and tools built on official figures.</p></div>
 ${tabs("/news/research")}${pdf}
-${research.length ? `<div class="nw-sechd"><h2 class="nw-sec">Research and reviews</h2></div>${itemCards(research, 3)}` : ""}
-${monthly.length ? `<div class="nw-sechd"><h2 class="nw-sec">Monthly house prices by town</h2><a href="/news/all?topic=house-prices">All house price articles</a></div>${itemCards(monthly.slice(0, 9), research.length ? 0 : 3, research.length)}` : ""}
+${research.length ? `<div class="nw-sechd"><h2 class="nw-sec">Research and reviews</h2></div>${itemCards(research, pic, 3)}` : ""}
+${monthly.length ? `<div class="nw-sechd"><h2 class="nw-sec">Monthly house prices by town</h2><a href="/news/all?topic=house-prices">All house price articles</a></div>${itemCards(monthly.slice(0, 9), pic, research.length ? 0 : 3)}` : ""}
 <h2 class="nw-sec">Data you can use</h2><ul class="nw-tools">${tools.map(([h, t, s]) => `<li><a href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a></li>`).join("")}</ul>
 ${subBox("r")}${cta}</div>`;
   return render(env, req, "Property research and data for the Midlands | Assured Estates", main, {
@@ -1388,9 +1818,9 @@ ${subBox("r")}${cta}</div>`;
 __name(researchPage, "researchPage");
 var LOCAL_SUBJECTS = ["Developments", "Transport", "Schools", "Planning"];
 async function localPage(env, req) {
-  const { items } = await allData(env), base = origin(env, req), sp = new URL(req.url).searchParams;
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts), base = origin(env, req), sp = new URL(req.url).searchParams;
   const all = items.filter((i) => i.type === "local");
-  const towns = TOWNS.filter((t) => all.some((i) => i.towns.includes(townSlug(t))));
+  const towns = TOWNS2.filter((t) => all.some((i) => i.towns.includes(townSlug(t))));
   const subjects = LOCAL_SUBJECTS.filter((c) => all.some((i) => i.cat === c));
   const town = towns.map(townSlug).includes(sp.get("town")) ? sp.get("town") : "";
   const subject = subjects.find((c) => c.toLowerCase() === sp.get("subject")) || "";
@@ -1408,7 +1838,7 @@ async function localPage(env, req) {
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local news for home owners and buyers</h1><p>New developments, transport, schools and planning decisions in the towns and cities we cover, and what each one could mean for people who own, sell or buy a home nearby. Written by us in our own words, with a link to every source.</p></div>
 ${tabs("/news/local")}<div class="nw-filters">${row("Subject", subject, [[link({ subject: "" }), "All subjects", ""], ...subjects.map((c) => [link({ subject: c.toLowerCase() }), c, c])])}${row("Town", town, [[link({ town: "" }), "All towns", ""], ...towns.map((t) => [link({ town: townSlug(t) }), t, townSlug(t)])])}</div>
 ${filtered ? `<p class="nw-count" role="status">${posts.length === 1 ? "1 article" : posts.length + " articles"} in ${esc(what)} \xB7 <a href="/news/local">Clear</a></p>` : ""}
-${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">${all.length ? `Nothing matches that yet. <a href="/news/local">See all local news</a>.` : "Our first local news is on its way. Check back soon."}</div>`}
+${posts.length ? itemCards(posts, pic, 3) : `<div class="nw-empty">${all.length ? `Nothing matches that yet. <a href="/news/local">See all local news</a>.` : "Our first local news is on its way. Check back soon."}</div>`}
 <p style="margin:0 0 40px">Looking for prices? See <a href="/market-reports">house price reports for every town</a>, <a href="/local-data">schools, crime and council tax by area</a> and <a href="/areas">every area we cover</a>.</p>${subBox()}${cta}</div>`;
   return render(env, req, filtered ? `${what} | Local news | Assured Estates` : "Local news: developments, transport, schools and planning | Assured Estates", main, {
     path: "/news/local",
@@ -1426,11 +1856,11 @@ ${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">${all.length ? `No
 }
 __name(localPage, "localPage");
 async function companyPage(env, req) {
-  const { items } = await allData(env);
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts);
   const posts = items.filter((i) => i.type === "company");
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Our news", ""]])}
 <div class="nw-hero"><span class="nw-k">From Assured Estates</span><h1>Our news</h1><p>What's new at Assured Estates: our auctions, new services and the local organisations we support.</p></div>
-${tabs("/news/company")}${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">Our first company news is on its way.</div>`}${subBox("a")}${cta}</div>`;
+${tabs("/news/company")}${posts.length ? itemCards(posts, pic, 3) : `<div class="nw-empty">Our first company news is on its way.</div>`}${subBox("a")}${cta}</div>`;
   return render(env, req, "Our news | Assured Estates", main, {
     path: "/news/company",
     nx: "nx",
@@ -1617,11 +2047,9 @@ export {
   itemsOf,
   longDate,
   nxImg,
-  nxKey,
   ownImgSet,
   sync,
   trimUnsubscribed,
   validate,
   validateArticle
 };
-//# sourceMappingURL=index.js.map

@@ -19,7 +19,7 @@ Short news pieces on what is changing in the towns we cover, shown at assuredest
 ## Writing
 - Format: copy articles/hanley-piccadilly-timber-windows-enforcement-notice.json. `"kind": "local"`, 2 to 4 sections, 250 to 450
   words, up to 3 key_facts, 3 to 5 related links, 2 or more sources with dates. Check with `node tools/validate.mjs`.
-- Our own words only. Never copy sentences, and never use a publisher's photo (leave `image` out: the page picks a town photo).
+- Our own words only. Never copy sentences, and never use a publisher's photo (leave `image` out: the page picks a photo not used before from photos.json). Every week run `node tools/photos.mjs`; when it says ADD MORE, look at and add at least 15 new UK photos as GUIDES.md describes, in the same push.
 - Say plainly what is decided and what is only proposed. Give the next date if there is one.
 - End with a section on what it means for people who own, sell or buy nearby, with links to that town's pages
   (/house-prices/<town>, /estate-agents-<town>, a matching guide). No promises about prices.

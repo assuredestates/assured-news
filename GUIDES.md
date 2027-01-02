@@ -26,6 +26,9 @@ Quality over volume: Google demotes thin, repetitive AI pages, so every guide mu
   "alt": the alt there. Do not add a "Photo:" source. A new photo must be free with no credit needed (Unsplash License,
   images.unsplash.com, not Unsplash+), show the place (its Unsplash page's location line), and be looked at.
   If the town has none, leave image out. Never use assured-media pictures.
+- The page never repeats a photo: if the one in "image" is already used by an older item, or there is none, it takes an unused
+  one from photos.json. Run `node tools/photos.mjs` after adding anything. To add photos, put their ids at the END of a list in
+  photos.json (never remove or reorder ids, or photos on older pages change). UK homes and streets, same licence rule as above.
 
 ## 3. House rules (thanby's)
 - Write as "we". Never use the owner's name. Don't use the "three landlords" founding line.
