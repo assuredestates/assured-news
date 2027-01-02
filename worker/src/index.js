@@ -15,6 +15,7 @@
 //           NOTIFY_EMAIL, SITE_ORIGIN, INDEXNOW_KEY (public key, served at /news/<key>.txt)
 // Secrets:  NEWS_KEY (signs the preview/publish/hold links and guards /news/api/*),
 //           SCRIPT_URL, SCRIPT_KEY (the "Website registrations" Apps Script mail relay)
+import { BUILT_IN, cleanPool, photoIdOf, picker } from "./photos.js";
 
 const PHONE = "0121 815 0208";
 const WA = "https://wa.me/441218150208?text=" + encodeURIComponent("Hello, I'd like a free valuation please.");
@@ -559,14 +560,23 @@ const CSS = `<style>
 // ---------- photos and the "Rates today" space, sent in the first HTML ----------
 // Until 23 Dec 2026 the main site's shared script (/_po2/b1sdwxs0..., "News pages come from the news Worker") added the
 // photos and the classes nx / nx-a after the page had been drawn, and the data script (/ae-data/site.js) then pushed the
-// "Rates today" box in under the intro, so the text jumped. The photos are now printed here, chosen exactly as that
-// script chooses them (same table, same order), and the wrapper carries nx or nx-a from the start, which makes the script
-// leave the page alone. IF THE PHOTO TABLE IN THAT SCRIPT CHANGES, CHANGE IT HERE TOO.
-const NX_P = { stoke: "1584132214649-86e5d5f185c9", birmingham: "1719669753130-38c2245c014b", solihull: "1697055783300-c9b593501aa7", coventry: "1597585444434-9d80cad08290", wolverhampton: "1706608936557-58e29826a511", walsall: "1653478344992-f6766a5c985f", staffordshire: "1629845964841-7e4287c36c71", warwick: "1698515497507-31ea92e47607", lichfield: "1775883513933-c497c933821d", sutton: "1642193928196-5d6f07892e53", leamington: "1771153607888-b144a86a2d8f", house: "1732721176814-c0bc82db3971", street: "1632301820155-d76aeaab01a5", terrace: "1562235366-71082ae38803", estate: "1642799829852-4049c0a74d97", newroad: "1703634869882-a5743664565a", doors: "1779372371965-25140f06eecb", keys: "1737442886747-9fb768b96ed2", door: "1607900840367-a83dcd63296d", row: "1732721176808-e01cde012bc9", bay: "1595751100377-9954f1f99bad", aerial: "1790685648282-50377b02785e", doors2: "1776109205025-e8ed7f730ad0", brickst: "1780554193584-2e4da0bd7b36", green2: "1716318984742-99284700aea7", brum1: "1741846562658-833add670241", brum2: "1784641337381-c51243c1e36c", brum3: "1610818648166-c25a926453fb", culdesac: "1783858825531-cbd863fc4839", hillrow: "1762523454393-517bd0d99729" };
-const NX_T = [[/stoke|burslem|hanley|longton|tunstall|fenton/i, "stoke"], [/birmingham/i, "birmingham"], [/solihull/i, "solihull"], [/coventry/i, "coventry"], [/wolverhampton/i, "wolverhampton"], [/walsall/i, "walsall"], [/lichfield/i, "lichfield"], [/sutton/i, "sutton"], [/leamington/i, "leamington"], [/warwick/i, "warwick"], [/stafford/i, "staffordshire"],
-  [/auction/i, "row"], [/landlord|rent|let/i, "terrace"], [/mortgage|lend/i, "keys"], [/interest|rate|bank/i, "doors"], [/price/i, "brickst"], [/market|survey/i, "aerial"], [/rule|law|tax|budget/i, "door"]];
-const NX_R = ["estate", "bay", "doors2", "newroad", "terrace", "row", "culdesac", "brum2", "green2"];
-export const nxKey = (t, n) => { for (const [re, k] of NX_T) if (re.test(t)) return k; return NX_R[(n || 0) % NX_R.length]; };
+// "Rates today" box in under the intro, so the text jumped. The photos are now printed here,
+// and the wrapper carries nx or nx-a from the start, which makes the script leave the page alone.
+// WHICH photo an item gets is worked out in photos.js from photos.json (2 Jan 2027), no longer from a table here.
+async function photoPool(env) {
+  if (!env.FEED_URL) return BUILT_IN;
+  try {
+    const r = await fetch(env.FEED_URL.replace(/[^/]*$/, "") + "photos.json", { headers: { "user-agent": "assured-news" }, cf: { cacheTtl: 600, cacheEverything: true } });
+    const p = r.ok ? cleanPool(await r.json()) : null;
+    return p && p.home && p.home.length ? p : BUILT_IN;
+  } catch (e) { console.log("photo list", String(e)); return BUILT_IN; }
+}
+// pic(key) gives the photo of one item ("/news/<id or slug>" or "/news/<edition>#<story>"). Make a new one for each page.
+const previewPics = async (env, extra) => { const { eds, arts } = await allData(env); return pagePics(env, eds, arts, extra); };
+async function pagePics(env, eds, arts, extra = {}) {
+  const pool = await photoPool(env);
+  return picker([...eds, ...(extra.ed ? [extra.ed] : [])], [...arts, ...(extra.art ? [extra.art] : [])], pool);
+}
 // The photo host is asked for the size drawn: each kind of photo says how wide its box is (sizes) and offers a list of
 // widths. No width and height attributes: the site's styles hold the space with aspect-ratio.
 const NX_KIND = {
@@ -575,8 +585,8 @@ const NX_KIND = {
   hl: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:900px) 46vw, 360px", lazy: true },           // "In this week's news": two to a row on phones
   card: { ws: [360, 480, 600, 800, 1200], src: 800, sizes: "(max-width:600px) 100vw, (max-width:900px) 46vw, 360px", lazy: true }, // guide and edition cards
 };
-export function nxImg(k, cls, kind, eager) {
-  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + NX_P[k] + "?q=72&auto=format&fit=crop&w=";
+export function nxImg(id, cls, kind, eager) {
+  const o = NX_KIND[kind], u = "https://images.unsplash.com/photo-" + id + "?q=72&auto=format&fit=crop&w=";
   return `<img class="${cls}" alt="" sizes="${o.sizes}" srcset="${o.ws.map((w) => `${esc(u + w)} ${w}w`).join(", ")}" src="${esc(u + o.src)}"${o.lazy && !eager ? ' loading="lazy"' : ""}${kind === "lead" || kind === "top" ? ' fetchpriority="high"' : ""}>`;
 }
 // A guide's own photo (the address in its file): the same picture at smaller widths for smaller screens. Only for the
@@ -654,7 +664,8 @@ function block(b) {
   return "";
 }
 
-function articleHtml(row, banner = "", extra = {}) {
+function articleHtml(row, pic, banner = "", extra = {}) {
+  const photo = pic("/news/" + row.slug);
   const a = row.art;
   const pubDay = row.published_at ? msDay(row.published_at) : null;
   const modDay = row.published_at && row.updated_at && row.updated_at - row.published_at > DAY ? msDay(row.updated_at) : null;
@@ -674,7 +685,7 @@ function articleHtml(row, banner = "", extra = {}) {
 <article class="nw-art${a.report ? " nw-rep" : ""}"><span class="nw-k" style="display:block;margin-top:26px">${esc(kick)}${kind === "company" ? "" : ` · ${esc(area)}`}</span><h1>${esc(a.title)}</h1>
 <p class="nw-meta">By the Assured Estates team${pubDay ? ` · Published ${esc(longDate(pubDay))}` : ""}${modDay ? ` · Updated ${esc(longDate(modDay))}` : ""} · ${mins} min read</p>
 ${extra.share ? shareBar(extra.url, a.title, "top") : ""}<p class="nw-sum">${inline(a.summary)}</p>${view}
-${a.image ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(nxKey(a.title, 0), "nw-img nx-top", "top")}
+${a.image && (!photoIdOf(a.image.url) || photoIdOf(a.image.url) === photo) ? `<img class="nw-img"${ownImgSet(a.image.url)} src="${esc(a.image.url)}" alt="${esc(a.image.alt)}" width="1280" height="720" loading="eager" fetchpriority="high">` : nxImg(photo, "nw-img nx-top", "top")}
 ${a.report && row.published_at ? `<p><a class="nw-btn" href="/news/${esc(a.slug)}.pdf" rel="nofollow" data-umami-event="Market report download">Download as a one-page PDF</a></p>` : ""}${facts}${toc}${body}${faq}${townBox(a.area)}${rel}${extra.share ? shareBar(extra.url, a.title, "end") : ""}${a.sources && a.sources.length ? src : ""}
 <p class="nw-note">${kind === "local" ? "This article is our own summary of local news, written from the sources listed, and is general information, not legal, tax or financial advice. Plans and dates can change, so please check the source before relying on them." : `This ${a.report || kind === "research" ? "report" : kind === "company" ? "update" : "guide"} is general information about property in England, not legal, tax or financial advice. Figures come from the sources listed and were correct when we wrote it.`} Please speak to a qualified professional about your own circumstances.</p></article>
 </div><div class="nw-w">${extra.next || ""}${ctaBox(`Selling in ${a.area || "Staffordshire or the Midlands"}?`, "Get a free, no-obligation written valuation within 72 hours of our visit. Every fee is set out in writing before you sign, with nothing to pay upfront.")}</div>`;
@@ -702,7 +713,7 @@ async function articlePage(env, req, slug) {
       : `<b>Preview.</b> This guide isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
     const canHold = row.status === "pending" && row.publish_at != null;
     const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${canHold ? `<a class="nw-btn warn" href="${hold}">Hold</a>` : ""}</div></div>`;
-    return render(env, req, `Preview: ${row.art.title}`, articleHtml(row, banner), { noindex: true });
+    return render(env, req, `Preview: ${row.art.title}`, articleHtml(row, await previewPics(env, { art: row }), banner), { noindex: true });
   }
   const a = row.art, path = "/news/" + slug, link = base + path;
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -714,24 +725,24 @@ async function articlePage(env, req, slug) {
       .map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
     ...(a.faq && a.faq.length ? [{ "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }] : []),
   ] };
-  const { items } = await allData(env);
-  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row, "", { share: true, url: link, next: readNext(items, path) }), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld, tailJs: HELP_JS });
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts), own = pic("/news/" + slug); // before the "Read next" photos
+  return render(env, req, `${a.seo_title || a.title} | Assured Estates`, articleHtml(row, () => own, "", { share: true, url: link, next: readNext(items, path, pic) }), { path, desc: a.description, ogTitle: a.title, article: true, image: a.image && a.image.url, ld, tailJs: HELP_JS });
 }
 
 // eager: how many of the first cards are on the first screen (their photos are not left until the reader scrolls).
-const guideCards = (rows, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => { const k = r.art.area || r.art.category || "Local guide"; return `<li><a href="/news/${r.slug}">${nxImg(nxKey(k, i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}${newTag(r.published_at)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span>${cardMeta(r.published_at, Math.max(2, Math.round(words(r.art) / 220)))}</a></li>`; }).join("")}</ul>`;
+const guideCards = (rows, pic, eager = 0) => `<ul class="nw-arc">${rows.map((r, i) => { const k = r.art.area || r.art.category || "Local guide"; return `<li><a href="/news/${r.slug}">${nxImg(pic("/news/" + r.slug), "nx-img", "card", i < eager)}<span class="nw-k">${esc(k)}${newTag(r.published_at)}</span><b>${esc(r.art.title)}</b><span class="s">${esc(r.art.description)}</span>${cardMeta(r.published_at, Math.max(2, Math.round(words(r.art) / 220)))}</a></li>`; }).join("")}</ul>`;
 
 async function indexPage(env, req) {
   const [{ eds, arts, items }, reports] = await Promise.all([allData(env), reportList(env)]);
-  const [latest, ...older] = eds;
-  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg("street", "nx-img", "lead")}</a><div><span class="nw-k">Latest · ${esc(weekLabel(latest.ed))}</span>
+  const [latest, ...older] = eds, pic = await pagePics(env, eds, arts);
+  const lead = latest ? `<section class="nw-lead nx-lead"><a class="nx-fig" href="/news/${latest.id}" tabindex="-1" aria-hidden="true">${nxImg(pic("/news/" + latest.id), "nx-img", "lead")}</a><div><span class="nw-k">Latest · ${esc(weekLabel(latest.ed))}</span>
 <h2><a href="/news/${latest.id}">${esc(latest.ed.title)}</a></h2><p>${esc(latest.ed.summary)}</p><a class="nw-btn" href="/news/${latest.id}">Read this week's news</a></div>
-<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(nxKey(s.category, 0), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>`
+<ul class="nw-hl">${latest.ed.stories.map((s) => `<li><a href="/news/${latest.id}#${s.slug}">${nxImg(pic(`/news/${latest.id}#${s.slug}`), "nx-img", "hl")}<small>${esc(s.category)}</small>${esc(s.headline)}</a></li>`).join("")}</ul></section>`
     : `<div class="nw-empty">Our first weekly round-up is on its way. Check back soon.</div>`;
   const guideRows = arts.filter((r) => kindOf(r.art) === "guide");
   const research = items.filter((i) => i.type === "research"), company = items.filter((i) => i.type === "company");
   const local = items.filter((i) => i.type === "local");
-  const localRow = local.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local news</h2><a href="/news/local">All local news</a></div>${itemCards(local.slice(0, 3))}` : "";
+  const localRow = local.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local news</h2><a href="/news/local">All local news</a></div>${itemCards(local.slice(0, 3), pic)}` : "";
   const rep = reports[0];
   // Research band: the weekly PDF, the newest research piece and the data pages.
   const band = rep || research.length ? `<section class="nw-rband"><div class="nw-sechd"><h2 class="nw-sec">Research and data</h2><a href="/news/research">All research</a></div><div class="nw-rgrid">
@@ -740,10 +751,9 @@ ${research.slice(0, 1).map((it) => `<a class="nw-rcard" href="${esc(it.href)}"><
 <a class="nw-rcard" href="/market-reports"><span class="nw-k">Every month</span><b>House price reports</b><span>What homes sold for in 28 towns and counties and 205 postcodes.</span></a>
 ${research.length ? "" : `<a class="nw-rcard" href="/news/research"><span class="nw-k">Every week</span><b>The Midlands Property Report</b><span>${rep ? esc(rep.title) + ". " : ""}Prices, demand and mortgage costs in eight towns. Free PDF.</span></a>`}
 <a class="nw-rcard" href="/local-data"><span class="nw-k">Kept up to date</span><b>Local area facts</b><span>Schools, crime, council tax, broadband and planning for each town.</span></a></div></section>` : "";
-  const guides = guideRows.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local guides</h2>${guideRows.length > 6 ? `<a href="/news/guides">All ${guideRows.length} local guides</a>` : ""}</div>${guideCards(guideRows.slice(0, 6))}` : "";
-  const shown = guides ? Math.min(guideRows.length, 6) : 0; // the shared script counted the guide cards and these cards as one list
-  const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), 0, shown)}` : "";
-  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(nxKey(weekLabel(r.ed), shown + 3 + i + 1), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
+  const guides = guideRows.length ? `<div class="nw-sechd"><h2 class="nw-sec">Local guides</h2>${guideRows.length > 6 ? `<a href="/news/guides">All ${guideRows.length} local guides</a>` : ""}</div>${guideCards(guideRows.slice(0, 6), pic)}` : "";
+  const ours = company.length ? `<div class="nw-sechd"><h2 class="nw-sec">Our news</h2><a href="/news/company">All our news</a></div>${itemCards(company.slice(0, 3), pic)}` : "";
+  const arc = older.length ? `<div class="nw-sechd"><h2 class="nw-sec">Earlier editions</h2><a href="/news/all?type=weekly">Every edition, by month</a></div><ul class="nw-arc">${older.slice(0, 6).map((r, i) => `<li><a href="/news/${r.id}">${nxImg(pic("/news/" + r.id), "nx-img", "card")}<span class="nw-k">${esc(weekLabel(r.ed))}</span><b>${esc(r.ed.title)}</b>${cardMeta(r.published_at, readMins(edText(r.ed)))}</a></li>`).join("")}</ul>` : "";
   const rest = `${lead}${localRow}${band}${guides}${ours}${arc}${subBox()}${cta}</div>`;
   const hero = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", ""]])}
 <div class="nw-hero"><span class="nw-k">Updated every week</span><h1>Property news and research</h1><p>Every week we round up the property news that matters, from house prices and mortgage rates to new rules and auction results, and explain what it means if you're selling in Staffordshire and the Midlands. We also cover local news on new developments, transport, schools and planning.</p>`;
@@ -757,11 +767,12 @@ ${rest}`;
 }
 
 async function guidesPage(env, req) {
-  const arts = (await publishedArts(env)).filter((r) => kindOf(r.art) === "guide");
+  const all = await allData(env), pic = await pagePics(env, all.eds, all.arts);
+  const arts = all.arts.filter((r) => kindOf(r.art) === "guide");
   const base = origin(env, req);
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Local guides", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local property guides</h1><p>Practical guides for selling in the towns and cities we cover, with local prices, the checks buyers' solicitors make here, and clear advice on timing and costs. New guides every week.</p></div>
-${tabs("/news/guides")}${arts.length ? guideCards(arts, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
+${tabs("/news/guides")}${arts.length ? guideCards(arts, pic, 3) : `<div class="nw-empty">Our first local guides are on their way. Check back soon.</div>`}
 <p style="margin:0 0 40px">Looking for more? We also have <a href="/guides/">guides on selling, buying and auctions</a> and pages for <a href="/areas">every area we cover</a>.</p>${cta}</div>`;
   return render(env, req, "Local property guides for Staffordshire and the Midlands", main, { path: "/news/guides", nx: "nx",
     desc: "Local guides to selling a home in Stoke-on-Trent, Birmingham, Wolverhampton, Coventry and across Staffordshire and the Midlands: prices, timings, costs and checks.",
@@ -769,7 +780,7 @@ ${tabs("/news/guides")}${arts.length ? guideCards(arts, 3) : `<div class="nw-emp
       hasPart: arts.slice(0, 50).map((r) => ({ "@type": "Article", headline: r.art.title, url: `${base}/news/${r.slug}` })) } });
 }
 
-function editionHtml(row, prev, next, banner = "", extra = {}) {
+function editionHtml(row, pic, prev, next, banner = "", extra = {}) {
   const ed = row.ed;
   const pubDay = row.published_at ? new Date(row.published_at).toISOString().slice(0, 10) : null;
   const stories = ed.stories.map((s, i) => `${i === 3 ? MID_ASK : ""}<section class="nw-st" id="${esc(s.slug)}"><span class="nw-k">${esc(s.category)}</span><h2>${esc(s.headline)}</h2>
@@ -778,7 +789,7 @@ ${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
 <p class="nw-src">Source${s.sources.length > 1 ? "s" : ""}: ${s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a>${x.date && ID_RE.test(x.date) ? ` (${shortDate(x.date)})` : ""}`).join("; ")}</p></section>`).join("");
   const up = ed.coming_up && ed.coming_up.length ? `<div class="nw-up"><h3>Coming up</h3><ul>${ed.coming_up.map((c) => `<li>${c.date && ID_RE.test(c.date) ? `<b>${esc(shortDate(c.date))}:</b> ` : ""}${esc(c.text)}</li>`).join("")}</ul></div>` : "";
   const body = `<p class="nw-sum">${esc(ed.summary)}</p>
-${nxImg(nxKey(ed.title, 0), "nw-img nx-top", "top")}
+${nxImg(pic("/news/" + row.id), "nw-img nx-top", "top")}
 <div class="nw-quick"><b>This week in 30 seconds</b><ol>${ed.stories.map((s) => `<li><a href="#${esc(s.slug)}"><span>${esc(s.category)}</span>${esc(s.headline)}</a></li>`).join("")}</ol></div>
 ${stories}${up}`;
   const pn = prev || next ? `<div class="nw-pn">${prev ? `<a href="/news/${prev.id}">&larr; ${esc(weekLabel(prev.ed))}</a>` : "<span></span>"}${next ? `<a href="/news/${next.id}">${esc(weekLabel(next.ed))} &rarr;</a>` : ""}</div>` : "";
@@ -802,13 +813,13 @@ async function editionPage(env, req, id) {
     const state = row.status === "held" ? `<b>On hold.</b> This edition is not on the website and won't go live until you press Publish now.`
       : `<b>Preview.</b> This edition isn't on the website yet. It goes live by itself on <b>${esc(when(row.publish_at))}</b> unless you press Hold.`;
     const banner = `<div class="nw-banner">${state}<div class="row"><a class="nw-btn" href="${pub}">Publish now</a>${row.status === "held" ? "" : `<a class="nw-btn warn" href="${hold}">Hold</a>`}</div></div>`;
-    return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, null, null, banner), { noindex: true });
+    return render(env, req, `Preview: ${row.ed.title}`, editionHtml(row, await previewPics(env, { ed: row }), null, null, banner), { noindex: true });
   }
-  const { eds, items } = await allData(env);
+  const { eds, arts, items } = await allData(env), pic = await pagePics(env, eds, arts), own = pic("/news/" + id);
   const i = eds.findIndex((r) => r.id === id);
   const pubIso = new Date(row.published_at).toISOString();
-  const extra = { share: true, url: `${origin(env, req)}/news/${id}`, next: readNext(items, "/news/" + id) };
-  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, eds[i + 1], eds[i - 1], "", extra), {
+  const extra = { share: true, url: `${origin(env, req)}/news/${id}`, next: readNext(items, "/news/" + id, pic) };
+  return render(env, req, `${row.ed.title.length > 47 ? row.ed.title : row.ed.title + " | Assured Estates"}`, editionHtml(row, () => own, eds[i + 1], eds[i - 1], "", extra), {
     path: "/news/" + id, desc: ((s) => s.length <= 160 ? s : s.slice(0, 160).lastIndexOf(". ") > 80 ? s.slice(0, s.slice(0, 160).lastIndexOf(". ") + 1) : s.slice(0, s.slice(0, 160).lastIndexOf(" ")) + "…")(String(row.ed.summary || "")), article: true, tailJs: RATE_JS + HELP_JS,
     ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: row.ed.title.slice(0, 110), description: row.ed.summary,
       datePublished: pubIso, dateModified: new Date(modified(row)).toISOString(), author: ORG, publisher: ORG,
@@ -1073,7 +1084,7 @@ const TABS = [["/news", "Latest"], ["/news/all?type=weekly", "Weekly news"], ["/
 const tabs = (here) => `<nav class="nw-tabs" aria-label="News sections"><ul>${TABS.map(([h, t]) => `<li><a href="${h}"${h === here ? ' aria-current="page"' : ""}>${esc(t)}</a></li>`).join("")}</ul></nav>`;
 const searchBox = (q = "", hidden = {}) => `<form class="nw-find" method="get" action="/news/all" role="search"><label class="nw-vh" for="nw-q">Search our news, research and guides</label><input id="nw-q" type="search" name="q" value="${esc(q)}" maxlength="60" placeholder="Search our news and guides" autocomplete="off">${Object.entries(hidden).filter(([, v]) => v).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join("")}<button class="nw-btn" type="submit">Search</button></form>`;
 const topicChips = (items) => { const have = new Set(items.flatMap((i) => i.topics)); return `<ul class="nw-chips">${TOPICS.filter(([k]) => have.has(k)).map(([k, t]) => `<li><a href="/news/all?topic=${k}">${esc(t)}</a></li>`).join("")}</ul>`; };
-const itemCards = (items, eager = 0, from = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(nxKey(it.type === "weekly" ? it.kicker : it.kicker + " " + it.title, from + i + 1), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" || it.type === "local" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`;
+const itemCards = (items, pic, eager = 0) => `<ul class="nw-arc">${items.map((it, i) => `<li><a href="${esc(it.href)}">${nxImg(pic(it.href), "nx-img", "card", i < eager)}<span class="nw-k">${esc(it.type === "weekly" || it.type === "guide" || it.type === "local" ? it.kicker : KIND_NAME[it.type])}${newTag(it.at)}</span><b>${esc(it.title)}</b><span class="s">${esc(it.desc)}</span>${cardMeta(it.at, it.mins)}</a></li>`).join("")}</ul>`;
 
 // The weekly Midlands Property Report PDFs, newest first, from reports/index.json beside the feed (only those already public).
 async function reportList(env, now = Date.now()) {
@@ -1113,12 +1124,12 @@ var top=document.createElement("a");top.href="#po2-main";top.className="nw-top";
 var on=false;addEventListener("scroll",function(){var s=scrollY>1600;if(s!==on){on=s;top.classList.toggle("on",s)}},{passive:true});
 top.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})})})();</script>`;
 // Three things to read next: most shared topics and towns, then newest.
-function readNext(items, self) {
+function readNext(items, self, pic) {
   const me = items.find((i) => i.href === self);
   if (!me) return "";
   const score = (i) => i.topics.filter((t) => me.topics.includes(t)).length * 2 + i.towns.filter((t) => me.towns.includes(t)).length * 3 + (i.type === me.type ? 1 : 0);
   const pick = items.filter((i) => i.href !== self).map((i) => [score(i), i]).sort((a, b) => b[0] - a[0] || b[1].at - a[1].at).slice(0, 3).map((x) => x[1]);
-  return pick.length ? `<section class="nw-next"><div class="nw-sechd"><h2 class="nw-sec">Read next</h2><a href="/news/all">Browse everything</a></div>${itemCards(pick)}</section>` : "";
+  return pick.length ? `<section class="nw-next"><div class="nw-sechd"><h2 class="nw-sec">Read next</h2><a href="/news/all">Browse everything</a></div>${itemCards(pick, pic)}</section>` : "";
 }
 // Town pages we know exist on the main site.
 const AGENT_TOWNS = new Set(["birmingham", "stoke-on-trent", "wolverhampton", "coventry", "solihull", "walsall", "stafford"]);
@@ -1140,7 +1151,7 @@ async function allPage(env, req) {
   const topic = TOPIC_KEYS.has(sp.get("topic")) ? sp.get("topic") : "";
   const town = TOWN_BY_SLUG.has(sp.get("town")) ? sp.get("town") : "";
   const q = String(sp.get("q") || "").trim().slice(0, 60);
-  const { items } = await allData(env);
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts);
   const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
   const match = (it, skip) => (skip === "type" || !type || it.type === type) && (skip === "topic" || !topic || it.topics.includes(topic)) &&
     (skip === "town" || !town || it.towns.includes(town)) && (!words.length || words.every((w) => (it.title + " " + it.desc + " " + it.text).toLowerCase().includes(w)));
@@ -1156,7 +1167,7 @@ ${row("Town", "town", [["", "All towns"], ...TOWNS.map((t) => [townSlug(t), t])]
   const groups = [];
   for (const it of shown) { const m = it.at ? monthOf(it.at) : "Earlier"; if (!groups.length || groups[groups.length - 1].m !== m) groups.push({ m, list: [] }); groups[groups.length - 1].list.push(it); }
   let n = 0;
-  const list = shown.length ? groups.map((g) => { const h = `<h2 class="nw-month" id="m-${esc(townSlug(g.m))}">${esc(g.m)}</h2>${itemCards(g.list, n < 3 ? 3 - n : 0, n)}`; n += g.list.length; return h; }).join("")
+  const list = shown.length ? groups.map((g) => { const h = `<h2 class="nw-month" id="m-${esc(townSlug(g.m))}">${esc(g.m)}</h2>${itemCards(g.list, pic, n < 3 ? 3 - n : 0)}`; n += g.list.length; return h; }).join("")
     : `<div class="nw-empty">Nothing matches that yet. <a href="/news/all">See everything</a> or try other words.</div>`;
   const what = [type && KIND_NAME[type], topic && TOPICS.find((t) => t[0] === topic)[1], town && TOWN_BY_SLUG.get(town)].filter(Boolean).join(", ");
   const said = `<p class="nw-count" role="status">${shown.length === 1 ? "1 item" : shown.length + " items"}${q ? ` for “${esc(q)}”` : ""}${what ? ` in ${esc(what)}` : ""}${q || what ? ` · <a href="/news/all">Clear</a>` : ""}</p>`;
@@ -1173,7 +1184,7 @@ ${tabs(here)}${searchBox(q, { type, topic, town })}${q ? "" : `<div class="nw-po
 }
 
 async function researchPage(env, req) {
-  const [{ items }, reports] = await Promise.all([allData(env), reportList(env)]);
+  const [{ items, eds, arts }, reports] = await Promise.all([allData(env), reportList(env)]), pic = await pagePics(env, eds, arts);
   const research = items.filter((i) => i.type === "research");
   const monthly = items.filter((i) => i.type === "guide" && i.topics.includes("house-prices") && /house prices: [a-z]+ \d{4}/i.test(i.title));
   const [latest, ...past] = reports;
@@ -1189,8 +1200,8 @@ ${past.length ? `<details class="nw-past"><summary>Earlier reports (${past.lengt
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Research and data", ""]])}
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Property research and data</h1><p>Our own research on the local property market: a free weekly report, monthly house prices for each town, a yearly review with our view of what comes next, and tools built on official figures.</p></div>
 ${tabs("/news/research")}${pdf}
-${research.length ? `<div class="nw-sechd"><h2 class="nw-sec">Research and reviews</h2></div>${itemCards(research, 3)}` : ""}
-${monthly.length ? `<div class="nw-sechd"><h2 class="nw-sec">Monthly house prices by town</h2><a href="/news/all?topic=house-prices">All house price articles</a></div>${itemCards(monthly.slice(0, 9), research.length ? 0 : 3, research.length)}` : ""}
+${research.length ? `<div class="nw-sechd"><h2 class="nw-sec">Research and reviews</h2></div>${itemCards(research, pic, 3)}` : ""}
+${monthly.length ? `<div class="nw-sechd"><h2 class="nw-sec">Monthly house prices by town</h2><a href="/news/all?topic=house-prices">All house price articles</a></div>${itemCards(monthly.slice(0, 9), pic, research.length ? 0 : 3)}` : ""}
 <h2 class="nw-sec">Data you can use</h2><ul class="nw-tools">${tools.map(([h, t, s]) => `<li><a href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a></li>`).join("")}</ul>
 ${subBox("r")}${cta}</div>`;
   return render(env, req, "Property research and data for the Midlands | Assured Estates", main, { path: "/news/research", nx: "nx",
@@ -1201,7 +1212,7 @@ ${subBox("r")}${cta}</div>`;
 // Local news: everything of kind "local", newest first, with a row of towns and a row of subjects to narrow it down.
 const LOCAL_SUBJECTS = ["Developments", "Transport", "Schools", "Planning"];
 async function localPage(env, req) {
-  const { items } = await allData(env), base = origin(env, req), sp = new URL(req.url).searchParams;
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts), base = origin(env, req), sp = new URL(req.url).searchParams;
   const all = items.filter((i) => i.type === "local");
   const towns = TOWNS.filter((t) => all.some((i) => i.towns.includes(townSlug(t))));
   const subjects = LOCAL_SUBJECTS.filter((c) => all.some((i) => i.cat === c));
@@ -1216,7 +1227,7 @@ async function localPage(env, req) {
 <div class="nw-hero"><span class="nw-k">Staffordshire and the Midlands</span><h1>Local news for home owners and buyers</h1><p>New developments, transport, schools and planning decisions in the towns and cities we cover, and what each one could mean for people who own, sell or buy a home nearby. Written by us in our own words, with a link to every source.</p></div>
 ${tabs("/news/local")}<div class="nw-filters">${row("Subject", subject, [[link({ subject: "" }), "All subjects", ""], ...subjects.map((c) => [link({ subject: c.toLowerCase() }), c, c])])}${row("Town", town, [[link({ town: "" }), "All towns", ""], ...towns.map((t) => [link({ town: townSlug(t) }), t, townSlug(t)])])}</div>
 ${filtered ? `<p class="nw-count" role="status">${posts.length === 1 ? "1 article" : posts.length + " articles"} in ${esc(what)} · <a href="/news/local">Clear</a></p>` : ""}
-${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">${all.length ? `Nothing matches that yet. <a href="/news/local">See all local news</a>.` : "Our first local news is on its way. Check back soon."}</div>`}
+${posts.length ? itemCards(posts, pic, 3) : `<div class="nw-empty">${all.length ? `Nothing matches that yet. <a href="/news/local">See all local news</a>.` : "Our first local news is on its way. Check back soon."}</div>`}
 <p style="margin:0 0 40px">Looking for prices? See <a href="/market-reports">house price reports for every town</a>, <a href="/local-data">schools, crime and council tax by area</a> and <a href="/areas">every area we cover</a>.</p>${subBox()}${cta}</div>`;
   return render(env, req, filtered ? `${what} | Local news | Assured Estates` : "Local news: developments, transport, schools and planning | Assured Estates", main, { path: "/news/local", nx: "nx", noindexKeep: filtered,
     desc: "Local news for Staffordshire and the Midlands: new housing developments, transport, schools and planning decisions, and what they mean for home owners and buyers.",
@@ -1225,11 +1236,11 @@ ${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">${all.length ? `No
 }
 
 async function companyPage(env, req) {
-  const { items } = await allData(env);
+  const { items, eds, arts } = await allData(env), pic = await pagePics(env, eds, arts);
   const posts = items.filter((i) => i.type === "company");
   const main = `<div class="nw-w">${crumb([["Home", "/"], ["News and research", "/news"], ["Our news", ""]])}
 <div class="nw-hero"><span class="nw-k">From Assured Estates</span><h1>Our news</h1><p>What's new at Assured Estates: our auctions, new services and the local organisations we support.</p></div>
-${tabs("/news/company")}${posts.length ? itemCards(posts, 3) : `<div class="nw-empty">Our first company news is on its way.</div>`}${subBox("a")}${cta}</div>`;
+${tabs("/news/company")}${posts.length ? itemCards(posts, pic, 3) : `<div class="nw-empty">Our first company news is on its way.</div>`}${subBox("a")}${cta}</div>`;
   return render(env, req, "Our news | Assured Estates", main, { path: "/news/company", nx: "nx",
     desc: "Company news from Assured Estates, the estate agency and property auction house for Staffordshire and the Midlands." });
 }
