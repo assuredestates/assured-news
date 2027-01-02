@@ -47,7 +47,7 @@ function rfHome() {
 }
 
 const RF_CSS = `<style id="rf-css">
-.rf{padding:8px 0 56px}
+.rf{padding-top:8px;padding-bottom:56px}
 .rf .rf-lede{font-size:20px;line-height:1.5;max-width:720px;margin:0 0 26px;color:#4A4F57}
 .rf-acts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 44px}
 .rf-acts .btn{text-align:center}
