@@ -36,7 +36,7 @@ const RF_HOME_CSS = `<style id="rf-home">
 function rfHome() {
   const P = [
     ["Marketing that does your home justice", "Professional photographs, a measured floor plan and a description written for your home. Empty rooms can be furnished digitally for free. You approve every photo and word before it goes on Rightmove, Zoopla and the other portals.", "/how-we-market", "See how we market your home"],
-    RF_REFER ? ["Refer a friend, and you both get " + RF_AMT, "Recommend us to someone who is selling. When their sale completes, we send each of you a " + RF_AMT + " gift card. You don&rsquo;t need to have sold with us yourself.", RF_PAGE, "How it works"] : null,
+    RF_REFER ? ["Refer a friend, and you both get " + RF_AMT, "Recommend us to someone who is selling. When their sale completes, we send each of you a " + RF_AMT + " M&amp;S gift card. You don&rsquo;t need to have sold with us yourself.", RF_PAGE, "How it works"] : null,
     ["Giving back locally", "We donate regularly to St Basils in Birmingham and Brighter Futures in Stoke-on-Trent. Both help people who are homeless or at risk of losing their home.", "#ae-give", "The organisations we support"],
     ["We know these streets", "We were landlords and developers here before we were agents. We&rsquo;ve bought, rebuilt and sold homes in Tividale, Smethwick and Halesowen, so we know what buyers here look for and what work adds value.", "/sold", "See the homes"],
     ["Less paper, fewer car journeys", "We can value your home by video call. Your adverts, Friday updates and progress page are all online, so you can follow your sale from your phone.", "/valuation", "Book a video valuation"],
@@ -79,16 +79,16 @@ const RF_CSS = `<style id="rf-css">
 @media (max-width:980px){.rf-two{grid-template-columns:1fr;gap:28px}}
 @media (max-width:640px){.rf .rf-lede{font-size:18px}.rf-steps{grid-template-columns:1fr}.rf-acts .btn{flex:1 1 100%}.rf-fm{grid-template-columns:1fr}.rf-fm button{justify-self:stretch}.rf-note{padding:20px 18px}}
 </style>`;
-const RF_SHARE = "https://wa.me/?text=" + encodeURIComponent("If you're thinking of selling, have a look at Assured Estates. Give them my name and we both get a gift card when your sale completes: " + RF_B + RF_PAGE);
+const RF_SHARE = "https://wa.me/?text=" + encodeURIComponent("If you're thinking of selling, have a look at Assured Estates. Give them my name and we both get a \u00a350 M&S gift card when your sale completes: " + RF_B + RF_PAGE);
 const rfMain = () => `<main tabindex="-1" id="po2-main">${RF_CSS}<div class="wrap rf">
 <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/sell">Sell</a><span>/</span>Refer a friend</div>
 <h1>Refer a friend, and you both get ${RF_AMT}</h1>
-<p class="rf-lede">Know someone who is selling? Recommend us. When their sale completes, we send each of you a ${RF_AMT} gift card. Anyone can refer, whether or not you have sold with us.</p>
+<p class="rf-lede">Know someone who is selling? Recommend us. When their sale completes, we send each of you a ${RF_AMT} M&amp;S gift card. Anyone can refer, whether or not you have sold with us.</p>
 <div class="rf-acts"><a class="btn sx-wa" href="${RF_SHARE}">Send to a friend on WhatsApp</a><a class="btn" href="#friend">I was recommended</a></div>
 <section class="rf-sec" aria-labelledby="rf-1"><h2 id="rf-1">How it works</h2><ol class="rf-steps">
 <li><b>Recommend us</b>Send your friend this page and tell us you have, by WhatsApp or on 0121 815 0208.</li>
 <li><b>They give your name</b>Your friend tells us who recommended them before they sign with us.</li>
-<li><b>Their sale completes</b>We send both of you a ${RF_AMT} gift card within 14 days.</li></ol></section>
+<li><b>Their sale completes</b>We send both of you a ${RF_AMT} M&amp;S gift card within 14 days.</li></ol></section>
 <section class="rf-sec" id="friend" aria-labelledby="rf-2"><div class="rf-two"><div><h2 id="rf-2">Were you recommended?</h2>
 <p>Tell us who sent you and where your property is. We will call you within one working day to arrange a free valuation.</p>
 <form class="rf-fm" data-rf-form="friend" novalidate aria-label="Tell us who recommended you">
@@ -101,12 +101,12 @@ const rfMain = () => `<main tabindex="-1" id="po2-main">${RF_CSS}<div class="wra
 <input class="rf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="rf-full rf-ts"></div><p class="rf-msg rf-full" role="alert"></p>
 <button type="submit" class="btn rf-full">Request my free valuation</button>
-<p class="rf-small rf-full">We use these details to arrange your valuation and to send the gift cards. See our <a href="/privacy">privacy notice</a>.</p>
+<p class="rf-small rf-full">We use these details to arrange your valuation and to send the M&amp;S gift cards. See our <a href="/privacy">privacy notice</a>.</p>
 </form></div>
 <div class="rf-note"><h3>The rules</h3><ul>
 <li>It covers homes, commercial property and land sold through our estate agency. Auction sales are not included.</li>
 <li>We need the name of the person who recommended you before you sign our agreement. We can&rsquo;t add it afterwards.</li>
-<li>One reward for each completed sale: one gift card for the person who referred, one for the seller.</li>
+<li>One reward for each completed sale: one M&amp;S gift card for the person who referred, one for the seller.</li>
 <li>Nothing is due if the sale does not complete.</li>
 <li>You can&rsquo;t refer yourself or a property you own or part own.</li>
 <li>The reward does not change our fee, which is on <a href="/fees">our fees page</a>.</li>
@@ -133,7 +133,7 @@ var t0=Date.now();(function wait(){var k=box.__t;if(!k&&W.turnstile&&box.__w!=nu
 if(!k){if(Date.now()-t0>12000)return fail("Please complete the security check above the button, then press it again.");return setTimeout(wait,150)}
 var fd=new FormData(),msg,ev;["name","phone","email"].forEach(function(n){fd.append(n,v(n))});
 fd.append("form","seller");fd.append("address",v("address"));fd.append("postcode",v("postcode").toUpperCase());fd.append("type","House");
-fd.append("notes","REFERRED BY A FRIEND. | Recommended by: "+v("by")+" | Gift cards are due to both when this sale completes. | Sent from "+location.pathname);
+fd.append("notes","REFERRED BY A FRIEND. | Recommended by: "+v("by")+" | M&S gift cards are due to both when this sale completes. | Sent from "+location.pathname);
 msg="We have noted who recommended you. We will call you within one working day to arrange your valuation.";ev="Referral enquiry";
 fd.append("website",v("website"));fd.append("cf-turnstile-response",k);box.__t="";
 fetch("/register/submit",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||"error");
@@ -147,7 +147,7 @@ var f=s.querySelector("form[data-rf-form]");if(f){ts(f.querySelector(".rf-ts"));
 
 function rfPage(h) {
   const s = h.indexOf("<main"), e = h.indexOf("</main>"); if (s < 0 || e < 0) return null;
-  const title = "Refer a friend: you both get " + RF_AMT.replace("&pound;", "\u00a3") + " | Assured Estates", desc = "Recommend Assured Estates to someone selling in Staffordshire or the Midlands. When their sale completes, you each get a " + RF_AMT.replace("&pound;", "\u00a3") + " gift card.", url = RF_B + RF_PAGE;
+  const title = "Refer a friend: you both get " + RF_AMT.replace("&pound;", "\u00a3") + " | Assured Estates", desc = "Recommend Assured Estates to someone selling in Staffordshire or the Midlands. When their sale completes, you each get a " + RF_AMT.replace("&pound;", "\u00a3") + " M&amp;S gift card.", url = RF_B + RF_PAGE;
   h = h.slice(0, s) + rfMain() + h.slice(e + 7);
   const set = (re, v) => { h = h.replace(re, (m, a, b) => a + v + b); };
   set(/(<title>)[^<]*(<\/title>)/, title); set(/(<meta name="description" content=")[^"]*(">)/, desc);
